@@ -265,7 +265,7 @@ def main():
     lc.add_argument("--keep-missing", action="store_true", help="keep the stored result when a build left none (the longer second run)")
     lc.add_argument("--expect", help="the plan's matrix JSON; results for other repositories are dropped")
     d = sub.add_parser("digest", help="send the newest issue as a Kit broadcast")
-    d.add_argument("--base-url", default=os.environ.get("PAPERLANE_BASE_URL", "https://pragyaangaur.dev/Paperlane"))
+    d.add_argument("--base-url", default=os.environ.get("PAPERLANE_BASE_URL", "https://pragyaangaur.dev/paperlane"))
     d.add_argument("--lean", default="data/lean.json")
     d.add_argument("--sent", default="data/digests.json", help="dates already sent")
     d.add_argument("--send", action="store_true", help="send at once (without it the broadcast waits in Kit as a draft)")

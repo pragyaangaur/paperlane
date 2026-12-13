@@ -188,7 +188,7 @@ def titles_md(day, base, built):
 
 # HTML
 
-REPO = "https://github.com/pragyaangaur/Paperlane"
+REPO = "https://github.com/pragyaangaur/paperlane"
 # The fonts live in assets/fonts. The two that every page needs first are preloaded.
 FONTS = (
     '<link rel="preload" href="{prefix}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>'

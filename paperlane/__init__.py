@@ -2,4 +2,4 @@
 
 __version__ = "0.1.0"
 
-USER_AGENT = f"Paperlane/{__version__} (+https://github.com/pragyaangaur/Paperlane)"
+USER_AGENT = f"Paperlane/{__version__} (+https://github.com/pragyaangaur/paperlane)"

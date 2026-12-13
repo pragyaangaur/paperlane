@@ -166,7 +166,7 @@ jobs:
           # live site to show the newest issue, so the email never links to a page that is not up yet.
           newest=$(ls data/days | sort | tail -1 | cut -c1-10)
           for i in $(seq 30); do
-            live=$(curl -sf --max-time 20 https://pragyaangaur.dev/Paperlane/latest.json | python -c "import json,sys; print(json.load(sys.stdin).get('date',''))" || true)
+            live=$(curl -sf --max-time 20 https://pragyaangaur.dev/paperlane/latest.json | python -c "import json,sys; print(json.load(sys.stdin).get('date',''))" || true)
             [ "$live" = "$newest" ] && break
             echo "live site shows ${live:-nothing} and the newest issue is $newest; waiting"
             sleep 30
