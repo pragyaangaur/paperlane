@@ -453,10 +453,13 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
         href = f"{prefix}p/{catalogue_slug(p)}.html" if catalogue_slug(p) in kept else p["links"]["abs"]
         identifier = "arXiv" if source == "arxiv" else "hexagon"
         items.append(f'<li><a href="{esc(href)}">{tex_text(p["title"])}</a> <span class="mono faint">{identifier}:{esc(p["id"])}</span></li>')
+    error_detail = r.get("detail") or ""
+    if error_detail and r["status"] == "fails":
+        error_detail = f'{leancheck.label(r).capitalize()}. {error_detail}'
     body = f"""<div class="wrap prose lean-page simple-report">
 <header class="issue-head"><p class="kicker mono">Lean check</p><h1>{esc(result_status(r))}.</h1><p class="repo-name"><a href="https://github.com/{esc(repo)}" target="_blank" rel="noopener">{esc(repo)} ↗</a></p></header>
 <section class="simple-result"><p>{esc(r["detail"] if partial_passed else status_sentence(r["status"]))}</p>
-{f'<p class="result-error">{esc(leancheck.label(r))}. {esc(r["detail"])}</p>' if r.get("detail") and r["status"] not in ("builds", "sorry") and not partial_passed else ""}
+{f'<p class="result-error">{esc(error_detail)}</p>' if error_detail and r["status"] not in ("builds", "sorry") and not partial_passed else ""}
 {custom_note}
 {build_errors_html(r)}
 {f'<p class="result-error">{esc(scope)}</p>' if scope else ""}
