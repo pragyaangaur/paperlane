@@ -396,6 +396,10 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
         rows.extend([("verification scope", esc(custom["description"])),
                      ("commands", "<br>".join(f'<code>{esc(shlex.join(command))}</code>' for command in custom["commands"])),
                      ("replayed modules", ", ".join(f'<code>{esc(name)}</code>' for name in custom["verified_modules"]) or "None recorded")])
+    elif r.get("custom_build_requirement"):
+        requirement = r["custom_build_requirement"]
+        reference = f'https://github.com/{repo}/blob/{r["commit"]}/{urllib.parse.quote(requirement["reference"], safe="/#-")}'
+        custom_note = f'<p><a href="{esc(reference)}">Author’s rebuild instructions ↗</a></p>'
     if r.get("build_targets"):
         rows.append(("build command", f'<code>{esc(shlex.join(["lake", "build", *r["build_targets"]]))}</code>'))
     if r.get("reviewed_at"):
@@ -497,7 +501,7 @@ def lean_index_html(results, papers_of, kept, base, built):
 
 LEAN_FIELDS = ("status", "sorries", "depends_on_sorry", "theorems", "declarations", "axioms", "axiom_note", "reason", "lean_errors", "detail", "reviewed_at",
                "commit", "source", "requested_commit", "toolchain", "mathlib", "path", "assumptions", "reports", "lean_files", "lean_lines",
-               "build_seconds", "checked_at", "run", "theorem_report", "custom_build", "build_targets", "build_errors")
+               "build_seconds", "checked_at", "run", "theorem_report", "custom_build", "custom_build_requirement", "build_targets", "build_errors")
 
 
 def lean_by_source(results, days, base, built, licences=None, history=None, source="arxiv"):
@@ -807,8 +811,9 @@ def check_form(action="check.html"):
 <p class="check-form-error" aria-live="polite" hidden></p></form>"""
 
 
-def check_status_badges(statuses):
-    return ''.join(f'<span class="status-pill {esc(status)}">{esc(simple_status(status))}{f" ×{statuses.count(status)}" if statuses.count(status) > 1 else ""}</span>' for status in dict.fromkeys(statuses))
+def check_status_badges(statuses, labels=None):
+    pairs = list(zip(statuses, labels or [simple_status(status) for status in statuses]))
+    return ''.join(f'<span class="status-pill {esc(status)}">{esc(label)}{f" ×{pairs.count((status, label))}" if pairs.count((status, label)) > 1 else ""}</span>' for status, label in dict.fromkeys(pairs))
 
 
 def catalogue_cards(entries, results):
@@ -818,15 +823,20 @@ def catalogue_cards(entries, results):
         statuses = catalogue_status(p, results)
         label = "arXiv" if source == "arxiv" else "Hexagon"
         search = " ".join([p["title"], p["id"], f'{p["id"]}v{p.get("version", 1)}', *p.get("authors", []), *p.get("categories", []), *(g["repo"] for g in p["signals"]["github"])])
-        checked_projects = [(g, result) for g in p["signals"]["github"] if (result := leancheck.linked_result(g, results))]
+        project_results = [(g, leancheck.linked_result(g, results)) for g in p["signals"]["github"]]
+        checked_projects = [(g, result) for g, result in project_results if result]
+        labels = [result_status(result) if result else simple_status("queued") for _, result in project_results]
         dates = [result.get("checked_at", "") for _, result in checked_projects]
-        if p.get("source_artifact") and p["source_artifact"].get("result"):
-            dates.append(p["source_artifact"]["result"]["checked_at"])
+        if p.get("source_artifact"):
+            artifact_result = p["source_artifact"].get("result")
+            labels.append(result_status(artifact_result) if artifact_result else simple_status("source-only"))
+            if artifact_result:
+                dates.append(artifact_result["checked_at"])
         checked_at = max(dates, default="")
         date_label = f"Checked {checked_at[:10]}" if checked_at else f"Found {day['date']}"
         authors = authors_text(p.get("authors", []), 3)
         author_line = f'<p class="card-authors">{esc(authors)}</p>' if authors else ""
-        content = f'<article class="catalog-row simple-row"><div class="simple-title"><p class="catalog-meta mono">{label} · {esc(date_label)}</p><h2><a href="p/{catalogue_slug(p)}.html">{tex_text(p["title"])}</a></h2>{author_line}</div><div class="card-status" aria-label="Lean project results">{check_status_badges(statuses)}</div></article>'
+        content = f'<article class="catalog-row simple-row"><div class="simple-title"><p class="catalog-meta mono">{label} · {esc(date_label)}</p><h2><a href="p/{catalogue_slug(p)}.html">{tex_text(p["title"])}</a></h2>{author_line}</div><div class="card-status" aria-label="Lean project results">{check_status_badges(statuses, labels)}</div></article>'
         projects = [g["repo"].lower() for g, _ in checked_projects]
         if p.get("source_artifact") and p["source_artifact"].get("result"):
             projects.append(artifacts.paper_id(p))

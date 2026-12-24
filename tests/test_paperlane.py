@@ -400,6 +400,13 @@ class LeanCheckTest(unittest.TestCase):
             cleaned = leancheck.clean({**result, "status": "builds"})
             self.assertEqual(cleaned["status"], "error")
             self.assertEqual(badge.value(cleaned), "partial check")
+            self.assertIn("Partial check passed", render.check_status_badges(["error"], [render.result_status(cleaned)]))
+
+    def test_documented_unsupported_build_is_incomplete(self):
+        result = leancheck.clean(dict(build_result("fails"), repo="ElVec1o/rifford-n5-lean", path="lean", commit="481a2df6792b51b4612e9f3433f51a36608ca37f"))
+        self.assertEqual(result["status"], "error")
+        self.assertIn("multi-stage rebuild", result["detail"])
+        self.assertEqual(badge.value(result), "not checked")
 
     def test_head_check_rotation(self):
         when = leancheck.datetime(2026, 12, 24, tzinfo=leancheck.timezone.utc)

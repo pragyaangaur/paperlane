@@ -567,6 +567,14 @@ def custom_build_recipe(repo, commit, project):
     return recipe
 
 
+def custom_build_requirement(repo, commit, project):
+    """A documented build process that the current checker cannot reproduce yet."""
+    note = documented_project(repo, commit).get("custom_build_requirement")
+    if isinstance(note, dict) and note.get("path") == project and all(isinstance(note.get(k), str) and note[k] for k in ("description", "reference")):
+        return {"description": note["description"], "reference": note["reference"]}
+    return None
+
+
 def custom_build_summary(recipe, outcome, verified):
     """Keep reviewed recipe metadata alongside the observed compiler results."""
     verified = [module for module in recipe["modules"] if module in verified]
@@ -1185,6 +1193,10 @@ def build_project(src, path, result, log, build_minutes, finish):
     if not any((proj / f).is_file() for f in ("lakefile.lean", "lakefile.toml")):
         result["reason"] = "setup"
         return finish("fails", f"no lakefile in {path or 'the root'}")
+    requirement = custom_build_requirement(repo, result["commit"], path)
+    if requirement:
+        result["custom_build_requirement"] = requirement
+        return finish("error", requirement["description"])
     if not result["lean_files"] and (proj.resolve() == src.resolve() or not code_size(src)[0]):
         return finish("error", "no Lean source files in the selected Lake project")
     # Fetching Lean itself counts as setup, so a slow download is not blamed on the paper.
@@ -1251,6 +1263,7 @@ def clean(r):
     detail = r.get("detail") or ""
     project_path = str(r.get("path") or "")[:200] if PATH_RE.match(str(r.get("path") or "")) else ""
     custom = None
+    requirement = custom_build_requirement(r["repo"], commit, project_path)
     if r.get("custom_build") is not None:
         recipe = custom_build_recipe(r["repo"], commit, project_path)
         observed = r["custom_build"]
@@ -1260,6 +1273,9 @@ def clean(r):
         if status in ("builds", "sorry") and (custom["scope"] != "full" or custom["outcome"] != "passed"):
             status = "error"
             detail = "The custom verification did not establish a complete proof build"
+    if requirement:
+        status = "error"
+        detail = requirement["description"]
     if status in ("builds", "sorry") and r.get("axiom_note") == "no compiled modules were found":
         status = "error"
         detail = "The build finished but no compiled proof modules were available for inspection"
@@ -1294,6 +1310,7 @@ def clean(r):
         "build_seconds": bounded(r.get("build_seconds"), 100000),
         **({"build_errors": ["".join(c for c in line if c.isprintable())[:300] for line in r["build_errors"][:6] if isinstance(line, str) and valid_evidence_text(line)]} if isinstance(r.get("build_errors"), list) else {}),
         **({"custom_build": custom} if custom else {}),
+        **({"custom_build_requirement": requirement} if requirement else {}),
         **({"build_targets": [target for target in r["build_targets"] if isinstance(target, str) and MODULE_RE.fullmatch(target)][:100]} if isinstance(r.get("build_targets"), list) else {}),
         "challenge_sorries": bounded(r.get("challenge_sorries"), 1000) or 0,
         "checked_at": iso(now()),
