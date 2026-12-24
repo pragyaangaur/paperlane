@@ -17,7 +17,7 @@ permissions:
 # Open request issues are the durable queue. A subsequent scheduled run visits
 # pending issues even if GitHub replaced a waiting workflow in this group.
 concurrency:
-  group: on-demand-paper-checks
+  group: ${{ github.event_name == 'workflow_dispatch' && format('manual-paper-check-{0}', github.run_id) || 'on-demand-paper-checks' }}
   cancel-in-progress: false
 
 jobs:
