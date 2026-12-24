@@ -363,8 +363,33 @@ class LeanCheckTest(unittest.TestCase):
         r = leancheck.clean(dict(build_result("builds"), assumptions=["docs/ASSUMPTIONS.md", "../x", 5]))
         self.assertEqual(r["assumptions"], ["docs/ASSUMPTIONS.md"])
         page = render.lean_repo_html(dict(r), [], set(), "https://x", "2026-10-24")
-        self.assertIn("Assumed inputs", page)
+        self.assertIn("External mathematical inputs", page)
         self.assertIn("https://github.com/x/y/blob/" + "a" * 40 + "/docs/ASSUMPTIONS.md", page)
+
+    def test_external_inputs_and_axiom_documents(self):
+        r = dict(build_result("builds"), assumptions=["lean/AXIOMS.txt", "docs/ASSUMPTIONS.md"])
+        self.assertEqual(leancheck.current_assumptions(r["assumptions"]), ["docs/ASSUMPTIONS.md"])
+        self.assertEqual(leancheck.current_axiom_files(r), ["lean/AXIOMS.txt"])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "AXIOMS.txt").write_text("#print axioms output")
+            (root / "EXTERNAL_INPUTS.json").write_text(json.dumps([
+                {"id": "PNT", "status": "consumed_explicit_hypothesis"},
+                {"id": "Old", "status": "retired_unconsumed_planning_placeholder"},
+                {"id": "Lemma", "status": "proved_in_project_not_an_external_assumption"},
+            ]))
+            paths = leancheck.assumption_files(root)
+            self.assertEqual(paths, ["EXTERNAL_INPUTS.json"])
+            self.assertEqual(leancheck.assumption_files(root, leancheck.AXIOM_FILE_RE), ["AXIOMS.txt"])
+            entries = leancheck.external_inputs(root, {}, paths)
+            self.assertEqual([e["status"] for e in entries], ["assumed", "retired", "proved"])
+            self.assertEqual(entries[0]["catalogue"], "EXTERNAL_INPUTS.json")
+            self.assertEqual(leancheck.clean_external_inputs(entries), entries)
+        html = render.external_input_html(dict(r, external_inputs=entries))
+        self.assertIn("Author axiom documentation", html)
+        self.assertIn("External mathematical inputs", html)
+        self.assertIn("retired", html)
+        self.assertNotIn("External mathematical inputs", render.external_input_html(dict(r, assumptions=["lean/AXIOMS.txt"])))
 
     def test_labels_on_pages(self):
         for status, sorries, tag, md in [("builds", 0, "∎ lean builds", "build: builds, no sorry"),

@@ -942,8 +942,14 @@ def theorem_report_html(r):
         if theorem.get("axioms_truncated"):
             deps += " (list truncated)"
         statement = esc(theorem["statement"]) + (" …" if theorem.get("statement_truncated") else "")
+        hypothesis_html = ""
+        if theorem.get("hypotheses") is not None:
+            binders = [f'<li><code>{esc(h["name"])} : {esc(h["type"])}</code></li>' for h in theorem["hypotheses"]]
+            hypothesis_html = '<p>Propositional hypotheses in the theorem type:</p>' + (f'<ul>{"".join(binders)}</ul>' if binders else '<p>None</p>')
+            if theorem.get("hypotheses_truncated"):
+                hypothesis_html += '<p>Hypothesis list truncated.</p>'
         rows.append(f'<details id="theorem-{esc(theorem["name"])}"><summary class="mono">{esc(theorem["name"])}</summary>'
-                    f'<pre class="mono">{statement}</pre><p>Axiom dependencies: {deps}</p></details>')
+                    f'<pre class="mono">{statement}</pre><p>Axiom dependencies: {deps}</p>{hypothesis_html}</details>')
     return (f'<h2>Theorem details</h2><p>Showing {len(rows)} of {report["total"]} source-authored theorems '
             + ('with author-mapped declarations first. ' if report.get("selection") == "author-prioritised" else 'in alphabetical order. ')
             + 'These Lean statements and their individual axiom dependencies were read '
@@ -973,6 +979,38 @@ def mapping_html(r, papers):
     return ('<h2>Paper correspondence</h2><p>The following mapping is supplied by the authors. '
             'Paperlane checks whether the named declarations were observed in the compiled environment. '
             'The mathematical correspondence itself is an author claim.</p>' + "".join(sections))
+
+
+def source_file_links(r, paths):
+    ref = r.get("commit") or "HEAD"
+    repo = r["repo"]
+    return ", ".join(f'<a class="mono" href="https://github.com/{esc(repo)}/blob/{esc(ref)}/{esc(a)}" target="_blank" rel="noopener">{esc(a)}</a>' for a in paths)
+
+
+def external_input_html(r):
+    docs = leancheck.current_assumptions(r.get("assumptions") or [])
+    axioms = leancheck.current_axiom_files(r)
+    inputs = r.get("external_inputs") or []
+    parts = []
+    if axioms:
+        parts.append(f'<h2>Author axiom documentation</h2><p>{source_file_links(r, axioms)}. These files may contain axiom-check output or an axiom catalogue. Paperlane’s observed axiom results are listed above.</p>')
+    if docs or inputs:
+        parts.append('<h2>External mathematical inputs</h2><p>Explicit hypotheses in a theorem can express results the project assumes. '
+                     'They differ from axioms in Lean’s environment. The statuses here come from the authors’ documentation.</p>')
+        if docs:
+            parts.append(f'<p>Input documentation: {source_file_links(r, docs)}.</p>')
+        if inputs:
+            parts.append('<ul>')
+            for status in ("assumed", "proved", "derived", "retired", "unknown"):
+                for entry in inputs:
+                    if entry["status"] != status:
+                        continue
+                    detail = " · ".join(esc(v) for v in (entry.get("declaration"), entry.get("reference"), entry.get("note")) if v)
+                    catalogue = f' · {source_file_links(r, [entry["catalogue"]])}' if entry.get("catalogue") else ""
+                    parts.append(f'<li><strong>{esc(entry["label"])}</strong> · {status} <span class="mono faint">({esc(entry["author_status"])})</span>'
+                                 + (f' · {detail}' if detail else "") + catalogue + '</li>')
+            parts.append('</ul>')
+    return "".join(parts)
 
 
 def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
@@ -1014,12 +1052,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     if r.get("run"):
         rows.append(("log", f'<a href="{esc(r["run"])}" target="_blank" rel="noopener">the build run on GitHub</a>'))
     facts = "".join(f'<div><dt class="mono">{k}</dt><dd>{v}</dd></div>' for k, v in rows)
-    assumed = ""
-    if leancheck.current_assumptions(r.get("assumptions") or []):
-        ref = r.get("commit") or "HEAD"
-        links = ", ".join(f'<a class="mono" href="https://github.com/{esc(repo)}/blob/{esc(ref)}/{esc(a)}" target="_blank" rel="noopener">{esc(a)}</a>' for a in leancheck.current_assumptions(r["assumptions"]))
-        assumed = (f'<h2>Assumed inputs</h2><p class="assumed">The project lists results it uses without proving them in Lean, in {links}. '
-                   f'The build checks the Lean code around those inputs. It does not check the inputs themselves, so the result holds on the condition that they are true.</p>')
+    assumed = external_input_html(r)
     note = ""
     n = lean_notes().get(repo)
     if n:
@@ -1063,7 +1096,7 @@ def lean_index_html(results, papers_of, kept, base, built):
         title = f'<span class="t">{tex_text(first["title"])}</span>' if first else ""
         rows.append(f'<li><a href="lean/{esc(r["repo"])}.html"><img src="lean/{esc(r["repo"])}.svg" alt="{esc(badge.value(r))}" loading="lazy">'
                     f'<span class="mono repo">{esc(r["repo"])}</span>{title}'
-                    + ('<span class="mono faint assumed-tag">lists its assumed inputs</span>' if leancheck.current_assumptions(r.get("assumptions") or []) else "")
+                    + ('<span class="mono faint assumed-tag">has input documentation</span>' if leancheck.current_assumptions(r.get("assumptions") or []) else "")
                     + (f'<span class="mono faint assumed-tag">{len(r["axioms"])} extra axiom{"s" if len(r["axioms"]) != 1 else ""}</span>' if r.get("axioms") and r["status"] in ("builds", "sorry") else "") + '</a></li>')
     summary = (f'{len(order)} repositories checked: {counts["builds"]} build with no sorry, {counts["sorry"]} build with sorry, '
                f'{counts["fails"]} fail, {counts["timeout"]} too large to build within the time limit and {counts["error"]} could not be checked.')
@@ -1109,6 +1142,9 @@ def lean_by_arxiv(results, days, base, built, licences=None, history=None):
                                     "license": ({k: lic.get(k) for k in ("spdx", "name", "url", "checked_at")} if lic else None),
                                     **{k: r.get(k) for k in LEAN_FIELDS},
                                     "record_url": f"{base}/{leancheck.evidence_record(repo, r)[0]}",
+                                    "assumptions": leancheck.current_assumptions(r.get("assumptions") or []),
+                                    "axiom_files": leancheck.current_axiom_files(r),
+                                    "external_inputs": r.get("external_inputs"),
                                     "paper_mapping": leancheck.paper_mapping(r, p.get("source", "arxiv"), p["id"], p.get("version")),
                                     "history": [{**{k: v for k, v in h.items() if k != "evidence"},
                                                  "record_url": f"{base}/{leancheck.history_evidence(repo, h)[0]}"}

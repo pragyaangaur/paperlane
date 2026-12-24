@@ -30,3 +30,21 @@ Use the fully qualified Lean declaration name, the paper's identifier without a 
 Paperlane gives priority to the named declarations when collecting detailed theorem reports. It records whether each declaration was observed in the compiled environment and whether the mapping refers to the current listed paper version. The mapping itself is explicitly attributed to the author. A successful build and an observed declaration are evidence about the formal artifact; correspondence with the informal mathematical statement requires mathematical review.
 
 The manifest is optional and limited to 128 KiB and 50 mapped results per project. The repository and evidence pages are linked from the existing arXiv-keyed `lean/papers.json`; the new fields are additive.
+
+## External inputs and hypotheses
+
+The same manifest can include an optional `external_inputs` array. Each entry is an author-reported status, for example:
+
+```json
+{
+  "label": "Prime number theorem",
+  "status": "assumed",
+  "declaration": "MyProject.PrimeNumberTheoremInput",
+  "reference": "Section 2 of the paper",
+  "note": "The source theorem and its translation remain external."
+}
+```
+
+Use `assumed`, `proved`, `derived`, `retired` or `unknown`. `declaration`, `reference` and `note` are optional. Paperlane also reads structured `EXTERNAL_INPUTS.json` catalogues that provide `id` and `status`, preserving the original status as reported by the author. Unrecognised statuses are displayed as unknown and retain their original label. Documentation files are linked at the built commit.
+
+The theorem report separately lists propositional parameters in each elaborated theorem type, when collected, as well as dependencies reported by Lean's axiom collector. A proposition supplied as a theorem argument does not enter the axiom set merely because it is a premise. `AXIOMS` documents are linked under author axiom documentation so recorded axiom output does not appear as assumed mathematical input.

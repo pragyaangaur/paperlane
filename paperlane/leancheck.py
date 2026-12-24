@@ -103,15 +103,26 @@ FIRST_MINUTES = 90
 LONG_MINUTES = 300
 LONG_WITHIN = timedelta(days=2)
 # Files in which authors list the results their formalisation assumes without proving them.
-ASSUMPTION_RE = re.compile(r"(?i)^(assumptions?|external[_-]?inputs?|axioms?|hypotheses)(\.(md|json|txt|lean|toml|ya?ml))?$")
+ASSUMPTION_RE = re.compile(r"(?i)^(assumptions?|external[_-]?inputs?|hypotheses)(\.(md|json|txt|lean|toml|ya?ml))?$")
+AXIOM_FILE_RE = re.compile(r"(?i)^axioms?(\.(md|json|txt|lean|toml|ya?ml))?$")
 MAX_ASSUMPTION_FILES = 5
 # Folders that keep old copies of a project, whose assumption files are no longer current.
 OLD_DIRS = {"history", "archive", "archived", "old", "deprecated", "legacy"}
 
 
-def current_assumptions(paths):
-    """Assumption files outside folders of old copies."""
+def current_paths(paths):
     return [p for p in paths if not any(part.lower() in OLD_DIRS for part in p.split("/")[:-1])]
+
+
+def current_assumptions(paths):
+    """Legacy AXIOMS files are reclassified on display, without rewriting past evidence."""
+    return [p for p in current_paths(paths) if not AXIOM_FILE_RE.fullmatch(p.rsplit("/", 1)[-1])]
+
+
+def current_axiom_files(r):
+    return list(dict.fromkeys(p for p in current_paths((r.get("axiom_files") or []) + (r.get("assumptions") or []))
+                              if AXIOM_FILE_RE.fullmatch(p.rsplit("/", 1)[-1])))
+
 # Axioms every Lean proof may use. Anything else that a project's theorems depend on is reported.
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 # sorryAx is counted as sorry warnings, so it is not listed again as an axiom.
@@ -121,6 +132,7 @@ MAX_AXIOMS = 50
 MAX_THEOREM_ROWS = 50
 MAX_STATEMENT = 4000
 MAX_THEOREM_AXIOMS = 100
+MAX_HYPOTHESES = 30
 MAX_MODULES = 3000
 MODULE_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_']*(\.[A-Za-z_][A-Za-z0-9_']*)*$")
 AXIOM_NAME_RE = re.compile(r"^[A-Za-z_][\w.'-]{0,200}$")
@@ -219,8 +231,17 @@ open Lean Elab Command in
     let some ci := env.find? n | continue
     let dependencies ← collectAxioms n
     let fmt ← liftTermElabM do Meta.ppExpr ci.type
+    let hypotheses ← liftTermElabM do
+      Meta.forallTelescopeReducing ci.type fun xs _ => do
+        let mut out : Array Json := #[]
+        for x in xs do
+          let localDecl ← x.fvarId!.getDecl
+          if ← Meta.isProp localDecl.type then
+            let ty ← Meta.ppExpr localDecl.type
+            out := out.push (Json.mkObj [("name", toJson localDecl.userName.toString), ("type", toJson ty.pretty)])
+        return out
     let row := Json.mkObj [("name", toJson n.toString), ("statement", toJson fmt.pretty),
-      ("axioms", toJson (dependencies.map Name.toString))]
+      ("axioms", toJson (dependencies.map Name.toString)), ("hypotheses", toJson hypotheses)]
     IO.println s!"PAPERLANE_THEOREM_ROW {{row.compress}}"
   IO.println "PAPERLANE_THEOREM_DONE"
 """
@@ -313,6 +334,14 @@ def check_axioms(proj, log, preferred=()):
     return thms, axs, ""
 
 
+def clean_hypotheses(rows):
+    if not isinstance(rows, list):
+        return None
+    return [{"name": h["name"][:300], "type": h["type"][:MAX_STATEMENT]}
+            for h in rows[:MAX_HYPOTHESES] if isinstance(h, dict) and isinstance(h.get("name"), str)
+            and isinstance(h.get("type"), str)]
+
+
 def clean_theorem_report(report):
     """Bound theorem evidence from an untrusted runner; null means it was not collected."""
     if not isinstance(report, dict) or not isinstance(report.get("rows"), list):
@@ -336,7 +365,9 @@ def clean_theorem_report(report):
         rows.append({"name": name, "statement": statement[:MAX_STATEMENT],
                      "statement_truncated": len(statement) > MAX_STATEMENT or row.get("statement_truncated") is True,
                      "axioms": axioms[:MAX_THEOREM_AXIOMS],
-                     "axioms_truncated": len(axioms) > MAX_THEOREM_AXIOMS or row.get("axioms_truncated") is True})
+                     "axioms_truncated": len(axioms) > MAX_THEOREM_AXIOMS or row.get("axioms_truncated") is True,
+                     "hypotheses": clean_hypotheses(row.get("hypotheses")),
+                     "hypotheses_truncated": row.get("hypotheses_truncated") is True or (isinstance(row.get("hypotheses"), list) and len(row["hypotheses"]) > MAX_HYPOTHESES)})
     if total < len(rows):
         return None
     return {"total": total, "selection": "author-prioritised" if report.get("selection") == "author-prioritised" else "alphabetical", "rows": rows,
@@ -442,6 +473,66 @@ def paper_mapping(r, source, pid, version):
                         "results": [{**row, "declaration_found": row["declaration"] in found if report else None}
                                     for row in m["results"]]})
     return matches
+
+
+INPUT_STATUSES = {"assumed", "proved", "retired", "derived", "unknown"}
+MAX_EXTERNAL_INPUTS = 100
+
+
+def input_status(status):
+    if status in INPUT_STATUSES:
+        return status
+    if status.startswith("retired_"):
+        return "retired"
+    if status == "proved_in_project_not_an_external_assumption":
+        return "proved"
+    if status == "derived_from_recorded_inputs":
+        return "derived"
+    if (status.startswith(("consumed_explicit_", "precise_unproved_", "explicit_independent_"))
+            or status in {"conditional_transfer_hypothesis", "independent_single_stage_interfaces_implemented"}):
+        return "assumed"
+    return "unknown"
+
+
+def clean_external_inputs(rows):
+    """Only author-reported input statuses, distinct from Lean's observed axioms."""
+    if not isinstance(rows, list):
+        return None
+    result = []
+    for row in rows[:MAX_EXTERNAL_INPUTS]:
+        if not isinstance(row, dict):
+            continue
+        label = manifest_text(row.get("label") or row.get("id"), 200)
+        raw = manifest_text(row.get("author_status") or row.get("status"), 200)
+        if not label or not raw:
+            continue
+        path = row.get("catalogue")
+        if not isinstance(path, str) or not PATH_RE.fullmatch(path) or ".." in path.split("/"):
+            path = None
+        result.append({"label": label, "status": input_status(raw), "author_status": raw,
+                       "catalogue": path, "declaration": manifest_text(row.get("declaration"), 300),
+                       "reference": manifest_text(row.get("reference"), 500), "note": manifest_text(row.get("note"), 1000)})
+    return result
+
+
+def external_inputs(src, manifest_data, paths):
+    """Prefer the opt-in manifest; also support structured EXTERNAL_INPUTS.json catalogues."""
+    if "external_inputs" in manifest_data:
+        return clean_external_inputs(manifest_data["external_inputs"])
+    rows = []
+    for name in paths:
+        if name.rsplit("/", 1)[-1].lower() not in {"external_inputs.json", "external-inputs.json"}:
+            continue
+        path = src / name
+        try:
+            if path.is_symlink() or path.stat().st_size > MAX_MANIFEST_BYTES:
+                continue
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(data, list):
+            rows.extend({**row, "catalogue": name} for row in data[:MAX_EXTERNAL_INPUTS] if isinstance(row, dict))
+    return clean_external_inputs(rows) if rows else None
 
 
 def declarations_from(log):
@@ -568,13 +659,13 @@ def plan_long(days, results, when=None, force=()):
     return jobs[:MAX_PER_RUN]
 
 
-def assumption_files(src):
-    """Paths, relative to the repository, of files that list a project's assumed inputs."""
+def assumption_files(src, pattern=ASSUMPTION_RE):
+    """Paths, relative to the repository, of author-supplied input or axiom documentation."""
     found = []
     for root, dirs, files in os.walk(src):
         dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d not in ("build", "node_modules") and d.lower() not in OLD_DIRS)
         for name in sorted(files):
-            if ASSUMPTION_RE.match(name):
+            if pattern.fullmatch(name):
                 found.append(os.path.relpath(os.path.join(root, name), src).replace(os.sep, "/"))
     found.sort(key=lambda f: (f.count("/"), f))
     return found[:MAX_ASSUMPTION_FILES]
@@ -649,10 +740,12 @@ def run(repo, path, out, build_minutes=60, url=None):
         return finish("error", "the repository could not be cloned")
     result["commit"] = subprocess.run(["git", "rev-parse", "HEAD"], cwd=src, capture_output=True, text=True).stdout.strip()
     result["assumptions"] = assumption_files(src)
+    result["axiom_files"] = assumption_files(src, AXIOM_FILE_RE)
     result["reports"] = report_paths(src)
     proj = src / path if path else src
     manifest_data = read_manifest(src, proj)
     result["paper_mappings"] = clean_mappings(manifest_data.get("papers"))
+    result["external_inputs"] = external_inputs(src, manifest_data, result["assumptions"])
     tc = proj / "lean-toolchain"
     if not tc.is_file():
         return finish("error", f"no lean-toolchain in {path or 'the root'}")
@@ -705,6 +798,8 @@ def clean(r):
         "detail": re.sub(r"[^\w .,:'()-]", "", str(r.get("detail") or ""))[:200],
         "minutes": max(0, min(int(r.get("minutes") or FIRST_MINUTES), 360)),
         "assumptions": [a for a in (r.get("assumptions") or []) if isinstance(a, str) and a and PATH_RE.match(a) and ".." not in a][:MAX_ASSUMPTION_FILES],
+        "axiom_files": [a for a in (r.get("axiom_files") or []) if isinstance(a, str) and a and PATH_RE.match(a) and ".." not in a][:MAX_ASSUMPTION_FILES],
+        "external_inputs": clean_external_inputs(r.get("external_inputs")),
         "reports": [a for a in (r.get("reports") or []) if isinstance(a, str) and a and PATH_RE.match(a) and ".." not in a][:MAX_REPORTS],
         "reason": r["reason"] if r.get("reason") in REASONS and r["status"] == "fails" else None,
         "lean_errors": max(0, min(int(r.get("lean_errors") or 0), 100000)) if r["status"] == "fails" else 0,
