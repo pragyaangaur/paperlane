@@ -12,7 +12,6 @@ import re
 import subprocess
 import tempfile
 import urllib.parse
-import urllib.request
 from datetime import timedelta
 from pathlib import Path
 
@@ -360,11 +359,18 @@ def finish_web(request, result):
     if not endpoint.startswith("https://") or not secret:
         raise ValueError("One-off request service is not configured")
     payload = {"id": request["ticket"], "claim": request["claim"], "result": result}
-    message = urllib.request.Request(endpoint + "/api/worker/finish", json.dumps(payload).encode(),
-                                     headers={"Content-Type": "application/json", "Authorization": f"Bearer {secret}"}, method="POST")
-    with urllib.request.urlopen(message, timeout=30) as response:
-        if not json.load(response).get("ok"):
-            raise ValueError("Could not return the one-off check result")
+    # The hosted service accepts normal HTTPS clients. Use curl as in the
+    # queue poller; keep the authorization header off the process arguments.
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".json") as body:
+        json.dump(payload, body, ensure_ascii=False)
+        body.flush()
+        config = 'header = "Authorization: Bearer ' + secret + '"\nheader = "Content-Type: application/json"\n'
+        reply = subprocess.run(["curl", "--fail-with-body", "--silent", "--show-error", "--max-time", "30",
+                                "--config", "-", "--data-binary", "@" + body.name, endpoint + "/api/worker/finish"],
+                               input=config, capture_output=True, text=True, timeout=40)
+    if reply.returncode or not json.loads(reply.stdout).get("ok"):
+        raise ValueError(f"Could not return the one-off check result (curl exit {reply.returncode})")
+
 
 
 def main():
