@@ -203,6 +203,20 @@ class LeanCheckTest(unittest.TestCase):
         self.assertIn("sorryAx", render.theorem_report_html(result))
         self.assertIsNone(leancheck.parse_theorem_report("no report"))
 
+    def test_author_mapping(self):
+        mapping = [{"source": "arxiv", "id": "2610.00001", "version": 1,
+                    "results": [{"label": "Theorem 1", "declaration": "Demo.main"},
+                                {"label": "Lemma 2", "declaration": "Demo.missing"}]}]
+        report = {"total": 1, "selection": "author-prioritised", "complete": True,
+                  "rows": [{"name": "Demo.main", "statement": "True", "axioms": []}]}
+        r = leancheck.clean(dict(build_result("builds"), paper_mappings=mapping, theorem_report=report))
+        m, = leancheck.paper_mapping(r, "arxiv", "2610.00001", 2)
+        self.assertFalse(m["current_version"])
+        self.assertEqual([row["declaration_found"] for row in m["results"]], [True, False])
+        self.assertEqual(leancheck.paper_mapping(r, "hexagon", "2610.00001", 1), [])
+        self.assertIn('"Demo.main"', leancheck.axiom_script(["Demo"], leancheck.mapped_declarations(r["paper_mappings"])))
+        self.assertEqual(leancheck.clean_mappings([{"source": "arxiv", "id": "../evil", "version": 1, "results": []}]), [])
+
     def test_mathlib_rev(self):
         with tempfile.TemporaryDirectory() as tmp:
             m = Path(tmp) / "lake-manifest.json"

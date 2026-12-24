@@ -942,12 +942,37 @@ def theorem_report_html(r):
         if theorem.get("axioms_truncated"):
             deps += " (list truncated)"
         statement = esc(theorem["statement"]) + (" …" if theorem.get("statement_truncated") else "")
-        rows.append(f'<details><summary class="mono">{esc(theorem["name"])}</summary>'
+        rows.append(f'<details id="theorem-{esc(theorem["name"])}"><summary class="mono">{esc(theorem["name"])}</summary>'
                     f'<pre class="mono">{statement}</pre><p>Axiom dependencies: {deps}</p></details>')
     return (f'<h2>Theorem details</h2><p>Showing {len(rows)} of {report["total"]} source-authored theorems '
-            'in alphabetical order. These Lean statements and their individual axiom dependencies were read '
+            + ('with author-mapped declarations first. ' if report.get("selection") == "author-prioritised" else 'in alphabetical order. ')
+            + 'These Lean statements and their individual axiom dependencies were read '
             'from the compiled environment, including any dependency on <code>sorryAx</code>.</p>'
             + "".join(rows))
+
+
+def mapping_html(r, papers):
+    sections = []
+    for p, _ in papers:
+        source = p.get("source", "arxiv")
+        for m in leancheck.paper_mapping(r, source, p["id"], p.get("version")):
+            rows = []
+            for result in m["results"]:
+                name = esc(result["declaration"])
+                found = result["declaration_found"]
+                if found:
+                    name = f'<a href="#theorem-{esc(urllib.parse.quote(result["declaration"], safe=""))}">{name}</a>'
+                status = "declaration found" if found else ("declaration not observed" if found is False else "not checked yet")
+                note = f' — {esc(result["note"])}' if result.get("note") else ""
+                rows.append(f'<li>{esc(result["label"])} · <code>{name}</code> · {status}{note}</li>')
+            version = "current listed paper version" if m["current_version"] else "different paper version"
+            sections.append(f'<h3>{tex_text(p["title"])} ({esc(source)}:{esc(p["id"])}v{m["version"]})</h3>'
+                            f'<p>{version}</p><ul>{"".join(rows)}</ul>')
+    if not sections:
+        return f'<h2>Paper correspondence</h2><p>No author-supplied result mapping has been recorded. Authors can <a href="{REPO}/blob/main/docs/lean-records.md">add <code>paperlane.json</code></a> to their project.</p>'
+    return ('<h2>Paper correspondence</h2><p>The following mapping is supplied by the authors. '
+            'Paperlane checks whether the named declarations were observed in the compiled environment. '
+            'The mathematical correspondence itself is an author claim.</p>' + "".join(sections))
 
 
 def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
@@ -1011,6 +1036,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
   <dl class="facts">{facts}</dl>
   {note}
   {assumed}
+  {mapping_html(r, papers)}
   {theorem_report_html(r)}
   {history_html(hist, repo, prefix)}
   <h2>Papers that link it</h2>
@@ -1083,6 +1109,7 @@ def lean_by_arxiv(results, days, base, built, licences=None, history=None):
                                     "license": ({k: lic.get(k) for k in ("spdx", "name", "url", "checked_at")} if lic else None),
                                     **{k: r.get(k) for k in LEAN_FIELDS},
                                     "record_url": f"{base}/{leancheck.evidence_record(repo, r)[0]}",
+                                    "paper_mapping": leancheck.paper_mapping(r, p.get("source", "arxiv"), p["id"], p.get("version")),
                                     "history": [{**{k: v for k, v in h.items() if k != "evidence"},
                                                  "record_url": f"{base}/{leancheck.history_evidence(repo, h)[0]}"}
                                                 for h in (history or {}).get(repo, [])]}

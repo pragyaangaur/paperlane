@@ -141,7 +141,7 @@ def project_modules(proj):
     return sorted(mods)[:MAX_MODULES]
 
 
-def axiom_script(modules):
+def axiom_script(modules, preferred=()):
     """A Lean file that imports the project and prints every axiom its theorems rest on.
 
     It walks the constants used by each theorem declared in the project's own modules, with
@@ -149,6 +149,8 @@ def axiom_script(modules):
     """
     imports = "\n".join(f"import {m}" for m in modules)
     mods = ", ".join(f"`{m}" for m in modules)
+    names = ", ".join(json.dumps(n, ensure_ascii=False) for n in preferred)
+    selection = "author-prioritised" if preferred else "alphabetical"
     return f"""import Lean
 {imports}
 open Lean Elab Command in
@@ -208,7 +210,10 @@ open Lean Elab Command in
   for a in axs.toList do
     IO.println s!"PAPERLANE_AXIOM {{a}}"
   -- The project-wide summary is complete above. Report each selected theorem separately.
-  let ordered := authored.qsort (fun a b => a.toString < b.toString)
+  let sorted := authored.qsort (fun a b => a.toString < b.toString)
+  let preferred : Array String := #[{names}]
+  let ordered := sorted.filter (fun n => preferred.contains n.toString) ++ sorted.filter (fun n => !preferred.contains n.toString)
+  IO.println "PAPERLANE_THEOREM_SELECTION {selection}"
   IO.println s!"PAPERLANE_THEOREM_TOTAL {{ordered.size}}"
   for n in ordered.extract 0 {MAX_THEOREM_ROWS} do
     let some ci := env.find? n | continue
@@ -285,7 +290,7 @@ def mathlib_rev(manifest):
     return None
 
 
-def check_axioms(proj, log):
+def check_axioms(proj, log, preferred=()):
     """Runs the axiom script inside the built project. Returns (theorems, axioms, note)."""
     # A Palomar challenge restates the solution's theorems under the same names, so importing
     # both would clash. Statements-only files are sorry by design, so they are left out of the check.
@@ -294,7 +299,7 @@ def check_axioms(proj, log):
     if not mods:
         return None, None, "no compiled modules were found"
     script = proj / ".paperlane_axioms.lean"
-    script.write_text(axiom_script(mods))
+    script.write_text(axiom_script(mods, preferred))
     out = Path(log).parent / "axioms.log"
     code = sh(["lake", "env", "lean", script.name], cwd=proj, timeout=AXIOM_MINUTES * 60, log=out)
     text = out.read_text(errors="replace")
@@ -334,7 +339,7 @@ def clean_theorem_report(report):
                      "axioms_truncated": len(axioms) > MAX_THEOREM_AXIOMS or row.get("axioms_truncated") is True})
     if total < len(rows):
         return None
-    return {"total": total, "selection": "alphabetical", "rows": rows,
+    return {"total": total, "selection": "author-prioritised" if report.get("selection") == "author-prioritised" else "alphabetical", "rows": rows,
             "complete": report.get("complete") is True and len(rows) == total}
 
 
@@ -351,12 +356,92 @@ def parse_theorem_report(text):
             except ValueError:
                 continue
     return clean_theorem_report({"total": int(m.group(1)), "rows": rows,
+                                 "selection": "author-prioritised" if "PAPERLANE_THEOREM_SELECTION author-prioritised" in text else "alphabetical",
                                  "complete": "PAPERLANE_THEOREM_DONE" in text})
 
 
 def theorem_report_from(log):
     path = Path(log).parent / "axioms.log"
     return parse_theorem_report(path.read_text(errors="replace")) if path.is_file() else None
+
+
+MANIFEST_NAME = "paperlane.json"
+MAX_MANIFEST_BYTES = 128 * 1024
+PAPER_ID_RE = re.compile(r"(?:[0-9]{4}\.[0-9]{4,5}|[a-zA-Z.-]+/[0-9]{7})")
+HEXAGON_ID_RE = re.compile(r"[0-9]{4}\.[0-9]{5}")
+
+
+def manifest_text(value, limit):
+    return value if isinstance(value, str) and 0 < len(value) <= limit and value.isprintable() else None
+
+
+def clean_mappings(papers):
+    """Validate author-supplied correspondence without inferring mathematical equivalence."""
+    if not isinstance(papers, list):
+        return None
+    mappings, seen = [], set()
+    remaining = MAX_THEOREM_ROWS
+    for paper in papers[:MAX_THEOREM_ROWS]:
+        if not isinstance(paper, dict) or not isinstance(paper.get("results"), list):
+            continue
+        source, pid, version = (paper.get(k) for k in ("source", "id", "version"))
+        if not isinstance(pid, str) or not ((source == "arxiv" and PAPER_ID_RE.fullmatch(pid)) or
+                                           (source == "hexagon" and HEXAGON_ID_RE.fullmatch(pid))):
+            continue
+        if not isinstance(version, int) or isinstance(version, bool) or not 1 <= version <= 10000:
+            continue
+        key = (source, pid, version)
+        if key in seen:
+            continue
+        seen.add(key)
+        results = []
+        for result in paper["results"][:remaining]:
+            if not isinstance(result, dict):
+                continue
+            label = manifest_text(result.get("label"), 200)
+            declaration = manifest_text(result.get("declaration"), 300)
+            if not label or not declaration:
+                continue
+            results.append({"label": label, "declaration": declaration,
+                            "note": manifest_text(result.get("note"), 1000)})
+        remaining -= len(results)
+        mappings.append({"source": source, "id": pid, "version": version, "results": results})
+        if remaining == 0:
+            break
+    return mappings
+
+
+def read_manifest(src, proj):
+    """Read a bounded opt-in manifest from the project root, then repository root."""
+    for folder in dict.fromkeys((proj, src)):
+        path = folder / MANIFEST_NAME
+        try:
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_MANIFEST_BYTES:
+                continue
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(data, dict) and data.get("schema") == 1:
+            return data
+    return {}
+
+
+def mapped_declarations(mappings):
+    return list(dict.fromkeys(result["declaration"] for paper in mappings or [] for result in paper["results"]))
+
+
+def paper_mapping(r, source, pid, version):
+    """Author mappings with a separate, machine-observed declaration lookup status."""
+    report = r.get("theorem_report") or {}
+    found = {row["name"]: row for row in report.get("rows", [])}
+    matches = []
+    for m in r.get("paper_mappings") or []:
+        if (m["source"], m["id"]) != (source, pid):
+            continue
+        matches.append({**m, "current_version": m["version"] == version,
+                        "results": [{**row, "declaration_found": row["declaration"] in found if report else None}
+                                    for row in m["results"]]})
+    return matches
 
 
 def declarations_from(log):
@@ -566,6 +651,8 @@ def run(repo, path, out, build_minutes=60, url=None):
     result["assumptions"] = assumption_files(src)
     result["reports"] = report_paths(src)
     proj = src / path if path else src
+    manifest_data = read_manifest(src, proj)
+    result["paper_mappings"] = clean_mappings(manifest_data.get("papers"))
     tc = proj / "lean-toolchain"
     if not tc.is_file():
         return finish("error", f"no lean-toolchain in {path or 'the root'}")
@@ -596,7 +683,7 @@ def run(repo, path, out, build_minutes=60, url=None):
     if code != 0:
         result["reason"], result["lean_errors"] = failure_reason(text)
         return finish("fails", f"lake build exited with code {code}")
-    result["theorems"], result["axioms"], result["axiom_note"] = check_axioms(proj, log)
+    result["theorems"], result["axioms"], result["axiom_note"] = check_axioms(proj, log, mapped_declarations(result["paper_mappings"]))
     result["declarations"] = declarations_from(log)
     result["theorem_report"] = theorem_report_from(log)
     return finish("sorry" if result["sorries"] else "builds")
@@ -628,6 +715,7 @@ def clean(r):
         "axiom_note": re.sub(r"[^\w .,:'()-]", "", str(r.get("axiom_note") or ""))[:200],
         "declarations": clean_declarations(r.get("declarations")),
         "theorem_report": clean_theorem_report(r.get("theorem_report")),
+        "paper_mappings": clean_mappings(r.get("paper_mappings")),
         "lean_files": bounded(r.get("lean_files"), 10**6),
         "lean_lines": bounded(r.get("lean_lines"), 10**8),
         "build_seconds": bounded(r.get("build_seconds"), 100000),
