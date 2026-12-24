@@ -33,13 +33,18 @@ jobs:
       - name: Install PDF text reader
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Discover Lean projects
+        id: discover
+        timeout-minutes: 35
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ARXIV_ID: ${{ inputs.arxiv_id }}
           HEXAGON_ID: ${{ inputs.hexagon_id }}
         run: python -m paperlane discover --limit 20 ${ARXIV_ID:+--arxiv-id "$ARXIV_ID"} ${HEXAGON_ID:+--hexagon-id "$HEXAGON_ID"}
       - name: Persist discovered paper links and scan cursors
+        if: always()
         run: |
+          if [ ! -f data/discovery.json ]; then exit 0; fi
           git add data/discovery.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
@@ -48,3 +53,7 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      - name: Note an interrupted scan
+        if: steps.discover.outcome == 'failure'
+        run: echo "::warning title=Discovery interrupted::Saved progress will resume on the next scan."

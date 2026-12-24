@@ -487,6 +487,15 @@ def choose_candidates(pending, linked, limit):
     chosen.extend(linked[:max(0, limit - len(chosen))])
     return chosen
 
+
+def save(store, path):
+    """Checkpoint the candidate inventory and cursors atomically between scan phases."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(store, ensure_ascii=False, indent=1) + "\n")
+    temporary.replace(path)
+
 def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id=(), hexagon_id=(), scan=True):
     """Persist resumable metadata scans and rotate through candidates within a run budget."""
     if not 0 <= limit <= 100:
@@ -513,6 +522,7 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
         add_candidate(store, {**p, "signals": sig}, requested=True)
         targeted.add(key(p))
         store["papers"][key(p)]["detail_checked_at"] = leancheck.iso(when)
+    save(store, path)
     if scan and not targeted:
         # Recent discoveries across all arXiv subjects, plus a resumable historical sweep.
         try:
@@ -543,6 +553,7 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
                 time.sleep(arxiv.API_PAUSE)
         except (OSError, ValueError, KeyError) as exc:
             print(f"arXiv discovery scan will retry: {exc}")
+        save(store, path)
         # Walk Hexagon's historical pages without relying on the rolling recent feed.
         state = store.setdefault("hexagon_scan", {"cursor": None, "complete": False})
         if not state["complete"]:
@@ -569,13 +580,17 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
                     time.sleep(.5)
             except (OSError, ValueError, KeyError) as exc:
                 print(f"Hexagon discovery scan will retry: {exc}")
+        save(store, path)
     # Case-insensitive de-duplication against the existing build records.
     canonical = {repo.lower(): repo for repo in results}
     cache = {}
     if scan and not targeted:
         scan_hexagon_details(store, when)
+        save(store, path)
         reverse_github_scan(store, canonical, cache, token, when, recent=True)
+        save(store, path)
         reverse_github_scan(store, canonical, cache, token, when)
+        save(store, path)
     link_crosslisted(store)
     pending, linked = [], []
     for ident, entry in store["papers"].items():
@@ -592,16 +607,16 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
             elif not entry.get("source_scanned"):
                 linked.append((ident, entry))
     chosen = choose_candidates(pending, linked, limit)
-    for ident, entry in chosen:
+    for n, (ident, entry) in enumerate(chosen, 1):
         try:
             print(f"Discovering {ident}", flush=True)
             discover_one(entry, cache, canonical, token)
         except (OSError, ValueError, KeyError) as exc:
             print(f"  discovery will retry for {ident}: {exc}")
+        if n % 5 == 0:
+            save(store, path)
         time.sleep(arxiv.API_PAUSE)
     link_crosslisted(store)
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(store, ensure_ascii=False, indent=1) + "\n")
+    save(store, path)
     print(f"Discovery catalogue: {len(store['papers'])} candidates, {sum(bool(e['paper'].get('signals', {}).get('lean_repo')) for e in store['papers'].values())} with a Lean repository")
     return store
