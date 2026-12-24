@@ -2,7 +2,7 @@
 
 Paperlane publishes the current build result for each repository and an immutable, content-addressed JSON record for each observation. The result page links to that record. The path contains the repository, the built commit and a SHA-256 digest of the JSON. Historical summaries that predate the full records are marked `historical-summary`; absent fields are unknown. Results with no available commit use an `unavailable` path segment.
 
-The theorem report reads up to 50 source-authored theorem types and their transitive axiom dependencies from Lean's compiled environment. It includes `sorryAx` and all standard axioms actually used. Author-mapped declarations and named Comparator challenge results take priority; the remaining selection is alphabetical. A report can be partial; its `total` and `complete` fields describe the coverage.
+The theorem report reads up to 50 source-authored theorem types and their transitive axiom dependencies from Lean's compiled environment. When the declared type is a reducible proposition alias, the report also gives its unfolded type. It includes `sorryAx` and all standard axioms actually used. Author-mapped declarations and named Comparator challenge results take priority; the remaining selection is alphabetical. A report can be partial; its `total` and `complete` fields describe the coverage.
 
 ## Author-supplied mappings
 

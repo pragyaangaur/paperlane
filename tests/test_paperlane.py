@@ -202,6 +202,13 @@ class LeanCheckTest(unittest.TestCase):
         self.assertEqual(result["theorem_report"], report)
         self.assertIn("sorryAx", render.theorem_report_html(result))
         self.assertIsNone(leancheck.parse_theorem_report("no report"))
+        alias = leancheck.clean_theorem_report({"total": 1, "complete": True, "rows": [
+            {"name": "Demo.main", "statement": "Demo.Statement", "expanded_statement": "∀ (P : Prop), P → P", "axioms": []}]})
+        self.assertEqual(alias["rows"][0]["expanded_statement"], "∀ (P : Prop), P → P")
+        self.assertTrue(alias["expanded_types_collected"])
+        self.assertFalse(report["expanded_types_collected"])
+        self.assertEqual(leancheck.clean_theorem_report(alias), alias)
+        self.assertIn("Unfolded theorem type", render.theorem_report_html({"theorem_report": alias}))
 
     def test_author_mapping(self):
         mapping = [{"source": "arxiv", "id": "2610.00001", "version": 1,

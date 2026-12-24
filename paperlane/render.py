@@ -945,14 +945,18 @@ def theorem_report_html(r):
         if theorem.get("axioms_truncated"):
             deps += " (list truncated)"
         statement = esc(theorem["statement"]) + (" …" if theorem.get("statement_truncated") else "")
+        expanded_html = ""
+        if theorem.get("expanded_statement"):
+            expanded = esc(theorem["expanded_statement"]) + (" …" if theorem.get("expanded_statement_truncated") else "")
+            expanded_html = f'<p>Unfolded theorem type:</p><pre class="mono">{expanded}</pre>'
         hypothesis_html = ""
         if theorem.get("hypotheses") is not None:
-            binders = [f'<li><code>{esc(h["name"])} : {esc(h["type"])}</code>{" …" if h.get("type_truncated") else ""}</li>' for h in theorem["hypotheses"]]
+            binders = [f'<li><code>{esc("_" if "._@._internal._hyg." in h["name"] else h["name"])} : {esc(h["type"])}</code>{" …" if h.get("type_truncated") else ""}</li>' for h in theorem["hypotheses"]]
             hypothesis_html = '<p>Propositional hypotheses in the theorem type:</p>' + (f'<ul>{"".join(binders)}</ul>' if binders else '<p>None</p>')
             if theorem.get("hypotheses_truncated"):
                 hypothesis_html += '<p>Hypothesis list truncated.</p>'
         rows.append(f'<details id="theorem-{esc(theorem["name"])}"><summary class="mono">{esc(theorem["name"])}</summary>'
-                    f'<pre class="mono">{statement}</pre><p>Axiom dependencies: {deps}</p>{hypothesis_html}</details>')
+                    f'<pre class="mono">{statement}</pre>{expanded_html}<p>Axiom dependencies: {deps}</p>{hypothesis_html}</details>')
     return (f'<h2>Theorem details</h2><p>Showing {len(rows)} of {report["total"]} source-authored theorems '
             + ('with author-mapped declarations first. ' if report.get("selection") == "author-prioritised" else 'in alphabetical order. ')
             + 'These Lean statements and their individual axiom dependencies were read '

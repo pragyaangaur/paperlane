@@ -235,7 +235,11 @@ open Lean Elab Command in
   for n in ordered.extract 0 {MAX_THEOREM_ROWS} do
     let some ci := env.find? n | continue
     let dependencies ← collectAxioms n
-    let fmt ← liftTermElabM do Meta.ppExpr ci.type
+    let (statement, expanded) ← liftTermElabM do
+      let fmt ← Meta.ppExpr ci.type
+      let head ← Meta.whnf ci.type
+      let unfolded ← Meta.ppExpr head
+      pure (fmt.pretty, unfolded.pretty)
     let hypotheses ← liftTermElabM do
       Meta.forallTelescopeReducing ci.type fun xs _ => do
         let mut out : Array Json := #[]
@@ -245,8 +249,8 @@ open Lean Elab Command in
             let ty ← Meta.ppExpr localDecl.type
             out := out.push (Json.mkObj [("name", toJson localDecl.userName.toString), ("type", toJson ty.pretty)])
         return out
-    let row := Json.mkObj [("name", toJson n.toString), ("statement", toJson fmt.pretty),
-      ("axioms", toJson (dependencies.map Name.toString)), ("hypotheses", toJson hypotheses)]
+    let row := Json.mkObj [("name", toJson n.toString), ("statement", toJson statement),
+      ("expanded_statement", toJson expanded), ("axioms", toJson (dependencies.map Name.toString)), ("hypotheses", toJson hypotheses)]
     IO.println s!"PAPERLANE_THEOREM_ROW {{row.compress}}"
   IO.println "PAPERLANE_THEOREM_DONE"
 """
@@ -379,7 +383,12 @@ def clean_theorem_report(report):
             continue
         seen.add(name)
         axioms = sorted(set(axioms))
+        expanded = row.get("expanded_statement")
+        if not valid_evidence_text(expanded) or not expanded or (expanded == statement and not row.get("expanded_statement_truncated")):
+            expanded = None
         rows.append({"name": name, "statement": statement[:MAX_STATEMENT],
+                     "expanded_statement": expanded[:MAX_STATEMENT] if expanded else None,
+                     "expanded_statement_truncated": bool(expanded and (len(expanded) > MAX_STATEMENT or row.get("expanded_statement_truncated") is True)),
                      "statement_truncated": len(statement) > MAX_STATEMENT or row.get("statement_truncated") is True,
                      "axioms": axioms[:MAX_THEOREM_AXIOMS],
                      "axioms_truncated": len(axioms) > MAX_THEOREM_AXIOMS or row.get("axioms_truncated") is True,
@@ -387,7 +396,11 @@ def clean_theorem_report(report):
                      "hypotheses_truncated": row.get("hypotheses_truncated") is True or (isinstance(row.get("hypotheses"), list) and len(row["hypotheses"]) > MAX_HYPOTHESES)})
     if total < len(rows):
         return None
+    expanded_collected = report.get("expanded_types_collected")
+    if not isinstance(expanded_collected, bool):
+        expanded_collected = bool(report["rows"]) and all(isinstance(row, dict) and "expanded_statement" in row for row in report["rows"])
     return {"total": total, "selection": "author-prioritised" if report.get("selection") == "author-prioritised" else "alphabetical", "rows": rows,
+            "expanded_types_collected": expanded_collected,
             "complete": report.get("complete") is True and len(rows) == total}
 
 
@@ -747,7 +760,8 @@ def plan_hexagon(days, results, skip=(), force=(), limit=HEXAGON_PER_RUN):
 def plan_evidence(results, skip=(), limit=EVIDENCE_PER_RUN):
     """Gradually enrich old successful builds that predate the new report format."""
     old = [r for repo, r in results.items() if repo not in skip and r["status"] in ("builds", "sorry")
-           and ("theorem_report" not in r or "external_inputs" not in r)]
+           and ("theorem_report" not in r or "external_inputs" not in r
+                or ((r.get("theorem_report") or {}).get("rows") and not r["theorem_report"].get("expanded_types_collected")))]
     old.sort(key=lambda r: (not bool(current_assumptions(r.get("assumptions") or []) or current_axiom_files(r)),
                             r.get("checked_at") or "", r["repo"]))
     return [{"repo": r["repo"], "path": r.get("path") or ""} for r in old[:max(0, limit)]]
