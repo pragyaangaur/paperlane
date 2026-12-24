@@ -757,7 +757,7 @@ def home_html(cards, base, built):
     recent = ''.join(row["html"] for row in checked[:3])
     body = f"""<div class="wrap check-home"><section class="paper-hero">
 <h1>Mathematics,<br><em>put to the test.</em></h1>
-<p class="hero-desc">We look for Lean code in new maths papers on arXiv and Hexagon and check that it runs.</p>
+<p class="hero-desc">We look for Lean code in maths papers on arXiv and Hexagon and check that it runs.</p>
 {check_form()}
 <p class="form-hint">Free to use. Confirm new checks on GitHub.</p>
 <p class="daily-note mono"><span class="live-dot"></span> Checking papers every day <span>·</span> <a href="checks.html">{len(checked):,} papers checked</a></p></section>
