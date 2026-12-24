@@ -1648,7 +1648,7 @@ def catalogue_html(entries, results, base, built, cards=None):
 def catalogue_paper_html(p, day, results, base, built):
     source = "Hexagon" if p["source"] == "hexagon" else "arXiv"
     abstract = f'<h2>Abstract</h2><p class="abstract">{tex_text(p["abstract"])}</p>' if p.get("abstract") else ""
-    body = f"""<div class="wrap prose lean-page"><header class="issue-head"><p class="kicker mono"><a href="../index.html">papers</a> · {source}:{esc(p['id'])}v{p.get('version', 1)}</p><h1>{tex_text(p['title'])}</h1><p class="authors">{esc(authors_text(p.get('authors', []), 12))}</p><p class="mono"><a href="{esc(p['links']['abs'])}">Open on {source} ↗</a> · <a href="{esc(p['links']['pdf'])}">PDF</a> · <a href="{catalogue_slug(p)}.md">Markdown</a></p></header><h2>Lean projects</h2>{catalogue_links(p, results, '../')}{single_mapping_html(p)}{abstract}<p class="mono faint">Paperlane checks compilation at the reported commit. <a href="../about.html">How the checks work</a>.</p></div>"""
+    body = f"""<div class="wrap prose lean-page"><header class="issue-head"><p class="kicker mono"><a href="../index.html">papers</a> · {source}:{esc(p['id'])}v{p.get('version', 1)}</p><h1>{tex_text(p['title'])}</h1><p class="authors">{esc(authors_text(p.get('authors', []), 12))}</p><p class="mono"><a href="{esc(p['links']['abs'])}">Open on {source} ↗</a> · <a href="{esc(p['links']['pdf'])}">PDF</a> · <a href="{catalogue_slug(p)}.md">Markdown</a> · <button type="button" class="link mono" data-share="paper">share</button></p></header><h2>Lean projects</h2>{catalogue_links(p, results, '../')}{single_mapping_html(p)}{abstract}<p class="mono faint">Paperlane checks compilation at the reported commit. <a href="../about.html">How the checks work</a>.</p></div>"""
     return page(f"{p['title']} · Paperlane", body, "../", built, f"Lean build evidence for {p['title']}", base, "single", "", f"p/{catalogue_slug(p)}.html")
 
 
@@ -1708,7 +1708,9 @@ def artifact_site(out, source_builds, base, built):
             facts.append(("axioms", axioms_html(result)))
         summary = "".join(f'<div><dt class="mono">{k}</dt><dd>{v}</dd></div>' for k, v in facts)
         history_links = "".join(f'<li>{esc(r["checked_at"])} · {esc(leancheck.label(r))} · <a href="{r["record_url"]}">record</a></li>' for r in reversed(records))
-        body = f'<div class="wrap prose lean-page"><header class="issue-head"><p class="kicker mono">{label} source archive</p><h1>Lean build: <em>{esc(versioned_id)}</em></h1><p><img src="{slug}.svg" alt="{esc(badge.value(result))}"></p></header><dl class="facts">{summary}</dl>{theorem_count_html(result)}{theorem_report_html(result)}<h2>Check history</h2><ul>{history_links}</ul><p>The exact downloaded archive is identified by its SHA-256. Each check compiles the chosen Lake project on a clean runner.</p></div>'
+        badge_url = f"{base}/lean/artifacts/{source}/{slug}.svg"
+        markdown = f"[![Paperlane Lean: {badge.value(result)}]({badge_url})]({base}/{report})"
+        body = f'<div class="wrap prose lean-page"><header class="issue-head"><p class="kicker mono">{label} source archive</p><h1>Lean build: <em>{esc(versioned_id)}</em></h1><p><img src="{slug}.svg" alt="{esc(badge.value(result))}"> <button type="button" class="link mono" data-share="source-build">share this result</button></p></header><dl class="facts">{summary}</dl>{theorem_count_html(result)}{theorem_report_html(result)}<h2>Check history</h2><ul>{history_links}</ul><p>The exact downloaded archive is identified by its SHA-256. Each check compiles the chosen Lake project on a clean runner.</p><h2>Add the badge to your README</h2><div class="snippet"><div class="md-bar"><span class="mono">markdown</span><button type="button" class="link mono" data-copy-from="#source-snippet">copy</button></div><pre id="source-snippet">{esc(markdown)}</pre></div></div>'
         page_path.write_text(page(f"{label} source build {versioned_id} · Paperlane", body, prefix, built, base=base, kind="lean-repo", path=report))
         (page_path.parent / f"{slug}.svg").write_text(badge.svg(result))
         paths.append(report)
@@ -1740,7 +1742,13 @@ def append_artifact_feed(path, index):
     path.write_text(ET.tostring(root, encoding="unicode", xml_declaration=True) + "\n")
 
 def redirect_html(target):
-    return f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Paperlane Lean catalogue</title><meta http-equiv="refresh" content="0; url={esc(target)}"><a href="{esc(target)}">Open the Lean catalogue</a></html>'
+    """Keep old reader links usable through the new catalogue search."""
+    script = ('const target=new URL(' + json.dumps(target) + ',location.href);'
+              'const old=new URLSearchParams(location.search);'
+              'for(const key of ["q","source","status","sort"]){if(old.get(key))target.searchParams.set(key,old.get(key));}'
+              'if(!target.searchParams.has("q")){const query=old.get("id")||old.get("cat");if(query)target.searchParams.set("q",query);}'
+              'location.replace(target.href);')
+    return f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Paperlane Lean catalogue</title><script>{script}</script><noscript><meta http-equiv="refresh" content="0; url={esc(target)}"></noscript><a href="{esc(target)}">Open the Lean catalogue</a></html>'
 
 
 def build(days, out, base, built_dt=None, goatcounter=None, kit_form=None, lean=None, licences=None, history=None, hex_data=None, discovered=(), source_builds=None):
@@ -1785,7 +1793,7 @@ def build(days, out, base, built_dt=None, goatcounter=None, kit_form=None, lean=
     (out / "llms.txt").write_text(f"# Paperlane\n\nIndependent Lean build checks for arXiv and Hexagon papers. A passing build records compilation at a specific commit.\n\n- [All tracked papers]({base}/lean/catalogue.json)\n- [arXiv checks]({base}/lean/papers.json)\n- [Hexagon checks]({base}/lean/hexagon-papers.json)\n- [Source archive checks]({base}/lean/source-builds.json)\n- [Latest checks RSS]({base}/feed.xml)\n- [Method and submission]({base}/about.html)\n")
     for name in ("today", "archive", "mine", "ask", "email"):
         (out / f"{name}.html").write_text(redirect_html("index.html"))
-    (out / "paper.html").write_text(redirect_html("index.html").replace('<meta http-equiv="refresh" content="0; url=index.html">', '<script>location.replace("index.html?q=" + encodeURIComponent(new URLSearchParams(location.search).get("id") || ""))</script>'))
+    (out / "paper.html").write_text(redirect_html("index.html"))
     (out / "hexagon.html").write_text(redirect_html("index.html?source=hexagon"))
     (out / "404.html").write_text(page("Page not found · Paperlane", '<div class="wrap prose"><h1>Page not found</h1><p><a href="' + esc(base) + '/index.html">Search the Lean catalogue</a> or <a href="' + esc(base) + '/about.html#submit">submit a missing project</a>.</p></div>', base + "/", built, base=base, kind="missing", path="404.html"))
     urls = ["", "about.html", *paths, *(f"p/{slug}.html" for slug in sorted(kept))]
