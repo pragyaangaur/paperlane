@@ -16,6 +16,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -82,32 +83,45 @@ def github_json(path, token=None):
 
 
 def inspect_source(body):
-    """Read source in memory and detect ancillary Lean files without extracting them."""
+    """Read bounded tar/ZIP source metadata without extracting or executing it."""
+    expanded_limit = 40 * 1024 * 1024
     if body.startswith(b"\x1f\x8b"):
         with gzip.GzipFile(fileobj=io.BytesIO(body)) as stream:
-            body = stream.read(MAX_DOWNLOAD + 1)
-        if len(body) > MAX_DOWNLOAD:
+            body = stream.read(expanded_limit + 1)
+        if len(body) > expanded_limit:
             raise ValueError("expanded source exceeded size limit")
-    try:
-        archive = tarfile.open(fileobj=io.BytesIO(body), mode="r:")
-    except tarfile.TarError:
-        return body[:MAX_TEXT].decode("utf-8", "replace"), None
     chunks, remaining, lean_files, markers = [], MAX_TEXT, 0, []
-    with archive:
-        for member in archive:
-            if not member.isfile():
-                continue
-            name = member.name.rsplit("/", 1)[-1]
-            if name.endswith(".lean"):
-                lean_files += 1
-            if name in signals.LEAN_FILES:
-                markers.append(member.name)
-            if not member.name.lower().endswith((".tex", ".bib", ".md", ".txt", ".rst")) or member.size > remaining:
-                continue
-            stream = archive.extractfile(member)
-            if stream:
-                chunks.append(stream.read(member.size).decode("utf-8", "replace"))
-                remaining -= member.size
+
+    def observe(name, size, open_member):
+        nonlocal remaining, lean_files
+        filename = name.rsplit("/", 1)[-1]
+        if filename.endswith(".lean"):
+            lean_files += 1
+        if filename in signals.LEAN_FILES:
+            markers.append(name)
+        if name.lower().endswith((".tex", ".bib", ".md", ".txt", ".rst")) and size <= remaining:
+            with open_member() as stream:
+                chunks.append(stream.read(size).decode("utf-8", "replace"))
+            remaining -= size
+
+    buffer = io.BytesIO(body)
+    if zipfile.is_zipfile(buffer):
+        with zipfile.ZipFile(buffer) as archive:
+            members = archive.infolist()
+            if sum(info.file_size for info in members) > expanded_limit or len(members) > 20000:
+                raise ValueError("expanded ZIP source exceeded size or member limit")
+            for info in members:
+                if not info.is_dir():
+                    observe(info.filename, info.file_size, lambda: archive.open(info))
+    else:
+        try:
+            archive = tarfile.open(fileobj=buffer, mode="r:")
+        except tarfile.TarError:
+            return body[:MAX_TEXT].decode("utf-8", "replace"), None
+        with archive:
+            for member in archive:
+                if member.isfile():
+                    observe(member.name, member.size, lambda: archive.extractfile(member))
     return "\n".join(chunks), ({"lean_files": lean_files, "project_files": markers[:100]} if lean_files else None)
 
 
@@ -131,20 +145,19 @@ def read_manuscript(p, read=read_bytes):
     if not valid or not isinstance(version, int) or version < 1:
         return "", None
     ident = f"{pid}v{version}"
-    if source == "arxiv":
-        try:
-            url = f"https://arxiv.org/src/{ident}"
-            body = read(url)
-            text, artifact = inspect_source(body)
-            if artifact:
-                return text, {**artifact, "url": url, "observed_sha256": hashlib.sha256(body).hexdigest()}
-            # A successful source request may still be an HTML error page.
-            if not text.lstrip().lower().startswith(("<!doctype html", "<html")) and text.strip():
-                return text, None
-        except (OSError, ValueError, tarfile.TarError) as exc:
-            print(f"  source unavailable for {key(p)}: {exc}")
-        time.sleep(arxiv.API_PAUSE)
     domain = "arxiv.org" if source == "arxiv" else "hexagonmath.org"
+    try:
+        url = f"https://{domain}/src/{ident}"
+        body = read(url)
+        text, artifact = inspect_source(body)
+        if artifact:
+            return text, {**artifact, "url": url, "observed_sha256": hashlib.sha256(body).hexdigest()}
+        if not text.lstrip().lower().startswith(("<!doctype html", "<html")) and text.strip():
+            return text, None
+    except (OSError, ValueError, tarfile.TarError, zipfile.BadZipFile) as exc:
+        print(f"  source unavailable for {key(p)}: {exc}")
+    if source == "arxiv":
+        time.sleep(arxiv.API_PAUSE)
     try:
         return pdf_text(read(f"https://{domain}/pdf/{ident}")), None
     except (OSError, ValueError) as exc:
@@ -371,6 +384,36 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
 
 
 
+
+def link_crosslisted(store):
+    """Follow an explicit Hexagon-to-arXiv identifier without equating paper versions."""
+    by_id = {}
+    for entry in store.get("papers", {}).values():
+        p = entry["paper"]
+        if p.get("source", "arxiv") == "arxiv":
+            by_id.setdefault(p["id"], []).append(p)
+    for entry in store.get("papers", {}).values():
+        p = entry["paper"]
+        if p.get("source") != "hexagon" or not p.get("arxiv_id"):
+            continue
+        match = arxiv.ID_RE.fullmatch(p["arxiv_id"])
+        if not match:
+            continue
+        pid, version = match.group(1), match.group(2)
+        rows = by_id.get(pid, [])
+        if version:
+            rows = [row for row in rows if row.get("version") == int(version)]
+        if not rows:
+            continue
+        ref = max(rows, key=lambda row: row.get("version", 1))
+        sig = p.get("signals", {})
+        checks = {g["repo"].lower(): g for g in sig.get("github", [])}
+        for g in (ref.get("signals") or {}).get("github", []):
+            if g.get("lean") and g["repo"].lower() not in checks:
+                checks[g["repo"].lower()] = {**g, "discovery": "linked arXiv paper", "related_paper": ref["links"]["abs"]}
+        sig.update(github=list(checks.values()), lean_repo=any(g.get("lean") for g in checks.values()))
+        p["signals"] = sig
+
 def choose_candidates(pending, linked, limit):
     """Give each source both fresh and old slots, plus limited deep scans of known links."""
     if limit <= 0:
@@ -476,6 +519,7 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
     if scan and not targeted:
         reverse_github_scan(store, canonical, cache, token, when, recent=True)
         reverse_github_scan(store, canonical, cache, token, when)
+    link_crosslisted(store)
     pending, linked = [], []
     for ident, entry in store["papers"].items():
         sig = entry["paper"].get("signals", {})
@@ -498,6 +542,7 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
         except (OSError, ValueError, KeyError) as exc:
             print(f"  discovery will retry for {ident}: {exc}")
         time.sleep(arxiv.API_PAUSE)
+    link_crosslisted(store)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(store, ensure_ascii=False, indent=1) + "\n")

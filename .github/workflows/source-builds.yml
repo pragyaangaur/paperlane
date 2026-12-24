@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       identifier:
-        description: "Optional exact arXiv version to check again"
+        description: "Optional exact arXiv or hexagon: version to check again"
         required: false
       minutes:
         description: "Build time limit (1–300 minutes, defaults to 90)"
@@ -65,11 +65,11 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build the public arXiv source project
+      - name: Build the public source archive project
         env:
           ID: ${{ matrix.id }}
           PROJECT: ${{ matrix.path }}
-          MINUTES: ${{ inputs.minutes || '90' }}
+          MINUTES: ${{ inputs.minutes || matrix.minutes || '90' }}
         run: python -m paperlane artifact-run --id "$ID" --path "$PROJECT" --out result --minutes "$MINUTES"
       - uses: actions/upload-artifact@v7
         if: always()

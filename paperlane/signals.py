@@ -21,7 +21,8 @@ LEAN_FILES = {"lean-toolchain", "lakefile.lean", "lakefile.toml"}
 SHARED_LEAN_REPOS = {"leanprover/lean", "leanprover/lean4", "leanprover/elan", "leanprover/cslib",
                      "leanprover-community/mathlib", "leanprover-community/mathlib4",
                      "leanprover/std4", "leanprover-community/batteries", "leanprover-community/aesop",
-                     "cslib-community/cslib-frontier", "google-deepmind/formal-conjectures"}
+                     "cslib-community/cslib-frontier", "google-deepmind/formal-conjectures",
+                     "google-deepmind/formal-papers", "palomarregistry/palomarsubmission"}
 REPO_RE = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 GITHUB_NOT_USERS = {"orgs", "topics", "sponsors", "features", "about", "marketplace", "settings", "search"}
 

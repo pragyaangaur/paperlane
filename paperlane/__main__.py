@@ -89,7 +89,7 @@ def cmd_discover(args):
 
 def cmd_artifact_plan(args):
     jobs = artifacts.plan(discovery.load(args.discovery), leancheck.load(args.artifacts), force=args.id)
-    print(f"{len(jobs)} arXiv source projects to build: " + ", ".join(j["id"] for j in jobs))
+    print(f"{len(jobs)} source archive projects to build: " + ", ".join(j["id"] for j in jobs))
     set_output("matrix", json.dumps({"include": jobs}))
     set_output("count", len(jobs))
 
@@ -100,7 +100,7 @@ def cmd_artifact_run(args):
 
 def cmd_artifact_record(args):
     count = artifacts.record(args.folder, args.artifacts, json.loads(args.expect)["include"], args.run_url)
-    print(f"Stored {count} arXiv source build observations")
+    print(f"Stored {count} source build observations")
 
 
 def cmd_build(args):
@@ -317,11 +317,11 @@ def main():
     b.add_argument("--discovery", default=str(discovery.STORE))
     b.add_argument("--artifacts", default=str(artifacts.STORE))
     b.add_argument("--hexagon", default=str(hexagon.STORE), help="stored Hexagon works")
-    ap_plan = sub.add_parser("artifact-plan", help="plan checks of public arXiv Lake source archives")
+    ap_plan = sub.add_parser("artifact-plan", help="plan checks of public Lake source archives")
     ap_plan.add_argument("--discovery", default=str(discovery.STORE))
     ap_plan.add_argument("--artifacts", default=str(artifacts.STORE))
-    ap_plan.add_argument("--id", help="force an exact arXiv version")
-    ap_run = sub.add_parser("artifact-run", help="build one versioned arXiv source archive")
+    ap_plan.add_argument("--id", help="force an exact arXiv or Hexagon version")
+    ap_run = sub.add_parser("artifact-run", help="build one versioned source archive")
     ap_run.add_argument("--id", required=True)
     ap_run.add_argument("--path", required=True)
     ap_run.add_argument("--out", required=True)

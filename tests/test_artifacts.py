@@ -3,9 +3,10 @@ import json
 import tarfile
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
-from paperlane import artifacts, render
+from paperlane import artifacts, discovery, render
 from tests.test_paperlane import sample_day
 
 
@@ -26,6 +27,26 @@ class ArtifactTest(unittest.TestCase):
                 artifacts.extract_archive(archive({'../outside': b'bad'}), Path(tmp))
             artifacts.extract_archive(archive({'anc/lean/Main.lean': b'theorem x : True := trivial'}), Path(tmp))
             self.assertTrue((Path(tmp) / 'anc/lean/Main.lean').is_file())
+
+    def test_hexagon_zip_archive_namespace(self):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zipped:
+            zipped.writestr("lean/lean-toolchain", "leanprover/lean4:v4.36.0")
+            zipped.writestr("lean/lakefile.toml", 'name = "test"')
+            zipped.writestr("lean/Proof.lean", "theorem test : True := trivial")
+            zipped.writestr("paper.tex", "Source https://github.com/owner/proof")
+        text, artifact = discovery.inspect_source(buf.getvalue())
+        self.assertEqual(artifact["lean_files"], 1)
+        self.assertEqual(discovery.source_repos(text), ["owner/proof"])
+        identifier = "hexagon:2610.00001v1"
+        self.assertEqual(artifacts.source_url(identifier), "https://hexagonmath.org/src/2610.00001v1")
+        self.assertEqual(artifacts.report_path(identifier), "lean/artifacts/hexagon/2610.00001v1.html")
+        p = dict(sample_day()["papers"][0], source="hexagon", source_artifact={**artifact, "url": artifacts.source_url(identifier)})
+        self.assertEqual(artifacts.plan({"papers": {identifier: {"paper": p, "listed": "2026-10-23"}}}, {}), [{"id": identifier, "path": "lean"}])
+        with tempfile.TemporaryDirectory() as tmp:
+            artifacts.extract_archive(buf.getvalue(), tmp)
+            self.assertTrue((Path(tmp) / "lean/Proof.lean").exists())
+        self.assertNotEqual(artifacts.report_path(identifier), artifacts.report_path("2610.00001v1"))
 
     def test_plan_and_publish_source_build(self):
         day = sample_day()

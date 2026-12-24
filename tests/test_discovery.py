@@ -30,6 +30,16 @@ class DiscoveryTest(unittest.TestCase):
         self.assertIn("arxiv:10", [key for key, _ in chosen])
         self.assertIn("hexagon:1", [key for key, _ in chosen])
 
+    def test_explicit_crosslisted_paper_retains_distinct_source(self):
+        arxiv_p = sample_day()["papers"][0]
+        arxiv_p["source"] = "arxiv"
+        hex_p = {"source": "hexagon", "id": "2612.00009", "version": 2, "arxiv_id": "2610.00001v1", "signals": {"github": []}}
+        store = {"papers": {"arxiv:2610.00001v1": {"paper": arxiv_p}, "hexagon:2612.00009v2": {"paper": hex_p}}}
+        discovery.link_crosslisted(store)
+        self.assertEqual(hex_p["signals"]["github"][0]["repo"], "x/y")
+        self.assertEqual(hex_p["signals"]["github"][0]["discovery"], "linked arXiv paper")
+        self.assertEqual(hex_p["version"], 2)
+
     def test_source_links_and_archive(self):
         tex = b'Code: \\url{https://github.com/author/deep_project/tree/main/formal/lean}'
         archive = io.BytesIO()
