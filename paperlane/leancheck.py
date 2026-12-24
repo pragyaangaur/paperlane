@@ -6,6 +6,7 @@ the results and stores them in data/lean.json. `annotate` adds them to the store
 before rendering. A build that passes but reports `sorry` is never called a full pass.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -647,20 +648,49 @@ def clean_declarations(d):
 
 
 def snapshot(r):
-    """One line of a project's history: what a single check found."""
+    """A summary plus the complete result as observed at this check."""
     snap = {k: r.get(k) for k in HISTORY_FIELDS if k != "axiom_count"}
     snap["axiom_count"] = len(r["axioms"]) if isinstance(r.get("axioms"), list) else None
+    snap["evidence"] = r.copy()
     return snap
 
 
-def add_history(history_path, results, repos):
-    """Append the newest result of each repository in `repos` to the history file."""
+def evidence_record(repo, r, legacy=False):
+    """Canonical immutable JSON and a content-addressed path for one observation."""
+    payload = {"schema": 1, "kind": "historical-summary" if legacy else "build-result",
+               "repo": repo, "result": {k: v for k, v in r.items() if k not in ("evidence", "long_tried")}}
+    content = json.dumps(payload, sort_keys=True, ensure_ascii=False, indent=1) + "\n"
+    commit = r.get("commit") or "unavailable"
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        commit = "unavailable"
+    digest = hashlib.sha256(content.encode()).hexdigest()
+    return f"lean/records/{repo.lower()}/{commit}/{digest}.json", content
+
+
+def history_evidence(repo, h):
+    evidence = h.get("evidence")
+    return evidence_record(repo, evidence) if isinstance(evidence, dict) else evidence_record(repo, h, legacy=True)
+
+
+def add_history(history_path, results, repos, previous=None):
+    """Archive the previous latest result before replacing it, and append the new results."""
     path = Path(history_path)
     hist = json.loads(path.read_text()) if path.exists() else {}
     for repo in sorted(repos):
-        if repo in results:
-            hist.setdefault(repo, []).append(snapshot(results[repo]))
-    path.write_text(json.dumps(dict(sorted(hist.items())), indent=1) + "\n")
+        if repo not in results:
+            continue
+        entries = hist.setdefault(repo, [])
+        prior = (previous or {}).get(repo)
+        if prior and not any(h.get("evidence") == prior for h in entries):
+            # Enrich the corresponding legacy summary without discarding its original fields.
+            match = next((h for h in reversed(entries) if h.get("checked_at") == prior.get("checked_at")
+                          and h.get("commit") == prior.get("commit") and "evidence" not in h), None)
+            if match is not None:
+                match["evidence"] = prior
+            else:
+                entries.append(snapshot(prior))
+        entries.append(snapshot(results[repo]))
+    path.write_text(json.dumps(dict(sorted(hist.items())), ensure_ascii=False, indent=1) + "\n")
 
 
 def record(folder, store, run_url=None, expect=None, keep_missing=False, history=None):
@@ -670,6 +700,7 @@ def record(folder, store, run_url=None, expect=None, keep_missing=False, history
     so a result naming any other repository is dropped.
     """
     results = load(store)
+    previous = results.copy()
     n, seen = 0, set()
     for f in sorted(Path(folder).glob("**/result.json")):
         try:
@@ -704,7 +735,7 @@ def record(folder, store, run_url=None, expect=None, keep_missing=False, history
         n += 1
     Path(store).write_text(json.dumps(dict(sorted(results.items())), indent=1) + "\n")
     if history:
-        add_history(history, results, seen | (set() if keep_missing else (expect or set()) - seen))
+        add_history(history, results, seen | (set() if keep_missing else (expect or set()) - seen), previous)
     return n
 
 

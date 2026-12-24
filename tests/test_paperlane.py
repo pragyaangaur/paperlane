@@ -274,6 +274,24 @@ class LeanCheckTest(unittest.TestCase):
             h = json.loads(hist.read_text())["x/y"]
             self.assertEqual((len(h), h[0]["status"], h[0]["axiom_count"]), (2, "builds", 1))
 
+    def test_immutable_records_preserve_previous_result(self):
+        old = dict(build_result("builds"), commit="a" * 40, checked_at="2026-11-01T00:00:00Z", axioms=["a"])
+        latest = dict(old, commit="b" * 40, axioms=["b"])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            history = root / "history.json"
+            summary = {k: old.get(k) for k in leancheck.HISTORY_FIELDS}
+            history.write_text(json.dumps({"x/y": [summary]}))
+            prior_path, prior_content = leancheck.evidence_record("x/y", old)
+            legacy_path, legacy_content = leancheck.evidence_record("x/y", summary, legacy=True)
+            leancheck.add_history(history, {"x/y": latest}, {"x/y"}, {"x/y": old})
+            rows = json.loads(history.read_text())["x/y"]
+            render.write_evidence(root, "x/y", latest, rows)
+            self.assertEqual((root / prior_path).read_text(), prior_content)
+            self.assertEqual((root / legacy_path).read_text(), legacy_content)
+            self.assertEqual(leancheck.history_evidence("x/y", rows[0])[0], prior_path)
+            self.assertNotEqual(leancheck.history_evidence("x/y", rows[1])[0], prior_path)
+
     def test_licence_labels(self):
         self.assertIn("not licensed for reuse", licenses.label({"spdx": None}))
         self.assertEqual(licenses.label({"spdx": "MIT", "name": "MIT License"}), "MIT License")

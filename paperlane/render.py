@@ -903,15 +903,19 @@ def size_html(r):
     return "; ".join(parts)
 
 
-def history_html(hist):
+def history_html(hist, repo=None, prefix="../../"):
     """A table of every check of the project, newest first."""
-    if not hist or len(hist) < 2:
+    if not hist:
         return ""
     rows = []
     for h in reversed(hist[-30:]):
         d = h.get("declarations") or {}
         lines = "" if h.get("lean_lines") is None else f"{h['lean_lines']:,}"
-        rows.append(f'<tr><td class="mono">{esc((h.get("checked_at") or "")[:10])}</td>'
+        date = esc((h.get("checked_at") or "")[:10])
+        if repo:
+            href, _ = leancheck.history_evidence(repo, h)
+            date = f'<a href="{prefix}{esc(href)}">{date}</a>'
+        rows.append(f'<tr><td class="mono">{date}</td>'
                     f'<td class="mono">{esc((h.get("commit") or "")[:8])}</td><td>{esc(h.get("status") or "")}</td>'
                     f'<td class="fig">{h.get("sorries") or 0}</td><td class="fig">{d.get("theorems", "")}</td>'
                     f'<td class="fig">{lines}</td></tr>')
@@ -980,6 +984,8 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
         rows.append(("build time", esc(duration(r["build_seconds"])) + ' <span class="mono faint">(lake build only)</span>'))
     rows.append(("licence", licence_html(lic)))
     rows.append(("checked", esc(r["checked_at"][:10])))
+    record_path, _ = leancheck.evidence_record(repo, r)
+    rows.append(("record", f'<a href="{prefix}{esc(record_path)}">immutable JSON for this check</a>'))
     if r.get("run"):
         rows.append(("log", f'<a href="{esc(r["run"])}" target="_blank" rel="noopener">the build run on GitHub</a>'))
     facts = "".join(f'<div><dt class="mono">{k}</dt><dd>{v}</dd></div>' for k, v in rows)
@@ -1006,7 +1012,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
   {note}
   {assumed}
   {theorem_report_html(r)}
-  {history_html(hist)}
+  {history_html(hist, repo, prefix)}
   <h2>Papers that link it</h2>
   <ul class="lean-papers">{''.join(items) or '<li>None in the stored issues.</li>'}</ul>
   <h2>What this checks</h2>
@@ -1076,7 +1082,10 @@ def lean_by_arxiv(results, days, base, built, licences=None, history=None):
                                     "badge": f"{base}/lean/{repo}.svg", "label": leancheck.label(r),
                                     "license": ({k: lic.get(k) for k in ("spdx", "name", "url", "checked_at")} if lic else None),
                                     **{k: r.get(k) for k in LEAN_FIELDS},
-                                    "history": (history or {}).get(repo, [])}
+                                    "record_url": f"{base}/{leancheck.evidence_record(repo, r)[0]}",
+                                    "history": [{**{k: v for k, v in h.items() if k != "evidence"},
+                                                 "record_url": f"{base}/{leancheck.history_evidence(repo, h)[0]}"}
+                                                for h in (history or {}).get(repo, [])]}
     for e in papers.values():
         e["repos"] = list(e["repos"].values())
     return {"schema": 1, "generated": built,
@@ -1123,6 +1132,19 @@ def lean_feed(data, base, built_dt, limit=60):
 """
 
 
+def write_evidence(out, repo, r, history):
+    """Publish full observations and preserve legacy summary URLs even after enrichment."""
+    records = [leancheck.evidence_record(repo, r)]
+    for h in history:
+        records.append(leancheck.evidence_record(repo, h, legacy=True))
+        if isinstance(h.get("evidence"), dict):
+            records.append(leancheck.history_evidence(repo, h))
+    for path, content in records:
+        target = out / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
+
+
 def lean_site(out, results, days, kept, base, built, licences=None, history=None):
     licences, history = licences or {}, history or {}
     """lean.html, plus a page and a badge for every checked repository. Returns the page paths."""
@@ -1132,6 +1154,7 @@ def lean_site(out, results, days, kept, base, built, licences=None, history=None
         folder = out / "lean" / repo.split("/")[0]
         folder.mkdir(parents=True, exist_ok=True)
         name = repo.split("/")[1]
+        write_evidence(out, repo, r, history.get(repo, []))
         (folder / f"{name}.svg").write_text(badge.svg(r))
         (folder / f"{name}.json").write_text(json.dumps(badge.endpoint(r)) + "\n")
         (folder / f"{name}.html").write_text(lean_repo_html(r, papers_of[repo], kept, base, built, licences.get(repo), history.get(repo)))
