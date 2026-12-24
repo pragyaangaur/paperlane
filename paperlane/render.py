@@ -5,6 +5,7 @@ import html
 import json
 import os
 import re
+import shlex
 import urllib.parse
 import shutil
 import xml.etree.ElementTree as ET
@@ -378,6 +379,18 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     md = f"[![{badge.LEFT}: {badge.value(r)}]({img})]({page_url})"
     html_snip = f'<a href="{page_url}"><img src="{img}" alt="{badge.LEFT}: {badge.value(r)}"></a>'
     rows = [("result", esc(leancheck.label(r)) + (f' <span class="mono faint">({esc(r["detail"])})</span>' if r.get("detail") and r["status"] not in ("builds", "sorry") else ""))]
+    custom = r.get("custom_build") or {}
+    partial_passed = custom.get("scope") == "partial" and custom.get("outcome") == "passed"
+    custom_note = ""
+    if custom:
+        reference = f'https://github.com/{repo}/blob/{r["commit"]}/{urllib.parse.quote(custom["reference"], safe="/#-")}'
+        count = len(custom["verified_modules"])
+        custom_note = f'<p>{count} of {custom["expected_modules"]} documented modules independently replayed. <a href="{esc(reference)}">Build instructions ↗</a></p>'
+        rows.extend([("verification scope", esc(custom["description"])),
+                     ("commands", "<br>".join(f'<code>{esc(shlex.join(command))}</code>' for command in custom["commands"])),
+                     ("replayed modules", ", ".join(f'<code>{esc(name)}</code>' for name in custom["verified_modules"]) or "None recorded")])
+    if r.get("build_targets"):
+        rows.append(("build command", f'<code>{esc(shlex.join(["lake", "build", *r["build_targets"]]))}</code>'))
     if r.get("reviewed_at"):
         rows.append(("reviewed", esc(r["reviewed_at"][:10]) + " (review of the previous build evidence)"))
     if r.get("commit"):
@@ -407,7 +420,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     if size_html(r):
         rows.append(("size", esc(size_html(r))))
     if r.get("build_seconds") is not None:
-        rows.append(("build time", esc(duration(r["build_seconds"])) + ' <span class="mono faint">(lake build only)</span>'))
+        rows.append(("build time", esc(duration(r["build_seconds"])) + ' <span class="mono faint">' + ("(custom build and verification)" if custom else "(Lake build commands)") + '</span>'))
     rows.append(("licence", licence_html(lic)))
     rows.append(("checked", esc(r["checked_at"][:10])))
     record_path, _ = leancheck.evidence_record(repo, r)
@@ -430,9 +443,10 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
         identifier = "arXiv" if source == "arxiv" else "hexagon"
         items.append(f'<li><a href="{esc(href)}">{tex_text(p["title"])}</a> <span class="mono faint">{identifier}:{esc(p["id"])}</span></li>')
     body = f"""<div class="wrap prose lean-page simple-report">
-<header class="issue-head"><p class="kicker mono">Lean check</p><h1>{esc(simple_status(r["status"]))}.</h1><p class="repo-name"><a href="https://github.com/{esc(repo)}" target="_blank" rel="noopener">{esc(repo)} ↗</a></p></header>
-<section class="simple-result"><p>{esc(status_sentence(r["status"]))}</p>
-{f'<p class="result-error">{esc(leancheck.label(r))}. {esc(r["detail"])}</p>' if r.get("detail") and r["status"] not in ("builds", "sorry") else ""}
+<header class="issue-head"><p class="kicker mono">Lean check</p><h1>{esc(result_status(r))}.</h1><p class="repo-name"><a href="https://github.com/{esc(repo)}" target="_blank" rel="noopener">{esc(repo)} ↗</a></p></header>
+<section class="simple-result"><p>{esc(r["detail"] if partial_passed else status_sentence(r["status"]))}</p>
+{f'<p class="result-error">{esc(leancheck.label(r))}. {esc(r["detail"])}</p>' if r.get("detail") and r["status"] not in ("builds", "sorry") and not partial_passed else ""}
+{custom_note}
 {f'<p class="result-error">{esc(scope)}</p>' if scope else ""}
 <div class="badge-actions"><img src="{prefix}lean/{esc(repo)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy README badge</button><button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{revision}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""}</p><pre id="snip-md" hidden>{esc(md)}</pre></section>
 <h2>Paper{'' if len(papers) == 1 else 's'}</h2><ul class="lean-papers">{''.join(items) or '<li>Repository listed without an associated paper.</li>'}</ul>
@@ -475,7 +489,7 @@ def lean_index_html(results, papers_of, kept, base, built):
 
 LEAN_FIELDS = ("status", "sorries", "depends_on_sorry", "theorems", "declarations", "axioms", "axiom_note", "reason", "lean_errors", "detail", "reviewed_at",
                "commit", "source", "requested_commit", "toolchain", "mathlib", "path", "assumptions", "reports", "lean_files", "lean_lines",
-               "build_seconds", "checked_at", "run", "theorem_report")
+               "build_seconds", "checked_at", "run", "theorem_report", "custom_build", "build_targets")
 
 
 def lean_by_source(results, days, base, built, licences=None, history=None, source="arxiv"):
@@ -718,7 +732,9 @@ def paper_project_cards(p, results, prefix=""):
             actions += f'<button class="link mono" data-copy-badge="{esc(svg)}" data-report="{esc(report)}">Copy badge</button>'
         date = f'<span class="mono faint">Checked {esc(result["checked_at"][:10])}</span>' if result else ""
         detail = f'<p class="result-error">{esc(leancheck.label(result))}. {esc(result.get("detail") or "")}</p>' if result and status in ("fails", "error", "timeout") else ""
-        rows.append(f'<li><div><a href="{esc(code)}" class="project-name">{esc(name)}</a><span class="status-pill {status}">{esc(simple_status(status))}</span></div>{detail}<div class="request-actions">{actions}{date}</div></li>')
+        if result and result_status(result) == "Partial check passed":
+            detail = f'<p class="progress-return">{esc(result.get("detail") or "")}</p>'
+        rows.append(f'<li><div><a href="{esc(code)}" class="project-name">{esc(name)}</a><span class="status-pill {status}">{esc(result_status(result) if result else simple_status(status))}</span></div>{detail}<div class="request-actions">{actions}{date}</div></li>')
     return '<ul class="request-projects paper-projects">' + ''.join(rows) + '</ul>'
 
 
@@ -757,6 +773,13 @@ def simple_status(status):
     return {"builds": "Builds", "sorry": "Builds with gaps", "fails": "Does not build",
             "timeout": "Timed out", "error": "Check incomplete", "queued": "Waiting to check",
             "source-only": "Lean files found", "unlocated": "Lean code not found"}.get(status, "Not checked yet")
+
+
+def result_status(result):
+    custom = result.get("custom_build") or {}
+    if custom.get("scope") == "partial" and custom.get("outcome") == "passed":
+        return "Partial check passed"
+    return simple_status(result["status"])
 
 
 def status_sentence(status):
@@ -850,7 +873,9 @@ def public_check_index(entries, results, requested):
             repo = g["repo"]
             r = leancheck.linked_result(g, results)
             projects.append({"name": repo, "status": r["status"] if r else "queued", "report": f"lean/{repo}.html" if r else f"https://github.com/{repo}", "badge": f"lean/{repo}.svg" if r else None,
-                             "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None})
+                             "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None,
+                             "custom_build": r.get("custom_build") if r else None, "project_path": r.get("path") if r else None,
+                             "build_targets": r.get("build_targets") if r else None})
         if p.get("source_artifact"):
             artifact = p["source_artifact"]
             r = artifact.get("result")

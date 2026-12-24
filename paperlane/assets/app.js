@@ -371,6 +371,9 @@
       var button = $("#start-one-off", pane);
       if (button) button.addEventListener("click", startOneOff);
     }
+    function copyCheckLink() {
+      return ticket && viewKey ? ' <button type="button" class="link copy-check-link">Copy check link</button>' : "";
+    }
     function renderProgress(value, reconnecting) {
       var progress = value && value.progress, phase = !value || value.state === "queued" ? "queued" : progress && progress.phase || "starting";
       var stages = ["Start the check", "Find Lean code", "Build and check Lean code", "Review the results"];
@@ -404,7 +407,7 @@
       var lastUpdate = progress && progress.observed_at || value && value.created_at;
       var delayed = value && value.state === "checking" && lastUpdate && Date.now() / 1000 - lastUpdate > 45;
       if (reconnecting || delayed) html += '<p class="progress-note" role="status">Waiting for the next progress update…</p>';
-      html += '</div><p class="progress-return">Builds can take a while. Bookmark this page to return later. Your result stays at this link for 24 hours after it finishes.</p>';
+      html += '</div><p class="progress-return">Builds can take a while. Save this link to return later. Your result stays here for 24 hours after it finishes.' + copyCheckLink() + '</p>';
       return html;
     }
     function showOneOff(value, error, reconnecting) {
@@ -419,7 +422,8 @@
       } else {
         html += '<h2>' + esc(value.state === "complete" ? "Your check is ready" : value.state === "no-code" ? "No buildable Lean code found" : "Check incomplete") + '</h2><p>' + esc(result && result.message || "The check has finished.") + '</p>' + renderProjects(result && result.observations);
         if (result && result.warnings && result.warnings.length) html += '<p class="faint">' + esc(result.warnings.join(" ")) + '</p>';
-        html += '<p class="faint">This result is available at this link for 24 hours.</p>' + startButton("Run another check");
+        if (result && /^https:\/\/github\.com\/pragyaangaur\/paperlane\/actions\/runs\/\d+$/i.test(result.run || "")) html += '<p class="progress-return"><a href="' + esc(result.run) + '">View build log ↗</a></p>';
+        html += '<p class="progress-return">This result is available at this link for 24 hours.' + copyCheckLink() + '</p>' + startButton("Run another check");
       }
       if (known && known.projects.length && (!value || value.state === "queued" || value.state === "checking")) html += '<details class="previous-check"><summary>Last published result</summary>' + renderProjects(known.projects) + '</details>';
       if (html !== lastHTML) {
@@ -430,6 +434,8 @@
       }
     }
     function bindCopies() {
+      var checkLink = $(".copy-check-link", pane);
+      if (checkLink) checkLink.addEventListener("click", function () { copy(location.href, checkLink); });
       $$(".request-copy", pane).forEach(function (button) {
         button.addEventListener("click", function () {
           var image = new URL(button.dataset.badge, location.href).href;
@@ -473,6 +479,8 @@
       if (!projects || !projects.length) return "";
       return '<ul class="request-projects">' + projects.map(function (project) {
         var status = friendlyStatus(project.status);
+        var custom = project.custom_build, partial = custom && custom.scope === "partial" && custom.outcome === "passed";
+        if (partial) status = "Partial check passed";
         var reportURL = project.report || project.code_url;
         var report = reportURL ? '<a class="request-report" href="' + esc(reportURL) + '">' + (project.badge ? 'View report →' : 'View code ↗') + '</a>' : "";
         var button = project.badge ? '<button class="link mono request-copy" data-badge="' + esc(project.badge) + '" data-report="' + esc(project.report) + '">Copy badge</button>' : "";
@@ -480,7 +488,8 @@
         var directory = project.project_path ? '<p class="mono faint checked-directory">' + esc(project.project_path) + '</p>' : "";
         var issue = project.status === "fails" && project.label && project.label.startsWith("does not build: ") ? project.label.slice(16) : project.detail;
         if (project.status === "sorry" && project.label) issue = project.label;
-        var detail = issue && project.status !== "builds" ? '<p class="result-error">' + esc(issue.charAt(0).toUpperCase() + issue.slice(1)) + '</p>' : "";
+        var detail = issue && project.status !== "builds" ? '<p class="' + (partial ? 'progress-return' : 'result-error') + '">' + esc(issue.charAt(0).toUpperCase() + issue.slice(1)) + '</p>' : "";
+        if (custom) detail += '<p class="progress-return">' + (custom.verified_modules || []).length + ' of ' + esc(custom.expected_modules) + ' documented modules independently replayed.</p>';
         var commit = project.commit ? '<span class="mono faint">Commit ' + esc(project.commit.slice(0,8)) + '</span>' : "";
         return '<li><div><strong>' + esc(project.name) + '</strong><span class="status-pill ' + esc(project.status) + '">' + esc(status) + '</span></div>' + directory + detail + '<div class="request-actions">' + report + button + date + commit + '</div></li>';
       }).join("") + '</ul>';

@@ -28,6 +28,9 @@ def text_width(text):
 
 def value(result):
     s = result["status"]
+    custom = result.get("custom_build") or {}
+    if custom.get("scope") == "partial" and custom.get("outcome") == "passed":
+        return "partial check"
     if s == "builds":
         return "builds"
     if s == "sorry":
