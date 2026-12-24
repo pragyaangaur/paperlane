@@ -12,6 +12,9 @@ on:
       force:
         description: "Comma-separated repositories to give a long build, such as owner/repo"
         required: false
+      revision:
+        description: "Optional full Git commit SHA for one forced repository"
+        required: false
 
 permissions:
   contents: read
@@ -40,7 +43,8 @@ jobs:
         id: plan
         env:
           FORCE: ${{ inputs.force }}
-        run: python -m paperlane lean-plan --long --force "$FORCE"
+          REVISION: ${{ inputs.revision }}
+        run: python -m paperlane lean-plan --long --force "$FORCE" ${REVISION:+--revision "$REVISION"}
 
   # Runs the authors' code, so it gets no token and no secrets, as in the daily check.
   build:
@@ -76,7 +80,8 @@ jobs:
         env:
           REPO: ${{ matrix.repo }}
           PROJECT: ${{ matrix.path }}
-        run: python -m paperlane lean-run --repo "$REPO" --path "$PROJECT" --out result --minutes 300
+          REVISION: ${{ matrix.revision }}
+        run: python -m paperlane lean-run --repo "$REPO" --path "$PROJECT" --out result --minutes 300 ${REVISION:+--revision "$REVISION"}
 
       - name: Keep the end of the log
         if: always()

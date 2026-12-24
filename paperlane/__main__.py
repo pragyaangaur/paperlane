@@ -100,10 +100,26 @@ def cmd_lean_plan(args):
     hex_days = hexagon.days(hexagon.load(args.hexagon))
     force = {r for r in (args.force or "").split(",") if r}
     results = leancheck.load(args.lean)
-    if args.long:
+    if args.revision:
+        if len(force) != 1 or not leancheck.COMMIT_RE.fullmatch(args.revision):
+            sys.exit("--revision requires one --force owner/repo and a full 40-character Git SHA")
+        repo = next(iter(force))
+        known = results.get(repo)
+        candidates = leancheck.plan(all_days + hex_days, {}, force=force, limit=None)
+        job = next((j for j in candidates if j["repo"] == repo), None)
+        if known is not None:
+            job = {"repo": repo, "path": known.get("path") or (job or {}).get("path", "")}
+        if job is None:
+            sys.exit("The pinned repository is not listed in Paperlane")
+        jobs = [{**job, "revision": args.revision}]
+    elif args.long:
         jobs = leancheck.plan_long(all_days + hex_days, results, force=force)
     else:
-        jobs = leancheck.plan(days, results, force=force)
+        forced = [{"repo": repo, "path": results[repo].get("path") or ""} for repo in sorted(force) if repo in results]
+        known = {j["repo"] for j in forced}
+        if force - known:
+            forced += [j for j in leancheck.plan(all_days + hex_days, {}, limit=None) if j["repo"] in force - known]
+        jobs = (forced + [j for j in leancheck.plan(days, results, force=force) if j["repo"] not in {f["repo"] for f in forced}])[:leancheck.MAX_PER_RUN]
         if not args.date:
             jobs += leancheck.plan_hexagon(hex_days, results, skip={j["repo"] for j in jobs}, force=force,
                                           limit=min(leancheck.MAX_PER_RUN - len(jobs), leancheck.HEXAGON_PER_RUN))
@@ -120,12 +136,15 @@ def cmd_lean_plan(args):
 
 
 def cmd_lean_run(args):
-    leancheck.run(args.repo, args.path, args.out, args.minutes)
+    leancheck.run(args.repo, args.path, args.out, args.minutes, revision=args.revision)
 
 
 def cmd_lean_record(args):
-    expect = {j["repo"] for j in json.loads(args.expect)["include"]} if args.expect else None
-    n = leancheck.record(args.folder, args.lean, args.run_url, expect, keep_missing=args.keep_missing, history=args.history)
+    planned = json.loads(args.expect)["include"] if args.expect else None
+    expect = {j["repo"] for j in planned} if planned is not None else None
+    revisions = {j["repo"]: j.get("revision") for j in planned} if planned is not None else None
+    n = leancheck.record(args.folder, args.lean, args.run_url, expect, keep_missing=args.keep_missing,
+                         history=args.history, expected_revisions=revisions)
     print(f"Stored {n} Lean build results in {args.lean}")
     set_output("changed", "true" if n else "false")
 
@@ -269,6 +288,7 @@ def main():
     lp.add_argument("--date", help="only this day")
     lp.add_argument("--days", type=int, default=1, help="the newest N days (default 1)")
     lp.add_argument("--force", help="comma-separated repositories to check again")
+    lp.add_argument("--revision", help="full commit SHA for a single forced repository")
     lp.add_argument("--lean", default="data/lean.json")
     lp.add_argument("--hexagon", default=str(hexagon.STORE), help="stored Hexagon works")
     lp.add_argument("--long", action="store_true", help="list the new builds that ran out of time, for the longer second run")
@@ -278,6 +298,7 @@ def main():
     lr.add_argument("--path", default="")
     lr.add_argument("--out", required=True)
     lr.add_argument("--minutes", type=int, default=60)
+    lr.add_argument("--revision", help="full commit SHA to check rather than the branch head")
     lc = sub.add_parser("lean-record", help="store the results of lean-run")
     lc.add_argument("--folder", required=True)
     lc.add_argument("--lean", default="data/lean.json")

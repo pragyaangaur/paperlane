@@ -48,3 +48,7 @@ The same manifest can include an optional `external_inputs` array. Each entry is
 Use `assumed`, `proved`, `derived`, `retired` or `unknown`. `declaration`, `reference` and `note` are optional. Paperlane also reads structured `EXTERNAL_INPUTS.json` catalogues that provide `id` and `status`, preserving the original status as reported by the author. Unrecognised statuses are displayed as unknown and retain their original label. Documentation files are linked at the built commit.
 
 The theorem report separately lists propositional parameters in each elaborated theorem type, when collected, as well as dependencies reported by Lean's axiom collector. A proposition supplied as a theorem argument does not enter the axiom set merely because it is a premise. `AXIOMS` documents are linked under author axiom documentation so recorded axiom output does not appear as assumed mathematical input.
+
+## Check a specific revision
+
+The build normally checks the current default branch. To request a cited commit, run the manual **Lean builds and email** GitHub Action with `force` set to the repository (`owner/name`) and `revision` set to its full 40-character Git SHA. The long-build workflow accepts the same inputs. A contributor can also request the pinned check through a Paperlane issue. The result reports the actual checked-out SHA and identifies it as a pinned revision; a fetch failure is recorded as an error. The immutable record remains available after later checks.

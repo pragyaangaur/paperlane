@@ -17,6 +17,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 STATUSES = ("builds", "sorry", "fails", "timeout", "error")
+COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 REPO_RE = re.compile(r"^(?!\.{1,2}/)[A-Za-z0-9_.-]{1,100}/(?!\.{1,2}$)[A-Za-z0-9_.-]{1,100}$")
 PATH_RE = re.compile(r"^(?:[A-Za-z0-9_.-]{1,100}/){0,8}[A-Za-z0-9_.-]{0,100}$")
 # Older Lean quotes it as 'sorry' and newer Lean as `sorry`.
@@ -674,7 +675,10 @@ def plan_long(days, results, when=None, force=()):
         recent = when - datetime.fromisoformat(r["checked_at"].replace("Z", "+00:00")) <= LONG_WITHIN
         first = r["status"] == "timeout" and (r.get("minutes") or FIRST_MINUTES) < LONG_MINUTES
         if repo in force or (first and recent and not r.get("long_tried")):
-            jobs.append({"repo": repo, "path": r.get("path") or paths.get(repo, "")})
+            job = {"repo": repo, "path": r.get("path") or paths.get(repo, "")}
+            if r.get("requested_commit"):
+                job["revision"] = r["requested_commit"]
+            jobs.append(job)
     return jobs[:MAX_PER_RUN]
 
 
@@ -734,10 +738,12 @@ def sh(cmd, cwd=None, timeout=None, log=None):
             return None
 
 
-def run(repo, path, out, build_minutes=60, url=None):
+def run(repo, path, out, build_minutes=60, url=None, revision=None):
     """Clone `repo`, build the Lean project in `path` and write the result to `out`/result.json."""
     if not REPO_RE.match(repo) or not PATH_RE.match(path) or ".." in path.split("/"):
         raise SystemExit(f"Refusing an odd repository or path: {repo} {path}")
+    if revision is not None and not COMMIT_RE.fullmatch(revision):
+        raise SystemExit("A pinned revision must be a full 40-character Git commit SHA.")
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     log = out / "build.log"
@@ -745,8 +751,7 @@ def run(repo, path, out, build_minutes=60, url=None):
     shutil.rmtree(src, ignore_errors=True)
     result = {"repo": repo, "path": path, "commit": None, "toolchain": None, "status": "error",
               "sorries": 0, "seconds": 0, "detail": "", "minutes": build_minutes, "assumptions": [], "checked_at": iso(now()),
-              # The check always builds the newest commit on the default branch, not a commit the paper names.
-              "source": "default branch"}
+              "source": "pinned revision" if revision else "default branch", "requested_commit": revision}
     start = time.time()
 
     def finish(status, detail=""):
@@ -757,7 +762,15 @@ def run(repo, path, out, build_minutes=60, url=None):
 
     if sh_retry(["git", "clone", "--depth", "1", "--quiet", url or f"https://github.com/{repo}.git", str(src)], timeout=600, log=log) != 0:
         return finish("error", "the repository could not be cloned")
+    if revision:
+        if sh_retry(["git", "fetch", "--depth", "1", "origin", revision], cwd=src, timeout=600, log=log) != 0:
+            return finish("error", "the pinned revision could not be fetched")
+        if sh(["git", "checkout", "--detach", revision], cwd=src, timeout=60, log=log) != 0:
+            return finish("error", "the pinned revision could not be checked out")
     result["commit"] = subprocess.run(["git", "rev-parse", "HEAD"], cwd=src, capture_output=True, text=True).stdout.strip()
+    if revision and result["commit"] != revision:
+        result["commit"] = None
+        return finish("error", "the pinned revision did not match the checked-out commit")
     result["assumptions"] = assumption_files(src)
     result["axiom_files"] = assumption_files(src, AXIOM_FILE_RE)
     result["reports"] = report_paths(src)
@@ -806,6 +819,10 @@ def clean(r):
     if not isinstance(r, dict) or not REPO_RE.match(str(r.get("repo", ""))) or r.get("status") not in STATUSES:
         return None
     commit = str(r.get("commit") or "")
+    revision = r.get("requested_commit")
+    if revision is not None and (not isinstance(revision, str) or not COMMIT_RE.fullmatch(revision)
+                                 or (commit != revision and r["status"] != "error")):
+        return None
     return {
         "repo": r["repo"],
         "path": str(r.get("path") or "")[:200] if PATH_RE.match(str(r.get("path") or "")) else "",
@@ -823,7 +840,8 @@ def clean(r):
         "reason": r["reason"] if r.get("reason") in REASONS and r["status"] == "fails" else None,
         "lean_errors": max(0, min(int(r.get("lean_errors") or 0), 100000)) if r["status"] == "fails" else 0,
         "mathlib": r["mathlib"] if isinstance(r.get("mathlib"), str) and re.fullmatch(r"[0-9a-f]{7,40}", r["mathlib"]) else None,
-        "source": "default branch",
+        "source": "pinned revision" if revision else "default branch",
+        "requested_commit": revision,
         "theorems": max(0, min(int(r["theorems"]), 10**7)) if isinstance(r.get("theorems"), int) else None,
         "axioms": sorted({a for a in r["axioms"] if isinstance(a, str) and AXIOM_NAME_RE.match(a) and a not in IGNORED_AXIOMS})[:MAX_AXIOMS] if isinstance(r.get("axioms"), list) else None,
         "axiom_note": re.sub(r"[^\w .,:'()-]", "", str(r.get("axiom_note") or ""))[:200],
@@ -895,7 +913,7 @@ def add_history(history_path, results, repos, previous=None):
     path.write_text(json.dumps(dict(sorted(hist.items())), ensure_ascii=False, indent=1) + "\n")
 
 
-def record(folder, store, run_url=None, expect=None, keep_missing=False, history=None):
+def record(folder, store, run_url=None, expect=None, keep_missing=False, history=None, expected_revisions=None):
     """Merge every result.json under `folder` into the store file. Returns how many changed.
 
     `expect` is the set of repositories that were planned. A build job runs untrusted code,
@@ -909,7 +927,8 @@ def record(folder, store, run_url=None, expect=None, keep_missing=False, history
             r = clean(json.loads(f.read_text()))
         except (ValueError, TypeError):
             r = None
-        if not r or (expect is not None and r["repo"] not in expect):
+        if (not r or (expect is not None and r["repo"] not in expect)
+                or (expected_revisions is not None and r.get("requested_commit") != expected_revisions.get(r["repo"]))):
             print(f"Skipping a malformed or unplanned result in {f}")
             continue
         if run_url:
@@ -934,6 +953,8 @@ def record(folder, store, run_url=None, expect=None, keep_missing=False, history
                          "seconds": 0, "detail": "the build machine stopped before the build finished",
                          "checked_at": iso(now()), "tries": previous_tries(results, repo) + 1,
                          **({"run": run_url} if run_url else {})}
+        if (expected_revisions or {}).get(repo):
+            results[repo].update(source="pinned revision", requested_commit=expected_revisions[repo])
         n += 1
     Path(store).write_text(json.dumps(dict(sorted(results.items())), indent=1) + "\n")
     if history:

@@ -288,6 +288,25 @@ class LeanCheckTest(unittest.TestCase):
             h = json.loads(hist.read_text())["x/y"]
             self.assertEqual((len(h), h[0]["status"], h[0]["axiom_count"]), (2, "builds", 1))
 
+    def test_pinned_revision_validation_and_history(self):
+        revision = "a" * 40
+        valid = leancheck.clean(dict(build_result("builds"), commit=revision, requested_commit=revision))
+        self.assertEqual(valid["source"], "pinned revision")
+        self.assertEqual(valid["requested_commit"], revision)
+        self.assertIsNone(leancheck.clean(dict(valid, commit="b" * 40)))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "job").mkdir()
+            (root / "job" / "result.json").write_text(json.dumps(valid))
+            store = root / "lean.json"
+            leancheck.record(root, store, expect={"x/y"}, expected_revisions={"x/y": "b" * 40})
+            r = leancheck.load(store)["x/y"]
+            self.assertEqual((r["status"], r["requested_commit"]), ("error", "b" * 40))
+            leancheck.record(root, store, expect={"x/y"}, expected_revisions={"x/y": revision})
+            self.assertEqual(leancheck.load(store)["x/y"]["commit"], revision)
+        page = render.lean_repo_html(valid, [], set(), "https://x", "2026-12-24 11:00 UTC")
+        self.assertIn("requested pinned revision", page)
+
     def test_immutable_records_preserve_previous_result(self):
         old = dict(build_result("builds"), commit="a" * 40, checked_at="2026-11-01T00:00:00Z", axioms=["a"])
         latest = dict(old, commit="b" * 40, axioms=["b"])

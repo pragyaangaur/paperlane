@@ -15,6 +15,9 @@ on:
       force:
         description: "Comma-separated repositories to build again, such as owner/repo"
         required: false
+      revision:
+        description: "Optional full Git commit SHA for one forced repository"
+        required: false
 
 permissions:
   contents: read
@@ -44,8 +47,9 @@ jobs:
         env:
           DAY: ${{ inputs.date }}
           FORCE: ${{ inputs.force }}
+          REVISION: ${{ inputs.revision }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python -m paperlane lean-plan --updates ${DAY:+--date "$DAY"} --force "$FORCE"
+        run: python -m paperlane lean-plan --updates ${DAY:+--date "$DAY"} --force "$FORCE" ${REVISION:+--revision "$REVISION"}
 
   # The build runs the authors' code, so this job gets no token and no secrets. It only
   # writes a result file, which the publish job checks field by field before storing it.
@@ -85,7 +89,8 @@ jobs:
         env:
           REPO: ${{ matrix.repo }}
           PROJECT: ${{ matrix.path }}
-        run: python -m paperlane lean-run --repo "$REPO" --path "$PROJECT" --out result --minutes 90
+          REVISION: ${{ matrix.revision }}
+        run: python -m paperlane lean-run --repo "$REPO" --path "$PROJECT" --out result --minutes 90 ${REVISION:+--revision "$REVISION"}
 
       - name: Keep the end of the log
         if: always()

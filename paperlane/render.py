@@ -1027,7 +1027,9 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     if r.get("commit"):
         rows.append(("commit", f'<a class="mono" href="https://github.com/{esc(repo)}/tree/{esc(r["commit"])}" target="_blank" rel="noopener">{esc(r["commit"][:12])}</a>'))
     if r.get("source"):
-        rows.append(("built", "the newest commit on the default branch"))
+        rows.append(("built", "the requested pinned revision" if r["source"] == "pinned revision" else "the newest commit on the default branch"))
+    if r.get("requested_commit"):
+        rows.append(("requested commit", f'<code>{esc(r["requested_commit"])}</code>'))
     if r.get("toolchain"):
         rows.append(("lean", f'<span class="mono">{esc(r["toolchain"])}</span>'))
     if r.get("mathlib"):
@@ -1171,7 +1173,7 @@ def lean_index_html(results, papers_of, kept, base, built):
 
 
 LEAN_FIELDS = ("status", "sorries", "theorems", "declarations", "axioms", "axiom_note", "reason", "lean_errors", "detail",
-               "commit", "source", "toolchain", "mathlib", "path", "assumptions", "reports", "lean_files", "lean_lines",
+               "commit", "source", "requested_commit", "toolchain", "mathlib", "path", "assumptions", "reports", "lean_files", "lean_lines",
                "build_seconds", "checked_at", "run", "theorem_report")
 
 
