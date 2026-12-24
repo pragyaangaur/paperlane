@@ -115,6 +115,7 @@ def inspect_source(body):
                 if not info.is_dir():
                     observe(info.filename, info.file_size, lambda: archive.open(info))
     else:
+        buffer.seek(0)
         try:
             archive = tarfile.open(fileobj=buffer, mode="r:")
         except tarfile.TarError:

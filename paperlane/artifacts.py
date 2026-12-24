@@ -156,6 +156,7 @@ def extract_archive(body, target):
                     raise ValueError("Source ZIP contains an unsupported member")
                 write_member(info.filename, info.is_dir(), lambda: archive.open(info))
     else:
+        buffer.seek(0)
         with tarfile.open(fileobj=buffer, mode="r:") as archive:
             members = archive.getmembers()
             if len(members) > MAX_MEMBERS:
