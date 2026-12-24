@@ -11,7 +11,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import USER_AGENT, arxiv, digest, leancheck, licenses, render, signals
+from . import USER_AGENT, arxiv, digest, hexagon, leancheck, licenses, render, signals
 
 
 def load_days(data):
@@ -70,6 +70,13 @@ def cmd_fetch(args):
     print(f"Wrote {path} with {len(day['papers'])} papers")
     set_output("changed", "true")
     set_output("date", day["date"])
+
+
+def cmd_hexagon_fetch(args):
+    changed = hexagon.fetch(args.hexagon, initial_days=args.days, ids=args.id, check_github=not args.no_github,
+                            token=os.environ.get("GITHUB_TOKEN"), results=leancheck.load(args.lean))
+    print(f"Hexagon: {len(hexagon.load(args.hexagon)['papers'])} stored works")
+    set_output("changed", "true" if changed else "false")
 
 
 def cmd_build(args):
@@ -234,6 +241,12 @@ def main():
     f.add_argument("--no-github", action="store_true", help="skip the Lean checks on GitHub repositories")
     f.add_argument("--force", action="store_true", help="rewrite the day even if it is already stored")
     f.add_argument("--wait", type=int, default=0, help="on a weekday, keep checking an empty feed for up to this many minutes")
+    h = sub.add_parser("hexagon-fetch", help="fetch recent Hexagon works through its public API")
+    h.add_argument("--hexagon", default=str(hexagon.STORE), help="stored Hexagon works")
+    h.add_argument("--lean", default="data/lean.json", help="existing Lean build results")
+    h.add_argument("--days", type=int, help="scan this many days back instead of the incremental window")
+    h.add_argument("--id", action="append", default=[], help="fetch and retain a specific Hexagon identifier; repeatable")
+    h.add_argument("--no-github", action="store_true", help="skip network repository checks")
     b = sub.add_parser("build", help="render the site from stored days")
     b.add_argument("--out", default="_site")
     b.add_argument("--base-url", default=os.environ.get("PAPERLANE_BASE_URL", "http://localhost:8000"))
@@ -276,7 +289,7 @@ def main():
     c.add_argument("--site", required=True, help="the live site's base URL")
     c.add_argument("--final", action="store_true", help="fail when today's issue is missing (the last run of the day)")
     args = ap.parse_args()
-    {"fetch": cmd_fetch, "build": cmd_build, "check": cmd_check, "lean-plan": cmd_lean_plan, "lean-run": cmd_lean_run,
+    {"fetch": cmd_fetch, "hexagon-fetch": cmd_hexagon_fetch, "build": cmd_build, "check": cmd_check, "lean-plan": cmd_lean_plan, "lean-run": cmd_lean_run,
      "lean-record": cmd_lean_record, "digest": cmd_digest, "licenses": cmd_licenses}[args.cmd](args)
 
 

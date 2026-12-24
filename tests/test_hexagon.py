@@ -1,0 +1,57 @@
+"""Offline tests for the public Hexagon API adapter."""
+import unittest
+from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
+
+from paperlane import hexagon
+
+
+NOW = datetime(2026, 12, 24, 12, tzinfo=timezone.utc)
+
+
+def work(pid="2612.00420", version=1, published="2026-12-24T10:00:00Z", **kw):
+    return {"identifier": pid, "versionNumber": version, "title": "A Lean result", "abstract": "Lean 4 proof.",
+            "comments": "Code: https://github.com/Example/Theorem", "subject": "math.CO",
+            "crossListSubjects": ["math.NT"], "authors": [{"name": "A. Contributor"}],
+            "authorshipMode": "no-human-author-claimed", "humanUnderstanding": "some", "publishedAt": published,
+            "status": "published", "license": "CC BY 4.0", "arxivId": "2612.00420v2", **kw}
+
+
+class HexagonTest(unittest.TestCase):
+    def test_api_cursor_and_cutoff(self):
+        pages = iter([
+            {"works": [work()], "page": {"has_more": True, "next_cursor": "cursor+A"}},
+            {"works": [work("2612.00001", published="2026-12-20T10:00:00Z")], "page": {"has_more": True}},
+        ])
+        urls = []
+        def get(url):
+            urls.append(url)
+            return next(pages)
+        self.assertEqual(len(hexagon.read_works(NOW - timedelta(days=1), get, lambda _: None)), 1)
+        self.assertIn("cursor=cursor%2BA", urls[1])
+
+    def test_normalise(self):
+        p = hexagon.normalise(work())
+        self.assertEqual((p["source"], p["id"], p["arxiv_id"]), ("hexagon", "2612.00420", "2612.00420v2"))
+        self.assertEqual(p["links"]["abs"], "https://hexagonmath.org/abs/2612.00420v1")
+        self.assertEqual(p["math_categories"], ["math.CO", "math.NT"])
+        self.assertEqual(p["authors"], ["A. Contributor"])
+        self.assertNotIn("abstract", p)
+
+    def test_merge_keeps_lean_works_and_canonical_repositories(self):
+        result = {"repo": "example/theorem", "status": "ok", "lean": True, "lean_paths": ["lean-toolchain"]}
+        with patch("paperlane.signals.lean_check", return_value=result) as check:
+            data = hexagon.merge({}, [work()], NOW, {"example/theorem": {}})
+            self.assertEqual(check.call_args.args[0], "example/theorem")
+            same = hexagon.merge(data, [work()], NOW + timedelta(hours=1), {"example/theorem": {}})
+            self.assertEqual(same, data)
+            self.assertEqual(check.call_count, 1)
+        self.assertEqual(hexagon.merge(data, [], NOW + timedelta(days=30)), data)
+        self.assertEqual(hexagon.days(data)[0]["papers"][0]["signals"]["github"][0]["repo"], "example/theorem")
+
+    def test_old_pinned_record_and_namespace(self):
+        old = work(published="2026-11-01T00:00:00Z")
+        data = hexagon.merge({}, [old], NOW, check_github=False, pin=True)
+        self.assertTrue(data["papers"][0]["pinned"])
+        self.assertEqual(hexagon.days(data)[0]["date"], "2026-11-01")
+        self.assertEqual(hexagon.merge(data, [], NOW + timedelta(days=30)), data)
