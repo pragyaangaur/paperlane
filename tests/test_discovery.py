@@ -24,6 +24,26 @@ class DiscoveryTest(unittest.TestCase):
         self.assertEqual(discovery.source_repos(text), ['author/deep_project'])
         self.assertEqual(discovery.source_repos(r'https://github.com/author/deep\_project'), ['author/deep_project'])
 
+    def test_archive_artifact_and_cited_revision(self):
+        archive = io.BytesIO()
+        with tarfile.open(fileobj=archive, mode="w") as tar:
+            for name in ("anc/lean/Main.lean", "anc/lean/lean-toolchain", "anc/lean/lakefile.toml"):
+                body = b"content"
+                member = tarfile.TarInfo(name)
+                member.size = len(body)
+                tar.addfile(member, io.BytesIO(body))
+        _, artifact = discovery.inspect_source(gzip.compress(archive.getvalue()))
+        self.assertEqual(artifact["lean_files"], 1)
+        self.assertEqual(len(artifact["project_files"]), 2)
+        sha = "b" * 40
+        url = f"https://github.com/owner/proof/tree/{sha}/formal/lean"
+        link = signals.github_link_details(url)
+        self.assertEqual(link["linked_revision"], sha)
+        self.assertEqual(link["project_hint"], "formal/lean")
+        paper = sample_day()["papers"][0]
+        paper["signals"]["github"] = [{"repo": "owner/proof", "lean": True, "lean_paths": ["lean-toolchain", "lakefile.toml", "formal/lean/lean-toolchain", "formal/lean/lakefile.toml"], **link}]
+        self.assertEqual(leancheck.plan([{"date": "2026-10-23", "papers": [paper]}], {}), [{"repo": "owner/proof", "path": "formal/lean", "revision": sha}])
+
     def test_explicit_hexagon_formalizations(self):
         paper = {'source': 'hexagon', 'id': '2612.00001', 'title': 'A math paper', 'formalizations': [
             {'platform': 'Lean 4', 'url': 'https://github.com/owner/proofs/tree/main/lean'}]}

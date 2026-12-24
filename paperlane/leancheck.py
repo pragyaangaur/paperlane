@@ -648,7 +648,7 @@ def iso(dt):
     return dt.isoformat().replace("+00:00", "Z")
 
 
-def project_dir(lean_paths):
+def project_dir(lean_paths, hint=None):
     """Prefer a directory containing both the toolchain and a Lake configuration."""
     groups = {}
     for p in lean_paths:
@@ -658,6 +658,10 @@ def project_dir(lean_paths):
     complete = [d for d, names in groups.items() if "lean-toolchain" in names and names.intersection({"lakefile.lean", "lakefile.toml"})]
     toolchains = [d for d, names in groups.items() if "lean-toolchain" in names]
     choices = complete or toolchains or list(groups)
+    if hint:
+        matching = [d for d in choices if d == hint or (d and hint.startswith(d + "/"))]
+        if matching:
+            return max(matching, key=len)
     return min(choices, key=lambda d: (d.count("/") if d else -1, d)) if choices else ""
 
 
@@ -714,7 +718,11 @@ def plan(days, results, when=None, force=(), limit=MAX_PER_RUN):
                 if old and not due and (p.get("signals") or {}).get("new_version"):
                     due = (day["date"] > old["checked_at"][:10] and when - datetime.fromisoformat(old["checked_at"].replace("Z", "+00:00")) > RECHECK_AFTER)
                 if due:
-                    jobs[repo] = {"repo": repo, "path": project_dir(g.get("lean_paths") or [])}
+                    job = {"repo": repo, "path": project_dir(g.get("lean_paths") or [], g.get("project_hint"))}
+                    revision = g.get("linked_revision")
+                    if not old and isinstance(revision, str) and COMMIT_RE.fullmatch(revision):
+                        job["revision"] = revision
+                    jobs[repo] = job
     return list(jobs.values())[:limit]
 
 

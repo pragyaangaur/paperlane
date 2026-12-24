@@ -61,7 +61,7 @@
   // thing on the page. Each card is typeset when it comes near the screen instead. Folded
   // and filtered cards are hidden, so they are never typeset until a reader shows them.
   function lazyMath(root) {
-    var cards = $$("article.paper", root);
+    var cards = $$("article.paper, article.catalog-row", root);
     if (cards.length < 12 || !("IntersectionObserver" in window)) { renderMath(root); return; }
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -1300,6 +1300,7 @@
             (!field.value || card.categories.indexOf(field.value) >= 0) && (!lean.checked || card.lean);
         });
         var visible = matches.slice(0, limit);
+        if (sort.value === "papers") matches.sort(function (a, b) { return b.listed.localeCompare(a.listed); });
         if (observer) observer.disconnect();
         list.innerHTML = visible.map(function (card) { return card.html; }).join("") || "<p>No indexed works match.</p>";
         stats.textContent = "Showing " + visible.length + " of " + matches.length + " matching works (" + cards.length + " indexed).";
@@ -1326,36 +1327,51 @@
   function cataloguePage() {
     var list = $("#catalog-list");
     if (!list) return;
-    var q = $("#catalog-q"), source = $("#catalog-source"), status = $("#catalog-status");
+    var q = $("#catalog-q"), source = $("#catalog-source"), status = $("#catalog-status"), sort = $("#catalog-sort");
     var count = $("#catalog-count"), more = $("#catalog-more"), empty = $("#catalog-empty");
-    var cards = Array.from(list.querySelectorAll(".catalog-row")), limit = 50;
+    var promise, generation = 0, limit = 50, observer;
     var params = new URLSearchParams(location.search);
     q.value = params.get("q") || params.get("id") || "";
     source.value = params.get("source") || "";
     status.value = params.get("status") || "";
     function update() {
-      var raw = q.value.trim(), hex = parseHexagonId(raw), arxiv = parseId(raw);
-      var repository = raw.match(/github\.com\/([\w.-]+\/[\w.-]+)/i);
-      var text = hex ? hex.id : (repository ? repository[1].replace(/\.git$/, "") : (arxiv && /^(?:arxiv:|https?:\/\/)/i.test(raw) ? arxiv.id : raw));
-      var selectedSource = hex ? "hexagon" : (/^(?:arxiv:|https?:\/\/(?:www\.)?arxiv\.org)/i.test(raw) ? "arxiv" : source.value);
-      var words = text.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
-      cards.forEach(function (card) {
-        var match = (!selectedSource || card.dataset.source === selectedSource) &&
-          (!status.value || card.dataset.status.split(" ").includes(status.value)) &&
-          words.every(function (word) { return card.dataset.search.includes(word); });
-        card.hidden = !match || n >= limit;
-        if (match) n++;
+      var ticket = ++generation;
+      if (!promise) promise = fetch("catalogue-cards.json").then(function (response) {
+        if (!response.ok) throw new Error("Catalogue fetch failed");
+        return response.json();
+      }).catch(function (error) { promise = null; throw error; });
+      count.textContent = "Searching…";
+      promise.then(function (cards) {
+        if (ticket !== generation) return;
+        var raw = q.value.trim(), hex = parseHexagonId(raw), arxiv = parseId(raw);
+        var repository = raw.match(/github\.com\/([\w.-]+\/[\w.-]+)/i);
+        var text = hex ? hex.id : (repository ? repository[1].replace(/\.git$/, "") : (arxiv && /^(?:arxiv:|https?:\/\/)/i.test(raw) ? arxiv.id : raw));
+        var selectedSource = hex ? "hexagon" : (/^(?:arxiv:|https?:\/\/(?:www\.)?arxiv\.org)/i.test(raw) ? "arxiv" : source.value);
+        var words = text.toLowerCase().split(/\s+/).filter(Boolean);
+        var matches = cards.filter(function (card) {
+          return (!selectedSource || card.source === selectedSource) &&
+            (!status.value || card.status.includes(status.value)) &&
+            words.every(function (word) { return card.search.includes(word); });
+        });
+        if (sort.value === "papers") matches.sort(function (a, b) { return b.listed.localeCompare(a.listed); });
+        if (observer) observer.disconnect();
+        list.innerHTML = matches.slice(0, limit).map(function (card) { return card.html; }).join("");
+        count.textContent = matches.length.toLocaleString() + (matches.length === 1 ? " paper" : " papers");
+        more.hidden = matches.length <= limit;
+        empty.hidden = matches.length !== 0;
+        externalize(list);
+        observer = lazyMath(list);
+      }).catch(function () {
+        if (ticket === generation) count.textContent = "Could not load the full catalogue. Please try again.";
       });
-      count.textContent = n.toLocaleString() + (n === 1 ? " paper" : " papers");
-      more.hidden = n <= limit;
-      empty.hidden = n !== 0;
     }
     function filter() { limit = 50; update(); }
     q.addEventListener("input", filter);
     source.addEventListener("change", filter);
     status.addEventListener("change", filter);
+    sort.addEventListener("change", filter);
     more.addEventListener("click", function () { limit += 50; update(); });
-    update();
+    if (q.value || source.value || status.value) update();
   }
 
   document.addEventListener("DOMContentLoaded", function () {

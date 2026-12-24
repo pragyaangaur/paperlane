@@ -1105,7 +1105,9 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
         source = p.get("source", "arxiv")
         href = f"{prefix}p/{catalogue_slug(p)}.html" if catalogue_slug(p) in kept else p["links"]["abs"]
         identifier = "arXiv" if source == "arxiv" else "hexagon"
-        items.append(f'<li><a href="{esc(href)}">{tex_text(p["title"])}</a> <span class="mono faint">{identifier}:{esc(p["id"])} · {esc(d["date"])}</span></li>')
+        origin = next((g.get("discovery") for g in (p.get("signals") or {}).get("github", []) if g["repo"] == repo), None)
+        detail = f" · {esc(origin)}" if origin else ""
+        items.append(f'<li><a href="{esc(href)}">{tex_text(p["title"])}</a> <span class="mono faint">{identifier}:{esc(p["id"])} · {esc(d["date"])}{detail}</span></li>')
     body = f"""<div class="wrap prose lean-page">
   <header class="issue-head"><p class="kicker mono"><a href="{prefix}lean.html">lean builds</a></p>
   <h1 class="mono repo"><a href="https://github.com/{esc(repo)}" target="_blank" rel="noopener">{esc(repo)}</a></h1>
@@ -1118,7 +1120,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
   {mapping_html(r, papers)}
   {theorem_report_html(r)}
   {history_html(hist, repo, prefix)}
-  <h2>Papers that link it</h2>
+  <h2>Associated papers</h2>
   <ul class="lean-papers">{''.join(items) or '<li>None in the stored issues.</li>'}</ul>
   <h2>What this checks</h2>
   <p>Paperlane cloned the repository, installed the Lean version named in <code>lean-toolchain</code>, downloaded Mathlib's cache when the project uses Mathlib and ran <code>lake build</code> on a clean machine. It counted the <code>declaration uses sorry</code> warnings. After a passing build it listed every axiom that the project's theorems rest on, as <code>#print axioms</code> would, and reports any beyond <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. An extra axiom can be a declared <code>axiom</code> or a use of <code>native_decide</code>. A passing build shows the project compiles at that commit. It does not show that the Lean statements match the theorems in the paper.</p>
@@ -1259,7 +1261,7 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
                 lic = (licences or {}).get(repo)
                 e["repos"][repo] = {"repo": repo, "url": f"https://github.com/{repo}", "page": f"{base}/lean/{repo}.html",
                                     "badge": f"{base}/lean/{repo}.svg", "label": leancheck.label(r),
-                                    "linked_version": p.get("version"),
+                                    "linked_version": None if any((g.get("discovery") or "").startswith("GitHub README") for g in (p.get("signals") or {}).get("github", []) if g["repo"] == repo) else p.get("version"),
                                     "discovery": next((g.get("discovery") for g in (p.get("signals") or {}).get("github", []) if g["repo"] == repo), None),
                                     "license": ({k: lic.get(k) for k in ("spdx", "name", "url", "checked_at")} if lic else None),
                                     **{k: r.get(k) for k in LEAN_FIELDS},
@@ -1278,7 +1280,7 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
                 mapping["matches_linked_version"] = mapping["current_version"]
                 mapping["current_version"] = mapping["version"] == e.get("version")
     return {"schema": 1, "generated": built,
-            "about": f"Paperlane's Lean build check for every paper that links a Lean project, keyed by {source} id. "
+            "about": f"Paperlane's Lean build checks for papers associated with public Lean projects, keyed by {source} id. "
                      "'builds' means the project compiled with no sorry on a clean machine. It does not mean the Lean "
                      "statements match the theorems in the paper. Axioms beyond propext, Classical.choice and Quot.sound "
                      "are listed under axioms (null when not checked). Each Lean project belongs to its authors: license gives "
@@ -1559,18 +1561,19 @@ def catalogue_papers(days):
     for (source, _), rows in grouped.items():
         rows.sort(key=lambda row: (row[0].get("version") or 1, row[1]["date"]), reverse=True)
         p, day, _ = rows[0]
+        artifact = next((row[0].get("source_artifact") for row in rows if row[0].get("version") == p.get("version") and row[0].get("source_artifact")), None)
         linked = {}
         for earlier, _, checks in rows:
             for g in checks:
-                linked.setdefault(g["repo"].lower(), {**g, "linked_version": earlier.get("version")})
+                linked.setdefault(g["repo"].lower(), {**g, "linked_version": None if (g.get("discovery") or "").startswith("GitHub README") else earlier.get("version")})
         sig = {**p.get("signals", {}), "github": list(linked.values()), "lean_repo": bool(linked)}
-        entries.append(({**p, "source": source, "signals": sig}, day))
+        entries.append(({**p, "source": source, "signals": sig, "source_artifact": artifact}, day))
     return sorted(entries, key=lambda row: (row[1]["date"], row[0]["id"]), reverse=True)
 
 
 def catalogue_status(p, results):
     checks = p["signals"]["github"]
-    return [results[g["repo"]]["status"] if g["repo"] in results else "queued" for g in checks] or ["unlocated"]
+    return [results[g["repo"]]["status"] if g["repo"] in results else "queued" for g in checks] or ["source-only" if p.get("source_artifact") else "unlocated"]
 
 
 def catalogue_links(p, results, prefix=""):
@@ -1582,30 +1585,46 @@ def catalogue_links(p, results, prefix=""):
         path = f'{prefix}lean/{repo}.html' if r else f'https://github.com/{repo}'
         state = r["status"] if r else "queued"
         older = f' <span class="faint">linked in v{g["linked_version"]}</span>' if g.get("linked_version") and g["linked_version"] != p.get("version") else ""
-        parts.append(f'<li><a href="{esc(path)}" class="catalog-repo mono">{esc(repo)}</a>{older} <span class="status-pill {state}">{esc(status)}</span></li>')
-    return '<ul class="catalog-repos">' + ''.join(parts) + '</ul>' if parts else '<p class="mono faint">Lean mentioned · repository not yet located</p>'
+        if g.get("discovery_url") and signals.github_repo(g["discovery_url"]):
+            provenance = f' <a class="mono faint" href="{esc(g["discovery_url"])}">{esc(g.get("discovery") or "paper link")}</a>'
+        else:
+            provenance = f' <span class="mono faint">{esc(g["discovery"])}</span>' if g.get("discovery") else ""
+        if g.get("linked_revision"):
+            provenance += f' <span class="mono faint">cites {esc(g["linked_revision"][:12])}</span>'
+        parts.append(f'<li><a href="{esc(path)}" class="catalog-repo mono">{esc(repo)}</a>{older} <span class="status-pill {state}">{esc(status)}</span>{provenance}</li>')
+    artifact = p.get("source_artifact")
+    note = f'<p class="mono faint"><a href="{esc(artifact["url"])}">arXiv source archive</a> · {artifact["lean_files"]:,} Lean files · archive build not yet available</p>' if artifact else ''
+    if parts:
+        return '<ul class="catalog-repos">' + ''.join(parts) + '</ul>' + note
+    return note or '<p class="mono faint">Lean mentioned · repository not yet located</p>'
 
 
-def catalogue_html(entries, results, base, built):
+def catalogue_cards(entries, results):
     rows = []
-    counts = {"arxiv": 0, "hexagon": 0}
-    checked = 0
     for p, day in entries:
         source = p["source"]
-        counts[source] += 1
         statuses = catalogue_status(p, results)
-        checked += any(status in leancheck.STATUSES for status in statuses)
         label = "arXiv" if source == "arxiv" else "Hexagon"
         search = " ".join([p["title"], p["id"], f'{p["id"]}v{p.get("version", 1)}', *p.get("authors", []), *p.get("categories", []), *(g["repo"] for g in p["signals"]["github"])])
-        rows.append(f'<article class="catalog-row" data-source="{source}" data-status="{" ".join(statuses)}" data-search="{esc(search.lower())}"><div class="catalog-meta mono"><span>{label}:{esc(p["id"])}v{p.get("version", 1)}</span><span>{esc(day["date"])}</span></div><h2><a href="p/{catalogue_slug(p)}.html">{tex_text(p["title"])}</a></h2><p class="authors">{esc(authors_text(p.get("authors", [])))}</p>{catalogue_links(p, results)}</article>')
+        checked_at = max((results[g["repo"]].get("checked_at", "") for g in p["signals"]["github"] if g["repo"] in results), default="")
+        date_label = f"checked {checked_at[:10]}" if checked_at else day["date"]
+        content = f'<article class="catalog-row"><div class="catalog-meta mono"><span>{label}:{esc(p["id"])}v{p.get("version", 1)}</span><span>{esc(date_label)}</span></div><h2><a href="p/{catalogue_slug(p)}.html">{tex_text(p["title"])}</a></h2><p class="authors">{esc(authors_text(p.get("authors", [])))}</p>{catalogue_links(p, results)}</article>'
+        rows.append({"source": source, "status": statuses, "search": search.lower(), "html": content, "checked_at": checked_at, "listed": day["date"]})
+    return sorted(rows, key=lambda row: (row["checked_at"], row["listed"]), reverse=True)
+
+
+def catalogue_html(entries, results, base, built, cards=None):
+    cards = catalogue_cards(entries, results) if cards is None else cards
+    counts = {source: sum(row["source"] == source for row in cards) for source in ("arxiv", "hexagon")}
+    checked = sum(any(status in leancheck.STATUSES for status in row["status"]) for row in cards)
     body = f"""<div class="wrap catalog">
 <header class="issue-head catalog-hero"><p class="kicker mono">arXiv + Hexagon</p><h1>Mathematics, <em>checked in Lean.</em></h1>
 <p class="lede">Independent clean-machine builds, theorem-level evidence and exact repository revisions for formalized research.</p>
 <div class="catalog-stats"><div><strong>{len(entries):,}</strong><span>papers tracked</span></div><div><strong>{checked:,}</strong><span>papers with checks</span></div><div><strong>{len(results):,}</strong><span>repositories checked</span></div></div></header>
 <div class="catalog-controls" id="catalog-controls"><label class="catalog-search"><span class="sr">Search papers</span><input id="catalog-q" type="search" placeholder="Search papers, authors, IDs or GitHub repositories" autocomplete="off"></label>
-<div class="catalog-filters mono"><label>Source <select id="catalog-source"><option value="">Both sources</option><option value="arxiv">arXiv ({counts['arxiv']:,})</option><option value="hexagon">Hexagon ({counts['hexagon']:,})</option></select></label><label>Result <select id="catalog-status"><option value="">All results</option><option value="builds">Builds</option><option value="sorry">Builds with sorry</option><option value="fails">Fails</option><option value="timeout">Time limit</option><option value="error">Check error</option><option value="queued">Awaiting check</option><option value="unlocated">Repository not located</option></select></label></div></div>
+<div class="catalog-filters mono"><label>Source <select id="catalog-source"><option value="">Both sources</option><option value="arxiv">arXiv ({counts['arxiv']:,})</option><option value="hexagon">Hexagon ({counts['hexagon']:,})</option></select></label><label>Result <select id="catalog-status"><option value="">All results</option><option value="builds">Builds</option><option value="sorry">Builds with sorry</option><option value="fails">Fails</option><option value="timeout">Time limit</option><option value="error">Check error</option><option value="queued">Awaiting check</option><option value="source-only">Lean source archive</option><option value="unlocated">Repository not located</option></select></label><label>Sort <select id="catalog-sort"><option value="checks">Latest checks</option><option value="papers">Latest papers</option></select></label></div></div>
 <div class="catalog-heading mono"><span id="catalog-count" aria-live="polite">{len(entries):,} papers</span><a href="about.html#submit">Submit a project ↗</a></div>
-<div id="catalog-list">{''.join(rows)}</div><p id="catalog-empty" hidden>No matching papers. <a href="about.html#submit">Suggest a missing project.</a></p><button class="btn ghost" id="catalog-more" hidden>Show more</button>
+<div id="catalog-list">{''.join(row["html"] for row in cards[:50])}</div><p id="catalog-empty" hidden>No matching papers. <a href="about.html#submit">Suggest a missing project.</a></p><button class="btn ghost" id="catalog-more"{" hidden" if len(cards) <= 50 else ""}>Show more</button><noscript><p><a href="lean/catalogue.json">Open the full paper catalogue JSON.</a></p></noscript>
 <section class="prose catalog-end"><h2>Use the evidence</h2><p>Build results record the exact commit, toolchain, axioms and theorem details when available. A passing build establishes compilation at that revision. Paper-to-Lean correspondence relies on documented result mappings.</p><p><a href="lean/catalogue.json">Paper catalogue JSON</a> · <a href="lean/papers.json">arXiv reports</a> · <a href="lean/hexagon-papers.json">Hexagon reports</a> · <a href="feed.xml">Lean checks RSS</a></p></section></div>"""
     return page("Paperlane · Independent Lean checks", body, "", built, "Independent build checks for Lean formalizations linked to arXiv and Hexagon research.", base, "catalogue", "papers", "index.html")
 
@@ -1619,6 +1638,9 @@ def catalogue_paper_html(p, day, results, base, built):
 
 def catalogue_paper_md(p, day, results, base):
     links = [f'- [{g["repo"]}]({base}/lean/{g["repo"]}.html): {leancheck.label(results[g["repo"]])}' if g["repo"] in results else f'- [{g["repo"]}](https://github.com/{g["repo"]}): awaiting check' for g in p["signals"]["github"]]
+    if p.get("source_artifact"):
+        artifact = p["source_artifact"]
+        links.append(f'- [arXiv source archive]({artifact["url"]}): {artifact["lean_files"]} Lean files, archive build not yet available.')
     return "\n".join([f'# {p["title"]}', '', f'- Paper: {p["links"]["abs"]}', f'- Authors: {", ".join(p.get("authors", []))}', '', '## Lean projects', *(links or ['Lean mentioned; repository not yet located.']), single_mapping_md(p, base), '', p.get("abstract") or '', ''])
 
 
@@ -1658,11 +1680,13 @@ def build(days, out, base, built_dt=None, goatcounter=None, kit_form=None, lean=
         slug = catalogue_slug(p)
         (out / "p" / f"{slug}.html").write_text(catalogue_paper_html(p, day, lean, base, built))
         (out / "p" / f"{slug}.md").write_text(catalogue_paper_md(p, day, lean, base))
-    (out / "index.html").write_text(catalogue_html(entries, lean, base, built))
+    cards = catalogue_cards(entries, lean)
+    (out / "index.html").write_text(catalogue_html(entries, lean, base, built, cards))
+    (out / "catalogue-cards.json").write_text(json.dumps(cards, ensure_ascii=False, separators=(",", ":")) + "\n")
     (out / "about.html").write_text(catalogue_about(base, built))
     kept = {catalogue_slug(p) for p, _ in entries}
     paths = lean_site(out, lean, arxiv_days, kept, base, built, licences, history, hex_days)
-    catalogue = {"schema": 1, "generated": built, "papers": {f'{p["source"]}:{p["id"]}': {"source": p["source"], "id": p["id"], "version": p.get("version"), "title": p["title"], "authors": p.get("authors", []), "url": p["links"]["abs"], "page": f"{base}/p/{catalogue_slug(p)}.html", "repos": [{"repo": g["repo"], "linked_version": g.get("linked_version"), "discovery": g.get("discovery"), "status": lean.get(g["repo"], {}).get("status", "queued"), "url": f"https://github.com/{g['repo']}"} for g in p["signals"]["github"]], "status": catalogue_status(p, lean), "listed": day["date"]} for p, day in entries}}
+    catalogue = {"schema": 1, "generated": built, "papers": {f'{p["source"]}:{p["id"]}': {"source": p["source"], "id": p["id"], "version": p.get("version"), "title": p["title"], "authors": p.get("authors", []), "url": p["links"]["abs"], "page": f"{base}/p/{catalogue_slug(p)}.html", "repos": [{"repo": g["repo"], "linked_version": g.get("linked_version"), "discovery": g.get("discovery"), "discovery_url": g.get("discovery_url"), "linked_revision": g.get("linked_revision"), "status": lean.get(g["repo"], {}).get("status", "queued"), "url": f"https://github.com/{g['repo']}"} for g in p["signals"]["github"]], "status": catalogue_status(p, lean), "source_artifact": p.get("source_artifact"), "listed": day["date"]} for p, day in entries}}
     (out / "lean" / "catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, indent=1) + "\n")
     # Keep a small ingestion freshness endpoint for the scheduled deploy check.
     (out / "latest.json").write_text(json.dumps({"date": days[0]["date"] if days else None, "catalogue": f"{base}/lean/catalogue.json"}) + "\n")

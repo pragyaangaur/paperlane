@@ -17,6 +17,11 @@ from . import USER_AGENT
 
 CODE_HOSTS = {"github.com", "gitlab.com", "codeberg.org", "bitbucket.org", "git.sr.ht", "huggingface.co"}
 LEAN_FILES = {"lean-toolchain", "lakefile.lean", "lakefile.toml"}
+# Common libraries and tools, frequently cited as dependencies in manuscripts.
+SHARED_LEAN_REPOS = {"leanprover/lean", "leanprover/lean4", "leanprover/elan", "leanprover/cslib",
+                     "leanprover-community/mathlib", "leanprover-community/mathlib4",
+                     "leanprover/std4", "leanprover-community/batteries", "leanprover-community/aesop",
+                     "cslib-community/cslib-frontier", "google-deepmind/formal-conjectures"}
 REPO_RE = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 GITHUB_NOT_USERS = {"orgs", "topics", "sponsors", "features", "about", "marketplace", "settings", "search"}
 
@@ -69,15 +74,49 @@ def github_repo(url):
     return name if REPO_RE.fullmatch(name) and all(p not in (".", "..") for p in name.split("/")) else None
 
 
-def lean_check(repo, cache, token=None):
+
+def github_link_details(url):
+    """Keep a link's explicit Git revision and project path hint when present."""
+    if not github_repo(url):
+        return {}
+    parts = urllib.parse.urlsplit(url).path.strip("/").split("/")
+    details = {"discovery_url": url}
+    if len(parts) >= 4 and parts[2] in ("tree", "blob", "commit"):
+        ref = parts[3]
+        if re.fullmatch(r"[0-9a-f]{40}", ref):
+            details["linked_revision"] = ref
+        if parts[2] in ("tree", "blob") and (details.get("linked_revision") or ref in ("main", "master", "HEAD")):
+            path = parts[4:] if parts[2] == "tree" else parts[4:-1]
+            if path and all(re.fullmatch(r"[A-Za-z0-9_.-]+", part) and part not in (".", "..") for part in path):
+                details["project_hint"] = "/".join(path)
+    return details
+
+
+def preferred_repo_links(links):
+    """Prefer commit or release links over an unversioned repository URL."""
+    found = {}
+    for link in links:
+        repo = github_repo(link)
+        if not repo or repo.lower() in SHARED_LEAN_REPOS:
+            continue
+        details = github_link_details(link)
+        score = 2 if details.get("linked_revision") else (1 if "/releases/tag/" in link else 0)
+        old = found.get(repo.lower())
+        if old is None or score > old[0]:
+            found[repo.lower()] = (score, repo, link)
+    return {repo: link for _, repo, link in found.values()}
+
+def lean_check(repo, cache, token=None, revision=None):
     """Look for a Lean project file anywhere in a GitHub repo's default branch.
 
     Returns {"repo", "status", "lean", "lean_paths"} where status is "ok", "missing"
     (no such public repo) or "error", and lean is True, False or None when unknown.
     """
-    if repo in cache:
-        return cache[repo]
-    url = f"https://api.github.com/repos/{repo}/git/trees/HEAD?recursive=1"
+    cache_key = (repo, revision) if revision else repo
+    if cache_key in cache:
+        return cache[cache_key]
+    ref = revision if revision and re.fullmatch(r"[0-9a-f]{40}", revision) else "HEAD"
+    url = f"https://api.github.com/repos/{repo}/git/trees/{ref}?recursive=1"
     headers = {"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -99,7 +138,7 @@ def lean_check(repo, cache, token=None):
     except (urllib.error.URLError, TimeoutError, ValueError) as e:
         result["status"] = "error"
         print(f"  GitHub check failed for {repo}: {e}")
-    cache[repo] = result
+    cache[cache_key] = result
     return result
 
 
@@ -123,12 +162,14 @@ def compute(paper, cache, check_github=True, token=None, extra=None):
         if u not in links:
             links.append(u)
     code = [u for u in links if host(u) in CODE_HOSTS]
-    repos = []
-    for u in code:
-        r = github_repo(u)
-        if r and r.lower() not in {name.lower() for name in repos}:
-            repos.append(r)
-    checks = [{**lean_check(r, cache, token), "discovery": "explicit paper link"} for r in repos] if check_github else []
+    repos = preferred_repo_links(code)
+    checks = []
+    if check_github:
+        for repo, link in repos.items():
+            detail = github_link_details(link)
+            revision = detail.get("linked_revision")
+            checked = lean_check(repo, cache, token, revision) if revision else lean_check(repo, cache, token)
+            checks.append({**checked, **detail, "discovery": "explicit paper link"})
     return {
         "code_links": code,
         "other_links": [u for u in links if u not in code],

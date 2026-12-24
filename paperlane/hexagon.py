@@ -176,8 +176,8 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
         # is not available under a redistribution licence.
         candidate = {**paper, "abstract": text(work.get("abstract")), "comments": text(work.get("comments"))}
         found = signals.compute(candidate, {}, check_github=False)
-        repos = list(dict.fromkeys(repo for u in found["code_links"] if (repo := signals.github_repo(u))
-                                   and leancheck.REPO_RE.fullmatch(repo)))
+        repo_links = signals.preferred_repo_links(found["code_links"])
+        repos = [repo for repo in repo_links if leancheck.REPO_RE.fullmatch(repo)]
         old_checks = {g["repo"].lower(): g for g in (old_paper or {}).get("signals", {}).get("github", [])}
         checks = {}
         for repo in repos:
@@ -189,7 +189,7 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
             elif check_github:
                 checks[actual] = None
                 pending.add(actual)
-        staged[paper["id"]] = (paper, found, checks)
+        staged[paper["id"]] = (paper, found, checks, {repo.lower(): url for repo, url in repo_links.items()})
     observed = {}
     if pending:
         print(f"Hexagon: checking {len(pending)} public GitHub repository trees", flush=True)
@@ -200,8 +200,8 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
                 observed[repo] = result
                 if len(observed) % 25 == 0:
                     print(f"Hexagon: checked {len(observed)}/{len(pending)} repositories", flush=True)
-    for pid, (paper, found, checks) in staged.items():
-        checked = [{**(prior or observed[repo]), "discovery": "explicit paper link"} for repo, prior in checks.items()]
+    for pid, (paper, found, checks, links) in staged.items():
+        checked = [{**(prior or observed[repo]), **signals.github_link_details(links.get(repo.lower(), "")), "discovery": "explicit paper link"} for repo, prior in checks.items()]
         found.update(github=checked, lean_repo=any(g.get("lean") for g in checked))
         paper["signals"] = found
         papers[pid] = paper

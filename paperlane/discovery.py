@@ -79,8 +79,8 @@ def github_json(path, token=None):
     return json.loads(read_bytes("https://api.github.com/" + path, limit=MAX_TEXT, token=token))
 
 
-def text_from_source(body):
-    """Read textual TeX/source archive members in memory; never extract or run them."""
+def inspect_source(body):
+    """Read source in memory and detect ancillary Lean files without extracting them."""
     if body.startswith(b"\x1f\x8b"):
         with gzip.GzipFile(fileobj=io.BytesIO(body)) as stream:
             body = stream.read(MAX_DOWNLOAD + 1)
@@ -89,21 +89,28 @@ def text_from_source(body):
     try:
         archive = tarfile.open(fileobj=io.BytesIO(body), mode="r:")
     except tarfile.TarError:
-        return body[:MAX_TEXT].decode("utf-8", "replace")
-    chunks, remaining = [], MAX_TEXT
+        return body[:MAX_TEXT].decode("utf-8", "replace"), None
+    chunks, remaining, lean_files, markers = [], MAX_TEXT, 0, []
     with archive:
         for member in archive:
-            if not member.isfile() or not member.name.lower().endswith((".tex", ".bib", ".md", ".txt", ".lean", ".rst")):
+            if not member.isfile():
                 continue
-            if member.size > remaining:
+            name = member.name.rsplit("/", 1)[-1]
+            if name.endswith(".lean"):
+                lean_files += 1
+            if name in signals.LEAN_FILES:
+                markers.append(member.name)
+            if not member.name.lower().endswith((".tex", ".bib", ".md", ".txt", ".rst")) or member.size > remaining:
                 continue
             stream = archive.extractfile(member)
             if stream:
                 chunks.append(stream.read(member.size).decode("utf-8", "replace"))
                 remaining -= member.size
-            if remaining <= 0:
-                break
-    return "\n".join(chunks)
+    return "\n".join(chunks), ({"lean_files": lean_files, "project_files": markers[:100]} if lean_files else None)
+
+
+def text_from_source(body):
+    return inspect_source(body)[0]
 
 
 def pdf_text(body):
@@ -116,33 +123,44 @@ def pdf_text(body):
     return result.stdout[:MAX_TEXT].decode("utf-8", "replace") if result.returncode == 0 else ""
 
 
-def paper_text(p, read=read_bytes):
+def read_manuscript(p, read=read_bytes):
     source, pid, version = p.get("source", "arxiv"), p["id"], p.get("version", 1)
     valid = arxiv.ID_RE.fullmatch(pid) if source == "arxiv" else hexagon.ID_RE.fullmatch(pid)
     if not valid or not isinstance(version, int) or version < 1:
-        return ""
+        return "", None
     ident = f"{pid}v{version}"
     if source == "arxiv":
         try:
-            text = text_from_source(read(f"https://arxiv.org/src/{ident}"))
+            url = f"https://arxiv.org/src/{ident}"
+            text, artifact = inspect_source(read(url))
+            if artifact:
+                return text, {**artifact, "url": url}
             # A successful source request may still be an HTML error page.
             if not text.lstrip().lower().startswith(("<!doctype html", "<html")) and text.strip():
-                return text
+                return text, None
         except (OSError, ValueError, tarfile.TarError) as exc:
             print(f"  source unavailable for {key(p)}: {exc}")
         time.sleep(arxiv.API_PAUSE)
     domain = "arxiv.org" if source == "arxiv" else "hexagonmath.org"
     try:
-        return pdf_text(read(f"https://{domain}/pdf/{ident}"))
+        return pdf_text(read(f"https://{domain}/pdf/{ident}")), None
     except (OSError, ValueError) as exc:
         print(f"  PDF unavailable for {key(p)}: {exc}")
-        return ""
+        return "", None
+
+
+def paper_text(p, read=read_bytes):
+    return read_manuscript(p, read)[0]
+
+
+def source_links(text):
+    # TeX escapes underscores in URLs; PDF extracts sometimes break after a slash.
+    text = re.sub(r"(github\.com/[^\s<>]+/)\s*\n\s*", r"\1", text.replace(r"\_", "_"))
+    return signals.preferred_repo_links(signals.find_links(text))
 
 
 def source_repos(text):
-    # TeX escapes underscores in URLs; PDF extracts sometimes break after a slash.
-    text = re.sub(r"(github\.com/[^\s<>]+/)\s*\n\s*", r"\1", text.replace(r"\_", "_"))
-    return list(dict.fromkeys(repo for url in signals.find_links(text) if (repo := signals.github_repo(url))))
+    return list(source_links(text))
 
 
 def comparable(text):
@@ -171,7 +189,7 @@ def github_matches(p, token=None, get=github_json):
         answer = get("search/repositories?" + urllib.parse.urlencode({"q": query, "per_page": 8}), token)
         for item in answer.get("items", []):
             repo = item.get("full_name", "")
-            if not leancheck.REPO_RE.fullmatch(repo) or repo.lower() in seen or item.get("private"):
+            if not leancheck.REPO_RE.fullmatch(repo) or repo.lower() in signals.SHARED_LEAN_REPOS or repo.lower() in seen or item.get("private"):
                 continue
             seen.add(repo.lower())
             try:
@@ -215,7 +233,7 @@ def reverse_github_scan(store, canonical, cache, token, when, get=github_json):
             links = {}
             for item in rows:
                 repo = item.get("full_name", "")
-                if not leancheck.REPO_RE.fullmatch(repo) or item.get("private"):
+                if not leancheck.REPO_RE.fullmatch(repo) or repo.lower() in signals.SHARED_LEAN_REPOS or item.get("private"):
                     continue
                 try:
                     doc = get(f"repos/{repo}/readme", token)
@@ -270,6 +288,8 @@ def add_candidate(store, p, listed=None, requested=False):
     old = candidates.get(ident)
     if old:
         previous = old["paper"].get("signals", {})
+        if old["paper"].get("source_artifact") and not p.get("source_artifact"):
+            p["source_artifact"] = old["paper"]["source_artifact"]
         checks = {g["repo"].lower(): g for g in sig.get("github", [])}
         checks.update({g["repo"].lower(): g for g in previous.get("github", [])})
         sig = {**sig, "github": list(checks.values()), "lean_repo": any(g.get("lean") for g in checks.values()),
@@ -280,11 +300,11 @@ def add_candidate(store, p, listed=None, requested=False):
     return row != old
 
 
-def discover_one(entry, cache, canonical, token=None, text=paper_text, search=github_matches):
+def discover_one(entry, cache, canonical, token=None, text=read_manuscript, search=github_matches):
     p = entry["paper"]
     sig = p.get("signals") or {}
     checks = {g["repo"].lower(): g for g in sig.get("github", [])}
-    links = {repo: "paper metadata" for u in sig.get("code_links", []) if (repo := signals.github_repo(u))}
+    links = {repo: ("paper metadata", link) for repo, link in signals.preferred_repo_links(sig.get("code_links", [])).items()}
     if p.get("source") == "hexagon":
         try:
             raw = hexagon.read_work(f'{p["id"]}v{p.get("version", 1)}')
@@ -294,30 +314,47 @@ def discover_one(entry, cache, canonical, token=None, text=paper_text, search=gi
             detail = signals.compute(enriched, {}, check_github=False)
             sig["mentions_lean"] = sig.get("mentions_lean") or detail["mentions_lean"]
             p["formalizations"] = enriched["formalizations"]
-            for link in detail["code_links"]:
-                repo = signals.github_repo(link)
-                if repo:
-                    links[repo] = "Hexagon work metadata"
+            for repo, link in signals.preferred_repo_links(detail["code_links"]).items():
+                links[repo] = ("Hexagon work metadata", link)
         except (OSError, ValueError, KeyError) as exc:
             print(f"  Hexagon detail lookup failed for {key(p)}: {exc}")
     def observe(repos):
-        for repo, origin in repos.items():
+        for repo, (origin, link) in repos.items():
+            if repo.lower() in signals.SHARED_LEAN_REPOS:
+                continue
             actual = canonical.setdefault(repo.lower(), repo)
             old = checks.get(actual.lower())
             if old and old.get("lean"):
                 continue
-            check = signals.lean_check(actual, cache, token)
-            checks[actual.lower()] = {**check, "discovery": origin}
+            detail = signals.github_link_details(link)
+            # A release tag is an author-provided revision link; resolve it once to a SHA.
+            if "/releases/tag/" in link and not detail.get("linked_revision"):
+                ref = urllib.parse.urlsplit(link).path.split("/releases/tag/", 1)[1]
+                if ref and len(ref) <= 150:
+                    try:
+                        commit = github_json(f"repos/{actual}/commits/{urllib.parse.quote(urllib.parse.unquote(ref), safe='')}", token).get("sha", "")
+                        if leancheck.COMMIT_RE.fullmatch(commit):
+                            detail["linked_revision"] = commit
+                    except (OSError, ValueError, KeyError):
+                        pass
+            revision = detail.get("linked_revision")
+            check = signals.lean_check(actual, cache, token, revision) if revision else signals.lean_check(actual, cache, token)
+            checks[actual.lower()] = {**check, **detail, "discovery": origin}
     observe(links)
     # Dive into the manuscript when metadata alone has not located a Lean project.
     # A source scan is also useful for papers with a generic code link but no Lean mention.
     if not any(g.get("lean") for g in checks.values()):
         manuscript = text(p)
+        if isinstance(manuscript, tuple):
+            manuscript, artifact = manuscript
+            if artifact:
+                p["source_artifact"] = artifact
+                sig["mentions_lean"] = True
         if signals.LEAN_RE.search(manuscript):
             sig["mentions_lean"] = True
-        observe({repo: "paper source or PDF" for repo in source_repos(manuscript)})
+        observe({repo: ("paper source or PDF", link) for repo, link in source_links(manuscript).items()})
     if sig.get("mentions_lean") and not any(g.get("lean") for g in checks.values()):
-        observe({repo: "GitHub README matches paper" for repo in search(p, token)})
+        observe({repo: ("GitHub README matches paper", f"https://github.com/{repo}") for repo in search(p, token)})
     sig.update(github=list(checks.values()), lean_repo=any(g.get("lean") for g in checks.values()))
     p["signals"] = sig
     entry["attempted_at"] = leancheck.iso(leancheck.now())
