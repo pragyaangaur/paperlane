@@ -113,8 +113,9 @@ def cmd_lean_plan(args):
             if repo not in results and repo not in candidates:
                 sys.exit(f"The forced repository {repo} is not listed in Paperlane")
             job = {"repo": repo, "path": results.get(repo, {}).get("path") or candidates.get(repo, {}).get("path", "")}
-            if args.revision:
-                job["revision"] = args.revision
+            revision = args.revision or (candidates.get(repo, {}).get("revision") if repo not in results else None)
+            if revision:
+                job["revision"] = revision
             jobs.append(job)
         if len(jobs) > leancheck.MAX_PER_RUN:
             sys.exit(f"A forced run supports up to {leancheck.MAX_PER_RUN} repositories")
