@@ -71,6 +71,7 @@
       });
     }, { rootMargin: "800px 0px" });
     cards.forEach(function (c) { seen.observe(c); });
+    return seen;
   }
 
   // arXiv ids: new style 2610.30655, old style math/0601001, with or without a version.
@@ -1262,24 +1263,25 @@
     var bar = $("#hexagon-filters");
     if (!bar) return;
     var q = $("#hexagon-q"), field = $("#hexagon-field"), lean = $("#hexagon-lean");
-    var stats = $("#hexagon-stats"), lookup = $("#hexagon-lookup");
-    var originalStats = stats.textContent;
-    var cards = $$(".hexagon-work");
-    var searchText = cards.map(function (card) { return (card.dataset.search + " " + (($(".abstract", card) || {}).textContent || "")).toLowerCase(); });
+    var stats = $("#hexagon-stats"), lookup = $("#hexagon-lookup"), list = $("#hexagon-list");
+    var more = $("#hexagon-more"), pageSize = Number(list.dataset.pageSize);
+    var limit = pageSize, dataPromise = null, generation = 0, observer = lazyMath(list);
     q.value = new URLSearchParams(location.search).get("q") || "";
+
+    function loadCards() {
+      if (!dataPromise) {
+        dataPromise = getJSON("hexagon-cards.json").then(function (data) {
+          if (!Array.isArray(data)) throw Error("Hexagon work index unavailable");
+          return data;
+        }).catch(function (e) { dataPromise = null; throw e; });
+      }
+      return dataPromise;
+    }
+
     function show() {
-      var raw = q.value.trim();
+      var raw = q.value.trim(), current = ++generation;
       var parsed = parseHexagonId(raw) || (/^\d{4}\.\d{5}(?:v[1-9]\d*)?$/.test(raw) ? parseHexagonId("hexagon:" + raw) : null);
       var words = (parsed ? parsed.id : raw.toLowerCase()).split(/\s+/).filter(Boolean);
-      var count = 0;
-      cards.forEach(function (card, index) {
-        var matches = words.every(function (word) { return searchText[index].indexOf(word) >= 0; });
-        matches = matches && (!field.value || card.dataset.cats.split(" ").indexOf(field.value) >= 0);
-        matches = matches && (!lean.checked || card.dataset.lean === "true");
-        card.hidden = !matches;
-        if (matches) count++;
-      });
-      stats.textContent = raw || field.value || lean.checked ? count + " of " + cards.length + " works match." : originalStats;
       lookup.replaceChildren();
       lookup.hidden = !parsed;
       if (parsed) {
@@ -1289,11 +1291,36 @@
         a.textContent = "Open hexagon:" + parsed.id + parsed.v + " on Hexagon";
         lookup.appendChild(a);
       }
+      stats.textContent = "Loading the Hexagon index…";
+      more.disabled = true;
+      loadCards().then(function (cards) {
+        if (current !== generation) return;
+        var matches = cards.filter(function (card) {
+          return words.every(function (word) { return card.search.indexOf(word) >= 0; }) &&
+            (!field.value || card.categories.indexOf(field.value) >= 0) && (!lean.checked || card.lean);
+        });
+        var visible = matches.slice(0, limit);
+        if (observer) observer.disconnect();
+        list.innerHTML = visible.map(function (card) { return card.html; }).join("") || "<p>No indexed works match.</p>";
+        stats.textContent = "Showing " + visible.length + " of " + matches.length + " matching works (" + cards.length + " indexed).";
+        more.hidden = visible.length >= matches.length;
+        more.disabled = false;
+        externalize(list);
+        observer = lazyMath(list);
+      }).catch(function () {
+        if (current !== generation) return;
+        stats.textContent = "The full index could not be loaded. Try again.";
+        more.disabled = false;
+      });
     }
-    q.addEventListener("input", show);
-    field.addEventListener("change", show);
-    lean.addEventListener("change", show);
-    show();
+
+    var timer;
+    function filter() { limit = pageSize; clearTimeout(timer); timer = setTimeout(show, 120); }
+    q.addEventListener("input", filter);
+    field.addEventListener("change", filter);
+    lean.addEventListener("change", filter);
+    more.addEventListener("click", function () { limit += pageSize; show(); });
+    if (q.value) show();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -1314,7 +1341,7 @@
     minePage();
     hexagonPage();
     externalize();
-    lazyMath($("main"));
+    if (!body.classList.contains("hexagon")) lazyMath($("main"));
     drift();
     bands();
   });

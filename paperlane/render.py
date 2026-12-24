@@ -975,11 +975,14 @@ def mapping_html(r, papers):
                 note = f' — {esc(result["note"])}' if result.get("note") else ""
                 rows.append(f'<li>{esc(result["label"])} · <code>{name}</code> · {status}{note}</li>')
             version = "matches the linked paper version" if m["current_version"] else "different paper version"
+            provenance = "Author manifest"
+            if m.get("origin") == "repository-documentation" and m.get("reference"):
+                provenance = "Correspondence reported in the repository documentation: " + source_file_links(r, [m["reference"]])
             sections.append(f'<h3>{tex_text(p["title"])} ({esc(source)}:{esc(p["id"])}v{m["version"]})</h3>'
-                            f'<p>{version}</p><ul>{"".join(rows)}</ul>')
+                            f'<p>{version} · {provenance}</p><ul>{"".join(rows)}</ul>')
     if not sections:
         return f'<h2>Paper correspondence</h2><p>No author-supplied result mapping has been recorded. Authors can <a href="{REPO}/blob/main/docs/lean-records.md">add <code>paperlane.json</code></a> to their project.</p>'
-    return ('<h2>Paper correspondence</h2><p>The following mapping is supplied by the authors. '
+    return ('<h2>Paper correspondence</h2><p>The following mapping comes from author-supplied manifests or the project’s documented correspondence. '
             'Paperlane checks whether the named declarations were observed in the compiled environment. '
             'The mathematical correspondence itself is an author claim.</p>' + "".join(sections))
 
@@ -993,7 +996,7 @@ def source_file_links(r, paths):
 def external_input_html(r):
     docs = leancheck.current_assumptions(r.get("assumptions") or [])
     axioms = leancheck.current_axiom_files(r)
-    inputs = r.get("external_inputs") or []
+    inputs = leancheck.current_external_inputs(r) or []
     parts = []
     if axioms:
         parts.append(f'<h2>Author axiom documentation</h2><p>{source_file_links(r, axioms)}. These files may contain axiom-check output or an axiom catalogue. Paperlane’s observed axiom results are listed above.</p>')
@@ -1096,12 +1099,12 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     return page(f"{repo} · Lean build · Paperlane", body, prefix, built, desc, base, "lean-repo", "", f"lean/{repo}.html")
 
 
-def hexagon_html(data, results, base, built):
-    papers = data.get("papers", [])
-    rows = []
-    fields = sorted({c for p in papers for c in p.get("categories", [])})
-    options = "".join(f'<option value="{esc(c)}">{esc(categories.name(c))}</option>' for c in fields)
-    for p in papers:
+HEXAGON_PAGE_SIZE = 100
+
+
+def hexagon_cards(data, results):
+    cards = []
+    for p in data.get("papers", []):
         ident = f'{p["id"]}v{p["version"]}'
         checks = [g for g in p.get("signals", {}).get("github", []) if g.get("lean")]
         links = []
@@ -1129,17 +1132,26 @@ def hexagon_html(data, results, base, built):
         if p.get("license_url"):
             licence = f'<a href="{esc(p["license_url"])}" target="_blank" rel="noopener">{licence}</a>'
         cats = " ".join(p.get("categories", []))
-        search = " ".join([p["title"], ident, *p.get("authors", []), cats, *[g["repo"] for g in checks]])
-        rows.append(f'<article class="paper hexagon-work" id="hexagon-{esc(p["id"])}" data-search="{esc(search)}" '
-                    f'data-cats="{esc(cats)}" data-lean="{str(bool(checks)).lower()}">'
+        search = " ".join([p["title"], ident, *p.get("authors", []), cats, *[g["repo"] for g in checks], p.get("abstract") or ""])
+        content = (f'<article class="paper hexagon-work" id="hexagon-{esc(p["id"])}">'
                     f'<p class="mono faint">hexagon:{esc(ident)} · {esc(p["published"][:10])} · {esc(cats)}</p>'
                     f'<h2 class="title"><a href="{esc(p["links"]["abs"])}" target="_blank" rel="noopener">{tex_text(p["title"])}</a></h2>'
                     f'<p class="authors">{esc(", ".join(p.get("authors", [])))}</p>'
                     f'<p class="mono tags">{licence}' + (f' · {" · ".join(disclosure)}' if disclosure else "") + '</p>'
                     f'<p class="mono tags"><a href="{esc(p["links"]["pdf"])}" target="_blank" rel="noopener">pdf</a>'
                     + (" · " + " · ".join(links) if links else "") + '</p>' + abstract + '</article>')
+        cards.append({"search": search.lower(), "categories": p.get("categories", []), "lean": bool(checks), "html": content})
+    return cards
+
+
+def hexagon_html(data, results, base, built, cards=None):
+    papers = data.get("papers", [])
+    cards = hexagon_cards(data, results) if cards is None else cards
+    rows = [c["html"] for c in cards[:HEXAGON_PAGE_SIZE]]
+    fields = sorted({c for p in papers for c in p.get("categories", [])})
+    options = "".join(f'<option value="{esc(c)}">{esc(categories.name(c))}</option>' for c in fields)
     fetched = esc((data.get("fetched_at") or "")[:16].replace("T", " "))
-    status = f'{len(papers):,} indexed works' + (f' · fetched {fetched} UTC' if fetched else "")
+    status = f'Showing {len(rows):,} of {len(papers):,} indexed works' + (f' · fetched {fetched} UTC' if fetched else "")
     body = f"""<div class="wrap">
 <header class="issue-head"><p class="kicker mono">hexagon</p><h1>Works on <em>Hexagon</em></h1>
 <p class="lede small">Recent submissions and retained Lean-linked works from the <a href="https://hexagonmath.org/" target="_blank" rel="noopener">Hexagon repository</a>. Paperlane checks public linked Lean projects on a clean machine. The contributor declarations and paper licences come from Hexagon.</p>
@@ -1149,7 +1161,8 @@ def hexagon_html(data, results, base, built):
 <label class="mono"><span class="sr">Field</span><select id="hexagon-field"><option value="">All fields</option>{options}</select></label>
 <label class="mono opt"><input type="checkbox" id="hexagon-lean"> Lean projects</label></div>
 <p class="mono results" id="hexagon-stats" aria-live="polite">{status}</p><p id="hexagon-lookup" hidden></p></div>
-<div id="hexagon-list">{''.join(rows) or '<p>The Hexagon index has not been fetched yet.</p>'}</div>
+<div id="hexagon-list" data-page-size="{HEXAGON_PAGE_SIZE}">{''.join(rows) or '<p>The Hexagon index has not been fetched yet.</p>'}</div>
+<button id="hexagon-more" class="btn ghost" type="button"{" hidden" if len(papers) <= HEXAGON_PAGE_SIZE else ""}>Show more</button>
 </div>"""
     return page("Hexagon works · Paperlane", body, "", built, "Browse Hexagon works and their linked Lean projects.", base, "hexagon", "hexagon", "hexagon.html")
 
@@ -1218,7 +1231,7 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
                                     "record_url": f"{base}/{leancheck.evidence_record(repo, r)[0]}",
                                     "assumptions": leancheck.current_assumptions(r.get("assumptions") or []),
                                     "axiom_files": leancheck.current_axiom_files(r),
-                                    "external_inputs": r.get("external_inputs"),
+                                    "external_inputs": leancheck.current_external_inputs(r),
                                     "paper_mapping": leancheck.paper_mapping(r, p.get("source", "arxiv"), p["id"], p.get("version")),
                                     "history": [{**{k: v for k, v in h.items() if k != "evidence"},
                                                  "record_url": f"{base}/{leancheck.history_evidence(repo, h)[0]}"}
@@ -1518,7 +1531,9 @@ def build(days, out, base, built_dt=None, goatcounter=None, kit_form=None, lean=
     (out / "404.html").write_text(notfound_html(base, built))
     kept = {anchor(p) for d in days for p in d["papers"]}
     hex_data = hex_data or {"schema": 1, "papers": []}
-    (out / "hexagon.html").write_text(hexagon_html(hex_data, lean or {}, base, built))
+    cards = hexagon_cards(hex_data, lean or {})
+    (out / "hexagon.html").write_text(hexagon_html(hex_data, lean or {}, base, built, cards))
+    (out / "hexagon-cards.json").write_text(json.dumps(cards, ensure_ascii=False, separators=(",", ":")) + "\n")
     (out / "hexagon.json").write_text(json.dumps(hex_data, ensure_ascii=False, separators=(",", ":")) + "\n")
     lean_paths = lean_site(out, lean or {}, all_days + leancheck.registered(), kept, base, built, licences or {}, history or {}, hexagon.days(hex_data))
     lean_paths.append("hexagon.html")
