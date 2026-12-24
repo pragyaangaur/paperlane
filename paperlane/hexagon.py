@@ -23,7 +23,7 @@ VERSIONED_RE = re.compile(r"\d{4}\.\d{5}(?:v[1-9]\d*)?")
 ARXIV_RE = re.compile(r"(?:\d{4}\.\d{4,5}|[A-Za-z.-]+/\d{7})(?:v[1-9]\d*)?")
 PAGE_SIZE = 100
 INITIAL_DAYS = 7
-READER_DAYS = 7
+ABSTRACT_DAYS = 7
 MAX_PAGES = 200
 GITHUB_CONCURRENCY = 6
 ABSTRACT_LICENSES = {"CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
@@ -152,7 +152,7 @@ def days(data):
 
 
 def merge(old, raw, when, results=None, check_github=True, token=None, pin=False):
-    """Update latest metadata, retaining older works with Lean projects for evidence links."""
+    """Keep Lean discovery candidates and targeted works, preserving their evidence links."""
     papers = {p["id"]: p for p in old.get("papers", [])}
     canonical = {repo.lower(): repo for repo in (results or {})}
     for p in papers.values():
@@ -205,8 +205,8 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
         found.update(github=checked, lean_repo=any(g.get("lean") for g in checked))
         paper["signals"] = found
         papers[pid] = paper
-    cutoff = (when - timedelta(days=READER_DAYS)).date().isoformat()
-    kept = [p for p in papers.values() if p["published"][:10] >= cutoff or p.get("signals", {}).get("lean_repo") or p.get("pinned") or p.get("signals", {}).get("mentions_lean")
+    cutoff = (when - timedelta(days=ABSTRACT_DAYS)).date().isoformat()
+    kept = [p for p in papers.values() if signals.relevant_candidate(p) or p.get("pinned")
             or any(repo.get("status") == "error" for repo in p.get("signals", {}).get("github", []))]
     kept = [{**p, "abstract": None} if p["published"][:10] < cutoff and not p.get("pinned") else p for p in kept]
     kept.sort(key=lambda p: (p["published"], p["id"]), reverse=True)

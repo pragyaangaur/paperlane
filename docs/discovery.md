@@ -4,12 +4,12 @@ Paperlane publishes a combined paper catalogue from arXiv and Hexagon, and a sep
 
 ## Inputs
 
-- `data/days/` holds arXiv announcement inputs. The daily math feed is consumed internally for fresh papers and replacements. It is no longer published as a general reader feed.
-- `data/hexagon.json` holds recent and retained Hexagon metadata from the public works API.
+- `data/days/` holds Lean discovery candidates from arXiv announcements and the complete announcement ID lists used for freshness checks. The daily math feed is consumed internally for fresh papers and replacements. It is no longer published as a general reader feed.
+- `data/hexagon.json` holds Hexagon Lean discovery candidates and targeted works from the public works API.
 - `data/registered.json` and `data/author_links.json` support explicit public author submissions.
 - `data/discovery.json` stores supplemental candidates, source-version metadata, observed repository links and resumable scan cursors. It does not redistribute downloaded paper source or README contents.
 
-`python -m paperlane discover` consumes known metadata, searches all arXiv categories for Lean-related terms, advances an historical window back through the arXiv API and walks older Hexagon works using its public cursor. A second direction searches Lean-language GitHub repositories for public README references to either source. Repository references and exact paper titles provide discovery evidence, not theorem correspondence.
+`python -m paperlane discover` consumes known metadata, searches all arXiv categories for Lean-related terms, advances an historical window back through the arXiv API and walks older Hexagon works using its public cursor. Recent and resumable historical reverse scans search Lean-language GitHub repositories for public README references to either source. Repository references and exact paper titles provide discovery evidence, not theorem correspondence.
 
 For unresolved candidates the discovery job reads the Hexagon work details when applicable, checks explicit public links, scans public arXiv source archives or PDF text, and searches GitHub READMEs for a qualified identifier or exact manuscript title. Source archives are inspected in memory with bounded downloads and decompression; no source from them is executed during discovery. When arXiv ancillary Lean files exist, the catalogue can report their presence even without a GitHub link. Buildable Lake projects in arXiv source archives enter a separate clean-runner queue. Every observation records the versioned source URL, SHA-256 of the downloaded archive, project directory and the same Lean theorem-level evidence available for repository builds. Archives are extracted with strict file, size and path checks.
 

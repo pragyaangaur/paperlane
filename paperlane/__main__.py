@@ -30,7 +30,10 @@ WAIT_STEP = 15 * 60
 
 
 def stored_ids(path):
-    return [p["id"] for p in json.loads(path.read_text())["papers"]] if path.exists() else None
+    if not path.exists():
+        return None
+    day = json.loads(path.read_text())
+    return day.get("announcement_ids", [p["id"] for p in day["papers"]])
 
 
 def cmd_fetch(args):
@@ -65,9 +68,9 @@ def cmd_fetch(args):
         return
     day["fetched_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     signals.add_signals(day, check_github=not args.no_github)
-    day = {"schema": 1, **day}
+    day = signals.compact_announcement({"schema": 1, **day})
     path.write_text(json.dumps(day, ensure_ascii=False, indent=1) + "\n")
-    print(f"Wrote {path} with {len(day['papers'])} papers")
+    print(f"Wrote {path} with {len(day['papers'])} Lean discovery candidates from {len(day['announcement_ids'])} announcement entries")
     set_output("changed", "true")
     set_output("date", day["date"])
 

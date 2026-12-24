@@ -13,6 +13,23 @@ from tests.test_paperlane import sample_day
 
 
 class DiscoveryTest(unittest.TestCase):
+    def test_compact_ingestion_preserves_announcement_ids(self):
+        day = sample_day()
+        compact = signals.compact_announcement(day)
+        self.assertEqual(compact["announcement_ids"], [p["id"] for p in day["papers"]])
+        self.assertEqual(len(compact["papers"]), 1)
+        self.assertEqual(signals.compact_announcement(compact), compact)
+
+    def test_both_sources_get_discovery_slots(self):
+        def row(source, number):
+            return f"{source}:{number}", {"paper": {"signals": {"mentions_lean": True}}, "listed": f"2026-12-{number:02}"}
+        pending = [row(source, n) for source in ("arxiv", "hexagon") for n in range(1, 11)]
+        chosen = discovery.choose_candidates(pending, [], 8)
+        self.assertEqual(sum(key.startswith("arxiv:") for key, _ in chosen), 4)
+        self.assertEqual(sum(key.startswith("hexagon:") for key, _ in chosen), 4)
+        self.assertIn("arxiv:10", [key for key, _ in chosen])
+        self.assertIn("hexagon:1", [key for key, _ in chosen])
+
     def test_source_links_and_archive(self):
         tex = b'Code: \\url{https://github.com/author/deep_project/tree/main/formal/lean}'
         archive = io.BytesIO()

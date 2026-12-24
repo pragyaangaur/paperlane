@@ -6,6 +6,7 @@ paper source or README contents. Source namespaces and revisions stay separate.
 
 import base64
 import gzip
+import hashlib
 import io
 import json
 import re
@@ -54,11 +55,12 @@ def arxiv_paper(entry):
     return {**arxiv._paper(entry, {}, "replace" if entry.get("version", 1) > 1 else "new"), "source": "arxiv"}
 
 
-def arxiv_search(start, end, offset=0, get=arxiv.http_get):
+def arxiv_search(start, end, offset=0, get=None):
     """Search all arXiv subject areas within a bounded submission window."""
     params = {"search_query": f'{ARXIV_QUERY} AND submittedDate:[{start:%Y%m%d%H%M} TO {end:%Y%m%d%H%M}]',
               "start": offset, "max_results": 100, "sortBy": "submittedDate", "sortOrder": "descending"}
-    total, rows = arxiv.parse_api(get(arxiv.API_URL + "?" + urllib.parse.urlencode(params)))
+    request = get or (lambda url: arxiv.http_get(url, tries=2))
+    total, rows = arxiv.parse_api(request(arxiv.API_URL + "?" + urllib.parse.urlencode(params)))
     if offset < total and not rows:
         raise ValueError("arXiv search unexpectedly returned an empty page")
     return [arxiv_paper(row) for row in rows], offset + len(rows) < total
@@ -132,9 +134,10 @@ def read_manuscript(p, read=read_bytes):
     if source == "arxiv":
         try:
             url = f"https://arxiv.org/src/{ident}"
-            text, artifact = inspect_source(read(url))
+            body = read(url)
+            text, artifact = inspect_source(body)
             if artifact:
-                return text, {**artifact, "url": url}
+                return text, {**artifact, "url": url, "observed_sha256": hashlib.sha256(body).hexdigest()}
             # A successful source request may still be an HTML error page.
             if not text.lstrip().lower().startswith(("<!doctype html", "<html")) and text.strip():
                 return text, None
@@ -217,15 +220,16 @@ def referenced_papers(text, source):
     return list(dict.fromkeys(re.findall(pattern, text, re.I)))[:10]
 
 
-def reverse_github_scan(store, canonical, cache, token, when, get=github_json):
+def reverse_github_scan(store, canonical, cache, token, when, get=github_json, recent=False):
     """Find papers linked by Lean-language GitHub repositories, including silent metadata."""
     states = store.setdefault("github_scan", {})
     for source, term in (("arxiv", "arxiv"), ("hexagon", "hexagonmath")):
-        state = states.setdefault(source, {"end": leancheck.iso(when), "page": 1})
+        state = {"end": leancheck.iso(when), "page": 1} if recent else states.setdefault(source, {"end": leancheck.iso(when), "page": 1})
         end = hexagon.timestamp(state["end"])
         if end <= HISTORY_START:
-            end, state["page"] = when, 1
-        start = max(HISTORY_START, end - timedelta(days=30))
+            end = when
+            state.update(end=leancheck.iso(when), page=1)
+        start = max(HISTORY_START, end - timedelta(days=3 if recent else 30))
         query = f'{term} in:readme language:Lean pushed:{start:%Y-%m-%d}..{end:%Y-%m-%d}'
         try:
             answer = get("search/repositories?" + urllib.parse.urlencode({"q": query, "per_page": 10, "page": state["page"], "sort": "updated", "order": "desc"}), token)
@@ -291,7 +295,10 @@ def add_candidate(store, p, listed=None, requested=False):
         if old["paper"].get("source_artifact") and not p.get("source_artifact"):
             p["source_artifact"] = old["paper"]["source_artifact"]
         checks = {g["repo"].lower(): g for g in sig.get("github", [])}
-        checks.update({g["repo"].lower(): g for g in previous.get("github", [])})
+        for g in previous.get("github", []):
+            new = checks.get(g["repo"].lower())
+            if new is None or (g.get("lean") and (not new.get("lean") or g.get("discovery_url") or not new.get("discovery"))):
+                checks[g["repo"].lower()] = g
         sig = {**sig, "github": list(checks.values()), "lean_repo": any(g.get("lean") for g in checks.values()),
                "mentions_lean": bool(sig.get("mentions_lean") or previous.get("mentions_lean")),
                "code_links": list(dict.fromkeys([*sig.get("code_links", []), *previous.get("code_links", [])]))}
@@ -324,8 +331,6 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
                 continue
             actual = canonical.setdefault(repo.lower(), repo)
             old = checks.get(actual.lower())
-            if old and old.get("lean"):
-                continue
             detail = signals.github_link_details(link)
             # A release tag is an author-provided revision link; resolve it once to a SHA.
             if "/releases/tag/" in link and not detail.get("linked_revision"):
@@ -338,18 +343,23 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
                     except (OSError, ValueError, KeyError):
                         pass
             revision = detail.get("linked_revision")
+            if old and old.get("lean") and (not revision or old.get("linked_revision") == revision):
+                checks[actual.lower()] = {**detail, "discovery": origin, **old}
+                continue
             check = signals.lean_check(actual, cache, token, revision) if revision else signals.lean_check(actual, cache, token)
             checks[actual.lower()] = {**check, **detail, "discovery": origin}
     observe(links)
     # Dive into the manuscript when metadata alone has not located a Lean project.
     # A source scan is also useful for papers with a generic code link but no Lean mention.
-    if not any(g.get("lean") for g in checks.values()):
+    if not any(g.get("lean") for g in checks.values()) or not entry.get("source_scanned"):
         manuscript = text(p)
         if isinstance(manuscript, tuple):
             manuscript, artifact = manuscript
             if artifact:
                 p["source_artifact"] = artifact
                 sig["mentions_lean"] = True
+        if manuscript or p.get("source_artifact"):
+            entry["source_scanned"] = True
         if signals.LEAN_RE.search(manuscript):
             sig["mentions_lean"] = True
         observe({repo: ("paper source or PDF", link) for repo, link in source_links(manuscript).items()})
@@ -360,8 +370,34 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
     entry["attempted_at"] = leancheck.iso(leancheck.now())
 
 
+
+def choose_candidates(pending, linked, limit):
+    """Give each source both fresh and old slots, plus limited deep scans of known links."""
+    if limit <= 0:
+        return []
+    linked_limit = min(len(linked), limit // 10)
+    chosen = []
+    for source in ("arxiv", "hexagon"):
+        rows = [row for row in pending if row[0].startswith(source + ":")]
+        budget = (limit - linked_limit) // 2
+        if source == "arxiv":
+            budget += (limit - linked_limit) % 2
+        rows.sort(key=lambda row: (not row[1]["paper"].get("signals", {}).get("mentions_lean"), row[1].get("attempted_at", ""), row[1]["listed"]))
+        older = rows[:(budget + 1) // 2]
+        used = {ident for ident, _ in older}
+        newest = sorted((row for row in rows if row[0] not in used), key=lambda row: row[1]["listed"], reverse=True)
+        chosen.extend(older + newest[:budget - len(older)])
+    used = {ident for ident, _ in chosen}
+    remaining = sorted((row for row in pending if row[0] not in used), key=lambda row: row[1]["listed"], reverse=True)
+    chosen.extend(remaining[:max(0, limit - linked_limit - len(chosen))])
+    linked.sort(key=lambda row: row[1]["listed"], reverse=True)
+    chosen.extend(linked[:max(0, limit - len(chosen))])
+    return chosen
+
 def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id=(), hexagon_id=(), scan=True):
     """Persist resumable metadata scans and rotate through candidates within a run budget."""
+    if not 0 <= limit <= 100:
+        raise ValueError("Discovery limit must be between 0 and 100")
     store, when = load(path), leancheck.now()
     for day in stored_days + hexagon.days(hex_data):
         for p in day["papers"]:
@@ -438,19 +474,23 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
     canonical = {repo.lower(): repo for repo in results}
     cache = {}
     if scan and not targeted:
+        reverse_github_scan(store, canonical, cache, token, when, recent=True)
         reverse_github_scan(store, canonical, cache, token, when)
-    candidates = []
+    pending, linked = [], []
     for ident, entry in store["papers"].items():
         sig = entry["paper"].get("signals", {})
         attempted = hexagon.timestamp(entry.get("attempted_at"))
-        if ident in targeted or (not sig.get("lean_repo") and (not attempted or when - attempted >= REVISIT)):
-            candidates.append((ident, entry))
-    candidates.sort(key=lambda row: (row[0] not in targeted, not row[1]["paper"].get("signals", {}).get("mentions_lean"), row[1].get("attempted_at", ""), row[1]["listed"]))
-    # Mix the newest papers with old unresolved candidates to keep the backlog moving.
-    chosen = candidates[:max(0, limit // 2)]
-    chosen_ids = {ident for ident, _ in chosen}
-    remaining = sorted((row for row in candidates if row[0] not in chosen_ids), key=lambda row: (row[0] in targeted, row[1]["listed"]), reverse=True)
-    chosen += remaining[:max(0, limit - len(chosen))]
+        if targeted:
+            if ident in targeted:
+                entry["source_scanned"] = False
+                pending.append((ident, entry))
+            continue
+        if not attempted or when - attempted >= REVISIT:
+            if not sig.get("lean_repo"):
+                pending.append((ident, entry))
+            elif not entry.get("source_scanned"):
+                linked.append((ident, entry))
+    chosen = choose_candidates(pending, linked, limit)
     for ident, entry in chosen:
         try:
             print(f"Discovering {ident}", flush=True)

@@ -181,6 +181,20 @@ def compute(paper, cache, check_github=True, token=None, extra=None):
     }
 
 
+
+def relevant_candidate(paper):
+    """Metadata worth retaining for Lean discovery, including unresolved code links."""
+    sig = paper.get("signals") or {}
+    return bool(sig.get("lean_repo") or sig.get("mentions_lean") or sig.get("code_links") or paper.get("formalizations") or paper.get("source_artifact"))
+
+
+def compact_announcement(day):
+    """Keep a Lean candidate shortlist and all announcement IDs for freshness checks."""
+    ids = day.get("announcement_ids")
+    if ids is None:
+        ids = [p["id"] for p in day["papers"]]
+    return {**day, "announcement_ids": ids, "papers": [p for p in day["papers"] if relevant_candidate(p)]}
+
 def add_signals(day, check_github=True):
     token = os.environ.get("GITHUB_TOKEN")
     cache = {}
