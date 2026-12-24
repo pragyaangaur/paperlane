@@ -1,11 +1,11 @@
 name: Long Lean builds
 
-# The daily Lean check stops each build at 90 minutes so the email is not held up. This
+# The normal Lean check stops each build at 90 minutes. This
 # workflow runs after it and gives each new project that ran out of time one longer build,
 # of up to 300 minutes, then stores the result. Deploy site publishes it. It sends no email.
 on:
   workflow_run:
-    workflows: ["Lean builds and email"]
+    workflows: ["Lean builds", "Lean builds and email"]
     types: [completed]
   workflow_dispatch:
     inputs:

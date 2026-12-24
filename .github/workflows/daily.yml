@@ -1,4 +1,4 @@
-name: Daily feed
+name: arXiv ingestion
 
 on:
   schedule:
@@ -50,7 +50,7 @@ jobs:
       - name: Test
         run: python -m unittest
 
-      - name: Fetch tonight's papers
+      - name: Ingest arXiv announcement
         id: fetch
         if: github.event_name != 'push'
         # A failed fetch should not fail the run. The next backup run tries again, and
@@ -68,7 +68,7 @@ jobs:
             python -m paperlane fetch --wait 180
           fi
 
-      - name: Commit the stored day
+      - name: Commit announcement metadata
         if: steps.fetch.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"

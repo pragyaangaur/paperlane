@@ -8,7 +8,7 @@ name: Deploy site
 # workflows push with GITHUB_TOKEN do not start new workflow runs.
 on:
   workflow_run:
-    workflows: ["Daily feed", "Hexagon feed", "Lean discovery", "Lean builds and email", "Long Lean builds"]
+    workflows: ["arXiv ingestion", "Hexagon ingestion", "Lean discovery", "Lean builds", "Lean builds and email", "Long Lean builds"]
     types: [completed]
   push:
     branches: [main]
@@ -95,14 +95,14 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
-  # After the last scheduled Daily feed run (08:28 UTC), check that today's issue is live.
+  # After the last scheduled arXiv ingestion run (08:28 UTC), check that today's issue is live.
   # A failed job here makes GitHub email the repository owner. Earlier runs stay quiet, so a
   # failure that a backup run fixed sends no email.
   report:
     needs: [build, deploy]
     if: >-
       always() && github.event_name == 'workflow_run' &&
-      github.event.workflow_run.name == 'Daily feed' && github.event.workflow_run.event == 'schedule'
+      github.event.workflow_run.name == 'arXiv ingestion' && github.event.workflow_run.event == 'schedule'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7

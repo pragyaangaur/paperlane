@@ -1,0 +1,24 @@
+# Lean discovery and scheduling
+
+Paperlane publishes a combined paper catalogue from arXiv and Hexagon, and a separate immutable record for each observed GitHub build. Paper IDs are namespaced by source; repository names are canonicalized case-insensitively against known results.
+
+## Inputs
+
+- `data/days/` holds arXiv announcement inputs. The daily math feed is consumed internally for fresh papers and replacements. It is no longer published as a general reader feed.
+- `data/hexagon.json` holds recent and retained Hexagon metadata from the public works API.
+- `data/registered.json` and `data/author_links.json` support explicit public author submissions.
+- `data/discovery.json` stores supplemental candidates, source-version metadata, observed repository links and resumable scan cursors. It does not redistribute downloaded paper source or README contents.
+
+`python -m paperlane discover` consumes known metadata, searches all arXiv categories for Lean-related terms, advances an historical window back through the arXiv API and walks older Hexagon works using its public cursor. A second direction searches Lean-language GitHub repositories for public README references to either source. Repository references and exact paper titles provide discovery evidence, not theorem correspondence.
+
+For unresolved candidates the discovery job reads the Hexagon work details when applicable, checks explicit public links, scans public arXiv source archives or PDF text, and searches GitHub READMEs for a qualified identifier or exact manuscript title. Source archives are inspected in memory with bounded downloads and decompression; no source from them is executed during discovery. When arXiv ancillary Lean files exist, the catalogue can report their presence even without a GitHub link. Clean builds currently use public GitHub projects with Lake configuration.
+
+Repository trees are searched recursively, and complete nested Lean projects are preferred over directories that only contain toolchain markers. A source-specific association carries its provenance. Shared Lean libraries commonly cited as dependencies are excluded from automatic discovery. The public repository-level report currently checks one selected Lake project per repository; an author can request a specific revision or provide more detailed mappings.
+
+## Operational behavior
+
+The scheduled `Lean discovery` workflow runs four times daily. Its persistent cursors and bounded candidate batches let it expand coverage gradually. API failures and unavailable sources are retried through subsequent runs. `--arxiv-id` and `--hexagon-id` support immediate targeted metadata lookup. Historical coverage is incomplete until the scans finish and cannot include inaccessible or unpublished artifacts.
+
+The `Lean builds` workflow receives ingestion and discovery triggers. It allocates finite build slots across both backlogs, changed existing repositories, and enrichment of older reports. Check timestamps and commit changes determine recheck eligibility; previous errors and timeouts use a longer cooldown. Long builds are handled by the separate long-build workflow. Build jobs receive no write token or repository secrets.
+
+`lean/catalogue.json` includes tracked papers, their discovery provenance and statuses (`queued`, `unlocated`, `source-only`, or observed build result). The two existing source-keyed checked-project JSON APIs and immutable receipt URLs remain available. The catalogue does not publish general paper metadata that has no observed Lean signal. The combined RSS contains only Lean check results. The old daily general issue newsletter automation is retired.

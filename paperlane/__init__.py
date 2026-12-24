@@ -1,4 +1,4 @@
-"""Paperlane: a daily feed of new arXiv mathematics papers for people and their agents."""
+"""Paperlane: independent Lean build checks for arXiv and Hexagon papers."""
 
 __version__ = "0.1.0"
 

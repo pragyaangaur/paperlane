@@ -1,10 +1,10 @@
-name: Lean builds and email
+name: Lean builds
 
 # Builds discovered projects from both sources, and revisits changed repositories.
 # Deploy site publishes the stored results.
 on:
   workflow_run:
-    workflows: ["Daily feed", "Hexagon feed", "Lean discovery"]
+    workflows: ["arXiv ingestion", "Hexagon ingestion", "Lean discovery"]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -51,7 +51,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           extra=
-          if [ "$TRIGGER" = "Hexagon feed" ]; then extra=--hexagon-feed; fi
+          if [ "$TRIGGER" = "Hexagon ingestion" ]; then extra=--hexagon-feed; fi
           python -m paperlane lean-plan --updates ${DAY:+--date "$DAY"} --force "$FORCE" ${REVISION:+--revision "$REVISION"} $extra
 
   # The build runs the authors' code, so this job gets no token and no secrets. It only
