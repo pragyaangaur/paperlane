@@ -1,10 +1,12 @@
-<p align="center"><img src="docs/banner.svg" alt="Paperlane — independent Lean checks" width="100%"></p>
+<p align="center"><img src="docs/banner.svg" alt="Paperlane — mathematics, put to the test" width="100%"></p>
 
 # Paperlane
 
-Paperlane independently checks Lean projects associated with research papers on arXiv and Hexagon. It discovers public formalization repositories, builds them on clean machines and publishes the results, exact revisions and available theorem-level evidence.
+Paperlane looks for Lean code behind mathematics papers on arXiv and Hexagon and checks that it runs. We do this every day. Each result comes with a badge or a report of what went wrong.
 
-[Browse the catalogue](https://pragyaangaur.dev/paperlane/) · [Checked repositories](https://pragyaangaur.dev/paperlane/lean.html) · [Submit a project](https://github.com/pragyaangaur/paperlane/issues/new?title=Lean%20project%20submission)
+[Check a paper](https://pragyaangaur.dev/paperlane/) · [Recent checks](https://pragyaangaur.dev/paperlane/checks.html) · [How it works](https://pragyaangaur.dev/paperlane/about.html)
+
+Paste any arXiv or Hexagon paper link into the homepage and confirm the request on GitHub. Paperlane finds the code, runs the check and updates the result page automatically. The public queue accepts up to 12 new checks each day, with three per account per day.
 
 ## What a check records
 
@@ -26,6 +28,7 @@ The bounded build queue mixes both source backlogs with changed repositories and
 
 | Endpoint | Contents |
 | --- | --- |
+| [`check-index.json`](https://pragyaangaur.dev/paperlane/check-index.json) | Paper lookup and requested check status |
 | [`lean/catalogue.json`](https://pragyaangaur.dev/paperlane/lean/catalogue.json) | Namespaced paper catalogue, including pending and unlocated projects |
 | [`lean/papers.json`](https://pragyaangaur.dev/paperlane/lean/papers.json) | Existing arXiv-keyed checked-project API |
 | [`lean/hexagon-papers.json`](https://pragyaangaur.dev/paperlane/lean/hexagon-papers.json) | Hexagon-keyed checked-project API |
