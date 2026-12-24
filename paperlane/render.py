@@ -1,4 +1,4 @@
-"""Render the stored days as a static site: HTML, Markdown, JSON, RSS and llms.txt."""
+"""Render the unified Lean paper catalogue, build reports, receipts and data feeds."""
 
 import html
 import json
@@ -6,21 +6,21 @@ import re
 import urllib.parse
 import shutil
 import xml.etree.ElementTree as ET
-from email.utils import parsedate_to_datetime
-from datetime import date, datetime, timedelta, timezone
-from email.utils import format_datetime
+from datetime import datetime, timezone
+from email.utils import format_datetime, parsedate_to_datetime
 from pathlib import Path
 
-from . import artifacts, badge, categories, digest, hexagon, leancheck, licenses, signals
+from . import artifacts, badge, hexagon, leancheck, licenses, signals
+
 
 ASSETS = Path(__file__).parent / "assets"
-SECTIONS = [
-    ("new", "New papers"),
-    ("cross", "Cross-lists from other fields"),
-    ("replace", "New versions"),
-]
+
+
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist"
+
+
 ARXIV_THANKS = "Thank you to arXiv for use of its open access interoperability."
+
 
 esc = html.escape
 
@@ -31,54 +31,8 @@ def tex_text(text):
     return esc(re.sub(r"(?<=\w)--(?=\w)", "\u2013", text))
 
 
-def section_of(p):
-    t = p.get("announce_type", "new")
-    return "replace" if t.startswith("replace") else ("cross" if t == "cross" else "new")
-
-
 def anchor(p):
     return p["id"].replace("/", "-")
-
-
-def long_date(d):
-    d = date.fromisoformat(d)
-    return f"{d:%A} {d.day} {d:%B %Y}"
-
-
-def lead_cat(p):
-    cats = p.get("math_categories") or []
-    return cats[0] if cats else p.get("primary_category") or ""
-
-
-def sort_key(p):
-    return (categories.name(lead_cat(p)), p["id"])
-
-
-def grouped(day):
-    groups = {k: [] for k, _ in SECTIONS}
-    for p in day["papers"]:
-        groups[section_of(p)].append(p)
-    return {k: sorted(v, key=sort_key) for k, v in groups.items()}
-
-
-def paper_url(base, day, p):
-    return f"{base}/p/{anchor(p)}.html"
-
-
-def paper_md_url(base, p):
-    return f"{base}/p/{anchor(p)}.md"
-
-
-def short_link(url):
-    return url.split("://", 1)[-1].rstrip("/")
-
-
-def counts_line(day):
-    g = grouped(day)
-    return f"{len(g['new'])} new papers, {len(g['cross'])} cross-lists and {len(g['replace'])} new versions"
-
-
-# Markdown, for agents first
 
 
 def lean_notes():
@@ -86,117 +40,15 @@ def lean_notes():
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def signal_notes(p):
-    s = p.get("signals") or {}
-    notes = []
-    checks = {c["repo"]: c for c in s.get("github", [])}
-    for url in s.get("code_links", []):
-        note = f"code {url}"
-        repo = next((r for r in checks if f"github.com/{r}".lower() in url.lower()), None)
-        if repo:
-            c = checks[repo]
-            if c["lean"]:
-                note += f" (Lean project: {', '.join(c['lean_paths'])}"
-                b = c.get("build")
-                if b:
-                    note += f"; build: {leancheck.label(b)}"
-                    if b.get("commit"):
-                        note += f" at commit {b['commit'][:7]}"
-                    if b.get("toolchain"):
-                        note += f" with {b['toolchain']}"
-                    note += f", checked {b['checked_at'][:10]}"
-                note += ")"
-            elif c["status"] == "missing":
-                note += " (repository not found)"
-            elif c["lean"] is False:
-                note += " (no Lean project)"
-        notes.append(note)
-    if s.get("mentions_lean") and not s.get("lean_repo"):
-        notes.append("abstract mentions Lean")
-    if s.get("new_version"):
-        notes.append(f"new version v{p.get('version')}")
-    return notes
-
-
-def paper_md(p, base, day, full=True):
-    cats = ", ".join(c + (" (primary)" if c == p.get("primary_category") else "") for c in p["categories"])
-    lines = [f"### {p['title']}", ""]
-    lines.append(f"- arXiv: {p['id']} · {p['links']['abs']} · PDF {p['links']['pdf']}")
-    lines.append(f"- Authors: {', '.join(p['authors'])}")
-    lines.append(f"- Categories: {cats}")
-    notes = signal_notes(p)
-    if notes:
-        lines.append(f"- Signals: {'; '.join(notes)}")
-    if p.get("comments"):
-        lines.append(f"- Comments: {p['comments']}")
-    if p.get("journal_ref"):
-        lines.append(f"- Journal reference: {p['journal_ref']}")
-    lines.append(f"- Paperlane: {paper_url(base, day, p)} · Markdown {paper_md_url(base, p)}")
-    if full:
-        lines += ["", p["abstract"]]
-    return "\n".join(lines)
-
-
-def day_md(day, base, built, papers=None, heading=None):
-    g = grouped(day)
-    out = [
-        f"# {heading or 'Paperlane: new maths papers'}, {long_date(day['date'])}",
-        "",
-        f"Announced by arXiv on {day['date']}. {counts_line(day)}. Fetched {day['fetched_at']}, built {built}.",
-        "",
-        "Titles, authors and abstracts come from arXiv. Read the full text on arXiv. Signals are checked by code: "
-        "code links found in the abstract or comments, whether a linked GitHub repository contains a Lean project "
-        "(a lakefile or lean-toolchain file) and whether `lake build` passes on it, and whether the entry is a new version of an older paper. "
-        "Paperlane does not rank papers or authors.",
-    ]
-    if day.get("source") == "api-window":
-        out += ["", "This day was backfilled from submission times, so it approximates the announcement and has no new versions."]
-    for key, title in SECTIONS:
-        items = [p for p in g[key] if papers is None or p in papers]
-        if not items:
-            continue
-        out += ["", f"## {title} ({len(items)})"]
-        for p in items:
-            out += ["", paper_md(p, base, day)]
-    out.append("")
-    return "\n".join(out)
-
-
-def titles_md(day, base, built):
-    out = [
-        f"# Paperlane titles index, {long_date(day['date'])}",
-        "",
-        f"One line per paper announced by arXiv on {day['date']} ({counts_line(day)}). Built {built}.",
-        f"Abstracts for one subfield are at {base}/latest/<category>.md, for example {base}/latest/math.CO.md, "
-        f"the whole day with abstracts is at {base}/latest.md, and one paper is at {base}/p/<id>.md, "
-        f"for example {base}/p/{day['papers'][0]['id'].replace('/', '-')}.md (old ids such as math/0601001 use a hyphen).",
-        "",
-        "Format: arXiv id | categories, primary first | signals | title | authors",
-    ]
-    g = grouped(day)
-    for key, title in SECTIONS:
-        if not g[key]:
-            continue
-        out += ["", f"## {title} ({len(g[key])})", ""]
-        for p in g[key]:
-            authors = ", ".join(p["authors"][:4]) + (" et al." if len(p["authors"]) > 4 else "")
-            cats = " ".join([p["primary_category"]] + [c for c in p["categories"] if c != p["primary_category"]])
-            notes = "; ".join(signal_notes(p)) or "-"
-            out.append(f"- {p['id']} | {cats} | {notes} | {p['title']} | {authors}")
-    out.append("")
-    return "\n".join(out)
-
-
-# HTML
-
 REPO = "https://github.com/pragyaangaur/paperlane"
-# The fonts live in assets/fonts. The two that every page needs first are preloaded.
+
+
 FONTS = (
     '<link rel="preload" href="{prefix}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>'
     '<link rel="preload" href="{prefix}assets/fonts/LM-regular.woff2" as="font" type="font/woff2" crossorigin>'
 )
 
-# The mark: a written sheet caught in a gust, one line highlighted, the last closed with a tombstone.
+
 LOGO = (
     '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true">'
     '<g class="wind"><path d="M2.6 16.8c2.6.5 4.9.1 7.4-.9"/>'
@@ -209,43 +61,14 @@ LOGO = (
     '<g class="ink"><path d="M20.5 16.6c2.3-1.2 4 .9 6.1-.2 1.9-1 3.3.4 4.9-.3"/><path d="M20.6 22.5c2.8-.9 5 .8 7.6-.1 1.6-.5 2.8 0 4.1-.3"/>'
     '<path d="M20.7 28.5c2.2-.8 4.1.6 6.1-.2"/></g><rect class="qed" x="29.4" y="26.9" width="2.6" height="2.6"/></g></svg>'
 )
+
+
 ICON_GITHUB = '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>'
 
-# Light is the default for everyone. Dark only applies when the reader switched to it, and this runs before paint so it never flashes.
+
 THEME_BOOT = (
     "<script>try{if(localStorage.getItem('paperlane-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>"
 )
-PAGES_RE = re.compile(r"(\d{1,4})\s*(?:pages|pp\b|page)", re.I)
-
-
-def pages_of(p):
-    m = PAGES_RE.search(p.get("comments") or "")
-    return int(m.group(1)) if m else None
-
-
-def short_date(d):
-    d = date.fromisoformat(d)
-    return f"{d:%a} {d.day} {d:%b}"
-
-
-def day_stats(day):
-    sig = [p.get("signals") or {} for p in day["papers"]]
-    return {
-        "papers": len(day["papers"]),
-        # Cross-lists are new to maths too. Replacements are new versions of older papers.
-        "updated": sum(1 for p in day["papers"] if section_of(p) == "replace"),
-        "code": sum(1 for s in sig if s.get("code_links")),
-        "lean": sum(1 for s in sig if s.get("lean_repo")),
-        "fields": len({c for p in day["papers"] for c in p.get("math_categories") or []}),
-    }
-
-
-def field_counts(day):
-    counts = {}
-    for p in day["papers"]:
-        for c in p.get("math_categories") or []:
-            counts[c] = counts.get(c, 0) + 1
-    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
 
 
 ANALYTICS = {"goatcounter": None}
@@ -318,7 +141,6 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
 <main>
 {body}
 </main>
-{signup_band(kind)}
 <footer class="site">
   <div class="foot mono">
     <a class="brand small" href="{prefix}index.html">{LOGO}<span>Paperlane</span></a>
@@ -331,102 +153,6 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
 """
 
 
-def ask_html(base, built):
-    body = f"""<div class="wrap">
-  <header class="issue-head"><p class="kicker mono">ask AI</p>
-  <h1>Hand the latest papers to <em>your</em> assistant.</h1>
-  <p class="lede small">Pick what you want, copy the prompt, and paste it into any assistant that can open web pages.</p></header>
-  <section class="ask-builder" id="ask">
-    <div class="modes mono" role="tablist">
-      <button type="button" role="tab" data-mode="work" aria-selected="true">for my work</button>
-      <button type="button" role="tab" data-mode="curious" aria-selected="false">just curious</button>
-      <button type="button" role="tab" data-mode="routine" aria-selected="false">every morning</button>
-    </div>
-    <div id="ask-time" class="time-row" hidden>
-      <label for="routine-time" class="mono">run every weekday at</label>
-      <div class="time-line"><input id="routine-time" type="time" value="07:30" step="300" aria-label="Time">
-      <div class="tz" id="tz"><input type="hidden" id="routine-tz">
-        <button type="button" class="tz-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Timezone"><span class="tz-name"></span><span class="tz-off mono"></span><span class="tz-caret" aria-hidden="true">▾</span></button>
-        <div class="tz-pop" hidden>
-          <input type="search" class="tz-q" placeholder="Search a city or country" autocomplete="off" spellcheck="false" aria-label="Search timezones">
-          <ul class="tz-list" role="listbox" aria-label="Timezones"></ul>
-        </div>
-      </div></div>
-      <p class="hint mono" id="time-hint"></p>
-    </div>
-    <div id="ask-work"><label for="interests" class="mono">what do you work on?</label>
-    <input id="interests" class="interest-input" type="text" placeholder="extremal graph theory, polyominoes" autocomplete="off" data-interests></div>
-    <pre class="terminal" id="prompt" data-base="{esc(base)}"></pre>
-    <div class="ask-actions">
-      <button id="copy-prompt" type="button" class="btn primary">Copy prompt</button>
-      <p class="mono hint" id="ask-note">Nothing you type here leaves your browser.</p>
-    </div>
-  </section>
-</div>"""
-    return page("Ask your AI · Paperlane", body, "", built, "Hand today's new maths papers to your own AI assistant with one prompt.", base, "ask-page", "ask", "ask.html")
-
-
-SIGNUP = {"kit": None}
-
-
-def signup_form(where):
-    """A plain HTML form that subscribes to a Kit form, or nothing when the build has no Kit form id."""
-    form = SIGNUP["kit"]
-    if not form:
-        return ""
-    return f"""<form class="signup" action="https://app.kit.com/forms/{form}/subscriptions" method="post" data-signup="{where}">
-    <label class="finder-box"><span class="sr">Your email address</span><input type="email" name="email_address" required placeholder="you@university.edu" autocomplete="email"></label>
-    <button type="submit" class="btn primary">Get it by email</button>
-  </form>"""
-
-
-def signup_band(kind):
-    """A small sign-up strip above the footer of every page except the email page, which has its own form."""
-    if not SIGNUP["kit"] or kind in ("email-page", "notfound"):
-        return ""
-    return f"""<aside class="signup-band" aria-label="Get Paperlane by email">
-  <div class="wrap">
-    <p class="kicker mono">every weekday morning</p>
-    <p class="band-line">New maths papers and the Lean results, in one short email.</p>
-    {signup_form("band-" + kind)}
-  </div>
-</aside>"""
-
-
-def email_link(prefix, text="get it by email"):
-    return f'<a href="{prefix}email.html">{text}</a>' if SIGNUP["kit"] else ""
-
-
-def email_html(day, number, base, built):
-    subject, body = digest.markdown(day, number, base)
-    form = signup_form("email-page") or '<p class="mono hint">Email sign-up opens soon.</p>'
-    page_body = f"""<div class="wrap">
-  <header class="issue-head"><p class="kicker mono">by email</p>
-  <h1>Every issue in your inbox, <em>one short email</em>.</h1>
-  <p class="lede small">One email each weekday morning after arXiv's announcement. It gives the night's numbers, the papers whose Lean proofs compile and the busiest fields, with a link into the issue. It has no abstracts and takes ten seconds to read. You can leave with one click at the bottom of any email.</p></header>
-  {form}
-  <section class="mail-sample" aria-label="Sample email">
-    <p class="kicker mono">today's email</p>
-    <div class="mail">
-      <p class="mail-subject"><span class="mono">Subject</span> {esc(subject)}</p>
-      <div class="mail-body mail-html">{digest.html_email(day, number, base)}</div>
-    </div>
-  </section>
-</div>"""
-    return page("Paperlane by email", page_body, "", built, "Get each Paperlane issue as one short email every weekday morning.", base, "email-page", "email", "email.html")
-
-
-def linkify(text):
-    """Escape text and turn the URLs in it into links."""
-    out, last = [], 0
-    for m in signals.URL_RE.finditer(text):
-        url = signals._trim(m.group(0))
-        href = url if url.lower().startswith("http") else "https://" + url
-        out += [esc(text[last : m.start()]), f'<a href="{esc(href)}" target="_blank" rel="nofollow noopener">{esc(url)}</a>']
-        last = m.start() + len(url)
-    return "".join(out) + esc(text[last:])
-
-
 def authors_text(authors, limit=6):
     if len(authors) <= 2:
         return " and ".join(authors)
@@ -436,420 +162,6 @@ def authors_text(authors, limit=6):
         return ", ".join(shown) + f" and {rest} more"
     return ", ".join(shown[:-1]) + " and " + shown[-1]
 
-
-def tags(p):
-    """One quiet line of metadata: main field, origin, signals, length."""
-    s = p.get("signals") or {}
-    out = [f'<span class="t-field" title="{esc(categories.name(c))}">{esc(c)}</span>' for c in (p.get("math_categories") or [])[:1]]
-    if section_of(p) == "cross":
-        out.append(f'<span title="Cross-listed from another field">via {esc(p["primary_category"])}</span>')
-    if s.get("new_version"):
-        out.append(f'<span class="t-rev" title="A revised version of an older paper">v{p.get("version")}</span>')
-    if s.get("code_links"):
-        out.append('<span class="t-code" title="Links to code">code</span>')
-    b = leancheck.build_of(p)
-    if b and b["status"] in ("builds", "sorry"):
-        title = "The linked Lean project " + leancheck.label(b)
-        out.append(f'<span class="t-lean" title="{esc(title)}">∎ lean {esc(leancheck.label(b, short=True))}</span>')
-    elif b and b["status"] in ("fails", "timeout"):
-        out.append(f'<span class="t-lean soft" title="A linked repository contains a Lean project, but it {esc(leancheck.label(b))}">∎ lean {esc(leancheck.label(b, short=True))}</span>')
-    elif s.get("lean_repo"):
-        out.append('<span class="t-lean" title="A linked repository contains a Lean project">∎ lean</span>')
-    elif s.get("mentions_lean"):
-        out.append('<span class="t-lean soft" title="Mentions a Lean formalisation, no repository found">□ lean</span>')
-    n = pages_of(p)
-    if n:
-        out.append(f'<span class="t-pp">{n} pp</span>')
-    return '<span class="sep"> · </span>'.join(out)
-
-
-def details_html(p, prefix=""):
-    s = p.get("signals") or {}
-    rows = []
-    checks = {c["repo"].lower(): c for c in s.get("github", [])}
-    for url in s.get("code_links", []):
-        note = ""
-        for repo, c in checks.items():
-            if f"github.com/{repo}" in url.lower():
-                if c["lean"]:
-                    note = f' <span class="ok">∎ Lean project ({esc(", ".join(c["lean_paths"][:2]))})</span>'
-                    b = c.get("build")
-                    if b:
-                        at = f" at {b['commit'][:7]}" if b.get("commit") else ""
-                        cls = "ok" if b["status"] in ("builds", "sorry") else "warn"
-                        note += f' <span class="{cls}">{esc(leancheck.label(b))}{esc(at)}, checked {esc(b["checked_at"][:10])}</span>'
-                        note += f' <a class="mono build-link" href="{prefix}lean/{esc(c["repo"])}.html">build details</a>'
-                elif c["status"] == "missing":
-                    note = ' <span class="warn">repository not found</span>'
-        rows.append(("code", f'<a href="{esc(url)}" target="_blank" rel="nofollow noopener">{esc(short_link(url))}</a>{note}'))
-    if p.get("comments"):
-        rows.append(("comments", linkify(p["comments"])))
-    if p.get("journal_ref"):
-        rows.append(("journal", esc(p["journal_ref"])))
-    fields = ", ".join(f"{categories.name(c)}" for c in p.get("math_categories") or [])
-    if fields:
-        rows.append(("fields", esc(fields)))
-    return "".join(f'<div><dt class="mono">{k}</dt><dd>{v}</dd></div>' for k, v in rows)
-
-
-def actions_html(p, prefix, pid):
-    return f"""<div class="actions mono">
-      <button type="button" class="act" data-act="md" data-md="{prefix}p/{pid}.md" aria-expanded="false">markdown</button>
-      <a class="act" href="{p['links']['pdf']}" target="_blank" rel="noopener">pdf ↗</a>
-      <a class="act" href="{prefix}p/{pid}.html">page</a>
-      <button type="button" class="act" data-act="share" data-share="paper" data-url="{prefix}p/{pid}.html" data-title="{esc(p['title'])}">share</button>
-      <a class="pid" href="{p['links']['abs']}" target="_blank" rel="noopener" title="Open on arXiv">arXiv:{esc(p['id'])} ↗</a>
-    </div>
-    <div class="md-panel" hidden></div>"""
-
-
-def paper_html(p, day, prefix="", order=0):
-    s = p.get("signals") or {}
-    pid = anchor(p)
-    attrs = [
-        f'id="{pid}"',
-        f'data-cats="{" ".join(p.get("math_categories") or [])}"',
-        f'data-kind="{section_of(p)}"',
-        f'data-order="{order}"',
-    ]
-    if s.get("code_links"):
-        attrs.append('data-code="1"')
-    if s.get("lean_repo") or s.get("mentions_lean"):
-        attrs.append('data-lean="1"')
-    n = pages_of(p)
-    if n:
-        attrs.append(f'data-pages="{n}"')
-    return f"""<article class="paper" {' '.join(attrs)}>
-  <button type="button" class="head" aria-expanded="false">
-    <span class="num mono" aria-hidden="true"></span>
-    <span class="title">{tex_text(p['title'])}</span>
-    <span class="authors">{esc(authors_text(p['authors']))}</span>
-    <span class="tags mono" data-fields="{esc(' '.join(categories.name(c) for c in p.get('math_categories') or []))}">{tags(p)}</span>
-    <span class="why mono" hidden></span>
-  </button>
-  <div class="body">
-    <p class="abstract">{tex_text(p['abstract'])}</p>
-    <dl class="facts">{details_html(p, prefix)}</dl>
-    {actions_html(p, prefix, pid)}
-  </div>
-</article>"""
-
-
-def toolbar_html(day):
-    g = grouped(day)
-    st = day_stats(day)
-    lean_any = sum(1 for p in day["papers"] if (p.get("signals") or {}).get("lean_repo") or (p.get("signals") or {}).get("mentions_lean"))
-    subs = "".join(
-        f'<label class="opt"><input type="checkbox" name="cat" value="{c}"><span>{esc(categories.name(c))}</span><i class="leader"></i><em class="mono">{n}</em></label>'
-        for c, n in field_counts(day)
-    )
-    kinds = "".join(
-        f'<label class="opt"><input type="checkbox" name="kind" value="{k}" checked><span>{t}</span><i class="leader"></i><em class="mono">{len(g[k])}</em></label>'
-        for k, t in [("cross", "Cross-lists from other subjects"), ("replace", "Revised papers")]
-        if g[k]
-    )
-    return f"""<div class="toolbar" id="filters">
-  <div class="row1">
-    <label class="search"><span class="mono prompt" aria-hidden="true">/</span><span class="sr">Search these papers</span><input type="search" id="f-q" placeholder="Search, or describe what you work on" autocomplete="off"></label>
-    <div class="pop">
-      <button type="button" class="chip" id="f-fields" aria-expanded="false" aria-controls="f-panel">Fields<span id="f-fields-n" class="mono"></span></button>
-      <div class="panel" id="f-panel" hidden>
-        <input type="search" id="f-sub" class="mini" placeholder="Find a field" autocomplete="off">
-        <div class="sub-list">{subs}</div>
-        {f'<p class="panel-label mono">also show</p>{kinds}' if kinds else ''}
-        <div class="panel-foot"><button type="button" class="link mono" id="f-none">clear fields</button><button type="button" class="btn small primary" id="f-done">Done</button></div>
-      </div>
-    </div>
-    <button type="button" class="chip" id="f-code" aria-pressed="false">Code <em class="mono">{st['code']}</em></button>
-    <button type="button" class="chip lean" id="f-lean" aria-pressed="false">Lean <em class="mono">{lean_any}</em></button>
-  </div>
-</div>
-<div class="results mono"><span id="f-count" aria-live="polite"></span><span id="f-pills"></span><button type="button" class="link" data-clear hidden>clear</button>
-  <label class="sort"><span class="sr">Order</span><select id="f-sort"><option value="field">by field</option><option value="newest">newest</option><option value="short">shortest</option></select></label></div>"""
-
-
-def day_html(day, base, built, prefix, number, newer=None, older=None, is_latest=False):
-    st = day_stats(day)
-    groups, order = {}, 0
-    revised = []
-    for p in sorted(day["papers"], key=lambda p: p["id"]):
-        if section_of(p) == "replace":
-            revised.append(p)
-        else:
-            groups.setdefault(lead_cat(p) or "other", []).append(p)
-    sections = []
-    for cat, _ in sorted(groups.items(), key=lambda kv: (-len(kv[1]), categories.name(kv[0]))):
-        rows = []
-        for p in groups[cat]:
-            rows.append(paper_html(p, day, prefix, order))
-            order += 1
-        sections.append(
-            f'<section class="group" id="g-{cat}" data-field="{cat}"><h2><span>{esc(categories.name(cat))}</span><i class="leader"></i><span class="n mono">{len(groups[cat])}</span></h2>\n'
-            + "\n".join(rows) + '\n<button type="button" class="more mono" hidden></button>\n</section>'
-        )
-    if revised:
-        rows = []
-        for p in revised:
-            rows.append(paper_html(p, day, prefix, order))
-            order += 1
-        sections.append(
-            f'<section class="group" id="g-revised" data-field="_rev"><h2><span>Revised papers</span><i class="leader"></i><span class="n mono">{len(revised)}</span></h2>\n'
-            + "\n".join(rows) + '\n<button type="button" class="more mono" hidden></button>\n</section>'
-        )
-    rebuilt = ""
-    if day.get("source") == "api-window":
-        rebuilt = ' · <span class="rebuilt" title="Rebuilt from submission times, so it may differ slightly from the announcement and has no revised papers.">rebuilt</span>'
-    nav = []
-    if older:
-        nav.append(f'<a href="{prefix}days/{older}.html">← {short_date(older)}</a>')
-    nav.append(f'<a href="{prefix}archive.html">archive</a>')
-    if newer:
-        nav.append(f'<a href="{prefix}days/{newer}.html">{short_date(newer)} →</a>')
-    d = date.fromisoformat(day["date"])
-    body = f"""<div class="wrap">
-  <header class="issue-head">
-    <p class="kicker mono">no. {number} · {'latest issue' if is_latest else 'from the archive'}{rebuilt}<span class="day-nav">{' '.join(nav)}</span></p>
-    <h1>{d:%A}, <em>{d.day} {d:%B %Y}</em></h1>
-    <p class="stats mono">{st['papers']} papers in {st['fields']} fields <button type="button" class="link mono share-btn" data-share="issue" data-url="{prefix}days/{day['date']}.html" data-title="New maths papers on arXiv, {d.day} {d:%B %Y} · Paperlane">share this issue</button></p>
-  </header>
-  {toolbar_html(day)}
-  <p class="empty" id="f-empty" hidden>Nothing matches. <button type="button" class="link" data-clear>Clear the filters</button></p>
-  <p class="empty" id="f-lookup" hidden></p>
-  <div id="list">
-  {''.join(sections)}
-  </div>
-  <section class="group flat" id="flat" hidden></section>
-  <button type="button" class="more mono" id="flat-more" hidden></button>
-  {f'<p class="issue-mail mono">{email_link(prefix, "Get each issue by email →")}</p>' if SIGNUP["kit"] else ""}
-</div>"""
-    title = f"{d:%A} {d.day} {d:%B %Y} · Paperlane"
-    return page(title, body, prefix, built, f"{st['papers'] - st['updated']} new and {st['updated']} updated maths papers from {long_date(day['date'])}, with code and Lean tags.", base, "day", "today" if is_latest else "archive", "today.html" if is_latest else f"days/{day['date']}.html")
-
-
-CURIOUS_PROMPT = (
-    "Read {base}/latest-titles.md, the list of new maths papers from the latest Paperlane issue. "
-    "Pick the two results a curious person with no maths degree would find most surprising, read their abstracts in "
-    "{base}/latest.md, and explain each one in plain words with an everyday example."
-)
-
-
-# Things a newcomer might type. The home page offers the ones that match something in the issue.
-TRY_WORDS = [
-    ("prime numbers", r"\bprimes?\b"), ("knots", r"\bknots?\b"), ("black holes", r"\bblack holes?\b"),
-    ("random walks", r"\brandom walks?\b"), ("games", r"\bgames?\b"), ("infinity", r"\binfinit"),
-    ("symmetry", r"\bsymmetr"), ("chaos", r"\bchao"), ("fluids", r"\bfluids?\b"), ("neural networks", r"\bneural network"),
-    ("quantum", r"\bquantum\b"), ("shapes", r"\bshapes?\b"), ("graphs", r"\bgraphs?\b"),
-]
-
-
-def try_words(day, limit=6):
-    text = [(p["title"] + " " + p["abstract"]).lower() for p in day["papers"]]
-    found = [w for w, pat in TRY_WORDS if sum(1 for t in text if re.search(pat, t)) >= 2]
-    return found[:limit]
-
-
-def home_html(day, number, base, built, age):
-    st = day_stats(day)
-    d = date.fromisoformat(day["date"])
-    # Same wording as freshWording in app.js, by the number of days since the issue came out.
-    when = "last night" if age <= 0 else "yesterday" if age == 1 else f"on {d:%A}"
-    # The page is built once per issue, so the browser rechecks the wording against the reader's own date.
-    when_html = f'<span data-when="{day["date"]}">{when}</span>'
-    fresh = st["papers"] - st["updated"]
-    plus = f", plus {st['updated']} updated" if st["updated"] else ""
-    words = try_words(day)
-    chips = "".join(f'<button type="button" data-try="{esc(w)}">{esc(w)}</button>' for w in words)
-    curious = esc(CURIOUS_PROMPT.format(base=base))
-    body = f"""<section class="hero wrap">
-  <a class="live" href="today.html"><span class="pulse" aria-hidden="true"></span><span class="mono">issue no. {number} · {d:%a} {d.day} {d:%b}</span></a>
-  <h1>{fresh} new maths papers came out {when_html}{plus}.<br><em>What are you curious about?</em></h1>
-  <div class="finder" id="finder">
-    <label class="finder-box"><span class="sr">Find papers in this issue</span>
-      <input id="finder-q" type="search" placeholder="Type a topic or a word" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
-    {f'<p class="tries mono"><span>try</span>{chips}</p>' if chips else ''}
-    <ol class="finds" id="finds" aria-live="polite"></ol>
-    <p class="finds-foot mono" id="finds-foot" hidden><a id="finds-all" href="today.html"></a><a id="finds-ai" href="ask.html"></a></p>
-  </div>
-  <p class="browse mono"><a href="today.html">or browse all {st['papers']} papers →</a>{email_link("", "or get it by email →")}</p>
-</section>
-
-<section class="hook wrap">
-  <p class="kicker mono">no maths degree needed</p>
-  <h2>Let your AI <em>explain them</em>.</h2>
-  <p>The assistant you already use can read the whole issue in seconds. Paste this in and hear what mathematicians found {when_html}, in plain words.</p>
-  <pre class="terminal prompt-box" id="curious-prompt">{curious}</pre>
-  <p class="hook-actions"><button type="button" class="btn primary" data-copy-from="#curious-prompt">Copy prompt</button><a class="mono" href="ask.html">more prompts →</a></p>
-</section>"""
-    return page("Paperlane · New maths papers, every morning", body, "", built,
-                "Every night's new mathematics papers in one short issue that you can search in seconds and your AI assistant can read for you.", base, "home", "home")
-
-
-def archive_html(days, numbers, built, base):
-    rows = []
-    for d in days:
-        st = day_stats(d)
-        dd = date.fromisoformat(d["date"])
-        rows.append(
-            f'<li><a href="days/{d["date"]}.html"><span class="mono no">no. {numbers[d["date"]]}</span>'
-            f'<span class="d">{dd:%A}, <em>{dd.day} {dd:%B %Y}</em></span><i class="leader"></i>'
-            f'<span class="mono c">{st["papers"]} papers{f" · {st['lean']} with Lean" if st["lean"] else ""}</span></a></li>'
-        )
-    body = f"""<div class="wrap">
-  <header class="issue-head"><p class="kicker mono">archive</p><h1>Three weeks of <em>issues</em></h1>
-  <p class="lede small">Only the last three weeks of issues stay online, so older issues and their paper pages are removed. To open any paper, including an older one, paste its arXiv link or id into the box at the top.</p></header>
-  <ol class="toc archive-toc">{''.join(rows)}</ol>
-</div>"""
-    return page("Archive · Paperlane", body, "", built, "The last three weeks of Paperlane, one issue per weekday.", base, "archive", "archive", "archive.html")
-
-
-def mine_html(base, built):
-    boxes = "".join(f'<label class="mine-cat"><input type="checkbox" name="mine-cat" value="{c}"><span>{esc(n)}</span> <span class="mono faint">{c}</span></label>'
-                    for c, n in sorted(categories.MATH.items(), key=lambda x: x[1]))
-    body = f"""<div class="wrap">
-  <header class="issue-head"><p class="kicker mono">your digest</p>
-  <h1>Only the papers <em>you</em> care about.</h1>
-  <p class="lede small">Pick your fields, and add authors or topics if you like. Paperlane keeps your choice on this device and shows the matching papers from the newest issue each time you come back.</p></header>
-  <section class="mine-form">
-    <details class="mine-fields" open><summary class="mono">fields <span id="mine-count"></span></summary><div class="mine-cats">{boxes}</div></details>
-    <label for="mine-authors" class="mono">authors (optional, comma separated)</label>
-    <input id="mine-authors" class="interest-input" type="text" placeholder="Tao, Green" autocomplete="off" spellcheck="false">
-    <label for="mine-topics" class="mono">topics (optional, comma separated)</label>
-    <input id="mine-topics" class="interest-input" type="text" placeholder="random graphs, polyominoes" autocomplete="off" data-interests>
-  </section>
-  <p class="stats mono" id="mine-stats"></p>
-  <ol class="mine-list" id="mine-list"></ol>
-  <section class="mine-keep prose">
-    <h2>Keep it</h2>
-    <p>Bookmark <a id="mine-link" href="mine.html">this link</a>, which holds your choices, or <button type="button" class="link" id="mine-copy">copy it</button> to use on another device. For a feed reader, each field has its own RSS feed: <span id="mine-feeds" class="mono">pick a field first</span>.</p>
-  </section>
-</div>"""
-    return page("Your digest · Paperlane", body, "", built, "Only the new arXiv maths papers in your fields, by your authors or on your topics.", base, "mine-page", "mine", "mine.html")
-
-
-def lookup_html(built, base):
-    body = """<div class="wrap">
-  <article class="first-page" id="lk-page">
-    <p class="kicker mono" id="lk-eyebrow">open a paper</p>
-    <h1 id="lk-title">Open any paper</h1>
-    <p class="lede small" id="lk-status">Paste an arXiv link or id into the box at the top, for example 2610.30655.</p>
-    <div id="lk-result"></div>
-  </article>
-</div>"""
-    return page("Open a paper · Paperlane", body, "", built, "Open any arXiv paper on Paperlane by its link or id.", base, "lookup-page", "", "paper.html")
-
-
-def notfound_html(base, built):
-    # GitHub Pages serves this file for any missing path, so every link in it is absolute.
-    body = """<div class="wrap lost">
-  <section class="lost-copy">
-    <p class="lost-code" aria-hidden="true">404</p>
-    <h1>This page is <em>still under review</em>.</h1>
-    <p class="lede">We sent it to a journal in 2019. Reviewer 2 asked for three more experiments and a citation to their own thesis, and nobody has seen the page since.</p>
-    <p class="hook-actions"><a class="btn primary" href="{0}/today.html" data-fly>Read today's issue</a><a class="mono" href="{0}/archive.html">open the archive →</a></p>
-  </section>
-  <div class="lost-side">
-    <svg class="lost-art" viewBox="0 22 360 270" role="img" aria-label="A stack of manuscripts stamped rejected, locked behind a paywall">
-      <g class="la-wind"><path d="M8 118c18 4 34 1 52-6"/><path d="M2 160c20 2 37-3 49-15 13-13 10-32-5-33-16-1-20 21-7 34 15 15 40 15 61 4"/><path d="M14 206c19 4 35-1 52-8"/></g>
-      <g class="la-float">
-        <g transform="rotate(-9 230 150)"><path class="la-back" d="M128 46h178l34 34v196H128z"/></g>
-        <g transform="rotate(4 230 150)"><path class="la-back" d="M124 40h178l34 34v196H124z"/></g>
-        <g transform="rotate(-2 230 150)">
-          <path class="la-sheet" d="M120 32h180l36 36v200H120z"/><path class="la-fold" d="M300 32v36h36"/>
-          <path class="la-hl" d="M144 96h120"/>
-          <g class="la-ink"><path d="M144 66h96"/><path d="M144 96h132"/><path d="M144 120h160"/><path d="M144 140h150"/><path d="M144 160h164"/><path d="M144 180h120"/><path d="M144 210h158"/><path d="M144 230h96"/></g>
-          <rect class="la-qed" x="246" y="224" width="9" height="9"/>
-          <g class="la-stamp" transform="rotate(-16 230 150)">
-            <rect x="148" y="122" width="164" height="54" rx="6"/><rect x="154" y="128" width="152" height="42" rx="4"/>
-            <text x="230" y="158" text-anchor="middle">REJECTED</text>
-            <text class="la-small" x="230" y="190" text-anchor="middle">REVIEWER 2</text>
-          </g>
-        </g>
-        <g class="la-lock" transform="translate(300 214) rotate(10)">
-          <path class="la-shackle" d="M14 18v-8a12 12 0 0 1 24 0v8"/><rect x="6" y="18" width="40" height="32" rx="5"/>
-          <text x="26" y="40" text-anchor="middle">PAY</text>
-        </g>
-      </g>
-    </svg>
-  <aside class="verdict mono" aria-label="A rejection letter">
-    <p class="v-head">Decision on manuscript PL-404</p>
-    <p>Dear author,</p>
-    <p>Thank you for submitting this page. After fourteen months, two reviewers recommend rejection. Reviewer 1 could not find it. Reviewer 2 found it but felt it should have been a different page.</p>
-    <p>Your article processing charge of USD 4,000 is not refundable. The page will now sit behind a paywall at USD 39.95 for 24 hours of access.</p>
-    <p class="v-sign">The Editors</p>
-  </aside>
-  </div>
-  <p class="lost-note">Paperlane works the other way. Every new maths paper is here the morning after it appears on arXiv, free to read, with nobody standing in between.</p>
-</div>""".format(esc(base))
-    return page("Under review · Paperlane", body, base + "/", built, "This page is still under review. Every new maths paper is on Paperlane the morning after it appears.", base, "notfound", "", "404.html")
-
-
-def sitemap(days, base, extra=()):
-    urls = ["", "today.html", "archive.html", "about.html", "ask.html", "mine.html"] + (["email.html"] if SIGNUP["kit"] else []) + list(extra)
-    urls += [f"days/{d['date']}.html" for d in days]
-    urls += sorted({f"p/{anchor(p)}.html" for d in days for p in d["papers"]})
-    rows = "".join(f"<url><loc>{esc(base)}/{u}</loc></url>" for u in urls)
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{rows}</urlset>\n'
-
-
-def about_html(days, base, built):
-    files = [
-        ("llms.txt", "A guide to every file, written for language models"),
-        ("latest-titles.md", "One line per paper: id, fields, tags, title, authors"),
-        ("latest.md", "The whole day with abstracts"),
-        ("latest.json", "The whole day with every field"),
-        ("latest/math.CO.md", "One field of the day (swap in any field code)"),
-        (f"p/{anchor(days[0]['papers'][0])}.md", "One paper (swap in any arXiv id)"),
-        ("feed.xml", "RSS for your feed reader"),
-        ("feed/math.CO.xml", "RSS for one field (any field code works, such as math.NT)"),
-        ("lean/papers.json", "Every Lean build result, keyed by arXiv id, with the code licence"),
-        ("lean/feed.xml", "RSS of the newest Lean build results"),
-    ]
-    rows = "".join(f'<tr><td class="mono"><a href="{f}">{esc(f)}</a></td><td>{esc(t)}</td></tr>' for f, t in files)
-    body = f"""<div class="wrap prose">
-  <header class="issue-head"><p class="kicker mono">about</p><h1>Keep up with mathematics <em>in a few minutes</em></h1></header>
-  <p class="lede small">Paperlane collects the new mathematics papers every weekday and sets them in one list that you can make your own in seconds. It is free and needs no account.</p>
-
-  <h2>How search works</h2>
-  <p>Type a topic or an author's name, and Paperlane ranks the papers with BM25, the standard formula behind most search engines. It reads titles, abstracts and author names, and it counts words in a title twice. A phrase that appears word for word gets a bonus, and British and American spellings match each other. Only papers that match are shown, best first, with the words that matched under each one. This runs in your browser and nothing you type is sent anywhere.</p>
-  <p>With no search, papers sit under their main field, largest field first, and the fields you picked move to the top. You can also list them newest first or shortest first. Paperlane never ranks a paper by who wrote it.</p>
-
-  <h2>What Paperlane does for <em>your AI</em></h2>
-  <p>One night of mathematics is about 57,000 words of abstracts, the length of a short novel. Paperlane reads it once and hands your assistant an index of about 7,500 words, so the answer is fast and cheap. Some answers also need real work, such as checking every linked repository for a Lean project, and Paperlane does that once for everyone. Only the last three weeks of issues stay online, so you can look back a little and see when a paper was revised. Older issues and their paper pages are removed, and the box on the lookup page still opens any arXiv paper.</p>
-
-  <h2 id="tags">What the tags mean</h2>
-  <dl class="glossary">
-    <div><dt class="mono t-lean">∎ lean</dt><dd>A linked GitHub repository contains a Lean project file (<code>lean-toolchain</code> or a <code>lakefile</code>). It has not been built yet.</dd></div>
-    <div><dt class="mono t-lean">∎ lean builds</dt><dd>Paperlane cloned the repository, installed the Lean version it asks for and ran <code>lake build</code> on a clean machine, and the build passed with no <code>sorry</code>. The paper's page names the commit and the Lean version. This shows the project compiles. The project's page also lists any axioms its theorems use beyond the standard three. It does not show that the Lean statements match the theorems in the paper.</dd></div>
-    <div><dt class="mono t-lean">∎ lean 3 sorry</dt><dd>The build passed, but Lean reported declarations proved with <code>sorry</code>, which means some proofs are missing.</dd></div>
-    <div><dt class="mono t-lean soft">∎ lean fails</dt><dd>The repository has a Lean project, but <code>lake build</code> failed or ran for more than an hour.</dd></div>
-    <div><dt class="mono t-lean soft">□ lean</dt><dd>The paper says it is formalised in Lean, but no Lean repository was found.</dd></div>
-    <div><dt class="mono t-code">code</dt><dd>The abstract or comments link to a code host such as GitHub or GitLab.</dd></div>
-    <div><dt class="mono t-rev">v2</dt><dd>A revised version of an older paper.</dd></div>
-    <div><dt class="mono">via cs.CC</dt><dd>A paper from another subject that its authors also listed under mathematics.</dd></div>
-  </dl>
-  <p>Every tag comes from a simple check that anyone can repeat, and no language model decides any tag. Paperlane never scores authors.</p>
-  <p>Every checked Lean project has its own page with the commit, the Lean version and the papers that link it, and <a href="lean.html">lean builds</a> lists them all. Each page also has a badge that authors can put in their README.</p>
-
-  <h2>When it updates</h2>
-  <p>New papers are announced from Sunday to Thursday evening, US Eastern time. Paperlane picks them up at 06:28 UTC the next morning, so a new issue appears from Monday to Friday.</p>
-
-  <h2 id="agents">For agents and tools</h2>
-  <p>Everything on Paperlane is also published as plain files. Point your assistant at any of these.</p>
-  <div class="table-wrap"><table class="files"><tbody>{rows}</tbody></table></div>
-
-  <h2>Privacy</h2>
-  <p>Paperlane counts visits with GoatCounter, which sets no cookies and stores no personal data. It also counts a few anonymous events, such as a prompt being copied or a Markdown file being opened, to learn which features people use. Your fields and interests are kept in your own browser and are never sent anywhere.</p>
-  <p>If you sign up for the email, your address is kept by <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>, which sends it. Kit counts opens and clicks, as most email services do. Paperlane never shares your address.</p>
-
-  <h2>Where the data comes from</h2>
-  <p>Titles, authors, abstracts and categories come from <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a>, and every paper links to arXiv for the full text. Papers that Paperlane has not listed are looked up through Semantic Scholar or OpenAlex. {ARXIV_THANKS}</p>
-  <p><a href="hexagon.html">Hexagon works</a> uses Hexagon’s <a href="https://hexagonmath.org/api/v1" target="_blank" rel="noopener">public API</a> for titles, contributor names, dates, categories, paper licences and contributor declarations. The index displays abstracts under reuse-permitting licences and links to Hexagon for the full text. It includes a dedicated Lean results feed.</p>
-  <p>Paperlane is open source on <a href="{REPO}" target="_blank" rel="noopener">GitHub</a>, where you can report a problem or ask for a feature.</p>
-</div>"""
-    return page("About · Paperlane", body, "", built, "How Paperlane search works, what its tags mean and the files it publishes for agents.", base, "about", "about", "about.html")
-
-
-# Lean build pages and badges
 
 LEAN_ORDER = {s: i for i, s in enumerate(leancheck.STATUSES)}
 
@@ -1137,74 +449,6 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     return page(f"{repo} · Lean build · Paperlane", body, prefix, built, desc, base, "lean-repo", "", f"lean/{repo}.html")
 
 
-HEXAGON_PAGE_SIZE = 100
-
-
-def hexagon_cards(data, results):
-    cards = []
-    for p in data.get("papers", []):
-        ident = f'{p["id"]}v{p["version"]}'
-        checks = [g for g in p.get("signals", {}).get("github", []) if g.get("lean")]
-        links = []
-        for g in checks:
-            repo = g["repo"]
-            if repo in results:
-                r = results[repo]
-                links.append(f'<a href="lean/{esc(repo)}.html">{esc(repo)} · {esc(leancheck.label(r))}</a>')
-            else:
-                links.append(f'<a href="https://github.com/{esc(repo)}" target="_blank" rel="noopener">{esc(repo)} · Lean check pending</a>')
-        if p.get("signals", {}).get("mentions_lean") and not checks:
-            links.append("Mentions Lean; no linked Lean project found")
-        if p.get("arxiv_id"):
-            links.append(f'<a href="https://arxiv.org/abs/{esc(p["arxiv_id"])}" target="_blank" rel="noopener">arXiv link supplied by contributor</a>')
-        disclosure = []
-        if p.get("authorship_mode"):
-            disclosure.append("authorship: " + esc(p["authorship_mode"].replace("-", " ")))
-        if p.get("human_understanding"):
-            disclosure.append("human understanding: " + esc(p["human_understanding"]))
-        for m in p.get("formalizations", []):
-            links.append(f'<a href="{esc(m["url"])}" target="_blank" rel="noopener">{esc(m["platform"])} (contributor link)</a>')
-        abstract = (f'<details><summary class="mono">Abstract</summary><p class="abstract">{tex_text(p["abstract"])}</p></details>'
-                    if p.get("abstract") else "")
-        licence = esc(p.get("license") or "licence unavailable")
-        if p.get("license_url"):
-            licence = f'<a href="{esc(p["license_url"])}" target="_blank" rel="noopener">{licence}</a>'
-        cats = " ".join(p.get("categories", []))
-        search = " ".join([p["title"], ident, *p.get("authors", []), cats, *[g["repo"] for g in checks], p.get("abstract") or ""])
-        content = (f'<article class="paper hexagon-work" id="hexagon-{esc(p["id"])}">'
-                    f'<p class="mono faint">hexagon:{esc(ident)} · {esc(p["published"][:10])} · {esc(cats)}</p>'
-                    f'<h2 class="title"><a href="{esc(p["links"]["abs"])}" target="_blank" rel="noopener">{tex_text(p["title"])}</a></h2>'
-                    f'<p class="authors">{esc(", ".join(p.get("authors", [])))}</p>'
-                    f'<p class="mono tags">{licence}' + (f' · {" · ".join(disclosure)}' if disclosure else "") + '</p>'
-                    f'<p class="mono tags"><a href="{esc(p["links"]["pdf"])}" target="_blank" rel="noopener">pdf</a>'
-                    + (" · " + " · ".join(links) if links else "") + '</p>' + abstract + '</article>')
-        cards.append({"search": search.lower(), "categories": p.get("categories", []), "lean": bool(checks), "html": content})
-    return cards
-
-
-def hexagon_html(data, results, base, built, cards=None):
-    papers = data.get("papers", [])
-    cards = hexagon_cards(data, results) if cards is None else cards
-    rows = [c["html"] for c in cards[:HEXAGON_PAGE_SIZE]]
-    fields = sorted({c for p in papers for c in p.get("categories", [])})
-    options = "".join(f'<option value="{esc(c)}">{esc(categories.name(c))}</option>' for c in fields)
-    fetched = esc((data.get("fetched_at") or "")[:16].replace("T", " "))
-    status = f'Showing {len(rows):,} of {len(papers):,} indexed works' + (f' · fetched {fetched} UTC' if fetched else "")
-    body = f"""<div class="wrap">
-<header class="issue-head"><p class="kicker mono">hexagon</p><h1>Works on <em>Hexagon</em></h1>
-<p class="lede small">Recent submissions and retained Lean-linked works from the <a href="https://hexagonmath.org/" target="_blank" rel="noopener">Hexagon repository</a>. Paperlane checks public linked Lean projects on a clean machine. The contributor declarations and paper licences come from Hexagon.</p>
-<p class="mono faint"><a href="hexagon.json">metadata JSON</a> · <a href="lean/hexagon-papers.json">Lean results JSON</a> · <a href="lean/hexagon-feed.xml">Lean RSS</a></p></header>
-<div class="toolbar" id="hexagon-filters"><div class="row1">
-<label class="search"><span class="sr">Search Hexagon works</span><input type="search" id="hexagon-q" placeholder="Search title, abstract, contributor or id"></label>
-<label class="mono"><span class="sr">Field</span><select id="hexagon-field"><option value="">All fields</option>{options}</select></label>
-<label class="mono opt"><input type="checkbox" id="hexagon-lean"> Lean projects</label></div>
-<p class="mono results" id="hexagon-stats" aria-live="polite">{status}</p><p id="hexagon-lookup" hidden></p></div>
-<div id="hexagon-list" data-page-size="{HEXAGON_PAGE_SIZE}">{''.join(rows) or '<p>The Hexagon index has not been fetched yet.</p>'}</div>
-<button id="hexagon-more" class="btn ghost" type="button"{" hidden" if len(papers) <= HEXAGON_PAGE_SIZE else ""}>Show more</button>
-</div>"""
-    return page("Hexagon works · Paperlane", body, "", built, "Browse Hexagon works and their linked Lean projects.", base, "hexagon", "hexagon", "hexagon.html")
-
-
 def lean_index_html(results, papers_of, kept, base, built):
     order = sorted(results.values(), key=lambda r: (LEAN_ORDER[r["status"]], r["repo"].lower()))
     counts = {s: sum(1 for r in order if r["status"] == s) for s in leancheck.STATUSES}
@@ -1382,88 +626,6 @@ def lean_site(out, results, days, kept, base, built, licences=None, history=None
     return ["lean.html"] + sorted(paths)
 
 
-# Feeds and indexes
-
-
-def rss(days, base, built_dt, limit_days=1, field=None):
-    items = []
-    for d in days[:limit_days]:
-        pub = format_datetime(datetime.fromisoformat(d["fetched_at"].replace("Z", "+00:00")))
-        g = grouped(d)
-        for p in g["new"] + g["cross"]:
-            if field and field not in (p.get("math_categories") or []):
-                continue
-            desc = (
-                f"<p>{esc(', '.join(p['authors']))}</p><p>{esc(p['abstract'])}</p>"
-                f"<p>{esc('; '.join(signal_notes(p)))}</p>"
-                f"<p><a href=\"{p['links']['abs']}\">Read on arXiv</a></p>"
-            )
-            cats = "".join(f"<category>{esc(c)}</category>" for c in p["categories"])
-            items.append(
-                f"<item><title>{esc('[' + lead_cat(p) + '] ' + p['title'])}</title>"
-                f"<link>{esc(paper_url(base, d, p))}</link>"
-                f"<guid isPermaLink=\"false\">arxiv:{esc(p['id'])}v{p['version']}</guid>"
-                f"<pubDate>{pub}</pubDate>{cats}<description>{esc(desc)}</description></item>"
-            )
-    return f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-<channel>
-<title>Paperlane: new arXiv {esc(categories.name(field) if field else "mathematics")}</title>
-<link>{esc(base)}/{f"mine.html?f={field}" if field else ""}</link>
-<atom:link href="{esc(base)}/{f"feed/{field}.xml" if field else "feed.xml"}" rel="self" type="application/rss+xml"/>
-<description>New arXiv mathematics papers each day, with code and Lean signals. {ARXIV_THANKS}</description>
-<language>en</language>
-<lastBuildDate>{format_datetime(built_dt)}</lastBuildDate>
-{chr(10).join(items)}
-</channel>
-</rss>
-"""
-
-
-PROMPT = (
-    "Read {base}/latest-titles.md, Paperlane's index of today's new arXiv mathematics papers. "
-    "My interests are {interests}. Pick the candidates that fit, read their abstracts in {base}/latest.md "
-    "or on arXiv, and tell me which three papers I should read and why."
-)
-
-
-def llms_txt(days, base, built):
-    latest = days[0]
-    recent = "\n".join(f"- [{d['date']}]({base}/days/{d['date']}.md): {counts_line(d)}" for d in days[:30])
-    cats = sorted({c for p in latest["papers"] for c in p.get("math_categories") or []})
-    sub = "\n".join(f"- [{categories.name(c)}]({base}/latest/{c}.md): {c}" for c in cats)
-    return f"""# Paperlane
-
-> A free daily feed of new arXiv mathematics papers, built for people and their AI agents. Titles, authors, abstracts and categories come from arXiv, and every entry links back to arXiv for the full text. Paperlane adds signals that plain code can check (code links, whether a linked GitHub repository contains a Lean project and whether `lake build` passes on it, and whether an entry is a new version) and never ranks papers or authors. Rank them yourself against your user's interests.
-
-The latest announcement is {latest['date']} ({counts_line(latest)}). Built {built}. arXiv announces new papers at 20:00 US Eastern time from Sunday to Thursday, and Paperlane rebuilds at 06:28 UTC, after arXiv refreshes its RSS feed at midnight Eastern.
-
-## Today
-
-- [Titles index]({base}/latest-titles.md): one line per paper with id, categories, signals, title and authors. Start here.
-- [Today in Markdown]({base}/latest.md): every paper with its abstract.
-- [Today as JSON]({base}/latest.json): the same data with every field.
-- One paper: {base}/p/<id>.md in Markdown or {base}/p/<id>.html for people, for example {base}/p/{anchor(latest['papers'][0])}.md. Old ids such as math/0601001 use a hyphen.
-- [RSS]({base}/feed.xml): new papers and cross-lists from the latest announcement. One field only: {base}/feed/<field>.xml, for example {base}/feed/math.CO.xml.
-- [Lean build results by arXiv id]({base}/lean/papers.json): every paper that links a checked Lean project, with links to the paper and the code, build status, sorry count, extra axioms, commit, toolchain, Mathlib revision, the code's licence and the date of the check.
-- [Lean build results as RSS]({base}/lean/feed.xml): the newest checks first.
-- [Hexagon works]({base}/hexagon.json): separately namespaced Hexagon metadata, code links and Lean signals.
-- [Hexagon Lean results]({base}/lean/hexagon-papers.json): checked repositories keyed by Hexagon id.
-
-## Today by subfield
-
-{sub}
-
-## Suggested prompt
-
-{PROMPT.format(base=base, interests="X and Y")}
-
-## Recent days
-
-{recent}
-"""
-
-
 def paper_builds(p):
     return [g["build"] for g in (p.get("signals") or {}).get("github", []) if g.get("build")]
 
@@ -1497,52 +659,6 @@ def single_mapping_md(p, base):
             if m.get("reference") and r.get("commit"):
                 sections.append(f'- Source documentation: https://github.com/{r["repo"]}/blob/{r["commit"]}/{m["reference"]}')
     return "\n".join(sections)
-
-
-def single_md(p, base, day, built):
-    return "\n".join([
-        f"# {p['title']}",
-        "",
-        f"Listed on Paperlane on {day['date']}. Built {built}. The tags below are checked by code, and the PDF link opens the full paper.",
-        "",
-        paper_md(p, base, day, full=False).split("\n", 2)[2],
-        f"- Day listing: {base}/days/{day['date']}.md",
-        "",
-        "## Abstract",
-        "",
-        p["abstract"],
-        single_mapping_md(p, base),
-        "",
-    ])
-
-
-def single_html(p, day, base, built, number):
-    pid = anchor(p)
-    s = p.get("signals") or {}
-    attrs = f'id="{pid}" data-cats="{" ".join(p.get("math_categories") or [])}"'
-    body = f"""<div class="wrap">
-  <article class="first-page paper open" {attrs}>
-    <p class="kicker mono">no. {number} · <a href="../days/{day['date']}.html#{pid}">{long_date(day['date'])}</a></p>
-    <h1 class="title">{tex_text(p['title'])}</h1>
-    <p class="authors">{esc(authors_text(p['authors'], 12))}</p>
-    <p class="tags mono">{tags(p)}</p>
-    <h2 class="abs-h">Abstract</h2>
-    <p class="abstract">{tex_text(p['abstract'])}</p>
-    <dl class="facts">{details_html(p, "../")}</dl>
-    {single_mapping_html(p)}
-    {actions_html(p, "../", pid)}
-  </article>
-</div>"""
-    desc = f"{authors_text(p['authors'], 3)}. {p['abstract']}"
-    if len(desc) > 220:
-        desc = desc[:217].rsplit(" ", 1)[0] + "..."
-    return page(f"{p['title']} · Paperlane", body, "../", built, desc, base, "single", "", f"p/{pid}.html")
-
-
-def json_day(day, base):
-    out = dict(day)
-    out["papers"] = [dict(p, paperlane_url=paper_url(base, day, p)) for p in day["papers"]]
-    return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 
 
 def catalogue_slug(p):
@@ -1673,7 +789,6 @@ def catalogue_about(base, built):
     return page("About · Paperlane", body, "", built, "How Paperlane discovers and checks Lean projects.", base, "about", "about", "about.html")
 
 
-
 def artifact_site(out, source_builds, base, built):
     """Publish separate source archive build receipts, reports and badges."""
     paths, index = [], {}
@@ -1741,6 +856,7 @@ def append_artifact_feed(path, index):
     channel.extend(sorted(items, key=lambda node: parsedate_to_datetime(node.findtext("pubDate")), reverse=True)[:60])
     path.write_text(ET.tostring(root, encoding="unicode", xml_declaration=True) + "\n")
 
+
 def redirect_html(target):
     """Keep old reader links usable through the new catalogue search."""
     script = ('const target=new URL(' + json.dumps(target) + ',location.href);'
@@ -1751,11 +867,10 @@ def redirect_html(target):
     return f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Paperlane Lean catalogue</title><script>{script}</script><noscript><meta http-equiv="refresh" content="0; url={esc(target)}"></noscript><a href="{esc(target)}">Open the Lean catalogue</a></html>'
 
 
-def build(days, out, base, built_dt=None, goatcounter=None, kit_form=None, lean=None, licences=None, history=None, hex_data=None, discovered=(), source_builds=None):
+def build(days, out, base, built_dt=None, goatcounter=None, lean=None, licences=None, history=None, hex_data=None, discovered=(), source_builds=None):
     """Publish a Lean-only catalogue, permanent paper pages, and repository evidence."""
     code = (goatcounter or "").strip().lower()
     ANALYTICS["goatcounter"] = code if re.fullmatch(r"[a-z0-9-]{2,50}", code) else None
-    SIGNUP["kit"] = None
     built_dt = built_dt or datetime.now(timezone.utc).replace(microsecond=0)
     built = built_dt.strftime("%Y-%m-%d %H:%M UTC")
     base, out, lean = base.rstrip("/"), Path(out), lean or {}

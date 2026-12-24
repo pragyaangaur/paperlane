@@ -1,4 +1,4 @@
-"""Command line: fetch, build and check, the Lean build check, and the email digest."""
+"""Command line for source ingestion, Lean discovery, independent builds and publication."""
 
 import argparse
 import json
@@ -11,7 +11,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import USER_AGENT, arxiv, artifacts, digest, discovery, hexagon, leancheck, licenses, render, signals
+from . import USER_AGENT, arxiv, artifacts, discovery, hexagon, leancheck, licenses, render, signals
 
 
 def load_days(data):
@@ -109,7 +109,7 @@ def cmd_build(args):
     leancheck.annotate(days, lean)
     # GitHub reports a custom domain as http:// until HTTPS is enforced for the project, but the site is served over HTTPS.
     base = re.sub(r"^http://(?!localhost\b|127\.0\.0\.1\b)", "https://", args.base_url)
-    render.build(days, args.out, base, goatcounter=args.goatcounter, kit_form=args.kit_form, lean=lean,
+    render.build(days, args.out, base, goatcounter=args.goatcounter, lean=lean,
                  licences=licenses.load(args.licenses), history=leancheck.load(args.history), hex_data=hexagon.load(args.hexagon), discovered=discovery.days(discovery.load(args.discovery)), source_builds=leancheck.load(args.artifacts))
 
 
@@ -180,42 +180,6 @@ def cmd_licenses(args):
     n = licenses.refresh(repos, args.licenses, os.environ.get("GITHUB_TOKEN"))
     print(f"Licences: {n} new or changed for {len(repos)} repositories")
     set_output("changed", "true" if n else "false")
-
-
-def cmd_digest(args):
-    days = load_days(args.data)
-    leancheck.annotate(days, leancheck.load(args.lean))
-    day = days[0]
-    sent = Path(args.sent)
-    done = json.loads(sent.read_text()) if sent.exists() else []
-    today = datetime.now(timezone.utc).date().isoformat()
-    if args.preview:
-        # A draft of the newest issue for checking the design. It never sends and is not recorded.
-        subject, body = digest.markdown(day, len(days), args.base_url.rstrip("/"))
-        key = os.environ.get("KIT_API_KEY")
-        if not key:
-            sys.exit("KIT_API_KEY is not set.")
-        digest.send("[Preview] " + subject, body, key, day["date"], send_now=False,
-                    html_body=digest.html_email(day, len(days), args.base_url.rstrip("/")))
-        return
-    if day["date"] in done:
-        print(f"The digest for {day['date']} was already sent.")
-        return
-    if day["date"] != today and not args.any_day:
-        print(f"The newest issue is {day['date']}, not today ({today}), so no digest goes out.")
-        return
-    subject, body = digest.markdown(day, len(days), args.base_url.rstrip("/"))
-    html_body = digest.html_email(day, len(days), args.base_url.rstrip("/"))
-    if args.dry_run:
-        print(subject + "\n\n" + body)
-        return
-    key = os.environ.get("KIT_API_KEY")
-    if not key:
-        print("KIT_API_KEY is not set, so no digest goes out.")
-        return
-    digest.send(subject, body, key, day["date"], send_now=args.send, html_body=html_body)
-    sent.write_text(json.dumps(sorted(done + [day["date"]])[-400:], indent=1) + "\n")
-    set_output("sent", "true")
 
 
 def live_date(site):
@@ -310,7 +274,6 @@ def main():
     b.add_argument("--out", default="_site")
     b.add_argument("--base-url", default=os.environ.get("PAPERLANE_BASE_URL", "http://localhost:8000"))
     b.add_argument("--goatcounter", default=os.environ.get("PAPERLANE_GOATCOUNTER"), help="GoatCounter site code for visitor counts")
-    b.add_argument("--kit-form", default=os.environ.get("PAPERLANE_KIT_FORM"), help="Kit form id for the email sign-up form")
     b.add_argument("--lean", default="data/lean.json", help="stored Lean build results")
     b.add_argument("--licenses", default="data/licenses.json", help="stored code licences of the Lean repositories")
     b.add_argument("--history", default="data/lean-history.json", help="every Lean check, oldest first")
@@ -358,20 +321,12 @@ def main():
     lc.add_argument("--history", default="data/lean-history.json", help="every check of every project, oldest first")
     lc.add_argument("--keep-missing", action="store_true", help="keep the stored result when a build left none (the longer second run)")
     lc.add_argument("--expect", help="the plan's matrix JSON; results for other repositories are dropped")
-    d = sub.add_parser("digest", help="send the newest issue as a Kit broadcast")
-    d.add_argument("--base-url", default=os.environ.get("PAPERLANE_BASE_URL", "https://pragyaangaur.dev/paperlane"))
-    d.add_argument("--lean", default="data/lean.json")
-    d.add_argument("--sent", default="data/digests.json", help="dates already sent")
-    d.add_argument("--send", action="store_true", help="send at once (without it the broadcast waits in Kit as a draft)")
-    d.add_argument("--any-day", action="store_true", help="send even when the newest issue is not today's")
-    d.add_argument("--dry-run", action="store_true", help="print the email instead of sending it")
-    d.add_argument("--preview", action="store_true", help="save a draft of the newest issue in Kit to check the design, never sent or recorded")
     c = sub.add_parser("check", help="compare the newest stored day with the live site")
     c.add_argument("--site", required=True, help="the live site's base URL")
     c.add_argument("--final", action="store_true", help="fail when today's issue is missing (the last run of the day)")
     args = ap.parse_args()
     {"fetch": cmd_fetch, "hexagon-fetch": cmd_hexagon_fetch, "discover": cmd_discover, "build": cmd_build, "check": cmd_check, "lean-plan": cmd_lean_plan, "lean-run": cmd_lean_run,
-     "lean-record": cmd_lean_record, "artifact-plan": cmd_artifact_plan, "artifact-run": cmd_artifact_run, "artifact-record": cmd_artifact_record, "digest": cmd_digest, "licenses": cmd_licenses}[args.cmd](args)
+     "lean-record": cmd_lean_record, "artifact-plan": cmd_artifact_plan, "artifact-run": cmd_artifact_run, "artifact-record": cmd_artifact_record, "licenses": cmd_licenses}[args.cmd](args)
 
 
 if __name__ == "__main__":

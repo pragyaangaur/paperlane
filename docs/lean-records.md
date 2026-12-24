@@ -62,3 +62,7 @@ A result mapping can specify `"source_path": "MyProject/Main.lean"` (relative to
 A paper entry can also include a `"scope"` text field, with `"results": []` when there is no declaration map. This is a paper-version-specific author note describing the parts covered by the formalization, explicit assumptions, external computational certificates, or differences from the manuscript. It appears on the paper and repository pages.
 
 The theorem counts distinguish source-authored declarations (those with their own source ranges, excluding generated/internal declarations by the counting rule) from all theorem constants inspected by the axiom collector in compiled project modules. Neither count is a count of numbered manuscript results.
+
+## Versioned source archives
+
+A paper can supply a Lake project in its public arXiv or Hexagon source archive. These builds use the same Lean collector, and record the downloaded archive SHA-256 in place of a Git commit, along with the source identifier, exact version, project directory and result. The checked-source API is `lean/source-builds.json`. Archive receipts are published under `lean/artifacts/<source>/<versioned-id>/records/<archive-sha256>/<receipt-sha256>.json`. An arXiv and a Hexagon paper with the same numeric identifier have distinct archive records. The combined Lean RSS includes archive builds.

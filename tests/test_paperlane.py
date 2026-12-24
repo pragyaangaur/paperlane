@@ -6,7 +6,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from paperlane import arxiv, badge, digest, leancheck, licenses, render, signals
+from paperlane import arxiv, badge, leancheck, licenses, render, signals
 from paperlane.categories import math_categories
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -122,16 +122,6 @@ class RenderTest(unittest.TestCase):
             self.assertTrue((out / "p/2610.00001.md").read_text().startswith("# Title 2610.00001"))
             self.assertEqual((out / "feed.xml").read_text().count("<item>"), 0)
             self.assertIn("https://example.org/paperlane/lean/catalogue.json", (out / "llms.txt").read_text())
-
-    def test_pages_of(self):
-        self.assertEqual(render.pages_of({"comments": "42 pages, 2 figures"}), 42)
-        self.assertEqual(render.pages_of({"comments": "12pp"}), 12)
-        self.assertIsNone(render.pages_of({"comments": "Comments welcome"}))
-
-    def test_linkify(self):
-        html_out = render.linkify("Code at https://github.com/x/y. <b>")
-        self.assertIn('<a href="https://github.com/x/y" target="_blank" rel="nofollow noopener">https://github.com/x/y</a>.', html_out)
-        self.assertIn("&lt;b&gt;", html_out)
 
     def test_tex_text(self):
         self.assertEqual(render.tex_text("Lax--Wendroff and A---B <i>"), "Lax\u2013Wendroff and A\u2014B &lt;i&gt;")
@@ -470,48 +460,11 @@ class LeanCheckTest(unittest.TestCase):
         self.assertNotIn("External mathematical inputs", render.external_input_html(dict(r, assumptions=["lean/AXIOMS.txt"])))
 
     def test_labels_on_pages(self):
-        for status, sorries, tag, md in [("builds", 0, "∎ lean builds", "build: builds, no sorry"),
-                                         ("sorry", 2, "∎ lean 2 sorry", "build: builds with 2 sorry warnings"),
-                                         ("fails", 0, "∎ lean fails", "build: does not build")]:
-            day = leancheck.annotate([sample_day()], {"x/y": build_result(status, sorries)})[0]
-            self.assertIn(tag, render.tags(day["papers"][0]))
-            self.assertIn(md, "; ".join(render.signal_notes(day["papers"][0])))
-
-
-class DigestTest(unittest.TestCase):
-    def test_plain_tex(self):
-        self.assertEqual(digest.plain(r"Primes in $\mathbb{Z}[i]$ for $n\le 10$ and $\alpha$--$\beta$"), "Primes in ℤ[i] for n≤ 10 and α–β")
-
-    def test_email(self):
-        day = leancheck.annotate([sample_day()], {"x/y": build_result("builds")})[0]
-        subject, body = digest.markdown(day, 4, "https://example.org/paperlane")
-        self.assertEqual(subject, "2 new maths papers came out last night, 1 with proofs that compile")
-        self.assertIn("1 comes with a Lean proof that compiles", body)
-        self.assertIn("https://example.org/paperlane/days/2026-10-23.html?cat=math.CO", body)
-        self.assertNotIn("arxiv.org/abs", body)  # every link leads into Paperlane
-        html = digest.to_html(body)
-        self.assertIn('<a href="https://example.org/paperlane/p/2610.00001.html?utm_source=email">Title 2610.00001 with x^2</a>', html)
-        self.assertIn('?cat=math.CO&amp;utm_source=email"', html)
-        self.assertNotIn("&amp;amp;", html)
-
-    def test_html_email(self):
-        day = leancheck.annotate([sample_day()], {"x/y": build_result("builds")})[0]
-        html = digest.html_email(day, 4, "https://example.org/paperlane")
-        self.assertIn('src="https://example.org/paperlane/assets/email-header.png"', html)
-        self.assertIn("Find yours in issue no. 4", html)
-        self.assertIn("lean builds", html)
-        self.assertIn("?cat=math.CO&amp;utm_source=email", html)
-        self.assertNotIn("<style", html)  # email clients drop stylesheets, so every style is inline
-        self.assertNotIn("arxiv.org/abs", html)
-
-    def test_signup_form(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            render.build([sample_day()], tmp, "https://example.org/paperlane/")
-            self.assertNotIn("app.kit.com", (Path(tmp) / "email.html").read_text())
-            self.assertNotIn("email.html", (Path(tmp) / "index.html").read_text())
-            render.build([sample_day()], tmp, "https://example.org/paperlane/", kit_form="1234567")
-            self.assertNotIn("app.kit.com/forms/1234567/subscriptions", (Path(tmp) / "email.html").read_text())
-            self.assertNotIn("email.html", (Path(tmp) / "index.html").read_text())
+        p = sample_day()["papers"][0]
+        for status, sorries, expected in [("builds", 0, "builds, no sorry"), ("sorry", 2, "builds with 2 sorry warnings"), ("fails", 0, "does not build")]:
+            html = render.catalogue_links(p, {"x/y": build_result(status, sorries)})
+            self.assertIn(expected, html)
+            self.assertIn(f'status-pill {status}', html)
 
 
 class BadgeTest(unittest.TestCase):

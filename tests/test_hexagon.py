@@ -98,12 +98,14 @@ class HexagonTest(unittest.TestCase):
             self.assertIn("lean:hexagon:2610.00001", (out / "lean/hexagon-feed.xml").read_text())
             self.assertNotIn("hexagon:2610.00001", (out / "latest.json").read_text())
 
-    def test_reader_initial_html_is_bounded(self):
+    def test_catalogue_initial_html_is_bounded(self):
         papers = [hexagon.normalise(work(pid=f"2612.{i:05d}")) for i in range(1, 106)]
-        data = {"papers": papers}
-        cards = render.hexagon_cards(data, {})
-        page = render.hexagon_html(data, {}, "https://example.org", "2026-12-24 12:00 UTC", cards)
+        for p in papers:
+            p["signals"] = {"mentions_lean": True, "github": []}
+        entries = render.catalogue_papers(hexagon.days({"papers": papers}))
+        cards = render.catalogue_cards(entries, {})
+        page = render.catalogue_html(entries, {}, "https://example.org", "2026-12-24 12:00 UTC", cards)
         self.assertEqual(len(cards), 105)
-        self.assertEqual(page.count('class="paper hexagon-work"'), render.HEXAGON_PAGE_SIZE)
-        self.assertIn("Showing 100 of 105 indexed works", page)
-        self.assertIn("2612.00105", cards[-1]["search"])
+        self.assertEqual(page.count('class="catalog-row"'), 50)
+        self.assertIn("105 papers", page)
+        self.assertTrue(any("2612.00105" in card["search"] for card in cards))
