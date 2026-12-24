@@ -10,6 +10,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import urllib.parse
 from datetime import timedelta
 from pathlib import Path
@@ -294,6 +295,39 @@ def publish(request, repo_folder, archive_folder, path=STORE, lean_path="data/le
     return request
 
 
+def one_off(request, repo_folder, archive_folder, output):
+    """Produce a temporary result without modifying the shared catalogue or build history."""
+    with tempfile.TemporaryDirectory() as temp:
+        directory = Path(temp)
+        result = publish(dict(request), repo_folder, archive_folder, directory / "requests.json",
+                         directory / "lean.json", directory / "history.json", directory / "archives.json")
+        repos = leancheck.load(directory / "lean.json")
+        archives = leancheck.load(directory / "archives.json")
+        paper = result.get("paper") or {}
+        observations = []
+        for job in result["projects"]:
+            name = job["repo"]
+            record = repos[name]
+            observations.append({"name": name, "code_url": f"https://github.com/{name}",
+                                 "status": record["status"], "label": leancheck.label(record),
+                                 "detail": record.get("detail"), "checked_at": record.get("checked_at"),
+                                 "commit": record.get("commit"), "toolchain": record.get("toolchain"),
+                                 "sorries": record.get("sorries"), "theorems": record.get("theorems")})
+        for job in result["archives"]:
+            record = archives[job["id"]][-1]
+            observations.append({"name": f"{artifacts.source_name(job['id'])} source files", "code_url": record.get("source_url"),
+                                 "status": record["status"], "label": leancheck.label(record),
+                                 "detail": record.get("detail"), "checked_at": record.get("checked_at"),
+                                 "toolchain": record.get("toolchain"), "sorries": record.get("sorries"),
+                                 "theorems": record.get("theorems"), "sha256": record.get("archive_sha256")})
+        response = {"id": result["id"], "paper_ref": result["paper_ref"], "title": paper.get("title"),
+                    "paper_url": paper.get("links", {}).get("abs") or paper_url(result["paper_ref"]),
+                    "state": result["state"], "message": result.get("message"), "warnings": result.get("warnings", []),
+                    "finished_at": result["finished_at"], "observations": observations}
+        Path(output).write_text(json.dumps(response, ensure_ascii=False, indent=1) + "\n")
+    return response
+
+
 def public_data(data):
     """Expose the check lifecycle without exposing requester details."""
     records, latest = {}, {}
@@ -324,6 +358,11 @@ def main():
     pub.add_argument("--plan", required=True)
     pub.add_argument("--repo-results", required=True)
     pub.add_argument("--archive-results", required=True)
+    private = sub.add_parser("one-off")
+    private.add_argument("--plan", required=True)
+    private.add_argument("--repo-results", required=True)
+    private.add_argument("--archive-results", required=True)
+    private.add_argument("--out", default="check-result.json")
     notify = sub.add_parser("notify")
     notify.add_argument("--plan", required=True)
     args = parser.parse_args()
@@ -349,6 +388,8 @@ def main():
         start(request)
     elif args.command == "publish":
         publish(request, args.repo_results, args.archive_results)
+    elif args.command == "one-off":
+        one_off(request, args.repo_results, args.archive_results, args.out)
     elif request.get("issue"):
         current = load()["requests"].get(request["id"], request)
         issue = str(request["issue"])

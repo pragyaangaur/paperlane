@@ -8,6 +8,10 @@ on:
       paper:
         description: "arXiv or Hexagon paper link (or source-qualified ID)"
         required: true
+      publish_catalogue:
+        description: "Also publish this result in the regular Paperlane catalogue"
+        type: boolean
+        default: false
   schedule:
     - cron: "7,37 * * * *"
 
@@ -53,18 +57,18 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python -m paperlane.paper_requests plan --paper "$PAPER" --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --run-url "$RUN_URL"
       - name: Save the check request
-        if: steps.plan.outputs.active == 'true'
+        if: steps.plan.outputs.active == 'true' && (github.event_name != 'workflow_dispatch' || inputs.publish_catalogue)
         run: bash scripts/publish-build-data.sh request python -m paperlane.paper_requests start --plan request-plan.json
       - uses: actions/upload-artifact@v7
         if: steps.plan.outputs.active == 'true'
         with:
           name: request-plan
           path: request-plan.json
-          retention-days: 7
+          retention-days: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish_catalogue && 1 || 7 }}
 
   announce:
     needs: plan
-    if: needs.plan.outputs.active == 'true'
+    if: needs.plan.outputs.active == 'true' && (github.event_name != 'workflow_dispatch' || inputs.publish_catalogue)
     runs-on: ubuntu-24.04
     permissions:
       actions: write
@@ -117,7 +121,7 @@ jobs:
             result/result.json
             result/build-tail.log
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish_catalogue && 1 || 30 }}
 
   archive:
     needs: plan
@@ -154,7 +158,7 @@ jobs:
           name: request-archive-${{ strategy.job-index }}
           path: result/result.json
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish_catalogue && 1 || 30 }}
 
   publish:
     needs: [plan, repository, archive]
@@ -186,8 +190,19 @@ jobs:
           pattern: request-archive-*
           path: archive-results
       - name: Publish the requested checks
+        if: github.event_name != 'workflow_dispatch' || inputs.publish_catalogue
         run: bash scripts/publish-build-data.sh request-results python -m paperlane.paper_requests publish --plan request-plan.json --repo-results repo-results --archive-results archive-results
+      - name: Produce the one-off result
+        if: github.event_name == 'workflow_dispatch' && !inputs.publish_catalogue
+        run: python -m paperlane.paper_requests one-off --plan request-plan.json --repo-results repo-results --archive-results archive-results --out check-result.json
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'workflow_dispatch' && !inputs.publish_catalogue
+        with:
+          name: check-result
+          path: check-result.json
+          retention-days: 1
       - name: Share the result on the request issue
+        if: github.event_name != 'workflow_dispatch'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -59,6 +59,24 @@ class PaperRequestTest(unittest.TestCase):
             self.assertEqual(index['requests']['manual-12']['observations'][0]['status'], 'builds')
             self.assertTrue((out/result['observations'][0]['receipt']).exists())
 
+    def test_one_off_checks_do_not_update_shared_results(self):
+        paper = {**sample_day()["papers"][0], "source": "arxiv"}
+        request = {"id": "manual-1", "paper_ref": "arxiv:2610.00001", "paper": paper,
+                   "state": "checking", "projects": [{"repo": "x/y", "path": ""}], "archives": [],
+                   "run": "https://github.com/example/repo/actions/runs/1"}
+        before = paper_requests.STORE.read_bytes()
+        shared = Path("data/lean.json").read_bytes()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); folder = root / "result"; folder.mkdir()
+            (folder / "result.json").write_text(json.dumps(build_result("builds")))
+            output = root / "check.json"
+            result = paper_requests.one_off(request, folder, root / "no-archives", output)
+            self.assertEqual(result["state"], "complete")
+            self.assertEqual(result["observations"][0]["status"], "builds")
+            self.assertEqual(json.loads(output.read_text()), result)
+        self.assertEqual(paper_requests.STORE.read_bytes(), before)
+        self.assertEqual(Path("data/lean.json").read_bytes(), shared)
+
     def test_no_code_or_lookup_failure_is_reported(self):
         p = {**sample_day()['papers'][0], 'source': 'arxiv', 'signals': {'github': [], 'code_links': [], 'mentions_lean': False}}
         def inspect(entry, *args, **kwargs):
