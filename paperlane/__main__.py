@@ -11,7 +11,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import USER_AGENT, arxiv, digest, discovery, hexagon, leancheck, licenses, render, signals
+from . import USER_AGENT, arxiv, artifacts, digest, discovery, hexagon, leancheck, licenses, render, signals
 
 
 def load_days(data):
@@ -84,6 +84,22 @@ def cmd_discover(args):
                       token=os.environ.get("GITHUB_TOKEN"), limit=args.limit, arxiv_id=args.arxiv_id, hexagon_id=args.hexagon_id, scan=not args.no_scan)
 
 
+def cmd_artifact_plan(args):
+    jobs = artifacts.plan(discovery.load(args.discovery), leancheck.load(args.artifacts), force=args.id)
+    print(f"{len(jobs)} arXiv source projects to build: " + ", ".join(j["id"] for j in jobs))
+    set_output("matrix", json.dumps({"include": jobs}))
+    set_output("count", len(jobs))
+
+
+def cmd_artifact_run(args):
+    artifacts.run(args.id, args.path, args.out, args.minutes)
+
+
+def cmd_artifact_record(args):
+    count = artifacts.record(args.folder, args.artifacts, json.loads(args.expect)["include"], args.run_url)
+    print(f"Stored {count} arXiv source build observations")
+
+
 def cmd_build(args):
     days = load_days(args.data)
     lean = leancheck.load(args.lean)
@@ -91,7 +107,7 @@ def cmd_build(args):
     # GitHub reports a custom domain as http:// until HTTPS is enforced for the project, but the site is served over HTTPS.
     base = re.sub(r"^http://(?!localhost\b|127\.0\.0\.1\b)", "https://", args.base_url)
     render.build(days, args.out, base, goatcounter=args.goatcounter, kit_form=args.kit_form, lean=lean,
-                 licences=licenses.load(args.licenses), history=leancheck.load(args.history), hex_data=hexagon.load(args.hexagon), discovered=discovery.days(discovery.load(args.discovery)))
+                 licences=licenses.load(args.licenses), history=leancheck.load(args.history), hex_data=hexagon.load(args.hexagon), discovered=discovery.days(discovery.load(args.discovery)), source_builds=leancheck.load(args.artifacts))
 
 
 def cmd_lean_plan(args):
@@ -296,7 +312,22 @@ def main():
     b.add_argument("--licenses", default="data/licenses.json", help="stored code licences of the Lean repositories")
     b.add_argument("--history", default="data/lean-history.json", help="every Lean check, oldest first")
     b.add_argument("--discovery", default=str(discovery.STORE))
+    b.add_argument("--artifacts", default=str(artifacts.STORE))
     b.add_argument("--hexagon", default=str(hexagon.STORE), help="stored Hexagon works")
+    ap_plan = sub.add_parser("artifact-plan", help="plan checks of public arXiv Lake source archives")
+    ap_plan.add_argument("--discovery", default=str(discovery.STORE))
+    ap_plan.add_argument("--artifacts", default=str(artifacts.STORE))
+    ap_plan.add_argument("--id", help="force an exact arXiv version")
+    ap_run = sub.add_parser("artifact-run", help="build one versioned arXiv source archive")
+    ap_run.add_argument("--id", required=True)
+    ap_run.add_argument("--path", required=True)
+    ap_run.add_argument("--out", required=True)
+    ap_run.add_argument("--minutes", type=int, default=90)
+    ap_record = sub.add_parser("artifact-record", help="publish planned archive build observations")
+    ap_record.add_argument("--folder", required=True)
+    ap_record.add_argument("--expect", required=True)
+    ap_record.add_argument("--run-url")
+    ap_record.add_argument("--artifacts", default=str(artifacts.STORE))
     li = sub.add_parser("licenses", help="look up the code licence of every checked Lean repository on GitHub")
     li.add_argument("--lean", default="data/lean.json")
     li.add_argument("--licenses", default="data/licenses.json")
@@ -337,7 +368,7 @@ def main():
     c.add_argument("--final", action="store_true", help="fail when today's issue is missing (the last run of the day)")
     args = ap.parse_args()
     {"fetch": cmd_fetch, "hexagon-fetch": cmd_hexagon_fetch, "discover": cmd_discover, "build": cmd_build, "check": cmd_check, "lean-plan": cmd_lean_plan, "lean-run": cmd_lean_run,
-     "lean-record": cmd_lean_record, "digest": cmd_digest, "licenses": cmd_licenses}[args.cmd](args)
+     "lean-record": cmd_lean_record, "artifact-plan": cmd_artifact_plan, "artifact-run": cmd_artifact_run, "artifact-record": cmd_artifact_record, "digest": cmd_digest, "licenses": cmd_licenses}[args.cmd](args)
 
 
 if __name__ == "__main__":

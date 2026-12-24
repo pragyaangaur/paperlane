@@ -14,7 +14,7 @@ Paperlane independently checks Lean projects associated with research papers on 
 - Available individual theorem types, axiom dependencies, author-supplied numbered-result mappings and mathematical assumptions.
 - Immutable JSON receipts, history, and README badges.
 
-A passing build establishes compilation on a clean runner at its recorded commit. Correspondence between the manuscript and formal declarations requires separate evidence. Public Lean code can also exist without a buildable GitHub project. These papers remain discoverable with their current evidence or repository-search status.
+A passing build establishes compilation on a clean runner at its recorded commit. Correspondence between the manuscript and formal declarations requires separate evidence. Public Lean code can also exist in arXiv ancillary source archives. Paperlane checks discovered Lake projects there using the exact versioned archive and publishes its SHA-256 and independent build evidence.
 
 ## Discovery and rechecks
 
@@ -29,6 +29,7 @@ The bounded build queue mixes both source backlogs with changed repositories and
 | [`lean/catalogue.json`](https://pragyaangaur.dev/paperlane/lean/catalogue.json) | Namespaced paper catalogue, including pending and unlocated projects |
 | [`lean/papers.json`](https://pragyaangaur.dev/paperlane/lean/papers.json) | Existing arXiv-keyed checked-project API |
 | [`lean/hexagon-papers.json`](https://pragyaangaur.dev/paperlane/lean/hexagon-papers.json) | Hexagon-keyed checked-project API |
+| [`lean/source-builds.json`](https://pragyaangaur.dev/paperlane/lean/source-builds.json) | Versioned arXiv source archive checks and SHA-256 receipts |
 | [`feed.xml`](https://pragyaangaur.dev/paperlane/feed.xml) | Combined Lean check RSS |
 | [`lean/feed.xml`](https://pragyaangaur.dev/paperlane/lean/feed.xml) and [`lean/hexagon-feed.xml`](https://pragyaangaur.dev/paperlane/lean/hexagon-feed.xml) | Source-specific Lean check RSS |
 | [`llms.txt`](https://pragyaangaur.dev/paperlane/llms.txt) | Agent guide to the evidence files |

@@ -924,6 +924,13 @@ def run(repo, path, out, build_minutes=60, url=None, revision=None):
     if revision and result["commit"] != revision:
         result["commit"] = None
         return finish("error", "the pinned revision did not match the checked-out commit")
+    return build_project(src, path, result, log, build_minutes, finish)
+
+
+def build_project(src, path, result, log, build_minutes, finish):
+    """Inspect and compile an already staged, isolated Lean project."""
+    repo = result["repo"]
+    log.touch(exist_ok=True)
     result["assumptions"] = assumption_files(src)
     result["axiom_files"] = assumption_files(src, AXIOM_FILE_RE)
     result["reports"] = report_paths(src)

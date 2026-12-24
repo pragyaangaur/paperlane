@@ -1,0 +1,112 @@
+name: Lean source builds
+
+on:
+  workflow_run:
+    workflows: ["Lean discovery"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      identifier:
+        description: "Optional exact arXiv version to check again"
+        required: false
+      minutes:
+        description: "Build time limit (1–300 minutes, defaults to 90)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-builds
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    outputs:
+      count: ${{ steps.plan.outputs.count }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Plan versioned source builds
+        id: plan
+        env:
+          ID: ${{ inputs.identifier }}
+        run: python -m paperlane artifact-plan ${ID:+--id "$ID"}
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 350
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the public arXiv source project
+        env:
+          ID: ${{ matrix.id }}
+          PROJECT: ${{ matrix.path }}
+          MINUTES: ${{ inputs.minutes || '90' }}
+        run: python -m paperlane artifact-run --id "$ID" --path "$PROJECT" --out result --minutes "$MINUTES"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: source-${{ strategy.job-index }}
+          path: result/result.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  publish:
+    needs: [plan, build]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: source-*
+          path: results
+      - name: Publish source archive checks
+        env:
+          PLAN: ${{ needs.plan.outputs.matrix }}
+        run: |
+          python -m paperlane artifact-record --folder results --expect "$PLAN" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/source-builds.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add arXiv source build observations"
+            git pull --rebase
+            git push
+          fi
