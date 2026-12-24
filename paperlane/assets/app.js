@@ -385,12 +385,15 @@
         reviewing: "Reviewing the build output and preparing your report."
       };
       var projects = progress && progress.projects || [];
+      if (phase === "reviewing" && !projects.length) details.reviewing = "Preparing the result of the Lean code search.";
       var finished = projects.filter(function (project) { return ["finished", "interrupted"].includes(project.phase); }).length;
       var html = '<div class="check-progress"><div class="progress-title"><h2>Live check</h2><span class="mono progress-live"><span class="live-dot"></span> Updates automatically</span></div>';
       if (value && value.attempt > 1) html += '<p class="progress-note">Trying again after an interrupted check.</p>';
       html += '<ol class="progress-steps" aria-label="Check progress">' + stages.map(function (label, i) {
-        var state = i < active ? "done" : i === active ? "current" : "waiting";
-        return '<li class="' + state + '"' + (state === "current" ? ' aria-current="step"' : '') + '><span class="progress-marker" aria-hidden="true">' + (state === "done" ? "✓" : "") + '</span><div><strong>' + esc(label) + '</strong><span class="sr">' + (state === "done" ? " Completed." : state === "current" ? " In progress." : " Waiting.") + '</span>' + (state === "current" ? '<p>' + esc(details[phase] || details.starting) + '</p>' : '') + '</div></li>';
+        var state = phase === "reviewing" && !projects.length && i === 2 ? "skipped" : i < active ? "done" : i === active ? "current" : "waiting";
+        var marker = state === "done" ? "✓" : state === "skipped" ? "–" : "";
+        var stageStatus = {done: "Completed.", current: "In progress.", waiting: "Waiting.", skipped: "Skipped."}[state];
+        return '<li class="' + state + '"' + (state === "current" ? ' aria-current="step"' : '') + '><span class="progress-marker" aria-hidden="true">' + marker + '</span><div><strong>' + esc(label) + '</strong><span class="sr"> ' + stageStatus + '</span>' + (state === "current" ? '<p>' + esc(details[phase] || details.starting) + '</p>' : state === "skipped" ? '<p>No build was started.</p>' : '') + '</div></li>';
       }).join("") + '</ol>';
       if (projects.length) {
         var projectLabels = {waiting: "Waiting", preparing: "Preparing", building: "Checking", collecting: "Collecting results", finished: "Check finished", interrupted: "Interrupted"};
@@ -398,7 +401,8 @@
           return '<li><span>' + esc(project.name) + '</span><span class="mono">' + esc(projectLabels[project.phase] || "Waiting") + '</span></li>';
         }).join("") + '</ul></div>';
       }
-      var delayed = value && value.state === "checking" && progress && progress.observed_at && Date.now() / 1000 - progress.observed_at > 45;
+      var lastUpdate = progress && progress.observed_at || value && value.created_at;
+      var delayed = value && value.state === "checking" && lastUpdate && Date.now() / 1000 - lastUpdate > 45;
       if (reconnecting || delayed) html += '<p class="progress-note" role="status">Waiting for the next progress update…</p>';
       html += '</div><p class="progress-return">Builds can take a while. Bookmark this page to return later. Your result stays at this link for 24 hours after it finishes.</p>';
       return html;
@@ -473,11 +477,12 @@
         var report = reportURL ? '<a class="request-report" href="' + esc(reportURL) + '">' + (project.badge ? 'View report →' : 'View code ↗') + '</a>' : "";
         var button = project.badge ? '<button class="link mono request-copy" data-badge="' + esc(project.badge) + '" data-report="' + esc(project.report) + '">Copy badge</button>' : "";
         var date = project.checked_at ? '<span class="mono faint">Checked ' + esc(project.checked_at.slice(0, 10)) + '</span>' : "";
+        var directory = project.project_path ? '<p class="mono faint checked-directory">' + esc(project.project_path) + '</p>' : "";
         var issue = project.status === "fails" && project.label && project.label.startsWith("does not build: ") ? project.label.slice(16) : project.detail;
         if (project.status === "sorry" && project.label) issue = project.label;
         var detail = issue && project.status !== "builds" ? '<p class="result-error">' + esc(issue.charAt(0).toUpperCase() + issue.slice(1)) + '</p>' : "";
         var commit = project.commit ? '<span class="mono faint">Commit ' + esc(project.commit.slice(0,8)) + '</span>' : "";
-        return '<li><div><strong>' + esc(project.name) + '</strong><span class="status-pill ' + esc(project.status) + '">' + esc(status) + '</span></div>' + detail + '<div class="request-actions">' + report + button + date + commit + '</div></li>';
+        return '<li><div><strong>' + esc(project.name) + '</strong><span class="status-pill ' + esc(project.status) + '">' + esc(status) + '</span></div>' + directory + detail + '<div class="request-actions">' + report + button + date + commit + '</div></li>';
       }).join("") + '</ul>';
     }
     function draw(data) {
