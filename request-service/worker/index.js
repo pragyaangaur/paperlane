@@ -130,7 +130,29 @@ function describeProgress(jobs) {
   return {phase, projects};
 }
 
-async function refreshProgress(env, row, now) {
+async function workflowData(env, path) {
+  const reply = await fetch(actionsURL + path, {
+    headers: {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + env.PAPERLANE_ACTIONS_TOKEN,
+              "User-Agent": "Paperlane-Request-Service", "X-GitHub-Api-Version": "2026-03-10"},
+    signal: AbortSignal.timeout(5000)
+  });
+  return reply.ok ? reply.json() : null;
+}
+
+async function recoverInterrupted(env, ctx, row, now) {
+  if (row.attempts < 2) {
+    const retry = await env.DB.prepare(`UPDATE requests SET state='queued',claim=NULL,lease_until=NULL,run_id=NULL,run_attempt=NULL,
+      progress=?,progress_checked_at=NULL,updated_at=? WHERE id=? AND claim=? AND state='checking' RETURNING id`)
+      .bind(JSON.stringify({phase: "retrying", projects: [], observed_at: now}),now,row.id,row.claim).first();
+    if (retry) ctx.waitUntil(wakeWorker(env));
+  } else {
+    const result = JSON.stringify({state: "incomplete", message: "The check was interrupted twice before a result could be returned. Please try again.", observations: []});
+    await env.DB.prepare(`UPDATE requests SET state='incomplete',result=?,updated_at=?,expires_at=?,claim=NULL,lease_until=NULL
+      WHERE id=? AND claim=? AND state='checking'`).bind(result,now,now+day,row.id,row.claim).run();
+  }
+}
+
+async function refreshProgress(env, ctx, row, now) {
   if (row.state !== "checking" || !row.run_id || !row.run_attempt || !env.PAPERLANE_ACTIONS_TOKEN) return false;
   // Reserve a refresh atomically so multiple tabs cannot multiply GitHub API traffic.
   const reserved = await env.DB.prepare(`UPDATE requests SET progress_checked_at=?
@@ -138,14 +160,21 @@ async function refreshProgress(env, row, now) {
     .bind(now,row.id,row.claim,now-progressInterval).first();
   if (!reserved) return false;
   try {
-    const reply = await fetch(`${actionsURL}/runs/${row.run_id}/attempts/${row.run_attempt}/jobs?per_page=100`, {
-      headers: {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + env.PAPERLANE_ACTIONS_TOKEN,
-                "User-Agent": "Paperlane-Request-Service", "X-GitHub-Api-Version": "2026-03-10"},
-      signal: AbortSignal.timeout(5000)
-    });
-    if (!reply.ok) return false;
-    const {jobs} = await reply.json();
+    const path = `/runs/${row.run_id}/attempts/${row.run_attempt}`;
+    const {jobs} = await workflowData(env,path + "/jobs?per_page=100") || {};
     if (!Array.isArray(jobs)) return false;
+    const plan = jobs.find(job => job.name === "check / plan");
+    const publish = jobs.find(job => job.name === "check / publish");
+    // A completed publish should have returned a result. A failed plan cannot
+    // produce one. A completed run with neither job also needs recovery.
+    let ended = publish?.status === "completed" || (plan?.status === "completed" && plan.conclusion !== "success");
+    if (!ended && jobs.length && jobs.every(job => job.status === "completed")) {
+      ended = (await workflowData(env,path))?.status === "completed";
+    }
+    if (ended) {
+      await recoverInterrupted(env,ctx,row,now);
+      return true;
+    }
     const progress = {...describeProgress(jobs), observed_at: now};
     await env.DB.prepare("UPDATE requests SET progress=? WHERE id=? AND claim=? AND state='checking'")
       .bind(JSON.stringify(progress),row.id,row.claim).run();
@@ -156,18 +185,18 @@ async function refreshProgress(env, row, now) {
   }
 }
 
-async function status(request, env, id, now) {
+async function status(request, env, ctx, id, now) {
   if (!ticketId.test(id)) return response(request, {message: "Check request not found."}, 404);
-  const read = () => env.DB.prepare("SELECT id,paper_ref,state,result,created_at,viewer_hash,run_id,run_attempt,claim,attempts,progress FROM requests WHERE id=? AND expires_at>?").bind(id,now).first();
+  const read = () => env.DB.prepare("SELECT id,paper_ref,paper_title,state,result,created_at,viewer_hash,run_id,run_attempt,claim,attempts,progress FROM requests WHERE id=? AND expires_at>?").bind(id,now).first();
   let row = await read();
   if (!row) return response(request, {message: "This check has expired or could not be found."}, 404);
   if (row.viewer_hash) {
     const key = request.headers.get("X-Paperlane-View") || "";
     if (key.length !== 72 || await digest(key, env.PAPERLANE_WORKER_SECRET) !== row.viewer_hash) return response(request, {message: "This check has expired or could not be found."}, 404);
   }
-  if (await refreshProgress(env,row,now)) row = await read() || row;
+  if (await refreshProgress(env,ctx,row,now)) row = await read() || row;
   const progress = row.progress ? JSON.parse(row.progress) : null;
-  return response(request, {id: row.id, paper_ref: row.paper_ref, state: row.state, created_at: row.created_at,
+  return response(request, {id: row.id, paper_ref: row.paper_ref, title: row.paper_title, state: row.state, created_at: row.created_at,
     attempt: row.attempts, progress, result: row.result ? JSON.parse(row.result) : null});
 }
 
@@ -201,6 +230,17 @@ async function finish(request, env, now) {
   return row ? response(request,{ok:true}) : response(request,{message:"Request not found or lease expired."},409);
 }
 
+async function metadata(request, env, now) {
+  let payload;
+  try { payload = await body(request,6000); } catch { return response(request,{message:"Invalid paper metadata."},400); }
+  if (!payload || !ticketId.test(payload.id || "") || !ticketId.test(payload.claim || "") || typeof payload.title !== "string" || !payload.title.trim() || payload.title.length > 1200) return response(request,{message:"Invalid paper metadata."},400);
+  const title = payload.title.replace(/[\u0000-\u001f\u007f]/g," ").replace(/\s+/g," ").trim();
+  if (!title) return response(request,{message:"Invalid paper metadata."},400);
+  const row = await env.DB.prepare("UPDATE requests SET paper_title=?,updated_at=? WHERE id=? AND claim=? AND state='checking' RETURNING id")
+    .bind(title,now,payload.id,payload.claim).first();
+  return row ? response(request,{ok:true}) : response(request,{message:"Request not found or lease expired."},409);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
@@ -214,10 +254,11 @@ export default {
         if (accepted.status === 202 && env.PAPERLANE_ACTIONS_TOKEN) ctx.waitUntil(wakeWorker(env));
         return accepted;
       }
-      if (path.startsWith("/api/check/") && request.method === "GET") return await status(request,env,path.slice(11),now);
+      if (path.startsWith("/api/check/") && request.method === "GET") return await status(request,env,ctx,path.slice(11),now);
       if (path.startsWith("/api/worker/") && request.method === "POST") {
         if (!await authorized(request,env)) return response(request,{message:"Unauthorized."},401);
         if (path === "/api/worker/claim") return await claim(request,env,now);
+        if (path === "/api/worker/metadata") return await metadata(request,env,now);
         if (path === "/api/worker/finish") return await finish(request,env,now);
       }
       return response(request,{message:"Not found."},404);

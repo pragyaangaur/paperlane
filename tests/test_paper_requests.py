@@ -42,13 +42,15 @@ class PaperRequestTest(unittest.TestCase):
 
     def test_requested_discovery_and_actual_publication(self):
         paper = {**sample_day()['papers'][0], 'source': 'arxiv'}
+        titles = []
         def inspect(entry, cache, canonical, token, **kwargs):
             self.assertTrue(kwargs['search_unmentioned'])
+            self.assertEqual(titles, [paper['title']])
             entry['source_scanned'] = True
             entry['paper']['signals']['github'] = [{'repo': 'x/y', 'lean': True, 'lean_paths': ['lean-toolchain', 'lakefile.toml']}]
         request = {'id': 'manual-12', 'paper_ref': 'arxiv:2610.00001', 'run': 'https://github.com/example/repo/actions/runs/12'}
         with patch('paperlane.discovery.load', return_value={'papers': {}}):
-            prepared = paper_requests.prepare(request, fetch=lambda ref: paper, inspect=inspect)
+            prepared = paper_requests.prepare(request, fetch=lambda ref: paper, inspect=inspect, on_paper=lambda p: titles.append(p['title']))
         self.assertEqual(prepared['state'], 'checking')
         self.assertEqual(prepared['projects'], [{'repo': 'x/y', 'path': ''}])
         with tempfile.TemporaryDirectory() as tmp:

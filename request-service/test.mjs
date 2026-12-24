@@ -9,6 +9,7 @@ function fixture(options={}) {
   sqlite.exec(readFileSync(new URL('./drizzle/0000_queue.sql', import.meta.url), 'utf8'));
   sqlite.exec(readFileSync(new URL('./drizzle/0001_view_key.sql', import.meta.url), 'utf8'));
   sqlite.exec(readFileSync(new URL('./drizzle/0002_progress.sql', import.meta.url), 'utf8'));
+  sqlite.exec(readFileSync(new URL('./drizzle/0003_paper_title.sql', import.meta.url), 'utf8'));
   const DB = {prepare(sql) { return {bind(...args) { const statement=sqlite.prepare(sql); return {first:async()=>statement.get(...args),run:async()=>statement.run(...args)}; }}; }};
   const secret='test-secret';
   const env={DB,PAPERLANE_WORKER_SECRET:secret,...options.env};
@@ -155,4 +156,40 @@ test('private live phases follow real workflow steps, cache updates, and stop af
   assert.equal(jobReads,before);
   assert.equal(result.run_id,undefined);
   assert.equal(result.claim,undefined);
+});
+
+test('paper titles arrive during discovery and interrupted runs retry only once', async(t)=>{
+  let pending, dispatches=0;
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    if(options.method==='POST') {
+      dispatches++;
+      return new Response(null,{status:204});
+    }
+    return Response.json({jobs:[{name:'poll',status:'completed',conclusion:'success'},{name:'check / plan',status:'completed',conclusion:'failure'}]});
+  });
+  const {call}=fixture({env:{PAPERLANE_ACTIONS_TOKEN:'test-action-token'},ctx:{waitUntil(value){pending=value;}}});
+  const submitted=await call('/api/check','POST',{paper:'arxiv:2612.35531'});
+  await pending;
+  const {id,view_key}=submitted.data;
+  const get=()=>call('/api/check/'+id,'GET',undefined,false,'https://pragyaangaur.dev',view_key);
+  const first=(await call('/api/worker/claim','POST',{run_id:'123',run_attempt:'1'},true)).data.request;
+  const title={id,claim:first.claim,title:'An example math paper'};
+  assert.equal((await call('/api/worker/metadata','POST',title)).status,401);
+  assert.equal((await call('/api/worker/metadata','POST',{...title,claim:'00000000-0000-0000-0000-000000000000'},true)).status,409);
+  assert.equal((await call('/api/worker/metadata','POST',title,true)).status,200);
+  assert.equal((await call('/api/check/'+id)).status,404);
+  const retry=await get();
+  assert.equal(retry.data.title,'An example math paper');
+  assert.equal(retry.data.state,'queued');
+  assert.equal(retry.data.progress.phase,'retrying');
+  await pending;
+  assert.equal(dispatches,2);
+  assert.equal((await call('/api/worker/finish','POST',{id,claim:first.claim,result:{state:'complete'}},true)).status,409);
+  const second=(await call('/api/worker/claim','POST',{run_id:'456',run_attempt:'1'},true)).data.request;
+  assert.equal(second.attempts,2);
+  const final=await get();
+  assert.equal(final.data.state,'incomplete');
+  assert.match(final.data.result.message,/interrupted twice/);
+  assert.equal(dispatches,2);
+  assert.equal((await call('/api/worker/claim','POST',undefined,true)).data.request,null);
 });

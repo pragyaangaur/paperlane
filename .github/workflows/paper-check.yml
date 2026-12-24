@@ -65,6 +65,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PAPER: ${{ inputs.paper }}
           WEB_REQUEST: ${{ inputs.web_request }}
+          PAPERLANE_REQUEST_API: ${{ vars.PAPERLANE_REQUEST_API }}
+          PAPERLANE_REQUEST_WORKER_SECRET: ${{ secrets.PAPERLANE_REQUEST_WORKER_SECRET }}
           MODE: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish_catalogue && 'one-off' || 'public' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python -m paperlane.paper_requests plan --paper "$PAPER" --web-request "$WEB_REQUEST" --mode "$MODE" --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --run-url "$RUN_URL"

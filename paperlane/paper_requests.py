@@ -173,7 +173,7 @@ def fetch_paper(ref):
     return discovery.fetch_version(source, ident)
 
 
-def prepare(request, token=None, fetch=fetch_paper, inspect=discovery.discover_one):
+def prepare(request, token=None, fetch=fetch_paper, inspect=discovery.discover_one, on_paper=None):
     """Use the same deep discovery as the daily service, even for silent abstracts."""
     request = {**request, "started_at": leancheck.iso(leancheck.now()), "state": "checking",
                "run": request.get("run"), "projects": [], "archives": []}
@@ -191,6 +191,8 @@ def prepare(request, token=None, fetch=fetch_paper, inspect=discovery.discover_o
         print("Using previously stored metadata for the requested paper version.", flush=True)
     request["paper"] = paper
     request["resolved_ref"] = discovery.key(paper)
+    if on_paper:
+        on_paper(paper)
     known = discovery.load().get("papers", {}).get(request["resolved_ref"], {})
     old_paper = known.get("paper", {})
     if not old_paper:
@@ -322,14 +324,14 @@ def one_off(request, repo_folder, archive_folder, output):
                                  "detail": record.get("detail"), "checked_at": record.get("checked_at"),
                                  "commit": record.get("commit"), "toolchain": record.get("toolchain"),
                                  "sorries": record.get("sorries"), "theorems": record.get("theorems"),
-                                 "custom_build": record.get("custom_build"), "build_targets": record.get("build_targets")})
+                                 "custom_build": record.get("custom_build"), "build_targets": record.get("build_targets"), "build_errors": record.get("build_errors")})
         for job in result["archives"]:
             record = archives[job["id"]][-1]
             observations.append({"name": f"{artifacts.source_name(job['id'])} source files", "code_url": record.get("source_url"),
                                  "status": record["status"], "label": leancheck.label(record),
                                  "detail": record.get("detail"), "checked_at": record.get("checked_at"),
                                  "toolchain": record.get("toolchain"), "sorries": record.get("sorries"),
-                                 "theorems": record.get("theorems"), "sha256": record.get("archive_sha256")})
+                                 "theorems": record.get("theorems"), "sha256": record.get("archive_sha256"), "build_errors": record.get("build_errors")})
         response = {"id": result["id"], "paper_ref": result["paper_ref"], "title": paper.get("title"),
                     "paper_url": paper.get("links", {}).get("abs") or paper_url(result["paper_ref"]),
                     "state": result["state"], "message": result.get("message"), "warnings": result.get("warnings", []),
@@ -362,12 +364,12 @@ def web_request(value):
             "paper_ref": ref_key(payload["paper_ref"]), "attempts": payload.get("attempts", 1)}
 
 
-def finish_web(request, result):
+def post_web(request, action, fields):
     endpoint = os.environ.get("PAPERLANE_REQUEST_API", "").rstrip("/")
     secret = os.environ.get("PAPERLANE_REQUEST_WORKER_SECRET")
     if not endpoint.startswith("https://") or not secret:
         raise ValueError("One-off request service is not configured")
-    payload = {"id": request["ticket"], "claim": request["claim"], "result": result}
+    payload = {"id": request["ticket"], "claim": request["claim"], **fields}
     # The hosted service accepts normal HTTPS clients. Use curl as in the
     # queue poller; keep the authorization header off the process arguments.
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".json") as body:
@@ -375,10 +377,24 @@ def finish_web(request, result):
         body.flush()
         config = 'header = "Authorization: Bearer ' + secret + '"\nheader = "Content-Type: application/json"\n'
         reply = subprocess.run(["curl", "--fail-with-body", "--silent", "--show-error", "--max-time", "30",
-                                "--config", "-", "--data-binary", "@" + body.name, endpoint + "/api/worker/finish"],
+                                "--config", "-", "--data-binary", "@" + body.name, endpoint + "/api/worker/" + action],
                                input=config, capture_output=True, text=True, timeout=40)
     if reply.returncode or not json.loads(reply.stdout).get("ok"):
-        raise ValueError(f"Could not return the one-off check result (curl exit {reply.returncode})")
+        raise ValueError(f"Could not update the one-off check (curl exit {reply.returncode})")
+
+
+def finish_web(request, result):
+    post_web(request, "finish", {"result": result})
+
+
+def paper_metadata_web(request, paper):
+    title = paper.get("title")
+    if not isinstance(title, str) or not title.strip():
+        return
+    try:
+        post_web(request, "metadata", {"title": title[:1200]})
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        print("The live paper title could not be delivered; continuing the check.", flush=True)
 
 
 
@@ -424,7 +440,7 @@ def main():
         if not request:
             return
         request["run"] = args.run_url
-        prepared = prepare(request, os.environ.get("GITHUB_TOKEN"))
+        prepared = prepare(request, os.environ.get("GITHUB_TOKEN"), on_paper=(lambda paper: paper_metadata_web(request, paper)) if args.web_request else None)
         Path(args.out).write_text(json.dumps(prepared, ensure_ascii=False, indent=1) + "\n")
         set_output("repo_matrix", json.dumps({"include": prepared["projects"]}))
         set_output("repo_count", len(prepared["projects"]))
