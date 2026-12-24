@@ -143,6 +143,29 @@ https://github.com/author/appendix-code
         paper["signals"]["github"] = [{"repo": "owner/proof", "lean": True, "lean_paths": ["lean-toolchain", "lakefile.toml", "formal/lean/lean-toolchain", "formal/lean/lakefile.toml"], **link}]
         self.assertEqual(leancheck.plan([{"date": "2026-10-23", "papers": [paper]}], {}), [{"repo": "owner/proof", "path": "formal/lean", "revision": sha}])
 
+    def test_named_tree_revision_and_nested_project_are_used(self):
+        paper = sample_day()["papers"][0]
+        paper["signals"] = {"mentions_lean": True, "github": [], "code_links": ["https://github.com/owner/proof"]}
+        entry = {"paper": paper, "listed": "2026-10-23"}
+        sha = "c" * 40
+        link = "https://github.com/owner/proof/tree/paper-v1/results/paper"
+        paths = ["results/abc/lean/lean-toolchain", "results/abc/lean/lakefile.toml", "results/paper/lean/lean-toolchain", "results/paper/lean/lakefile.toml"]
+        verified = {"repo": "owner/proof", "status": "ok", "lean": True, "lean_paths": paths}
+        with patch("paperlane.discovery.github_json", return_value={"sha": sha}) as api, patch("paperlane.signals.lean_check", return_value=verified):
+            discovery.discover_one(entry, {}, {}, text=lambda p: link, search=lambda p, token: [])
+        api.assert_called_with("repos/owner/proof/commits/paper-v1", None)
+        check = paper["signals"]["github"][0]
+        self.assertEqual(check["project_hint"], "results/paper")
+        self.assertEqual(check["linked_revision"], sha)
+        self.assertEqual(leancheck.plan([{"date": "2026-10-23", "papers": [paper]}], {}), [{"repo": "owner/proof", "path": "results/paper/lean", "revision": sha}])
+        wrong = {"owner/proof": {"status": "builds", "path": "results/abc/lean", "commit": sha}}
+        self.assertIsNone(leancheck.linked_result(check, wrong))
+        wrong["owner/proof"]["path"] = "results/paper/lean"
+        self.assertEqual(leancheck.linked_result(check, wrong), wrong["owner/proof"])
+        unresolved = {**verified, **signals.github_link_details(link)}
+        self.assertIsNone(leancheck.linked_project(unresolved))
+        self.assertEqual(signals.preferred_repo_links(["https://github.com/owner/proof", link]), {"owner/proof": link})
+
     def test_explicit_hexagon_formalizations(self):
         paper = {'source': 'hexagon', 'id': '2612.00001', 'title': 'A math paper', 'formalizations': [
             {'platform': 'Lean 4', 'url': 'https://github.com/owner/proofs/tree/main/lean'}]}

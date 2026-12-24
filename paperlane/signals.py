@@ -76,18 +76,41 @@ def github_repo(url):
 
 
 
-def github_link_details(url):
+def github_link_details(url, resolve_ref=None):
     """Keep a link's explicit Git revision and project path hint when present."""
     if not github_repo(url):
         return {}
     parts = urllib.parse.urlsplit(url).path.strip("/").split("/")
     details = {"discovery_url": url}
+    if len(parts) >= 5 and parts[2:4] == ["releases", "tag"]:
+        ref = urllib.parse.unquote("/".join(parts[4:]))
+        revision = resolve_ref(ref) if resolve_ref else None
+        if revision and re.fullmatch(r"[0-9a-f]{40}", revision):
+            details["linked_revision"] = revision
+        else:
+            details["revision_unresolved"] = True
+        return details
     if len(parts) >= 4 and parts[2] in ("tree", "blob", "commit"):
-        ref = parts[3]
+        ref = urllib.parse.unquote(parts[3])
+        path_start = 4
         if re.fullmatch(r"[0-9a-f]{40}", ref):
             details["linked_revision"] = ref
+        elif ref not in ("main", "master", "HEAD"):
+            # A tree URL can name a release tag or a branch with slashes. Resolve
+            # the ref before treating its remaining components as a file path.
+            if resolve_ref:
+                end = len(parts) - (parts[2] == "blob")
+                for stop in range(4, min(end, 7) + 1):
+                    candidate = urllib.parse.unquote("/".join(parts[3:stop]))
+                    revision = resolve_ref(candidate)
+                    if revision and re.fullmatch(r"[0-9a-f]{40}", revision):
+                        details["linked_revision"] = revision
+                        path_start = stop
+                        break
+            if not details.get("linked_revision"):
+                details["revision_unresolved"] = True
         if parts[2] in ("tree", "blob") and (details.get("linked_revision") or ref in ("main", "master", "HEAD")):
-            path = parts[4:] if parts[2] == "tree" else parts[4:-1]
+            path = [urllib.parse.unquote(part) for part in (parts[path_start:] if parts[2] == "tree" else parts[path_start:-1])]
             if path and all(re.fullmatch(r"[A-Za-z0-9_.-]+", part) and part not in (".", "..") for part in path):
                 details["project_hint"] = "/".join(path)
     return details
@@ -101,21 +124,29 @@ def preferred_repo_links(links):
         if not repo or repo.lower() in SHARED_LEAN_REPOS:
             continue
         details = github_link_details(link)
-        score = 2 if details.get("linked_revision") else (1 if "/releases/tag/" in link else 0)
+        score = 3 if details.get("linked_revision") else 2 if details.get("revision_unresolved") else 1 if details.get("project_hint") else 0
         old = found.get(repo.lower())
         if old is None or score > old[0]:
             found[repo.lower()] = (score, repo, link)
     return {repo: link for _, repo, link in found.values()}
 
-def lean_check(repo, cache, token=None, revision=None):
+def lean_check(repo, cache, token=None, revision=None, hint=None):
     """Look for a Lean project file anywhere in a GitHub repo's default branch.
 
     Returns {"repo", "status", "lean", "lean_paths"} where status is "ok", "missing"
     (no such public repo) or "error", and lean is True, False or None when unknown.
     """
+    def selected(result):
+        paths = result["lean_paths"]
+        if hint:
+            def unrelated(path):
+                directory = path.rpartition("/")[0]
+                return not (directory == hint or directory.startswith(hint + "/") or (directory and hint.startswith(directory + "/")))
+            paths = sorted(paths, key=unrelated)
+        return {**result, "lean_paths": paths[:200]}
     cache_key = (repo, revision) if revision else repo
     if cache_key in cache:
-        return cache[cache_key]
+        return selected(cache[cache_key])
     ref = revision if revision and re.fullmatch(r"[0-9a-f]{40}", revision) else "HEAD"
     url = f"https://api.github.com/repos/{repo}/git/trees/{ref}?recursive=1"
     headers = {"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"}
@@ -127,7 +158,7 @@ def lean_check(repo, cache, token=None, revision=None):
             tree = json.load(r)
         paths = [t["path"] for t in tree.get("tree", []) if t.get("type") == "blob"]
         hits = sorted(p for p in paths if p.rsplit("/", 1)[-1] in LEAN_FILES and not any(part in (".lake", "node_modules", "vendor", ".git") for part in p.split("/")[:-1]))
-        result["lean_paths"] = hits[:200]
+        result["lean_paths"] = hits
         result["lean"] = bool(hits) or (None if tree.get("truncated") else False)
     except urllib.error.HTTPError as e:
         # 404 is a missing or private repo, 409 an empty one.
@@ -140,7 +171,7 @@ def lean_check(repo, cache, token=None, revision=None):
         result["status"] = "error"
         print(f"  GitHub check failed for {repo}: {e}")
     cache[cache_key] = result
-    return result
+    return selected(result)
 
 
 AUTHOR_LINKS = Path(__file__).resolve().parent.parent / "data" / "author_links.json"
@@ -169,7 +200,7 @@ def compute(paper, cache, check_github=True, token=None, extra=None):
         for repo, link in repos.items():
             detail = github_link_details(link)
             revision = detail.get("linked_revision")
-            checked = lean_check(repo, cache, token, revision) if revision else lean_check(repo, cache, token)
+            checked = lean_check(repo, cache, token, revision, detail.get("project_hint"))
             checks.append({**checked, **detail, "discovery": "explicit paper link"})
     return {
         "code_links": code,

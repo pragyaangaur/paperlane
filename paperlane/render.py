@@ -480,7 +480,7 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
     papers = {}
     for d in sorted(days, key=lambda d: d["date"]):
         for p in d["papers"]:
-            repos = [g["repo"] for g in (p.get("signals") or {}).get("github", []) if g.get("lean") and g["repo"] in results]
+            repos = [g["repo"] for g in (p.get("signals") or {}).get("github", []) if g.get("lean") and leancheck.linked_result(g, results)]
             if not repos:
                 continue
             metadata = {source: p["id"], "title": p["title"], "listed": d["date"],
@@ -680,7 +680,7 @@ def catalogue_papers(days):
 
 def catalogue_status(p, results):
     checks = p["signals"]["github"]
-    statuses = [results[g["repo"]]["status"] if g["repo"] in results else "queued" for g in checks]
+    statuses = [(leancheck.linked_result(g, results) or {}).get("status", "queued") for g in checks]
     if p.get("source_artifact"):
         result = p["source_artifact"].get("result")
         statuses.append(result["status"] if result else "source-only")
@@ -691,7 +691,7 @@ def paper_project_cards(p, results, prefix=""):
     items = []
     for g in p["signals"]["github"]:
         repo = g["repo"]
-        result = results.get(repo)
+        result = leancheck.linked_result(g, results)
         report = f"{prefix}lean/{repo}.html" if result else f"https://github.com/{repo}"
         svg = f"{prefix}lean/{repo}.svg" if result else None
         items.append((repo, f"https://github.com/{repo}", result, report, svg, "queued"))
@@ -721,7 +721,7 @@ def catalogue_links(p, results, prefix="", detailed=True):
     parts = []
     for g in p["signals"]["github"]:
         repo = g["repo"]
-        r = results.get(repo)
+        r = leancheck.linked_result(g, results)
         status = leancheck.label(r) if r else "awaiting check"
         path = f'{prefix}lean/{repo}.html' if r else f'https://github.com/{repo}'
         state = r["status"] if r else "queued"
@@ -778,7 +778,8 @@ def catalogue_cards(entries, results):
         statuses = catalogue_status(p, results)
         label = "arXiv" if source == "arxiv" else "Hexagon"
         search = " ".join([p["title"], p["id"], f'{p["id"]}v{p.get("version", 1)}', *p.get("authors", []), *p.get("categories", []), *(g["repo"] for g in p["signals"]["github"])])
-        dates = [results[g["repo"]].get("checked_at", "") for g in p["signals"]["github"] if g["repo"] in results]
+        checked_projects = [(g, result) for g in p["signals"]["github"] if (result := leancheck.linked_result(g, results))]
+        dates = [result.get("checked_at", "") for _, result in checked_projects]
         if p.get("source_artifact") and p["source_artifact"].get("result"):
             dates.append(p["source_artifact"]["result"]["checked_at"])
         checked_at = max(dates, default="")
@@ -786,7 +787,7 @@ def catalogue_cards(entries, results):
         authors = authors_text(p.get("authors", []), 3)
         author_line = f'<p class="card-authors">{esc(authors)}</p>' if authors else ""
         content = f'<article class="catalog-row simple-row"><div class="simple-title"><p class="catalog-meta mono">{label} · {esc(date_label)}</p><h2><a href="p/{catalogue_slug(p)}.html">{tex_text(p["title"])}</a></h2>{author_line}</div><div class="card-status" aria-label="Lean project results">{check_status_badges(statuses)}</div></article>'
-        projects = [g["repo"].lower() for g in p["signals"]["github"] if g["repo"] in results]
+        projects = [g["repo"].lower() for g, _ in checked_projects]
         if p.get("source_artifact") and p["source_artifact"].get("result"):
             projects.append(artifacts.paper_id(p))
         rows.append({"source": source, "id": p["id"], "version": p.get("version", 1), "status": statuses, "search": search.lower(), "html": content, "checked_at": checked_at, "listed": day["date"], "projects": projects})
@@ -840,7 +841,7 @@ def public_check_index(entries, results, requested):
         projects = []
         for g in p["signals"]["github"]:
             repo = g["repo"]
-            r = results.get(repo)
+            r = leancheck.linked_result(g, results)
             projects.append({"name": repo, "status": r["status"] if r else "queued", "report": f"lean/{repo}.html" if r else f"https://github.com/{repo}", "badge": f"lean/{repo}.svg" if r else None,
                              "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None})
         if p.get("source_artifact"):
@@ -862,7 +863,11 @@ def catalogue_paper_html(p, day, results, base, built):
     return page(f"{p['title']} · Paperlane", body, "../", built, f"Lean check for {p['title']}", base, "single", "", f"p/{catalogue_slug(p)}.html")
 
 def catalogue_paper_md(p, day, results, base):
-    links = [f'- [{g["repo"]}]({base}/lean/{g["repo"]}.html): {leancheck.label(results[g["repo"]])}' if g["repo"] in results else f'- [{g["repo"]}](https://github.com/{g["repo"]}): awaiting check' for g in p["signals"]["github"]]
+    links = []
+    for g in p["signals"]["github"]:
+        result = leancheck.linked_result(g, results)
+        repo = g["repo"]
+        links.append(f'- [{repo}]({base}/lean/{repo}.html): {leancheck.label(result)}' if result else f'- [{repo}](https://github.com/{repo}): awaiting check')
     if p.get("source_artifact"):
         artifact = p["source_artifact"]
         result = artifact.get("result")
@@ -999,7 +1004,7 @@ def build(days, out, base, built_dt=None, goatcounter=None, lean=None, licences=
     kept = {catalogue_slug(p) for p, _ in entries}
     paths = lean_site(out, lean, arxiv_days, kept, base, built, licences, history, hex_days)
     paths += artifact_site(out, source_builds, base, built)
-    catalogue = {"schema": 1, "generated": built, "papers": {f'{p["source"]}:{p["id"]}': {"source": p["source"], "id": p["id"], "version": p.get("version"), "title": p["title"], "authors": p.get("authors", []), "url": p["links"]["abs"], "page": f"{base}/p/{catalogue_slug(p)}.html", "repos": [{"repo": g["repo"], "linked_version": g.get("linked_version"), "discovery": g.get("discovery"), "discovery_url": g.get("discovery_url"), "related_paper": g.get("related_paper"), "linked_revision": g.get("linked_revision"), "status": lean.get(g["repo"], {}).get("status", "queued"), "url": f"https://github.com/{g['repo']}"} for g in p["signals"]["github"]], "status": catalogue_status(p, lean), "source_artifact": p.get("source_artifact"), "listed": day["date"]} for p, day in entries}}
+    catalogue = {"schema": 1, "generated": built, "papers": {f'{p["source"]}:{p["id"]}': {"source": p["source"], "id": p["id"], "version": p.get("version"), "title": p["title"], "authors": p.get("authors", []), "url": p["links"]["abs"], "page": f"{base}/p/{catalogue_slug(p)}.html", "repos": [{"repo": g["repo"], "linked_version": g.get("linked_version"), "discovery": g.get("discovery"), "discovery_url": g.get("discovery_url"), "related_paper": g.get("related_paper"), "linked_revision": g.get("linked_revision"), "status": (leancheck.linked_result(g, lean) or {}).get("status", "queued"), "url": f"https://github.com/{g['repo']}"} for g in p["signals"]["github"]], "status": catalogue_status(p, lean), "source_artifact": p.get("source_artifact"), "listed": day["date"]} for p, day in entries}}
     (out / "lean" / "catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, indent=1) + "\n")
     # Keep a small ingestion freshness endpoint for the scheduled deploy check.
     (out / "latest.json").write_text(json.dumps({"date": days[0]["date"] if days else None, "catalogue": f"{base}/lean/catalogue.json"}) + "\n")

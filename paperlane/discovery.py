@@ -364,22 +364,20 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
                 continue
             actual = canonical.setdefault(repo.lower(), repo)
             old = checks.get(actual.lower())
-            detail = signals.github_link_details(link)
-            # A release tag is an author-provided revision link; resolve it once to a SHA.
-            if "/releases/tag/" in link and not detail.get("linked_revision"):
-                ref = urllib.parse.urlsplit(link).path.split("/releases/tag/", 1)[1]
-                if ref and len(ref) <= 150:
-                    try:
-                        commit = github_json(f"repos/{actual}/commits/{urllib.parse.quote(urllib.parse.unquote(ref), safe='')}", token).get("sha", "")
-                        if leancheck.COMMIT_RE.fullmatch(commit):
-                            detail["linked_revision"] = commit
-                    except (OSError, ValueError, KeyError):
-                        pass
+            def resolve_ref(ref):
+                if not ref or len(ref) > 150:
+                    return None
+                try:
+                    return github_json(f"repos/{actual}/commits/{urllib.parse.quote(ref, safe='')}", token).get("sha", "")
+                except (OSError, ValueError, KeyError):
+                    return None
+            detail = signals.github_link_details(link, resolve_ref)
             revision = detail.get("linked_revision")
-            if old and old.get("lean") and (not revision or old.get("linked_revision") == revision):
+            hint = detail.get("project_hint")
+            if old and old.get("lean") and (not revision or old.get("linked_revision") == revision) and (not hint or old.get("project_hint") == hint):
                 checks[actual.lower()] = {**detail, "discovery": origin, **old}
                 continue
-            check = signals.lean_check(actual, cache, token, revision) if revision else signals.lean_check(actual, cache, token)
+            check = signals.lean_check(actual, cache, token, revision, hint)
             checks[actual.lower()] = {**check, **detail, "discovery": origin}
     observe(links)
     # Dive into the manuscript when metadata alone has not located a Lean project.

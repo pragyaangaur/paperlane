@@ -235,6 +235,8 @@ def prepare(request, token=None, fetch=fetch_paper, inspect=discovery.discover_o
             g["discovery"] = previous.get("discovery", "previous paper check")
     if any(g.get("status") == "error" or g.get("lean") is None for g in checks):
         warning.append("Some repositories could not be inspected.")
+    if any(g.get("lean") and leancheck.linked_project(g) is None for g in checks):
+        warning.append("A cited GitHub revision or project directory could not be verified.")
     all_jobs = leancheck.plan([{"date": request["started_at"][:10], "papers": [paper]}], {}, limit=None)
     request["projects"] = all_jobs[:MAX_PROJECTS]
     artifact = paper.get("source_artifact")
@@ -267,7 +269,8 @@ def publish(request, repo_folder, archive_folder, path=STORE, lean_path="data/le
     projects = request["projects"]
     if projects:
         leancheck.record(repo_folder, lean_path, request["run"], {j["repo"] for j in projects},
-                         history=history_path, expected_revisions={j["repo"]: j.get("revision") for j in projects})
+                         history=history_path, expected_revisions={j["repo"]: j.get("revision") for j in projects},
+                         expected_paths={j["repo"]: j["path"] for j in projects})
     if request["archives"]:
         artifacts.record(archive_folder, archive_path, request["archives"], request["run"])
     observations = []
@@ -309,7 +312,12 @@ def one_off(request, repo_folder, archive_folder, output):
         for job in result["projects"]:
             name = job["repo"]
             record = repos[name]
-            observations.append({"name": name, "code_url": f"https://github.com/{name}",
+            directory = job["path"]
+            revision = record.get("commit") or job.get("revision")
+            code_url = f"https://github.com/{name}"
+            if revision:
+                code_url += f"/tree/{revision}" + ("/" + urllib.parse.quote(directory, safe="/") if directory else "")
+            observations.append({"name": name, "code_url": code_url, "project_path": directory,
                                  "status": record["status"], "label": leancheck.label(record),
                                  "detail": record.get("detail"), "checked_at": record.get("checked_at"),
                                  "commit": record.get("commit"), "toolchain": record.get("toolchain"),

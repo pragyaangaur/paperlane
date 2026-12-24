@@ -173,8 +173,9 @@ def cmd_lean_record(args):
     planned = json.loads(args.expect)["include"] if args.expect else None
     expect = {j["repo"] for j in planned} if planned is not None else None
     revisions = {j["repo"]: j.get("revision") for j in planned} if planned is not None else None
+    paths = {j["repo"]: j["path"] for j in planned} if planned is not None else None
     n = leancheck.record(args.folder, args.lean, args.run_url, expect, keep_missing=args.keep_missing,
-                         history=args.history, expected_revisions=revisions)
+                         history=args.history, expected_revisions=revisions, expected_paths=paths)
     print(f"Stored {n} Lean build results in {args.lean}")
     set_output("changed", "true" if n else "false")
 

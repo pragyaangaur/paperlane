@@ -16,6 +16,8 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from . import signals
+
 STATUSES = ("builds", "sorry", "fails", "timeout", "error")
 COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 REPO_RE = re.compile(r"^(?!\.{1,2}/)[A-Za-z0-9_.-]{1,100}/(?!\.{1,2}$)[A-Za-z0-9_.-]{1,100}$")
@@ -666,7 +668,38 @@ def project_dir(lean_paths, hint=None):
         matching = [d for d in choices if d == hint or (d and hint.startswith(d + "/"))]
         if matching:
             return max(matching, key=len)
+        # A paper often links to a result directory containing a nested Lean project.
+        nested = [d for d in choices if d.startswith(hint + "/")]
+        if not nested:
+            return "" if "" in choices else None
+        choices = nested
     return min(choices, key=lambda d: (example_directory(d), d.count("/") if d else -1, d)) if choices else ""
+
+
+def linked_project(check):
+    """Resolve the planned directory from explicit paper-link metadata, including old records."""
+    detail = {**signals.github_link_details(check.get("discovery_url") or ""), **check}
+    if detail.get("revision_unresolved") and not detail.get("linked_revision"):
+        return None
+    return project_dir(detail.get("lean_paths") or [], detail.get("project_hint"))
+
+
+def linked_result(check, results):
+    """A repository badge belongs to a paper only when its explicit link matches the build."""
+    result = results.get(check["repo"])
+    if not result:
+        return None
+    detail = {**signals.github_link_details(check.get("discovery_url") or ""), **check}
+    revision = detail.get("linked_revision")
+    if detail.get("revision_unresolved") and not revision:
+        return None
+    if revision and result.get("commit") != revision and not (result["status"] == "error" and result.get("requested_commit") == revision):
+        return None
+    if detail.get("project_hint"):
+        path = project_dir(detail.get("lean_paths") or [], detail["project_hint"])
+        if path is None or path != (result.get("path") or ""):
+            return None
+    return result
 
 
 def canonicalize(days, results):
@@ -725,7 +758,9 @@ def plan(days, results, when=None, force=(), limit=MAX_PER_RUN):
                 if not g.get("lean") or repo in jobs:
                     continue
                 old = results.get(repo)
-                path = project_dir(g.get("lean_paths") or [], g.get("project_hint"))
+                path = linked_project(g)
+                if path is None:
+                    continue
                 moved_from_example = old and g.get("lean_paths") and example_directory(old.get("path") or "") and not example_directory(path)
                 due = old is None or repo in force or moved_from_example or (old["status"] == "error" and old.get("tries", 1) < MAX_TRIES)
                 if old and old["status"] == "error" and not due and not old.get("commit"):
@@ -1101,7 +1136,7 @@ def add_history(history_path, results, repos, previous=None):
     path.write_text(json.dumps(dict(sorted(hist.items())), ensure_ascii=False, indent=1) + "\n")
 
 
-def record(folder, store, run_url=None, expect=None, keep_missing=False, history=None, expected_revisions=None):
+def record(folder, store, run_url=None, expect=None, keep_missing=False, history=None, expected_revisions=None, expected_paths=None):
     """Merge every result.json under `folder` into the store file. Returns how many changed.
 
     `expect` is the set of repositories that were planned. A build job runs untrusted code,
@@ -1116,7 +1151,8 @@ def record(folder, store, run_url=None, expect=None, keep_missing=False, history
         except (ValueError, TypeError):
             r = None
         if (not r or (expect is not None and r["repo"] not in expect)
-                or (expected_revisions is not None and r.get("requested_commit") != expected_revisions.get(r["repo"]))):
+                or (expected_revisions is not None and r.get("requested_commit") != expected_revisions.get(r["repo"]))
+                or (expected_paths is not None and r["path"] != expected_paths.get(r["repo"]))):
             print(f"Skipping a malformed or unplanned result in {f}")
             continue
         if run_url:
@@ -1137,7 +1173,7 @@ def record(folder, store, run_url=None, expect=None, keep_missing=False, history
             if repo in results:
                 results[repo]["long_tried"] = True
     for repo in [] if keep_missing else sorted((expect or set()) - seen):
-        results[repo] = {"repo": repo, "path": "", "commit": None, "toolchain": None, "status": "error", "sorries": 0,
+        results[repo] = {"repo": repo, "path": (expected_paths or {}).get(repo, ""), "commit": None, "toolchain": None, "status": "error", "sorries": 0,
                          "seconds": 0, "detail": "the build machine stopped before the build finished",
                          "checked_at": iso(now()), "tries": previous_tries(results, repo) + 1,
                          **({"run": run_url} if run_url else {})}
@@ -1160,8 +1196,11 @@ def annotate(days, results):
     for day in days:
         for p in day["papers"]:
             for g in (p.get("signals") or {}).get("github", []):
-                if g.get("lean") and g["repo"] in results:
-                    g["build"] = results[g["repo"]]
+                result = linked_result(g, results) if g.get("lean") else None
+                if result:
+                    g["build"] = result
+                else:
+                    g.pop("build", None)
     return days
 
 
