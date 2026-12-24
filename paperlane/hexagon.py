@@ -229,6 +229,9 @@ def fetch(path=STORE, initial_days=None, ids=(), check_github=True, token=None, 
     new = merge(old, raw, when, results, check_github, token, pin=bool(ids))
     if new == old:
         return False
+    if ids:
+        # A targeted lookup does not advance the incremental scan watermark.
+        new["fetched_at"] = old.get("fetched_at")
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n")

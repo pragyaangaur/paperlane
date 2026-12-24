@@ -52,3 +52,5 @@ A proof theorem that depends on `sorryAx` is reported as a sorry dependency even
 ## Check a specific revision
 
 The build normally checks the current default branch. To request a cited commit, run the manual **Lean builds and email** GitHub Action with `force` set to the repository (`owner/name`) and `revision` set to its full 40-character Git SHA. The long-build workflow accepts the same inputs. A contributor can also request the pinned check through a Paperlane issue. The result reports the actual checked-out SHA and identifies it as a pinned revision; a fetch failure is recorded as an error. The immutable record remains available after later checks.
+
+Some repositories already document their manuscript-to-Lean correspondence without a Paperlane manifest. Paperlane can record these public, explicitly documented mappings in `data/lean-documentation.json`, with a source file and the exact repository commit. They are applied only to that commit and credited to the repository documentation. The same file can contain commit-pinned external input catalogues from publicly documented sources. A manifest in the checked project takes precedence.

@@ -119,7 +119,8 @@ def cmd_lean_plan(args):
         jobs = leancheck.plan(days, results)
         if not args.date:
             jobs += leancheck.plan_hexagon(hex_days, results, skip={j["repo"] for j in jobs},
-                                          limit=min(leancheck.MAX_PER_RUN - len(jobs), leancheck.HEXAGON_PER_RUN))
+                                          limit=min(leancheck.MAX_PER_RUN - len(jobs),
+                                                    leancheck.HEXAGON_FEED_PER_RUN if args.hexagon_feed else leancheck.HEXAGON_PER_RUN))
         if args.updates and not args.date:
             room = leancheck.MAX_PER_RUN - len(jobs)
             if room > 0:
@@ -288,6 +289,7 @@ def main():
     lp.add_argument("--revision", help="full commit SHA for a single forced repository")
     lp.add_argument("--lean", default="data/lean.json")
     lp.add_argument("--hexagon", default=str(hexagon.STORE), help="stored Hexagon works")
+    lp.add_argument("--hexagon-feed", action="store_true", help="reserve a larger Hexagon intake for its own feed run")
     lp.add_argument("--long", action="store_true", help="list the new builds that ran out of time, for the longer second run")
     lp.add_argument("--updates", action="store_true", help="also list checked projects with a new commit (needs the GitHub API)")
     lr = sub.add_parser("lean-run", help="clone and build one Lean project (runs the authors' code)")

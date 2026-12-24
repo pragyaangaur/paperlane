@@ -217,6 +217,20 @@ class LeanCheckTest(unittest.TestCase):
         self.assertIn('"Demo.main"', leancheck.axiom_script(["Demo"], leancheck.mapped_declarations(r["paper_mappings"])))
         self.assertEqual(leancheck.clean_mappings([{"source": "arxiv", "id": "../evil", "version": 1, "results": []}]), [])
 
+    def test_documented_mapping_is_commit_scoped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "doc.json"
+            mapping = {"source": "arxiv", "id": "2610.00001", "version": 1,
+                       "origin": "repository-documentation", "reference": "docs/ASSUMPTIONS.md",
+                       "results": [{"label": "Theorem 1", "declaration": "Demo.main"}]}
+            inputs = [{"label": "Premise", "status": "assumed", "catalogue": "docs/ASSUMPTIONS.md"}]
+            path.write_text(json.dumps({"x/y": {"commit": "a" * 40, "papers": [mapping], "external_inputs": inputs}}))
+            found = leancheck.documented_mappings("x/y", "a" * 40, path)
+            self.assertEqual(found[0]["origin"], "repository-documentation")
+            self.assertIsNone(leancheck.documented_mappings("x/y", "b" * 40, path))
+            self.assertEqual(leancheck.documented_inputs("x/y", "a" * 40, path)[0]["status"], "assumed")
+            self.assertIsNone(leancheck.documented_inputs("x/y", None, path))
+
     def test_mathlib_rev(self):
         with tempfile.TemporaryDirectory() as tmp:
             m = Path(tmp) / "lake-manifest.json"

@@ -95,6 +95,7 @@ MAX_PER_RUN = 20
 # and not within a day of its last check, so the history follows the project as it changes.
 UPDATES_PER_RUN = 6
 HEXAGON_PER_RUN = 6
+HEXAGON_FEED_PER_RUN = 16
 EVIDENCE_PER_RUN = 2
 UPDATE_AFTER = timedelta(days=1)
 DECL_KINDS = ("theorems", "definitions", "types", "axioms")
@@ -412,6 +413,7 @@ def theorem_report_from(log):
 
 
 MANIFEST_NAME = "paperlane.json"
+CURATED_DOCUMENTATION = Path(__file__).resolve().parent.parent / "data" / "lean-documentation.json"
 MAX_MANIFEST_BYTES = 128 * 1024
 PAPER_ID_RE = re.compile(r"(?:[0-9]{4}\.[0-9]{4,5}|[a-zA-Z.-]+/[0-9]{7})")
 HEXAGON_ID_RE = re.compile(r"[0-9]{4}\.[0-9]{5}")
@@ -451,7 +453,12 @@ def clean_mappings(papers):
             results.append({"label": label, "declaration": declaration,
                             "note": manifest_text(result.get("note"), 1000)})
         remaining -= len(results)
-        mappings.append({"source": source, "id": pid, "version": version, "results": results})
+        reference = paper.get("reference")
+        if not isinstance(reference, str) or not PATH_RE.fullmatch(reference) or ".." in reference.split("/"):
+            reference = None
+        origin = "repository-documentation" if paper.get("origin") == "repository-documentation" and reference else "manifest"
+        mappings.append({"source": source, "id": pid, "version": version, "results": results,
+                         "origin": origin, "reference": reference})
         if remaining == 0:
             break
     return mappings
@@ -472,6 +479,18 @@ def read_manifest(src, proj):
     return {}
 
 
+def documented_project(repo, commit, path=CURATED_DOCUMENTATION):
+    """Use public project documentation only at the revision where it was read."""
+    if not commit:
+        return {}
+    entry = load(path).get(repo)
+    return entry if isinstance(entry, dict) and entry.get("commit") == commit else {}
+
+
+def documented_mappings(repo, commit, path=CURATED_DOCUMENTATION):
+    return clean_mappings(documented_project(repo, commit, path).get("papers"))
+
+
 def mapped_declarations(mappings, proj=None):
     names = [result["declaration"] for paper in mappings or [] for result in paper["results"]]
     if proj is not None:
@@ -485,7 +504,10 @@ def paper_mapping(r, source, pid, version):
     report = r.get("theorem_report") or {}
     found = {row["name"]: row for row in report.get("rows", [])}
     matches = []
-    for m in r.get("paper_mappings") or []:
+    mappings = r.get("paper_mappings")
+    if mappings is None:
+        mappings = documented_mappings(r["repo"], r.get("commit"))
+    for m in mappings or []:
         if (m["source"], m["id"]) != (source, pid):
             continue
         matches.append({**m, "current_version": m["version"] == version,
@@ -532,6 +554,15 @@ def clean_external_inputs(rows):
                        "catalogue": path, "declaration": manifest_text(row.get("declaration"), 300),
                        "reference": manifest_text(row.get("reference"), 500), "note": manifest_text(row.get("note"), 1000)})
     return result
+
+
+def documented_inputs(repo, commit, path=CURATED_DOCUMENTATION):
+    return clean_external_inputs(documented_project(repo, commit, path).get("external_inputs"))
+
+
+def current_external_inputs(r):
+    inputs = r.get("external_inputs")
+    return documented_inputs(r["repo"], r.get("commit")) if inputs is None else inputs
 
 
 def external_inputs(src, manifest_data, paths):
@@ -671,11 +702,15 @@ def plan_updates(results, head, when=None, skip=(), limit=UPDATES_PER_RUN):
 
 
 def plan_hexagon(days, results, skip=(), force=(), limit=HEXAGON_PER_RUN):
-    """Bound Hexagon intake independently of the arXiv announcement queue."""
-    jobs = plan(list(reversed(days)), results, force=force, limit=None)
-    jobs = [j for j in jobs if j["repo"] not in skip]
+    """Prioritise recent works while reserving part of each batch for the oldest backlog."""
+    if limit <= 0:
+        return []
+    jobs = [j for j in plan(days, results, force=force, limit=None) if j["repo"] not in skip]
     jobs.sort(key=lambda j: j["repo"] not in force)
-    return jobs[:max(0, limit)]
+    backlog = limit // 4
+    newest = jobs[:limit - backlog]
+    older = list(reversed(jobs[len(newest):]))[:backlog]
+    return newest + older
 
 
 def plan_evidence(results, skip=(), limit=EVIDENCE_PER_RUN):
@@ -802,8 +837,10 @@ def run(repo, path, out, build_minutes=60, url=None, revision=None):
     result["reports"] = report_paths(src)
     proj = src / path if path else src
     manifest_data = read_manifest(src, proj)
-    result["paper_mappings"] = clean_mappings(manifest_data.get("papers"))
+    result["paper_mappings"] = clean_mappings(manifest_data.get("papers")) if "papers" in manifest_data else documented_mappings(repo, result["commit"])
     result["external_inputs"] = external_inputs(src, manifest_data, result["assumptions"])
+    if result["external_inputs"] is None:
+        result["external_inputs"] = documented_inputs(repo, result["commit"])
     tc = proj / "lean-toolchain"
     if not tc.is_file():
         return finish("error", f"no lean-toolchain in {path or 'the root'}")

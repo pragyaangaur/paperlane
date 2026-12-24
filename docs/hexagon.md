@@ -14,7 +14,7 @@ Hexagon and arXiv identifiers have separate namespaces; even equal-looking numer
 
 The source paper licence and contributor declarations are retained. Abstracts are displayed only when the API reports CC BY 4.0, CC BY-SA 4.0 or CC0 1.0. Readers can follow the versioned source link for any abstract and PDF. Code-host signals are derived from the public abstract and comments, and GitHub trees are checked with bounded concurrency. Contributor-declared correspondence and formalization links are identified as such.
 
-The ordinary reader window is seven days. Older Lean-linked metadata and explicitly pinned records are retained, with older non-pinned abstracts discarded to bound storage growth. The Lean planner limits intake from Hexagon to six new repositories per run alongside the arXiv queue. Other existing projects continue to be rebuilt as their repositories change, with gradual enrichment of earlier build records.
+The ordinary reader window is seven days. Older Lean-linked metadata and explicitly pinned records are retained, with older non-pinned abstracts discarded to bound storage growth. The shared Lean planner allows six Hexagon repositories on regular arXiv runs and up to sixteen on Hexagon-triggered runs, with a reserved portion for older pending projects. The combined queue remains bounded and prioritises arXiv issue builds. Other existing projects continue to be rebuilt as their repositories change, with gradual enrichment of earlier build records.
 
 ## Manual fetch
 
