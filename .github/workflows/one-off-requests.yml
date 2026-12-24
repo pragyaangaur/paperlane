@@ -1,0 +1,40 @@
+name: One-off paper checks
+on:
+  schedule:
+    - cron: "3-58/5 * * * *"
+  workflow_dispatch:
+
+# A poll with no requests costs one short job. A real check runs in its own
+# isolated matrix, using the same discovery and build implementation as the daily service.
+permissions:
+  contents: read
+
+jobs:
+  poll:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      request: ${{ steps.claim.outputs.request }}
+    steps:
+      - name: Claim an anonymous one-off request
+        id: claim
+        env:
+          API: ${{ vars.PAPERLANE_REQUEST_API }}
+          TOKEN: ${{ secrets.PAPERLANE_REQUEST_WORKER_SECRET }}
+        run: |
+          if [[ -z "$API" || -z "$TOKEN" ]]; then exit 0; fi
+          response=$(curl --fail --silent --show-error --max-time 25 -X POST -H "Authorization: Bearer $TOKEN" "$API/api/worker/claim")
+          request=$(jq -c '.request // empty' <<< "$response")
+          printf 'request=%s\n' "$request" >> "$GITHUB_OUTPUT"
+  check:
+    needs: poll
+    if: needs.poll.outputs.request != ''
+    uses: ./.github/workflows/paper-check.yml
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    with:
+      web_request: ${{ needs.poll.outputs.request }}
+    secrets:
+      PAPERLANE_REQUEST_WORKER_SECRET: ${{ secrets.PAPERLANE_REQUEST_WORKER_SECRET }}

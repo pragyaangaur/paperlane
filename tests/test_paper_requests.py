@@ -23,6 +23,15 @@ class PaperRequestTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 paper_requests.ref_key(invalid)
 
+    def test_guest_ticket_is_strict_and_keeps_the_paper_reference(self):
+        payload = {"id": "a205405f-08c8-4a1c-bece-3b364621e9a0", "claim": "fd94426d-0b2d-45fc-9c8d-4fb882b795c7",
+                   "paper_ref": "hexagon:2612.07136v1", "attempts": 1}
+        result = paper_requests.web_request(json.dumps(payload))
+        self.assertEqual(result["paper_ref"], payload["paper_ref"])
+        self.assertEqual(result["ticket"], payload["id"])
+        with self.assertRaises(ValueError):
+            paper_requests.web_request(json.dumps(dict(payload, claim="not-a-ticket")))
+
     def test_issue_queue_recovers_and_limits_requests(self):
         now = leancheck.now()
         def issue(number, login='reader', title='Check paper: arxiv:2612.37669'):

@@ -1,0 +1,125 @@
+const origins = new Set(["https://pragyaangaur.dev", "https://pragyaangaur.github.io"]);
+const maxDaily = 12;
+const maxPerActor = 3;
+const day = 86400;
+const arxivId = /^(?:\d{4}\.\d{4,5}|[a-z][a-z-]*(?:\.[A-Z]{2})?\/\d{7})(?:v[1-9]\d*)?$/;
+const hexagonId = /^\d{4}\.\d{5}(?:v[1-9]\d*)?$/;
+const ticketId = /^[0-9a-f-]{36}$/;
+const terminal = new Set(["complete", "lookup-error", "no-code", "incomplete"]);
+
+function paperRef(value) {
+  if (typeof value !== "string" || value.length > 250) return null;
+  const match = value.trim().match(/^(arxiv|hexagon):(.+)$/);
+  if (!match || !(match[1] === "arxiv" ? arxivId : hexagonId).test(match[2])) return null;
+  return match[1] + ":" + match[2];
+}
+
+function response(request, data, status = 200) {
+  const headers = {"Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Vary": "Origin"};
+  const origin = request.headers.get("Origin");
+  if (origins.has(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+    headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
+    headers["Access-Control-Allow-Headers"] = "Content-Type";
+  }
+  return new Response(status === 204 ? null : JSON.stringify(data), {status, headers});
+}
+
+async function digest(value, secret) {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), {name: "HMAC", hash: "SHA-256"}, false, ["sign"]);
+  const hash = await crypto.subtle.sign("HMAC", key, encoder.encode(value));
+  return [...new Uint8Array(hash)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function authorized(request, env) {
+  if (!env.PAPERLANE_WORKER_SECRET) return false;
+  const value = request.headers.get("Authorization") || "";
+  if (!value.startsWith("Bearer ") || value.length > 200) return false;
+  const actual = await digest(value.slice(7), env.PAPERLANE_WORKER_SECRET);
+  const expected = await digest(env.PAPERLANE_WORKER_SECRET, env.PAPERLANE_WORKER_SECRET);
+  let diff = 0;
+  for (let i = 0; i < actual.length; i++) diff |= actual.charCodeAt(i) ^ expected.charCodeAt(i);
+  return diff === 0;
+}
+
+async function body(request, limit) {
+  if (Number(request.headers.get("Content-Length")) > limit) throw new Error("Request too large");
+  const text = await request.text();
+  if (text.length > limit) throw new Error("Request too large");
+  return JSON.parse(text);
+}
+
+async function cleanup(db, now) {
+  await db.prepare("DELETE FROM requests WHERE expires_at <= ?").bind(now).run();
+}
+
+async function submit(request, env, now) {
+  if (!origins.has(request.headers.get("Origin"))) return response(request, {message: "Open Paperlane to request a check."}, 403);
+  let ref;
+  try { ref = paperRef((await body(request, 512)).paper); } catch { return response(request, {message: "Enter a valid paper link."}, 400); }
+  if (!ref) return response(request, {message: "Enter a valid arXiv or Hexagon paper link."}, 400);
+  const ip = request.headers.get("CF-Connecting-IP");
+  const actor = ip ? await digest(ip + ":" + Math.floor(now / day), env.PAPERLANE_WORKER_SECRET) : null;
+  const id = crypto.randomUUID();
+  const start = Math.floor(now / day) * day;
+  await cleanup(env.DB, now);
+  // A single atomic insert enforces both quotas under concurrent submissions.
+  const accepted = await env.DB.prepare(`INSERT INTO requests (id,paper_ref,actor,created_at,updated_at,expires_at)
+    SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM requests WHERE created_at >= ?) < ?
+    AND (? IS NULL OR (SELECT COUNT(*) FROM requests WHERE actor = ? AND created_at >= ?) < ?)
+    RETURNING id,state`).bind(id,ref,actor,now,now,now + 2*day,start,maxDaily,actor,actor,start,maxPerActor).first();
+  if (!accepted) return response(request, {message: "The check queue is full for today. Please try again tomorrow."}, 429);
+  return response(request, {id, state: "queued", paper_ref: ref}, 202);
+}
+
+async function status(request, env, id, now) {
+  if (!ticketId.test(id)) return response(request, {message: "Check request not found."}, 404);
+  const row = await env.DB.prepare("SELECT id,paper_ref,state,result,created_at FROM requests WHERE id=? AND expires_at>?").bind(id,now).first();
+  if (!row) return response(request, {message: "This check has expired or could not be found."}, 404);
+  return response(request, {id: row.id, paper_ref: row.paper_ref, state: row.state, created_at: row.created_at, result: row.result ? JSON.parse(row.result) : null});
+}
+
+async function claim(request, env, now) {
+  await cleanup(env.DB, now);
+  const failed = JSON.stringify({state: "incomplete", message: "The check could not finish. Please try again.", observations: []});
+  await env.DB.prepare("UPDATE requests SET state='incomplete',result=?,updated_at=?,expires_at=? WHERE state='checking' AND lease_until<=? AND attempts>=2")
+    .bind(failed,now,now+day,now).run();
+  const lease = crypto.randomUUID();
+  const row = await env.DB.prepare(`UPDATE requests SET state='checking', attempts=attempts+1, claim=?, lease_until=?, updated_at=?
+    WHERE id=(SELECT id FROM requests WHERE expires_at>? AND (state='queued' OR (state='checking' AND lease_until<=? AND attempts<2)) ORDER BY created_at,id LIMIT 1)
+    RETURNING id,paper_ref,claim,attempts`).bind(lease,now+4*3600,now,now,now).first();
+  return response(request, {request: row || null});
+}
+
+async function finish(request, env, now) {
+  let payload;
+  try { payload = await body(request, 60000); } catch { return response(request,{message:"Invalid result."},400); }
+  if (!payload || !ticketId.test(payload.id || "") || !ticketId.test(payload.claim || "") || !payload.result || !terminal.has(payload.result.state)) return response(request,{message:"Invalid result."},400);
+  const row = await env.DB.prepare(`UPDATE requests SET state=?,result=?,updated_at=?,expires_at=?,claim=NULL,lease_until=NULL
+    WHERE id=? AND claim=? AND state='checking' RETURNING id`).bind(payload.result.state,JSON.stringify(payload.result),now,now+day,payload.id,payload.claim).first();
+  return row ? response(request,{ok:true}) : response(request,{message:"Request not found or lease expired."},409);
+}
+
+export default {
+  async fetch(request, env) {
+    const path = new URL(request.url).pathname;
+    if (request.method === "OPTIONS") return response(request, null, 204);
+    if (path === "/" && request.method === "GET") return new Response("Paperlane check service. Visit https://pragyaangaur.dev/paperlane/ to check papers.", {headers:{"Content-Type":"text/plain; charset=utf-8"}});
+    if (!env.DB || !env.PAPERLANE_WORKER_SECRET) return response(request,{message:"The request service is temporarily unavailable."},503);
+    const now = Math.floor(Date.now()/1000);
+    try {
+      if (path === "/api/check" && request.method === "POST") return await submit(request,env,now);
+      if (path.startsWith("/api/check/") && request.method === "GET") return await status(request,env,path.slice(11),now);
+      if (path.startsWith("/api/worker/") && request.method === "POST") {
+        if (!await authorized(request,env)) return response(request,{message:"Unauthorized."},401);
+        if (path === "/api/worker/claim") return await claim(request,env,now);
+        if (path === "/api/worker/finish") return await finish(request,env,now);
+      }
+      return response(request,{message:"Not found."},404);
+    } catch (error) {
+      console.error("Paperlane request service:", error?.message || "unknown error");
+      return response(request,{message:"The request service is temporarily unavailable. Please try again."},503);
+    }
+  }
+};

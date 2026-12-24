@@ -12,6 +12,7 @@ import re
 import subprocess
 import tempfile
 import urllib.parse
+import urllib.request
 from datetime import timedelta
 from pathlib import Path
 
@@ -23,6 +24,7 @@ MAX_PUBLIC_PER_DAY = 12
 MAX_PER_PERSON = 3
 MAX_PROJECTS = 6
 TERMINAL = {"complete", "lookup-error", "no-code", "incomplete"}
+TICKET_RE = re.compile(r"[0-9a-f-]{36}")
 SITE = "https://pragyaangaur.dev/paperlane/"
 
 
@@ -343,11 +345,35 @@ def public_data(data):
     return {"latest": latest, "requests": records}
 
 
+def web_request(value):
+    payload = json.loads(value)
+    ticket, claim = payload.get("id"), payload.get("claim")
+    if not isinstance(ticket, str) or not isinstance(claim, str) or not TICKET_RE.fullmatch(ticket) or not TICKET_RE.fullmatch(claim):
+        raise ValueError("Invalid one-off check ticket")
+    return {"id": f"web-{ticket}", "ticket": ticket, "claim": claim,
+            "paper_ref": ref_key(payload["paper_ref"]), "attempts": payload.get("attempts", 1)}
+
+
+def finish_web(request, result):
+    endpoint = os.environ.get("PAPERLANE_REQUEST_API", "").rstrip("/")
+    secret = os.environ.get("PAPERLANE_REQUEST_WORKER_SECRET")
+    if not endpoint.startswith("https://") or not secret:
+        raise ValueError("One-off request service is not configured")
+    payload = {"id": request["ticket"], "claim": request["claim"], "result": result}
+    message = urllib.request.Request(endpoint + "/api/worker/finish", json.dumps(payload).encode(),
+                                     headers={"Content-Type": "application/json", "Authorization": f"Bearer {secret}"}, method="POST")
+    with urllib.request.urlopen(message, timeout=30) as response:
+        if not json.load(response).get("ok"):
+            raise ValueError("Could not return the one-off check result")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     plan = sub.add_parser("plan")
     plan.add_argument("--paper", default="")
+    plan.add_argument("--web-request", default="")
+    plan.add_argument("--mode", choices=("public", "one-off"), default="public")
     plan.add_argument("--out", default="request-plan.json")
     plan.add_argument("--repository", required=True)
     plan.add_argument("--run-id", required=True)
@@ -363,16 +389,23 @@ def main():
     private.add_argument("--repo-results", required=True)
     private.add_argument("--archive-results", required=True)
     private.add_argument("--out", default="check-result.json")
+    finish = sub.add_parser("finish-web")
+    finish.add_argument("--plan", required=True)
+    finish.add_argument("--result", required=True)
     notify = sub.add_parser("notify")
     notify.add_argument("--plan", required=True)
     args = parser.parse_args()
     if args.command == "plan":
-        if args.paper:
+        if args.web_request:
+            request = web_request(args.web_request)
+        elif args.paper:
             request = {"id": f"manual-{args.run_id}", "paper_ref": ref_key(args.paper), "attempts": 1}
         else:
             request = select_issue(github_issues(args.repository), load(), leancheck.now())
         from .__main__ import set_output
         set_output("active", "true" if request else "false")
+        set_output("web_request", "true" if args.web_request else "false")
+        set_output("one_off", "true" if args.web_request or args.mode == "one-off" else "false")
         if not request:
             return
         request["run"] = args.run_url
@@ -390,6 +423,8 @@ def main():
         publish(request, args.repo_results, args.archive_results)
     elif args.command == "one-off":
         one_off(request, args.repo_results, args.archive_results, args.out)
+    elif args.command == "finish-web":
+        finish_web(request, json.loads(Path(args.result).read_text()))
     elif request.get("issue"):
         current = load()["requests"].get(request["id"], request)
         issue = str(request["issue"])
