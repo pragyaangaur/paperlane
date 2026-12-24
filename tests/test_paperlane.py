@@ -341,6 +341,37 @@ class LeanCheckTest(unittest.TestCase):
             self.assertEqual(result["build_targets"], ["Proof"])
             self.assertEqual(status, "builds")
 
+    def test_project_with_sources_and_output_in_sibling_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project = root / "integration"
+            source = root / "proof"
+            project.mkdir()
+            source.mkdir()
+            (project / "lean-toolchain").write_text("leanprover/lean4:v4.35.0")
+            (project / "lakefile.toml").write_text('name="proof"\nbuildDir="../proof/.lake/build"\n[[lean_lib]]\nname="Proof"\nsrcDir="../proof"\n')
+            (source / "Proof.lean").write_text("theorem t : True := trivial")
+            lib = source / ".lake/build/lib/lean"
+            def build(command, **kwargs):
+                if command == ["lake", "build", "Proof"]:
+                    lib.mkdir(parents=True)
+                    (lib / "Proof.olean").write_bytes(b"compiled")
+                return 0
+            result = {"repo": "x/y", "commit": "a" * 40}
+            with patch.object(leancheck, "sh_retry", return_value=0), patch.object(leancheck, "sh", side_effect=build), patch.object(leancheck, "check_axioms", return_value=(1, [], "")):
+                status, _ = leancheck.build_project(root, "integration", result, root / "build.log", 1, lambda status, detail="": (status, detail))
+            self.assertEqual(status, "builds")
+            self.assertEqual(result["lean_files"], 1)
+
+    def test_missing_declared_library_reports_setup_error_and_excerpt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            output = f"error: no such file or directory (error code: 2)\n  file: {root}/lean/Proof.lean\nerror: build failed\n"
+            self.assertEqual(leancheck.failure_reason(output)[0], "setup")
+            errors = leancheck.build_error_lines(output,root)
+            self.assertIn("file: lean/Proof.lean",errors[0])
+            self.assertNotIn(str(root),errors[0])
+
     def test_custom_partial_recipe_replays_outputs_and_cannot_get_full_badge(self):
         repo, commit = "weishuyue/Goldbach-H1-Lean", "fdeb6ca657cee04b7afbb1312c1e853122c91630"
         recipe = leancheck.custom_build_recipe(repo, commit, "lean")

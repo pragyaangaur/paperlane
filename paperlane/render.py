@@ -371,6 +371,13 @@ def external_input_html(r):
     return "".join(parts)
 
 
+def build_errors_html(result):
+    errors = result.get("build_errors") or []
+    if not errors:
+        return ""
+    return '<details class="check-errors"><summary>Build error details</summary><ul>' + "".join(f'<li><code>{esc(error)}</code></li>' for error in errors) + '</ul></details>'
+
+
 def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     repo = r["repo"]
     prefix = "../../"
@@ -447,6 +454,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
 <section class="simple-result"><p>{esc(r["detail"] if partial_passed else status_sentence(r["status"]))}</p>
 {f'<p class="result-error">{esc(leancheck.label(r))}. {esc(r["detail"])}</p>' if r.get("detail") and r["status"] not in ("builds", "sorry") and not partial_passed else ""}
 {custom_note}
+{build_errors_html(r)}
 {f'<p class="result-error">{esc(scope)}</p>' if scope else ""}
 <div class="badge-actions"><img src="{prefix}lean/{esc(repo)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy README badge</button><button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{revision}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""}</p><pre id="snip-md" hidden>{esc(md)}</pre></section>
 <h2>Paper{'' if len(papers) == 1 else 's'}</h2><ul class="lean-papers">{''.join(items) or '<li>Repository listed without an associated paper.</li>'}</ul>
@@ -489,7 +497,7 @@ def lean_index_html(results, papers_of, kept, base, built):
 
 LEAN_FIELDS = ("status", "sorries", "depends_on_sorry", "theorems", "declarations", "axioms", "axiom_note", "reason", "lean_errors", "detail", "reviewed_at",
                "commit", "source", "requested_commit", "toolchain", "mathlib", "path", "assumptions", "reports", "lean_files", "lean_lines",
-               "build_seconds", "checked_at", "run", "theorem_report", "custom_build", "build_targets")
+               "build_seconds", "checked_at", "run", "theorem_report", "custom_build", "build_targets", "build_errors")
 
 
 def lean_by_source(results, days, base, built, licences=None, history=None, source="arxiv"):
@@ -734,6 +742,8 @@ def paper_project_cards(p, results, prefix=""):
         detail = f'<p class="result-error">{esc(leancheck.label(result))}. {esc(result.get("detail") or "")}</p>' if result and status in ("fails", "error", "timeout") else ""
         if result and result_status(result) == "Partial check passed":
             detail = f'<p class="progress-return">{esc(result.get("detail") or "")}</p>'
+        if result:
+            detail += build_errors_html(result)
         rows.append(f'<li><div><a href="{esc(code)}" class="project-name">{esc(name)}</a><span class="status-pill {status}">{esc(result_status(result) if result else simple_status(status))}</span></div>{detail}<div class="request-actions">{actions}{date}</div></li>')
     return '<ul class="request-projects paper-projects">' + ''.join(rows) + '</ul>'
 
@@ -875,7 +885,7 @@ def public_check_index(entries, results, requested):
             projects.append({"name": repo, "status": r["status"] if r else "queued", "report": f"lean/{repo}.html" if r else f"https://github.com/{repo}", "badge": f"lean/{repo}.svg" if r else None,
                              "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None,
                              "custom_build": r.get("custom_build") if r else None, "project_path": r.get("path") if r else None,
-                             "build_targets": r.get("build_targets") if r else None})
+                             "build_targets": r.get("build_targets") if r else None, "build_errors": r.get("build_errors") if r else None})
         if p.get("source_artifact"):
             artifact = p["source_artifact"]
             r = artifact.get("result")

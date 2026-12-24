@@ -276,17 +276,21 @@ def parse_declarations(text):
     return dict(zip(DECL_KINDS, map(int, found[-1]))) if found else None
 
 
-def code_size(proj):
+def code_size(proj, extra_dirs=()):
     """(Lean files, lines of Lean) in the project, without its downloaded dependencies."""
-    files = lines = 0
-    for f in proj.rglob("*.lean"):
-        rel = f.relative_to(proj).parts
-        if rel[0] in (".lake", "lake-packages") or f.name in (".paperlane_axioms.lean", "lakefile.lean") or f.is_symlink():
-            continue
-        files += 1
-        with open(f, "rb") as fh:
-            lines += sum(1 for _ in fh)
-    return files, lines
+    seen, lines = set(), 0
+    for directory in (proj, *extra_dirs):
+        for f in directory.rglob("*.lean"):
+            rel = f.relative_to(directory).parts
+            if any(part in (".lake", "lake-packages") for part in rel[:-1]) or f.name in (".paperlane_axioms.lean", "lakefile.lean") or f.is_symlink():
+                continue
+            resolved = f.resolve()
+            if resolved in seen:
+                continue
+            seen.add(resolved)
+            with f.open("rb") as fh:
+                lines += sum(1 for _ in fh)
+    return len(seen), lines
 
 
 # Why a build failed, in words a reader can act on. A missing lakefile and a Lean error mean
@@ -303,13 +307,34 @@ LEAN_ERROR_RE = re.compile(r"\.lean:\d+:\d+: error")
 def failure_reason(text):
     """(reason, number of Lean errors) for a failed lake build, from its output."""
     errors = len(LEAN_ERROR_RE.findall(text))
-    if re.search(r"(?i)no configuration file|lakefile\.(lean|toml).{0,40}(not found|does not exist)|could not find .{0,20}lakefile", text):
+    if re.search(r"(?i)no configuration file|lakefile\.(lean|toml).{0,40}(not found|does not exist)|could not find .{0,20}lakefile|no such file or directory[^\n]*\n\s*file: [^\n]+\.lean", text):
         return "setup", errors
     if re.search(r"(?i)error:.{0,200}(failed to clone|failed to fetch|could not resolve|git exited|cloning|unknown package|manifest|dependency|revision)", text):
         return "dependencies", errors
     if errors:
         return "lean", errors
     return "other", 0
+
+
+def build_error_lines(text, src=None):
+    """Keep a small actionable excerpt of compiler errors and missing-file diagnostics."""
+    text = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text)
+    if src is not None:
+        for root in {src.absolute(), src.resolve()}:
+            text = text.replace(str(root) + "/", "")
+    lines = text.splitlines()
+    errors = []
+    for i, line in enumerate(lines):
+        if not re.search(r"(?i)\berror:", line):
+            continue
+        if i + 1 < len(lines) and lines[i + 1].strip().startswith("file:"):
+            line += " " + lines[i + 1].strip()
+        line = "".join(c for c in line if c.isprintable()).strip()[:300]
+        if line and line not in errors:
+            errors.append(line)
+        if len(errors) == 6:
+            break
+    return errors
 
 
 def mathlib_rev(manifest):
@@ -1006,6 +1031,17 @@ def lake_libraries(config):
     return list(dict.fromkeys(lib["name"] for lib in libraries if isinstance(lib, dict) and isinstance(lib.get("name"), str) and MODULE_RE.fullmatch(lib["name"])))
 
 
+def lake_source_dirs(src, proj, config):
+    """Libraries can keep their sources in a sibling directory within the checkout."""
+    base = proj / str(config.get("srcDir", "."))
+    candidates = [base]
+    for kind in ("lean_lib", "lean_exe"):
+        targets = config.get(kind)
+        if isinstance(targets, list):
+            candidates.extend(base / target["srcDir"] for target in targets if isinstance(target, dict) and isinstance(target.get("srcDir"), str))
+    return list(dict.fromkeys(path.resolve() for path in candidates if path.is_dir() and path.resolve().is_relative_to(src.resolve()) and path.resolve() != proj.resolve()))
+
+
 def lake_output(src, proj, config):
     """Clear project build products inside the checkout and return the library root."""
     build = proj / str(config.get("buildDir", ".lake/build"))
@@ -1046,6 +1082,8 @@ def custom_verification(proj, result, recipe, log, build_minutes, finish):
     def complete(outcome, detail, status="error"):
         result["custom_build"] = custom_build_summary(recipe, outcome, verified)
         result["build_seconds"] = int(time.monotonic() - started)
+        if outcome != "passed":
+            result["build_errors"] = build_error_lines(log.read_text(errors="replace"),proj)
         return finish(status, detail)
 
     for command in recipe["commands"]:
@@ -1147,12 +1185,15 @@ def build_project(src, path, result, log, build_minutes, finish):
     if not any((proj / f).is_file() for f in ("lakefile.lean", "lakefile.toml")):
         result["reason"] = "setup"
         return finish("fails", f"no lakefile in {path or 'the root'}")
-    if not result["lean_files"]:
+    if not result["lean_files"] and (proj.resolve() == src.resolve() or not code_size(src)[0]):
         return finish("error", "no Lean source files in the selected Lake project")
     # Fetching Lean itself counts as setup, so a slow download is not blamed on the paper.
     if sh_retry(["elan", "toolchain", "install", result["toolchain"]], timeout=1200, log=log) != 0:
         return finish("error", "the Lean toolchain could not be installed")
     config = lake_configuration(proj, log)
+    result["lean_files"], result["lean_lines"] = code_size(proj, lake_source_dirs(src, proj, config))
+    if not result["lean_files"]:
+        return finish("error", "no Lean source files in the selected Lake project or its configured source directories")
     lib_root = lake_output(src, proj, config)
     if lib_root is None:
         return finish("error", "The project's build output could not be safely cleared inside the checkout")
@@ -1183,6 +1224,7 @@ def build_project(src, path, result, log, build_minutes, finish):
         return finish("timeout", f"lake build ran for more than {build_minutes} minutes")
     if code != 0:
         result["reason"], result["lean_errors"] = failure_reason(text)
+        result["build_errors"] = build_error_lines(text,src)
         return finish("fails", f"lake build exited with code {code}")
     modules = project_modules(proj, lib_root)
     if not modules:
@@ -1250,6 +1292,7 @@ def clean(r):
         "lean_files": bounded(r.get("lean_files"), 10**6),
         "lean_lines": bounded(r.get("lean_lines"), 10**8),
         "build_seconds": bounded(r.get("build_seconds"), 100000),
+        **({"build_errors": ["".join(c for c in line if c.isprintable())[:300] for line in r["build_errors"][:6] if isinstance(line, str) and valid_evidence_text(line)]} if isinstance(r.get("build_errors"), list) else {}),
         **({"custom_build": custom} if custom else {}),
         **({"build_targets": [target for target in r["build_targets"] if isinstance(target, str) and MODULE_RE.fullmatch(target)][:100]} if isinstance(r.get("build_targets"), list) else {}),
         "challenge_sorries": bounded(r.get("challenge_sorries"), 1000) or 0,
