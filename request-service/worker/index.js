@@ -75,6 +75,20 @@ async function submit(request, env, now) {
   return response(request, {id, view_key: viewKey, state: "queued", paper_ref: ref}, 202);
 }
 
+async function wakeWorker(env) {
+  if (!env.PAPERLANE_ACTIONS_TOKEN) return;
+  try {
+    const response = await fetch("https://api.github.com/repos/pragyaangaur/paperlane/actions/workflows/one-off-requests.yml/dispatches", {
+      method: "POST", headers: {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + env.PAPERLANE_ACTIONS_TOKEN,
+                                "Content-Type": "application/json", "User-Agent": "Paperlane-Request-Service", "X-GitHub-Api-Version": "2026-03-10"},
+      body: JSON.stringify({ref: "main"})
+    });
+    if (!response.ok) console.warn("Paperlane immediate start unavailable:", response.status);
+  } catch (error) {
+    console.warn("Paperlane immediate start unavailable:", error?.message || "request failed");
+  }
+}
+
 async function status(request, env, id, now) {
   if (!ticketId.test(id)) return response(request, {message: "Check request not found."}, 404);
   const row = await env.DB.prepare("SELECT id,paper_ref,state,result,created_at,viewer_hash FROM requests WHERE id=? AND expires_at>?").bind(id,now).first();
@@ -108,14 +122,18 @@ async function finish(request, env, now) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
     if (request.method === "OPTIONS") return response(request, null, 204);
     if (path === "/" && request.method === "GET") return new Response("Paperlane check service. Visit https://pragyaangaur.dev/paperlane/ to check papers.", {headers:{"Content-Type":"text/plain; charset=utf-8"}});
     if (!env.DB || !env.PAPERLANE_WORKER_SECRET) return response(request,{message:"The request service is temporarily unavailable."},503);
     const now = Math.floor(Date.now()/1000);
     try {
-      if (path === "/api/check" && request.method === "POST") return await submit(request,env,now);
+      if (path === "/api/check" && request.method === "POST") {
+        const accepted = await submit(request,env,now);
+        if (accepted.status === 202 && env.PAPERLANE_ACTIONS_TOKEN) ctx.waitUntil(wakeWorker(env));
+        return accepted;
+      }
       if (path.startsWith("/api/check/") && request.method === "GET") return await status(request,env,path.slice(11),now);
       if (path.startsWith("/api/worker/") && request.method === "POST") {
         if (!await authorized(request,env)) return response(request,{message:"Unauthorized."},401);

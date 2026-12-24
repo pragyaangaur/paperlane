@@ -4,18 +4,18 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import worker from './worker/index.js';
 
-function fixture() {
+function fixture(options={}) {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(readFileSync(new URL('./drizzle/0000_queue.sql', import.meta.url), 'utf8'));
   sqlite.exec(readFileSync(new URL('./drizzle/0001_view_key.sql', import.meta.url), 'utf8'));
   const DB = {prepare(sql) { return {bind(...args) { const statement=sqlite.prepare(sql); return {first:async()=>statement.get(...args),run:async()=>statement.run(...args)}; }}; }};
   const secret='test-secret';
-  const env={DB,PAPERLANE_WORKER_SECRET:secret};
+  const env={DB,PAPERLANE_WORKER_SECRET:secret,...options.env};
   const call = async(path, method='GET', data, auth=false, origin='https://pragyaangaur.dev', viewKey='') => {
     const headers={Origin:origin,'CF-Connecting-IP':'192.0.2.1'};
     if(auth) headers.Authorization='Bearer '+secret;
     if(viewKey) headers['X-Paperlane-View']=viewKey;
-    const response=await worker.fetch(new Request('https://api.example'+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data)}),env);
+    const response=await worker.fetch(new Request('https://api.example'+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data)}),env,options.ctx);
     return {status:response.status,data:await response.json()};
   };
   return {call,sqlite};
@@ -52,4 +52,20 @@ test('checks have daily visitor limits and expired results cannot be recovered',
   assert.equal((await call('/api/check','POST',{paper:'arxiv:2612.02509'})).status,429);
   sqlite.prepare('UPDATE requests SET expires_at=1 WHERE id=?').run(result.data.id);
   assert.equal((await call('/api/check/'+result.data.id)).status,404);
+});
+
+
+test('an accepted request wakes only the configured Paperlane workflow', async()=>{
+  let pending; const originalFetch=globalThis.fetch; const calls=[];
+  try {
+    globalThis.fetch=async (url,options)=>{calls.push({url,options}); return new Response(null,{status:204});};
+    const {call}=fixture({env:{PAPERLANE_ACTIONS_TOKEN:'test-action-token'},ctx:{waitUntil(value){pending=value;}}});
+    assert.equal((await call('/api/check','POST',{paper:'hexagon:2612.07136v1'})).status,202);
+    await pending;
+    assert.equal(calls.length,1);
+    assert.equal(calls[0].url,'https://api.github.com/repos/pragyaangaur/paperlane/actions/workflows/one-off-requests.yml/dispatches');
+    assert.deepEqual(JSON.parse(calls[0].options.body),{ref:'main'});
+    assert.equal((await call('/api/check','POST',{paper:'invalid'})).status,400);
+    assert.equal(calls.length,1);
+  } finally { globalThis.fetch=originalFetch; }
 });
