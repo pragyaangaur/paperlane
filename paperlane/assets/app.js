@@ -1265,14 +1265,15 @@
     var stats = $("#hexagon-stats"), lookup = $("#hexagon-lookup");
     var originalStats = stats.textContent;
     var cards = $$(".hexagon-work");
+    var searchText = cards.map(function (card) { return (card.dataset.search + " " + (($(".abstract", card) || {}).textContent || "")).toLowerCase(); });
     q.value = new URLSearchParams(location.search).get("q") || "";
     function show() {
       var raw = q.value.trim();
       var parsed = parseHexagonId(raw) || (/^\d{4}\.\d{5}(?:v[1-9]\d*)?$/.test(raw) ? parseHexagonId("hexagon:" + raw) : null);
       var words = (parsed ? parsed.id : raw.toLowerCase()).split(/\s+/).filter(Boolean);
       var count = 0;
-      cards.forEach(function (card) {
-        var matches = words.every(function (word) { return card.dataset.search.toLowerCase().indexOf(word) >= 0; });
+      cards.forEach(function (card, index) {
+        var matches = words.every(function (word) { return searchText[index].indexOf(word) >= 0; });
         matches = matches && (!field.value || card.dataset.cats.split(" ").indexOf(field.value) >= 0);
         matches = matches && (!lean.checked || card.dataset.lean === "true");
         card.hidden = !matches;

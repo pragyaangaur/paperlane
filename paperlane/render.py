@@ -453,7 +453,7 @@ def tags(p):
         out.append('<span class="t-code" title="Links to code">code</span>')
     b = leancheck.build_of(p)
     if b and b["status"] in ("builds", "sorry"):
-        title = "The linked Lean project builds" + ("" if b["status"] == "builds" else f", with {b['sorries']} sorry warnings")
+        title = "The linked Lean project " + leancheck.label(b)
         out.append(f'<span class="t-lean" title="{esc(title)}">∎ lean {esc(leancheck.label(b, short=True))}</span>')
     elif b and b["status"] in ("fails", "timeout"):
         out.append(f'<span class="t-lean soft" title="A linked repository contains a Lean project, but it {esc(leancheck.label(b))}">∎ lean {esc(leancheck.label(b, short=True))}</span>')
@@ -847,7 +847,7 @@ def about_html(days, base, built):
 
   <h2>Where the data comes from</h2>
   <p>Titles, authors, abstracts and categories come from <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a>, and every paper links to arXiv for the full text. Papers that Paperlane has not listed are looked up through Semantic Scholar or OpenAlex. {ARXIV_THANKS}</p>
-  <p><a href="hexagon.html">Hexagon works</a> uses Hexagon’s <a href="https://hexagonmath.org/api/v1" target="_blank" rel="noopener">public API</a> for titles, contributor names, dates, categories, paper licences and contributor declarations. The index links to the source for abstracts and full text, and includes a dedicated Lean results feed.</p>
+  <p><a href="hexagon.html">Hexagon works</a> uses Hexagon’s <a href="https://hexagonmath.org/api/v1" target="_blank" rel="noopener">public API</a> for titles, contributor names, dates, categories, paper licences and contributor declarations. The index displays abstracts under reuse-permitting licences and links to Hexagon for the full text. It includes a dedicated Lean results feed.</p>
   <p>Paperlane is open source on <a href="{REPO}" target="_blank" rel="noopener">GitHub</a>, where you can report a problem or ask for a feature.</p>
 </div>"""
     return page("About · Paperlane", body, "", built, "How Paperlane search works, what its tags mean and the files it publishes for agents.", base, "about", "about", "about.html")
@@ -947,7 +947,7 @@ def theorem_report_html(r):
         statement = esc(theorem["statement"]) + (" …" if theorem.get("statement_truncated") else "")
         hypothesis_html = ""
         if theorem.get("hypotheses") is not None:
-            binders = [f'<li><code>{esc(h["name"])} : {esc(h["type"])}</code></li>' for h in theorem["hypotheses"]]
+            binders = [f'<li><code>{esc(h["name"])} : {esc(h["type"])}</code>{" …" if h.get("type_truncated") else ""}</li>' for h in theorem["hypotheses"]]
             hypothesis_html = '<p>Propositional hypotheses in the theorem type:</p>' + (f'<ul>{"".join(binders)}</ul>' if binders else '<p>None</p>')
             if theorem.get("hypotheses_truncated"):
                 hypothesis_html += '<p>Hypothesis list truncated.</p>'
@@ -974,7 +974,7 @@ def mapping_html(r, papers):
                 status = "declaration found" if found else ("declaration not observed" if found is False else "not checked yet")
                 note = f' — {esc(result["note"])}' if result.get("note") else ""
                 rows.append(f'<li>{esc(result["label"])} · <code>{name}</code> · {status}{note}</li>')
-            version = "current listed paper version" if m["current_version"] else "different paper version"
+            version = "matches the linked paper version" if m["current_version"] else "different paper version"
             sections.append(f'<h3>{tex_text(p["title"])} ({esc(source)}:{esc(p["id"])}v{m["version"]})</h3>'
                             f'<p>{version}</p><ul>{"".join(rows)}</ul>')
     if not sections:
@@ -1039,6 +1039,8 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
         rows.append(("challenge", f'{n} sorry warning{"s" if n != 1 else ""} in a statements-only file (the Palomar challenge named in <span class="mono">comparator.json</span>, or a file called Challenge or Statements), which states theorems with <code>sorry</code> on purpose. They are not counted, because other modules hold the proofs.'))
     if r["status"] in ("builds", "sorry"):
         rows.append(("axioms", axioms_html(r)))
+    if r.get("depends_on_sorry"):
+        rows.append(("sorry dependency", "A theorem in the inspected proof modules depends on <code>sorryAx</code>."))
     if r.get("reports"):
         ref = r.get("commit") or "HEAD"
         kind = lambda a: "blob" if "." in a.rsplit("/", 1)[-1] else "tree"
@@ -1114,7 +1116,15 @@ def hexagon_html(data, results, base, built):
             links.append("Mentions Lean; no linked Lean project found")
         if p.get("arxiv_id"):
             links.append(f'<a href="https://arxiv.org/abs/{esc(p["arxiv_id"])}" target="_blank" rel="noopener">arXiv link supplied by contributor</a>')
-        disclosure = ", ".join(esc(v.replace("-", " ")) for v in (p.get("authorship_mode"), p.get("human_understanding")) if v)
+        disclosure = []
+        if p.get("authorship_mode"):
+            disclosure.append("authorship: " + esc(p["authorship_mode"].replace("-", " ")))
+        if p.get("human_understanding"):
+            disclosure.append("human understanding: " + esc(p["human_understanding"]))
+        for m in p.get("formalizations", []):
+            links.append(f'<a href="{esc(m["url"])}" target="_blank" rel="noopener">{esc(m["platform"])} (contributor link)</a>')
+        abstract = (f'<details><summary class="mono">Abstract</summary><p class="abstract">{tex_text(p["abstract"])}</p></details>'
+                    if p.get("abstract") else "")
         licence = esc(p.get("license") or "licence unavailable")
         if p.get("license_url"):
             licence = f'<a href="{esc(p["license_url"])}" target="_blank" rel="noopener">{licence}</a>'
@@ -1125,9 +1135,9 @@ def hexagon_html(data, results, base, built):
                     f'<p class="mono faint">hexagon:{esc(ident)} · {esc(p["published"][:10])} · {esc(cats)}</p>'
                     f'<h2 class="title"><a href="{esc(p["links"]["abs"])}" target="_blank" rel="noopener">{tex_text(p["title"])}</a></h2>'
                     f'<p class="authors">{esc(", ".join(p.get("authors", [])))}</p>'
-                    f'<p class="mono tags">{licence}' + (f' · declared: {disclosure}' if disclosure else "") + '</p>'
+                    f'<p class="mono tags">{licence}' + (f' · {" · ".join(disclosure)}' if disclosure else "") + '</p>'
                     f'<p class="mono tags"><a href="{esc(p["links"]["pdf"])}" target="_blank" rel="noopener">pdf</a>'
-                    + (" · " + " · ".join(links) if links else "") + '</p></article>')
+                    + (" · " + " · ".join(links) if links else "") + '</p>' + abstract + '</article>')
     fetched = esc((data.get("fetched_at") or "")[:16].replace("T", " "))
     status = f'{len(papers):,} indexed works' + (f' · fetched {fetched} UTC' if fetched else "")
     body = f"""<div class="wrap">
@@ -1135,7 +1145,7 @@ def hexagon_html(data, results, base, built):
 <p class="lede small">Recent submissions and retained Lean-linked works from the <a href="https://hexagonmath.org/" target="_blank" rel="noopener">Hexagon repository</a>. Paperlane checks public linked Lean projects on a clean machine. The contributor declarations and paper licences come from Hexagon.</p>
 <p class="mono faint"><a href="hexagon.json">metadata JSON</a> · <a href="lean/hexagon-papers.json">Lean results JSON</a> · <a href="lean/hexagon-feed.xml">Lean RSS</a></p></header>
 <div class="toolbar" id="hexagon-filters"><div class="row1">
-<label class="search"><span class="sr">Search Hexagon works</span><input type="search" id="hexagon-q" placeholder="Search title, contributor or id"></label>
+<label class="search"><span class="sr">Search Hexagon works</span><input type="search" id="hexagon-q" placeholder="Search title, abstract, contributor or id"></label>
 <label class="mono"><span class="sr">Field</span><select id="hexagon-field"><option value="">All fields</option>{options}</select></label>
 <label class="mono opt"><input type="checkbox" id="hexagon-lean"> Lean projects</label></div>
 <p class="mono results" id="hexagon-stats" aria-live="polite">{status}</p><p id="hexagon-lookup" hidden></p></div>
@@ -1172,7 +1182,7 @@ def lean_index_html(results, papers_of, kept, base, built):
     return page("Lean builds · Paperlane", body, "", built, summary, base, "lean-index", "", "lean.html")
 
 
-LEAN_FIELDS = ("status", "sorries", "theorems", "declarations", "axioms", "axiom_note", "reason", "lean_errors", "detail",
+LEAN_FIELDS = ("status", "sorries", "depends_on_sorry", "theorems", "declarations", "axioms", "axiom_note", "reason", "lean_errors", "detail",
                "commit", "source", "requested_commit", "toolchain", "mathlib", "path", "assumptions", "reports", "lean_files", "lean_lines",
                "build_seconds", "checked_at", "run", "theorem_report")
 
@@ -1202,6 +1212,7 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
                 lic = (licences or {}).get(repo)
                 e["repos"][repo] = {"repo": repo, "url": f"https://github.com/{repo}", "page": f"{base}/lean/{repo}.html",
                                     "badge": f"{base}/lean/{repo}.svg", "label": leancheck.label(r),
+                                    "linked_version": p.get("version"),
                                     "license": ({k: lic.get(k) for k in ("spdx", "name", "url", "checked_at")} if lic else None),
                                     **{k: r.get(k) for k in LEAN_FIELDS},
                                     "record_url": f"{base}/{leancheck.evidence_record(repo, r)[0]}",
@@ -1214,6 +1225,10 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
                                                 for h in (history or {}).get(repo, [])]}
     for e in papers.values():
         e["repos"] = list(e["repos"].values())
+        for r in e["repos"]:
+            for mapping in r["paper_mapping"]:
+                mapping["matches_linked_version"] = mapping["current_version"]
+                mapping["current_version"] = mapping["version"] == e.get("version")
     return {"schema": 1, "generated": built,
             "about": f"Paperlane's Lean build check for every paper that links a Lean project, keyed by {source} id. "
                      "'builds' means the project compiled with no sorry on a clean machine. It does not mean the Lean "

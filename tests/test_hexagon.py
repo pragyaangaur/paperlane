@@ -40,7 +40,9 @@ class HexagonTest(unittest.TestCase):
         self.assertEqual(p["links"]["abs"], "https://hexagonmath.org/abs/2612.00420v1")
         self.assertEqual(p["math_categories"], ["math.CO", "math.NT"])
         self.assertEqual(p["authors"], ["A. Contributor"])
-        self.assertNotIn("abstract", p)
+        self.assertEqual(p["abstract"], "Lean 4 proof.")
+        restricted = work(); restricted["license"] = "All rights reserved"
+        self.assertIsNone(hexagon.normalise(restricted)["abstract"])
 
     def test_merge_keeps_lean_works_and_canonical_repositories(self):
         result = {"repo": "example/theorem", "status": "ok", "lean": True, "lean_paths": ["lean-toolchain"]}
@@ -50,7 +52,9 @@ class HexagonTest(unittest.TestCase):
             same = hexagon.merge(data, [work()], NOW + timedelta(hours=1), {"example/theorem": {}})
             self.assertEqual(same, data)
             self.assertEqual(check.call_count, 1)
-        self.assertEqual(hexagon.merge(data, [], NOW + timedelta(days=30)), data)
+        aged = hexagon.merge(data, [], NOW + timedelta(days=30))
+        self.assertIsNone(aged["papers"][0]["abstract"])
+        self.assertTrue(aged["papers"][0]["signals"]["lean_repo"])
         self.assertEqual(hexagon.days(data)[0]["papers"][0]["signals"]["github"][0]["repo"], "example/theorem")
 
     def test_old_pinned_record_and_namespace(self):

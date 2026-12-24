@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -24,6 +25,10 @@ PAGE_SIZE = 100
 INITIAL_DAYS = 7
 READER_DAYS = 7
 MAX_PAGES = 200
+GITHUB_CONCURRENCY = 6
+ABSTRACT_LICENSES = {"CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+                     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+                     "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/"}
 
 
 def timestamp(value):
@@ -74,6 +79,8 @@ def read_works(since, get=get_json, pause=time.sleep):
             result.append(work)
         if reached_cutoff or not page.get("has_more"):
             return result
+        if len(seen) % 10 == 9:
+            print(f"Hexagon: read {len(result)} works so far", flush=True)
         cursor = page.get("next_cursor")
         if not isinstance(cursor, str) or not cursor or cursor in seen:
             raise ValueError("Hexagon pagination did not advance")
@@ -109,7 +116,7 @@ def normalise(work):
     license_details = work.get("licenseDetails") or {}
     license_url = text(license_details.get("url")) if isinstance(license_details, dict) else ""
     if not license_url.startswith("https://creativecommons.org/"):
-        license_url = None
+        license_url = ABSTRACT_LICENSES.get(license_name)
     arxiv_id = text(work.get("arxivId")).removeprefix("arXiv:").removeprefix("arxiv:")
     formalizations = []
     for link in work.get("formalizations") or []:
@@ -121,6 +128,7 @@ def normalise(work):
             "primary_category": categories_list[0] if categories_list else "", "categories": categories_list,
             "math_categories": categories.math_categories(categories_list),
             "license": license_name or None, "license_url": license_url,
+            "abstract": text(work.get("abstract")) if license_name in ABSTRACT_LICENSES else None,
             "authorship_mode": text(work.get("authorshipMode")) or None,
             "human_understanding": text(work.get("humanUnderstanding")) or None,
             "arxiv_id": arxiv_id if ARXIV_RE.fullmatch(arxiv_id) else None,
@@ -150,7 +158,7 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
     for p in papers.values():
         for g in p.get("signals", {}).get("github", []):
             canonical.setdefault(g["repo"].lower(), g["repo"])
-    cache = {}
+    pending, staged = set(), {}
     for work in raw:
         if work.get("status") != "published":
             continue
@@ -160,30 +168,48 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
             paper["pinned"] = True
         if old_paper and old_paper["version"] > paper["version"]:
             continue
-        # Scan source metadata for links; store only the bibliographic metadata and links.
-        # The versioned abstract and full text remain available at Hexagon.
+        if paper["id"] in staged and staged[paper["id"]][0]["version"] > paper["version"]:
+            continue
+        # Use the original metadata to discover code links, even when its abstract
+        # is not available under a redistribution licence.
         candidate = {**paper, "abstract": text(work.get("abstract")), "comments": text(work.get("comments"))}
-        found = signals.compute(candidate, cache, check_github=False, extra={})
-        repos = list(dict.fromkeys(signals.github_repo(u) for u in found["code_links"] if signals.github_repo(u)))
+        found = signals.compute(candidate, {}, check_github=False, extra={})
+        repos = list(dict.fromkeys(repo for u in found["code_links"] if (repo := signals.github_repo(u))
+                                   and leancheck.REPO_RE.fullmatch(repo)))
         old_checks = {g["repo"].lower(): g for g in (old_paper or {}).get("signals", {}).get("github", [])}
-        checks = []
+        checks = {}
         for repo in repos:
             key = repo.lower()
             actual = canonical.setdefault(key, repo)
             prior = old_checks.get(key)
             if prior and prior.get("status") == "ok" and prior.get("lean") is not None and old_paper["version"] == paper["version"]:
-                checks.append({**prior, "repo": actual})
+                checks[actual] = {**prior, "repo": actual}
             elif check_github:
-                checks.append(signals.lean_check(actual, cache, token))
-        found.update(github=checks, lean_repo=any(g.get("lean") for g in checks))
-        paper["signals"] = found
+                checks[actual] = None
+                pending.add(actual)
         # Preserve detail-only formalization links when a list response omits that field.
         if old_paper and "formalizations" not in work:
             paper["formalizations"] = old_paper.get("formalizations", [])
-        papers[paper["id"]] = paper
+        staged[paper["id"]] = (paper, found, checks)
+    observed = {}
+    if pending:
+        print(f"Hexagon: checking {len(pending)} public GitHub repository trees", flush=True)
+        def check(repo):
+            return signals.lean_check(repo, {}, token)
+        with ThreadPoolExecutor(max_workers=GITHUB_CONCURRENCY) as workers:
+            for repo, result in zip(sorted(pending), workers.map(check, sorted(pending))):
+                observed[repo] = result
+                if len(observed) % 25 == 0:
+                    print(f"Hexagon: checked {len(observed)}/{len(pending)} repositories", flush=True)
+    for pid, (paper, found, checks) in staged.items():
+        checked = [prior or observed[repo] for repo, prior in checks.items()]
+        found.update(github=checked, lean_repo=any(g.get("lean") for g in checked))
+        paper["signals"] = found
+        papers[pid] = paper
     cutoff = (when - timedelta(days=READER_DAYS)).date().isoformat()
     kept = [p for p in papers.values() if p["published"][:10] >= cutoff or p.get("signals", {}).get("lean_repo") or p.get("pinned")
             or any(repo.get("status") == "error" for repo in p.get("signals", {}).get("github", []))]
+    kept = [{**p, "abstract": None} if p["published"][:10] < cutoff and not p.get("pinned") else p for p in kept]
     kept.sort(key=lambda p: (p["published"], p["id"]), reverse=True)
     if kept == old.get("papers", []):
         return old
@@ -192,11 +218,14 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
 
 def fetch(path=STORE, initial_days=None, ids=(), check_github=True, token=None, results=None, when=None):
     when = when or leancheck.now()
+    if initial_days is not None and initial_days < 1:
+        raise ValueError("--days must be positive")
     old = load(path)
     previous = timestamp(old.get("fetched_at"))
     since = (when - timedelta(days=initial_days)) if initial_days is not None else (
         min(when, previous) - timedelta(days=2) if previous else when - timedelta(days=INITIAL_DAYS))
     raw = [read_work(pid) for pid in ids] if ids else read_works(since)
+    print(f"Hexagon: read {len(raw)} published metadata records", flush=True)
     new = merge(old, raw, when, results, check_github, token, pin=bool(ids))
     if new == old:
         return False
