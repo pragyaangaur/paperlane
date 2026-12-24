@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch, Mock
 
 from paperlane import arxiv, badge, leancheck, licenses, render, signals
 from paperlane.categories import math_categories
@@ -315,6 +316,59 @@ class LeanCheckTest(unittest.TestCase):
                                                     lambda status, detail: (status, detail))
             self.assertEqual(status, "error")
             self.assertIn("no Lean source files", detail)
+
+    def test_non_default_declared_library_is_built_after_a_noop(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "lean-toolchain").write_text("leanprover/lean4:v4.35.0")
+            (root / "lakefile.toml").write_text('name = "proof"\n[[lean_lib]]\nname = "Proof"\n')
+            (root / "Proof.lean").write_text("theorem t : True := trivial\n")
+            lib = root / ".lake/build/lib/lean"
+            lib.mkdir(parents=True)
+            (lib / "Old.olean").write_bytes(b"preexisting")
+            calls = []
+            def build(command, **kwargs):
+                calls.append(command)
+                if command == ["lake", "build", "Proof"]:
+                    self.assertFalse((lib / "Old.olean").exists())
+                    lib.mkdir(parents=True)
+                    (lib / "Proof.olean").write_bytes(b"compiled")
+                return 0
+            result = {"repo": "x/y", "commit": "a" * 40}
+            with patch.object(leancheck, "sh_retry", return_value=0), patch.object(leancheck, "sh", side_effect=build), patch.object(leancheck, "check_axioms", return_value=(1, [], "")):
+                status, _ = leancheck.build_project(root, "", result, root / "build.log", 1, lambda status, detail="": (status, detail))
+            self.assertEqual(calls, [["lake", "build"], ["lake", "build", "Proof"]])
+            self.assertEqual(result["build_targets"], ["Proof"])
+            self.assertEqual(status, "builds")
+
+    def test_custom_partial_recipe_replays_outputs_and_cannot_get_full_badge(self):
+        repo, commit = "weishuyue/Goldbach-H1-Lean", "fdeb6ca657cee04b7afbb1312c1e853122c91630"
+        recipe = leancheck.custom_build_recipe(repo, commit, "lean")
+        self.assertIsNone(leancheck.custom_build_recipe(repo, "a" * 40, "lean"))
+        self.assertIsNone(leancheck.custom_build_recipe(repo, commit, ""))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            log = root / "build.log"
+            log.touch()
+            calls = []
+            def run(command, **kwargs):
+                calls.append(command)
+                if command == recipe["commands"][-1]:
+                    for module in recipe["modules"]:
+                        path = root / ".h1/abc/objects" / (module.replace(".", "/") + ".olean")
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                        path.write_bytes(b"compiled")
+                return 0
+            result = {"repo": repo, "commit": commit, "path": "lean", "paper_mappings": []}
+            with patch.object(leancheck, "sh", side_effect=run), patch.object(leancheck.subprocess, "run", return_value=Mock(returncode=0, stdout="/dependency/lib")), patch.object(leancheck, "check_axioms", return_value=(1, [], "")):
+                status, _ = leancheck.custom_verification(root, result, recipe, log, 1, lambda status, detail="": (status, detail))
+            self.assertEqual(status, "error")
+            self.assertEqual(result["custom_build"]["outcome"], "passed")
+            self.assertEqual(result["custom_build"]["verified_modules"], recipe["modules"])
+            self.assertEqual([cmd[-1] for cmd in calls if "leanchecker" in cmd], recipe["modules"])
+            cleaned = leancheck.clean({**result, "status": "builds"})
+            self.assertEqual(cleaned["status"], "error")
+            self.assertEqual(badge.value(cleaned), "partial check")
 
     def test_head_check_rotation(self):
         when = leancheck.datetime(2026, 12, 24, tzinfo=leancheck.timezone.utc)

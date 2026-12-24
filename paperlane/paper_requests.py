@@ -321,7 +321,8 @@ def one_off(request, repo_folder, archive_folder, output):
                                  "status": record["status"], "label": leancheck.label(record),
                                  "detail": record.get("detail"), "checked_at": record.get("checked_at"),
                                  "commit": record.get("commit"), "toolchain": record.get("toolchain"),
-                                 "sorries": record.get("sorries"), "theorems": record.get("theorems")})
+                                 "sorries": record.get("sorries"), "theorems": record.get("theorems"),
+                                 "custom_build": record.get("custom_build"), "build_targets": record.get("build_targets")})
         for job in result["archives"]:
             record = archives[job["id"]][-1]
             observations.append({"name": f"{artifacts.source_name(job['id'])} source files", "code_url": record.get("source_url"),
@@ -332,7 +333,7 @@ def one_off(request, repo_folder, archive_folder, output):
         response = {"id": result["id"], "paper_ref": result["paper_ref"], "title": paper.get("title"),
                     "paper_url": paper.get("links", {}).get("abs") or paper_url(result["paper_ref"]),
                     "state": result["state"], "message": result.get("message"), "warnings": result.get("warnings", []),
-                    "finished_at": result["finished_at"], "observations": observations}
+                    "finished_at": result["finished_at"], "run": result.get("run"), "observations": observations}
         Path(output).write_text(json.dumps(response, ensure_ascii=False, indent=1) + "\n")
     return response
 
