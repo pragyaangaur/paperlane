@@ -927,6 +927,25 @@ def licence_html(lic):
     return text + ' <span class="mono faint">(the authors\' licence, on the default branch)</span>'
 
 
+def theorem_report_html(r):
+    report = r.get("theorem_report")
+    if report is None:
+        return '<h2>Theorem details</h2><p>The individual theorem statements and dependencies have not been collected yet.</p>'
+    rows = []
+    for theorem in report["rows"]:
+        axioms = theorem["axioms"]
+        deps = ", ".join(esc(a) for a in axioms) or "none"
+        if theorem.get("axioms_truncated"):
+            deps += " (list truncated)"
+        statement = esc(theorem["statement"]) + (" …" if theorem.get("statement_truncated") else "")
+        rows.append(f'<details><summary class="mono">{esc(theorem["name"])}</summary>'
+                    f'<pre class="mono">{statement}</pre><p>Axiom dependencies: {deps}</p></details>')
+    return (f'<h2>Theorem details</h2><p>Showing {len(rows)} of {report["total"]} source-authored theorems '
+            'in alphabetical order. These Lean statements and their individual axiom dependencies were read '
+            'from the compiled environment, including any dependency on <code>sorryAx</code>.</p>'
+            + "".join(rows))
+
+
 def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     repo = r["repo"]
     prefix = "../../"
@@ -986,6 +1005,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
   <dl class="facts">{facts}</dl>
   {note}
   {assumed}
+  {theorem_report_html(r)}
   {history_html(hist)}
   <h2>Papers that link it</h2>
   <ul class="lean-papers">{''.join(items) or '<li>None in the stored issues.</li>'}</ul>
@@ -1031,7 +1051,7 @@ def lean_index_html(results, papers_of, kept, base, built):
 
 LEAN_FIELDS = ("status", "sorries", "theorems", "declarations", "axioms", "axiom_note", "reason", "lean_errors", "detail",
                "commit", "source", "toolchain", "mathlib", "path", "assumptions", "reports", "lean_files", "lean_lines",
-               "build_seconds", "checked_at", "run")
+               "build_seconds", "checked_at", "run", "theorem_report")
 
 
 def lean_by_arxiv(results, days, base, built, licences=None, history=None):

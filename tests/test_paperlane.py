@@ -189,6 +189,20 @@ class LeanCheckTest(unittest.TestCase):
         self.assertNotIn("<", r["axiom_note"])
         self.assertIsNone(leancheck.clean(build_result("builds"))["axioms"])
 
+    def test_theorem_report(self):
+        text = ('PAPERLANE_THEOREM_TOTAL 2\n'
+                'PAPERLANE_THEOREM_ROW {"name":"Demo.a","statement":"True","axioms":[]}\n'
+                'PAPERLANE_THEOREM_ROW {"name":"Demo.b","statement":"False","axioms":["sorryAx","custom"]}\n'
+                'PAPERLANE_THEOREM_DONE\n')
+        report = leancheck.parse_theorem_report(text)
+        self.assertTrue(report["complete"])
+        self.assertEqual(report["rows"][1]["axioms"], ["custom", "sorryAx"])
+        self.assertFalse(leancheck.parse_theorem_report(text.split("PAPERLANE_THEOREM_DONE")[0])["complete"])
+        result = leancheck.clean(dict(build_result("builds"), theorem_report=report))
+        self.assertEqual(result["theorem_report"], report)
+        self.assertIn("sorryAx", render.theorem_report_html(result))
+        self.assertIsNone(leancheck.parse_theorem_report("no report"))
+
     def test_mathlib_rev(self):
         with tempfile.TemporaryDirectory() as tmp:
             m = Path(tmp) / "lake-manifest.json"

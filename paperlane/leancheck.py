@@ -117,6 +117,9 @@ STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 IGNORED_AXIOMS = STANDARD_AXIOMS | {"sorryAx"}
 AXIOM_MINUTES = 20
 MAX_AXIOMS = 50
+MAX_THEOREM_ROWS = 50
+MAX_STATEMENT = 4000
+MAX_THEOREM_AXIOMS = 100
 MAX_MODULES = 3000
 MODULE_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_']*(\.[A-Za-z_][A-Za-z0-9_']*)*$")
 AXIOM_NAME_RE = re.compile(r"^[A-Za-z_][\w.'-]{0,200}$")
@@ -153,6 +156,7 @@ open Lean Elab Command in
   let mine : NameSet := ([{mods}] : List Name).foldl (fun s n => s.insert n) {{}}
   let names := env.header.moduleNames
   let mut stack : Array Name := #[]
+  let mut authored : Array Name := #[]
   let mut thms := 0
   let mut dThm := 0
   let mut dDef := 0
@@ -169,7 +173,9 @@ open Lean Elab Command in
           -- Only names with their own place in a source file count, which leaves out what Lean generates.
           if !n.isInternal && !isAuxRecursor env n && !isNoConfusion env n && (declRangeExt.find? env n).isSome then
             match ci with
-            | .thmInfo _ => dThm := dThm + 1
+            | .thmInfo _ =>
+              dThm := dThm + 1
+              authored := authored.push n
             | .defnInfo _ => dDef := dDef + 1
             | .opaqueInfo _ => dDef := dDef + 1
             | .inductInfo _ => dType := dType + 1
@@ -200,6 +206,17 @@ open Lean Elab Command in
   IO.println s!"PAPERLANE_DECLS {{dThm}} {{dDef}} {{dType}} {{dAx}}"
   for a in axs.toList do
     IO.println s!"PAPERLANE_AXIOM {{a}}"
+  -- The project-wide summary is complete above. Report each selected theorem separately.
+  let ordered := authored.qsort (fun a b => a.toString < b.toString)
+  IO.println s!"PAPERLANE_THEOREM_TOTAL {{ordered.size}}"
+  for n in ordered.extract 0 {MAX_THEOREM_ROWS} do
+    let some ci := env.find? n | continue
+    let dependencies ← collectAxioms n
+    let fmt ← liftTermElabM do Meta.ppExpr ci.type
+    let row := Json.mkObj [("name", toJson n.toString), ("statement", toJson fmt.pretty),
+      ("axioms", toJson (dependencies.map Name.toString))]
+    IO.println s!"PAPERLANE_THEOREM_ROW {{row.compress}}"
+  IO.println "PAPERLANE_THEOREM_DONE"
 """
 
 
@@ -283,11 +300,62 @@ def check_axioms(proj, log):
     with open(log, "a") as f:
         f.write(text)
     thms, axs = parse_axioms(text)
-    if code is None:
+    if code is None and thms is None:
         return None, None, f"the axiom check ran for more than {AXIOM_MINUTES} minutes"
     if thms is None:
         return None, None, "the axiom check could not run"
     return thms, axs, ""
+
+
+def clean_theorem_report(report):
+    """Bound theorem evidence from an untrusted runner; null means it was not collected."""
+    if not isinstance(report, dict) or not isinstance(report.get("rows"), list):
+        return None
+    total = bounded(report.get("total"), 10**7)
+    if total is None:
+        return None
+    rows, seen = [], set()
+    for row in report["rows"][:MAX_THEOREM_ROWS]:
+        if not isinstance(row, dict):
+            continue
+        name, statement, axioms = (row.get(k) for k in ("name", "statement", "axioms"))
+        if not isinstance(name, str) or not name or len(name) > 300 or name in seen:
+            continue
+        if not isinstance(statement, str) or not statement or not isinstance(axioms, list):
+            continue
+        if not all(isinstance(a, str) and a and len(a) <= 300 for a in axioms):
+            continue
+        seen.add(name)
+        axioms = sorted(set(axioms))
+        rows.append({"name": name, "statement": statement[:MAX_STATEMENT],
+                     "statement_truncated": len(statement) > MAX_STATEMENT or row.get("statement_truncated") is True,
+                     "axioms": axioms[:MAX_THEOREM_AXIOMS],
+                     "axioms_truncated": len(axioms) > MAX_THEOREM_AXIOMS or row.get("axioms_truncated") is True})
+    if total < len(rows):
+        return None
+    return {"total": total, "selection": "alphabetical", "rows": rows,
+            "complete": report.get("complete") is True and len(rows) == total}
+
+
+def parse_theorem_report(text):
+    """Read the structured output, retaining partial results if the check times out."""
+    m = re.search(r"^PAPERLANE_THEOREM_TOTAL (\d+)$", text, re.M)
+    if not m:
+        return None
+    rows = []
+    for line in text.splitlines():
+        if line.startswith("PAPERLANE_THEOREM_ROW "):
+            try:
+                rows.append(json.loads(line.removeprefix("PAPERLANE_THEOREM_ROW ")))
+            except ValueError:
+                continue
+    return clean_theorem_report({"total": int(m.group(1)), "rows": rows,
+                                 "complete": "PAPERLANE_THEOREM_DONE" in text})
+
+
+def theorem_report_from(log):
+    path = Path(log).parent / "axioms.log"
+    return parse_theorem_report(path.read_text(errors="replace")) if path.is_file() else None
 
 
 def declarations_from(log):
@@ -529,6 +597,7 @@ def run(repo, path, out, build_minutes=60, url=None):
         return finish("fails", f"lake build exited with code {code}")
     result["theorems"], result["axioms"], result["axiom_note"] = check_axioms(proj, log)
     result["declarations"] = declarations_from(log)
+    result["theorem_report"] = theorem_report_from(log)
     return finish("sorry" if result["sorries"] else "builds")
 
 
@@ -557,6 +626,7 @@ def clean(r):
         "axioms": sorted({a for a in r["axioms"] if isinstance(a, str) and AXIOM_NAME_RE.match(a) and a not in IGNORED_AXIOMS})[:MAX_AXIOMS] if isinstance(r.get("axioms"), list) else None,
         "axiom_note": re.sub(r"[^\w .,:'()-]", "", str(r.get("axiom_note") or ""))[:200],
         "declarations": clean_declarations(r.get("declarations")),
+        "theorem_report": clean_theorem_report(r.get("theorem_report")),
         "lean_files": bounded(r.get("lean_files"), 10**6),
         "lean_lines": bounded(r.get("lean_lines"), 10**8),
         "build_seconds": bounded(r.get("build_seconds"), 100000),
