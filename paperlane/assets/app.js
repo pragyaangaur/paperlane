@@ -346,7 +346,6 @@
       } else if (!isCurrent && !requested) {
         html += '<p>We do not have a check result for this paper yet.</p>';
       }
-      if ((!requested && !isCurrent) || terminal) html += '<a class="btn ghost" href="' + esc(requestURL(ref)) + '" data-new-request>' + (known || terminal ? "Run another check" : "Start check on GitHub") + ' ↗</a>';
       pane.innerHTML = html;
       externalize(pane);
       $$(".request-copy", pane).forEach(function (button) {
@@ -355,13 +354,6 @@
           var report = new URL(button.dataset.report, location.href).href;
           copy("[![Paperlane Lean](" + image + ")](" + report + ")", button);
         });
-      });
-      var again = $("[data-new-request]", pane);
-      if (again) again.addEventListener("click", function () {
-        requested = new Date().toISOString(); recordId = null;
-        history.replaceState(null, "", location.pathname + "?" + new URLSearchParams({paper: ref.key, requested: requested}).toString());
-        if (!timer) timer = setInterval(update, 20000);
-        setTimeout(update, 800);
       });
       renderMath(pane);
       if (terminal && timer) { clearInterval(timer); timer = null; }
