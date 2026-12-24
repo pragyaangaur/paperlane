@@ -194,7 +194,11 @@ def compact_announcement(day):
     ids = day.get("announcement_ids")
     if ids is None:
         ids = [p["id"] for p in day["papers"]]
-    return {**day, "announcement_ids": ids, "papers": [p for p in day["papers"] if relevant_candidate(p)]}
+    refs = day.get("announcement_refs")
+    if refs is None and len(ids) == len(day["papers"]):
+        refs = [f'{p["id"]}v{p.get("version", 1)}' for p in day["papers"]]
+    return {**day, "announcement_ids": ids, **({"announcement_refs": refs} if refs is not None else {}),
+            "papers": [p for p in day["papers"] if relevant_candidate(p)]}
 
 def add_signals(day, check_github=True):
     token = os.environ.get("GITHUB_TOKEN")

@@ -57,9 +57,9 @@ def arxiv_paper(entry):
     return {**arxiv._paper(entry, {}, "replace" if entry.get("version", 1) > 1 else "new"), "source": "arxiv"}
 
 
-def arxiv_search(start, end, offset=0, get=None):
+def arxiv_search(start, end, offset=0, get=None, query=ARXIV_QUERY):
     """Search all arXiv subject areas within a bounded submission window."""
-    params = {"search_query": f'{ARXIV_QUERY} AND submittedDate:[{start:%Y%m%d%H%M} TO {end:%Y%m%d%H%M}]',
+    params = {"search_query": f'{query} AND submittedDate:[{start:%Y%m%d%H%M} TO {end:%Y%m%d%H%M}]',
               "start": offset, "max_results": 100, "sortBy": "submittedDate", "sortOrder": "descending"}
     request = get or (lambda url: arxiv.http_get(url, tries=2))
     total, rows = arxiv.parse_api(request(arxiv.API_URL + "?" + urllib.parse.urlencode(params)))
@@ -143,9 +143,9 @@ def pdf_text(body):
 def read_manuscript(p, read=read_bytes):
     source, pid, version = p.get("source", "arxiv"), p["id"], p.get("version", 1)
     valid = arxiv.ID_RE.fullmatch(pid) if source == "arxiv" else hexagon.ID_RE.fullmatch(pid)
-    if not valid or not isinstance(version, int) or version < 1:
+    if not valid or (version is not None and (not isinstance(version, int) or version < 1)):
         return "", None
-    ident = f"{pid}v{version}"
+    ident = f"{pid}v{version}" if version else pid
     domain = "arxiv.org" if source == "arxiv" else "hexagonmath.org"
     try:
         url = f"https://{domain}/src/{ident}"
@@ -379,7 +379,7 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
         if signals.LEAN_RE.search(manuscript):
             sig["mentions_lean"] = True
         observe({repo: ("paper source or PDF", link) for repo, link in source_links(manuscript).items()})
-    if (search_unmentioned or sig.get("mentions_lean")) and not any(g.get("lean") for g in checks.values()):
+    if search_unmentioned or (sig.get("mentions_lean") and not any(g.get("lean") for g in checks.values())):
         observe({repo: ("GitHub README matches paper", f"https://github.com/{repo}") for repo in search(p, token)})
     sig.update(github=list(checks.values()), lean_repo=any(g.get("lean") for g in checks.values()))
     p["signals"] = sig
@@ -434,6 +434,127 @@ def scan_hexagon_details(store, when, limit=160, read=hexagon.read_work):
                 break
             time.sleep(.5)
     print(f"Hexagon detail sweep: {processed} works inspected, {len(queue) - len(checked)} initial details remaining; {failures} retryable errors", flush=True)
+
+def source_inventory(stored_days, hex_ids, historical=None):
+    inventory = {f"hexagon:{ident}": date for ident, date in hex_ids.items()}
+    inventory.update({f"arxiv:{ident}": date for ident, date in (historical or {}).items()})
+    for day in sorted(stored_days, key=lambda day: day["date"]):
+        refs = day.get("announcement_refs", day.get("announcement_ids", []))
+        for ident in refs:
+            if arxiv.ID_RE.fullmatch(ident):
+                inventory[f"arxiv:{ident}"] = day["date"]
+    return inventory
+
+
+def scan_arxiv_math_history(store, stored_days, when, search=arxiv_search):
+    """Advance a compact inventory of older mathematics papers, one page at a time."""
+    first = min((day["date"] for day in stored_days), default=when.date().isoformat())
+    state = store.setdefault("arxiv_math_scan", {"end": first + "T00:00:00Z", "offset": 0})
+    end = hexagon.timestamp(state["end"])
+    earliest = datetime(1991, 1, 1, tzinfo=timezone.utc)
+    if end <= earliest:
+        return
+    start = max(earliest, end - timedelta(days=30))
+    rows, more = search(start, end, state["offset"], query="cat:math.*")
+    inventory = store.setdefault("arxiv_math_queue", {})
+    for p in rows:
+        inventory[f'{p["id"]}v{p.get("version", 1)}'] = (p.get("published") or leancheck.iso(start))[:10]
+        add_candidate(store, p)
+    if more:
+        state["offset"] += len(rows)
+    else:
+        state.update(end=leancheck.iso(start - timedelta(minutes=1)), offset=0)
+
+
+def fetch_version(source, ident):
+    if source == "hexagon":
+        raw = hexagon.read_work(ident)
+        if raw.get("status") != "published":
+            raise ValueError("This work is not publicly available.")
+        paper = hexagon.normalise(raw)
+        candidate = {**paper, "abstract": hexagon.text(raw.get("abstract")), "comments": hexagon.text(raw.get("comments"))}
+        paper["signals"] = signals.compute(candidate, {}, check_github=False)
+        if "v" in ident and f'{paper["id"]}v{paper["version"]}' != ident:
+            raise ValueError("The requested version is unavailable.")
+        return paper
+    params = urllib.parse.urlencode({"id_list": ident, "max_results": 1})
+    _, rows = arxiv.parse_api(arxiv.http_get(arxiv.API_URL + "?" + params, tries=2))
+    match = arxiv.ID_RE.fullmatch(ident)
+    if not rows or rows[0]["id"] != match.group(1) or (match.group(2) and rows[0]["version"] != int(match.group(2))):
+        raise ValueError("The requested paper or version is unavailable.")
+    paper = arxiv_paper(rows[0])
+    paper["signals"] = signals.compute(paper, {}, check_github=False)
+    return paper
+
+
+def source_sweep(store, stored_days, when, cache, canonical, token=None, limit=60,
+                 read=read_manuscript, fetch=fetch_version, checkpoint=lambda: None):
+    """Scan the actual manuscripts even when the announcement had no Lean signal.
+
+    Keep only coverage dates for silent papers. The reverse GitHub scan separately
+    discovers repositories whose papers never link them. Old announcement data
+    may only have an unversioned identifier; new issues retain the exact version.
+    """
+    inventory = source_inventory(stored_days, store.get("hexagon_detail_queue", {}), store.get("arxiv_math_queue"))
+    coverage = store.setdefault("source_coverage", {})
+    cutoff = leancheck.iso(when - timedelta(hours=24))
+    stamp = leancheck.iso(when)
+    for source, budget in (("arxiv", limit * 2 // 3), ("hexagon", limit - limit * 2 // 3)):
+        deadline = time.monotonic() + (6 if source == "arxiv" else 4) * 60
+        pending = [(ref, date) for ref, date in inventory.items() if ref.startswith(source + ":")
+                   and not coverage.get(ref, {}).get("checked")
+                   and coverage.get(ref, {}).get("attempted", "") <= cutoff
+                   and not store.get("papers", {}).get(ref, {}).get("source_scanned")]
+        pending.sort(key=lambda row: (row[1], row[0]), reverse=True)
+        recent = min(budget * 3 // 4, len(pending))
+        chosen = pending[:recent] + list(reversed(pending[recent:]))[:budget - recent]
+        failures = processed = 0
+        for count, (ref, date) in enumerate(chosen, 1):
+            if time.monotonic() >= deadline:
+                break
+            match = arxiv.ID_RE.fullmatch(ref.split(":", 1)[1]) if source == "arxiv" else re.fullmatch(r"(\d{4}\.\d{5})(?:v([1-9]\d*))?", ref.split(":", 1)[1])
+            if not match:
+                continue
+            paper = {"id": match.group(1), "version": int(match.group(2)) if match.group(2) else None, "source": source}
+            coverage[ref] = {"attempted": stamp}
+            try:
+                manuscript, artifact = read(paper)
+                if not manuscript.strip() and not artifact:
+                    failures += 1
+                else:
+                    if artifact or signals.LEAN_RE.search(manuscript) or source_links(manuscript):
+                        previous = store.get("papers", {}).get(ref)
+                        paper = previous["paper"] if previous else fetch(source, ref.split(":", 1)[1])
+                        entry = {**(previous or {}), "paper": paper, "listed": date, "source_scanned": False}
+                        if source == "hexagon" and not previous:
+                            entry["detail_checked_at"] = stamp
+                        # An unversioned legacy scan only identifies candidates. Re-read
+                        # the now-resolved version before recording artifact evidence.
+                        if match.group(2):
+                            discovery_text = lambda _paper: (manuscript, artifact)
+                        else:
+                            discovery_text = read
+                        discover_one(entry, cache, canonical, token, text=discovery_text)
+                        if not entry.get("source_scanned"):
+                            raise ValueError("versioned manuscript unavailable")
+                        add_candidate(store, entry["paper"], date)
+                        saved = store.get("papers", {}).get(key(entry["paper"]))
+                        if saved:
+                            saved.update(source_scanned=True, attempted_at=stamp)
+                    coverage[ref]["checked"] = stamp
+                    processed += 1
+                    failures = 0
+            except (OSError, ValueError, KeyError) as exc:
+                print(f"  source sweep will retry {ref}: {exc}", flush=True)
+                failures += 1
+            if count % 5 == 0:
+                checkpoint()
+            if failures >= 3:
+                break
+            time.sleep(arxiv.API_PAUSE if source == "arxiv" else .5)
+        checkpoint()
+        print(f"{source} manuscript sweep: {processed} inspected of {len(pending)} pending", flush=True)
+
 
 def link_crosslisted(store):
     """Follow an explicit Hexagon-to-arXiv identifier without equating paper versions."""
@@ -496,10 +617,10 @@ def save(store, path):
     temporary.write_text(json.dumps(store, ensure_ascii=False, indent=1) + "\n")
     temporary.replace(path)
 
-def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id=(), hexagon_id=(), scan=True):
+def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id=(), hexagon_id=(), scan=True, source_limit=0):
     """Persist resumable metadata scans and rotate through candidates within a run budget."""
-    if not 0 <= limit <= 100:
-        raise ValueError("Discovery limit must be between 0 and 100")
+    if not 0 <= limit <= 100 or not 0 <= source_limit <= 100:
+        raise ValueError("Discovery limits must be between 0 and 100")
     store, when = load(path), leancheck.now()
     store.setdefault("hexagon_detail_queue", {}).update(hex_data.get("work_ids", {}))
     for day in stored_days + hexagon.days(hex_data):
@@ -523,6 +644,10 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
         targeted.add(key(p))
         store["papers"][key(p)]["detail_checked_at"] = leancheck.iso(when)
     save(store, path)
+    canonical = {repo.lower(): repo for repo in results}
+    cache = {}
+    if scan and not targeted and source_limit:
+        source_sweep(store, stored_days, when, cache, canonical, token, source_limit, checkpoint=lambda: save(store, path))
     if scan and not targeted:
         # Recent discoveries across all arXiv subjects, plus a resumable historical sweep.
         try:
@@ -554,6 +679,13 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
         except (OSError, ValueError, KeyError) as exc:
             print(f"arXiv discovery scan will retry: {exc}")
         save(store, path)
+        if source_limit:
+            try:
+                scan_arxiv_math_history(store, stored_days, when)
+                time.sleep(arxiv.API_PAUSE)
+            except (OSError, ValueError, KeyError) as exc:
+                print(f"Historical mathematics inventory will retry: {exc}")
+            save(store, path)
         # Walk Hexagon's historical pages without relying on the rolling recent feed.
         state = store.setdefault("hexagon_scan", {"cursor": None, "complete": False})
         if not state["complete"]:
@@ -581,9 +713,6 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
             except (OSError, ValueError, KeyError) as exc:
                 print(f"Hexagon discovery scan will retry: {exc}")
         save(store, path)
-    # Case-insensitive de-duplication against the existing build records.
-    canonical = {repo.lower(): repo for repo in results}
-    cache = {}
     if scan and not targeted:
         scan_hexagon_details(store, when)
         save(store, path)

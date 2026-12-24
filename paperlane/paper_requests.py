@@ -168,24 +168,7 @@ def cached_paper(ref):
 
 def fetch_paper(ref):
     source, ident = parse_ref(ref)
-    if source == "hexagon":
-        raw = hexagon.read_work(ident)
-        if raw.get("status") != "published":
-            raise ValueError("This work is not publicly available.")
-        paper = hexagon.normalise(raw)
-        candidate = {**paper, "abstract": hexagon.text(raw.get("abstract")), "comments": hexagon.text(raw.get("comments"))}
-        paper["signals"] = signals.compute(candidate, {}, check_github=False)
-        if "v" in ident and f'{paper["id"]}v{paper["version"]}' != ident:
-            raise ValueError("The requested version is unavailable.")
-        return paper
-    params = urllib.parse.urlencode({"id_list": ident, "max_results": 1})
-    _, rows = arxiv.parse_api(arxiv.http_get(arxiv.API_URL + "?" + params, tries=2))
-    match = arxiv.ID_RE.fullmatch(ident)
-    if not rows or rows[0]["id"] != match.group(1) or (match.group(2) and rows[0]["version"] != int(match.group(2))):
-        raise ValueError("The requested paper or version is unavailable.")
-    paper = discovery.arxiv_paper(rows[0])
-    paper["signals"] = signals.compute(paper, {}, check_github=False)
-    return paper
+    return discovery.fetch_version(source, ident)
 
 
 def prepare(request, token=None, fetch=fetch_paper, inspect=discovery.discover_one):

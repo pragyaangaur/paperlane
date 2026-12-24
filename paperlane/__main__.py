@@ -84,7 +84,7 @@ def cmd_hexagon_fetch(args):
 
 def cmd_discover(args):
     discovery.refresh(args.discovery, load_days(args.data), hexagon.load(args.hexagon), leancheck.load(args.lean),
-                      token=os.environ.get("GITHUB_TOKEN"), limit=args.limit, arxiv_id=args.arxiv_id, hexagon_id=args.hexagon_id, scan=not args.no_scan)
+                      token=os.environ.get("GITHUB_TOKEN"), limit=args.limit, arxiv_id=args.arxiv_id, hexagon_id=args.hexagon_id, scan=not args.no_scan, source_limit=args.source_limit)
 
 
 def cmd_artifact_plan(args):
@@ -271,6 +271,7 @@ def main():
     ds.add_argument("--hexagon", default=str(hexagon.STORE))
     ds.add_argument("--lean", default="data/lean.json")
     ds.add_argument("--limit", type=int, default=20)
+    ds.add_argument("--source-limit", type=int, default=0, help="manuscripts to scan for previously unmentioned Lean code")
     ds.add_argument("--arxiv-id", action="append", default=[])
     ds.add_argument("--hexagon-id", action="append", default=[])
     ds.add_argument("--no-scan", action="store_true", help="skip historical and recent metadata searches")

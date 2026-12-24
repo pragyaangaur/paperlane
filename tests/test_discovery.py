@@ -18,7 +18,45 @@ class DiscoveryTest(unittest.TestCase):
         compact = signals.compact_announcement(day)
         self.assertEqual(compact["announcement_ids"], [p["id"] for p in day["papers"]])
         self.assertEqual(len(compact["papers"]), 1)
+        self.assertEqual(compact["announcement_refs"], [f'{p["id"]}v{p["version"]}' for p in day["papers"]])
         self.assertEqual(signals.compact_announcement(compact), compact)
+
+    def test_source_sweep_finds_code_in_silent_announcements(self):
+        day = {"date": "2026-12-24", "announcement_refs": ["2612.00001v2", "2612.00002v1"], "papers": []}
+        store = {"hexagon_detail_queue": {"2612.00003v1": day["date"]}}
+        fetched = []
+
+        def read(paper):
+            if paper["id"] == "2612.00001":
+                self.assertEqual(paper["version"], 2)
+                return "Code: https://github.com/owner/proof", None
+            return "A mathematical result", None
+
+        def fetch(source, ident):
+            fetched.append((source, ident))
+            return {**sample_day()["papers"][0], "source": source, "id": "2612.00001", "version": 2,
+                    "signals": {"mentions_lean": False, "github": [], "code_links": []}}
+
+        verified = {"repo": "owner/proof", "status": "ok", "lean": True, "lean_paths": ["lean-toolchain", "lakefile.toml"]}
+        with patch("paperlane.discovery.time.sleep"), patch("paperlane.signals.lean_check", return_value=verified):
+            discovery.source_sweep(store, [day], leancheck.now(), {}, {}, limit=6, read=read, fetch=fetch)
+        self.assertEqual(fetched, [("arxiv", "2612.00001v2")])
+        self.assertEqual(set(store["papers"]), {"arxiv:2612.00001v2"})
+        self.assertEqual(len(store["source_coverage"]), 3)
+        self.assertTrue(all(row.get("checked") for row in store["source_coverage"].values()))
+        self.assertEqual(discovery.days(store)[0]["papers"][0]["signals"]["github"][0]["repo"], "owner/proof")
+
+    def test_historical_math_inventory_keeps_silent_ids_and_cursor(self):
+        paper = {**sample_day()["papers"][0], "signals": {"mentions_lean": False, "github": [], "code_links": []}}
+        store = {}
+        def search(start, end, offset, query):
+            self.assertEqual(query, "cat:math.*")
+            self.assertEqual(offset, 0)
+            return [paper], True
+        discovery.scan_arxiv_math_history(store, [], leancheck.now(), search=search)
+        self.assertIn(f'{paper["id"]}v{paper["version"]}', store["arxiv_math_queue"])
+        self.assertEqual(store["arxiv_math_scan"]["offset"], 1)
+        self.assertFalse(store.get("papers"))
 
     def test_both_sources_get_discovery_slots(self):
         def row(source, number):
