@@ -1,5 +1,6 @@
 """Render the unified Lean paper catalogue, build reports, receipts and data feeds."""
 
+import hashlib
 import html
 import json
 import os
@@ -15,6 +16,7 @@ from . import artifacts, badge, hexagon, leancheck, licenses, paper_requests, si
 
 
 ASSETS = Path(__file__).parent / "assets"
+ASSET_VERSION = {name: hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:12] for name in ("app.js", "style.css")}
 
 
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist"
@@ -114,11 +116,11 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
 <link rel="apple-touch-icon" href="{prefix}assets/icon-180.png">
 {FONTS.format(prefix=prefix)}
 <link rel="stylesheet" href="{KATEX}/katex.min.css">
-<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/style.css?v={ASSET_VERSION["style.css"]}">
 <link rel="alternate" type="application/rss+xml" title="Paperlane" href="{prefix}feed.xml">
 <script defer src="{KATEX}/katex.min.js"></script>
 <script defer src="{KATEX}/contrib/auto-render.min.js"></script>
-<script defer src="{prefix}assets/app.js"></script>
+<script defer src="{prefix}assets/app.js?v={ASSET_VERSION["app.js"]}"></script>
 {'<meta name="referrer" content="no-referrer">' if kind == "check-page" else analytics_tag()}
 </head>
 <body class="{kind}" data-prefix="{prefix}" data-base="{esc(base)}" data-request-api="{esc(os.environ.get("PAPERLANE_REQUEST_API", "").rstrip("/"))}">
