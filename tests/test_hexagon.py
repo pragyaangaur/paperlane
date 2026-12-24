@@ -91,8 +91,10 @@ class HexagonTest(unittest.TestCase):
             page = (out / "lean/x/y.html").read_text()
             self.assertIn("arXiv:2610.00001", page)
             self.assertIn("hexagon:2610.00001", page)
-            self.assertIn("https://hexagonmath.org/abs/2610.00001v1", page)
-            self.assertIn("hexagon:2610.00001v1", (out / "hexagon.html").read_text())
+            self.assertIn("p/hexagon-2610.00001.html", page)
+            self.assertIn("https://hexagonmath.org/abs/2610.00001v1", (out / "p/hexagon-2610.00001.html").read_text())
+            self.assertIn("Hexagon:2610.00001v1", (out / "index.html").read_text())
+            self.assertIn("lean:hexagon:2610.00001", (out / "feed.xml").read_text())
             self.assertIn("lean:hexagon:2610.00001", (out / "lean/hexagon-feed.xml").read_text())
             self.assertNotIn("hexagon:2610.00001", (out / "latest.json").read_text())
 

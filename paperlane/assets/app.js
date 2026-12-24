@@ -201,7 +201,7 @@
   // The header box opens any paper. A paper already on the page is scrolled to and opened.
   function lookupForm() {
     var form = $("form.lookup");
-    if (!form) return;
+    if (!form || $("input[name=q]", form)) return;
     form.addEventListener("click", function () { $("input", form).focus(); });
     form.addEventListener("submit", function (e) {
       var input = $("input", form);
@@ -1323,6 +1323,41 @@
     if (q.value) show();
   }
 
+  function cataloguePage() {
+    var list = $("#catalog-list");
+    if (!list) return;
+    var q = $("#catalog-q"), source = $("#catalog-source"), status = $("#catalog-status");
+    var count = $("#catalog-count"), more = $("#catalog-more"), empty = $("#catalog-empty");
+    var cards = Array.from(list.querySelectorAll(".catalog-row")), limit = 50;
+    var params = new URLSearchParams(location.search);
+    q.value = params.get("q") || params.get("id") || "";
+    source.value = params.get("source") || "";
+    status.value = params.get("status") || "";
+    function update() {
+      var raw = q.value.trim(), hex = parseHexagonId(raw), arxiv = parseId(raw);
+      var repository = raw.match(/github\.com\/([\w.-]+\/[\w.-]+)/i);
+      var text = hex ? hex.id : (repository ? repository[1].replace(/\.git$/, "") : (arxiv && /^(?:arxiv:|https?:\/\/)/i.test(raw) ? arxiv.id : raw));
+      var selectedSource = hex ? "hexagon" : (/^(?:arxiv:|https?:\/\/(?:www\.)?arxiv\.org)/i.test(raw) ? "arxiv" : source.value);
+      var words = text.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+      cards.forEach(function (card) {
+        var match = (!selectedSource || card.dataset.source === selectedSource) &&
+          (!status.value || card.dataset.status.split(" ").includes(status.value)) &&
+          words.every(function (word) { return card.dataset.search.includes(word); });
+        card.hidden = !match || n >= limit;
+        if (match) n++;
+      });
+      count.textContent = n.toLocaleString() + (n === 1 ? " paper" : " papers");
+      more.hidden = n <= limit;
+      empty.hidden = n !== 0;
+    }
+    function filter() { limit = 50; update(); }
+    q.addEventListener("input", filter);
+    source.addEventListener("change", filter);
+    status.addEventListener("change", filter);
+    more.addEventListener("click", function () { limit += 50; update(); });
+    update();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     interestsSync();
     signups();
@@ -1339,7 +1374,7 @@
     copyButtons();
     lookupPage();
     minePage();
-    hexagonPage();
+    cataloguePage();
     externalize();
     if (!body.classList.contains("hexagon")) lazyMath($("main"));
     drift();

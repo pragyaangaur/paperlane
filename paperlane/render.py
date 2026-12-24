@@ -280,7 +280,7 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
 <meta property="og:image" content="{esc(base)}/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Paperlane: hundreds of new maths papers come out every night. Find yours in seconds.">
+<meta property="og:image:alt" content="Paperlane: independent Lean build checks for arXiv and Hexagon papers.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{esc(base)}/assets/og.png">
 {THEME_BOOT}
@@ -290,7 +290,6 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
 <link rel="stylesheet" href="{KATEX}/katex.min.css">
 <link rel="stylesheet" href="{prefix}assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="Paperlane" href="{prefix}feed.xml">
-<link rel="alternate" type="text/markdown" title="Today as Markdown" href="{prefix}latest.md">
 <script defer src="{KATEX}/katex.min.js"></script>
 <script defer src="{KATEX}/contrib/auto-render.min.js"></script>
 <script defer src="{prefix}assets/app.js"></script>
@@ -301,17 +300,13 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
   <div class="bar">
     <a class="brand" href="{prefix}index.html" aria-label="Paperlane home">{LOGO}<span>Paperlane</span></a>
     <nav class="mono">
-      {nav("today.html", "today", "today")}
-      {nav("hexagon.html", "hexagon", "hexagon")}
-      {nav("archive.html", "archive", "archive")}
-      {nav("mine.html", "my digest", "mine")}
-      {nav("ask.html", "ask AI", "ask")}
-      {nav("email.html", "email", "email") if SIGNUP["kit"] else ""}
+      {nav("index.html", "papers", "papers")}
+      {nav("lean.html", "repositories", "repositories")}
       {nav("about.html", "about", "about")}
     </nav>
     <div class="tools">
-      <form class="lookup mono" action="{prefix}paper.html" method="get" role="search">
-        <span aria-hidden="true">&gt;</span><input name="id" type="search" placeholder="open paper id or link" aria-label="Open a paper by arXiv or Hexagon link or id" autocomplete="off" spellcheck="false">
+      <form class="lookup mono" action="{prefix}index.html" method="get" role="search">
+        <span aria-hidden="true">&gt;</span><input name="q" type="search" placeholder="find paper or repository" aria-label="Open a paper by arXiv or Hexagon link or id" autocomplete="off" spellcheck="false">
       </form>
       <button type="button" class="icon-btn mono" data-theme-toggle title="Dark mode" aria-label="Switch to dark mode">◐</button>
       <a class="icon-btn" href="{REPO}" target="_blank" rel="noopener" title="Source on GitHub" aria-label="Source on GitHub">{ICON_GITHUB}</a>
@@ -325,7 +320,7 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
 <footer class="site">
   <div class="foot mono">
     <a class="brand small" href="{prefix}index.html">{LOGO}<span>Paperlane</span></a>
-    <nav><a href="{prefix}archive.html">archive</a><a href="{prefix}hexagon.html">hexagon</a><a href="{prefix}lean.html">lean builds</a><a href="{prefix}about.html">about</a><a href="{prefix}feed.xml">rss</a><a href="{REPO}" target="_blank" rel="noopener">source</a></nav>
+    <nav><a href="{prefix}index.html">papers</a><a href="{prefix}lean.html">repositories</a><a href="{prefix}about.html">about</a><a href="{prefix}feed.xml">Lean RSS</a><a href="{REPO}" target="_blank" rel="noopener">source</a></nav>
     <span class="built">updated {esc(built)}</span>
   </div>
 </footer>
@@ -1108,7 +1103,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     items = []
     for p, d in papers:
         source = p.get("source", "arxiv")
-        href = f"{prefix}p/{anchor(p)}.html" if source == "arxiv" and anchor(p) in kept else p["links"]["abs"]
+        href = f"{prefix}p/{catalogue_slug(p)}.html" if catalogue_slug(p) in kept else p["links"]["abs"]
         identifier = "arXiv" if source == "arxiv" else "hexagon"
         items.append(f'<li><a href="{esc(href)}">{tex_text(p["title"])}</a> <span class="mono faint">{identifier}:{esc(p["id"])} · {esc(d["date"])}</span></li>')
     body = f"""<div class="wrap prose lean-page">
@@ -1220,10 +1215,10 @@ def lean_index_html(results, papers_of, kept, base, built):
     summary = (f'{len(order)} repositories checked: {counts["builds"]} build with no sorry, {counts["sorry"]} build with sorry, '
                f'{counts["fails"]} fail, {counts["timeout"]} too large to build within the time limit and {counts["error"]} could not be checked.')
     body = f"""<div class="wrap">
-  <header class="issue-head"><p class="kicker mono">lean builds</p><h1>Lean projects from <em>new papers</em></h1>
-  <p class="lede small">Every Lean project linked from a paper in Paperlane is cloned and built on a clean machine with <code>lake build</code>. {esc(summary)} <a href="about.html#tags">What the results mean</a>.</p>
+  <header class="issue-head"><p class="kicker mono">lean builds</p><h1>Checked <em>repositories</em></h1>
+  <p class="lede small">Paperlane checks discovered Lean projects from arXiv and Hexagon on a clean machine with <code>lake build</code>. {esc(summary)} <a href="about.html#tags">What the results mean</a>.</p>
   <p class="lede small">Wrote one of these papers? Open your project's page and copy its badge into your README. It always shows the newest result and links back to the evidence.</p></header>
-  <p class="mono faint">Also browse <a href="hexagon.html">Hexagon works</a> or <a href="lean/hexagon-papers.json">Hexagon Lean records</a>.</p>
+  <p class="mono faint">Browse the <a href="index.html">paper catalogue</a> or <a href="lean/hexagon-papers.json">Hexagon Lean records</a>.</p>
   <ul class="lean-list">{''.join(rows)}</ul>
   <section class="prose lean-data" id="data">
     <h2>Use the results</h2>
@@ -1231,7 +1226,7 @@ def lean_index_html(results, papers_of, kept, base, built):
     <p>The results themselves are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> with a link back to Paperlane. The Lean code belongs to each paper's authors and stays under their own licence, which is why the licence is listed with every result.</p>
   </section>
 </div>"""
-    return page("Lean builds · Paperlane", body, "", built, summary, base, "lean-index", "", "lean.html")
+    return page("Lean builds · Paperlane", body, "", built, summary, base, "lean-index", "repositories", "lean.html")
 
 
 LEAN_FIELDS = ("status", "sorries", "depends_on_sorry", "theorems", "declarations", "axioms", "axiom_note", "reason", "lean_errors", "detail",
@@ -1307,21 +1302,22 @@ def lean_feed(data, base, built_dt, limit=60, source="arxiv"):
             pub = format_datetime(datetime.fromisoformat(when.replace("Z", "+00:00")))
         except ValueError:
             continue
-        source_name = "arXiv" if source == "arxiv" else "Hexagon"
-        desc = (f"<p>{esc(e['title'])} ({source_name}:{esc(e[source])})</p><p>{esc(r['repo'])}: {esc(r['label'])}</p>"
+        item_source = e.get("source", "arxiv") if source == "all" else source
+        source_name = "arXiv" if item_source == "arxiv" else "Hexagon"
+        desc = (f"<p>{esc(e['title'])} ({source_name}:{esc(e[item_source])})</p><p>{esc(r['repo'])}: {esc(r['label'])}</p>"
                 f"<p>Code licence: {esc(licenses.label(r.get('license')))}</p>"
                 f"<p><a href=\"{esc(e['url'])}\">{source_name}</a> · <a href=\"{esc(r['url'])}\">code</a> · <a href=\"{esc(r['page'])}\">evidence</a></p>")
         items.append(f"<item><title>{esc(r['label'] + ': ' + e['title'])}</title><link>{esc(r['page'])}</link>"
-                     f"<guid isPermaLink=\"false\">lean:{"" if source == "arxiv" else source + ":"}{esc(e[source])}:{esc(r['repo'])}:{esc(when)}</guid>"
+                     f"<guid isPermaLink=\"false\">lean:{"" if item_source == "arxiv" else item_source + ":"}{esc(e[item_source])}:{esc(r['repo'])}:{esc(when)}</guid>"
                      f"<pubDate>{pub}</pubDate><description>{esc(desc)}</description></item>")
-    feed_path = "lean/feed.xml" if source == "arxiv" else "lean/hexagon-feed.xml"
+    feed_path = {"arxiv": "lean/feed.xml", "hexagon": "lean/hexagon-feed.xml", "all": "feed.xml"}[source]
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>Paperlane: {"Hexagon " if source == "hexagon" else ""}Lean build results</title>
 <link>{esc(base)}/lean.html</link>
 <atom:link href="{esc(base)}/{feed_path}" rel="self" type="application/rss+xml"/>
-<description>Build results for Lean projects linked from {source} mathematics papers, newest check first.</description>
+<description>Build results for Lean projects linked from {"arXiv and Hexagon" if source == "all" else source} papers, newest check first.</description>
 <language>en</language>
 <lastBuildDate>{format_datetime(built_dt)}</lastBuildDate>
 {chr(10).join(items)}
@@ -1375,6 +1371,8 @@ def lean_site(out, results, days, kept, base, built, licences=None, history=None
     for pid, entry in hdata["papers"].items():
         best = min(entry["repos"], key=lambda x: LEAN_ORDER[x["status"]])
         (out / "lean" / "hexagon" / f"{pid}.svg").write_text(badge.svg(results[best["repo"]]))
+    combined = {"papers": {**{f"arxiv:{k}": v for k, v in data["papers"].items()}, **{f"hexagon:{k}": v for k, v in hdata["papers"].items()}}}
+    (out / "feed.xml").write_text(lean_feed(combined, base, built_dt, source="all"))
     return ["lean.html"] + sorted(paths)
 
 
@@ -1541,77 +1539,137 @@ def json_day(day, base):
     return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 
 
-# Each issue stays online for this many days, which keeps the site under the 1 GB Pages limit.
-# Older papers fall through to 404.html, which sends /p/<id> to the arXiv lookup. The JSON stays in data/days.
-KEEP_DAYS = 21
+def catalogue_slug(p):
+    return ("hexagon-" if p.get("source") == "hexagon" else "") + anchor(p)
+
+
+def catalogue_papers(days):
+    """One latest paper per source/id, retaining historically discovered repository links."""
+    grouped = {}
+    for day in days:
+        for p in day["papers"]:
+            sig = p.get("signals") or {}
+            checks = [g for g in sig.get("github", []) if g.get("lean")]
+            if not checks and not sig.get("mentions_lean"):
+                continue
+            key = (p.get("source", "arxiv"), p["id"])
+            grouped.setdefault(key, []).append((p, day, checks))
+    entries = []
+    for (source, _), rows in grouped.items():
+        rows.sort(key=lambda row: (row[0].get("version") or 1, row[1]["date"]), reverse=True)
+        p, day, _ = rows[0]
+        linked = {}
+        for earlier, _, checks in rows:
+            for g in checks:
+                linked.setdefault(g["repo"].lower(), {**g, "linked_version": earlier.get("version")})
+        sig = {**p.get("signals", {}), "github": list(linked.values()), "lean_repo": bool(linked)}
+        entries.append(({**p, "source": source, "signals": sig}, day))
+    return sorted(entries, key=lambda row: (row[1]["date"], row[0]["id"]), reverse=True)
+
+
+def catalogue_status(p, results):
+    checks = p["signals"]["github"]
+    return [results[g["repo"]]["status"] if g["repo"] in results else "queued" for g in checks] or ["unlocated"]
+
+
+def catalogue_links(p, results, prefix=""):
+    parts = []
+    for g in p["signals"]["github"]:
+        repo = g["repo"]
+        r = results.get(repo)
+        status = leancheck.label(r) if r else "awaiting check"
+        path = f'{prefix}lean/{repo}.html' if r else f'https://github.com/{repo}'
+        state = r["status"] if r else "queued"
+        older = f' <span class="faint">linked in v{g["linked_version"]}</span>' if g.get("linked_version") and g["linked_version"] != p.get("version") else ""
+        parts.append(f'<li><a href="{esc(path)}" class="catalog-repo mono">{esc(repo)}</a>{older} <span class="status-pill {state}">{esc(status)}</span></li>')
+    return '<ul class="catalog-repos">' + ''.join(parts) + '</ul>' if parts else '<p class="mono faint">Lean mentioned · repository not yet located</p>'
+
+
+def catalogue_html(entries, results, base, built):
+    rows = []
+    counts = {"arxiv": 0, "hexagon": 0}
+    checked = 0
+    for p, day in entries:
+        source = p["source"]
+        counts[source] += 1
+        statuses = catalogue_status(p, results)
+        checked += any(status in leancheck.STATUSES for status in statuses)
+        label = "arXiv" if source == "arxiv" else "Hexagon"
+        search = " ".join([p["title"], p["id"], f'{p["id"]}v{p.get("version", 1)}', *p.get("authors", []), *p.get("categories", []), *(g["repo"] for g in p["signals"]["github"])])
+        rows.append(f'<article class="catalog-row" data-source="{source}" data-status="{" ".join(statuses)}" data-search="{esc(search.lower())}"><div class="catalog-meta mono"><span>{label}:{esc(p["id"])}v{p.get("version", 1)}</span><span>{esc(day["date"])}</span></div><h2><a href="p/{catalogue_slug(p)}.html">{tex_text(p["title"])}</a></h2><p class="authors">{esc(authors_text(p.get("authors", [])))}</p>{catalogue_links(p, results)}</article>')
+    body = f"""<div class="wrap catalog">
+<header class="issue-head catalog-hero"><p class="kicker mono">arXiv + Hexagon</p><h1>Mathematics, <em>checked in Lean.</em></h1>
+<p class="lede">Independent clean-machine builds, theorem-level evidence and exact repository revisions for formalized research.</p>
+<div class="catalog-stats"><div><strong>{len(entries):,}</strong><span>papers tracked</span></div><div><strong>{checked:,}</strong><span>papers with checks</span></div><div><strong>{len(results):,}</strong><span>repositories checked</span></div></div></header>
+<div class="catalog-controls" id="catalog-controls"><label class="catalog-search"><span class="sr">Search papers</span><input id="catalog-q" type="search" placeholder="Search papers, authors, IDs or GitHub repositories" autocomplete="off"></label>
+<div class="catalog-filters mono"><label>Source <select id="catalog-source"><option value="">Both sources</option><option value="arxiv">arXiv ({counts['arxiv']:,})</option><option value="hexagon">Hexagon ({counts['hexagon']:,})</option></select></label><label>Result <select id="catalog-status"><option value="">All results</option><option value="builds">Builds</option><option value="sorry">Builds with sorry</option><option value="fails">Fails</option><option value="timeout">Time limit</option><option value="error">Check error</option><option value="queued">Awaiting check</option><option value="unlocated">Repository not located</option></select></label></div></div>
+<div class="catalog-heading mono"><span id="catalog-count" aria-live="polite">{len(entries):,} papers</span><a href="about.html#submit">Submit a project ↗</a></div>
+<div id="catalog-list">{''.join(rows)}</div><p id="catalog-empty" hidden>No matching papers. <a href="about.html#submit">Suggest a missing project.</a></p><button class="btn ghost" id="catalog-more" hidden>Show more</button>
+<section class="prose catalog-end"><h2>Use the evidence</h2><p>Build results record the exact commit, toolchain, axioms and theorem details when available. A passing build establishes compilation at that revision. Paper-to-Lean correspondence relies on documented result mappings.</p><p><a href="lean/catalogue.json">Paper catalogue JSON</a> · <a href="lean/papers.json">arXiv reports</a> · <a href="lean/hexagon-papers.json">Hexagon reports</a> · <a href="feed.xml">Lean checks RSS</a></p></section></div>"""
+    return page("Paperlane · Independent Lean checks", body, "", built, "Independent build checks for Lean formalizations linked to arXiv and Hexagon research.", base, "catalogue", "papers", "index.html")
+
+
+def catalogue_paper_html(p, day, results, base, built):
+    source = "Hexagon" if p["source"] == "hexagon" else "arXiv"
+    abstract = f'<h2>Abstract</h2><p class="abstract">{tex_text(p["abstract"])}</p>' if p.get("abstract") else ""
+    body = f"""<div class="wrap prose lean-page"><header class="issue-head"><p class="kicker mono"><a href="../index.html">papers</a> · {source}:{esc(p['id'])}v{p.get('version', 1)}</p><h1>{tex_text(p['title'])}</h1><p class="authors">{esc(authors_text(p.get('authors', []), 12))}</p><p class="mono"><a href="{esc(p['links']['abs'])}">Open on {source} ↗</a> · <a href="{esc(p['links']['pdf'])}">PDF</a> · <a href="{catalogue_slug(p)}.md">Markdown</a></p></header><h2>Lean projects</h2>{catalogue_links(p, results, '../')}{single_mapping_html(p)}{abstract}<p class="mono faint">Paperlane checks compilation at the reported commit. <a href="../about.html">How the checks work</a>.</p></div>"""
+    return page(f"{p['title']} · Paperlane", body, "../", built, f"Lean build evidence for {p['title']}", base, "single", "", f"p/{catalogue_slug(p)}.html")
+
+
+def catalogue_paper_md(p, day, results, base):
+    links = [f'- [{g["repo"]}]({base}/lean/{g["repo"]}.html): {leancheck.label(results[g["repo"]])}' if g["repo"] in results else f'- [{g["repo"]}](https://github.com/{g["repo"]}): awaiting check' for g in p["signals"]["github"]]
+    return "\n".join([f'# {p["title"]}', '', f'- Paper: {p["links"]["abs"]}', f'- Authors: {", ".join(p.get("authors", []))}', '', '## Lean projects', *(links or ['Lean mentioned; repository not yet located.']), single_mapping_md(p, base), '', p.get("abstract") or '', ''])
+
+
+def catalogue_about(base, built):
+    body = f"""<div class="wrap prose"><header class="issue-head"><h1>About Paperlane</h1><p class="lede small">Independent Lean build checks for papers on arXiv and Hexagon.</p></header>
+<h2>Discovery</h2><p>Paperlane reads public scholarly metadata and code links, looks for Lean project files in GitHub repository trees, and queues discovered projects for independent builds. Papers mentioning Lean without a located repository are listed separately. Coverage depends on public links, available metadata and build capacity.</p>
+<h2 id="tags">What a check means</h2><p>Each check clones public code on a fresh runner, installs the named Lean toolchain, and runs <code>lake build</code>. The report publishes the commit, dates, build status, sorry warnings, axioms and available theorem-level evidence. Projects with no successful check yet show as awaiting check; failures and timeouts appear with their available diagnostics. Author-supplied mappings and scope notes help readers compare statements to the manuscript.</p>
+<p>Compilation cannot establish that Lean declarations express the claims in a paper. Formalization coverage and independent mathematical review require their own evidence.</p>
+<h2 id="submit">Submit or correct a project</h2><p><a href="{REPO}/issues/new?title=Lean%20project%20submission">Open an issue</a> with the arXiv or Hexagon identifier, public GitHub URL, optional commit SHA and project directory. Include theorem mappings or notes on mathematical assumptions if available. Existing checks are revisited when repository commits change or a paper is revised.</p>
+<h2 id="data">Data and integrations</h2><p><a href="lean/catalogue.json">Combined paper catalogue</a> · <a href="lean/papers.json">arXiv results JSON</a> · <a href="lean/hexagon-papers.json">Hexagon results JSON</a> · <a href="feed.xml">Combined Lean RSS</a> · <a href="llms.txt">Agent guide</a>. Report pages include immutable JSON receipts and embeddable README badges.</p><p>Paperlane's own data is available under CC BY 4.0. Code and paper rights remain with their authors. {ARXIV_THANKS} Hexagon metadata is provided by the Hexagon public API. Paperlane is an independent open-source project.</p><p><a href="{REPO}">Source code on GitHub ↗</a></p></div>"""
+    return page("About · Paperlane", body, "", built, "How Paperlane discovers and checks Lean projects.", base, "about", "about", "about.html")
+
+
+def redirect_html(target):
+    return f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Paperlane Lean catalogue</title><meta http-equiv="refresh" content="0; url={esc(target)}"><a href="{esc(target)}">Open the Lean catalogue</a></html>'
 
 
 def build(days, out, base, built_dt=None, goatcounter=None, kit_form=None, lean=None, licences=None, history=None, hex_data=None):
-    """Write the whole site for `days` (newest first) into `out`."""
+    """Publish a Lean-only catalogue, permanent paper pages, and repository evidence."""
     code = (goatcounter or "").strip().lower()
     ANALYTICS["goatcounter"] = code if re.fullmatch(r"[a-z0-9-]{2,50}", code) else None
-    form = str(kit_form or "").strip()
-    SIGNUP["kit"] = form if re.fullmatch(r"[0-9]{1,15}", form) else None
+    SIGNUP["kit"] = None
     built_dt = built_dt or datetime.now(timezone.utc).replace(microsecond=0)
     built = built_dt.strftime("%Y-%m-%d %H:%M UTC")
-    base = base.rstrip("/")
-    out = Path(out)
+    base, out, lean = base.rstrip("/"), Path(out), lean or {}
     if out.exists():
         shutil.rmtree(out)
-    (out / "days").mkdir(parents=True)
-    (out / "p").mkdir()
-    (out / "latest").mkdir()
+    (out / "p").mkdir(parents=True)
     shutil.copytree(ASSETS, out / "assets")
     (out / ".nojekyll").write_text("")
-
-    # Oldest first, so a paper listed again as a new version keeps its newest entry.
-    numbers = {d["date"]: len(days) - i for i, d in enumerate(days)}
-    # Numbers come from every stored day, so an issue keeps its number after older ones expire.
-    cutoff = date.fromisoformat(days[0]["date"]) - timedelta(days=KEEP_DAYS)
-    all_days = days
-    days = [d for d in days if date.fromisoformat(d["date"]) > cutoff]
-    for d in reversed(days):
-        for p in d["papers"]:
-            (out / "p" / f"{anchor(p)}.md").write_text(single_md(p, base, d, built))
-            (out / "p" / f"{anchor(p)}.html").write_text(single_html(p, d, base, built, numbers[d["date"]]))
-    for i, d in enumerate(days):
-        newer = days[i - 1]["date"] if i > 0 else None
-        older = days[i + 1]["date"] if i + 1 < len(days) else None
-        (out / "days" / f"{d['date']}.html").write_text(day_html(d, base, built, "../", numbers[d["date"]], newer, older))
-        (out / "days" / f"{d['date']}.md").write_text(day_md(d, base, built))
-        (out / "days" / f"{d['date']}.json").write_text(json_day(d, base))
-
-    latest = days[0]
-    titles = titles_md(latest, base, built)
-    age = (built_dt.date() - date.fromisoformat(latest["date"])).days
-    (out / "index.html").write_text(home_html(latest, numbers[latest["date"]], base, built, age))
-    older = days[1]["date"] if len(days) > 1 else None
-    (out / "today.html").write_text(day_html(latest, base, built, "", numbers[latest["date"]], None, older, is_latest=True))
-    (out / "about.html").write_text(about_html(days, base, built))
-    (out / "latest.md").write_text(day_md(latest, base, built))
-    (out / "latest.json").write_text(json_day(latest, base))
-    (out / "latest-titles.md").write_text(titles)
-    for c in sorted({c for p in latest["papers"] for c in p.get("math_categories") or []}):
-        sel = [p for p in latest["papers"] if c in (p.get("math_categories") or [])]
-        (out / "latest" / f"{c}.md").write_text(day_md(latest, base, built, sel, f"Paperlane: {categories.name(c)} ({c})"))
-    (out / "archive.html").write_text(archive_html(days, numbers, built, base))
-    (out / "paper.html").write_text(lookup_html(built, base))
-    (out / "ask.html").write_text(ask_html(base, built))
-    (out / "email.html").write_text(email_html(latest, numbers[latest["date"]], base, built))
-    (out / "feed.xml").write_text(rss(days, base, built_dt))
-    (out / "mine.html").write_text(mine_html(base, built))
-    (out / "feed").mkdir()
-    for c in categories.MATH:
-        (out / "feed" / f"{c}.xml").write_text(rss(days, base, built_dt, field=c))
-    (out / "llms.txt").write_text(llms_txt(days, base, built))
-    (out / "404.html").write_text(notfound_html(base, built))
-    kept = {anchor(p) for d in days for p in d["papers"]}
-    hex_data = hex_data or {"schema": 1, "papers": []}
-    cards = hexagon_cards(hex_data, lean or {})
-    (out / "hexagon.html").write_text(hexagon_html(hex_data, lean or {}, base, built, cards))
-    (out / "hexagon-cards.json").write_text(json.dumps(cards, ensure_ascii=False, separators=(",", ":")) + "\n")
-    (out / "hexagon.json").write_text(json.dumps(hex_data, ensure_ascii=False, separators=(",", ":")) + "\n")
-    lean_paths = lean_site(out, lean or {}, all_days + leancheck.registered(), kept, base, built, licences or {}, history or {}, hexagon.days(hex_data))
-    lean_paths.append("hexagon.html")
-    (out / "sitemap.xml").write_text(sitemap(days, base, lean_paths))
-    print(f"Built {len(days)} days into {out}")
+    arxiv_days = days + leancheck.registered()
+    hex_days = hexagon.days(hex_data or {})
+    entries = catalogue_papers(arxiv_days + hex_days)
+    for p, day in entries:
+        leancheck.annotate([{"papers": [p]}], lean)
+        slug = catalogue_slug(p)
+        (out / "p" / f"{slug}.html").write_text(catalogue_paper_html(p, day, lean, base, built))
+        (out / "p" / f"{slug}.md").write_text(catalogue_paper_md(p, day, lean, base))
+    (out / "index.html").write_text(catalogue_html(entries, lean, base, built))
+    (out / "about.html").write_text(catalogue_about(base, built))
+    kept = {catalogue_slug(p) for p, _ in entries}
+    paths = lean_site(out, lean, arxiv_days, kept, base, built, licences, history, hex_days)
+    catalogue = {"schema": 1, "generated": built, "papers": {f'{p["source"]}:{p["id"]}': {"source": p["source"], "id": p["id"], "version": p.get("version"), "title": p["title"], "authors": p.get("authors", []), "url": p["links"]["abs"], "page": f"{base}/p/{catalogue_slug(p)}.html", "repos": [{"repo": g["repo"], "linked_version": g.get("linked_version"), "discovery": g.get("discovery"), "status": lean.get(g["repo"], {}).get("status", "queued"), "url": f"https://github.com/{g['repo']}"} for g in p["signals"]["github"]], "status": catalogue_status(p, lean), "listed": day["date"]} for p, day in entries}}
+    (out / "lean" / "catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, indent=1) + "\n")
+    # Keep a small ingestion freshness endpoint for the scheduled deploy check.
+    (out / "latest.json").write_text(json.dumps({"date": days[0]["date"] if days else None, "catalogue": f"{base}/lean/catalogue.json"}) + "\n")
+    (out / "llms.txt").write_text(f"# Paperlane\n\nIndependent Lean build checks for arXiv and Hexagon papers. A passing build records compilation at a specific commit.\n\n- [All tracked papers]({base}/lean/catalogue.json)\n- [arXiv checks]({base}/lean/papers.json)\n- [Hexagon checks]({base}/lean/hexagon-papers.json)\n- [Latest checks RSS]({base}/feed.xml)\n- [Method and submission]({base}/about.html)\n")
+    for name in ("today", "archive", "mine", "ask", "email"):
+        (out / f"{name}.html").write_text(redirect_html("index.html"))
+    (out / "paper.html").write_text(redirect_html("index.html").replace('<meta http-equiv="refresh" content="0; url=index.html">', '<script>location.replace("index.html?q=" + encodeURIComponent(new URLSearchParams(location.search).get("id") || ""))</script>'))
+    (out / "hexagon.html").write_text(redirect_html("index.html?source=hexagon"))
+    (out / "404.html").write_text(page("Page not found · Paperlane", '<div class="wrap prose"><h1>Page not found</h1><p><a href="' + esc(base) + '/index.html">Search the Lean catalogue</a> or <a href="' + esc(base) + '/about.html#submit">submit a missing project</a>.</p></div>', base + "/", built, base=base, kind="missing", path="404.html"))
+    urls = ["", "about.html", *paths, *(f"p/{slug}.html" for slug in sorted(kept))]
+    (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{esc(base)}/{url}</loc></url>' for url in urls) + '</urlset>\n')
+    print(f"Built {len(entries)} Lean-linked or Lean-mentioning papers into {out}")

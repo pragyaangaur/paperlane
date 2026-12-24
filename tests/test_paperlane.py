@@ -93,43 +93,35 @@ def sample_day():
 
 
 class RenderTest(unittest.TestCase):
-    def test_old_issues_expire(self):
+    def test_old_lean_papers_remain_available(self):
         old = dict(sample_day(), date="2026-07-01", papers=[sample_day()["papers"][0] | {"id": "2607.00001"}])
         with tempfile.TemporaryDirectory() as tmp:
             render.build([sample_day(), old], tmp, "https://example.org/paperlane/")
             out = Path(tmp)
             self.assertFalse((out / "days/2026-07-01.html").exists())
-            self.assertFalse((out / "p/2607.00001.html").exists())
-            self.assertIn("issue no. 2", (out / "index.html").read_text())
+            self.assertTrue((out / "p/2607.00001.html").exists())
+            self.assertIn("arxiv:2607.00001", (out / "lean/catalogue.json").read_text())
 
     def test_build(self):
         with tempfile.TemporaryDirectory() as tmp:
             render.build([sample_day()], tmp, "https://example.org/paperlane/")
             out = Path(tmp)
-            for name in ["index.html", "today.html", "about.html", "latest.md", "latest.json", "latest-titles.md", "feed.xml", "llms.txt",
-                         "archive.html", "days/2026-10-23.html", "latest/math.CO.md", "assets/app.js",
-                         "p/2610.00001.md", "p/2610.00001.html", "p/2610.00003.md",
-                         "404.html", "sitemap.xml", "assets/og.png"]:
+            for name in ["index.html", "about.html", "latest.json", "feed.xml", "llms.txt", "lean/catalogue.json",
+                         "assets/app.js", "p/2610.00001.md", "p/2610.00001.html", "404.html", "sitemap.xml"]:
                 self.assertTrue((out / name).exists(), name)
-            index = (out / "today.html").read_text()
+            self.assertFalse((out / "p/2610.00003.md").exists())
+            self.assertFalse((out / "latest-titles.md").exists())
+            self.assertFalse((out / "hexagon.json").exists())
             home = (out / "index.html").read_text()
-            self.assertIn('id="finder-q"', home)
-            self.assertIn("An abstract &amp; more.", index)
-            self.assertIn("Lean project", index)
-            self.assertIn('data-cats="math.CO"', index)
-            titles = (out / "latest-titles.md").read_text()
-            self.assertIn("Lean project: lean-toolchain", titles)
-            data = json.loads((out / "latest.json").read_text())
-            self.assertEqual(data["papers"][0]["paperlane_url"], "https://example.org/paperlane/p/2610.00001.html")
-            single = (out / "p" / "2610.00001.md").read_text()
-            self.assertTrue(single.startswith("# Title 2610.00001"))
-            self.assertIn("Lean project: lean-toolchain", single)
-            feed = (out / "feed.xml").read_text()
-            self.assertEqual(feed.count("<item>"), 2)  # new versions stay out of the feed
-            self.assertIn("https://example.org/paperlane/latest-titles.md", (out / "llms.txt").read_text())
-            self.assertTrue((out / "paper.html").exists())
-            self.assertIn('data-md="p/2610.00001.md"', index)
-            self.assertIn('name="cat" value="math.CO"', index)
+            self.assertIn('id="catalog-q"', home)
+            self.assertIn("awaiting check", home)
+            self.assertNotIn("Title 2610.00003", home)
+            data = json.loads((out / "lean/catalogue.json").read_text())
+            self.assertEqual(data["papers"]["arxiv:2610.00001"]["page"], "https://example.org/paperlane/p/2610.00001.html")
+            self.assertEqual(data["papers"]["arxiv:2610.00001"]["status"], ["queued"])
+            self.assertTrue((out / "p/2610.00001.md").read_text().startswith("# Title 2610.00001"))
+            self.assertEqual((out / "feed.xml").read_text().count("<item>"), 0)
+            self.assertIn("https://example.org/paperlane/lean/catalogue.json", (out / "llms.txt").read_text())
 
     def test_pages_of(self):
         self.assertEqual(render.pages_of({"comments": "42 pages, 2 figures"}), 42)
@@ -518,8 +510,8 @@ class DigestTest(unittest.TestCase):
             self.assertNotIn("app.kit.com", (Path(tmp) / "email.html").read_text())
             self.assertNotIn("email.html", (Path(tmp) / "index.html").read_text())
             render.build([sample_day()], tmp, "https://example.org/paperlane/", kit_form="1234567")
-            self.assertIn("app.kit.com/forms/1234567/subscriptions", (Path(tmp) / "email.html").read_text())
-            self.assertIn("email.html", (Path(tmp) / "index.html").read_text())
+            self.assertNotIn("app.kit.com/forms/1234567/subscriptions", (Path(tmp) / "email.html").read_text())
+            self.assertNotIn("email.html", (Path(tmp) / "index.html").read_text())
 
 
 class BadgeTest(unittest.TestCase):

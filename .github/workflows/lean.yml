@@ -1,8 +1,7 @@
 name: Lean builds and email
 
 # Runs after every Daily feed run. It builds the Lean projects linked from the newest issue,
-# stores the results in data/lean.json (Deploy site then publishes them), and sends the issue
-# as a Kit broadcast. Each step does nothing when there is nothing new.
+# stores the results in data/lean.json (Deploy site then publishes them).
 on:
   workflow_run:
     workflows: ["Daily feed", "Hexagon feed"]
@@ -159,32 +158,6 @@ jobs:
           git add data/licenses.json
           if ! git diff --cached --quiet; then
             git commit -m "Update the code licences of Lean repositories"
-            git pull --rebase
-            git push
-          fi
-
-
-      # Sends once per issue, and only on the day of the issue. Until the repository variable
-      # DIGEST_SEND is set to true, each email waits in Kit as a draft for a look first.
-      - name: Send the email
-        if: (github.event_name == 'workflow_dispatch' && inputs.force == '') || github.event.workflow_run.name == 'Daily feed'
-        env:
-          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
-          SEND: ${{ vars.DIGEST_SEND }}
-        run: |
-          # Deploy site runs at the same time as this workflow. Wait up to 15 minutes for the
-          # live site to show the newest issue, so the email never links to a page that is not up yet.
-          newest=$(ls data/days | sort | tail -1 | cut -c1-10)
-          for i in $(seq 30); do
-            live=$(curl -sf --max-time 20 https://pragyaangaur.dev/paperlane/latest.json | python -c "import json,sys; print(json.load(sys.stdin).get('date',''))" || true)
-            [ "$live" = "$newest" ] && break
-            echo "live site shows ${live:-nothing} and the newest issue is $newest; waiting"
-            sleep 30
-          done
-          if [ "$SEND" = "true" ]; then python -m paperlane digest --send; else python -m paperlane digest; fi
-          git add data/digests.json 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git commit -m "Record the email for $(date -u +%F)"
             git pull --rebase
             git push
           fi
