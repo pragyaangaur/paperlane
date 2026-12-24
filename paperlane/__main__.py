@@ -92,36 +92,33 @@ def cmd_build(args):
 
 
 def cmd_lean_plan(args):
-    all_days = load_days(args.data) + leancheck.registered()
-    if args.date:
-        days = [d for d in all_days if d["date"] == args.date]
-    else:
-        days = load_days(args.data)[:args.days] + leancheck.registered()
+    stored = load_days(args.data)
+    registered = leancheck.registered()
+    all_days = stored + registered
+    days = [d for d in stored if d["date"] == args.date] if args.date else stored[:args.days] + registered
     hex_days = hexagon.days(hexagon.load(args.hexagon))
     force = {r for r in (args.force or "").split(",") if r}
     results = leancheck.load(args.lean)
-    if args.revision:
-        if len(force) != 1 or not leancheck.COMMIT_RE.fullmatch(args.revision):
-            sys.exit("--revision requires one --force owner/repo and a full 40-character Git SHA")
-        repo = next(iter(force))
-        known = results.get(repo)
-        candidates = leancheck.plan(all_days + hex_days, {}, force=force, limit=None)
-        job = next((j for j in candidates if j["repo"] == repo), None)
-        if known is not None:
-            job = {"repo": repo, "path": known.get("path") or (job or {}).get("path", "")}
-        if job is None:
-            sys.exit("The pinned repository is not listed in Paperlane")
-        jobs = [{**job, "revision": args.revision}]
+    if args.revision and (len(force) != 1 or not leancheck.COMMIT_RE.fullmatch(args.revision)):
+        sys.exit("--revision requires one --force owner/repo and a full 40-character Git SHA")
+    if force:
+        candidates = {j["repo"]: j for j in leancheck.plan(all_days + hex_days, {}, limit=None)}
+        jobs = []
+        for repo in sorted(force):
+            if repo not in results and repo not in candidates:
+                sys.exit(f"The forced repository {repo} is not listed in Paperlane")
+            job = {"repo": repo, "path": results.get(repo, {}).get("path") or candidates.get(repo, {}).get("path", "")}
+            if args.revision:
+                job["revision"] = args.revision
+            jobs.append(job)
+        if len(jobs) > leancheck.MAX_PER_RUN:
+            sys.exit(f"A forced run supports up to {leancheck.MAX_PER_RUN} repositories")
     elif args.long:
-        jobs = leancheck.plan_long(all_days + hex_days, results, force=force)
+        jobs = leancheck.plan_long(all_days + hex_days, results)
     else:
-        forced = [{"repo": repo, "path": results[repo].get("path") or ""} for repo in sorted(force) if repo in results]
-        known = {j["repo"] for j in forced}
-        if force - known:
-            forced += [j for j in leancheck.plan(all_days + hex_days, {}, limit=None) if j["repo"] in force - known]
-        jobs = (forced + [j for j in leancheck.plan(days, results, force=force) if j["repo"] not in {f["repo"] for f in forced}])[:leancheck.MAX_PER_RUN]
+        jobs = leancheck.plan(days, results)
         if not args.date:
-            jobs += leancheck.plan_hexagon(hex_days, results, skip={j["repo"] for j in jobs}, force=force,
+            jobs += leancheck.plan_hexagon(hex_days, results, skip={j["repo"] for j in jobs},
                                           limit=min(leancheck.MAX_PER_RUN - len(jobs), leancheck.HEXAGON_PER_RUN))
         if args.updates and not args.date:
             room = leancheck.MAX_PER_RUN - len(jobs)

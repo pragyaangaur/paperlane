@@ -32,7 +32,7 @@ def value(result):
         return "builds"
     if s == "sorry":
         n = result.get("sorries") or 0
-        return f"builds, {n} sorry"
+        return "builds, sorryAx" if not n and result.get("depends_on_sorry") else f"builds, {n} sorry"
     if s == "fails":
         return "fails"
     if s == "timeout":

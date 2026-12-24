@@ -337,12 +337,24 @@ def check_axioms(proj, log, preferred=()):
     return thms, axs, ""
 
 
+def valid_evidence_text(value):
+    """Reject ill-formed UTF-8 in data returned by a build job."""
+    if not isinstance(value, str):
+        return False
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
 def clean_hypotheses(rows):
     if not isinstance(rows, list):
         return None
-    return [{"name": h["name"][:300], "type": h["type"][:MAX_STATEMENT]}
-            for h in rows[:MAX_HYPOTHESES] if isinstance(h, dict) and isinstance(h.get("name"), str)
-            and isinstance(h.get("type"), str)]
+    return [{"name": h["name"][:300], "type": h["type"][:MAX_STATEMENT],
+             "type_truncated": len(h["type"]) > MAX_STATEMENT or h.get("type_truncated") is True}
+            for h in rows[:MAX_HYPOTHESES] if isinstance(h, dict) and valid_evidence_text(h.get("name"))
+            and valid_evidence_text(h.get("type"))]
 
 
 def clean_theorem_report(report):
@@ -357,11 +369,11 @@ def clean_theorem_report(report):
         if not isinstance(row, dict):
             continue
         name, statement, axioms = (row.get(k) for k in ("name", "statement", "axioms"))
-        if not isinstance(name, str) or not name or len(name) > 300 or name in seen:
+        if not valid_evidence_text(name) or not name.isprintable() or len(name) > 300 or name in seen:
             continue
-        if not isinstance(statement, str) or not statement or not isinstance(axioms, list):
+        if not valid_evidence_text(statement) or not statement or not isinstance(axioms, list):
             continue
-        if not all(isinstance(a, str) and a and len(a) <= 300 for a in axioms):
+        if not all(valid_evidence_text(a) and a.isprintable() and len(a) <= 300 for a in axioms):
             continue
         seen.add(name)
         axioms = sorted(set(axioms))
@@ -455,13 +467,17 @@ def read_manifest(src, proj):
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if isinstance(data, dict) and data.get("schema") == 1:
+        if isinstance(data, dict) and type(data.get("schema")) is int and data["schema"] == 1:
             return data
     return {}
 
 
-def mapped_declarations(mappings):
-    return list(dict.fromkeys(result["declaration"] for paper in mappings or [] for result in paper["results"]))
+def mapped_declarations(mappings, proj=None):
+    names = [result["declaration"] for paper in mappings or [] for result in paper["results"]]
+    if proj is not None:
+        _, theorem_names = challenge_module(proj)
+        names += [n for n in theorem_names[:MAX_THEOREM_ROWS] if manifest_text(n, 300)]
+    return list(dict.fromkeys(names))[:MAX_THEOREM_ROWS]
 
 
 def paper_mapping(r, source, pid, version):
@@ -536,6 +552,16 @@ def external_inputs(src, manifest_data, paths):
         if isinstance(data, list):
             rows.extend({**row, "catalogue": name} for row in data[:MAX_EXTERNAL_INPUTS] if isinstance(row, dict))
     return clean_external_inputs(rows) if rows else None
+
+
+def sorry_dependency_from(log):
+    path = Path(log).parent / "axioms.log"
+    if not path.is_file():
+        return None
+    text = path.read_text(errors="replace")
+    if re.search(r"^PAPERLANE_AXIOM sorryAx$", text, re.M):
+        return True
+    return False if "PAPERLANE_THEOREM_TOTAL " in text else None
 
 
 def declarations_from(log):
@@ -808,10 +834,11 @@ def run(repo, path, out, build_minutes=60, url=None, revision=None):
     if code != 0:
         result["reason"], result["lean_errors"] = failure_reason(text)
         return finish("fails", f"lake build exited with code {code}")
-    result["theorems"], result["axioms"], result["axiom_note"] = check_axioms(proj, log, mapped_declarations(result["paper_mappings"]))
+    result["theorems"], result["axioms"], result["axiom_note"] = check_axioms(proj, log, mapped_declarations(result["paper_mappings"], proj))
     result["declarations"] = declarations_from(log)
     result["theorem_report"] = theorem_report_from(log)
-    return finish("sorry" if result["sorries"] else "builds")
+    result["depends_on_sorry"] = sorry_dependency_from(log)
+    return finish("sorry" if result["sorries"] or result["depends_on_sorry"] else "builds")
 
 
 def clean(r):
@@ -828,7 +855,8 @@ def clean(r):
         "path": str(r.get("path") or "")[:200] if PATH_RE.match(str(r.get("path") or "")) else "",
         "commit": commit if re.fullmatch(r"[0-9a-f]{40}", commit) else None,
         "toolchain": re.sub(r"[^\w./:+-]", "", str(r.get("toolchain") or ""))[:100] or None,
-        "status": r["status"],
+        "status": "sorry" if r["status"] == "builds" and r.get("depends_on_sorry") is True else r["status"],
+        "depends_on_sorry": r.get("depends_on_sorry") if isinstance(r.get("depends_on_sorry"), bool) else None,
         "sorries": max(0, min(int(r.get("sorries") or 0), 100000)),
         "seconds": max(0, min(int(r.get("seconds") or 0), 100000)),
         "detail": re.sub(r"[^\w .,:'()-]", "", str(r.get("detail") or ""))[:200],
@@ -989,6 +1017,8 @@ def label(b, short=False):
         return "builds" if short else "builds, no sorry"
     if b["status"] == "sorry":
         n = b["sorries"]
+        if not n and b.get("depends_on_sorry"):
+            return "sorryAx" if short else "builds with a sorryAx dependency"
         return f"{n} sorry" if short else f"builds with {n} sorry warning{'s' if n != 1 else ''}"
     if b["status"] == "fails":
         if short:

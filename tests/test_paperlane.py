@@ -288,6 +288,17 @@ class LeanCheckTest(unittest.TestCase):
             h = json.loads(hist.read_text())["x/y"]
             self.assertEqual((len(h), h[0]["status"], h[0]["axiom_count"]), (2, "builds", 1))
 
+    def test_sorry_dependency_cannot_yield_green_badge(self):
+        result = leancheck.clean(dict(build_result("builds"), depends_on_sorry=True))
+        self.assertEqual(result["status"], "sorry")
+        self.assertEqual(result["sorries"], 0)
+        self.assertIn("sorryAx", leancheck.label(result))
+        self.assertIn("sorryAx", badge.value(result))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "axioms.log").write_text("PAPERLANE_AXIOM sorryAx\nPAPERLANE_THEOREM_TOTAL 1\n")
+            self.assertTrue(leancheck.sorry_dependency_from(root / "build.log"))
+
     def test_pinned_revision_validation_and_history(self):
         revision = "a" * 40
         valid = leancheck.clean(dict(build_result("builds"), commit=revision, requested_commit=revision))

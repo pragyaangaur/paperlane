@@ -163,7 +163,7 @@ jobs:
       # Sends once per issue, and only on the day of the issue. Until the repository variable
       # DIGEST_SEND is set to true, each email waits in Kit as a draft for a look first.
       - name: Send the email
-        if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.name == 'Daily feed'
+        if: (github.event_name == 'workflow_dispatch' && inputs.force == '') || github.event.workflow_run.name == 'Daily feed'
         env:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
           SEND: ${{ vars.DIGEST_SEND }}
