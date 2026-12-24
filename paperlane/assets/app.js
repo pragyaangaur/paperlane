@@ -334,7 +334,8 @@
     $("#paper-link").value = ref.url;
     pane.hidden = false;
     pane.innerHTML = '<p class="mono faint">Looking up the paper…</p>';
-    var requested = params.get("requested"), recordId = params.get("request"), timer, lastHTML;
+    var requested = params.get("requested"), recordId = params.get("request"), timer, lastHTML, lastValue, polling = false;
+    var progressPollMs = 6000;
     var api = document.body.dataset.requestApi || "", ticket = params.get("ticket"), viewKey = new URLSearchParams(location.hash.slice(1)).get("view") || "", automatic = false, indexData, busy = false;
     try {
       automatic = params.get("run") === "1" && sessionStorage.getItem("paperlane-check-intent") === ref.key;
@@ -343,6 +344,7 @@
     if (params.has("run")) {
       params.delete("run"); history.replaceState(null, "", location.pathname + "?" + params.toString());
     }
+    if (ticket) $("#paper-link").value = "";
     function heading(title, known) {
       return '<header class="request-head"><p class="mono faint">' + (ref.source === "arxiv" ? "arXiv" : "Hexagon") + ' · ' + esc(ref.ident) + '</p><h1>' + esc(title) + '</h1><p><a href="' + esc(ref.url) + '">Read paper ↗</a>' + (known ? ' · <a href="' + esc(known.page) + '">Paper report →</a>' : '') + '</p></header>';
     }
@@ -357,23 +359,58 @@
       var button = $("#start-one-off", pane);
       if (button) button.addEventListener("click", startOneOff);
     }
-    function showOneOff(value, error) {
+    function renderProgress(value, reconnecting) {
+      var progress = value && value.progress, phase = !value || value.state === "queued" ? "queued" : progress && progress.phase || "starting";
+      var stages = ["Start the check", "Find Lean code", "Build and check Lean code", "Review the results"];
+      var active = {queued: 0, starting: 0, finding: 1, preparing: 2, building: 2, reviewing: 3}[phase];
+      if (active === undefined) active = 0;
+      var details = {
+        queued: "Waiting for a checker to pick up your request.",
+        starting: "Starting a clean runner for your check.",
+        finding: "Reading the paper, searching GitHub and looking for Lean source files.",
+        preparing: "Getting the project and its Lean environment ready.",
+        building: "Running Lean and looking for build errors and unfinished proofs.",
+        reviewing: "Reviewing the build output and preparing your report."
+      };
+      var projects = progress && progress.projects || [];
+      var finished = projects.filter(function (project) { return ["finished", "interrupted"].includes(project.phase); }).length;
+      var html = '<div class="check-progress"><div class="progress-title"><h2>Live check</h2><span class="mono progress-live"><span class="live-dot"></span> Updates automatically</span></div>';
+      if (value && value.attempt > 1) html += '<p class="progress-note">Trying again after an interrupted check.</p>';
+      html += '<ol class="progress-steps" aria-label="Check progress">' + stages.map(function (label, i) {
+        var state = i < active ? "done" : i === active ? "current" : "waiting";
+        return '<li class="' + state + '"' + (state === "current" ? ' aria-current="step"' : '') + '><span class="progress-marker" aria-hidden="true">' + (state === "done" ? "✓" : "") + '</span><div><strong>' + esc(label) + '</strong><span class="sr">' + (state === "done" ? " Completed." : state === "current" ? " In progress." : " Waiting.") + '</span>' + (state === "current" ? '<p>' + esc(details[phase] || details.starting) + '</p>' : '') + '</div></li>';
+      }).join("") + '</ol>';
+      if (projects.length) {
+        var projectLabels = {waiting: "Waiting", preparing: "Preparing", building: "Checking", collecting: "Collecting results", finished: "Check finished", interrupted: "Interrupted"};
+        html += '<div class="progress-projects"><div class="progress-project-heading"><strong>Lean projects found</strong><span class="mono">' + finished + ' of ' + projects.length + ' finished</span></div><ul>' + projects.map(function (project) {
+          return '<li><span>' + esc(project.name) + '</span><span class="mono">' + esc(projectLabels[project.phase] || "Waiting") + '</span></li>';
+        }).join("") + '</ul></div>';
+      }
+      var delayed = value && value.state === "checking" && progress && progress.observed_at && Date.now() / 1000 - progress.observed_at > 45;
+      if (reconnecting || delayed) html += '<p class="progress-note" role="status">Waiting for the next progress update…</p>';
+      html += '</div><p class="progress-return">Builds can take a while. You can bookmark this page and return later. Your check is private and the result stays here for 24 hours after it finishes.</p>';
+      return html;
+    }
+    function showOneOff(value, error, reconnecting) {
+      if (!error && value) lastValue = value;
       var known = lookupKnown(indexData), result = value && value.result;
       var title = result && result.title || known && known.title || (ref.source === "arxiv" ? "arXiv" : "Hexagon") + ": " + ref.ident;
       var html = heading(title, known);
       if (error) {
         html += '<p class="result-error">' + esc(error) + '</p>' + (timer ? "" : startButton("Try a new check"));
       } else if (!value || value.state === "queued" || value.state === "checking") {
-        var queued = !value || value.state === "queued";
-        html += '<p class="request-message"><span class="live-dot"></span> ' + (queued ? "Your check is queued." : "We are checking the paper's Lean code.") + '</p><p>Checks start automatically and builds can take a while. Keep this page open, or bookmark it to return later.</p><p class="faint">This is a one-off check. It stays out of the public results catalogue.</p>';
+        html += renderProgress(value, reconnecting);
       } else {
         html += '<h2>' + esc(value.state === "complete" ? "Your check is ready" : value.state === "no-code" ? "No buildable Lean code found" : "Check incomplete") + '</h2><p>' + esc(result && result.message || "The check has finished.") + '</p>' + renderProjects(result && result.observations);
         if (result && result.warnings && result.warnings.length) html += '<p class="faint">' + esc(result.warnings.join(" ")) + '</p>';
         html += '<p class="faint">This result is available at this link for 24 hours.</p>' + startButton("Run another check");
       }
-      if (known && (!value || value.state === "queued" || value.state === "checking")) html += '<h2>Last published result</h2>' + renderProjects(known.projects);
+      if (known && known.projects.length && (!value || value.state === "queued" || value.state === "checking")) html += '<details class="previous-check"><summary>Last published result</summary>' + renderProjects(known.projects) + '</details>';
       if (html !== lastHTML) {
-        lastHTML = html; pane.innerHTML = html; externalize(pane); renderMath(pane); bindStart(); bindCopies();
+        var previous = $(".previous-check", pane), expanded = previous && previous.open;
+        lastHTML = html; pane.innerHTML = html;
+        if (expanded && $(".previous-check", pane)) $(".previous-check", pane).open = true;
+        externalize(pane); renderMath(pane); bindStart(); bindCopies();
       }
     }
     function bindCopies() {
@@ -386,20 +423,25 @@
       });
     }
     function pollOneOff() {
-      if (!ticket) return;
-      fetch(api + "/api/check/" + encodeURIComponent(ticket), {cache: "no-store", headers: viewKey ? {"X-Paperlane-View": viewKey} : {}}).then(async function (response) {
+      if (!ticket || polling) return;
+      var polledTicket = ticket;
+      polling = true;
+      fetch(api + "/api/check/" + encodeURIComponent(polledTicket), {cache: "no-store", headers: viewKey ? {"X-Paperlane-View": viewKey} : {}}).then(async function (response) {
         var value = await response.json();
+        if (ticket !== polledTicket) return;
         if (!response.ok) {
           if (response.status === 404) { clearInterval(timer); timer = null; showOneOff(null, value.message); return; }
           throw Error(value.message || "Check status is temporarily unavailable.");
         }
         showOneOff(value);
         if (value.state !== "queued" && value.state !== "checking") { clearInterval(timer); timer = null; }
-      }).catch(function (error) { showOneOff(null, error.message + " Retrying…"); });
+      }).catch(function () {
+        if (ticket === polledTicket) showOneOff(lastValue || {state: "checking"}, null, true);
+      }).finally(function () { polling = false; });
     }
     function startOneOff() {
       if (!api || busy) return;
-      busy = true; clearInterval(timer); timer = null; ticket = null;
+      busy = true; clearInterval(timer); timer = null; ticket = null; lastValue = null; lastHTML = null;
       track("request-paper-check");
       pane.innerHTML = heading(ref.url, lookupKnown(indexData)) + '<p>Starting your check…</p>';
       fetch(api + "/api/check", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({paper: ref.key})}).then(async function (response) {
@@ -407,7 +449,8 @@
         if (!response.ok || !value.id) throw Error(value.message || "Could not start the check.");
         ticket = value.id; viewKey = value.view_key || "";
         history.replaceState(null, "", location.pathname + "?" + new URLSearchParams({paper: ref.key, ticket: ticket}).toString() + (viewKey ? "#" + new URLSearchParams({view: viewKey}).toString() : ""));
-        showOneOff(value); timer = setInterval(pollOneOff, 15000);
+        if ($("#paper-link").value === ref.url) $("#paper-link").value = "";
+        showOneOff(value); timer = setInterval(pollOneOff, progressPollMs); pollOneOff();
       }).catch(function (error) { showOneOff(null, error.message); }).finally(function () { busy = false; });
     }
     function renderProjects(projects) {
@@ -418,7 +461,9 @@
         var report = reportURL ? '<a class="request-report" href="' + esc(reportURL) + '">' + (project.badge ? 'View report →' : 'View code ↗') + '</a>' : "";
         var button = project.badge ? '<button class="link mono request-copy" data-badge="' + esc(project.badge) + '" data-report="' + esc(project.report) + '">Copy badge</button>' : "";
         var date = project.checked_at ? '<span class="mono faint">Checked ' + esc(project.checked_at.slice(0, 10)) + '</span>' : "";
-        var detail = project.detail && project.status !== "builds" ? '<p class="result-error">' + esc(project.detail) + '</p>' : "";
+        var issue = project.status === "fails" && project.label && project.label.startsWith("does not build: ") ? project.label.slice(16) : project.detail;
+        if (project.status === "sorry" && project.label) issue = project.label;
+        var detail = issue && project.status !== "builds" ? '<p class="result-error">' + esc(issue.charAt(0).toUpperCase() + issue.slice(1)) + '</p>' : "";
         var commit = project.commit ? '<span class="mono faint">Commit ' + esc(project.commit.slice(0,8)) + '</span>' : "";
         return '<li><div><strong>' + esc(project.name) + '</strong><span class="status-pill ' + esc(project.status) + '">' + esc(status) + '</span></div>' + detail + '<div class="request-actions">' + report + button + date + commit + '</div></li>';
       }).join("") + '</ul>';
@@ -461,7 +506,7 @@
         $("#retry-check-status").addEventListener("click", update);
       });
     }
-    timer = setInterval(ticket && api ? pollOneOff : update, ticket && api ? 15000 : 20000);
+    timer = setInterval(ticket && api ? pollOneOff : update, ticket && api ? progressPollMs : 20000);
     update();
   }
 
