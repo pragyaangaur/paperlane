@@ -1,9 +1,13 @@
 """Offline tests for the public Hexagon API adapter."""
+import json
+import tempfile
 import unittest
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
-from paperlane import hexagon, leancheck
+from paperlane import hexagon, leancheck, render
+from tests.test_paperlane import sample_day, build_result
 
 
 NOW = datetime(2026, 12, 24, 12, tzinfo=timezone.utc)
@@ -64,3 +68,26 @@ class HexagonTest(unittest.TestCase):
         old = {"repo": "x/y", "status": "builds", "checked_at": "2026-11-01T00:00:00Z", "path": "lean"}
         self.assertEqual(leancheck.plan_evidence({"x/y": old}), [{"repo": "x/y", "path": "lean"}])
         self.assertEqual(leancheck.plan_evidence({"x/y": dict(old, theorem_report=None, external_inputs=None)}), [])
+
+    def test_render_source_namespaces_and_shared_repo(self):
+        data = hexagon.merge({}, [work(pid="2610.00001")], NOW, check_github=False)
+        hp = data["papers"][0]
+        hp["signals"].update(github=[{"repo": "x/y", "lean": True}], lean_repo=True)
+        result = {"x/y": build_result("builds")}
+        with tempfile.TemporaryDirectory() as tmp:
+            render.build([sample_day()], tmp, "https://example.org/paperlane", built_dt=NOW, lean=result, hex_data=data)
+            out = Path(tmp)
+            arxiv = json.loads((out / "lean/papers.json").read_text())["papers"]
+            hex_data = json.loads((out / "lean/hexagon-papers.json").read_text())["papers"]
+            self.assertEqual(arxiv["2610.00001"]["arxiv"], "2610.00001")
+            self.assertEqual(hex_data["2610.00001"]["hexagon"], "2610.00001")
+            self.assertNotIn("arxiv", hex_data["2610.00001"])
+            self.assertTrue((out / "lean/arxiv/2610.00001.svg").is_file())
+            self.assertTrue((out / "lean/hexagon/2610.00001.svg").is_file())
+            page = (out / "lean/x/y.html").read_text()
+            self.assertIn("arXiv:2610.00001", page)
+            self.assertIn("hexagon:2610.00001", page)
+            self.assertIn("https://hexagonmath.org/abs/2610.00001v1", page)
+            self.assertIn("hexagon:2610.00001v1", (out / "hexagon.html").read_text())
+            self.assertIn("lean:hexagon:2610.00001", (out / "lean/hexagon-feed.xml").read_text())
+            self.assertNotIn("hexagon:2610.00001", (out / "latest.json").read_text())

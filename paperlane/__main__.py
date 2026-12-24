@@ -88,7 +88,7 @@ def cmd_build(args):
     # GitHub reports a custom domain as http:// until HTTPS is enforced for the project, but the site is served over HTTPS.
     base = re.sub(r"^http://(?!localhost\b|127\.0\.0\.1\b)", "https://", args.base_url)
     render.build(days, args.out, base, goatcounter=args.goatcounter, kit_form=args.kit_form, lean=lean,
-                 licences=licenses.load(args.licenses), history=leancheck.load(args.history))
+                 licences=licenses.load(args.licenses), history=leancheck.load(args.history), hex_data=hexagon.load(args.hexagon))
 
 
 def cmd_lean_plan(args):
@@ -261,6 +261,7 @@ def main():
     b.add_argument("--lean", default="data/lean.json", help="stored Lean build results")
     b.add_argument("--licenses", default="data/licenses.json", help="stored code licences of the Lean repositories")
     b.add_argument("--history", default="data/lean-history.json", help="every Lean check, oldest first")
+    b.add_argument("--hexagon", default=str(hexagon.STORE), help="stored Hexagon works")
     li = sub.add_parser("licenses", help="look up the code licence of every checked Lean repository on GitHub")
     li.add_argument("--lean", default="data/lean.json")
     li.add_argument("--licenses", default="data/licenses.json")

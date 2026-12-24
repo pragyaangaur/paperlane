@@ -80,6 +80,15 @@
     var m = s.match(/(?:^|[^\d.])(\d{4}\.\d{4,5})(v\d+)?(?![\d.])/) || s.match(/([a-z][a-z-]*(?:\.[A-Z]{2})?\/\d{7})(v\d+)?/i);
     return m ? { id: m[1], v: m[2] || "" } : null;
   }
+  function parseHexagonId(raw) {
+    var s = (raw || "").trim();
+    try { s = decodeURIComponent(s); } catch (e) {}
+    var m = s.match(/^(?:hexagon:|https?:\/\/(?:www\.)?hexagonmath\.org\/(?:abs\/|pdf\/)?)(\d{4}\.\d{5})(v[1-9]\d*)?(?:[/?#].*)?$/i);
+    return m ? { id: m[1], v: m[2] || "" } : null;
+  }
+  function openHexagon(parsed) {
+    location.href = prefix + "hexagon.html?q=" + encodeURIComponent("hexagon:" + parsed.id + parsed.v);
+  }
   function anchorOf(id) { return id.replace("/", "-"); }
 
   // ---------- Ranking ----------
@@ -195,6 +204,8 @@
     form.addEventListener("click", function () { $("input", form).focus(); });
     form.addEventListener("submit", function (e) {
       var input = $("input", form);
+      var hex = parseHexagonId(input.value);
+      if (hex) { e.preventDefault(); openHexagon(hex); return; }
       var parsed = parseId(input.value);
       if (!parsed) return;
       var here = document.getElementById(anchorOf(parsed.id));
@@ -899,6 +910,8 @@
     var status = $("#lk-status"), title = $("#lk-title");
     if (!raw) return;
     $("form.lookup input").value = raw;
+    var hex = parseHexagonId(raw);
+    if (hex) { openHexagon(hex); return; }
     var parsed = parseId(raw);
     if (!parsed) {
       status.innerHTML = "That does not look like an arXiv link or id. Try one like <code>2610.30655</code>.";
@@ -1245,6 +1258,43 @@
     }).catch(function () { $("#mine-stats").textContent = "The newest issue could not be loaded."; });
   }
 
+  function hexagonPage() {
+    var bar = $("#hexagon-filters");
+    if (!bar) return;
+    var q = $("#hexagon-q"), field = $("#hexagon-field"), lean = $("#hexagon-lean");
+    var stats = $("#hexagon-stats"), lookup = $("#hexagon-lookup");
+    var originalStats = stats.textContent;
+    var cards = $$(".hexagon-work");
+    q.value = new URLSearchParams(location.search).get("q") || "";
+    function show() {
+      var raw = q.value.trim();
+      var parsed = parseHexagonId(raw) || (/^\d{4}\.\d{5}(?:v[1-9]\d*)?$/.test(raw) ? parseHexagonId("hexagon:" + raw) : null);
+      var words = (parsed ? parsed.id : raw.toLowerCase()).split(/\s+/).filter(Boolean);
+      var count = 0;
+      cards.forEach(function (card) {
+        var matches = words.every(function (word) { return card.dataset.search.toLowerCase().indexOf(word) >= 0; });
+        matches = matches && (!field.value || card.dataset.cats.split(" ").indexOf(field.value) >= 0);
+        matches = matches && (!lean.checked || card.dataset.lean === "true");
+        card.hidden = !matches;
+        if (matches) count++;
+      });
+      stats.textContent = raw || field.value || lean.checked ? count + " of " + cards.length + " works match." : originalStats;
+      lookup.replaceChildren();
+      lookup.hidden = !parsed;
+      if (parsed) {
+        var a = document.createElement("a");
+        a.href = "https://hexagonmath.org/abs/" + parsed.id + parsed.v;
+        a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Open hexagon:" + parsed.id + parsed.v + " on Hexagon";
+        lookup.appendChild(a);
+      }
+    }
+    q.addEventListener("input", show);
+    field.addEventListener("change", show);
+    lean.addEventListener("change", show);
+    show();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     interestsSync();
     signups();
@@ -1261,6 +1311,7 @@
     copyButtons();
     lookupPage();
     minePage();
+    hexagonPage();
     externalize();
     lazyMath($("main"));
     drift();
