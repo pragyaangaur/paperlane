@@ -314,6 +314,18 @@
         location.href = "check.html?" + new URLSearchParams({paper: ref.key, run: "1"}).toString();
       });
     });
+    $$("[data-run-paper-check]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.defaultPrevented) return;
+        var ref = paperRef(link.dataset.runPaperCheck);
+        if (!ref) return;
+        try { sessionStorage.setItem("paperlane-check-intent", ref.key); } catch (_) { return; }
+        var destination = new URL(link.href);
+        destination.searchParams.set("run", "1");
+        event.preventDefault();
+        location.href = destination.href;
+      });
+    });
   }
 
   function friendlyStatus(status) {
@@ -388,7 +400,7 @@
       }
       var delayed = value && value.state === "checking" && progress && progress.observed_at && Date.now() / 1000 - progress.observed_at > 45;
       if (reconnecting || delayed) html += '<p class="progress-note" role="status">Waiting for the next progress update…</p>';
-      html += '</div><p class="progress-return">Builds can take a while. You can bookmark this page and return later. Your check is private and the result stays here for 24 hours after it finishes.</p>';
+      html += '</div><p class="progress-return">Builds can take a while. Bookmark this page to return later. Your result stays at this link for 24 hours after it finishes.</p>';
       return html;
     }
     function showOneOff(value, error, reconnecting) {
