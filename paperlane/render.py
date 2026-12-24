@@ -406,6 +406,8 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
         rows.append(("log", f'<a href="{esc(r["run"])}" target="_blank" rel="noopener">the build run on GitHub</a>'))
     facts = "".join(f'<div><dt class="mono">{k}</dt><dd>{v}</dd></div>' for k, v in rows)
     assumed = external_input_html(r)
+    scope = "The build passed. The separate axiom and theorem inspection was unavailable." if r["status"] == "builds" and r.get("axioms") is None else ""
+    revision = f' · <a href="https://github.com/{esc(repo)}/tree/{esc(r["commit"])}">Commit {esc(r["commit"][:8])}</a>' if r.get("commit") else ""
     note = ""
     n = lean_notes().get(repo)
     if n:
@@ -420,8 +422,9 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     body = f"""<div class="wrap prose lean-page simple-report">
 <header class="issue-head"><p class="kicker mono">Lean check</p><h1>{esc(simple_status(r["status"]))}.</h1><p class="repo-name"><a href="https://github.com/{esc(repo)}" target="_blank" rel="noopener">{esc(repo)} ↗</a></p></header>
 <section class="simple-result"><p>{esc(status_sentence(r["status"]))}</p>
-{f'<p class="result-error">{esc(r["detail"])}</p>' if r.get("detail") and r["status"] not in ("builds", "sorry") else ""}
-<div class="badge-actions"><img src="{prefix}lean/{esc(repo)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy badge</button><button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""}</p><pre id="snip-md" hidden>{esc(md)}</pre></section>
+{f'<p class="result-error">{esc(leancheck.label(r))}. {esc(r["detail"])}</p>' if r.get("detail") and r["status"] not in ("builds", "sorry") else ""}
+{f'<p class="result-error">{esc(scope)}</p>' if scope else ""}
+<div class="badge-actions"><img src="{prefix}lean/{esc(repo)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy README badge</button><button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{revision}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""}</p><pre id="snip-md" hidden>{esc(md)}</pre></section>
 <h2>Paper{'' if len(papers) == 1 else 's'}</h2><ul class="lean-papers">{''.join(items) or '<li>Repository listed without an associated paper.</li>'}</ul>
 <details class="technical-panel"><summary>Full check details</summary>
 {"".join(mapping_scope_html(r, p) for p, _ in papers)}<dl class="facts">{facts}</dl>
@@ -681,7 +684,37 @@ def catalogue_status(p, results):
     return statuses or ["unlocated"]
 
 
+def paper_project_cards(p, results, prefix=""):
+    items = []
+    for g in p["signals"]["github"]:
+        repo = g["repo"]
+        result = results.get(repo)
+        report = f"{prefix}lean/{repo}.html" if result else f"https://github.com/{repo}"
+        svg = f"{prefix}lean/{repo}.svg" if result else None
+        items.append((repo, f"https://github.com/{repo}", result, report, svg, "queued"))
+    if p.get("source_artifact"):
+        artifact = p["source_artifact"]
+        result = artifact.get("result")
+        report = prefix + artifacts.report_path(result["artifact_id"]) if result else artifact["url"]
+        svg = report.removesuffix(".html") + ".svg" if result else None
+        items.append(("Paper source archive", artifact["url"], result, report, svg, "source-only"))
+    if not items:
+        return '<p>We have not located a public Lean project for this paper yet.</p>'
+    rows = []
+    for name, code, result, report, svg, fallback in items:
+        status = result["status"] if result else fallback
+        actions = f'<a href="{esc(report)}">View build report →</a>' if result else f'<a href="{esc(code)}">View source ↗</a>'
+        if result:
+            actions += f'<button class="link mono" data-copy-badge="{esc(svg)}" data-report="{esc(report)}">Copy badge</button>'
+        date = f'<span class="mono faint">Checked {esc(result["checked_at"][:10])}</span>' if result else ""
+        detail = f'<p class="result-error">{esc(leancheck.label(result))}. {esc(result.get("detail") or "")}</p>' if result and status in ("fails", "error", "timeout") else ""
+        rows.append(f'<li><div><a href="{esc(code)}" class="project-name">{esc(name)}</a><span class="status-pill {status}">{esc(simple_status(status))}</span></div>{detail}<div class="request-actions">{actions}{date}</div></li>')
+    return '<ul class="request-projects paper-projects">' + ''.join(rows) + '</ul>'
+
+
 def catalogue_links(p, results, prefix="", detailed=True):
+    if not detailed:
+        return paper_project_cards(p, results, prefix)
     parts = []
     for g in p["signals"]["github"]:
         repo = g["repo"]
@@ -727,7 +760,7 @@ def status_sentence(status):
 def check_form(action="check.html"):
     return f"""<form class="paper-check-form" action="{action}" method="get" data-paper-check>
 <label class="sr" for="paper-link">arXiv or Hexagon paper link</label>
-<div class="paper-check-field"><input id="paper-link" name="paper" type="text" placeholder="Paste a paper link" required autocomplete="off" spellcheck="false"><button type="submit">Check paper <span aria-hidden="true">→</span></button></div>
+<div class="paper-check-field"><input id="paper-link" name="paper" type="text" placeholder="Paste a paper link" required autocomplete="off" spellcheck="false"><button type="submit">Find check <span aria-hidden="true">→</span></button></div>
 <p class="check-form-error" aria-live="polite" hidden></p></form>"""
 
 
@@ -746,20 +779,36 @@ def catalogue_cards(entries, results):
         if p.get("source_artifact") and p["source_artifact"].get("result"):
             dates.append(p["source_artifact"]["result"]["checked_at"])
         checked_at = max(dates, default="")
-        date_label = checked_at[:10] if checked_at else day["date"]
-        content = f'<article class="catalog-row simple-row"><div class="simple-title"><p class="catalog-meta mono">{label} · {esc(date_label)}</p><h2><a href="p/{catalogue_slug(p)}.html">{tex_text(p["title"])}</a></h2></div><div class="card-status">{check_status_badges(statuses)}</div></article>'
-        rows.append({"source": source, "status": statuses, "search": search.lower(), "html": content, "checked_at": checked_at, "listed": day["date"]})
+        date_label = f"Checked {checked_at[:10]}" if checked_at else f"Found {day['date']}"
+        authors = authors_text(p.get("authors", []), 3)
+        author_line = f'<p class="card-authors">{esc(authors)}</p>' if authors else ""
+        content = f'<article class="catalog-row simple-row"><div class="simple-title"><p class="catalog-meta mono">{label} · {esc(date_label)}</p><h2><a href="p/{catalogue_slug(p)}.html">{tex_text(p["title"])}</a></h2>{author_line}</div><div class="card-status" aria-label="Lean project results">{check_status_badges(statuses)}</div></article>'
+        projects = [g["repo"].lower() for g in p["signals"]["github"] if g["repo"] in results]
+        if p.get("source_artifact") and p["source_artifact"].get("result"):
+            projects.append(artifacts.paper_id(p))
+        rows.append({"source": source, "id": p["id"], "version": p.get("version", 1), "status": statuses, "search": search.lower(), "html": content, "checked_at": checked_at, "listed": day["date"], "projects": projects})
     return sorted(rows, key=lambda row: (row["checked_at"], row["listed"]), reverse=True)
 
 
 def home_html(cards, base, built):
     checked = [row for row in cards if row["checked_at"]]
-    recent = ''.join(row["html"] for row in checked[:3])
+    recent_rows, repeated = [], []
+    seen = set()
+    for row in checked:
+        projects = set(row.get("projects", []))
+        if projects and projects <= seen:
+            repeated.append(row)
+            continue
+        recent_rows.append(row)
+        seen.update(projects)
+        if len(recent_rows) == 3:
+            break
+    recent = ''.join(row["html"] for row in (recent_rows + repeated)[:3])
     body = f"""<div class="wrap check-home"><section class="paper-hero">
 <h1>Mathematics,<br><em>put to the test.</em></h1>
 <p class="hero-desc">We look for Lean code in maths papers on arXiv and Hexagon and check that it runs.</p>
 {check_form()}
-<p class="form-hint">Free to use. Confirm new checks on GitHub.</p>
+<p class="form-hint">Free to browse and look up checks. No account needed.</p>
 <p class="daily-note mono"><span class="live-dot"></span> Checking papers every day <span>·</span> <a href="checks.html">{len(checked):,} papers checked</a></p></section>
 <section class="home-recent"><div class="recent-heading"><h2>Recently checked</h2><a class="mono" href="checks.html">See all checks →</a></div>{recent or '<p>Results will appear as checks finish.</p>'}</section></div>"""
     return page("Paperlane · Does the proof run?", body, "", built, "We find Lean code behind maths papers and check that it runs.", base, "home", "home", "index.html")
@@ -769,17 +818,15 @@ def catalogue_html(entries, results, base, built, cards=None):
     cards = catalogue_cards(entries, results) if cards is None else cards
     checked = [row for row in cards if row["checked_at"]]
     body = f"""<div class="wrap catalog"><header class="issue-head"><h1>Recent <em>checks.</em></h1><p class="lede small">New results from arXiv and Hexagon, updated every day.</p></header>
-<div class="catalog-controls"><label class="catalog-search"><span class="sr">Search papers</span><input id="catalog-q" type="search" placeholder="Search by paper, author or repository" autocomplete="off"></label>
+<div class="catalog-controls"><label class="catalog-search"><span class="sr">Search papers</span><input id="catalog-q" type="search" placeholder="Search by title, author, paper ID or repository" autocomplete="off"></label>
 <div class="catalog-filters mono"><label><span class="sr">Source</span><select id="catalog-source"><option value="">Both sources</option><option value="arxiv">arXiv</option><option value="hexagon">Hexagon</option></select></label><label><span class="sr">Result</span><select id="catalog-status"><option value="checked">Checked papers</option><option value="">All discovered papers</option><option value="builds">Builds</option><option value="sorry">Builds with gaps</option><option value="fails">Does not build</option><option value="timeout">Timed out</option><option value="error">Check error</option><option value="queued">Waiting to check</option><option value="source-only">Lean source files</option><option value="unlocated">Code not found</option></select></label><label><span class="sr">Sort</span><select id="catalog-sort"><option value="checks">Latest checks</option><option value="papers">Newest papers</option></select></label></div></div>
 <div class="catalog-heading mono"><span id="catalog-count" aria-live="polite">{len(checked):,} papers</span><a href="index.html">Check a paper →</a></div>
-<div id="catalog-list">{''.join(row["html"] for row in checked[:20])}</div><p id="catalog-empty" hidden>No matching papers. <a href="index.html">Check one yourself.</a></p><button class="btn ghost" id="catalog-more"{" hidden" if len(checked) <= 20 else ""}>Show more</button><noscript><p><a href="lean/catalogue.json">Full paper catalogue JSON</a></p></noscript><p class="catalog-end mono"><a href="lean.html">Browse by repository</a> · <a href="feed.xml">RSS feed</a></p></div>"""
+<div id="catalog-list">{''.join(row["html"] for row in checked[:20])}</div><p id="catalog-empty" hidden>No matching papers. <a href="index.html" id="check-search-link">Look up a paper by its link.</a></p><button class="btn ghost" id="catalog-more"{" hidden" if len(checked) <= 20 else ""}>Show more</button><noscript><p><a href="lean/catalogue.json">Full paper catalogue JSON</a></p></noscript><p class="catalog-end mono"><a href="lean.html">Browse by repository</a> · <a href="feed.xml">RSS feed</a></p></div>"""
     return page("Recent checks · Paperlane", body, "", built, "Recent Lean build checks from arXiv and Hexagon.", base, "catalogue", "checks", "checks.html")
 
 
 def check_html(base, built):
-    body = f"""<div class="wrap check-page"><header class="issue-head"><h1>Check a paper.</h1><p class="lede small">Find its Lean code and see whether it builds.</p></header>{check_form()}
-<p class="form-hint">New checks are confirmed on GitHub. You can leave this page open while the check runs.</p>
-<section id="paper-check-result" class="request-result" aria-live="polite" hidden></section><noscript><p><a href="{REPO}/issues/new?title=Check%20paper%3A%20">Submit a paper check on GitHub</a>.</p></noscript></div>"""
+    body = f"""<div class="wrap check-page"><section id="paper-check-result" class="request-result" aria-live="polite" hidden></section><div class="check-entry"><header class="issue-head"><h1>Check a paper.</h1><p class="lede small">Look up a paper’s existing Lean check.</p></header><p class="check-another-label" hidden>Check another paper</p>{check_form()}</div><noscript><p><a href="checks.html">Browse existing checks</a>.</p></noscript></div>"""
     return page("Check a paper · Paperlane", body, "", built, "Request a Lean check for an arXiv or Hexagon paper.", base, "check-page", "home", "check.html")
 
 
@@ -792,13 +839,13 @@ def public_check_index(entries, results, requested):
             repo = g["repo"]
             r = results.get(repo)
             projects.append({"name": repo, "status": r["status"] if r else "queued", "report": f"lean/{repo}.html" if r else f"https://github.com/{repo}", "badge": f"lean/{repo}.svg" if r else None,
-                             "detail": r.get("detail") if r else None})
+                             "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None})
         if p.get("source_artifact"):
             artifact = p["source_artifact"]
             r = artifact.get("result")
             report = artifacts.report_path(r["artifact_id"]) if r else artifact["url"]
             projects.append({"name": "Paper source files", "status": r["status"] if r else "source-only", "report": report,
-                             "badge": report.removesuffix(".html") + ".svg" if r else None, "detail": r.get("detail") if r else None})
+                             "badge": report.removesuffix(".html") + ".svg" if r else None, "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None})
         papers[ident] = {"title": p["title"], "version": p.get("version", 1), "page": f"p/{catalogue_slug(p)}.html", "url": p["links"]["abs"], "projects": projects, "statuses": catalogue_status(p, results)}
     return {"papers": papers, **paper_requests.public_data(requested)}
 
@@ -807,7 +854,7 @@ def catalogue_paper_html(p, day, results, base, built):
     ref = f'{p["source"]}:{p["id"]}v{p.get("version", 1)}'
     check = "../check.html?paper=" + urllib.parse.quote(ref, safe="")
     body = f"""<div class="wrap prose paper-report"><header class="issue-head"><p class="kicker mono">{source} · {esc(p['id'])}v{p.get('version', 1)}</p><h1>{tex_text(p['title'])}</h1><p class="authors">{esc(authors_text(p.get('authors', []), 12))}</p><p class="mono"><a href="{esc(p['links']['abs'])}">Read paper ↗</a> · <button type="button" class="link mono" data-share="paper">share</button></p></header>
-<section class="simple-result"><div class="result-heading"><h2>Lean check</h2>{check_status_badges(catalogue_status(p, results))}</div>{catalogue_links(p, results, '../', detailed=False)}<a class="btn ghost" href="{check}">Check this paper again →</a><p class="faint result-note">A build tells us whether the Lean code runs. The report shows unfinished proofs and assumptions when available.</p></section>
+<section class="simple-result"><div class="result-heading"><h2>Lean check</h2></div>{catalogue_links(p, results, '../', detailed=False)}<a class="btn ghost" href="{check}">Look up this paper →</a><p class="faint result-note">A green badge means the Lean project ran successfully. Open the report for proof gaps, assumptions and the exact code checked.</p></section>
 <details class="technical-panel"><summary>More about the formalization</summary>{catalogue_links(p, results, '../')}{single_mapping_html(p)}<p><a href="{catalogue_slug(p)}.md">Paper and check details as Markdown</a></p></details></div>"""
     return page(f"{p['title']} · Paperlane", body, "../", built, f"Lean check for {p['title']}", base, "single", "", f"p/{catalogue_slug(p)}.html")
 
@@ -827,7 +874,7 @@ def catalogue_about(base, built):
 <p>Mathematicians publish hundreds of papers every day. Some share their proofs in Lean, a tool that lets a computer check mathematical reasoning. Finding the code and getting it to run takes time, even when the authors have done the work.</p>
 <p>Paperlane does that work every day. We go through arXiv and Hexagon papers, look for the Lean code on GitHub or in the paper's source files, and build it on a fresh machine. If the code runs, we give it a badge. If it doesn't, we share what went wrong.</p>
 <h2 id="tags">What the result means</h2><p>A green badge means the project builds. A detailed report also lists unfinished proofs and assumptions when available. Comparing a Lean statement with the claims made in the paper still takes mathematical judgment.</p>
-<h2 id="submit">Have a paper?</h2><p><a href="index.html">Enter its link</a> and we'll check it for you. New requests are confirmed on GitHub and run automatically. You can also <a href="{REPO}/issues/new?title=Lean%20project%20submission">send a missing repository or correction</a>.</p>
+<h2 id="submit">Have a paper?</h2><p><a href="index.html">Enter its link</a> to find its existing check. You can also <a href="{REPO}/issues/new?title=Lean%20project%20submission">suggest a paper for the public catalogue or report a correction on GitHub</a>.</p>
 <details class="technical-panel" id="data"><summary>Data, technical details and integrations</summary><p>We record the exact source revision, Lean version, build status, theorem details, axioms and permanent receipts. The data is available under CC BY 4.0 and the code is open source.</p><p><a href="lean/catalogue.json">Paper catalogue JSON</a> · <a href="lean/papers.json">arXiv results</a> · <a href="lean/hexagon-papers.json">Hexagon results</a> · <a href="lean/source-builds.json">Source builds</a> · <a href="feed.xml">Lean RSS</a> · <a href="llms.txt">Agent guide</a></p><p>{ARXIV_THANKS} Hexagon metadata comes from its public API. <a href="{REPO}">Source code on GitHub</a>.</p></details></div>"""
     return page("About · Paperlane", body, "", built, "How Paperlane checks Lean code from new maths papers.", base, "about", "about", "about.html")
 
@@ -905,7 +952,7 @@ def redirect_html(target):
     script = ('const target=new URL(' + json.dumps(target) + ',location.href);'
               'const old=new URLSearchParams(location.search);'
               'for(const key of ["q","source","status","sort"]){if(old.get(key))target.searchParams.set(key,old.get(key));}'
-              'if(!target.searchParams.has("q")){const query=old.get("id")||old.get("cat");if(query)target.searchParams.set("q",query);}'
+              'if(!target.searchParams.has("q")){const query=old.get("id")||old.get("cat")||old.get("a")||old.get("f");if(query)target.searchParams.set("q",query);}'
               'location.replace(target.href);')
     return f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Paperlane Lean catalogue</title><script>{script}</script><noscript><meta http-equiv="refresh" content="0; url={esc(target)}"></noscript><a href="{esc(target)}">Open the Lean catalogue</a></html>'
 
@@ -956,7 +1003,8 @@ def build(days, out, base, built_dt=None, goatcounter=None, lean=None, licences=
     (out / "llms.txt").write_text(f"# Paperlane\n\nIndependent Lean build checks for arXiv and Hexagon papers. A passing build records compilation at a specific commit.\n\n- [All tracked papers]({base}/lean/catalogue.json)\n- [arXiv checks]({base}/lean/papers.json)\n- [Hexagon checks]({base}/lean/hexagon-papers.json)\n- [Source archive checks]({base}/lean/source-builds.json)\n- [Latest checks RSS]({base}/feed.xml)\n- [Method and submission]({base}/about.html)\n")
     for name in ("today", "archive"):
         (out / f"{name}.html").write_text(redirect_html("checks.html"))
-    for name in ("mine", "ask", "email"):
+    (out / "mine.html").write_text(redirect_html("checks.html"))
+    for name in ("ask", "email"):
         (out / f"{name}.html").write_text(redirect_html("index.html"))
     (out / "paper.html").write_text(redirect_html("check.html"))
     (out / "hexagon.html").write_text(redirect_html("checks.html?source=hexagon"))

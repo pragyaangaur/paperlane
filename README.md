@@ -6,7 +6,7 @@ Paperlane looks for Lean code behind mathematics papers on arXiv and Hexagon and
 
 [Check a paper](https://pragyaangaur.dev/paperlane/) · [Recent checks](https://pragyaangaur.dev/paperlane/checks.html) · [How it works](https://pragyaangaur.dev/paperlane/about.html)
 
-Paste any arXiv or Hexagon paper link into the homepage and confirm the request on GitHub. Paperlane finds the code, runs the check and updates the result page automatically. The public queue accepts up to 12 new checks each day, with three per account per day.
+Paste an arXiv or Hexagon paper link into the homepage to look up its result. No account is needed. The daily service keeps looking for Lean projects and publishes new checks as they finish. You can also suggest a paper for the public catalogue through a GitHub issue.
 
 ## What a check records
 
@@ -58,6 +58,8 @@ python -m paperlane discover
 python -m paperlane discover --arxiv-id 2612.29353
 # Schedule pending and changed projects.
 python -m paperlane lean-plan --updates
+# Run a one-off check without adding it to the catalogue (maintainer)
+gh workflow run paper-check.yml -f paper=https://arxiv.org/abs/2612.02508v2
 ```
 
 Thank you to arXiv for use of its open access interoperability and to Hexagon for its public works API. Paperlane is independent of both services and is open to integrating its evidence with scholarly repositories and other Lean indexes.
