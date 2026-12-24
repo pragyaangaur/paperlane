@@ -321,11 +321,16 @@ def add_candidate(store, p, listed=None, requested=False):
         if old["paper"].get("source_artifact") and not p.get("source_artifact"):
             p["source_artifact"] = old["paper"]["source_artifact"]
         checks = {g["repo"].lower(): g for g in sig.get("github", [])}
+        excluded = set(previous.get("excluded_github", [])) | set(sig.get("excluded_github", []))
+        excluded.difference_update(checks)
         for g in previous.get("github", []):
+            if g["repo"].lower() in excluded and g.get("discovery") == "paper source or PDF":
+                continue
             new = checks.get(g["repo"].lower())
             if new is None or (g.get("lean") and (not new.get("lean") or g.get("discovery_url") or not new.get("discovery"))):
                 checks[g["repo"].lower()] = g
         sig = {**sig, "github": list(checks.values()), "lean_repo": any(g.get("lean") for g in checks.values()),
+               **({"excluded_github": sorted(excluded)} if excluded or previous.get("excluded_github") or sig.get("excluded_github") else {}),
                "mentions_lean": bool(sig.get("mentions_lean") or previous.get("mentions_lean")),
                "code_links": list(dict.fromkeys([*sig.get("code_links", []), *previous.get("code_links", [])]))}
     row = {**(old or {}), "paper": {**p, "signals": sig}, "listed": (old or {}).get("listed") or listed or (p.get("published") or leancheck.iso(leancheck.now()))[:10]}
@@ -393,12 +398,15 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
         manuscript_links = source_links(manuscript)
         if entry.get("source_scanned"):
             present = {repo.lower() for repo in (*links, *manuscript_links)}
-            checks = {repo: g for repo, g in checks.items()
-                      if g.get("discovery") != "paper source or PDF" or repo in present}
+            removed = {repo for repo, g in checks.items() if g.get("discovery") == "paper source or PDF" and repo not in present}
+            sig["excluded_github"] = sorted(set(sig.get("excluded_github", [])) | removed)
+            checks = {repo: g for repo, g in checks.items() if repo not in removed}
         observe({repo: ("paper source or PDF", link) for repo, link in manuscript_links.items()})
     if search_unmentioned or (sig.get("mentions_lean") and not any(g.get("lean") for g in checks.values())):
         observe({repo: ("GitHub README matches paper", f"https://github.com/{repo}") for repo in search(p, token)})
     sig.update(github=list(checks.values()), lean_repo=any(g.get("lean") for g in checks.values()))
+    if sig.get("excluded_github"):
+        sig["excluded_github"] = sorted(set(sig["excluded_github"]) - set(checks))
     p["signals"] = sig
     entry["attempted_at"] = leancheck.iso(leancheck.now())
 

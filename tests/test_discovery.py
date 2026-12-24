@@ -112,6 +112,17 @@ https://github.com/author/appendix-code
         pdf = "Code: https://github.com/author/actual-proof\nReferences\nhttps://github.com/other/unrelated-formalization\nAppendix A\nhttps://github.com/author/appendix-code"
         self.assertEqual(discovery.source_repos(pdf), ["author/actual-proof", "author/appendix-code"])
 
+    def test_retracted_manuscript_link_cannot_reappear_from_older_metadata(self):
+        previous = sample_day()["papers"][0]
+        previous["signals"]["github"] = [{"repo": "other/bibliography", "lean": True, "discovery": "paper source or PDF"}]
+        fresh = {**previous, "signals": {"mentions_lean": True, "github": [], "excluded_github": ["other/bibliography"]}}
+        store = {"papers": {discovery.key(previous): {"paper": previous, "listed": "2026-10-23"}}}
+        discovery.add_candidate(store, fresh)
+        self.assertEqual(store["papers"][discovery.key(previous)]["paper"]["signals"]["github"], [])
+        days = [{"date": "2026-10-23", "papers": [previous]}, {"date": "2026-10-24", "papers": [fresh]}]
+        leancheck.canonicalize(days, {})
+        self.assertEqual(previous["signals"]["github"], [])
+
     def test_archive_artifact_and_cited_revision(self):
         archive = io.BytesIO()
         with tarfile.open(fileobj=archive, mode="w") as tar:

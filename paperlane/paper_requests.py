@@ -221,6 +221,12 @@ def prepare(request, token=None, fetch=fetch_paper, inspect=discovery.discover_o
     if not entry.get("source_scanned"):
         warning.append("The paper source or PDF could not be inspected.")
     checks = paper["signals"].get("github", [])
+    if entry.get("source_scanned"):
+        found = {g["repo"].lower() for g in checks}
+        rejected = {repo for repo, g in old_checks.items() if g.get("discovery") == "paper source or PDF" and repo not in found}
+        rejected.update((old_paper.get("signals") or {}).get("excluded_github", []))
+        if rejected:
+            paper["signals"]["excluded_github"] = sorted(rejected - found)
     for g in checks:
         previous = old_checks.get(g["repo"].lower())
         if previous and g["repo"].lower() not in original_repos and g.get("discovery") == "paper metadata":

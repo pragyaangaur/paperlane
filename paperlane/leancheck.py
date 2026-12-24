@@ -672,17 +672,26 @@ def project_dir(lean_paths, hint=None):
 def canonicalize(days, results):
     """Use the same repository spelling in both namespaces and in existing reports."""
     canonical = {repo.lower(): repo for repo in results}
+    excluded = {}
     for day in days:
         for p in day["papers"]:
+            ident = (p.get("source", day.get("source", "arxiv")), p["id"], p.get("version", 1))
+            excluded.setdefault(ident, set()).update((p.get("signals") or {}).get("excluded_github", []))
+    for day in days:
+        for p in day["papers"]:
+            ident = (p.get("source", day.get("source", "arxiv")), p["id"], p.get("version", 1))
             sig = p.get("signals") or {}
             checks = {}
             for g in sig.get("github", []):
+                if g["repo"].lower() in excluded.get(ident, set()) and g.get("discovery") == "paper source or PDF":
+                    continue
                 repo = canonical.setdefault(g["repo"].lower(), g["repo"])
                 old = checks.get(repo)
                 if old is None or (g.get("lean") and not old.get("lean")):
                     checks[repo] = {**g, "repo": repo}
             if "github" in sig:
                 sig["github"] = list(checks.values())
+                sig["lean_repo"] = any(g.get("lean") for g in checks.values())
     return days
 
 
