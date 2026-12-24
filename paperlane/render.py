@@ -80,9 +80,8 @@ def counts_line(day):
 
 
 def lean_notes():
-    import json, os
-    path = os.path.join("data", "lean_notes.json")
-    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    path = Path("data/lean_notes.json")
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def signal_notes(p):
@@ -879,7 +878,7 @@ def axioms_html(r):
         why = r.get("axiom_note") or "this result is from before the axiom check was added"
         return f'not checked <span class="mono faint">({esc(why)})</span>'
     thms = r.get("theorems")
-    of = f" across {thms} theorem{'s' if thms != 1 else ''}" if thms else ""
+    of = f" across {thms:,} theorem declarations inspected" if thms is not None else ""
     if not axs:
         return f"only the standard three (propext, Classical.choice, Quot.sound){esc(of)}"
     names = ", ".join(f'<code>{esc(a)}</code>' for a in axs)
@@ -901,7 +900,7 @@ def size_html(r):
         parts.append(f"{r['lean_files']:,} Lean file{'s' if r['lean_files'] != 1 else ''}, {r.get('lean_lines') or 0:,} lines")
     d = r.get("declarations")
     if d:
-        parts.append(f"{d['theorems']:,} theorems, {d['definitions']:,} definitions, {d['types']:,} types"
+        parts.append(f"{d['theorems']:,} source-authored theorems, {d['definitions']:,} definitions, {d['types']:,} types"
                      + (f", {d['axioms']:,} declared axiom{'s' if d['axioms'] != 1 else ''}" if d["axioms"] else ""))
     return "; ".join(parts)
 
@@ -964,31 +963,65 @@ def theorem_report_html(r):
             + "".join(rows))
 
 
-def mapping_html(r, papers):
+def mapping_provenance(r, m):
+    if m.get("origin") == "repository-documentation" and m.get("reference"):
+        return "Author documentation: " + source_file_links(r, [m["reference"]])
+    return "Author manifest"
+
+
+def mapping_scope_html(r, p, current_only=False):
     sections = []
-    for p, _ in papers:
-        source = p.get("source", "arxiv")
-        for m in leancheck.paper_mapping(r, source, p["id"], p.get("version")):
-            rows = []
-            for result in m["results"]:
-                name = esc(result["declaration"])
-                found = result["declaration_found"]
-                if found:
-                    name = f'<a href="#theorem-{esc(urllib.parse.quote(result["declaration"], safe=""))}">{name}</a>'
-                status = "declaration found" if found else ("declaration not observed" if found is False else "not checked yet")
-                note = f' — {esc(result["note"])}' if result.get("note") else ""
-                rows.append(f'<li>{esc(result["label"])} · <code>{name}</code> · {status}{note}</li>')
-            version = "matches the linked paper version" if m["current_version"] else "different paper version"
-            provenance = "Author manifest"
-            if m.get("origin") == "repository-documentation" and m.get("reference"):
-                provenance = "Correspondence reported in the repository documentation: " + source_file_links(r, [m["reference"]])
-            sections.append(f'<h3>{tex_text(p["title"])} ({esc(source)}:{esc(p["id"])}v{m["version"]})</h3>'
-                            f'<p>{version} · {provenance}</p><ul>{"".join(rows)}</ul>')
+    for m in leancheck.paper_mapping(r, p.get("source", "arxiv"), p["id"], p.get("version")):
+        if not m.get("scope") or (current_only and not m["current_version"]):
+            continue
+        identifier = f'{m["source"]}:{m["id"]}v{m["version"]}'
+        sections.append(f'<section class="formalization-scope"><h2>Author’s formalization scope</h2>'
+                        f'<p class="mono faint">{esc(identifier)} · {mapping_provenance(r, m)}</p>'
+                        f'<p>{esc(m["scope"])}</p></section>')
+    return "".join(sections)
+
+
+def mapping_results_html(r, p, repo_page="", current_only=False):
+    sections = []
+    for m in leancheck.paper_mapping(r, p.get("source", "arxiv"), p["id"], p.get("version")):
+        if not m["results"] or (current_only and not m["current_version"]):
+            continue
+        rows = []
+        for result in m["results"]:
+            declaration = result["declaration"]
+            name = esc(declaration)
+            found = result["declaration_found"]
+            if found:
+                name = f'<a href="{esc(repo_page)}#theorem-{esc(urllib.parse.quote(declaration, safe=""))}">{name}</a>'
+            status = "declaration found" if found else ("declaration not observed in report" if found is False else "compiled declaration lookup pending")
+            source = f' · <a href="{esc(result["source_url"])}" target="_blank" rel="noopener">Lean source</a>' if result.get("source_url") else ""
+            note = f' · {esc(result["note"])}' if result.get("note") else ""
+            rows.append(f'<li><strong>{esc(result["label"])}</strong> · <code>{name}</code>{source} · {status}{note}</li>')
+        version = "matches the linked paper version" if m["current_version"] else "different paper version"
+        sections.append(f'<h3>{tex_text(p["title"])} ({esc(m["source"])}:{esc(m["id"])}v{m["version"]})</h3>'
+                        f'<p>{version} · {mapping_provenance(r, m)}</p><ul>{"".join(rows)}</ul>')
+    return "".join(sections)
+
+
+def mapping_html(r, papers):
+    sections = "".join(mapping_results_html(r, p) for p, _ in papers)
     if not sections:
         return f'<h2>Paper correspondence</h2><p>No author-supplied result mapping has been recorded. Authors can <a href="{REPO}/blob/main/docs/lean-records.md">add <code>paperlane.json</code></a> to their project.</p>'
     return ('<h2>Paper correspondence</h2><p>The following mapping comes from author-supplied manifests or the project’s documented correspondence. '
-            'Paperlane checks whether the named declarations were observed in the compiled environment. '
-            'The mathematical correspondence itself is an author claim.</p>' + "".join(sections))
+            'Paperlane checks whether named declarations were observed in the compiled environment. '
+            'The mathematical correspondence itself is an author claim.</p>' + sections)
+
+
+def theorem_count_html(r):
+    inspected = r.get("theorems")
+    authored = (r.get("declarations") or {}).get("theorems")
+    if inspected is None or authored is None:
+        return ""
+    return (f'<p class="count-explanation"><strong>How the theorem counts work.</strong> '
+            f'The source-declaration count is {authored:,}; it identifies theorems with their own source locations '
+            'and excludes internal names, auxiliary recursors and no-confusion declarations. '
+            f'The axiom check inspects {inspected:,} theorem constants in the project’s compiled modules, including generated auxiliaries '
+            'and declarations without their own source range. Neither count measures the number of results in the mathematical paper.</p>')
 
 
 def source_file_links(r, paths):
@@ -1082,7 +1115,9 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
   <header class="issue-head"><p class="kicker mono"><a href="{prefix}lean.html">lean builds</a></p>
   <h1 class="mono repo"><a href="https://github.com/{esc(repo)}" target="_blank" rel="noopener">{esc(repo)}</a></h1>
   <p class="badge-img"><img src="{prefix}lean/{esc(repo)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"> <button type="button" class="link mono share-btn" data-share="lean">share this result</button></p></header>
+  {"".join(mapping_scope_html(r, p) for p, _ in papers)}
   <dl class="facts">{facts}</dl>
+  {theorem_count_html(r)}
   {note}
   {assumed}
   {mapping_html(r, papers)}
@@ -1253,7 +1288,7 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
                      "are listed under axioms (null when not checked). Each Lean project belongs to its authors: license gives "
                      "the code licence GitHub detects on the repository's default branch (spdx null means no licence file, "
                      "so the code is not licensed for reuse; license null means not looked up yet). declarations counts what the "
-                     "authors declared (generated names left out), build_seconds times lake build alone, and history lists every "
+                     "authors declared (generated names left out); theorems counts all theorem constants inspected by the axiom audit, including generated helpers. paper_mapping contains author scope and commit-pinned source links when supplied. build_seconds times lake build alone, and history lists every "
                      "check, oldest first. Fields added later are null on older checks.",
             "papers": dict(sorted(papers.items()))}
 
@@ -1425,6 +1460,41 @@ The latest announcement is {latest['date']} ({counts_line(latest)}). Built {buil
 """
 
 
+def paper_builds(p):
+    return [g["build"] for g in (p.get("signals") or {}).get("github", []) if g.get("build")]
+
+
+def single_mapping_html(p):
+    parts = []
+    for r in paper_builds(p):
+        scope = mapping_scope_html(r, p, current_only=True)
+        results = mapping_results_html(r, p, f'../lean/{r["repo"]}.html', current_only=True)
+        if scope or results:
+            parts.append(scope + (f'<section class="paper-correspondence"><h2>Numbered results in Lean</h2><p>Author-documented correspondence. Source links open the checked revision; a compiled lookup is reported separately.</p>{results}</section>' if results else ""))
+    return "".join(parts)
+
+
+def single_mapping_md(p, base):
+    sections = []
+    for r in paper_builds(p):
+        for m in leancheck.paper_mapping(r, p.get("source", "arxiv"), p["id"], p.get("version")):
+            if not m["current_version"]:
+                continue
+            if m.get("scope"):
+                sections.extend(["", "## Author’s formalization scope", m["scope"]])
+            if m["results"]:
+                sections.extend(["", "## Author-documented Lean correspondence", ""])
+                for row in m["results"]:
+                    url = row.get("source_url")
+                    if not url and row.get("declaration_found"):
+                        url = f'{base}/lean/{r["repo"]}.html#theorem-{urllib.parse.quote(row["declaration"], safe="")}'
+                    link = f'[{row["declaration"]}]({url})' if url else f'`{row["declaration"]}`'
+                    sections.append(f'- {row["label"]}: {link}' + (f' ({row["note"]})' if row.get("note") else ""))
+            if m.get("reference") and r.get("commit"):
+                sections.append(f'- Source documentation: https://github.com/{r["repo"]}/blob/{r["commit"]}/{m["reference"]}')
+    return "\n".join(sections)
+
+
 def single_md(p, base, day, built):
     return "\n".join([
         f"# {p['title']}",
@@ -1437,6 +1507,7 @@ def single_md(p, base, day, built):
         "## Abstract",
         "",
         p["abstract"],
+        single_mapping_md(p, base),
         "",
     ])
 
@@ -1454,6 +1525,7 @@ def single_html(p, day, base, built, number):
     <h2 class="abs-h">Abstract</h2>
     <p class="abstract">{tex_text(p['abstract'])}</p>
     <dl class="facts">{details_html(p, "../")}</dl>
+    {single_mapping_html(p)}
     {actions_html(p, "../", pid)}
   </article>
 </div>"""

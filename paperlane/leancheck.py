@@ -437,12 +437,15 @@ def manifest_text(value, limit):
     return value if isinstance(value, str) and 0 < len(value) <= limit and value.isprintable() else None
 
 
+MAX_MAPPING_RESULTS = 200
+
+
 def clean_mappings(papers):
     """Validate author-supplied correspondence without inferring mathematical equivalence."""
     if not isinstance(papers, list):
         return None
     mappings, seen = [], set()
-    remaining = MAX_THEOREM_ROWS
+    remaining = MAX_MAPPING_RESULTS
     for paper in papers[:MAX_THEOREM_ROWS]:
         if not isinstance(paper, dict) or not isinstance(paper.get("results"), list):
             continue
@@ -464,15 +467,22 @@ def clean_mappings(papers):
             declaration = manifest_text(result.get("declaration"), 300)
             if not label or not declaration:
                 continue
-            results.append({"label": label, "declaration": declaration,
-                            "note": manifest_text(result.get("note"), 1000)})
+            source_path = result.get("source_path")
+            if (not isinstance(source_path, str) or not PATH_RE.fullmatch(source_path)
+                    or not source_path.endswith(".lean") or any(part in (".", "..") for part in source_path.split("/"))):
+                source_path = None
+            line = result.get("source_line")
+            if not source_path or not isinstance(line, int) or isinstance(line, bool) or not 1 <= line <= 10**7:
+                line = None
+            results.append({"label": label, "declaration": declaration, "note": manifest_text(result.get("note"), 1000),
+                            "source_path": source_path, "source_line": line})
         remaining -= len(results)
         reference = paper.get("reference")
         if not isinstance(reference, str) or not PATH_RE.fullmatch(reference) or ".." in reference.split("/"):
             reference = None
         origin = "repository-documentation" if paper.get("origin") == "repository-documentation" and reference else "manifest"
         mappings.append({"source": source, "id": pid, "version": version, "results": results,
-                         "origin": origin, "reference": reference})
+                         "origin": origin, "reference": reference, "scope": manifest_text(paper.get("scope"), 3000)})
         if remaining == 0:
             break
     return mappings
@@ -513,6 +523,17 @@ def mapped_declarations(mappings, proj=None):
     return list(dict.fromkeys(names))[:MAX_THEOREM_ROWS]
 
 
+def declaration_source_url(r, row):
+    """Return a checked-commit source location supplied by the mapping author."""
+    from urllib.parse import quote
+    path = row.get("source_path")
+    commit = r.get("commit")
+    if not path or not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit):
+        return None
+    line = row.get("source_line")
+    return f"https://github.com/{r['repo']}/blob/{commit}/{quote(path)}" + (f"#L{line}" if line else "")
+
+
 def paper_mapping(r, source, pid, version):
     """Author mappings with a separate, machine-observed declaration lookup status."""
     report = r.get("theorem_report") or {}
@@ -525,9 +546,9 @@ def paper_mapping(r, source, pid, version):
         if (m["source"], m["id"]) != (source, pid):
             continue
         matches.append({**m, "current_version": m["version"] == version,
-                        "results": [{**row, "declaration_found": row["declaration"] in found if report else None}
-                                    for row in m["results"]]})
-    return matches
+                        "results": [{**row, "declaration_found": row["declaration"] in found if report else None,
+                                     "source_url": declaration_source_url(r, row)} for row in m["results"]]})
+    return sorted(matches, key=lambda m: (not m["current_version"], -m["version"]))
 
 
 INPUT_STATUSES = {"assumed", "proved", "retired", "derived", "unknown"}

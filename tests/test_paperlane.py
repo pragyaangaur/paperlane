@@ -224,6 +224,29 @@ class LeanCheckTest(unittest.TestCase):
         self.assertIn('"Demo.main"', leancheck.axiom_script(["Demo"], leancheck.mapped_declarations(r["paper_mappings"])))
         self.assertEqual(leancheck.clean_mappings([{"source": "arxiv", "id": "../evil", "version": 1, "results": []}]), [])
 
+    def test_numbered_source_links_scope_and_counts(self):
+        version = 1
+        p = sample_day()["papers"][0]
+        mapping = [{"source": "arxiv", "id": p["id"], "version": version,
+                    "scope": "The main theorem is assumed; certificates are external.",
+                    "results": [{"label": "Theorem 1", "declaration": "Demo.main", "source_path": "Demo/Main.lean", "source_line": 42},
+                                {"label": "Theorem 2", "declaration": "Demo.other", "source_path": "../bad.lean", "source_line": 3}]}]
+        r = leancheck.clean(dict(build_result("builds"), commit="a" * 40, paper_mappings=mapping,
+                                 theorems=251, declarations={"theorems": 90, "definitions": 94, "types": 5, "axioms": 0}))
+        m, = leancheck.paper_mapping(r, "arxiv", p["id"], version)
+        self.assertEqual(m["results"][0]["source_url"], "https://github.com/x/y/blob/" + "a" * 40 + "/Demo/Main.lean#L42")
+        self.assertIsNone(m["results"][1]["source_url"])
+        self.assertIsNone(m["results"][0]["declaration_found"])
+        p["version"] = version
+        p["signals"]["github"][0]["build"] = r
+        self.assertIn("#L42", render.single_mapping_html(p))
+        self.assertIn("#L42", render.single_mapping_md(p, "https://example.org"))
+        self.assertIn("certificates are external", render.single_mapping_html(p))
+        self.assertIn("90", render.theorem_count_html(r))
+        self.assertIn("251", render.theorem_count_html(r))
+        p["version"] = 2
+        self.assertEqual(render.single_mapping_html(p), "")
+
     def test_documented_mapping_is_commit_scoped(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "doc.json"

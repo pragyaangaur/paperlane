@@ -29,7 +29,7 @@ Use the fully qualified Lean declaration name, the paper's identifier without a 
 
 Paperlane gives priority to the named declarations when collecting detailed theorem reports. It records whether each declaration was observed in the compiled environment and whether the mapping refers to the current listed paper version. The mapping itself is explicitly attributed to the author. A successful build and an observed declaration are evidence about the formal artifact; correspondence with the informal mathematical statement requires mathematical review.
 
-The manifest is optional and limited to 128 KiB and 50 mapped results per project. The repository and evidence pages are linked from the existing arXiv-keyed `lean/papers.json`; the new fields are additive.
+The manifest is optional and limited to 128 KiB and 200 mapped results per project. The repository and evidence pages are linked from the existing arXiv-keyed `lean/papers.json`; the new fields are additive.
 
 ## External inputs and hypotheses
 
@@ -54,3 +54,11 @@ A proof theorem that depends on `sorryAx` is reported as a sorry dependency even
 The build normally checks the current default branch. To request a cited commit, run the manual **Lean builds and email** GitHub Action with `force` set to the repository (`owner/name`) and `revision` set to its full 40-character Git SHA. The long-build workflow accepts the same inputs. A contributor can also request the pinned check through a Paperlane issue. The result reports the actual checked-out SHA and identifies it as a pinned revision; a fetch failure is recorded as an error. The immutable record remains available after later checks.
 
 Some repositories already document their manuscript-to-Lean correspondence without a Paperlane manifest. Paperlane can record these public, explicitly documented mappings in `data/lean-documentation.json`, with a source file and the exact repository commit. They are applied only to that commit and credited to the repository documentation. The same file can contain commit-pinned external input catalogues from publicly documented sources. A manifest in the checked project takes precedence.
+
+## Source-linked result numbers and scope notes
+
+A result mapping can specify `"source_path": "MyProject/Main.lean"` (relative to the repository root) and `"source_line": 42`. Paperlane links directly to that line at the checked commit, independently of whether the compiled declaration report has collected the name. Numbered-result links appear on the repository report and the linked paper's own HTML and Markdown pages. The source URL is included in the Lean JSON API. Paper versions may have different numbering; supply one mapping for each applicable version. Up to 200 mapped results are retained, while the compiled theorem detail collection remains bounded to 50 declarations.
+
+A paper entry can also include a `"scope"` text field, with `"results": []` when there is no declaration map. This is a paper-version-specific author note describing the parts covered by the formalization, explicit assumptions, external computational certificates, or differences from the manuscript. It appears on the paper and repository pages.
+
+The theorem counts distinguish source-authored declarations (those with their own source ranges, excluding generated/internal declarations by the counting rule) from all theorem constants inspected by the axiom collector in compiled project modules. Neither count is a count of numbered manuscript results.
