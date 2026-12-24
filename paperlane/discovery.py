@@ -100,7 +100,7 @@ def inspect_source(body):
             lean_files += 1
         if filename in signals.LEAN_FILES:
             markers.append(name)
-        if name.lower().endswith((".tex", ".bib", ".md", ".txt", ".rst")) and size <= remaining:
+        if name.lower().endswith((".tex", ".md", ".txt", ".rst")) and size <= remaining:
             with open_member() as stream:
                 chunks.append(stream.read(size).decode("utf-8", "replace"))
             remaining -= size
@@ -170,8 +170,20 @@ def paper_text(p, read=read_bytes):
     return read_manuscript(p, read)[0]
 
 
+def manuscript_body(text):
+    """Keep the paper and appendices, skipping bibliography-only code links."""
+    text = re.sub(r"\\begin\s*\{thebibliography\}.*?\\end\s*\{thebibliography\}", "", text, flags=re.S)
+    headings = list(re.finditer(r"(?im)^\s*(?:\d+\.?\s+)?(?:References|Bibliography)\s*$", text))
+    if headings:
+        start = headings[-1].start()
+        appendix = re.search(r"(?im)^\s*(?:Appendix(?:\s+[A-Z])?\b|Supplementary Material\b)", text[headings[-1].end():])
+        text = text[:start] + (text[headings[-1].end() + appendix.start():] if appendix else "")
+    return text
+
+
 def source_links(text):
     # TeX escapes underscores in URLs; PDF extracts sometimes break after a slash.
+    text = manuscript_body(text)
     text = re.sub(r"(github\.com/[^\s<>]+/)\s*\n\s*", r"\1", text.replace(r"\_", "_"))
     return signals.preferred_repo_links(signals.find_links(text))
 
@@ -376,9 +388,14 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
                 sig["mentions_lean"] = True
         if manuscript or p.get("source_artifact"):
             entry["source_scanned"] = True
-        if signals.LEAN_RE.search(manuscript):
+        if signals.LEAN_RE.search(manuscript_body(manuscript)):
             sig["mentions_lean"] = True
-        observe({repo: ("paper source or PDF", link) for repo, link in source_links(manuscript).items()})
+        manuscript_links = source_links(manuscript)
+        if entry.get("source_scanned"):
+            present = {repo.lower() for repo in (*links, *manuscript_links)}
+            checks = {repo: g for repo, g in checks.items()
+                      if g.get("discovery") != "paper source or PDF" or repo in present}
+        observe({repo: ("paper source or PDF", link) for repo, link in manuscript_links.items()})
     if search_unmentioned or (sig.get("mentions_lean") and not any(g.get("lean") for g in checks.values())):
         observe({repo: ("GitHub README matches paper", f"https://github.com/{repo}") for repo in search(p, token)})
     sig.update(github=list(checks.values()), lean_repo=any(g.get("lean") for g in checks.values()))
@@ -522,7 +539,7 @@ def source_sweep(store, stored_days, when, cache, canonical, token=None, limit=6
                 if not manuscript.strip() and not artifact:
                     failures += 1
                 else:
-                    if artifact or signals.LEAN_RE.search(manuscript) or source_links(manuscript):
+                    if artifact or signals.LEAN_RE.search(manuscript_body(manuscript)) or source_links(manuscript):
                         previous = store.get("papers", {}).get(ref)
                         paper = previous["paper"] if previous else fetch(source, ref.split(":", 1)[1])
                         entry = {**(previous or {}), "paper": paper, "listed": date, "source_scanned": False}

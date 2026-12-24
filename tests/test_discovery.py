@@ -100,6 +100,18 @@ class DiscoveryTest(unittest.TestCase):
         self.assertEqual(discovery.source_repos(text), ['author/deep_project'])
         self.assertEqual(discovery.source_repos(r'https://github.com/author/deep\_project'), ['author/deep_project'])
 
+    def test_bibliography_links_are_not_treated_as_the_papers_code(self):
+        text = r"""Our code: \url{https://github.com/author/actual-proof}
+\begin{thebibliography}{1}
+\bibitem{related} https://github.com/other/unrelated-formalization
+\end{thebibliography}
+\appendix
+https://github.com/author/appendix-code
+"""
+        self.assertEqual(discovery.source_repos(text), ["author/actual-proof", "author/appendix-code"])
+        pdf = "Code: https://github.com/author/actual-proof\nReferences\nhttps://github.com/other/unrelated-formalization\nAppendix A\nhttps://github.com/author/appendix-code"
+        self.assertEqual(discovery.source_repos(pdf), ["author/actual-proof", "author/appendix-code"])
+
     def test_archive_artifact_and_cited_revision(self):
         archive = io.BytesIO()
         with tarfile.open(fileobj=archive, mode="w") as tar:

@@ -198,7 +198,7 @@ def prepare(request, token=None, fetch=fetch_paper, inspect=discovery.discover_o
     original_repos = {repo.lower() for repo in signals.preferred_repo_links(paper["signals"].get("code_links", []))}
     old_checks = {g["repo"].lower(): g for g in (old_paper.get("signals") or {}).get("github", []) if g.get("lean")}
     old_links = [g.get("discovery_url") or f'https://github.com/{g["repo"]}'
-                 for g in (old_paper.get("signals") or {}).get("github", []) if g.get("lean")]
+                 for g in (old_paper.get("signals") or {}).get("github", []) if g.get("lean") and g.get("discovery") != "paper source or PDF"]
     paper["signals"]["code_links"] = list(dict.fromkeys([*paper["signals"].get("code_links", []), *old_links]))
     entry = {"paper": paper}
     if paper["source"] == "hexagon":
