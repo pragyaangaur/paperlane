@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: lean-long
+  group: ${{ github.event_name == 'workflow_dispatch' && format('lean-long-manual-{0}', github.run_id) || 'lean-long' }}
   cancel-in-progress: false
 
 jobs:
@@ -113,6 +113,7 @@ jobs:
           python-version: "3.12"
 
       - uses: actions/download-artifact@v8
+        continue-on-error: true
         with:
           pattern: lean-long-*
           path: results
@@ -121,14 +122,4 @@ jobs:
         id: record
         env:
           PLANNED: ${{ needs.plan.outputs.matrix }}
-        run: |
-          git pull --rebase
-          python -m paperlane lean-record --keep-missing --folder results --expect "$PLANNED" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/lean.json data/lean-history.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Add long Lean build results"
-            git pull --rebase
-            git push
-          fi
+        run: bash scripts/publish-build-data.sh long python -m paperlane lean-record --keep-missing --folder results --expect "$PLANNED" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

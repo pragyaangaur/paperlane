@@ -22,12 +22,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: lean-builds
+  group: ${{ github.event_name == 'workflow_dispatch' && format('lean-manual-{0}', github.run_id) || 'lean-builds' }}
   cancel-in-progress: false
 
 jobs:
   plan:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'push')
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -125,6 +125,7 @@ jobs:
           python-version: "3.12"
 
       - uses: actions/download-artifact@v8
+        continue-on-error: true
         if: needs.plan.outputs.count != '0'
         with:
           pattern: lean-*
@@ -135,29 +136,11 @@ jobs:
         if: needs.plan.outputs.count != '0'
         env:
           PLANNED: ${{ needs.plan.outputs.matrix }}
-        run: |
-          python -m paperlane lean-record --folder results --expect "$PLANNED" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/lean.json data/lean-history.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Add Lean build results"
-            git pull --rebase
-            git push
-          fi
+        run: bash scripts/publish-build-data.sh lean python -m paperlane lean-record --folder results --expect "$PLANNED" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       # The code licence of every checked repository, so readers know whether they may reuse it.
       - name: Look up code licences
         id: licences
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python -m paperlane licenses
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/licenses.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Update the code licences of Lean repositories"
-            git pull --rebase
-            git push
-          fi
+        run: bash scripts/publish-build-data.sh licences python -m paperlane licenses
