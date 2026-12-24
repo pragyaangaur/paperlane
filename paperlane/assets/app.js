@@ -329,7 +329,7 @@
   }
 
   function friendlyStatus(status) {
-    return {builds: "Builds", sorry: "Builds with gaps", fails: "Does not build", timeout: "Timed out", error: "Check failed", queued: "Waiting to check", "source-only": "Source files found", unlocated: "Code not found"}[status] || "Not checked yet";
+    return {builds: "Builds", sorry: "Builds with gaps", fails: "Does not build", timeout: "Timed out", error: "Check incomplete", queued: "Waiting to check", "source-only": "Source files found", unlocated: "Code not found"}[status] || "Not checked yet";
   }
 
   function paperCheckPage() {

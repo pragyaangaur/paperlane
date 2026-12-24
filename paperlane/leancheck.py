@@ -103,7 +103,7 @@ HEAD_CHECKS_PER_RUN = 200
 UPDATE_AFTER = timedelta(days=1)
 DECL_KINDS = ("theorems", "definitions", "types", "axioms")
 HISTORY_FIELDS = ("checked_at", "commit", "status", "sorries", "theorems", "declarations", "axiom_count",
-                  "build_seconds", "lean_files", "lean_lines", "toolchain", "mathlib")
+                  "build_seconds", "lean_files", "lean_lines", "toolchain", "mathlib", "reviewed_at")
 # The first build of each project stops at FIRST_MINUTES so the daily email is not held up.
 # A project that runs out of time gets one longer build in a separate run, if it is new.
 FIRST_MINUTES = 90
@@ -1030,6 +1030,8 @@ def build_project(src, path, result, log, build_minutes, finish):
     if not project_modules(proj):
         return finish("error", "lake build did not compile any project Lean modules")
     result["theorems"], result["axioms"], result["axiom_note"] = check_axioms(proj, log, mapped_declarations(result["paper_mappings"], proj))
+    if result["axiom_note"] == "no compiled modules were found":
+        return finish("error", "The build finished but no compiled proof modules were available for inspection")
     result["declarations"] = declarations_from(log)
     result["theorem_report"] = theorem_report_from(log)
     result["depends_on_sorry"] = sorry_dependency_from(log)
@@ -1045,16 +1047,21 @@ def clean(r):
     if revision is not None and (not isinstance(revision, str) or not COMMIT_RE.fullmatch(revision)
                                  or (commit != revision and r["status"] != "error")):
         return None
+    status = "sorry" if r["status"] == "builds" and r.get("depends_on_sorry") is True else r["status"]
+    detail = r.get("detail") or ""
+    if status in ("builds", "sorry") and r.get("axiom_note") == "no compiled modules were found":
+        status = "error"
+        detail = "The build finished but no compiled proof modules were available for inspection"
     return {
         "repo": r["repo"],
         "path": str(r.get("path") or "")[:200] if PATH_RE.match(str(r.get("path") or "")) else "",
         "commit": commit if re.fullmatch(r"[0-9a-f]{40}", commit) else None,
         "toolchain": re.sub(r"[^\w./:+-]", "", str(r.get("toolchain") or ""))[:100] or None,
-        "status": "sorry" if r["status"] == "builds" and r.get("depends_on_sorry") is True else r["status"],
+        "status": status,
         "depends_on_sorry": r.get("depends_on_sorry") if isinstance(r.get("depends_on_sorry"), bool) else None,
         "sorries": max(0, min(int(r.get("sorries") or 0), 100000)),
         "seconds": max(0, min(int(r.get("seconds") or 0), 100000)),
-        "detail": re.sub(r"[^\w .,:'()-]", "", str(r.get("detail") or ""))[:200],
+        "detail": re.sub(r"[^\w .,:'()-]", "", str(detail))[:200],
         "minutes": max(0, min(int(r.get("minutes") or FIRST_MINUTES), 360)),
         "assumptions": [a for a in (r.get("assumptions") or []) if isinstance(a, str) and a and PATH_RE.match(a) and ".." not in a][:MAX_ASSUMPTION_FILES],
         "axiom_files": [a for a in (r.get("axiom_files") or []) if isinstance(a, str) and a and PATH_RE.match(a) and ".." not in a][:MAX_ASSUMPTION_FILES],

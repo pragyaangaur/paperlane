@@ -226,8 +226,13 @@ def history_html(hist, repo=None, prefix="../../"):
         if repo:
             href, _ = leancheck.history_evidence(repo, h)
             date = f'<a href="{prefix}{esc(href)}">{date}</a>'
+        status = h.get("status") or ""
+        if h.get("reviewed_at"):
+            status += " (reviewed " + h["reviewed_at"][:10] + ")"
+        elif status in ("builds", "sorry") and (h.get("evidence") or h).get("axiom_note") == "no compiled modules were found":
+            status = "superseded (check incomplete)"
         rows.append(f'<tr><td class="mono">{date}</td>'
-                    f'<td class="mono">{esc((h.get("commit") or "")[:8])}</td><td>{esc(h.get("status") or "")}</td>'
+                    f'<td class="mono">{esc((h.get("commit") or "")[:8])}</td><td>{esc(status)}</td>'
                     f'<td class="fig">{h.get("sorries") or 0}</td><td class="fig">{d.get("theorems", "")}</td>'
                     f'<td class="fig">{lines}</td></tr>')
     return ('<h2>History</h2><p>Every check of this project, newest first. A new commit on the default branch is built again within a few days.</p>'
@@ -373,6 +378,8 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     md = f"[![{badge.LEFT}: {badge.value(r)}]({img})]({page_url})"
     html_snip = f'<a href="{page_url}"><img src="{img}" alt="{badge.LEFT}: {badge.value(r)}"></a>'
     rows = [("result", esc(leancheck.label(r)) + (f' <span class="mono faint">({esc(r["detail"])})</span>' if r.get("detail") and r["status"] not in ("builds", "sorry") else ""))]
+    if r.get("reviewed_at"):
+        rows.append(("reviewed", esc(r["reviewed_at"][:10]) + " (review of the previous build evidence)"))
     if r.get("commit"):
         rows.append(("commit", f'<a class="mono" href="https://github.com/{esc(repo)}/tree/{esc(r["commit"])}" target="_blank" rel="noopener">{esc(r["commit"][:12])}</a>'))
     if r.get("source"):
@@ -466,7 +473,7 @@ def lean_index_html(results, papers_of, kept, base, built):
     return page("Lean builds · Paperlane", body, "", built, summary, base, "lean-index", "repositories", "lean.html")
 
 
-LEAN_FIELDS = ("status", "sorries", "depends_on_sorry", "theorems", "declarations", "axioms", "axiom_note", "reason", "lean_errors", "detail",
+LEAN_FIELDS = ("status", "sorries", "depends_on_sorry", "theorems", "declarations", "axioms", "axiom_note", "reason", "lean_errors", "detail", "reviewed_at",
                "commit", "source", "requested_commit", "toolchain", "mathlib", "path", "assumptions", "reports", "lean_files", "lean_lines",
                "build_seconds", "checked_at", "run", "theorem_report")
 
@@ -748,7 +755,7 @@ def catalogue_links(p, results, prefix="", detailed=True):
 
 def simple_status(status):
     return {"builds": "Builds", "sorry": "Builds with gaps", "fails": "Does not build",
-            "timeout": "Timed out", "error": "Check failed", "queued": "Waiting to check",
+            "timeout": "Timed out", "error": "Check incomplete", "queued": "Waiting to check",
             "source-only": "Lean files found", "unlocated": "Lean code not found"}.get(status, "Not checked yet")
 
 
@@ -823,7 +830,7 @@ def catalogue_html(entries, results, base, built, cards=None):
     checked = [row for row in cards if row["checked_at"]]
     body = f"""<div class="wrap catalog"><header class="issue-head"><h1>Recent <em>checks.</em></h1><p class="lede small">New results from arXiv and Hexagon, updated every day.</p></header>
 <div class="catalog-controls"><label class="catalog-search"><span class="sr">Search papers</span><input id="catalog-q" type="search" placeholder="Search by title, author, paper ID or repository" autocomplete="off"></label>
-<div class="catalog-filters mono"><label><span class="sr">Source</span><select id="catalog-source"><option value="">Both sources</option><option value="arxiv">arXiv</option><option value="hexagon">Hexagon</option></select></label><label><span class="sr">Result</span><select id="catalog-status"><option value="checked">Checked papers</option><option value="">All discovered papers</option><option value="builds">Builds</option><option value="sorry">Builds with gaps</option><option value="fails">Does not build</option><option value="timeout">Timed out</option><option value="error">Check error</option><option value="queued">Waiting to check</option><option value="source-only">Lean source files</option><option value="unlocated">Code not found</option></select></label><label><span class="sr">Sort</span><select id="catalog-sort"><option value="checks">Latest checks</option><option value="papers">Newest papers</option></select></label></div></div>
+<div class="catalog-filters mono"><label><span class="sr">Source</span><select id="catalog-source"><option value="">Both sources</option><option value="arxiv">arXiv</option><option value="hexagon">Hexagon</option></select></label><label><span class="sr">Result</span><select id="catalog-status"><option value="checked">Checked papers</option><option value="">All discovered papers</option><option value="builds">Builds</option><option value="sorry">Builds with gaps</option><option value="fails">Does not build</option><option value="timeout">Timed out</option><option value="error">Check incomplete</option><option value="queued">Waiting to check</option><option value="source-only">Lean source files</option><option value="unlocated">Code not found</option></select></label><label><span class="sr">Sort</span><select id="catalog-sort"><option value="checks">Latest checks</option><option value="papers">Newest papers</option></select></label></div></div>
 <div class="catalog-heading mono"><span id="catalog-count" aria-live="polite">{len(checked):,} papers</span><a href="index.html">Check a paper →</a></div>
 <div id="catalog-list">{''.join(row["html"] for row in checked[:20])}</div><p id="catalog-empty" hidden>No matching papers. <a href="index.html" id="check-search-link">Look up a paper by its link.</a></p><button class="btn ghost" id="catalog-more"{" hidden" if len(checked) <= 20 else ""}>Show more</button><noscript><p><a href="lean/catalogue.json">Full paper catalogue JSON</a></p></noscript><p class="catalog-end mono"><a href="lean.html">Browse by repository</a> · <a href="feed.xml">RSS feed</a></p></div>"""
     return page("Recent checks · Paperlane", body, "", built, "Recent Lean build checks from arXiv and Hexagon.", base, "catalogue", "checks", "checks.html")
@@ -881,7 +888,7 @@ def catalogue_about(base, built):
     body = f"""<div class="wrap prose about-simple"><header class="issue-head"><h1>Why Paperlane?</h1><p class="lede small">Good mathematics deserves work that readers can actually check.</p></header>
 <p>Mathematicians publish hundreds of papers every day. Some share their proofs in Lean, a tool that lets a computer check mathematical reasoning. Finding the code and getting it to run takes time, even when the authors have done the work.</p>
 <p>Paperlane does that work every day. We go through arXiv and Hexagon papers, look for the Lean code on GitHub or in the paper's source files, and build it on a fresh machine. If the code runs, we give it a badge. If it doesn't, we share what went wrong.</p>
-<h2 id="tags">What the result means</h2><p>A green badge means the project builds. A detailed report also lists unfinished proofs and assumptions when available. Comparing a Lean statement with the claims made in the paper still takes mathematical judgment.</p>
+<h2 id="tags">What the result means</h2><p>A green badge means the project compiled. Checks that cannot confirm compilation of proof modules, including projects requiring a custom build, are marked incomplete. A detailed report also lists unfinished proofs and assumptions when available. Comparing a Lean statement with the claims made in the paper still takes mathematical judgment.</p>
 <h2 id="submit">Have a paper?</h2><p><a href="index.html">Enter its link</a> and follow the check as we find the code, run Lean and prepare your result. No account needed. Bookmark the result to return for up to a day after it finishes. You can also <a href="{REPO}/issues/new?title=Lean%20project%20submission">suggest a paper for the public catalogue or report a correction on GitHub</a>.</p>
 <details class="technical-panel" id="data"><summary>Data, technical details and integrations</summary><p>We record the exact source revision, Lean version, build status, theorem details, axioms and permanent receipts. The data is available under CC BY 4.0 and the code is open source.</p><p><a href="lean/catalogue.json">Paper catalogue JSON</a> · <a href="lean/papers.json">arXiv results</a> · <a href="lean/hexagon-papers.json">Hexagon results</a> · <a href="lean/source-builds.json">Source builds</a> · <a href="feed.xml">Lean RSS</a> · <a href="llms.txt">Agent guide</a></p><p>{ARXIV_THANKS} Hexagon metadata comes from its public API. <a href="{REPO}">Source code on GitHub</a>.</p></details></div>"""
     return page("About · Paperlane", body, "", built, "How Paperlane checks Lean code from new maths papers.", base, "about", "about", "about.html")

@@ -140,6 +140,11 @@ def build_result(status, sorries=0):
 
 
 class LeanCheckTest(unittest.TestCase):
+    def test_successful_command_without_compiled_proof_modules_is_incomplete(self):
+        result = leancheck.clean(dict(build_result("builds"), axiom_note="no compiled modules were found"))
+        self.assertEqual(result["status"], "error")
+        self.assertIn("no compiled proof modules", result["detail"])
+
     def test_project_dir(self):
         self.assertEqual(leancheck.project_dir(["lean-toolchain", "lakefile.toml"]), "")
         self.assertEqual(leancheck.project_dir(["a/b/lean/lakefile.toml", "a/b/lean/lean-toolchain", "a/lean-toolchain"]), "a/b/lean")
