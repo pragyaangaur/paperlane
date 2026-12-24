@@ -8,6 +8,7 @@ function fixture(options={}) {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(readFileSync(new URL('./drizzle/0000_queue.sql', import.meta.url), 'utf8'));
   sqlite.exec(readFileSync(new URL('./drizzle/0001_view_key.sql', import.meta.url), 'utf8'));
+  sqlite.exec(readFileSync(new URL('./drizzle/0002_progress.sql', import.meta.url), 'utf8'));
   const DB = {prepare(sql) { return {bind(...args) { const statement=sqlite.prepare(sql); return {first:async()=>statement.get(...args),run:async()=>statement.run(...args)}; }}; }};
   const secret='test-secret';
   const env={DB,PAPERLANE_WORKER_SECRET:secret,...options.env};
@@ -98,4 +99,60 @@ test('an accepted request wakes only the configured Paperlane workflow', async()
     assert.equal((await call('/api/check','POST',{paper:'invalid'})).status,400);
     assert.equal(calls.length,1);
   } finally { globalThis.fetch=originalFetch; }
+});
+
+test('private live phases follow real workflow steps, cache updates, and stop after completion', async(t)=>{
+  const now = t.mock.method(Date,'now',()=>Date.UTC(2026,11,24,16));
+  let jobReads=0, pending, jobs=[];
+  const runId='123456789', runAttempt='1';
+  const jobURL=`https://api.github.com/repos/pragyaangaur/paperlane/actions/runs/${runId}/attempts/${runAttempt}/jobs?per_page=100`;
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    if(options.method==='POST') return new Response(null,{status:204});
+    assert.equal(url,jobURL);
+    jobReads++;
+    return Response.json({jobs});
+  });
+  const {call}=fixture({env:{PAPERLANE_ACTIONS_TOKEN:'test-action-token'},ctx:{waitUntil(value){pending=value;}}});
+  const submitted=await call('/api/check','POST',{paper:'arxiv:2612.02508v2'});
+  await pending;
+  const {id,view_key}=submitted.data;
+  const get=()=>call('/api/check/'+id,'GET',undefined,false,'https://pragyaangaur.dev',view_key);
+  assert.equal((await get()).data.progress,null);
+  assert.equal((await call('/api/worker/claim','POST',{run_id:'bad',run_attempt:'1'},true)).status,400);
+  const claimed=(await call('/api/worker/claim','POST',{run_id:runId,run_attempt:runAttempt},true)).data.request;
+  // A ticket without the browser's viewing key cannot cause GitHub API calls.
+  assert.equal((await call('/api/check/'+id)).status,404);
+  assert.equal(jobReads,0);
+  const next=()=>now.mock.mockImplementation(()=>Date.UTC(2026,11,24,16,0,13*jobReads));
+  jobs=[{name:'check / plan',status:'in_progress',steps:[{name:'Install PDF text reader',status:'in_progress'}]}];
+  assert.equal((await get()).data.progress.phase,'starting');
+  jobs[0].steps=[{name:'Find the paper and its public Lean projects',status:'in_progress'}];
+  assert.equal((await get()).data.progress.phase,'starting');
+  assert.equal(jobReads,1);
+  next();
+  assert.equal((await get()).data.progress.phase,'finding');
+  jobs[0].status='completed'; jobs[0].conclusion='success';
+  const repo={name:'check / repository (owner/repo, subproject, 0123456)',status:'in_progress',steps:[{name:'Install elan',status:'in_progress'}]};
+  jobs.push(repo,{name:'check / archive',status:'completed',conclusion:'skipped'});
+  next();
+  const preparing=(await get()).data.progress;
+  assert.equal(preparing.phase,'preparing');
+  assert.deepEqual(preparing.projects,[{name:'owner/repo',phase:'preparing'}]);
+  repo.steps=[{name:'Check the requested repository',status:'in_progress'}];
+  next();
+  assert.equal((await get()).data.progress.projects[0].phase,'building');
+  repo.status='completed'; repo.conclusion='success';
+  jobs.push({name:'check / publish',status:'in_progress',steps:[{name:'Produce the one-off result',status:'in_progress'}]});
+  next();
+  const review=(await get()).data.progress;
+  assert.equal(review.phase,'reviewing');
+  assert.equal(review.projects[0].phase,'finished');
+  const finished=await call('/api/worker/finish','POST',{id,claim:claimed.claim,result:{state:'complete'}},true);
+  assert.equal(finished.status,200);
+  const before=jobReads; next();
+  const result=(await get()).data;
+  assert.equal(result.state,'complete');
+  assert.equal(jobReads,before);
+  assert.equal(result.run_id,undefined);
+  assert.equal(result.claim,undefined);
 });

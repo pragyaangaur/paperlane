@@ -23,7 +23,8 @@ jobs:
           TOKEN: ${{ secrets.PAPERLANE_REQUEST_WORKER_SECRET }}
         run: |
           if [[ -z "$API" || -z "$TOKEN" ]]; then exit 0; fi
-          response=$(curl --fail --silent --show-error --max-time 25 -X POST -H "Authorization: Bearer $TOKEN" "$API/api/worker/claim")
+          run=$(jq -nc --arg run_id "$GITHUB_RUN_ID" --arg run_attempt "$GITHUB_RUN_ATTEMPT" '{run_id:$run_id,run_attempt:$run_attempt}')
+          response=$(curl --fail --silent --show-error --max-time 25 -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' --data "$run" "$API/api/worker/claim")
           request=$(jq -c '.request // empty' <<< "$response")
           printf 'request=%s\n' "$request" >> "$GITHUB_OUTPUT"
   check:

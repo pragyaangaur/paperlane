@@ -6,6 +6,8 @@ const arxivId = /^(?:\d{4}\.\d{4,5}|[a-z][a-z-]*(?:\.[A-Z]{2})?\/\d{7})(?:v[1-9]
 const hexagonId = /^\d{4}\.\d{5}(?:v[1-9]\d*)?$/;
 const ticketId = /^[0-9a-f-]{36}$/;
 const terminal = new Set(["complete", "lookup-error", "no-code", "incomplete"]);
+const progressInterval = 12;
+const actionsURL = "https://api.github.com/repos/pragyaangaur/paperlane/actions";
 
 function paperRef(value) {
   if (typeof value !== "string" || value.length > 250) return null;
@@ -92,7 +94,7 @@ async function submit(request, env, now) {
 async function wakeWorker(env) {
   if (!env.PAPERLANE_ACTIONS_TOKEN) return;
   try {
-    const response = await fetch("https://api.github.com/repos/pragyaangaur/paperlane/actions/workflows/one-off-requests.yml/dispatches", {
+    const response = await fetch(actionsURL + "/workflows/one-off-requests.yml/dispatches", {
       method: "POST", headers: {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + env.PAPERLANE_ACTIONS_TOKEN,
                                 "Content-Type": "application/json", "User-Agent": "Paperlane-Request-Service", "X-GitHub-Api-Version": "2026-03-10"},
       body: JSON.stringify({ref: "main"})
@@ -103,26 +105,90 @@ async function wakeWorker(env) {
   }
 }
 
+function projectProgress(job) {
+  const repository = job.name.match(/^check \/ repository \(([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)(?:,|\))/);
+  const archive = job.name.startsWith("check / archive (");
+  if ((!repository && !archive) || job.conclusion === "skipped") return null;
+  let phase = "waiting";
+  if (job.status === "completed") phase = job.conclusion === "success" ? "finished" : "interrupted";
+  else if (job.status === "in_progress") {
+    const check = (job.steps || []).find(step => step.name === "Check the requested repository" || step.name === "Check the requested source archive");
+    phase = check?.status === "completed" ? "collecting" : check?.status === "in_progress" ? "building" : "preparing";
+  }
+  return {name: repository ? repository[1] : "Paper source files", phase};
+}
+
+function describeProgress(jobs) {
+  const plan = jobs.find(job => job.name === "check / plan");
+  const publish = jobs.find(job => job.name === "check / publish" && job.conclusion !== "skipped");
+  const projects = jobs.map(projectProgress).filter(Boolean);
+  let phase = "starting";
+  if (publish && !projects.some(project => !["finished", "interrupted"].includes(project.phase))) phase = "reviewing";
+  else if (projects.length) phase = projects.some(project => ["building", "collecting", "finished", "interrupted"].includes(project.phase)) ? "building" : "preparing";
+  else if (plan?.status === "in_progress" && (plan.steps || []).some(step => step.name === "Find the paper and its public Lean projects" && ["in_progress", "completed"].includes(step.status))) phase = "finding";
+  else if (plan?.status === "completed" && plan.conclusion === "success") phase = "finding";
+  return {phase, projects};
+}
+
+async function refreshProgress(env, row, now) {
+  if (row.state !== "checking" || !row.run_id || !row.run_attempt || !env.PAPERLANE_ACTIONS_TOKEN) return false;
+  // Reserve a refresh atomically so multiple tabs cannot multiply GitHub API traffic.
+  const reserved = await env.DB.prepare(`UPDATE requests SET progress_checked_at=?
+    WHERE id=? AND state='checking' AND claim=? AND (progress_checked_at IS NULL OR progress_checked_at<=?) RETURNING id`)
+    .bind(now,row.id,row.claim,now-progressInterval).first();
+  if (!reserved) return false;
+  try {
+    const reply = await fetch(`${actionsURL}/runs/${row.run_id}/attempts/${row.run_attempt}/jobs?per_page=100`, {
+      headers: {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + env.PAPERLANE_ACTIONS_TOKEN,
+                "User-Agent": "Paperlane-Request-Service", "X-GitHub-Api-Version": "2026-03-10"},
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!reply.ok) return false;
+    const {jobs} = await reply.json();
+    if (!Array.isArray(jobs)) return false;
+    const progress = {...describeProgress(jobs), observed_at: now};
+    await env.DB.prepare("UPDATE requests SET progress=? WHERE id=? AND claim=? AND state='checking'")
+      .bind(JSON.stringify(progress),row.id,row.claim).run();
+    return true;
+  } catch (error) {
+    console.warn("Paperlane progress temporarily unavailable", error?.name || "request failed");
+    return false;
+  }
+}
+
 async function status(request, env, id, now) {
   if (!ticketId.test(id)) return response(request, {message: "Check request not found."}, 404);
-  const row = await env.DB.prepare("SELECT id,paper_ref,state,result,created_at,viewer_hash FROM requests WHERE id=? AND expires_at>?").bind(id,now).first();
+  const read = () => env.DB.prepare("SELECT id,paper_ref,state,result,created_at,viewer_hash,run_id,run_attempt,claim,attempts,progress FROM requests WHERE id=? AND expires_at>?").bind(id,now).first();
+  let row = await read();
   if (!row) return response(request, {message: "This check has expired or could not be found."}, 404);
   if (row.viewer_hash) {
     const key = request.headers.get("X-Paperlane-View") || "";
     if (key.length !== 72 || await digest(key, env.PAPERLANE_WORKER_SECRET) !== row.viewer_hash) return response(request, {message: "This check has expired or could not be found."}, 404);
   }
-  return response(request, {id: row.id, paper_ref: row.paper_ref, state: row.state, created_at: row.created_at, result: row.result ? JSON.parse(row.result) : null});
+  if (await refreshProgress(env,row,now)) row = await read() || row;
+  const progress = row.progress ? JSON.parse(row.progress) : null;
+  return response(request, {id: row.id, paper_ref: row.paper_ref, state: row.state, created_at: row.created_at,
+    attempt: row.attempts, progress, result: row.result ? JSON.parse(row.result) : null});
 }
 
 async function claim(request, env, now) {
+  let runId = null, runAttempt = null;
+  if (request.body !== null) {
+    try {
+      const payload = await body(request,256);
+      if (!/^\d{1,20}$/.test(payload.run_id) || !/^[1-9]\d{0,5}$/.test(payload.run_attempt)) throw new Error("Invalid workflow run");
+      runId = String(payload.run_id); runAttempt = String(payload.run_attempt);
+    } catch { return response(request,{message:"Invalid workflow run."},400); }
+  }
   await cleanup(env.DB, now);
   const failed = JSON.stringify({state: "incomplete", message: "The check could not finish. Please try again.", observations: []});
   await env.DB.prepare("UPDATE requests SET state='incomplete',result=?,updated_at=?,expires_at=? WHERE state='checking' AND lease_until<=? AND attempts>=2")
     .bind(failed,now,now+day,now).run();
   const lease = crypto.randomUUID();
-  const row = await env.DB.prepare(`UPDATE requests SET state='checking', attempts=attempts+1, claim=?, lease_until=?, updated_at=?
+  const row = await env.DB.prepare(`UPDATE requests SET state='checking', attempts=attempts+1, claim=?, lease_until=?, updated_at=?,
+    run_id=?,run_attempt=?,progress=NULL,progress_checked_at=NULL
     WHERE id=(SELECT id FROM requests WHERE expires_at>? AND (state='queued' OR (state='checking' AND lease_until<=? AND attempts<2)) ORDER BY created_at,id LIMIT 1)
-    RETURNING id,paper_ref,claim,attempts`).bind(lease,now+4*3600,now,now,now).first();
+    RETURNING id,paper_ref,claim,attempts`).bind(lease,now+4*3600,now,runId,runAttempt,now,now).first();
   return response(request, {request: row || null});
 }
 
