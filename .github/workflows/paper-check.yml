@@ -208,7 +208,7 @@ jobs:
         if: needs.plan.outputs.one_off == 'true'
         run: python -m paperlane.paper_requests one-off --plan request-plan.json --repo-results repo-results --archive-results archive-results --out check-result.json
       - uses: actions/upload-artifact@v7
-        if: needs.plan.outputs.one_off == 'true'
+        if: needs.plan.outputs.one_off == 'true' && needs.plan.outputs.web_request != 'true'
         with:
           name: check-result
           path: check-result.json

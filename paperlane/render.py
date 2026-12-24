@@ -119,7 +119,7 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
 <script defer src="{KATEX}/katex.min.js"></script>
 <script defer src="{KATEX}/contrib/auto-render.min.js"></script>
 <script defer src="{prefix}assets/app.js"></script>
-{analytics_tag()}
+{'<meta name="referrer" content="no-referrer">' if kind == "check-page" else analytics_tag()}
 </head>
 <body class="{kind}" data-prefix="{prefix}" data-base="{esc(base)}" data-request-api="{esc(os.environ.get("PAPERLANE_REQUEST_API", "").rstrip("/"))}">
 <header class="site">

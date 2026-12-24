@@ -20,7 +20,7 @@ function response(request, data, status = 200) {
   if (origins.has(origin)) {
     headers["Access-Control-Allow-Origin"] = origin;
     headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
-    headers["Access-Control-Allow-Headers"] = "Content-Type";
+    headers["Access-Control-Allow-Headers"] = "Content-Type, X-Paperlane-View";
   }
   return new Response(status === 204 ? null : JSON.stringify(data), {status, headers});
 }
@@ -62,21 +62,27 @@ async function submit(request, env, now) {
   const ip = request.headers.get("CF-Connecting-IP");
   const actor = ip ? await digest(ip + ":" + Math.floor(now / day), env.PAPERLANE_WORKER_SECRET) : null;
   const id = crypto.randomUUID();
+  const viewKey = crypto.randomUUID() + crypto.randomUUID();
+  const viewHash = await digest(viewKey, env.PAPERLANE_WORKER_SECRET);
   const start = Math.floor(now / day) * day;
   await cleanup(env.DB, now);
   // A single atomic insert enforces both quotas under concurrent submissions.
-  const accepted = await env.DB.prepare(`INSERT INTO requests (id,paper_ref,actor,created_at,updated_at,expires_at)
-    SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM requests WHERE created_at >= ?) < ?
+  const accepted = await env.DB.prepare(`INSERT INTO requests (id,paper_ref,actor,created_at,updated_at,expires_at,viewer_hash)
+    SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM requests WHERE created_at >= ?) < ?
     AND (? IS NULL OR (SELECT COUNT(*) FROM requests WHERE actor = ? AND created_at >= ?) < ?)
-    RETURNING id,state`).bind(id,ref,actor,now,now,now + 2*day,start,maxDaily,actor,actor,start,maxPerActor).first();
+    RETURNING id,state`).bind(id,ref,actor,now,now,now + 2*day,viewHash,start,maxDaily,actor,actor,start,maxPerActor).first();
   if (!accepted) return response(request, {message: "The check queue is full for today. Please try again tomorrow."}, 429);
-  return response(request, {id, state: "queued", paper_ref: ref}, 202);
+  return response(request, {id, view_key: viewKey, state: "queued", paper_ref: ref}, 202);
 }
 
 async function status(request, env, id, now) {
   if (!ticketId.test(id)) return response(request, {message: "Check request not found."}, 404);
-  const row = await env.DB.prepare("SELECT id,paper_ref,state,result,created_at FROM requests WHERE id=? AND expires_at>?").bind(id,now).first();
+  const row = await env.DB.prepare("SELECT id,paper_ref,state,result,created_at,viewer_hash FROM requests WHERE id=? AND expires_at>?").bind(id,now).first();
   if (!row) return response(request, {message: "This check has expired or could not be found."}, 404);
+  if (row.viewer_hash) {
+    const key = request.headers.get("X-Paperlane-View") || "";
+    if (key.length !== 72 || await digest(key, env.PAPERLANE_WORKER_SECRET) !== row.viewer_hash) return response(request, {message: "This check has expired or could not be found."}, 404);
+  }
   return response(request, {id: row.id, paper_ref: row.paper_ref, state: row.state, created_at: row.created_at, result: row.result ? JSON.parse(row.result) : null});
 }
 

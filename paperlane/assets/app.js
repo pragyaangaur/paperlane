@@ -335,7 +335,7 @@
     pane.hidden = false;
     pane.innerHTML = '<p class="mono faint">Looking up the paper…</p>';
     var requested = params.get("requested"), recordId = params.get("request"), timer, lastHTML;
-    var api = document.body.dataset.requestApi || "", ticket = params.get("ticket"), automatic = false, indexData, busy = false;
+    var api = document.body.dataset.requestApi || "", ticket = params.get("ticket"), viewKey = new URLSearchParams(location.hash.slice(1)).get("view") || "", automatic = false, indexData, busy = false;
     try {
       automatic = params.get("run") === "1" && sessionStorage.getItem("paperlane-check-intent") === ref.key;
       sessionStorage.removeItem("paperlane-check-intent");
@@ -387,7 +387,7 @@
     }
     function pollOneOff() {
       if (!ticket) return;
-      fetch(api + "/api/check/" + encodeURIComponent(ticket), {cache: "no-store"}).then(async function (response) {
+      fetch(api + "/api/check/" + encodeURIComponent(ticket), {cache: "no-store", headers: viewKey ? {"X-Paperlane-View": viewKey} : {}}).then(async function (response) {
         var value = await response.json();
         if (!response.ok) {
           if (response.status === 404) { clearInterval(timer); timer = null; showOneOff(null, value.message); return; }
@@ -405,8 +405,8 @@
       fetch(api + "/api/check", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({paper: ref.key})}).then(async function (response) {
         var value = await response.json();
         if (!response.ok || !value.id) throw Error(value.message || "Could not start the check.");
-        ticket = value.id;
-        history.replaceState(null, "", location.pathname + "?" + new URLSearchParams({paper: ref.key, ticket: ticket}).toString());
+        ticket = value.id; viewKey = value.view_key || "";
+        history.replaceState(null, "", location.pathname + "?" + new URLSearchParams({paper: ref.key, ticket: ticket}).toString() + (viewKey ? "#" + new URLSearchParams({view: viewKey}).toString() : ""));
         showOneOff(value); timer = setInterval(pollOneOff, 15000);
       }).catch(function (error) { showOneOff(null, error.message); }).finally(function () { busy = false; });
     }

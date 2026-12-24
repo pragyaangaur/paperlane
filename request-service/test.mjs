@@ -7,12 +7,14 @@ import worker from './worker/index.js';
 function fixture() {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(readFileSync(new URL('./drizzle/0000_queue.sql', import.meta.url), 'utf8'));
+  sqlite.exec(readFileSync(new URL('./drizzle/0001_view_key.sql', import.meta.url), 'utf8'));
   const DB = {prepare(sql) { return {bind(...args) { const statement=sqlite.prepare(sql); return {first:async()=>statement.get(...args),run:async()=>statement.run(...args)}; }}; }};
   const secret='test-secret';
   const env={DB,PAPERLANE_WORKER_SECRET:secret};
-  const call = async(path, method='GET', data, auth=false, origin='https://pragyaangaur.dev') => {
+  const call = async(path, method='GET', data, auth=false, origin='https://pragyaangaur.dev', viewKey='') => {
     const headers={Origin:origin,'CF-Connecting-IP':'192.0.2.1'};
     if(auth) headers.Authorization='Bearer '+secret;
+    if(viewKey) headers['X-Paperlane-View']=viewKey;
     const response=await worker.fetch(new Request('https://api.example'+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data)}),env);
     return {status:response.status,data:await response.json()};
   };
@@ -25,15 +27,17 @@ test('anonymous submissions return private tickets and only the worker can claim
   assert.equal((await call('/api/check','POST',{paper:'arxiv:2612.02508v2'},false,'https://other.example')).status,403);
   const submitted=await call('/api/check','POST',{paper:'arxiv:2612.02508v2'});
   assert.equal(submitted.status,202);
-  const id=submitted.data.id;
-  assert.equal((await call('/api/check/'+id)).data.state,'queued');
+  const id=submitted.data.id, view=submitted.data.view_key;
+  assert.equal((await call('/api/check/'+id)).status,404);
+  const get=()=>call('/api/check/'+id,'GET',undefined,false,'https://pragyaangaur.dev',view);
+  assert.equal((await get()).data.state,'queued');
   assert.equal((await call('/api/worker/claim','POST')).status,401);
   const claimed=(await call('/api/worker/claim','POST',undefined,true)).data.request;
   assert.equal(claimed.id,id);
-  assert.equal((await call('/api/check/'+id)).data.state,'checking');
+  assert.equal((await get()).data.state,'checking');
   const result={state:'complete',title:'A maths paper',observations:[{name:'owner/repo',status:'builds'}]};
   assert.equal((await call('/api/worker/finish','POST',{id,claim:claimed.claim,result},true)).status,200);
-  const current=await call('/api/check/'+id);
+  const current=await get();
   assert.equal(current.data.state,'complete');
   assert.deepEqual(current.data.result,result);
   assert.equal((await call('/api/worker/finish','POST',{id,claim:claimed.claim,result},true)).status,409);
