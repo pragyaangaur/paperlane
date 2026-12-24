@@ -92,22 +92,28 @@ def cmd_build(args):
 
 
 def cmd_lean_plan(args):
-    days = load_days(args.data)
+    all_days = load_days(args.data) + leancheck.registered()
     if args.date:
-        days = [d for d in days if d["date"] == args.date]
+        days = [d for d in all_days if d["date"] == args.date]
     else:
-        days = days[:args.days] + leancheck.registered()
+        days = load_days(args.data)[:args.days] + leancheck.registered()
+    hex_days = hexagon.days(hexagon.load(args.hexagon))
     force = {r for r in (args.force or "").split(",") if r}
+    results = leancheck.load(args.lean)
     if args.long:
-        jobs = leancheck.plan_long(load_days(args.data) + leancheck.registered(), leancheck.load(args.lean), force=force)
+        jobs = leancheck.plan_long(all_days + hex_days, results, force=force)
     else:
-        results = leancheck.load(args.lean)
         jobs = leancheck.plan(days, results, force=force)
-        # Projects that changed since their last build fill the remaining places.
-        room = leancheck.MAX_PER_RUN - len(jobs)
-        if args.updates and not args.date and room > 0:
-            head = leancheck.heads(results, os.environ.get("GITHUB_TOKEN"))
-            jobs += leancheck.plan_updates(results, head, skip={j["repo"] for j in jobs}, limit=min(room, leancheck.UPDATES_PER_RUN))
+        if not args.date:
+            jobs += leancheck.plan_hexagon(hex_days, results, skip={j["repo"] for j in jobs}, force=force,
+                                          limit=min(leancheck.MAX_PER_RUN - len(jobs), leancheck.HEXAGON_PER_RUN))
+        if args.updates and not args.date:
+            room = leancheck.MAX_PER_RUN - len(jobs)
+            if room > 0:
+                head = leancheck.heads(results, os.environ.get("GITHUB_TOKEN"))
+                jobs += leancheck.plan_updates(results, head, skip={j["repo"] for j in jobs}, limit=min(room, leancheck.UPDATES_PER_RUN))
+            jobs += leancheck.plan_evidence(results, skip={j["repo"] for j in jobs},
+                                            limit=min(leancheck.MAX_PER_RUN - len(jobs), leancheck.EVIDENCE_PER_RUN))
     print(f"{len(jobs)} Lean projects to build: " + ", ".join(j["repo"] for j in jobs))
     set_output("matrix", json.dumps({"include": jobs}))
     set_output("count", len(jobs))
@@ -263,6 +269,7 @@ def main():
     lp.add_argument("--days", type=int, default=1, help="the newest N days (default 1)")
     lp.add_argument("--force", help="comma-separated repositories to check again")
     lp.add_argument("--lean", default="data/lean.json")
+    lp.add_argument("--hexagon", default=str(hexagon.STORE), help="stored Hexagon works")
     lp.add_argument("--long", action="store_true", help="list the new builds that ran out of time, for the longer second run")
     lp.add_argument("--updates", action="store_true", help="also list checked projects with a new commit (needs the GitHub API)")
     lr = sub.add_parser("lean-run", help="clone and build one Lean project (runs the authors' code)")

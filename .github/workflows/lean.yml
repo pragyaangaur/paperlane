@@ -5,7 +5,7 @@ name: Lean builds and email
 # as a Kit broadcast. Each step does nothing when there is nothing new.
 on:
   workflow_run:
-    workflows: ["Daily feed"]
+    workflows: ["Daily feed", "Hexagon feed"]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -158,6 +158,7 @@ jobs:
       # Sends once per issue, and only on the day of the issue. Until the repository variable
       # DIGEST_SEND is set to true, each email waits in Kit as a draft for a look first.
       - name: Send the email
+        if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.name == 'Daily feed'
         env:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
           SEND: ${{ vars.DIGEST_SEND }}

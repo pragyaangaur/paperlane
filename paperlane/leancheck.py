@@ -93,6 +93,8 @@ MAX_PER_RUN = 20
 # A project with a new commit on its default branch is built again, at most this many per run,
 # and not within a day of its last check, so the history follows the project as it changes.
 UPDATES_PER_RUN = 6
+HEXAGON_PER_RUN = 6
+EVIDENCE_PER_RUN = 2
 UPDATE_AFTER = timedelta(days=1)
 DECL_KINDS = ("theorems", "definitions", "types", "axioms")
 HISTORY_FIELDS = ("checked_at", "commit", "status", "sorries", "theorems", "declarations", "axiom_count",
@@ -582,7 +584,7 @@ def load(path):
     return json.loads(path.read_text()) if path.exists() else {}
 
 
-def plan(days, results, when=None, force=()):
+def plan(days, results, when=None, force=(), limit=MAX_PER_RUN):
     """Repositories from these days that have no recent build result, oldest paper first."""
     when = when or now()
     jobs = {}
@@ -598,7 +600,7 @@ def plan(days, results, when=None, force=()):
                     due = when - datetime.fromisoformat(old["checked_at"].replace("Z", "+00:00")) > RECHECK_AFTER
                 if due:
                     jobs[repo] = {"repo": repo, "path": project_dir(g.get("lean_paths") or [])}
-    return list(jobs.values())[:MAX_PER_RUN]
+    return list(jobs.values())[:limit]
 
 
 def heads(repos, token=None):
@@ -639,6 +641,23 @@ def plan_updates(results, head, when=None, skip=(), limit=UPDATES_PER_RUN):
             due.append((checked, {"repo": repo, "path": r.get("path") or ""}))
     due.sort(key=lambda x: x[0])
     return [j for _, j in due[:limit]]
+
+
+def plan_hexagon(days, results, skip=(), force=(), limit=HEXAGON_PER_RUN):
+    """Bound Hexagon intake independently of the arXiv announcement queue."""
+    jobs = plan(list(reversed(days)), results, force=force, limit=None)
+    jobs = [j for j in jobs if j["repo"] not in skip]
+    jobs.sort(key=lambda j: j["repo"] not in force)
+    return jobs[:max(0, limit)]
+
+
+def plan_evidence(results, skip=(), limit=EVIDENCE_PER_RUN):
+    """Gradually enrich old successful builds that predate the new report format."""
+    old = [r for repo, r in results.items() if repo not in skip and r["status"] in ("builds", "sorry")
+           and ("theorem_report" not in r or "external_inputs" not in r)]
+    old.sort(key=lambda r: (not bool(current_assumptions(r.get("assumptions") or []) or current_axiom_files(r)),
+                            r.get("checked_at") or "", r["repo"]))
+    return [{"repo": r["repo"], "path": r.get("path") or ""} for r in old[:max(0, limit)]]
 
 
 def plan_long(days, results, when=None, force=()):

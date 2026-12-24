@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
-from paperlane import hexagon
+from paperlane import hexagon, leancheck
 
 
 NOW = datetime(2026, 12, 24, 12, tzinfo=timezone.utc)
@@ -55,3 +55,12 @@ class HexagonTest(unittest.TestCase):
         self.assertTrue(data["papers"][0]["pinned"])
         self.assertEqual(hexagon.days(data)[0]["date"], "2026-11-01")
         self.assertEqual(hexagon.merge(data, [], NOW + timedelta(days=30)), data)
+
+    def test_hexagon_planning_and_evidence_backfill(self):
+        data = hexagon.merge({}, [work()], NOW, check_github=False)
+        data["papers"][0]["signals"]["github"] = [{"repo": "x/y", "lean": True, "lean_paths": ["lean/lean-toolchain"]}]
+        self.assertEqual(leancheck.plan_hexagon(hexagon.days(data), {}), [{"repo": "x/y", "path": "lean"}])
+        self.assertEqual(leancheck.plan_hexagon(hexagon.days(data), {}, skip={"x/y"}), [])
+        old = {"repo": "x/y", "status": "builds", "checked_at": "2026-11-01T00:00:00Z", "path": "lean"}
+        self.assertEqual(leancheck.plan_evidence({"x/y": old}), [{"repo": "x/y", "path": "lean"}])
+        self.assertEqual(leancheck.plan_evidence({"x/y": dict(old, theorem_report=None, external_inputs=None)}), [])

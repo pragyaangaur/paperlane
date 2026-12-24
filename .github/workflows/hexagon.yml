@@ -1,0 +1,50 @@
+name: Hexagon feed
+
+on:
+  schedule:
+    - cron: "48 5 * * *"
+    - cron: "48 11 * * *"
+    - cron: "48 17 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Optional number of days to scan back"
+        required: false
+      identifier:
+        description: "Optional Hexagon work identifier to fetch and retain"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hexagon-feed
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Fetch recent Hexagon works
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DAYS: ${{ inputs.days }}
+          IDENTIFIER: ${{ inputs.identifier }}
+        run: python -m paperlane hexagon-fetch ${DAYS:+--days "$DAYS"} ${IDENTIFIER:+--id "$IDENTIFIER"}
+      - name: Store Hexagon works
+        run: |
+          if [ -f data/hexagon.json ]; then git add data/hexagon.json; fi
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update Hexagon works"
+            git pull --rebase
+            git push
+          fi
