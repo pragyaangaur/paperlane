@@ -1,5 +1,5 @@
 const origins = new Set(["https://pragyaangaur.dev", "https://pragyaangaur.github.io"]);
-const maxDaily = 12;
+const maxActive = 12;
 const maxPerActor = 3;
 const day = 86400;
 const arxivId = /^(?:\d{4}\.\d{4,5}|[a-z][a-z-]*(?:\.[A-Z]{2})?\/\d{7})(?:v[1-9]\d*)?$/;
@@ -60,18 +60,32 @@ async function submit(request, env, now) {
   try { ref = paperRef((await body(request, 512)).paper); } catch { return response(request, {message: "Enter a valid paper link."}, 400); }
   if (!ref) return response(request, {message: "Enter a valid arXiv or Hexagon paper link."}, 400);
   const ip = request.headers.get("CF-Connecting-IP");
-  const actor = ip ? await digest(ip + ":" + Math.floor(now / day), env.PAPERLANE_WORKER_SECRET) : null;
+  // A pending ticket can live for two days. Match the current and previous
+  // daily pseudonyms so midnight does not reset a visitor's active limit.
+  const bucket = Math.floor(now / day);
+  const actors = ip ? await Promise.all([bucket, bucket - 1, bucket - 2].map(date =>
+    digest(ip + ":" + date, env.PAPERLANE_WORKER_SECRET))) : [null, null, null];
+  const actor = actors[0];
   const id = crypto.randomUUID();
   const viewKey = crypto.randomUUID() + crypto.randomUUID();
   const viewHash = await digest(viewKey, env.PAPERLANE_WORKER_SECRET);
-  const start = Math.floor(now / day) * day;
   await cleanup(env.DB, now);
-  // A single atomic insert enforces both quotas under concurrent submissions.
+  // A single atomic insert enforces both limits under concurrent submissions.
+  // Completed checks release capacity while their private links remain available.
   const accepted = await env.DB.prepare(`INSERT INTO requests (id,paper_ref,actor,created_at,updated_at,expires_at,viewer_hash)
-    SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM requests WHERE created_at >= ?) < ?
-    AND (? IS NULL OR (SELECT COUNT(*) FROM requests WHERE actor = ? AND created_at >= ?) < ?)
-    RETURNING id,state`).bind(id,ref,actor,now,now,now + 2*day,viewHash,start,maxDaily,actor,actor,start,maxPerActor).first();
-  if (!accepted) return response(request, {message: "The check queue is full for today. Please try again tomorrow."}, 429);
+    SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM requests WHERE state IN ('queued','checking')) < ?
+    AND (? IS NULL OR (SELECT COUNT(*) FROM requests WHERE actor IN (?,?,?) AND state IN ('queued','checking')) < ?)
+    RETURNING id,state`).bind(id,ref,actor,now,now,now + 2*day,viewHash,maxActive,actor,...actors,maxPerActor).first();
+  if (!accepted) {
+    const counts = await env.DB.prepare(`SELECT COUNT(*) AS total, COUNT(CASE WHEN actor IN (?,?,?) THEN 1 END) AS visitor
+      FROM requests WHERE state IN ('queued','checking')`).bind(...actors).first();
+    const message = counts.total >= maxActive
+      ? "All check slots are busy right now. Please try again in a few minutes."
+      : counts.visitor >= maxPerActor
+        ? "You have three checks waiting or running. Try again when one finishes."
+        : "A check slot just opened. Please try again.";
+    return response(request, {message}, 429);
+  }
   return response(request, {id, view_key: viewKey, state: "queued", paper_ref: ref}, 202);
 }
 

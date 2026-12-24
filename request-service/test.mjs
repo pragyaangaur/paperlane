@@ -11,8 +11,8 @@ function fixture(options={}) {
   const DB = {prepare(sql) { return {bind(...args) { const statement=sqlite.prepare(sql); return {first:async()=>statement.get(...args),run:async()=>statement.run(...args)}; }}; }};
   const secret='test-secret';
   const env={DB,PAPERLANE_WORKER_SECRET:secret,...options.env};
-  const call = async(path, method='GET', data, auth=false, origin='https://pragyaangaur.dev', viewKey='') => {
-    const headers={Origin:origin,'CF-Connecting-IP':'192.0.2.1'};
+  const call = async(path, method='GET', data, auth=false, origin='https://pragyaangaur.dev', viewKey='',ip='192.0.2.1') => {
+    const headers={Origin:origin,'CF-Connecting-IP':ip};
     if(auth) headers.Authorization='Bearer '+secret;
     if(viewKey) headers['X-Paperlane-View']=viewKey;
     const response=await worker.fetch(new Request('https://api.example'+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data)}),env,options.ctx);
@@ -43,15 +43,45 @@ test('anonymous submissions return private tickets and only the worker can claim
   assert.equal((await call('/api/worker/finish','POST',{id,claim:claimed.claim,result},true)).status,409);
 });
 
-test('checks have daily visitor limits and expired results cannot be recovered', async()=>{
+test('completed checks free visitor capacity and expired results cannot be recovered', async()=>{
   const {call,sqlite}=fixture();
   const result=await call('/api/check','POST',{paper:'hexagon:2612.07136v1'});
   assert.equal(result.status,202);
-  assert.equal((await call('/api/check','POST',{paper:'arxiv:2612.02508v2'})).status,202);
-  assert.equal((await call('/api/check','POST',{paper:'arxiv:2612.02508v1'})).status,202);
-  assert.equal((await call('/api/check','POST',{paper:'arxiv:2612.02509'})).status,429);
+  const second=await call('/api/check','POST',{paper:'arxiv:2612.02508v2'});
+  const third=await call('/api/check','POST',{paper:'arxiv:2612.02508v1'});
+  assert.equal(second.status,202);
+  assert.equal(third.status,202);
+  const rejected=await call('/api/check','POST',{paper:'arxiv:2612.02509'});
+  assert.equal(rejected.status,429);
+  assert.match(rejected.data.message,/three checks waiting or running/);
+  const claimed=(await call('/api/worker/claim','POST',undefined,true)).data.request;
+  assert.equal((await call('/api/worker/finish','POST',{id:claimed.id,claim:claimed.claim,result:{state:'no-code'}},true)).status,200);
+  const viewer=[result,second,third].find(ticket=>ticket.data.id===claimed.id).data.view_key;
+  assert.equal((await call('/api/check/'+claimed.id,'GET',undefined,false,'https://pragyaangaur.dev',viewer)).data.state,'no-code');
+  assert.equal((await call('/api/check','POST',{paper:'arxiv:2612.02509'})).status,202);
   sqlite.prepare('UPDATE requests SET expires_at=1 WHERE id=?').run(result.data.id);
-  assert.equal((await call('/api/check/'+result.data.id)).status,404);
+  assert.equal((await call('/api/check/'+result.data.id,'GET',undefined,false,'https://pragyaangaur.dev',result.data.view_key)).status,404);
+});
+
+test('global capacity releases as checks finish and visitor limit survives midnight', async(t)=>{
+  const {call}=fixture();
+  const now=t.mock.method(Date,'now',()=>Date.UTC(2026,11,24,23,59));
+  for(let i=1;i<=12;i++) {
+    const ip='192.0.2.'+Math.ceil(i/3);
+    assert.equal((await call('/api/check','POST',{paper:'arxiv:2612.02508'},false,'https://pragyaangaur.dev','',ip)).status,202);
+    if(i===3) {
+      now.mock.mockImplementation(()=>Date.UTC(2026,11,25,0,1));
+      const rejected=await call('/api/check','POST',{paper:'arxiv:2612.02508'});
+      assert.equal(rejected.status,429);
+      assert.match(rejected.data.message,/three checks waiting or running/);
+    }
+  }
+  const busy=await call('/api/check','POST',{paper:'arxiv:2612.02508'},false,'https://pragyaangaur.dev','','192.0.2.5');
+  assert.equal(busy.status,429);
+  assert.match(busy.data.message,/All check slots are busy/);
+  const claimed=(await call('/api/worker/claim','POST',undefined,true)).data.request;
+  assert.equal((await call('/api/worker/finish','POST',{id:claimed.id,claim:claimed.claim,result:{state:'no-code'}},true)).status,200);
+  assert.equal((await call('/api/check','POST',{paper:'arxiv:2612.02508'},false,'https://pragyaangaur.dev','','192.0.2.5')).status,202);
 });
 
 
