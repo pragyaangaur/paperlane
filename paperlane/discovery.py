@@ -1,0 +1,428 @@
+"""Bounded discovery of public Lean projects beyond daily announcement metadata.
+
+The persisted catalogue contains metadata and observed repository links, never
+paper source or README contents. Source namespaces and revisions stay separate.
+"""
+
+import base64
+import gzip
+import io
+import json
+import re
+import subprocess
+import tarfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from . import USER_AGENT, arxiv, hexagon, leancheck, signals
+
+STORE = Path(__file__).resolve().parent.parent / "data" / "discovery.json"
+MAX_DOWNLOAD = 12 * 1024 * 1024
+MAX_TEXT = 3 * 1024 * 1024
+ARXIV_QUERY = '(all:"Lean 4" OR all:Mathlib OR all:Mathlib4 OR (all:Lean AND (all:formalization OR all:formalisation OR all:formalized OR all:formalised OR all:"theorem prover" OR all:proof OR all:verification)))'
+HISTORY_START = datetime(2013, 1, 1, tzinfo=timezone.utc)
+REVISIT = timedelta(days=14)
+
+
+def key(p):
+    return f'{p.get("source", "arxiv")}:{p["id"]}v{p.get("version", 1)}'
+
+
+def load(path=STORE):
+    path = Path(path)
+    return json.loads(path.read_text()) if path.exists() else {"schema": 1, "papers": {}}
+
+
+def days(data):
+    result = {}
+    for entry in data.get("papers", {}).values():
+        p = entry["paper"]
+        sig = p.get("signals", {})
+        if not (sig.get("mentions_lean") or sig.get("lean_repo")):
+            continue
+        day = entry["listed"]
+        result.setdefault((day, p.get("source", "arxiv")), []).append(p)
+    return [{"date": day, "source": source, "papers": papers}
+            for (day, source), papers in sorted(result.items(), reverse=True)]
+
+
+def arxiv_paper(entry):
+    return {**arxiv._paper(entry, {}, "replace" if entry.get("version", 1) > 1 else "new"), "source": "arxiv"}
+
+
+def arxiv_search(start, end, offset=0, get=arxiv.http_get):
+    """Search all arXiv subject areas within a bounded submission window."""
+    params = {"search_query": f'{ARXIV_QUERY} AND submittedDate:[{start:%Y%m%d%H%M} TO {end:%Y%m%d%H%M}]',
+              "start": offset, "max_results": 100, "sortBy": "submittedDate", "sortOrder": "descending"}
+    total, rows = arxiv.parse_api(get(arxiv.API_URL + "?" + urllib.parse.urlencode(params)))
+    if offset < total and not rows:
+        raise ValueError("arXiv search unexpectedly returned an empty page")
+    return [arxiv_paper(row) for row in rows], offset + len(rows) < total
+
+
+def read_bytes(url, limit=MAX_DOWNLOAD, token=None):
+    headers = {"User-Agent": USER_AGENT}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=35) as response:
+        body = response.read(limit + 1)
+    if len(body) > limit:
+        raise ValueError("discovery response exceeded size limit")
+    return body
+
+
+def github_json(path, token=None):
+    return json.loads(read_bytes("https://api.github.com/" + path, limit=MAX_TEXT, token=token))
+
+
+def text_from_source(body):
+    """Read textual TeX/source archive members in memory; never extract or run them."""
+    if body.startswith(b"\x1f\x8b"):
+        with gzip.GzipFile(fileobj=io.BytesIO(body)) as stream:
+            body = stream.read(MAX_DOWNLOAD + 1)
+        if len(body) > MAX_DOWNLOAD:
+            raise ValueError("expanded source exceeded size limit")
+    try:
+        archive = tarfile.open(fileobj=io.BytesIO(body), mode="r:")
+    except tarfile.TarError:
+        return body[:MAX_TEXT].decode("utf-8", "replace")
+    chunks, remaining = [], MAX_TEXT
+    with archive:
+        for member in archive:
+            if not member.isfile() or not member.name.lower().endswith((".tex", ".bib", ".md", ".txt", ".lean", ".rst")):
+                continue
+            if member.size > remaining:
+                continue
+            stream = archive.extractfile(member)
+            if stream:
+                chunks.append(stream.read(member.size).decode("utf-8", "replace"))
+                remaining -= member.size
+            if remaining <= 0:
+                break
+    return "\n".join(chunks)
+
+
+def pdf_text(body):
+    """Read bounded PDF text using the system Poppler tool, when available."""
+    try:
+        result = subprocess.run(["pdftotext", "-raw", "-", "-"], input=body, capture_output=True,
+                                timeout=30, env={"PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin"})
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return result.stdout[:MAX_TEXT].decode("utf-8", "replace") if result.returncode == 0 else ""
+
+
+def paper_text(p, read=read_bytes):
+    source, pid, version = p.get("source", "arxiv"), p["id"], p.get("version", 1)
+    valid = arxiv.ID_RE.fullmatch(pid) if source == "arxiv" else hexagon.ID_RE.fullmatch(pid)
+    if not valid or not isinstance(version, int) or version < 1:
+        return ""
+    ident = f"{pid}v{version}"
+    if source == "arxiv":
+        try:
+            text = text_from_source(read(f"https://arxiv.org/src/{ident}"))
+            # A successful source request may still be an HTML error page.
+            if not text.lstrip().lower().startswith(("<!doctype html", "<html")) and text.strip():
+                return text
+        except (OSError, ValueError, tarfile.TarError) as exc:
+            print(f"  source unavailable for {key(p)}: {exc}")
+        time.sleep(arxiv.API_PAUSE)
+    domain = "arxiv.org" if source == "arxiv" else "hexagonmath.org"
+    try:
+        return pdf_text(read(f"https://{domain}/pdf/{ident}"))
+    except (OSError, ValueError) as exc:
+        print(f"  PDF unavailable for {key(p)}: {exc}")
+        return ""
+
+
+def source_repos(text):
+    # TeX escapes underscores in URLs; PDF extracts sometimes break after a slash.
+    text = re.sub(r"(github\.com/[^\s<>]+/)\s*\n\s*", r"\1", text.replace(r"\_", "_"))
+    return list(dict.fromkeys(repo for url in signals.find_links(text) if (repo := signals.github_repo(url))))
+
+
+def comparable(text):
+    return " ".join(re.findall(r"[\w]+", text.casefold()))
+
+
+def matches_paper(p, text):
+    """Require the manuscript title or a source-qualified identifier in the README."""
+    pid = re.escape(p["id"])
+    domain = r"arxiv\.org" if p.get("source", "arxiv") == "arxiv" else r"hexagonmath\.org"
+    source = "arxiv" if p.get("source", "arxiv") == "arxiv" else "hexagon"
+    qualified = rf"(?:{domain}/(?:abs|pdf)/|\b{source}\s*:?\s*){pid}(?:v\d+)?(?![\d.])"
+    title = comparable(p["title"])
+    return bool(re.search(qualified, text, re.I)) or (len(title.split()) >= 5 and title in comparable(text))
+
+
+def github_matches(p, token=None, get=github_json):
+    """Search repositories and verify a claimed paper association in public README text."""
+    queries = [f'"{p["id"]}" in:readme']
+    title = re.sub(r'[^\w\s-]', ' ', p["title"])
+    words = title.split()[:10]
+    if len(words) >= 4:
+        queries.append(f'"{" ".join(words)}" in:readme')
+    seen, found = set(), []
+    for query in queries:
+        answer = get("search/repositories?" + urllib.parse.urlencode({"q": query, "per_page": 8}), token)
+        for item in answer.get("items", []):
+            repo = item.get("full_name", "")
+            if not leancheck.REPO_RE.fullmatch(repo) or repo.lower() in seen or item.get("private"):
+                continue
+            seen.add(repo.lower())
+            try:
+                doc = get(f"repos/{repo}/readme", token)
+                if doc.get("encoding") != "base64":
+                    continue
+                content = base64.b64decode(doc.get("content", "")).decode("utf-8", "replace")
+            except (OSError, ValueError):
+                continue
+            if matches_paper(p, content + "\n" + str(item.get("description") or "")):
+                found.append(repo)
+        if found:
+            break
+        time.sleep(2)
+    return found
+
+
+
+def referenced_papers(text, source):
+    """Extract explicit source-qualified paper IDs from a public repository README."""
+    if source == "arxiv":
+        pattern = r"(?:arxiv\.org/(?:abs|pdf)/|\barxiv\s*:\s*)([0-9]{4}\.[0-9]{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7})(?:v[1-9]\d*)?(?![\d.])"
+    else:
+        pattern = r"(?:hexagonmath\.org/(?:abs|pdf)/|\bhexagon\s*:\s*)([0-9]{4}\.[0-9]{5})(?:v[1-9]\d*)?(?![\d.])"
+    return list(dict.fromkeys(re.findall(pattern, text, re.I)))[:10]
+
+
+def reverse_github_scan(store, canonical, cache, token, when, get=github_json):
+    """Find papers linked by Lean-language GitHub repositories, including silent metadata."""
+    states = store.setdefault("github_scan", {})
+    for source, term in (("arxiv", "arxiv"), ("hexagon", "hexagonmath")):
+        state = states.setdefault(source, {"end": leancheck.iso(when), "page": 1})
+        end = hexagon.timestamp(state["end"])
+        if end <= HISTORY_START:
+            end, state["page"] = when, 1
+        start = max(HISTORY_START, end - timedelta(days=30))
+        query = f'{term} in:readme language:Lean pushed:{start:%Y-%m-%d}..{end:%Y-%m-%d}'
+        try:
+            answer = get("search/repositories?" + urllib.parse.urlencode({"q": query, "per_page": 10, "page": state["page"], "sort": "updated", "order": "desc"}), token)
+            rows = answer.get("items", [])
+            links = {}
+            for item in rows:
+                repo = item.get("full_name", "")
+                if not leancheck.REPO_RE.fullmatch(repo) or item.get("private"):
+                    continue
+                try:
+                    doc = get(f"repos/{repo}/readme", token)
+                    if doc.get("encoding") != "base64":
+                        continue
+                    content = base64.b64decode(doc.get("content", "")).decode("utf-8", "replace")
+                except (OSError, ValueError):
+                    continue
+                identifiers = referenced_papers(content, source)
+                if not identifiers:
+                    continue
+                actual = canonical.setdefault(repo.lower(), repo)
+                checked = signals.lean_check(actual, cache, token)
+                if not checked.get("lean"):
+                    continue
+                for pid in identifiers:
+                    links.setdefault(pid, []).append((checked, content))
+            if source == "arxiv" and links:
+                papers = [arxiv_paper(row) for row in arxiv.api_by_ids(sorted(links)).values()]
+            elif source == "hexagon":
+                papers = []
+                for pid in links:
+                    try:
+                        papers.append(hexagon.normalise(hexagon.read_work(pid)))
+                    except (OSError, ValueError, KeyError):
+                        continue
+            else:
+                papers = []
+            for p in papers:
+                checks = [{**check, "discovery": "GitHub README references paper"} for check, content in links.get(p["id"], []) if matches_paper(p, content)]
+                if not checks:
+                    continue
+                sig = signals.compute(p, {}, check_github=False)
+                sig.update(github=checks, lean_repo=True)
+                add_candidate(store, {**p, "signals": sig})
+            total = min(answer.get("total_count", 0), 1000)
+            if rows and state["page"] * 10 < total:
+                state["page"] += 1
+            else:
+                state.update(end=leancheck.iso(start - timedelta(days=1)), page=1)
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"GitHub {source} reverse discovery will retry: {exc}")
+        time.sleep(2)
+
+def add_candidate(store, p, listed=None, requested=False):
+    p = {**p, "source": p.get("source", "arxiv")}
+    sig = p.get("signals") or signals.compute(p, {}, check_github=False)
+    if not (requested or sig.get("mentions_lean") or sig.get("code_links") or sig.get("lean_repo") or p.get("formalizations")):
+        return False
+    ident = key(p)
+    candidates = store.setdefault("papers", {})
+    old = candidates.get(ident)
+    if old:
+        previous = old["paper"].get("signals", {})
+        checks = {g["repo"].lower(): g for g in sig.get("github", [])}
+        checks.update({g["repo"].lower(): g for g in previous.get("github", [])})
+        sig = {**sig, "github": list(checks.values()), "lean_repo": any(g.get("lean") for g in checks.values()),
+               "mentions_lean": bool(sig.get("mentions_lean") or previous.get("mentions_lean")),
+               "code_links": list(dict.fromkeys([*sig.get("code_links", []), *previous.get("code_links", [])]))}
+    row = {**(old or {}), "paper": {**p, "signals": sig}, "listed": (old or {}).get("listed") or listed or (p.get("published") or leancheck.iso(leancheck.now()))[:10]}
+    candidates[ident] = row
+    return row != old
+
+
+def discover_one(entry, cache, canonical, token=None, text=paper_text, search=github_matches):
+    p = entry["paper"]
+    sig = p.get("signals") or {}
+    checks = {g["repo"].lower(): g for g in sig.get("github", [])}
+    links = {repo: "paper metadata" for u in sig.get("code_links", []) if (repo := signals.github_repo(u))}
+    if p.get("source") == "hexagon":
+        try:
+            raw = hexagon.read_work(f'{p["id"]}v{p.get("version", 1)}')
+            enriched = hexagon.normalise(raw)
+            enriched["abstract"] = hexagon.text(raw.get("abstract"))
+            enriched["comments"] = hexagon.text(raw.get("comments"))
+            detail = signals.compute(enriched, {}, check_github=False)
+            sig["mentions_lean"] = sig.get("mentions_lean") or detail["mentions_lean"]
+            p["formalizations"] = enriched["formalizations"]
+            for link in detail["code_links"]:
+                repo = signals.github_repo(link)
+                if repo:
+                    links[repo] = "Hexagon work metadata"
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"  Hexagon detail lookup failed for {key(p)}: {exc}")
+    def observe(repos):
+        for repo, origin in repos.items():
+            actual = canonical.setdefault(repo.lower(), repo)
+            old = checks.get(actual.lower())
+            if old and old.get("lean"):
+                continue
+            check = signals.lean_check(actual, cache, token)
+            checks[actual.lower()] = {**check, "discovery": origin}
+    observe(links)
+    # Dive into the manuscript when metadata alone has not located a Lean project.
+    # A source scan is also useful for papers with a generic code link but no Lean mention.
+    if not any(g.get("lean") for g in checks.values()):
+        manuscript = text(p)
+        if signals.LEAN_RE.search(manuscript):
+            sig["mentions_lean"] = True
+        observe({repo: "paper source or PDF" for repo in source_repos(manuscript)})
+    if sig.get("mentions_lean") and not any(g.get("lean") for g in checks.values()):
+        observe({repo: "GitHub README matches paper" for repo in search(p, token)})
+    sig.update(github=list(checks.values()), lean_repo=any(g.get("lean") for g in checks.values()))
+    p["signals"] = sig
+    entry["attempted_at"] = leancheck.iso(leancheck.now())
+
+
+def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id=(), hexagon_id=(), scan=True):
+    """Persist resumable metadata scans and rotate through candidates within a run budget."""
+    store, when = load(path), leancheck.now()
+    for day in stored_days + hexagon.days(hex_data):
+        for p in day["papers"]:
+            add_candidate(store, p, day["date"])
+    targeted = set()
+    for pid in arxiv_id:
+        if not arxiv.ID_RE.fullmatch(pid):
+            raise ValueError(f"Invalid arXiv id: {pid}")
+        rows = arxiv.api_by_ids([pid])
+        for row in rows.values():
+            p = arxiv_paper(row)
+            add_candidate(store, p, requested=True)
+            targeted.add(key(p))
+    for pid in hexagon_id:
+        raw = hexagon.read_work(pid)
+        p = hexagon.normalise(raw)
+        candidate = {**p, "abstract": hexagon.text(raw.get("abstract")), "comments": hexagon.text(raw.get("comments"))}
+        sig = signals.compute(candidate, {}, False)
+        add_candidate(store, {**p, "signals": sig}, requested=True)
+        targeted.add(key(p))
+    if scan and not targeted:
+        # Recent discoveries across all arXiv subjects, plus a resumable historical sweep.
+        try:
+            recent_start = when - timedelta(days=7)
+            offset = 0
+            for _ in range(5):
+                rows, more = arxiv_search(recent_start, when, offset)
+                for p in rows:
+                    add_candidate(store, p)
+                time.sleep(arxiv.API_PAUSE)
+                if not more:
+                    break
+                offset += len(rows)
+            state = store.setdefault("arxiv_scan", {"end": leancheck.iso(when), "offset": 0})
+            end = hexagon.timestamp(state["end"])
+            if end > HISTORY_START:
+                start = max(HISTORY_START, end - timedelta(days=30))
+                rows, more = arxiv_search(start, end, state["offset"])
+                for p in rows:
+                    add_candidate(store, p)
+                if more:
+                    state["offset"] += len(rows)
+                else:
+                    state.update(end=leancheck.iso(start - timedelta(minutes=1)), offset=0)
+                time.sleep(arxiv.API_PAUSE)
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"arXiv discovery scan will retry: {exc}")
+        # Walk Hexagon's historical pages without relying on the rolling recent feed.
+        state = store.setdefault("hexagon_scan", {"cursor": None, "complete": False})
+        if not state["complete"]:
+            try:
+                for _ in range(5):
+                    params = {"limit": hexagon.PAGE_SIZE}
+                    if state["cursor"]:
+                        params["cursor"] = state["cursor"]
+                    page = hexagon.get_json(hexagon.API + "?" + urllib.parse.urlencode(params))
+                    for raw in page["works"]:
+                        if raw.get("status") != "published":
+                            continue
+                        p = hexagon.normalise(raw)
+                        candidate = {**p, "abstract": hexagon.text(raw.get("abstract")), "comments": hexagon.text(raw.get("comments"))}
+                        add_candidate(store, {**p, "signals": signals.compute(candidate, {}, False)})
+                    next_cursor = page["page"].get("next_cursor")
+                    if not page["page"].get("has_more"):
+                        state["complete"] = True
+                        break
+                    if not next_cursor or next_cursor == state["cursor"]:
+                        raise ValueError("Hexagon cursor did not advance")
+                    state["cursor"] = next_cursor
+                    time.sleep(.5)
+            except (OSError, ValueError, KeyError) as exc:
+                print(f"Hexagon discovery scan will retry: {exc}")
+    # Case-insensitive de-duplication against the existing build records.
+    canonical = {repo.lower(): repo for repo in results}
+    cache = {}
+    if scan and not targeted:
+        reverse_github_scan(store, canonical, cache, token, when)
+    candidates = []
+    for ident, entry in store["papers"].items():
+        sig = entry["paper"].get("signals", {})
+        attempted = hexagon.timestamp(entry.get("attempted_at"))
+        if ident in targeted or (not sig.get("lean_repo") and (not attempted or when - attempted >= REVISIT)):
+            candidates.append((ident, entry))
+    candidates.sort(key=lambda row: (row[0] not in targeted, not row[1]["paper"].get("signals", {}).get("mentions_lean"), row[1].get("attempted_at", ""), row[1]["listed"]))
+    # Mix the newest papers with old unresolved candidates to keep the backlog moving.
+    chosen = candidates[:max(0, limit // 2)]
+    chosen_ids = {ident for ident, _ in chosen}
+    remaining = sorted((row for row in candidates if row[0] not in chosen_ids), key=lambda row: (row[0] in targeted, row[1]["listed"]), reverse=True)
+    chosen += remaining[:max(0, limit - len(chosen))]
+    for ident, entry in chosen:
+        try:
+            print(f"Discovering {ident}", flush=True)
+            discover_one(entry, cache, canonical, token)
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"  discovery will retry for {ident}: {exc}")
+        time.sleep(arxiv.API_PAUSE)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(store, ensure_ascii=False, indent=1) + "\n")
+    print(f"Discovery catalogue: {len(store['papers'])} candidates, {sum(bool(e['paper'].get('signals', {}).get('lean_repo')) for e in store['papers'].values())} with a Lean repository")
+    return store

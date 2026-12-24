@@ -170,10 +170,12 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
             continue
         if paper["id"] in staged and staged[paper["id"]][0]["version"] > paper["version"]:
             continue
+        if old_paper and "formalizations" not in work:
+            paper["formalizations"] = old_paper.get("formalizations", [])
         # Use the original metadata to discover code links, even when its abstract
         # is not available under a redistribution licence.
         candidate = {**paper, "abstract": text(work.get("abstract")), "comments": text(work.get("comments"))}
-        found = signals.compute(candidate, {}, check_github=False, extra={})
+        found = signals.compute(candidate, {}, check_github=False)
         repos = list(dict.fromkeys(repo for u in found["code_links"] if (repo := signals.github_repo(u))
                                    and leancheck.REPO_RE.fullmatch(repo)))
         old_checks = {g["repo"].lower(): g for g in (old_paper or {}).get("signals", {}).get("github", [])}
@@ -187,9 +189,6 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
             elif check_github:
                 checks[actual] = None
                 pending.add(actual)
-        # Preserve detail-only formalization links when a list response omits that field.
-        if old_paper and "formalizations" not in work:
-            paper["formalizations"] = old_paper.get("formalizations", [])
         staged[paper["id"]] = (paper, found, checks)
     observed = {}
     if pending:
@@ -202,12 +201,12 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
                 if len(observed) % 25 == 0:
                     print(f"Hexagon: checked {len(observed)}/{len(pending)} repositories", flush=True)
     for pid, (paper, found, checks) in staged.items():
-        checked = [prior or observed[repo] for repo, prior in checks.items()]
+        checked = [{**(prior or observed[repo]), "discovery": "explicit paper link"} for repo, prior in checks.items()]
         found.update(github=checked, lean_repo=any(g.get("lean") for g in checked))
         paper["signals"] = found
         papers[pid] = paper
     cutoff = (when - timedelta(days=READER_DAYS)).date().isoformat()
-    kept = [p for p in papers.values() if p["published"][:10] >= cutoff or p.get("signals", {}).get("lean_repo") or p.get("pinned")
+    kept = [p for p in papers.values() if p["published"][:10] >= cutoff or p.get("signals", {}).get("lean_repo") or p.get("pinned") or p.get("signals", {}).get("mentions_lean")
             or any(repo.get("status") == "error" for repo in p.get("signals", {}).get("github", []))]
     kept = [{**p, "abstract": None} if p["published"][:10] < cutoff and not p.get("pinned") else p for p in kept]
     kept.sort(key=lambda p: (p["published"], p["id"]), reverse=True)

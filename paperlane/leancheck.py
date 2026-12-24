@@ -649,13 +649,33 @@ def iso(dt):
 
 
 def project_dir(lean_paths):
-    """The shallowest folder with a lean-toolchain file, or '' for the repository root."""
-    dirs = sorted({p.rsplit("/", 1)[0] if "/" in p else "" for p in lean_paths if p.rsplit("/", 1)[-1] == "lean-toolchain"},
-                  key=lambda d: (d.count("/") if d else -1, d))
-    if dirs:
-        return dirs[0]
-    dirs = sorted({p.rsplit("/", 1)[0] if "/" in p else "" for p in lean_paths}, key=lambda d: (d.count("/") if d else -1, d))
-    return dirs[0] if dirs else ""
+    """Prefer a directory containing both the toolchain and a Lake configuration."""
+    groups = {}
+    for p in lean_paths:
+        directory, _, name = p.rpartition("/")
+        if PATH_RE.fullmatch(directory) and ".." not in directory.split("/"):
+            groups.setdefault(directory, set()).add(name)
+    complete = [d for d, names in groups.items() if "lean-toolchain" in names and names.intersection({"lakefile.lean", "lakefile.toml"})]
+    toolchains = [d for d, names in groups.items() if "lean-toolchain" in names]
+    choices = complete or toolchains or list(groups)
+    return min(choices, key=lambda d: (d.count("/") if d else -1, d)) if choices else ""
+
+
+def canonicalize(days, results):
+    """Use the same repository spelling in both namespaces and in existing reports."""
+    canonical = {repo.lower(): repo for repo in results}
+    for day in days:
+        for p in day["papers"]:
+            sig = p.get("signals") or {}
+            checks = {}
+            for g in sig.get("github", []):
+                repo = canonical.setdefault(g["repo"].lower(), g["repo"])
+                old = checks.get(repo)
+                if old is None or (g.get("lean") and not old.get("lean")):
+                    checks[repo] = {**g, "repo": repo}
+            if "github" in sig:
+                sig["github"] = list(checks.values())
+    return days
 
 
 # Papers whose authors asked for a build check after the paper was listed, or before Paperlane existed.
@@ -689,8 +709,10 @@ def plan(days, results, when=None, force=(), limit=MAX_PER_RUN):
                     continue
                 old = results.get(repo)
                 due = old is None or repo in force or (old["status"] == "error" and old.get("tries", 1) < MAX_TRIES)
+                if old and old["status"] == "error" and not due and not old.get("commit"):
+                    due = when - datetime.fromisoformat(old["checked_at"].replace("Z", "+00:00")) >= timedelta(days=30)
                 if old and not due and (p.get("signals") or {}).get("new_version"):
-                    due = when - datetime.fromisoformat(old["checked_at"].replace("Z", "+00:00")) > RECHECK_AFTER
+                    due = (day["date"] > old["checked_at"][:10] and when - datetime.fromisoformat(old["checked_at"].replace("Z", "+00:00")) > RECHECK_AFTER)
                 if due:
                     jobs[repo] = {"repo": repo, "path": project_dir(g.get("lean_paths") or [])}
     return list(jobs.values())[:limit]
@@ -703,12 +725,10 @@ def head_candidates(results, when=None, skip=(), limit=HEAD_CHECKS_PER_RUN):
     when = when or now()
     due = []
     for repo, r in results.items():
-        if repo in skip or not r.get("commit") or r["status"] == "timeout":
-            continue
-        if r["status"] == "error" and r.get("tries", 1) >= MAX_TRIES:
+        if repo in skip or not r.get("commit"):
             continue
         checked = datetime.fromisoformat(r["checked_at"].replace("Z", "+00:00"))
-        if when - checked >= UPDATE_AFTER:
+        if when - checked >= (timedelta(days=7) if r["status"] in ("timeout", "error") else UPDATE_AFTER):
             due.append(repo)
     due.sort(key=str.lower)
     if len(due) <= limit:
@@ -750,17 +770,15 @@ def heads(repos, token=None):
 def plan_updates(results, head, when=None, skip=(), limit=UPDATES_PER_RUN):
     """Checked projects whose default branch has moved on since their last build, longest unchecked first.
 
-    A project that ran out of time is left alone, because each rebuild would take hours.
+    Timeouts and errors get a longer cooldown; changed commits remain eligible.
     """
     when = when or now()
     due = []
     for repo, r in results.items():
         if repo in skip or repo not in head or not r.get("commit") or head[repo] == r["commit"]:
             continue
-        if r["status"] == "timeout" or (r["status"] == "error" and r.get("tries", 1) >= MAX_TRIES):
-            continue
         checked = datetime.fromisoformat(r["checked_at"].replace("Z", "+00:00"))
-        if when - checked >= UPDATE_AFTER:
+        if when - checked >= (timedelta(days=7) if r["status"] in ("timeout", "error") else UPDATE_AFTER):
             due.append((checked, {"repo": repo, "path": r.get("path") or ""}))
     due.sort(key=lambda x: x[0])
     return [j for _, j in due[:limit]]

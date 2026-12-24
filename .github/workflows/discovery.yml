@@ -1,0 +1,50 @@
+name: Lean discovery
+
+on:
+  schedule:
+    - cron: "17 3,9,15,21 * * *"
+  workflow_dispatch:
+    inputs:
+      arxiv_id:
+        description: "Optional arXiv paper identifier or version"
+        required: false
+      hexagon_id:
+        description: "Optional Hexagon paper identifier or version"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lean-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install PDF text reader
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Discover Lean projects
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARXIV_ID: ${{ inputs.arxiv_id }}
+          HEXAGON_ID: ${{ inputs.hexagon_id }}
+        run: python -m paperlane discover --limit 20 ${ARXIV_ID:+--arxiv-id "$ARXIV_ID"} ${HEXAGON_ID:+--hexagon-id "$HEXAGON_ID"}
+      - name: Persist discovered paper links and scan cursors
+        run: |
+          git add data/discovery.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update Lean discovery catalogue"
+            git pull --rebase
+            git push
+          fi

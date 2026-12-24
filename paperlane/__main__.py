@@ -11,7 +11,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import USER_AGENT, arxiv, digest, hexagon, leancheck, licenses, render, signals
+from . import USER_AGENT, arxiv, digest, discovery, hexagon, leancheck, licenses, render, signals
 
 
 def load_days(data):
@@ -79,26 +79,31 @@ def cmd_hexagon_fetch(args):
     set_output("changed", "true" if changed else "false")
 
 
+def cmd_discover(args):
+    discovery.refresh(args.discovery, load_days(args.data), hexagon.load(args.hexagon), leancheck.load(args.lean),
+                      token=os.environ.get("GITHUB_TOKEN"), limit=args.limit, arxiv_id=args.arxiv_id, hexagon_id=args.hexagon_id, scan=not args.no_scan)
+
+
 def cmd_build(args):
     days = load_days(args.data)
-    if not days:
-        sys.exit(f"No days in {args.data}. Run `python -m paperlane fetch` first.")
     lean = leancheck.load(args.lean)
     leancheck.annotate(days, lean)
     # GitHub reports a custom domain as http:// until HTTPS is enforced for the project, but the site is served over HTTPS.
     base = re.sub(r"^http://(?!localhost\b|127\.0\.0\.1\b)", "https://", args.base_url)
     render.build(days, args.out, base, goatcounter=args.goatcounter, kit_form=args.kit_form, lean=lean,
-                 licences=licenses.load(args.licenses), history=leancheck.load(args.history), hex_data=hexagon.load(args.hexagon))
+                 licences=licenses.load(args.licenses), history=leancheck.load(args.history), hex_data=hexagon.load(args.hexagon), discovered=discovery.days(discovery.load(args.discovery)))
 
 
 def cmd_lean_plan(args):
     stored = load_days(args.data)
     registered = leancheck.registered()
-    all_days = stored + registered
-    days = [d for d in stored if d["date"] == args.date] if args.date else stored[:args.days] + registered
-    hex_days = hexagon.days(hexagon.load(args.hexagon))
+    discovered = discovery.days(discovery.load(args.discovery))
+    all_days = sorted(stored + registered + [d for d in discovered if d["source"] == "arxiv"], key=lambda d: d["date"], reverse=True)
+    days = [d for d in all_days if d["date"] == args.date] if args.date else all_days
+    hex_days = sorted(hexagon.days(hexagon.load(args.hexagon)) + [d for d in discovered if d["source"] == "hexagon"], key=lambda d: d["date"], reverse=True)
     force = {r for r in (args.force or "").split(",") if r}
     results = leancheck.load(args.lean)
+    leancheck.canonicalize(all_days + hex_days, results)
     if args.revision and (len(force) != 1 or not leancheck.COMMIT_RE.fullmatch(args.revision)):
         sys.exit("--revision requires one --force owner/repo and a full 40-character Git SHA")
     if force:
@@ -116,19 +121,21 @@ def cmd_lean_plan(args):
     elif args.long:
         jobs = leancheck.plan_long(all_days + hex_days, results)
     else:
-        jobs = leancheck.plan(days, results)
-        if not args.date:
-            jobs += leancheck.plan_hexagon(hex_days, results, skip={j["repo"] for j in jobs},
-                                          limit=min(leancheck.MAX_PER_RUN - len(jobs),
-                                                    leancheck.HEXAGON_FEED_PER_RUN if args.hexagon_feed else leancheck.HEXAGON_PER_RUN))
-        if args.updates and not args.date:
-            room = leancheck.MAX_PER_RUN - len(jobs)
-            if room > 0:
-                candidates = leancheck.head_candidates(results, skip={j["repo"] for j in jobs})
+        if args.date:
+            jobs = leancheck.plan(days, results)
+        else:
+            # Reserve work for updated repositories and both source backlogs.
+            jobs = []
+            if args.updates:
+                candidates = leancheck.head_candidates(results)
                 head = leancheck.heads(candidates, os.environ.get("GITHUB_TOKEN"))
-                jobs += leancheck.plan_updates(results, head, skip={j["repo"] for j in jobs}, limit=min(room, leancheck.UPDATES_PER_RUN))
-            jobs += leancheck.plan_evidence(results, skip={j["repo"] for j in jobs},
-                                            limit=min(leancheck.MAX_PER_RUN - len(jobs), leancheck.EVIDENCE_PER_RUN))
+                jobs += leancheck.plan_updates(results, head)
+                jobs += leancheck.plan_evidence(results, skip={j["repo"] for j in jobs})
+            room = leancheck.MAX_PER_RUN - len(jobs)
+            arxiv_limit = room // 2 if args.hexagon_feed else (room + 1) // 2
+            jobs += leancheck.plan_hexagon(days, results, skip={j["repo"] for j in jobs}, limit=arxiv_limit)
+            jobs += leancheck.plan_hexagon(hex_days, results, skip={j["repo"] for j in jobs}, limit=leancheck.MAX_PER_RUN - len(jobs))
+            jobs += leancheck.plan_hexagon(days, results, skip={j["repo"] for j in jobs}, limit=leancheck.MAX_PER_RUN - len(jobs))
     print(f"{len(jobs)} Lean projects to build: " + ", ".join(j["repo"] for j in jobs))
     set_output("matrix", json.dumps({"include": jobs}))
     set_output("count", len(jobs))
@@ -271,6 +278,14 @@ def main():
     h.add_argument("--days", type=int, help="scan this many days back instead of the incremental window")
     h.add_argument("--id", action="append", default=[], help="fetch and retain a specific Hexagon identifier; repeatable")
     h.add_argument("--no-github", action="store_true", help="skip network repository checks")
+    ds = sub.add_parser("discover", help="discover Lean code in paper sources and historical catalogues")
+    ds.add_argument("--discovery", default=str(discovery.STORE))
+    ds.add_argument("--hexagon", default=str(hexagon.STORE))
+    ds.add_argument("--lean", default="data/lean.json")
+    ds.add_argument("--limit", type=int, default=20)
+    ds.add_argument("--arxiv-id", action="append", default=[])
+    ds.add_argument("--hexagon-id", action="append", default=[])
+    ds.add_argument("--no-scan", action="store_true", help="skip historical and recent metadata searches")
     b = sub.add_parser("build", help="render the site from stored days")
     b.add_argument("--out", default="_site")
     b.add_argument("--base-url", default=os.environ.get("PAPERLANE_BASE_URL", "http://localhost:8000"))
@@ -279,6 +294,7 @@ def main():
     b.add_argument("--lean", default="data/lean.json", help="stored Lean build results")
     b.add_argument("--licenses", default="data/licenses.json", help="stored code licences of the Lean repositories")
     b.add_argument("--history", default="data/lean-history.json", help="every Lean check, oldest first")
+    b.add_argument("--discovery", default=str(discovery.STORE))
     b.add_argument("--hexagon", default=str(hexagon.STORE), help="stored Hexagon works")
     li = sub.add_parser("licenses", help="look up the code licence of every checked Lean repository on GitHub")
     li.add_argument("--lean", default="data/lean.json")
@@ -289,6 +305,7 @@ def main():
     lp.add_argument("--force", help="comma-separated repositories to check again")
     lp.add_argument("--revision", help="full commit SHA for a single forced repository")
     lp.add_argument("--lean", default="data/lean.json")
+    lp.add_argument("--discovery", default=str(discovery.STORE))
     lp.add_argument("--hexagon", default=str(hexagon.STORE), help="stored Hexagon works")
     lp.add_argument("--hexagon-feed", action="store_true", help="reserve a larger Hexagon intake for its own feed run")
     lp.add_argument("--long", action="store_true", help="list the new builds that ran out of time, for the longer second run")
@@ -318,7 +335,7 @@ def main():
     c.add_argument("--site", required=True, help="the live site's base URL")
     c.add_argument("--final", action="store_true", help="fail when today's issue is missing (the last run of the day)")
     args = ap.parse_args()
-    {"fetch": cmd_fetch, "hexagon-fetch": cmd_hexagon_fetch, "build": cmd_build, "check": cmd_check, "lean-plan": cmd_lean_plan, "lean-run": cmd_lean_run,
+    {"fetch": cmd_fetch, "hexagon-fetch": cmd_hexagon_fetch, "discover": cmd_discover, "build": cmd_build, "check": cmd_check, "lean-plan": cmd_lean_plan, "lean-run": cmd_lean_run,
      "lean-record": cmd_lean_record, "digest": cmd_digest, "licenses": cmd_licenses}[args.cmd](args)
 
 

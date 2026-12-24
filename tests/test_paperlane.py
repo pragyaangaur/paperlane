@@ -150,7 +150,7 @@ def build_result(status, sorries=0):
 class LeanCheckTest(unittest.TestCase):
     def test_project_dir(self):
         self.assertEqual(leancheck.project_dir(["lean-toolchain", "lakefile.toml"]), "")
-        self.assertEqual(leancheck.project_dir(["a/b/lean/lakefile.toml", "a/b/lean/lean-toolchain", "a/lean-toolchain"]), "a")
+        self.assertEqual(leancheck.project_dir(["a/b/lean/lakefile.toml", "a/b/lean/lean-toolchain", "a/lean-toolchain"]), "a/b/lean")
         self.assertEqual(leancheck.project_dir(["lean/lakefile.lean"]), "lean")
 
     def test_plan(self):
@@ -312,8 +312,8 @@ class LeanCheckTest(unittest.TestCase):
         repo_results["x/fresh"] = dict(old, checked_at="2026-12-23T23:00:00Z")
         groups = [set(leancheck.head_candidates(repo_results, when=when + leancheck.timedelta(hours=h), limit=200)) for h in range(3)]
         self.assertTrue(all(len(g) <= 200 for g in groups))
-        self.assertEqual(len(set.union(*groups)), 450)
-        self.assertNotIn("x/timeout", set.union(*groups))
+        self.assertEqual(len(set.union(*groups)), 451)
+        self.assertIn("x/timeout", set.union(*groups))
         self.assertNotIn("x/fresh", set.union(*groups))
 
     def test_plan_updates(self):
@@ -321,8 +321,8 @@ class LeanCheckTest(unittest.TestCase):
         old = dict(build_result("builds"), commit="a" * 40, checked_at="2026-11-10T00:00:00Z", path="lean")
         res = {"x/y": old, "x/z": dict(old, repo="x/z"), "x/t": dict(old, repo="x/t", status="timeout")}
         head = {"x/y": "b" * 40, "x/z": "a" * 40, "x/t": "c" * 40}
-        self.assertEqual(leancheck.plan_updates(res, head, when=when), [{"repo": "x/y", "path": "lean"}])
-        self.assertEqual(leancheck.plan_updates(res, head, when=when, skip={"x/y"}), [])
+        self.assertEqual(leancheck.plan_updates(res, head, when=when), [{"repo": "x/y", "path": "lean"}, {"repo": "x/t", "path": "lean"}])
+        self.assertEqual(leancheck.plan_updates(res, head, when=when, skip={"x/y"}), [{"repo": "x/t", "path": "lean"}])
         fresh = {"x/y": dict(old, checked_at="2026-11-19T12:00:00Z")}
         self.assertEqual(leancheck.plan_updates(fresh, head, when=when), [])
 

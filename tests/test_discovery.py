@@ -1,0 +1,66 @@
+import base64
+import gzip
+import io
+import json
+import tarfile
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from paperlane import discovery, leancheck, signals
+from tests.test_paperlane import sample_day
+
+
+class DiscoveryTest(unittest.TestCase):
+    def test_source_links_and_archive(self):
+        tex = b'Code: \\url{https://github.com/author/deep_project/tree/main/formal/lean}'
+        archive = io.BytesIO()
+        with tarfile.open(fileobj=archive, mode='w') as tar:
+            member = tarfile.TarInfo('../paper.tex')
+            member.size = len(tex)
+            tar.addfile(member, io.BytesIO(tex))
+        text = discovery.text_from_source(gzip.compress(archive.getvalue()))
+        self.assertEqual(discovery.source_repos(text), ['author/deep_project'])
+        self.assertEqual(discovery.source_repos(r'https://github.com/author/deep\_project'), ['author/deep_project'])
+
+    def test_explicit_hexagon_formalizations(self):
+        paper = {'source': 'hexagon', 'id': '2612.00001', 'title': 'A math paper', 'formalizations': [
+            {'platform': 'Lean 4', 'url': 'https://github.com/owner/proofs/tree/main/lean'}]}
+        found = signals.compute(paper, {}, check_github=False, extra={})
+        self.assertTrue(found['mentions_lean'])
+        self.assertEqual(found['code_links'], ['https://github.com/owner/proofs/tree/main/lean'])
+
+    def test_source_only_repository_enters_build_queue(self):
+        paper = sample_day()['papers'][0]
+        paper['signals'] = {'mentions_lean': True, 'github': [], 'code_links': []}
+        entry = {'paper': paper, 'listed': '2026-10-23'}
+        verified = {'repo': 'owner/proof', 'status': 'ok', 'lean': True,
+                    'lean_paths': ['src/formal/lean-toolchain', 'src/formal/lakefile.toml']}
+        with patch('paperlane.signals.lean_check', return_value=verified):
+            discovery.discover_one(entry, {}, {}, text=lambda p: 'https://github.com/owner/proof', search=lambda p, token: [])
+        self.assertEqual(paper['signals']['github'][0]['discovery'], 'paper source or PDF')
+        store = {'papers': {discovery.key(paper): entry}}
+        self.assertEqual(leancheck.plan(discovery.days(store), {}), [{'repo': 'owner/proof', 'path': 'src/formal'}])
+
+    def test_readme_match_and_source_namespaces(self):
+        p = {'source': 'hexagon', 'id': '2612.12345', 'title': 'A long enough title to match'}
+        self.assertFalse(discovery.matches_paper(p, 'arXiv:2612.12345'))
+        self.assertTrue(discovery.matches_paper(p, 'https://hexagonmath.org/abs/2612.12345v2'))
+        self.assertTrue(discovery.matches_paper(p, 'A LONG ENOUGH TITLE TO MATCH.'))
+        items = {'items': [{'full_name': 'owner/proof'}, {'full_name': 'other/repo'}]}
+        def get(path, token):
+            if path.startswith('search/'):
+                return items
+            body = 'https://hexagonmath.org/abs/2612.12345v2' if 'owner/proof' in path else 'arxiv:2612.12345'
+            return {'encoding': 'base64', 'content': base64.b64encode(body.encode()).decode()}
+        self.assertEqual(discovery.github_matches(p, get=get), ['owner/proof'])
+
+    def test_discovery_metadata_persists_without_network(self):
+        day = sample_day()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'discovery.json'
+            discovery.refresh(path, [day], {}, {}, limit=0, scan=False)
+            data = json.loads(path.read_text())
+            self.assertEqual(len(data['papers']), 1)
+            self.assertEqual(discovery.days(data)[0]['papers'][0]['id'], '2610.00001')

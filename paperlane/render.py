@@ -1260,6 +1260,7 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
                 e["repos"][repo] = {"repo": repo, "url": f"https://github.com/{repo}", "page": f"{base}/lean/{repo}.html",
                                     "badge": f"{base}/lean/{repo}.svg", "label": leancheck.label(r),
                                     "linked_version": p.get("version"),
+                                    "discovery": next((g.get("discovery") for g in (p.get("signals") or {}).get("github", []) if g["repo"] == repo), None),
                                     "license": ({k: lic.get(k) for k in ("spdx", "name", "url", "checked_at")} if lic else None),
                                     **{k: r.get(k) for k in LEAN_FIELDS},
                                     "record_url": f"{base}/{leancheck.evidence_record(repo, r)[0]}",
@@ -1623,7 +1624,7 @@ def catalogue_paper_md(p, day, results, base):
 
 def catalogue_about(base, built):
     body = f"""<div class="wrap prose"><header class="issue-head"><h1>About Paperlane</h1><p class="lede small">Independent Lean build checks for papers on arXiv and Hexagon.</p></header>
-<h2>Discovery</h2><p>Paperlane reads public scholarly metadata and code links, looks for Lean project files in GitHub repository trees, and queues discovered projects for independent builds. Papers mentioning Lean without a located repository are listed separately. Coverage depends on public links, available metadata and build capacity.</p>
+<h2>Discovery</h2><p>Paperlane reads public scholarly metadata and code links, searches historical records across arXiv subject areas and Hexagon, reads manuscript source or PDF links when available, and searches public GitHub README files for matching paper identifiers or titles. It checks repository trees for Lean project files and queues discovered projects for independent builds. Papers mentioning Lean without a located repository are listed separately. Coverage depends on public links, available metadata and build capacity.</p>
 <h2 id="tags">What a check means</h2><p>Each check clones public code on a fresh runner, installs the named Lean toolchain, and runs <code>lake build</code>. The report publishes the commit, dates, build status, sorry warnings, axioms and available theorem-level evidence. Projects with no successful check yet show as awaiting check; failures and timeouts appear with their available diagnostics. Author-supplied mappings and scope notes help readers compare statements to the manuscript.</p>
 <p>Compilation cannot establish that Lean declarations express the claims in a paper. Formalization coverage and independent mathematical review require their own evidence.</p>
 <h2 id="submit">Submit or correct a project</h2><p><a href="{REPO}/issues/new?title=Lean%20project%20submission">Open an issue</a> with the arXiv or Hexagon identifier, public GitHub URL, optional commit SHA and project directory. Include theorem mappings or notes on mathematical assumptions if available. Existing checks are revisited when repository commits change or a paper is revised.</p>
@@ -1635,7 +1636,7 @@ def redirect_html(target):
     return f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Paperlane Lean catalogue</title><meta http-equiv="refresh" content="0; url={esc(target)}"><a href="{esc(target)}">Open the Lean catalogue</a></html>'
 
 
-def build(days, out, base, built_dt=None, goatcounter=None, kit_form=None, lean=None, licences=None, history=None, hex_data=None):
+def build(days, out, base, built_dt=None, goatcounter=None, kit_form=None, lean=None, licences=None, history=None, hex_data=None, discovered=()):
     """Publish a Lean-only catalogue, permanent paper pages, and repository evidence."""
     code = (goatcounter or "").strip().lower()
     ANALYTICS["goatcounter"] = code if re.fullmatch(r"[a-z0-9-]{2,50}", code) else None
@@ -1648,8 +1649,9 @@ def build(days, out, base, built_dt=None, goatcounter=None, kit_form=None, lean=
     (out / "p").mkdir(parents=True)
     shutil.copytree(ASSETS, out / "assets")
     (out / ".nojekyll").write_text("")
-    arxiv_days = days + leancheck.registered()
-    hex_days = hexagon.days(hex_data or {})
+    arxiv_days = sorted(days + leancheck.registered() + [d for d in discovered if d["source"] == "arxiv"], key=lambda d: d["date"], reverse=True)
+    hex_days = sorted(hexagon.days(hex_data or {}) + [d for d in discovered if d["source"] == "hexagon"], key=lambda d: d["date"], reverse=True)
+    leancheck.canonicalize(arxiv_days + hex_days, lean)
     entries = catalogue_papers(arxiv_days + hex_days)
     for p, day in entries:
         leancheck.annotate([{"papers": [p]}], lean)
