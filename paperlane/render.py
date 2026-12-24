@@ -2,6 +2,7 @@
 
 import html
 import json
+import os
 import re
 import urllib.parse
 import shutil
@@ -120,7 +121,7 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
 <script defer src="{prefix}assets/app.js"></script>
 {analytics_tag()}
 </head>
-<body class="{kind}" data-prefix="{prefix}" data-base="{esc(base)}">
+<body class="{kind}" data-prefix="{prefix}" data-base="{esc(base)}" data-request-api="{esc(os.environ.get("PAPERLANE_REQUEST_API", "").rstrip("/"))}">
 <header class="site">
   <div class="bar">
     <a class="brand" href="{prefix}index.html" aria-label="Paperlane home">{LOGO}<span>Paperlane</span></a>
@@ -760,7 +761,7 @@ def status_sentence(status):
 def check_form(action="check.html"):
     return f"""<form class="paper-check-form" action="{action}" method="get" data-paper-check>
 <label class="sr" for="paper-link">arXiv or Hexagon paper link</label>
-<div class="paper-check-field"><input id="paper-link" name="paper" type="text" placeholder="Paste a paper link" required autocomplete="off" spellcheck="false"><button type="submit">Find check <span aria-hidden="true">→</span></button></div>
+<div class="paper-check-field"><input id="paper-link" name="paper" type="text" placeholder="Paste a paper link" required autocomplete="off" spellcheck="false"><button type="submit">Check paper <span aria-hidden="true">→</span></button></div>
 <p class="check-form-error" aria-live="polite" hidden></p></form>"""
 
 
@@ -808,7 +809,7 @@ def home_html(cards, base, built):
 <h1>Mathematics,<br><em>put to the test.</em></h1>
 <p class="hero-desc">We look for Lean code in maths papers on arXiv and Hexagon and check that it runs.</p>
 {check_form()}
-<p class="form-hint">Free to browse and look up checks. No account needed.</p>
+<p class="form-hint">Free to use. No account needed.</p>
 <p class="daily-note mono"><span class="live-dot"></span> Checking papers every day <span>·</span> <a href="checks.html">{len(checked):,} papers checked</a></p></section>
 <section class="home-recent"><div class="recent-heading"><h2>Recently checked</h2><a class="mono" href="checks.html">See all checks →</a></div>{recent or '<p>Results will appear as checks finish.</p>'}</section></div>"""
     return page("Paperlane · Does the proof run?", body, "", built, "We find Lean code behind maths papers and check that it runs.", base, "home", "home", "index.html")
@@ -826,7 +827,7 @@ def catalogue_html(entries, results, base, built, cards=None):
 
 
 def check_html(base, built):
-    body = f"""<div class="wrap check-page"><section id="paper-check-result" class="request-result" aria-live="polite" hidden></section><div class="check-entry"><header class="issue-head"><h1>Check a paper.</h1><p class="lede small">Look up a paper’s existing Lean check.</p></header><p class="check-another-label" hidden>Check another paper</p>{check_form()}</div><noscript><p><a href="checks.html">Browse existing checks</a>.</p></noscript></div>"""
+    body = f"""<div class="wrap check-page"><section id="paper-check-result" class="request-result" aria-live="polite" hidden></section><div class="check-entry"><header class="issue-head"><h1>Check a paper.</h1><p class="lede small">Find and check the Lean code behind a paper.</p></header><p class="check-another-label" hidden>Check another paper</p>{check_form()}</div><noscript><p><a href="checks.html">Browse existing checks</a>.</p></noscript></div>"""
     return page("Check a paper · Paperlane", body, "", built, "Request a Lean check for an arXiv or Hexagon paper.", base, "check-page", "home", "check.html")
 
 
@@ -874,7 +875,7 @@ def catalogue_about(base, built):
 <p>Mathematicians publish hundreds of papers every day. Some share their proofs in Lean, a tool that lets a computer check mathematical reasoning. Finding the code and getting it to run takes time, even when the authors have done the work.</p>
 <p>Paperlane does that work every day. We go through arXiv and Hexagon papers, look for the Lean code on GitHub or in the paper's source files, and build it on a fresh machine. If the code runs, we give it a badge. If it doesn't, we share what went wrong.</p>
 <h2 id="tags">What the result means</h2><p>A green badge means the project builds. A detailed report also lists unfinished proofs and assumptions when available. Comparing a Lean statement with the claims made in the paper still takes mathematical judgment.</p>
-<h2 id="submit">Have a paper?</h2><p><a href="index.html">Enter its link</a> to find its existing check. You can also <a href="{REPO}/issues/new?title=Lean%20project%20submission">suggest a paper for the public catalogue or report a correction on GitHub</a>.</p>
+<h2 id="submit">Have a paper?</h2><p><a href="index.html">Enter its link</a> and we will check it for you. One-off results stay with your request for a day. You can also <a href="{REPO}/issues/new?title=Lean%20project%20submission">suggest a paper for the public catalogue or report a correction on GitHub</a>.</p>
 <details class="technical-panel" id="data"><summary>Data, technical details and integrations</summary><p>We record the exact source revision, Lean version, build status, theorem details, axioms and permanent receipts. The data is available under CC BY 4.0 and the code is open source.</p><p><a href="lean/catalogue.json">Paper catalogue JSON</a> · <a href="lean/papers.json">arXiv results</a> · <a href="lean/hexagon-papers.json">Hexagon results</a> · <a href="lean/source-builds.json">Source builds</a> · <a href="feed.xml">Lean RSS</a> · <a href="llms.txt">Agent guide</a></p><p>{ARXIV_THANKS} Hexagon metadata comes from its public API. <a href="{REPO}">Source code on GitHub</a>.</p></details></div>"""
     return page("About · Paperlane", body, "", built, "How Paperlane checks Lean code from new maths papers.", base, "about", "about", "about.html")
 

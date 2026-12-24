@@ -6,7 +6,9 @@ Paperlane looks for Lean code behind mathematics papers on arXiv and Hexagon and
 
 [Check a paper](https://pragyaangaur.dev/paperlane/) · [Recent checks](https://pragyaangaur.dev/paperlane/checks.html) · [How it works](https://pragyaangaur.dev/paperlane/about.html)
 
-Paste an arXiv or Hexagon paper link into the homepage to look up its result. No account is needed. The daily service keeps looking for Lean projects and publishes new checks as they finish. You can also suggest a paper for the public catalogue through a GitHub issue.
+Paste an arXiv or Hexagon paper link into the homepage to run a one-off check. No account is needed. A fresh check starts automatically and its result stays at your request link for 24 hours. One-off checks do not enter the public catalogue. The daily service independently finds and checks Lean projects.
+
+One-off requests use a bounded anonymous queue. A small connected request service passes the paper to the same isolated GitHub Actions build jobs; there is no GitHub token in the browser.
 
 ## What a check records
 

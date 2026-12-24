@@ -310,7 +310,8 @@
         }
         error.hidden = true;
         track("lookup-paper-check");
-        location.href = "check.html?" + new URLSearchParams({paper: ref.key}).toString();
+        try { sessionStorage.setItem("paperlane-check-intent", ref.key); } catch (_) {}
+        location.href = "check.html?" + new URLSearchParams({paper: ref.key, run: "1"}).toString();
       });
     });
   }
@@ -334,20 +335,96 @@
     pane.hidden = false;
     pane.innerHTML = '<p class="mono faint">Looking up the paper…</p>';
     var requested = params.get("requested"), recordId = params.get("request"), timer, lastHTML;
+    var api = document.body.dataset.requestApi || "", ticket = params.get("ticket"), automatic = false, indexData, busy = false;
+    try {
+      automatic = params.get("run") === "1" && sessionStorage.getItem("paperlane-check-intent") === ref.key;
+      sessionStorage.removeItem("paperlane-check-intent");
+    } catch (_) {}
+    if (params.has("run")) {
+      params.delete("run"); history.replaceState(null, "", location.pathname + "?" + params.toString());
+    }
+    function heading(title, known) {
+      return '<header class="request-head"><p class="mono faint">' + (ref.source === "arxiv" ? "arXiv" : "Hexagon") + ' · ' + esc(ref.ident) + '</p><h1>' + esc(title) + '</h1><p><a href="' + esc(ref.url) + '">Read paper ↗</a>' + (known ? ' · <a href="' + esc(known.page) + '">Paper report →</a>' : '') + '</p></header>';
+    }
+    function lookupKnown(data) {
+      var known = data && data.papers[ref.source + ":" + ref.id];
+      return known && (!ref.version || Number(ref.version) === known.version) ? known : null;
+    }
+    function startButton(label) {
+      return api ? '<button class="btn primary" type="button" id="start-one-off">' + esc(label) + '</button>' : '';
+    }
+    function bindStart() {
+      var button = $("#start-one-off", pane);
+      if (button) button.addEventListener("click", startOneOff);
+    }
+    function showOneOff(value, error) {
+      var known = lookupKnown(indexData), result = value && value.result;
+      var title = result && result.title || known && known.title || (ref.source === "arxiv" ? "arXiv" : "Hexagon") + ": " + ref.ident;
+      var html = heading(title, known);
+      if (error) {
+        html += '<p class="result-error">' + esc(error) + '</p>' + (timer ? "" : startButton("Try a new check"));
+      } else if (!value || value.state === "queued" || value.state === "checking") {
+        var queued = !value || value.state === "queued";
+        html += '<p class="request-message"><span class="live-dot"></span> ' + (queued ? "Your check is queued." : "We are checking the paper's Lean code.") + '</p><p>Checks start automatically and builds can take a while. Keep this page open, or bookmark it to return later.</p><p class="faint">This is a one-off check. It stays out of the public results catalogue.</p>';
+      } else {
+        html += '<h2>' + esc(value.state === "complete" ? "Your check is ready" : value.state === "no-code" ? "No buildable Lean code found" : "Check incomplete") + '</h2><p>' + esc(result && result.message || "The check has finished.") + '</p>' + renderProjects(result && result.observations);
+        if (result && result.warnings && result.warnings.length) html += '<p class="faint">' + esc(result.warnings.join(" ")) + '</p>';
+        html += '<p class="faint">This result is available at this link for 24 hours.</p>' + startButton("Run another check");
+      }
+      if (known && (!value || value.state === "queued" || value.state === "checking")) html += '<h2>Last published result</h2>' + renderProjects(known.projects);
+      if (html !== lastHTML) {
+        lastHTML = html; pane.innerHTML = html; externalize(pane); renderMath(pane); bindStart(); bindCopies();
+      }
+    }
+    function bindCopies() {
+      $$(".request-copy", pane).forEach(function (button) {
+        button.addEventListener("click", function () {
+          var image = new URL(button.dataset.badge, location.href).href;
+          var report = new URL(button.dataset.report, location.href).href;
+          copy("[![Paperlane Lean](" + image + ")](" + report + ")", button);
+        });
+      });
+    }
+    function pollOneOff() {
+      if (!ticket) return;
+      fetch(api + "/api/check/" + encodeURIComponent(ticket), {cache: "no-store"}).then(async function (response) {
+        var value = await response.json();
+        if (!response.ok) {
+          if (response.status === 404) { clearInterval(timer); timer = null; showOneOff(null, value.message); return; }
+          throw Error(value.message || "Check status is temporarily unavailable.");
+        }
+        showOneOff(value);
+        if (value.state !== "queued" && value.state !== "checking") { clearInterval(timer); timer = null; }
+      }).catch(function (error) { showOneOff(null, error.message + " Retrying…"); });
+    }
+    function startOneOff() {
+      if (!api || busy) return;
+      busy = true; clearInterval(timer); timer = null; ticket = null;
+      track("request-paper-check");
+      pane.innerHTML = heading(ref.url, lookupKnown(indexData)) + '<p>Starting your check…</p>';
+      fetch(api + "/api/check", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({paper: ref.key})}).then(async function (response) {
+        var value = await response.json();
+        if (!response.ok || !value.id) throw Error(value.message || "Could not start the check.");
+        ticket = value.id;
+        history.replaceState(null, "", location.pathname + "?" + new URLSearchParams({paper: ref.key, ticket: ticket}).toString());
+        showOneOff(value); timer = setInterval(pollOneOff, 15000);
+      }).catch(function (error) { showOneOff(null, error.message); }).finally(function () { busy = false; });
+    }
     function renderProjects(projects) {
       if (!projects || !projects.length) return "";
       return '<ul class="request-projects">' + projects.map(function (project) {
         var status = friendlyStatus(project.status);
-        var report = project.report ? '<a class="request-report" href="' + esc(project.report) + '">' + (project.badge ? 'View report →' : 'View code ↗') + '</a>' : "";
+        var reportURL = project.report || project.code_url;
+        var report = reportURL ? '<a class="request-report" href="' + esc(reportURL) + '">' + (project.badge ? 'View report →' : 'View code ↗') + '</a>' : "";
         var button = project.badge ? '<button class="link mono request-copy" data-badge="' + esc(project.badge) + '" data-report="' + esc(project.report) + '">Copy badge</button>' : "";
         var date = project.checked_at ? '<span class="mono faint">Checked ' + esc(project.checked_at.slice(0, 10)) + '</span>' : "";
         var detail = project.detail && project.status !== "builds" ? '<p class="result-error">' + esc(project.detail) + '</p>' : "";
-        return '<li><div><strong>' + esc(project.name) + '</strong><span class="status-pill ' + esc(project.status) + '">' + esc(status) + '</span></div>' + detail + '<div class="request-actions">' + report + button + date + '</div></li>';
+        var commit = project.commit ? '<span class="mono faint">Commit ' + esc(project.commit.slice(0,8)) + '</span>' : "";
+        return '<li><div><strong>' + esc(project.name) + '</strong><span class="status-pill ' + esc(project.status) + '">' + esc(status) + '</span></div>' + detail + '<div class="request-actions">' + report + button + date + commit + '</div></li>';
       }).join("") + '</ul>';
     }
     function draw(data) {
-      var known = data.papers[ref.source + ":" + ref.id];
-      if (known && ref.version && Number(ref.version) !== known.version) known = null;
+      var known = lookupKnown(data);
       var chosen = recordId || data.latest[ref.key];
       var request = chosen && data.requests[chosen];
       var current = request && (recordId || (requested && request.started_at >= requested) || (!known && !requested));
@@ -367,31 +444,24 @@
         html += '<h2>' + (active || requested ? "Last known result" : "Latest result") + '</h2>' + (known.projects.length ? renderProjects(known.projects) : '<p>We have not found a public Lean project yet.</p>');
         if (!active && !requested) html += '<p class="faint">A green badge means the project built successfully.</p>';
       } else if (!current && !requested) {
-        html += '<h2>No check result yet</h2><p>We have not checked this paper yet. Direct one-off checks are temporarily unavailable.</p>';
+        html += '<h2>No published check yet</h2><p>We have not checked this paper yet.</p>' + (!api ? '<p class="faint">One-off checks are temporarily unavailable.</p>' : "");
       }
+      if (api && !active) html += startButton(known ? "Run a fresh check" : "Check this paper");
       if (html !== lastHTML) {
-        lastHTML = html;
-        pane.innerHTML = html;
-        externalize(pane);
-        $$(".request-copy", pane).forEach(function (button) {
-          button.addEventListener("click", function () {
-            var image = new URL(button.dataset.badge, location.href).href;
-            var report = new URL(button.dataset.report, location.href).href;
-            copy("[![Paperlane Lean](" + image + ")](" + report + ")", button);
-          });
-        });
-        renderMath(pane);
+        lastHTML = html; pane.innerHTML = html; externalize(pane); renderMath(pane); bindCopies(); bindStart();
       }
       if ((terminal || (!active && !requested)) && timer) { clearInterval(timer); timer = null; }
     }
     function update() {
-      fetch("check-index.json", {cache: "no-store"}).then(function (r) { if (!r.ok) throw Error("lookup failed"); return r.json(); }).then(draw).catch(function () {
+      fetch("check-index.json", {cache: "no-store"}).then(function (r) { if (!r.ok) throw Error("lookup failed"); return r.json(); }).then(function (data) { indexData = data; if (ticket && api) { pollOneOff(); } else if (automatic && api) { automatic = false; startOneOff(); } else draw(data); }).catch(function () {
+        if (ticket && api) { pollOneOff(); return; }
+        if (automatic && api) { automatic = false; startOneOff(); return; }
         lastHTML = null;
         pane.innerHTML = '<p>We could not load the check status. <button class="link mono" id="retry-check-status">Try again</button></p>';
         $("#retry-check-status").addEventListener("click", update);
       });
     }
-    timer = setInterval(update, 20000);
+    timer = setInterval(ticket && api ? pollOneOff : update, ticket && api ? 15000 : 20000);
     update();
   }
 
