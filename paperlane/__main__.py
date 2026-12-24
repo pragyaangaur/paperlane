@@ -124,7 +124,8 @@ def cmd_lean_plan(args):
         if args.updates and not args.date:
             room = leancheck.MAX_PER_RUN - len(jobs)
             if room > 0:
-                head = leancheck.heads(results, os.environ.get("GITHUB_TOKEN"))
+                candidates = leancheck.head_candidates(results, skip={j["repo"] for j in jobs})
+                head = leancheck.heads(candidates, os.environ.get("GITHUB_TOKEN"))
                 jobs += leancheck.plan_updates(results, head, skip={j["repo"] for j in jobs}, limit=min(room, leancheck.UPDATES_PER_RUN))
             jobs += leancheck.plan_evidence(results, skip={j["repo"] for j in jobs},
                                             limit=min(leancheck.MAX_PER_RUN - len(jobs), leancheck.EVIDENCE_PER_RUN))

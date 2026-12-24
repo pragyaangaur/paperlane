@@ -97,6 +97,7 @@ UPDATES_PER_RUN = 6
 HEXAGON_PER_RUN = 6
 HEXAGON_FEED_PER_RUN = 16
 EVIDENCE_PER_RUN = 2
+HEAD_CHECKS_PER_RUN = 200
 UPDATE_AFTER = timedelta(days=1)
 DECL_KINDS = ("theorems", "definitions", "types", "axioms")
 HISTORY_FIELDS = ("checked_at", "commit", "status", "sorries", "theorems", "declarations", "axiom_count",
@@ -661,6 +662,30 @@ def plan(days, results, when=None, force=(), limit=MAX_PER_RUN):
     return list(jobs.values())[:limit]
 
 
+def head_candidates(results, when=None, skip=(), limit=HEAD_CHECKS_PER_RUN):
+    """Rotate through due repositories within the shared GitHub API request budget."""
+    if limit <= 0:
+        return []
+    when = when or now()
+    due = []
+    for repo, r in results.items():
+        if repo in skip or not r.get("commit") or r["status"] == "timeout":
+            continue
+        if r["status"] == "error" and r.get("tries", 1) >= MAX_TRIES:
+            continue
+        checked = datetime.fromisoformat(r["checked_at"].replace("Z", "+00:00"))
+        if when - checked >= UPDATE_AFTER:
+            due.append(repo)
+    due.sort(key=str.lower)
+    if len(due) <= limit:
+        return due
+    groups = (len(due) + limit - 1) // limit
+    # Both the day and the hour move the selection, so a run at the same hour
+    # on consecutive days does not get stuck on one part of the catalogue.
+    group = (when.toordinal() + when.hour) % groups
+    return due[group * limit:(group + 1) * limit]
+
+
 def heads(repos, token=None):
     """The newest commit on each repository's default branch, from the GitHub API."""
     import urllib.error
@@ -674,6 +699,12 @@ def heads(repos, token=None):
         try:
             with urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{repo}/commits/HEAD", headers=headers), timeout=30) as r:
                 sha = r.read().decode().strip()
+        except urllib.error.HTTPError as e:
+            if e.code == 429 or (e.code == 403 and e.headers.get("X-RateLimit-Remaining") == "0"):
+                print("  GitHub API rate limit reached; leaving the remaining head checks for another run")
+                break
+            print(f"  could not read the newest commit of {repo}: {e}")
+            continue
         except (urllib.error.URLError, TimeoutError, ValueError) as e:
             print(f"  could not read the newest commit of {repo}: {e}")
             continue

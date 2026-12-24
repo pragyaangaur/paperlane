@@ -282,6 +282,18 @@ class LeanCheckTest(unittest.TestCase):
             (Path(tmp) / ".lake" / "B.lean").write_text("x\n")
             self.assertEqual(leancheck.code_size(Path(tmp)), (1, 2))
 
+    def test_head_check_rotation(self):
+        when = leancheck.datetime(2026, 12, 24, tzinfo=leancheck.timezone.utc)
+        old = dict(build_result("builds"), commit="a" * 40, checked_at="2026-12-01T00:00:00Z")
+        repo_results = {f"x/r{i:03d}": dict(old, repo=f"x/r{i:03d}") for i in range(450)}
+        repo_results["x/timeout"] = dict(old, status="timeout")
+        repo_results["x/fresh"] = dict(old, checked_at="2026-12-23T23:00:00Z")
+        groups = [set(leancheck.head_candidates(repo_results, when=when + leancheck.timedelta(hours=h), limit=200)) for h in range(3)]
+        self.assertTrue(all(len(g) <= 200 for g in groups))
+        self.assertEqual(len(set.union(*groups)), 450)
+        self.assertNotIn("x/timeout", set.union(*groups))
+        self.assertNotIn("x/fresh", set.union(*groups))
+
     def test_plan_updates(self):
         when = leancheck.datetime(2026, 11, 20, tzinfo=leancheck.timezone.utc)
         old = dict(build_result("builds"), commit="a" * 40, checked_at="2026-11-10T00:00:00Z", path="lean")

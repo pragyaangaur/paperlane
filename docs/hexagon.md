@@ -24,3 +24,5 @@ python -m paperlane hexagon-fetch --id 2612.03183v1
 ```
 
 Use a `GITHUB_TOKEN` in the environment to authenticate public GitHub tree requests. The GitHub Actions workflow named **Hexagon feed** accepts `days` or `identifier` as optional manual inputs. The standard Lean and deploy workflows pick up the stored records when the fetch completes. `--no-github` is useful for metadata-only experiments; it leaves repository discovery for a later authenticated fetch.
+
+As the shared repository catalogue grows, default-branch HEAD checks rotate across up to 200 due repositories per planning run. Projects checked during the previous day and timed-out projects are skipped. This leaves capacity for the other workflows within [GitHub's Actions API request limit](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api).
