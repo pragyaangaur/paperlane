@@ -144,6 +144,9 @@ class LeanCheckTest(unittest.TestCase):
         self.assertEqual(leancheck.project_dir(["lean-toolchain", "lakefile.toml"]), "")
         self.assertEqual(leancheck.project_dir(["a/b/lean/lakefile.toml", "a/b/lean/lean-toolchain", "a/lean-toolchain"]), "a/b/lean")
         self.assertEqual(leancheck.project_dir(["lean/lakefile.lean"]), "lean")
+        paths = ["lean/demo/lean-toolchain", "lean/demo/lakefile.toml", "lean/environment/lean-toolchain", "lean/environment/lakefile.toml"]
+        self.assertEqual(leancheck.project_dir(paths), "lean/environment")
+        self.assertEqual(leancheck.project_dir(paths, "lean/demo/Target.lean"), "lean/demo")
 
     def test_plan(self):
         day = sample_day()
@@ -294,7 +297,19 @@ class LeanCheckTest(unittest.TestCase):
             (Path(tmp) / "A.lean").write_text("a\nb\n")
             (Path(tmp) / ".lake").mkdir()
             (Path(tmp) / ".lake" / "B.lean").write_text("x\n")
+            (Path(tmp) / "lakefile.lean").write_text("import Lake\n")
             self.assertEqual(leancheck.code_size(Path(tmp)), (1, 2))
+
+    def test_empty_lake_project_is_not_awarded_a_build_badge(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "lean-toolchain").write_text("leanprover/lean4:v4.35.0")
+            (root / "lakefile.lean").write_text("import Lake\n")
+            result = {"repo": "x/y", "commit": "a" * 40}
+            status, detail = leancheck.build_project(root, "", result, root / "build.log", 1,
+                                                    lambda status, detail: (status, detail))
+            self.assertEqual(status, "error")
+            self.assertIn("no Lean source files", detail)
 
     def test_head_check_rotation(self):
         when = leancheck.datetime(2026, 12, 24, tzinfo=leancheck.timezone.utc)

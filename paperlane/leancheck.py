@@ -276,7 +276,7 @@ def code_size(proj):
     files = lines = 0
     for f in proj.rglob("*.lean"):
         rel = f.relative_to(proj).parts
-        if rel[0] in (".lake", "lake-packages") or f.name == ".paperlane_axioms.lean" or f.is_symlink():
+        if rel[0] in (".lake", "lake-packages") or f.name in (".paperlane_axioms.lean", "lakefile.lean") or f.is_symlink():
             continue
         files += 1
         with open(f, "rb") as fh:
@@ -648,6 +648,10 @@ def iso(dt):
     return dt.isoformat().replace("+00:00", "Z")
 
 
+def example_directory(path):
+    return any(part.lower() in {"demo", "demos", "example", "examples", "sample", "samples", "test", "tests", "harness", "tutorial", "templates", "docs"} for part in path.split("/"))
+
+
 def project_dir(lean_paths, hint=None):
     """Prefer a directory containing both the toolchain and a Lake configuration."""
     groups = {}
@@ -662,7 +666,7 @@ def project_dir(lean_paths, hint=None):
         matching = [d for d in choices if d == hint or (d and hint.startswith(d + "/"))]
         if matching:
             return max(matching, key=len)
-    return min(choices, key=lambda d: (d.count("/") if d else -1, d)) if choices else ""
+    return min(choices, key=lambda d: (example_directory(d), d.count("/") if d else -1, d)) if choices else ""
 
 
 def canonicalize(days, results):
@@ -712,13 +716,15 @@ def plan(days, results, when=None, force=(), limit=MAX_PER_RUN):
                 if not g.get("lean") or repo in jobs:
                     continue
                 old = results.get(repo)
-                due = old is None or repo in force or (old["status"] == "error" and old.get("tries", 1) < MAX_TRIES)
+                path = project_dir(g.get("lean_paths") or [], g.get("project_hint"))
+                moved_from_example = old and g.get("lean_paths") and example_directory(old.get("path") or "") and not example_directory(path)
+                due = old is None or repo in force or moved_from_example or (old["status"] == "error" and old.get("tries", 1) < MAX_TRIES)
                 if old and old["status"] == "error" and not due and not old.get("commit"):
                     due = when - datetime.fromisoformat(old["checked_at"].replace("Z", "+00:00")) >= timedelta(days=30)
                 if old and not due and (p.get("signals") or {}).get("new_version"):
                     due = (day["date"] > old["checked_at"][:10] and when - datetime.fromisoformat(old["checked_at"].replace("Z", "+00:00")) > RECHECK_AFTER)
                 if due:
-                    job = {"repo": repo, "path": project_dir(g.get("lean_paths") or [], g.get("project_hint"))}
+                    job = {"repo": repo, "path": path}
                     revision = g.get("linked_revision")
                     if not old and isinstance(revision, str) and COMMIT_RE.fullmatch(revision):
                         job["revision"] = revision
@@ -953,6 +959,8 @@ def build_project(src, path, result, log, build_minutes, finish):
     if not any((proj / f).is_file() for f in ("lakefile.lean", "lakefile.toml")):
         result["reason"] = "setup"
         return finish("fails", f"no lakefile in {path or 'the root'}")
+    if not result["lean_files"]:
+        return finish("error", "no Lean source files in the selected Lake project")
     # Fetching Lean itself counts as setup, so a slow download is not blamed on the paper.
     if sh_retry(["elan", "toolchain", "install", result["toolchain"]], timeout=1200, log=log) != 0:
         return finish("error", "the Lean toolchain could not be installed")
@@ -975,6 +983,8 @@ def build_project(src, path, result, log, build_minutes, finish):
     if code != 0:
         result["reason"], result["lean_errors"] = failure_reason(text)
         return finish("fails", f"lake build exited with code {code}")
+    if not project_modules(proj):
+        return finish("error", "lake build did not compile any project Lean modules")
     result["theorems"], result["axioms"], result["axiom_note"] = check_axioms(proj, log, mapped_declarations(result["paper_mappings"], proj))
     result["declarations"] = declarations_from(log)
     result["theorem_report"] = theorem_report_from(log)
