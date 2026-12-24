@@ -1,0 +1,194 @@
+name: Paper check requests
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      paper:
+        description: "arXiv or Hexagon paper link (or source-qualified ID)"
+        required: true
+  schedule:
+    - cron: "7,37 * * * *"
+
+permissions:
+  contents: read
+
+# Open request issues are the durable queue. A subsequent scheduled run visits
+# pending issues even if GitHub replaced a waiting workflow in this group.
+concurrency:
+  group: on-demand-paper-checks
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: >-
+      github.event_name != 'issues' || startsWith(github.event.issue.title, 'Check paper: ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      issues: read
+    outputs:
+      active: ${{ steps.plan.outputs.active }}
+      repo_matrix: ${{ steps.plan.outputs.repo_matrix }}
+      repo_count: ${{ steps.plan.outputs.repo_count }}
+      archive_matrix: ${{ steps.plan.outputs.archive_matrix }}
+      archive_count: ${{ steps.plan.outputs.archive_count }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install PDF text reader
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Find the paper and its public Lean projects
+        id: plan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAPER: ${{ inputs.paper }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m paperlane.paper_requests plan --paper "$PAPER" --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --run-url "$RUN_URL"
+      - name: Save the check request
+        if: steps.plan.outputs.active == 'true'
+        run: bash scripts/publish-build-data.sh request python -m paperlane.paper_requests start --plan request-plan.json
+      - uses: actions/upload-artifact@v7
+        if: steps.plan.outputs.active == 'true'
+        with:
+          name: request-plan
+          path: request-plan.json
+          retention-days: 7
+
+  announce:
+    needs: plan
+    if: needs.plan.outputs.active == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    continue-on-error: true
+    steps:
+      - name: Publish the in-progress status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+  repository:
+    needs: plan
+    if: needs.plan.outputs.active == 'true' && needs.plan.outputs.repo_count != '0'
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 150
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.plan.outputs.repo_matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the requested repository
+        env:
+          REPO: ${{ matrix.repo }}
+          PROJECT: ${{ matrix.path }}
+          REVISION: ${{ matrix.revision }}
+        run: python -m paperlane lean-run --repo "$REPO" --path "$PROJECT" --out result --minutes 90 ${REVISION:+--revision "$REVISION"}
+      - name: Keep the end of the log
+        if: always()
+        run: tail -c 200000 result/build.log > result/build-tail.log || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: request-repo-${{ strategy.job-index }}
+          path: |
+            result/result.json
+            result/build-tail.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+  archive:
+    needs: plan
+    if: needs.plan.outputs.active == 'true' && needs.plan.outputs.archive_count != '0'
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 150
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.archive_matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the requested source archive
+        env:
+          ID: ${{ matrix.id }}
+          PROJECT: ${{ matrix.path }}
+        run: python -m paperlane artifact-run --id "$ID" --path "$PROJECT" --out result --minutes 90
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: request-archive-${{ strategy.job-index }}
+          path: result/result.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  publish:
+    needs: [plan, repository, archive]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.active == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        with:
+          name: request-plan
+      - uses: actions/download-artifact@v8
+        if: needs.plan.outputs.repo_count != '0'
+        continue-on-error: true
+        with:
+          pattern: request-repo-*
+          path: repo-results
+      - uses: actions/download-artifact@v8
+        if: needs.plan.outputs.archive_count != '0'
+        continue-on-error: true
+        with:
+          pattern: request-archive-*
+          path: archive-results
+      - name: Publish the requested checks
+        run: bash scripts/publish-build-data.sh request-results python -m paperlane.paper_requests publish --plan request-plan.json --repo-results repo-results --archive-results archive-results
+      - name: Share the result on the request issue
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m paperlane.paper_requests notify --plan request-plan.json

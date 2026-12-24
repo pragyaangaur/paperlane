@@ -11,7 +11,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import USER_AGENT, arxiv, artifacts, discovery, hexagon, leancheck, licenses, render, signals
+from . import USER_AGENT, arxiv, artifacts, discovery, hexagon, leancheck, licenses, paper_requests, render, signals
 
 
 def load_days(data):
@@ -88,7 +88,11 @@ def cmd_discover(args):
 
 
 def cmd_artifact_plan(args):
-    jobs = artifacts.plan(discovery.load(args.discovery), leancheck.load(args.artifacts), force=args.id)
+    catalogue = discovery.load(args.discovery)
+    for day in paper_requests.days(paper_requests.load()):
+        for p in day["papers"]:
+            discovery.add_candidate(catalogue, p, day["date"], requested=True)
+    jobs = artifacts.plan(catalogue, leancheck.load(args.artifacts), force=args.id)
     print(f"{len(jobs)} source archive projects to build: " + ", ".join(j["id"] for j in jobs))
     set_output("matrix", json.dumps({"include": jobs}))
     set_output("count", len(jobs))
@@ -110,13 +114,13 @@ def cmd_build(args):
     # GitHub reports a custom domain as http:// until HTTPS is enforced for the project, but the site is served over HTTPS.
     base = re.sub(r"^http://(?!localhost\b|127\.0\.0\.1\b)", "https://", args.base_url)
     render.build(days, args.out, base, goatcounter=args.goatcounter, lean=lean,
-                 licences=licenses.load(args.licenses), history=leancheck.load(args.history), hex_data=hexagon.load(args.hexagon), discovered=discovery.days(discovery.load(args.discovery)), source_builds=leancheck.load(args.artifacts))
+                 licences=licenses.load(args.licenses), history=leancheck.load(args.history), hex_data=hexagon.load(args.hexagon), discovered=discovery.days(discovery.load(args.discovery)), source_builds=leancheck.load(args.artifacts), requested=paper_requests.load())
 
 
 def cmd_lean_plan(args):
     stored = load_days(args.data)
     registered = leancheck.registered()
-    discovered = discovery.days(discovery.load(args.discovery))
+    discovered = discovery.days(discovery.load(args.discovery)) + paper_requests.days(paper_requests.load())
     all_days = sorted(stored + registered + [d for d in discovered if d["source"] == "arxiv"], key=lambda d: d["date"], reverse=True)
     days = [d for d in all_days if d["date"] == args.date] if args.date else all_days
     hex_days = sorted(hexagon.days(hexagon.load(args.hexagon)) + [d for d in discovered if d["source"] == "hexagon"], key=lambda d: d["date"], reverse=True)

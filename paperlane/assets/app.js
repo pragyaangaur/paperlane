@@ -247,16 +247,145 @@
     measure();
   }
 
+  function paperRef(raw) {
+    var value = (raw || "").trim(), source = "arxiv", ident = value;
+    if (/^https?:\/\//i.test(value)) {
+      try {
+        var url = new URL(value);
+        var hosts = {"arxiv.org": "arxiv", "www.arxiv.org": "arxiv", "export.arxiv.org": "arxiv", "hexagonmath.org": "hexagon", "www.hexagonmath.org": "hexagon"};
+        if (!hosts[url.host] || url.username || url.password) return null;
+        source = hosts[url.host];
+        var path = decodeURIComponent(url.pathname).replace(/\/$/, "");
+        var match = path.match(/^\/(?:abs|pdf|src|html)\/(.+)$/);
+        if (!match) return null;
+        ident = match[1].replace(/\.pdf$/, "");
+      } catch (error) { return null; }
+    } else if (value.includes(":")) {
+      var parts = value.split(":");
+      if (parts.length !== 2) return null;
+      source = parts[0].toLowerCase(); ident = parts[1];
+    }
+    var valid = source === "arxiv" ? /^(?:\d{4}\.\d{4,5}|[a-z][a-z-]*(?:\.[A-Z]{2})?\/\d{7})(?:v[1-9]\d*)?$/.test(ident) :
+      source === "hexagon" && /^\d{4}\.\d{5}(?:v[1-9]\d*)?$/.test(ident);
+    if (!valid) return null;
+    return {key: source + ":" + ident, source: source, ident: ident, id: ident.replace(/v[1-9]\d*$/, ""),
+            version: (ident.match(/v([1-9]\d*)$/) || [])[1] || "",
+            url: "https://" + (source === "hexagon" ? "hexagonmath.org" : "arxiv.org") + "/abs/" + ident};
+  }
+
+  function requestURL(ref) {
+    var url = new URL("https://github.com/pragyaangaur/paperlane/issues/new");
+    url.searchParams.set("title", "Check paper: " + ref.key);
+    url.searchParams.set("body", ref.url + "\n\nRequested from Paperlane. Please find and build the public Lean project.");
+    return url.href;
+  }
+
+  function checkForms() {
+    $$("[data-paper-check]").forEach(function (form) {
+      var input = $("input", form), error = $(".check-form-error", form);
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var ref = paperRef(input.value);
+        if (!ref) {
+          error.textContent = "Enter a valid arXiv or Hexagon paper link."; error.hidden = false; input.focus();
+          return;
+        }
+        error.hidden = true;
+        track("request-paper-check");
+        window.open(requestURL(ref), "_blank", "noopener,noreferrer");
+        location.href = "check.html?" + new URLSearchParams({paper: ref.key, requested: new Date().toISOString()}).toString();
+      });
+    });
+  }
+
+  function friendlyStatus(status) {
+    return {builds: "Builds", sorry: "Builds with gaps", fails: "Does not build", timeout: "Timed out", error: "Check failed", queued: "Waiting to check", "source-only": "Source files found", unlocated: "Code not found"}[status] || "Not checked yet";
+  }
+
+  function paperCheckPage() {
+    var pane = $("#paper-check-result");
+    if (!pane) return;
+    var params = new URLSearchParams(location.search), ref = paperRef(params.get("paper") || params.get("q") || params.get("id"));
+    if (!ref) return;
+    $("#paper-link").value = ref.url;
+    pane.hidden = false;
+    pane.innerHTML = '<p class="mono faint">Looking up the paper…</p>';
+    var requested = params.get("requested"), recordId = params.get("request"), timer;
+    function renderProjects(projects) {
+      if (!projects || !projects.length) return "";
+      return '<ul class="request-projects">' + projects.map(function (project) {
+        var status = friendlyStatus(project.status);
+        var report = project.report ? '<a class="request-report" href="' + esc(project.report) + '">View report →</a>' : "";
+        var badge = project.badge ? '<button class="link mono request-copy" data-badge="' + esc(project.badge) + '" data-report="' + esc(project.report) + '">Copy badge</button>' : "";
+        var detail = project.detail && project.status !== "builds" ? '<p class="result-error">' + esc(project.detail) + '</p>' : "";
+        return '<li><div><strong>' + esc(project.name) + '</strong><span class="status-pill ' + esc(project.status) + '">' + esc(status) + '</span></div>' + detail + '<div class="request-actions">' + report + badge + '</div></li>';
+      }).join("") + '</ul>';
+    }
+    function draw(data) {
+      var known = data.papers[ref.source + ":" + ref.id];
+      if (known && ref.version && Number(ref.version) !== known.version) known = null;
+      var chosen = recordId || data.latest[ref.key];
+      var request = chosen && data.requests[chosen];
+      var isCurrent = request && (!requested || request.started_at >= requested || recordId);
+      var terminal = isCurrent && request.state !== "checking";
+      var title = request && request.title || known && known.title || ref.source + ":" + ref.ident;
+      var html = '<header class="request-head"><a class="mono faint" href="' + esc(ref.url) + '">Open paper ↗</a><h2>' + esc(title) + '</h2></header>';
+      if (isCurrent) {
+        if (request.state === "checking") {
+          html += '<p class="request-message"><span class="live-dot"></span> We are checking this paper.</p><p class="faint">Builds can take a few minutes or longer. The result will appear here.</p>';
+          if (request.run) html += '<p><a href="' + esc(request.run) + '">Follow the check ↗</a></p>';
+        } else {
+          html += '<h3>' + esc(request.state === "complete" ? "Check complete" : request.state === "no-code" ? "No buildable Lean code found" : "Check incomplete") + '</h3><p>' + esc(request.message || "") + '</p>' + renderProjects(request.observations);
+          if (request.warnings && request.warnings.length) html += '<p class="faint">' + esc(request.warnings.join(" ")) + '</p>';
+        }
+      } else if (requested) {
+        html += '<p class="request-message"><span class="live-dot"></span> Waiting for your new check request.</p><p>Confirm the request in GitHub and we will run it automatically. You can keep this page open.</p><p><a class="btn ghost" href="' + esc(requestURL(ref)) + '">Confirm on GitHub ↗</a></p>';
+      }
+      if (known && !terminal) {
+        html += '<h3>' + (requested || isCurrent ? "Last known result" : "Latest result") + '</h3>' + (known.projects.length ? renderProjects(known.projects) : '<p>We have not found a public Lean project yet.</p>') + '<p><a href="' + esc(known.page) + '">Paper report →</a></p>';
+      } else if (!isCurrent && !requested) {
+        html += '<p>We do not have a check result for this paper yet.</p>';
+      }
+      if ((!requested && !isCurrent) || terminal) html += '<a class="btn ghost" href="' + esc(requestURL(ref)) + '" data-new-request>' + (known || terminal ? "Run another check" : "Start check on GitHub") + ' ↗</a>';
+      pane.innerHTML = html;
+      externalize(pane);
+      $$(".request-copy", pane).forEach(function (button) {
+        button.addEventListener("click", function () {
+          var image = new URL(button.dataset.badge, location.href).href;
+          var report = new URL(button.dataset.report, location.href).href;
+          copy("[![Paperlane Lean](" + image + ")](" + report + ")", button);
+        });
+      });
+      var again = $("[data-new-request]", pane);
+      if (again) again.addEventListener("click", function () {
+        requested = new Date().toISOString(); recordId = null;
+        history.replaceState(null, "", location.pathname + "?" + new URLSearchParams({paper: ref.key, requested: requested}).toString());
+        if (!timer) timer = setInterval(update, 20000);
+        setTimeout(update, 800);
+      });
+      renderMath(pane);
+      if (terminal && timer) { clearInterval(timer); timer = null; }
+    }
+    function update() {
+      fetch("check-index.json", {cache: "no-store"}).then(function (r) { if (!r.ok) throw Error("lookup failed"); return r.json(); }).then(draw).catch(function () {
+        pane.innerHTML = '<p>We could not load the check status. <a href="' + esc(requestURL(ref)) + '">Open a request on GitHub.</a> <button class="link mono" id="retry-check-status">Try again</button></p>';
+        $("#retry-check-status").addEventListener("click", update);
+      });
+    }
+    timer = setInterval(update, 20000);
+    update();
+  }
+
   function cataloguePage() {
     var list = $("#catalog-list");
     if (!list) return;
     var q = $("#catalog-q"), source = $("#catalog-source"), status = $("#catalog-status"), sort = $("#catalog-sort");
     var count = $("#catalog-count"), more = $("#catalog-more"), empty = $("#catalog-empty");
-    var promise, generation = 0, limit = 50, observer;
+    var promise, generation = 0, limit = 20, observer;
     var params = new URLSearchParams(location.search);
     q.value = params.get("q") || params.get("id") || "";
     source.value = params.get("source") || "";
-    status.value = params.get("status") || "";
+    status.value = params.has("status") ? params.get("status") : "checked";
     sort.value = params.get("sort") === "papers" ? "papers" : "checks";
     function update() {
       var ticket = ++generation;
@@ -275,12 +404,12 @@
         var current = new URLSearchParams();
         if (raw) current.set("q", raw);
         if (source.value) current.set("source", source.value);
-        if (status.value) current.set("status", status.value);
+        if (status.value !== "checked") current.set("status", status.value);
         if (sort.value !== "checks") current.set("sort", sort.value);
         history.replaceState(null, "", location.pathname + (current.toString() ? "?" + current.toString() : ""));
         var matches = cards.filter(function (card) {
           return (!selectedSource || card.source === selectedSource) &&
-            (!status.value || card.status.includes(status.value)) &&
+            (!status.value || (status.value === "checked" ? card.status.some(function (s) { return ["builds", "sorry", "fails", "timeout", "error"].includes(s); }) : card.status.includes(status.value))) &&
             words.every(function (word) { return card.search.includes(word); });
         });
         if (sort.value === "papers") matches.sort(function (a, b) { return b.listed.localeCompare(a.listed); });
@@ -295,19 +424,21 @@
         if (ticket === generation) count.textContent = "Could not load the full catalogue. Please try again.";
       });
     }
-    function filter() { limit = 50; update(); }
+    function filter() { limit = 20; update(); }
     q.addEventListener("input", filter);
     source.addEventListener("change", filter);
     status.addEventListener("change", filter);
     sort.addEventListener("change", filter);
-    more.addEventListener("click", function () { limit += 50; update(); });
-    if (q.value || source.value || status.value || sort.value !== "checks") update();
+    more.addEventListener("click", function () { limit += 20; update(); });
+    if (q.value || source.value || status.value !== "checked" || sort.value !== "checks") update();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     theme();
     shares();
     copyButtons();
+    checkForms();
+    paperCheckPage();
     cataloguePage();
     externalize();
     lazyMath($("main"));

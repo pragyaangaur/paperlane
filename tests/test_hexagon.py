@@ -93,7 +93,7 @@ class HexagonTest(unittest.TestCase):
             self.assertIn("hexagon:2610.00001", page)
             self.assertIn("p/hexagon-2610.00001.html", page)
             self.assertIn("https://hexagonmath.org/abs/2610.00001v1", (out / "p/hexagon-2610.00001.html").read_text())
-            self.assertIn("Hexagon:2610.00001v1", (out / "index.html").read_text())
+            self.assertIn("p/hexagon-2610.00001.html", (out / "checks.html").read_text())
             self.assertIn("lean:hexagon:2610.00001", (out / "feed.xml").read_text())
             self.assertIn("lean:hexagon:2610.00001", (out / "lean/hexagon-feed.xml").read_text())
             self.assertNotIn("hexagon:2610.00001", (out / "latest.json").read_text())
@@ -101,11 +101,13 @@ class HexagonTest(unittest.TestCase):
     def test_catalogue_initial_html_is_bounded(self):
         papers = [hexagon.normalise(work(pid=f"2612.{i:05d}")) for i in range(1, 106)]
         for p in papers:
-            p["signals"] = {"mentions_lean": True, "github": []}
+            p["signals"] = {"mentions_lean": True, "github": [{"repo": "x/y", "lean": True}]}
         entries = render.catalogue_papers(hexagon.days({"papers": papers}))
-        cards = render.catalogue_cards(entries, {})
-        page = render.catalogue_html(entries, {}, "https://example.org", "2026-12-24 12:00 UTC", cards)
+        results = {"x/y": build_result("builds")}
+        cards = render.catalogue_cards(entries, results)
+        page = render.catalogue_html(entries, results, "https://example.org", "2026-12-24 12:00 UTC", cards)
         self.assertEqual(len(cards), 105)
-        self.assertEqual(page.count('class="catalog-row"'), 50)
+        self.assertEqual(page.count('class="catalog-row simple-row"'), 20)
+        self.assertEqual(render.home_html(cards, "https://example.org", "2026-12-24 12:00 UTC").count('class="catalog-row simple-row"'), 3)
         self.assertIn("105 papers", page)
         self.assertTrue(any("2612.00105" in card["search"] for card in cards))

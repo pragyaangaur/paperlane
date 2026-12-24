@@ -12,6 +12,8 @@ case "$kind" in
   lean) paths=(data/lean.json data/lean-history.json); message='Add Lean build results' ;;
   long) paths=(data/lean.json data/lean-history.json); message='Add long Lean build results' ;;
   source) paths=(data/source-builds.json); message='Add arXiv source build observations' ;;
+  request) paths=(data/paper-requests.json); message='Start requested paper check' ;;
+  request-results) paths=(data/paper-requests.json data/lean.json data/lean-history.json data/source-builds.json); message='Publish requested paper check' ;;
   licences) paths=(data/licenses.json); message='Update the code licences of Lean repositories' ;;
   *) echo "Unknown publication kind: $kind" >&2; exit 1 ;;
 esac

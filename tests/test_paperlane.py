@@ -106,15 +106,17 @@ class RenderTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             render.build([sample_day()], tmp, "https://example.org/paperlane/")
             out = Path(tmp)
-            for name in ["index.html", "about.html", "latest.json", "feed.xml", "llms.txt", "lean/catalogue.json",
+            for name in ["index.html", "checks.html", "check.html", "check-index.json", "about.html", "latest.json", "feed.xml", "llms.txt", "lean/catalogue.json",
                          "assets/app.js", "p/2610.00001.md", "p/2610.00001.html", "404.html", "sitemap.xml"]:
                 self.assertTrue((out / name).exists(), name)
             self.assertFalse((out / "p/2610.00003.md").exists())
             self.assertFalse((out / "latest-titles.md").exists())
             self.assertFalse((out / "hexagon.json").exists())
             home = (out / "index.html").read_text()
-            self.assertIn('id="catalog-q"', home)
-            self.assertIn("awaiting check", home)
+            self.assertIn('id="paper-link"', home)
+            self.assertNotIn('id="catalog-q"', home)
+            self.assertIn('id="catalog-q"', (out / "checks.html").read_text())
+            self.assertIn("Waiting to check", (out / "p/2610.00001.html").read_text())
             self.assertNotIn("Title 2610.00003", home)
             data = json.loads((out / "lean/catalogue.json").read_text())
             self.assertEqual(data["papers"]["arxiv:2610.00001"]["page"], "https://example.org/paperlane/p/2610.00001.html")

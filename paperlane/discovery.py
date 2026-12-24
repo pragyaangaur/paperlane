@@ -321,7 +321,7 @@ def add_candidate(store, p, listed=None, requested=False):
     return row != old
 
 
-def discover_one(entry, cache, canonical, token=None, text=read_manuscript, search=github_matches):
+def discover_one(entry, cache, canonical, token=None, text=read_manuscript, search=github_matches, search_unmentioned=False):
     p = entry["paper"]
     sig = p.get("signals") or {}
     checks = {g["repo"].lower(): g for g in sig.get("github", [])}
@@ -379,7 +379,7 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
         if signals.LEAN_RE.search(manuscript):
             sig["mentions_lean"] = True
         observe({repo: ("paper source or PDF", link) for repo, link in source_links(manuscript).items()})
-    if sig.get("mentions_lean") and not any(g.get("lean") for g in checks.values()):
+    if (search_unmentioned or sig.get("mentions_lean")) and not any(g.get("lean") for g in checks.values()):
         observe({repo: ("GitHub README matches paper", f"https://github.com/{repo}") for repo in search(p, token)})
     sig.update(github=list(checks.values()), lean_repo=any(g.get("lean") for g in checks.values()))
     p["signals"] = sig
