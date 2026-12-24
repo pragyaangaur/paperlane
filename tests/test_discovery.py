@@ -30,6 +30,17 @@ class DiscoveryTest(unittest.TestCase):
         self.assertIn("arxiv:10", [key for key, _ in chosen])
         self.assertIn("hexagon:1", [key for key, _ in chosen])
 
+    def test_silent_hexagon_metadata_gets_detail_lookup(self):
+        from tests.test_hexagon import work, NOW
+        raw = work(pid="2612.00009")
+        raw.update(abstract="A mathematical result", comments="", formalizations=[{"platform": "GitHub", "url": "https://github.com/author/new-lean"}])
+        store = {"hexagon_detail_queue": {"2612.00009v1": "2026-12-24"}}
+        with patch("paperlane.discovery.time.sleep"):
+            discovery.scan_hexagon_details(store, NOW, limit=1, read=lambda identifier: raw)
+        paper = store["papers"]["hexagon:2612.00009v1"]["paper"]
+        self.assertEqual(paper["signals"]["code_links"], ["https://github.com/author/new-lean"])
+        self.assertIn("2612.00009v1", store["hexagon_details"])
+
     def test_explicit_crosslisted_paper_retains_distinct_source(self):
         arxiv_p = sample_day()["papers"][0]
         arxiv_p["source"] = "arxiv"

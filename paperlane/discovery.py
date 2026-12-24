@@ -17,6 +17,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -325,7 +326,8 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
     sig = p.get("signals") or {}
     checks = {g["repo"].lower(): g for g in sig.get("github", [])}
     links = {repo: ("paper metadata", link) for repo, link in signals.preferred_repo_links(sig.get("code_links", [])).items()}
-    if p.get("source") == "hexagon":
+    checked_detail = hexagon.timestamp(entry.get("detail_checked_at"))
+    if p.get("source") == "hexagon" and (not checked_detail or leancheck.now() - checked_detail >= REVISIT):
         try:
             raw = hexagon.read_work(f'{p["id"]}v{p.get("version", 1)}')
             enriched = hexagon.normalise(raw)
@@ -334,6 +336,7 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
             detail = signals.compute(enriched, {}, check_github=False)
             sig["mentions_lean"] = sig.get("mentions_lean") or detail["mentions_lean"]
             p["formalizations"] = enriched["formalizations"]
+            entry["detail_checked_at"] = leancheck.iso(leancheck.now())
             for repo, link in signals.preferred_repo_links(detail["code_links"]).items():
                 links[repo] = ("Hexagon work metadata", link)
         except (OSError, ValueError, KeyError) as exc:
@@ -384,6 +387,53 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
 
 
 
+
+
+def scan_hexagon_details(store, when, limit=160, read=hexagon.read_work):
+    """Inspect version details even when the list metadata is silent about Lean.
+
+    The list API omits formalization fields. Keep only IDs and check dates for
+    non-candidates rather than storing their general bibliographic metadata.
+    """
+    queue = store.setdefault("hexagon_detail_queue", {})
+    checked = store.setdefault("hexagon_details", {})
+    due = [(identifier, date) for identifier, date in queue.items()
+           if identifier not in checked or when - hexagon.timestamp(checked[identifier]) >= timedelta(days=30)]
+    due.sort(key=lambda row: row[1])
+    older = due[:limit // 2]
+    chosen = older + list(reversed(due[len(older):]))[:max(0, limit - len(older))]
+
+    def inspect(identifier):
+        try:
+            return read(identifier), False
+        except urllib.error.HTTPError as exc:
+            return None, exc.code not in (404, 410)
+        except (OSError, ValueError, KeyError):
+            return None, True
+    failures, processed = 0, 0
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for start in range(0, len(chosen), 12):
+            batch = chosen[start:start + 12]
+            for (identifier, date), (raw, retry) in zip(batch, pool.map(inspect, [row[0] for row in batch])):
+                if retry:
+                    failures += 1
+                    continue
+                if raw and raw.get("status") == "published":
+                    try:
+                        p = hexagon.normalise(raw)
+                        text = {**p, "abstract": hexagon.text(raw.get("abstract")), "comments": hexagon.text(raw.get("comments"))}
+                        add_candidate(store, {**p, "signals": signals.compute(text, {}, False)}, date)
+                        if key(p) in store.get("papers", {}):
+                            store["papers"][key(p)]["detail_checked_at"] = leancheck.iso(when)
+                    except (ValueError, KeyError, TypeError):
+                        failures += 1
+                        continue
+                checked[identifier] = leancheck.iso(when)
+                processed += 1
+            if failures >= 5:
+                break
+            time.sleep(.5)
+    print(f"Hexagon detail sweep: {processed} works inspected, {len(queue) - len(checked)} initial details remaining; {failures} retryable errors", flush=True)
 
 def link_crosslisted(store):
     """Follow an explicit Hexagon-to-arXiv identifier without equating paper versions."""
@@ -442,6 +492,7 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
     if not 0 <= limit <= 100:
         raise ValueError("Discovery limit must be between 0 and 100")
     store, when = load(path), leancheck.now()
+    store.setdefault("hexagon_detail_queue", {}).update(hex_data.get("work_ids", {}))
     for day in stored_days + hexagon.days(hex_data):
         for p in day["papers"]:
             add_candidate(store, p, day["date"])
@@ -461,19 +512,23 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
         sig = signals.compute(candidate, {}, False)
         add_candidate(store, {**p, "signals": sig}, requested=True)
         targeted.add(key(p))
+        store["papers"][key(p)]["detail_checked_at"] = leancheck.iso(when)
     if scan and not targeted:
         # Recent discoveries across all arXiv subjects, plus a resumable historical sweep.
         try:
-            recent_start = when - timedelta(days=7)
-            offset = 0
+            recent = store.setdefault("arxiv_recent", {"last_end": None})
+            if not recent.get("end"):
+                last = hexagon.timestamp(recent.get("last_end"))
+                recent.update(start=leancheck.iso(last - timedelta(days=2) if last else when - timedelta(days=7)), end=leancheck.iso(when), offset=0)
             for _ in range(5):
-                rows, more = arxiv_search(recent_start, when, offset)
+                rows, more = arxiv_search(hexagon.timestamp(recent["start"]), hexagon.timestamp(recent["end"]), recent["offset"])
                 for p in rows:
                     add_candidate(store, p)
                 time.sleep(arxiv.API_PAUSE)
                 if not more:
+                    recent.update(last_end=recent["end"], start=None, end=None, offset=0)
                     break
-                offset += len(rows)
+                recent["offset"] += len(rows)
             state = store.setdefault("arxiv_scan", {"end": leancheck.iso(when), "offset": 0})
             end = hexagon.timestamp(state["end"])
             if end > HISTORY_START:
@@ -501,6 +556,7 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
                         if raw.get("status") != "published":
                             continue
                         p = hexagon.normalise(raw)
+                        store["hexagon_detail_queue"][f'{p["id"]}v{p["version"]}'] = p["published"][:10]
                         candidate = {**p, "abstract": hexagon.text(raw.get("abstract")), "comments": hexagon.text(raw.get("comments"))}
                         add_candidate(store, {**p, "signals": signals.compute(candidate, {}, False)})
                     next_cursor = page["page"].get("next_cursor")
@@ -517,6 +573,7 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
     canonical = {repo.lower(): repo for repo in results}
     cache = {}
     if scan and not targeted:
+        scan_hexagon_details(store, when)
         reverse_github_scan(store, canonical, cache, token, when, recent=True)
         reverse_github_scan(store, canonical, cache, token, when)
     link_crosslisted(store)

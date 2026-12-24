@@ -935,6 +935,11 @@ def build_project(src, path, result, log, build_minutes, finish):
     result["axiom_files"] = assumption_files(src, AXIOM_FILE_RE)
     result["reports"] = report_paths(src)
     proj = src / path if path else src
+    # Do not reuse compiled output bundled with the input; never follow an archive or
+    # repository symlink when removing generated build files.
+    cache = proj / ".lake" / "build"
+    if cache.resolve().is_relative_to(src.resolve()) and not (proj / ".lake").is_symlink() and not cache.is_symlink():
+        shutil.rmtree(cache, ignore_errors=True)
     manifest_data = read_manifest(src, proj)
     result["paper_mappings"] = clean_mappings(manifest_data.get("papers")) if "papers" in manifest_data else documented_mappings(repo, result["commit"])
     result["external_inputs"] = external_inputs(src, manifest_data, result["assumptions"])

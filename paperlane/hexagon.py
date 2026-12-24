@@ -154,6 +154,9 @@ def days(data):
 def merge(old, raw, when, results=None, check_github=True, token=None, pin=False):
     """Keep Lean discovery candidates and targeted works, preserving their evidence links."""
     papers = {p["id"]: p for p in old.get("papers", [])}
+    work_ids = dict(old.get("work_ids", {}))
+    for p in papers.values():
+        work_ids.setdefault(f'{p["id"]}v{p["version"]}', p["published"][:10])
     canonical = {repo.lower(): repo for repo in (results or {})}
     for p in papers.values():
         for g in p.get("signals", {}).get("github", []):
@@ -163,6 +166,7 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
         if work.get("status") != "published":
             continue
         paper = normalise(work)
+        work_ids[f'{paper["id"]}v{paper["version"]}'] = paper["published"][:10]
         old_paper = papers.get(paper["id"])
         if pin or (old_paper or {}).get("pinned"):
             paper["pinned"] = True
@@ -210,9 +214,9 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
             or any(repo.get("status") == "error" for repo in p.get("signals", {}).get("github", []))]
     kept = [{**p, "abstract": None} if p["published"][:10] < cutoff and not p.get("pinned") else p for p in kept]
     kept.sort(key=lambda p: (p["published"], p["id"]), reverse=True)
-    if kept == old.get("papers", []):
+    if kept == old.get("papers", []) and work_ids == old.get("work_ids", {}):
         return old
-    return {"schema": 1, "source": "hexagon", "fetched_at": leancheck.iso(when), "papers": kept}
+    return {"schema": 1, "source": "hexagon", "fetched_at": leancheck.iso(when), "work_ids": work_ids, "papers": kept}
 
 
 def fetch(path=STORE, initial_days=None, ids=(), check_github=True, token=None, results=None, when=None):
