@@ -3,6 +3,8 @@ name: Lean discovery
 on:
   schedule:
     - cron: "17 */2 * * *"
+    # Alternate the usual two-source sweep with an extra Hexagon-only sweep.
+    - cron: "17 1-23/2 * * *"
   workflow_dispatch:
     inputs:
       arxiv_id:
@@ -11,6 +13,10 @@ on:
       hexagon_id:
         description: "Optional Hexagon paper identifier or version"
         required: false
+      hexagon_only:
+        description: "Run the additional Hexagon-only sweep"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -40,7 +46,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ARXIV_ID: ${{ inputs.arxiv_id }}
           HEXAGON_ID: ${{ inputs.hexagon_id }}
-        run: python -m paperlane discover --limit 20 --source-limit 90 ${ARXIV_ID:+--arxiv-id "$ARXIV_ID"} ${HEXAGON_ID:+--hexagon-id "$HEXAGON_ID"}
+          HEXAGON_ONLY: ${{ inputs.hexagon_only }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$SCHEDULE" = "17 1-23/2 * * *" ] || [ "$HEXAGON_ONLY" = "true" ]; then
+            python -m paperlane discover --hexagon-only --limit 20 --source-limit 30 ${ARXIV_ID:+--arxiv-id "$ARXIV_ID"} ${HEXAGON_ID:+--hexagon-id "$HEXAGON_ID"}
+          else
+            python -m paperlane discover --limit 20 --source-limit 90 ${ARXIV_ID:+--arxiv-id "$ARXIV_ID"} ${HEXAGON_ID:+--hexagon-id "$HEXAGON_ID"}
+          fi
       - name: Persist discovered paper links and scan cursors
         if: always()
         run: |

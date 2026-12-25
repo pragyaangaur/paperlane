@@ -84,7 +84,9 @@ def cmd_hexagon_fetch(args):
 
 def cmd_discover(args):
     discovery.refresh(args.discovery, load_days(args.data), hexagon.load(args.hexagon), leancheck.load(args.lean),
-                      token=os.environ.get("GITHUB_TOKEN"), limit=args.limit, arxiv_id=args.arxiv_id, hexagon_id=args.hexagon_id, scan=not args.no_scan, source_limit=args.source_limit)
+                      token=os.environ.get("GITHUB_TOKEN"), limit=args.limit, arxiv_id=args.arxiv_id,
+                      hexagon_id=args.hexagon_id, scan=not args.no_scan, source_limit=args.source_limit,
+                      hexagon_only=args.hexagon_only)
 
 
 def cmd_artifact_plan(args):
@@ -156,7 +158,7 @@ def cmd_lean_plan(args):
                 jobs += leancheck.plan_updates(results, head)
                 jobs += leancheck.plan_evidence(results, skip={j["repo"] for j in jobs})
             room = leancheck.MAX_PER_RUN - len(jobs)
-            arxiv_limit = room // 2 if args.hexagon_feed else (room + 1) // 2
+            arxiv_limit = room // 4 if args.hexagon_feed else (room + 1) // 2
             jobs += leancheck.plan_hexagon(days, results, skip={j["repo"] for j in jobs}, limit=arxiv_limit)
             jobs += leancheck.plan_hexagon(hex_days, results, skip={j["repo"] for j in jobs}, limit=leancheck.MAX_PER_RUN - len(jobs))
             jobs += leancheck.plan_hexagon(days, results, skip={j["repo"] for j in jobs}, limit=leancheck.MAX_PER_RUN - len(jobs))
@@ -273,6 +275,7 @@ def main():
     ds.add_argument("--lean", default="data/lean.json")
     ds.add_argument("--limit", type=int, default=20)
     ds.add_argument("--source-limit", type=int, default=0, help="manuscripts to scan for previously unmentioned Lean code")
+    ds.add_argument("--hexagon-only", action="store_true", help="run only the additional Hexagon discovery sweep")
     ds.add_argument("--arxiv-id", action="append", default=[])
     ds.add_argument("--hexagon-id", action="append", default=[])
     ds.add_argument("--no-scan", action="store_true", help="skip historical and recent metadata searches")

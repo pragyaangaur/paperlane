@@ -512,7 +512,7 @@ def fetch_version(source, ident):
 
 
 def source_sweep(store, stored_days, when, cache, canonical, token=None, limit=60,
-                 read=read_manuscript, fetch=fetch_version, checkpoint=lambda: None):
+                 read=read_manuscript, fetch=fetch_version, checkpoint=lambda: None, hexagon_only=False):
     """Scan the actual manuscripts even when the announcement had no Lean signal.
 
     Keep only coverage dates for silent papers. The reverse GitHub scan separately
@@ -523,7 +523,8 @@ def source_sweep(store, stored_days, when, cache, canonical, token=None, limit=6
     coverage = store.setdefault("source_coverage", {})
     cutoff = leancheck.iso(when - timedelta(hours=24))
     stamp = leancheck.iso(when)
-    for source, budget in (("arxiv", limit * 2 // 3), ("hexagon", limit - limit * 2 // 3)):
+    budgets = (("hexagon", limit),) if hexagon_only else (("arxiv", limit * 2 // 3), ("hexagon", limit - limit * 2 // 3))
+    for source, budget in budgets:
         deadline = time.monotonic() + (6 if source == "arxiv" else 4) * 60
         pending = [(ref, date) for ref, date in inventory.items() if ref.startswith(source + ":")
                    and not coverage.get(ref, {}).get("checked")
@@ -641,13 +642,15 @@ def save(store, path):
     temporary.write_text(json.dumps(store, ensure_ascii=False, indent=1) + "\n")
     temporary.replace(path)
 
-def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id=(), hexagon_id=(), scan=True, source_limit=0):
+def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id=(), hexagon_id=(), scan=True, source_limit=0, hexagon_only=False):
     """Persist resumable metadata scans and rotate through candidates within a run budget."""
     if not 0 <= limit <= 100 or not 0 <= source_limit <= 100:
         raise ValueError("Discovery limits must be between 0 and 100")
+    if hexagon_only and arxiv_id:
+        raise ValueError("A Hexagon-only sweep cannot target an arXiv paper")
     store, when = load(path), leancheck.now()
     store.setdefault("hexagon_detail_queue", {}).update(hex_data.get("work_ids", {}))
-    for day in stored_days + hexagon.days(hex_data):
+    for day in ([] if hexagon_only else stored_days) + hexagon.days(hex_data):
         for p in day["papers"]:
             add_candidate(store, p, day["date"])
     targeted = set()
@@ -671,8 +674,8 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
     canonical = {repo.lower(): repo for repo in results}
     cache = {}
     if scan and not targeted and source_limit:
-        source_sweep(store, stored_days, when, cache, canonical, token, source_limit, checkpoint=lambda: save(store, path))
-    if scan and not targeted:
+        source_sweep(store, stored_days, when, cache, canonical, token, source_limit, checkpoint=lambda: save(store, path), hexagon_only=hexagon_only)
+    if scan and not targeted and not hexagon_only:
         # Recent discoveries across all arXiv subjects, plus a resumable historical sweep.
         try:
             recent = store.setdefault("arxiv_recent", {"last_end": None})
@@ -740,6 +743,7 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
     if scan and not targeted:
         scan_hexagon_details(store, when)
         save(store, path)
+    if scan and not targeted and not hexagon_only:
         reverse_github_scan(store, canonical, cache, token, when, recent=True)
         save(store, path)
         reverse_github_scan(store, canonical, cache, token, when)
@@ -747,6 +751,8 @@ def refresh(path, stored_days, hex_data, results, token=None, limit=20, arxiv_id
     link_crosslisted(store)
     pending, linked = [], []
     for ident, entry in store["papers"].items():
+        if hexagon_only and not ident.startswith("hexagon:"):
+            continue
         sig = entry["paper"].get("signals", {})
         attempted = hexagon.timestamp(entry.get("attempted_at"))
         if targeted:

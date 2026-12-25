@@ -46,6 +46,31 @@ class DiscoveryTest(unittest.TestCase):
         self.assertTrue(all(row.get("checked") for row in store["source_coverage"].values()))
         self.assertEqual(discovery.days(store)[0]["papers"][0]["signals"]["github"][0]["repo"], "owner/proof")
 
+    def test_hexagon_only_sweep_leaves_arxiv_discovery_untouched(self):
+        day = {"date": "2026-12-24", "announcement_refs": ["2612.00001v2"], "papers": []}
+        store = {"schema": 1, "papers": {}, "hexagon_detail_queue": {"2612.00003v1": day["date"]}}
+        visited = []
+
+        def read(paper):
+            visited.append((paper["source"], paper["id"]))
+            return "A mathematical result", None
+
+        with patch("paperlane.discovery.time.sleep"):
+            discovery.source_sweep(store, [day], leancheck.now(), {}, {}, limit=1, read=read, hexagon_only=True)
+        self.assertEqual(visited, [("hexagon", "2612.00003")])
+        self.assertEqual(set(store["source_coverage"]), {"hexagon:2612.00003v1"})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "discovery.json"
+            discovery.save(store, path)
+            with patch("paperlane.discovery.arxiv_search") as arxiv_search, \
+                 patch("paperlane.discovery.reverse_github_scan") as reverse_search, \
+                 patch("paperlane.discovery.scan_hexagon_details") as details:
+                discovery.refresh(path, [day], {}, {}, limit=0, hexagon_only=True)
+            arxiv_search.assert_not_called()
+            reverse_search.assert_not_called()
+            details.assert_called_once()
+
     def test_historical_math_inventory_keeps_silent_ids_and_cursor(self):
         paper = {**sample_day()["papers"][0], "signals": {"mentions_lean": False, "github": [], "code_links": []}}
         store = {}
