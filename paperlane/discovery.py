@@ -197,6 +197,32 @@ def comparable(text):
     return " ".join(re.findall(r"[\w]+", text.casefold()))
 
 
+def readme_body(text):
+    """Ignore reference-only Markdown sections, including their subsections."""
+    kept = []
+    skip_level = None
+    fence = None
+    for line in text.splitlines():
+        if fence:
+            if re.fullmatch(r" {0,3}" + fence[0] + "{" + str(len(fence)) + r",}\s*", line):
+                fence = None
+        elif block := re.match(r" {0,3}(`{3,}|~{3,})", line):
+            fence = block.group(1)
+        elif heading := re.match(r" {0,3}(#{1,6})\s+(.+)", line):
+            level = len(heading.group(1))
+            if skip_level is None or level <= skip_level:
+                title = comparable(heading.group(2))
+                title = re.sub(r"^(?:\d+ )+", "", title)
+                skip_level = level if title in {
+                    "references", "bibliography", "works cited", "prior work", "related work",
+                    "related works", "upstream code and related work", "concurrent and related work",
+                    "further reading", "references and related work",
+                } else None
+        if skip_level is None:
+            kept.append(line)
+    return "\n".join(kept)
+
+
 def matches_paper(p, text):
     """Require the manuscript title or a source-qualified identifier in the README."""
     pid = re.escape(p["id"])
@@ -229,7 +255,7 @@ def github_matches(p, token=None, get=github_json):
                 content = base64.b64decode(doc.get("content", "")).decode("utf-8", "replace")
             except (OSError, ValueError):
                 continue
-            if matches_paper(p, content + "\n" + str(item.get("description") or "")):
+            if matches_paper(p, readme_body(content) + "\n" + str(item.get("description") or "")):
                 found.append(repo)
         if found:
             break
@@ -273,6 +299,7 @@ def reverse_github_scan(store, canonical, cache, token, when, get=github_json, r
                     content = base64.b64decode(doc.get("content", "")).decode("utf-8", "replace")
                 except (OSError, ValueError):
                     continue
+                content = readme_body(content)
                 identifiers = referenced_papers(content, source)
                 if not identifiers:
                     continue

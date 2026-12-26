@@ -224,6 +224,23 @@ https://github.com/author/appendix-code
         store = {'papers': {discovery.key(paper): entry}}
         self.assertEqual(leancheck.plan(discovery.days(store), {}), [{'repo': 'owner/proof', 'path': 'src/formal'}])
 
+    def test_readme_related_work_is_not_project_evidence(self):
+        doc = ("# Project\narXiv:2501.00001\n## Upstream code and related work\n"
+               "arXiv:2404.18794\n### Nested\nhexagon:2612.00001\n"
+               "## Reproduce\nhexagon:2612.00002\n## 4. References\n"
+               "### Works cited\narXiv:2412.00937\n")
+        body = discovery.readme_body(doc)
+        self.assertEqual(discovery.referenced_papers(body, "arxiv"), ["2501.00001"])
+        self.assertEqual(discovery.referenced_papers(body, "hexagon"), ["2612.00002"])
+        self.assertIn("arXiv:2501", discovery.readme_body("~~~\n# References\n~~~\narXiv:2501.00001"))
+        paper = {"id": "2412.00937", "title": "An unrelated work cited in passing"}
+        def get(path, token):
+            if path.startswith("search/"):
+                return {"items": [{"full_name": "owner/repo"}]}
+            return {"encoding": "base64", "content": base64.b64encode(doc.encode()).decode()}
+        with patch("paperlane.discovery.time.sleep"):
+            self.assertEqual(discovery.github_matches(paper, get=get), [])
+
     def test_readme_match_and_source_namespaces(self):
         p = {'source': 'hexagon', 'id': '2612.12345', 'title': 'A long enough title to match'}
         self.assertFalse(discovery.matches_paper(p, 'arXiv:2612.12345'))
