@@ -67,7 +67,8 @@ jobs:
     continue-on-error: true
     strategy:
       fail-fast: false
-      max-parallel: 4
+      # Keep manual runs bounded while draining the scheduled backlog faster.
+      max-parallel: ${{ github.event_name == 'workflow_run' && 6 || 4 }}
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v7
