@@ -546,7 +546,10 @@ def documented_project(repo, commit, path=CURATED_DOCUMENTATION):
 
 def custom_build_recipe(repo, commit, project):
     """Use only a Paperlane-reviewed recipe for the exact source and project directory."""
-    recipe = documented_project(repo, commit).get("custom_build")
+    entry = load(CURATED_DOCUMENTATION).get(repo, {})
+    if not commit or (commit != entry.get("commit") and commit not in entry.get("additional_recipe_commits", [])):
+        return None
+    recipe = entry.get("custom_build")
     if not isinstance(recipe, dict) or recipe.get("path") != project or recipe.get("scope") not in ("full", "partial"):
         return None
     commands, modules = recipe.get("commands"), recipe.get("modules")

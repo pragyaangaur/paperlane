@@ -385,6 +385,9 @@ class LeanCheckTest(unittest.TestCase):
     def test_custom_partial_recipe_replays_outputs_and_cannot_get_full_badge(self):
         repo, commit = "weishuyue/Goldbach-H1-Lean", "fdeb6ca657cee04b7afbb1312c1e853122c91630"
         recipe = leancheck.custom_build_recipe(repo, commit, "lean")
+        for revision in ("c3b42ef70c6f1f913a284eca7aff81704585e475", "a29d1bb30acf1fa550b2623e1518e93db1bc745d"):
+            self.assertEqual(leancheck.custom_build_recipe(repo, revision, "lean"), recipe)
+            self.assertEqual(leancheck.documented_project(repo, revision), {})
         self.assertIsNone(leancheck.custom_build_recipe(repo, "a" * 40, "lean"))
         self.assertIsNone(leancheck.custom_build_recipe(repo, commit, ""))
         with tempfile.TemporaryDirectory() as tmp:
