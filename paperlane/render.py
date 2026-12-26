@@ -253,6 +253,13 @@ def theorem_report_html(r):
     if report is None:
         return '<h2>Theorem details</h2><p>The individual theorem statements and dependencies have not been collected yet.</p>'
     rows = []
+    modules = report.get("separate_modules")
+    scope = ""
+    if modules:
+        scope = ("<p>Lean inspected these modules separately because the combined check failed. "
+                 "Counts include each module’s own declarations. The same name can occur in different modules.</p>"
+                 + "<p>" + ", ".join(f"<code>{esc(m)}</code>" for m in modules) + "</p>")
+    names = [row["name"] for row in report["rows"]]
     for theorem in report["rows"]:
         axioms = theorem["axioms"]
         deps = ", ".join(esc(a) for a in axioms) or "none"
@@ -269,9 +276,12 @@ def theorem_report_html(r):
             hypothesis_html = '<p>Propositional hypotheses in the theorem type:</p>' + (f'<ul>{"".join(binders)}</ul>' if binders else '<p>None</p>')
             if theorem.get("hypotheses_truncated"):
                 hypothesis_html += '<p>Hypothesis list truncated.</p>'
-        rows.append(f'<details id="theorem-{esc(theorem["name"])}"><summary class="mono">{esc(theorem["name"])}</summary>'
+        name = theorem["name"]
+        label = f'{theorem["module"]} · {name}' if modules else name
+        anchor = f'{theorem["module"]}:{name}' if names.count(name) > 1 else name
+        rows.append(f'<details id="theorem-{esc(anchor)}"><summary class="mono">{esc(label)}</summary>'
                     f'<pre class="mono">{statement}</pre>{expanded_html}<p>Axiom dependencies: {deps}</p>{hypothesis_html}</details>')
-    return (f'<h2>Theorem details</h2><p>Showing {len(rows)} of {report["total"]} source-authored theorems '
+    return (f'<h2>Theorem details</h2>{scope}<p>Showing {len(rows)} of {report["total"]} source-authored theorems '
             + ('with author-mapped declarations first. ' if report.get("selection") == "author-prioritised" else 'in alphabetical order. ')
             + 'These Lean statements and their individual axiom dependencies were read '
             'from the compiled environment, including any dependency on <code>sorryAx</code>.</p>'

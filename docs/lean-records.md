@@ -4,6 +4,12 @@ Paperlane publishes the current build result for each repository and an immutabl
 
 The theorem report reads up to 50 source-authored theorem types and their transitive axiom dependencies from Lean's compiled environment. When the declared type is a reducible proposition alias, the report also gives its unfolded type. It includes `sorryAx` and all standard axioms actually used. Author-mapped declarations and named Comparator challenge results take priority; the remaining selection is alphabetical. A report can be partial; its `total` and `complete` fields describe the coverage.
 
+## Standalone modules
+
+Some projects compile several independent solutions that reuse declaration names. When a joint inspection fails, Paperlane tries each module separately for projects with 2 to 12 compiled modules, sharing the original 20-minute inspection budget. Every module must finish before Paperlane publishes a combined summary. Each inspection counts only declarations owned by its target module. The overall axiom list combines dependencies across the targets.
+
+For this fallback, `theorem_report.separate_modules` lists the modules and each row carries a `module` field. Use the pair `(module, name)` to distinguish declarations. A name-only paper mapping remains unresolved when more than one module declares it or the separate report is truncated.
+
 ## Author-supplied mappings
 
 Add a file named `paperlane.json` to the root of the Lean project (or the repository root). Use the following format, substituting the actual identifiers and declarations.

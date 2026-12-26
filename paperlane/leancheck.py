@@ -137,6 +137,7 @@ STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 # sorryAx is counted as sorry warnings, so it is not listed again as an axiom.
 IGNORED_AXIOMS = STANDARD_AXIOMS | {"sorryAx"}
 AXIOM_MINUTES = 20
+MAX_SEPARATE_MODULES = 12
 MAX_AXIOMS = 50
 MAX_THEOREM_ROWS = 50
 MAX_STATEMENT = 4000
@@ -359,21 +360,75 @@ def check_axioms(proj, log, preferred=(), modules=None, lean_path=None):
     if not mods:
         return None, None, "no compiled modules were found"
     script = proj / ".paperlane_axioms.lean"
-    script.write_text(axiom_script(mods, preferred))
     out = Path(log).parent / "axioms.log"
     command = ["lake", "env"]
     if lean_path:
         command += ["env", "LEAN_PATH=" + lean_path]
-    code = sh([*command, "lean", script.name], cwd=proj, timeout=AXIOM_MINUTES * 60, log=out)
-    text = out.read_text(errors="replace")
-    with open(log, "a") as f:
-        f.write(text)
-    thms, axs = parse_axioms(text)
-    if code is None and thms is None:
+    deadline = time.monotonic() + AXIOM_MINUTES * 60
+
+    def inspect(group):
+        script.write_text(axiom_script(group, preferred))
+        out.write_text("")
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return None, ""
+        code = sh([*command, "lean", script.name], cwd=proj, timeout=remaining, log=out)
+        text = out.read_text(errors="replace")
+        with open(log, "a") as f:
+            f.write(text)
+        return code, text
+
+    code, text = inspect(mods)
+    summary = parse_axioms(text)
+    if summary[0] is not None and (code == 0 or (code is None and "PAPERLANE_THEOREM_TOTAL " in text)):
+        # Lean emits the project-wide dependencies before pretty-printing individual rows.
+        return (*summary, "")
+    # Standalone files may declare incompatible constants under the same name.
+    # Each script counts only declarations owned by its target, never its imports.
+    out.write_text("")
+    if code is None:
         return None, None, f"the axiom check ran for more than {AXIOM_MINUTES} minutes"
-    if thms is None:
+    if not 2 <= len(mods) <= MAX_SEPARATE_MODULES:
         return None, None, "the axiom check could not run"
-    return thms, axs, ""
+    parts = {}
+    for module in mods:
+        code, text = inspect([module])
+        out.write_text("")
+        if code != 0 or "PAPERLANE_THEOREM_DONE" not in text:
+            return None, None, "the separate module checks did not all finish"
+        parts[module] = text
+    merged = combine_module_checks(parts, preferred)
+    if merged is None:
+        return None, None, "the separate module summaries were incomplete"
+    out.write_text(merged)
+    return (*parse_axioms(merged), f"Inspected {len(parts)} modules separately")
+
+
+def combine_module_checks(parts, preferred):
+    """Produce the same summary format as a joint run, retaining module identity."""
+    inspected, total = 0, 0
+    counts = dict.fromkeys(DECL_KINDS, 0)
+    axioms, rows = set(), []
+    for module, text in parts.items():
+        thms, _ = parse_axioms(text)
+        decls = parse_declarations(text)
+        report = parse_theorem_report(text)
+        if thms is None or not decls or not report or decls["theorems"] != report["total"]:
+            return None
+        inspected += thms
+        total += report["total"]
+        for key in counts:
+            counts[key] += decls[key]
+        axioms.update(re.findall(r"^PAPERLANE_AXIOM (\S+)$", text, re.M))
+        rows.extend({**row, "module": module} for row in report["rows"])
+    rows.sort(key=lambda row: (row["name"] not in preferred, row["name"], row["module"]))
+    lines = [f"PAPERLANE_THEOREMS {inspected}", "PAPERLANE_DECLS " + " ".join(map(str, counts.values())),
+             "PAPERLANE_MODULES " + " ".join(parts), f"PAPERLANE_THEOREM_TOTAL {total}"]
+    if preferred:
+        lines.append("PAPERLANE_THEOREM_SELECTION author-prioritised")
+    lines.extend("PAPERLANE_AXIOM " + a for a in sorted(axioms))
+    lines.extend("PAPERLANE_THEOREM_ROW " + json.dumps(row) for row in rows[:MAX_THEOREM_ROWS])
+    return "\n".join([*lines, "PAPERLANE_THEOREM_DONE", ""])
 
 
 def valid_evidence_text(value):
@@ -403,23 +458,30 @@ def clean_theorem_report(report):
     total = bounded(report.get("total"), 10**7)
     if total is None:
         return None
+    modules = report.get("separate_modules", [])
+    if not isinstance(modules, list) or len(modules) > MAX_SEPARATE_MODULES or any(
+            not isinstance(m, str) or len(m) > 300 or not MODULE_RE.fullmatch(m) for m in modules):
+        return None
     rows, seen = [], set()
     for row in report["rows"][:MAX_THEOREM_ROWS]:
         if not isinstance(row, dict):
             continue
         name, statement, axioms = (row.get(k) for k in ("name", "statement", "axioms"))
-        if not valid_evidence_text(name) or not name.isprintable() or len(name) > 300 or name in seen:
+        module = row.get("module") if modules else None
+        if modules and module not in modules:
+            continue
+        if not valid_evidence_text(name) or not name.isprintable() or len(name) > 300 or (module, name) in seen:
             continue
         if not valid_evidence_text(statement) or not statement or not isinstance(axioms, list):
             continue
         if not all(valid_evidence_text(a) and a.isprintable() and len(a) <= 300 for a in axioms):
             continue
-        seen.add(name)
+        seen.add((module, name))
         axioms = sorted(set(axioms))
         expanded = row.get("expanded_statement")
         if not valid_evidence_text(expanded) or not expanded or (expanded == statement and not row.get("expanded_statement_truncated")):
             expanded = None
-        rows.append({"name": name, "statement": statement[:MAX_STATEMENT],
+        rows.append({"name": name, **({"module": module} if module else {}), "statement": statement[:MAX_STATEMENT],
                      "expanded_statement": expanded[:MAX_STATEMENT] if expanded else None,
                      "expanded_statement_truncated": bool(expanded and (len(expanded) > MAX_STATEMENT or row.get("expanded_statement_truncated") is True)),
                      "statement_truncated": len(statement) > MAX_STATEMENT or row.get("statement_truncated") is True,
@@ -432,7 +494,7 @@ def clean_theorem_report(report):
     expanded_collected = report.get("expanded_types_collected")
     if not isinstance(expanded_collected, bool):
         expanded_collected = bool(report["rows"]) and all(isinstance(row, dict) and "expanded_statement" in row for row in report["rows"])
-    return {"total": total, "selection": "author-prioritised" if report.get("selection") == "author-prioritised" else "alphabetical", "rows": rows,
+    return {"total": total, **({"separate_modules": modules} if modules else {}), "selection": "author-prioritised" if report.get("selection") == "author-prioritised" else "alphabetical", "rows": rows,
             "expanded_types_collected": expanded_collected,
             "complete": report.get("complete") is True and len(rows) == total}
 
@@ -449,7 +511,9 @@ def parse_theorem_report(text):
                 rows.append(json.loads(line.removeprefix("PAPERLANE_THEOREM_ROW ")))
             except ValueError:
                 continue
+    modules = re.search(r"^PAPERLANE_MODULES (.+)$", text, re.M)
     return clean_theorem_report({"total": int(m.group(1)), "rows": rows,
+                                 "separate_modules": modules.group(1).split() if modules else [],
                                  "selection": "author-prioritised" if "PAPERLANE_THEOREM_SELECTION author-prioritised" in text else "alphabetical",
                                  "complete": "PAPERLANE_THEOREM_DONE" in text})
 
@@ -614,7 +678,12 @@ def declaration_source_url(r, row):
 def paper_mapping(r, source, pid, version):
     """Author mappings with a separate, machine-observed declaration lookup status."""
     report = r.get("theorem_report") or {}
-    found = {row["name"]: row for row in report.get("rows", [])}
+    names = [row["name"] for row in report.get("rows", [])]
+
+    def observed(name):
+        if not report or (report.get("separate_modules") and (not report["complete"] or names.count(name) > 1)):
+            return None
+        return name in names
     matches = []
     mappings = r.get("paper_mappings")
     if mappings is None:
@@ -623,7 +692,7 @@ def paper_mapping(r, source, pid, version):
         if (m["source"], m["id"]) != (source, pid):
             continue
         matches.append({**m, "current_version": m["version"] == version,
-                        "results": [{**row, "declaration_found": row["declaration"] in found if report else None,
+                        "results": [{**row, "declaration_found": observed(row["declaration"]),
                                      "source_url": declaration_source_url(r, row)} for row in m["results"]]})
     return sorted(matches, key=lambda m: (not m["current_version"], -m["version"]))
 

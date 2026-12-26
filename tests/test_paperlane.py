@@ -199,6 +199,49 @@ class LeanCheckTest(unittest.TestCase):
         self.assertNotIn("<", r["axiom_note"])
         self.assertIsNone(leancheck.clean(build_result("builds"))["axioms"])
 
+    def test_standalone_modules_keep_duplicate_names_and_sorry_dependency(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            log = root / "build.log"
+            def run(command, cwd, timeout, log):
+                script = (cwd / ".paperlane_axioms.lean").read_text()
+                if "import First" in script and "import Second" in script:
+                    log.write_text("conflicting declarations")
+                    return 1
+                first = "import First" in script
+                ax = "propext" if first else "sorryAx"
+                row = {"name": "same", "statement": "True" if first else "False", "axioms": [ax]}
+                log.write_text(f"PAPERLANE_THEOREMS 3\nPAPERLANE_DECLS 1 2 0 0\nPAPERLANE_AXIOM {ax}\n"
+                               f"PAPERLANE_THEOREM_TOTAL 1\nPAPERLANE_THEOREM_ROW {json.dumps(row)}\nPAPERLANE_THEOREM_DONE\n")
+                return 0
+            with patch.object(leancheck, "sh", side_effect=run):
+                summary = leancheck.check_axioms(root, log, modules=["First", "Second"])
+            self.assertEqual(summary, (6, [], "Inspected 2 modules separately"))
+            self.assertTrue(leancheck.sorry_dependency_from(log))
+            self.assertEqual(leancheck.declarations_from(log)["definitions"], 4)
+            report = leancheck.theorem_report_from(log)
+            self.assertTrue(report["complete"])
+            self.assertEqual([r["module"] for r in report["rows"]], ["First", "Second"])
+            self.assertEqual(leancheck.clean_theorem_report(report), report)
+            html = render.theorem_report_html({"theorem_report": report})
+            self.assertIn("First · same", html)
+            self.assertIn("Second · same", html)
+            self.assertIn("theorem-Second:same", html)
+
+    def test_failed_module_does_not_publish_partial_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            log = root / "build.log"
+            def fail(command, cwd, timeout, log):
+                log.write_text("PAPERLANE_THEOREMS 3\nPAPERLANE_DECLS 1 2 0 0\nPAPERLANE_THEOREM_TOTAL 1\n")
+                return 1
+            with patch.object(leancheck, "sh", side_effect=fail) as run:
+                self.assertEqual(leancheck.check_axioms(root, log, modules=["A", "B"])[:2], (None, None))
+                self.assertEqual(run.call_count, 2)
+            self.assertIsNone(leancheck.sorry_dependency_from(log))
+            self.assertIsNone(leancheck.theorem_report_from(log))
+            self.assertIsNone(leancheck.declarations_from(log))
+
     def test_theorem_report(self):
         text = ('PAPERLANE_THEOREM_TOTAL 2\n'
                 'PAPERLANE_THEOREM_ROW {"name":"Demo.a","statement":"True","axioms":[]}\n'
