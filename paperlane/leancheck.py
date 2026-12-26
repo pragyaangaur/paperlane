@@ -791,7 +791,7 @@ def canonicalize(days, results):
             sig = p.get("signals") or {}
             checks = {}
             for g in sig.get("github", []):
-                if signals.unrelated(p, g["repo"], ident[0]):
+                if signals.unrelated(p, g["repo"], "hexagon" if ident[0] == "hexagon" else "arxiv"):
                     continue
                 if g["repo"].lower() in excluded.get(ident, set()) and g.get("discovery") == "paper source or PDF":
                     continue
@@ -839,7 +839,12 @@ def plan(days, results, when=None, force=(), limit=MAX_PER_RUN):
                 if path is None:
                     continue
                 moved_from_example = old and g.get("lean_paths") and example_directory(old.get("path") or "") and not example_directory(path)
-                due = old is None or repo in force or moved_from_example or (old["status"] == "error" and old.get("tries", 1) < MAX_TRIES)
+                # A scoped success or known prerequisite cannot improve on a blind retry.
+                custom = (old or {}).get("custom_build") or {}
+                scoped = (old or {}).get("custom_build_requirement") or (
+                    custom.get("scope") == "partial" and custom.get("outcome") == "passed")
+                retry = old and old["status"] == "error" and not scoped and old.get("tries", 1) < MAX_TRIES
+                due = old is None or repo in force or moved_from_example or retry
                 if old and old["status"] == "error" and not due and not old.get("commit"):
                     due = when - datetime.fromisoformat(old["checked_at"].replace("Z", "+00:00")) >= timedelta(days=30)
                 if old and not due and (p.get("signals") or {}).get("new_version"):
@@ -1293,7 +1298,7 @@ def clean(r):
         "depends_on_sorry": r.get("depends_on_sorry") if isinstance(r.get("depends_on_sorry"), bool) else None,
         "sorries": max(0, min(int(r.get("sorries") or 0), 100000)),
         "seconds": max(0, min(int(r.get("seconds") or 0), 100000)),
-        "detail": re.sub(r"[^\w .,:'()-]", "", str(detail))[:200],
+        "detail": requirement["description"] if requirement else re.sub(r"[^\w .,:'()-]", "", str(detail))[:200],
         "minutes": max(0, min(int(r.get("minutes") or FIRST_MINUTES), 360)),
         "assumptions": [a for a in (r.get("assumptions") or []) if isinstance(a, str) and a and PATH_RE.match(a) and ".." not in a][:MAX_ASSUMPTION_FILES],
         "axiom_files": [a for a in (r.get("axiom_files") or []) if isinstance(a, str) and a and PATH_RE.match(a) and ".." not in a][:MAX_ASSUMPTION_FILES],

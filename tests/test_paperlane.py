@@ -163,6 +163,16 @@ class LeanCheckTest(unittest.TestCase):
         self.assertEqual(len(leancheck.plan([day], {"x/y": dict(build_result("error"), tries=1)})), 1)
         self.assertEqual(leancheck.plan([day], {"x/y": dict(build_result("error"), tries=3)}), [])
 
+    def test_scoped_results_do_not_spend_retry_slots(self):
+        day = sample_day()
+        for fields in ({"custom_build_requirement": {"description": "setup"}},
+                       {"custom_build": {"scope": "partial", "outcome": "passed"}}):
+            result = {"x/y": dict(build_result("error"), tries=1, **fields)}
+            self.assertEqual(leancheck.plan([day], result), [])
+            self.assertEqual(len(leancheck.plan([day], result, force={"x/y"})), 1)
+        failed = dict(build_result("error"), custom_build={"scope": "partial", "outcome": "incomplete"})
+        self.assertEqual(len(leancheck.plan([day], {"x/y": failed})), 1)
+
     def test_clean_rejects_bad_results(self):
         self.assertIsNone(leancheck.clean({"repo": "x/y", "status": "proved"}))
         self.assertIsNone(leancheck.clean({"repo": "../etc", "status": "builds"}))
@@ -376,7 +386,9 @@ class LeanCheckTest(unittest.TestCase):
         repo = "alejandrozarco/kissing-number-5"
         commit = "022f0441db273266fd15e4ec5d6ee3464c8e3a23"
         note = leancheck.custom_build_requirement(repo, commit, "lean")
-        self.assertIn("regen44.sh", note["description"])
+        cleaned = leancheck.clean(dict(build_result("fails"), repo=repo, path="lean", commit=commit))
+        self.assertIn("./regen44.sh", cleaned["detail"])
+        self.assertEqual(cleaned["detail"], note["description"])
         self.assertIsNone(leancheck.custom_build_requirement(repo, "b" * 40, "lean"))
         result = {"status": "error", "custom_build_requirement": note}
         self.assertEqual(render.result_status(result), "Custom setup required")

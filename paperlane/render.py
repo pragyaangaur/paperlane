@@ -378,6 +378,14 @@ def build_errors_html(result):
     return '<details class="check-errors"><summary>Build error details</summary><ul>' + "".join(f'<li><code>{esc(error)}</code></li>' for error in errors) + '</ul></details>'
 
 
+def correction_url(subject, report, record=None):
+    body = f"Report: {report}\n"
+    if record:
+        body += f"Checked revision and evidence: {record}\n"
+    body += "\nWhat should change? Please include the paper or repository link and any setup steps.\n"
+    return REPO + "/issues/new?" + urllib.parse.urlencode({"title": f"Correction for {subject}", "body": body})
+
+
 def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     repo = r["repo"]
     prefix = "../../"
@@ -385,7 +393,8 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     page_url = f"{base}/lean/{repo}.html"
     md = f"[![{badge.LEFT}: {badge.value(r)}]({img})]({page_url})"
     html_snip = f'<a href="{page_url}"><img src="{img}" alt="{badge.LEFT}: {badge.value(r)}"></a>'
-    rows = [("result", esc(leancheck.label(r)) + (f' <span class="mono faint">({esc(r["detail"])})</span>' if r.get("detail") and r["status"] not in ("builds", "sorry") else ""))]
+    detail = (r.get("custom_build_requirement") or {}).get("description") or r.get("detail")
+    rows = [("result", esc(leancheck.label(r)) + (f' <span class="mono faint">({esc(detail)})</span>' if detail and r["status"] not in ("builds", "sorry") else ""))]
     custom = r.get("custom_build") or {}
     partial_passed = custom.get("scope") == "partial" and custom.get("outcome") == "passed"
     custom_note = ""
@@ -453,7 +462,8 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
         href = f"{prefix}p/{catalogue_slug(p)}.html" if catalogue_slug(p) in kept else p["links"]["abs"]
         identifier = "arXiv" if source == "arxiv" else "hexagon"
         items.append(f'<li><a href="{esc(href)}">{tex_text(p["title"])}</a> <span class="mono faint">{identifier}:{esc(p["id"])}</span></li>')
-    error_detail = r.get("detail") or ""
+    correction = correction_url(repo, page_url, f"{base}/{record_path}")
+    error_detail = detail or ""
     if error_detail and r["status"] == "fails":
         error_detail = f'{leancheck.label(r).capitalize()}. {error_detail}'
     body = f"""<div class="wrap prose lean-page simple-report">
@@ -463,7 +473,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
 {custom_note}
 {build_errors_html(r)}
 {f'<p class="result-error">{esc(scope)}</p>' if scope else ""}
-<div class="badge-actions"><img src="{prefix}lean/{esc(repo)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy README badge</button><button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{revision}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""}</p><pre id="snip-md" hidden>{esc(md)}</pre></section>
+<div class="badge-actions"><img src="{prefix}lean/{esc(repo)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy README badge</button><button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{revision}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""} · <a href="{esc(correction)}">Report a correction ↗</a></p><pre id="snip-md" hidden>{esc(md)}</pre></section>
 <h2>Paper{'' if len(papers) == 1 else 's'}</h2><ul class="lean-papers">{''.join(items) or '<li>Repository listed without an associated paper.</li>'}</ul>
 <details class="technical-panel"><summary>Full check details</summary>
 {"".join(mapping_scope_html(r, p) for p, _ in papers)}<dl class="facts">{facts}</dl>
@@ -913,8 +923,9 @@ def public_check_index(entries, results, requested):
 def catalogue_paper_html(p, day, results, base, built):
     source = "Hexagon" if p["source"] == "hexagon" else "arXiv"
     ref = f'{p["source"]}:{p["id"]}v{p.get("version", 1)}'
+    correction = correction_url(ref, f"{base}/p/{catalogue_slug(p)}.html")
     check = "../check.html?paper=" + urllib.parse.quote(ref, safe="")
-    body = f"""<div class="wrap prose paper-report"><header class="issue-head"><p class="kicker mono">{source} · {esc(p['id'])}v{p.get('version', 1)}</p><h1>{tex_text(p['title'])}</h1><p class="authors">{esc(authors_text(p.get('authors', []), 12))}</p><p class="mono"><a href="{esc(p['links']['abs'])}">Read paper ↗</a> · <button type="button" class="link mono" data-share="paper">share</button></p></header>
+    body = f"""<div class="wrap prose paper-report"><header class="issue-head"><p class="kicker mono">{source} · {esc(p['id'])}v{p.get('version', 1)}</p><h1>{tex_text(p['title'])}</h1><p class="authors">{esc(authors_text(p.get('authors', []), 12))}</p><p class="mono"><a href="{esc(p['links']['abs'])}">Read paper ↗</a> · <button type="button" class="link mono" data-share="paper">share</button> · <a href="{esc(correction)}">Report a correction ↗</a></p></header>
 <section class="simple-result"><div class="result-heading"><h2>Lean check</h2></div>{catalogue_links(p, results, '../', detailed=False)}<a class="btn ghost" href="{check}" data-run-paper-check="{esc(ref)}">Run a fresh check</a><p class="faint result-note">A green badge means the Lean project ran successfully. Open the report for proof gaps, assumptions and the exact code checked.</p></section>
 <details class="technical-panel"><summary>More about the formalization</summary>{catalogue_links(p, results, '../')}{single_mapping_html(p)}<p><a href="{catalogue_slug(p)}.md">Paper and check details as Markdown</a></p></details></div>"""
     return page(f"{p['title']} · Paperlane", body, "../", built, f"Lean check for {p['title']}", base, "single", "", f"p/{catalogue_slug(p)}.html")
