@@ -2,6 +2,12 @@
 
 Paperlane publishes the current build result for each repository and an immutable, content-addressed JSON record for each observation. The result page links to that record. The path contains the repository, the built commit and a SHA-256 digest of the JSON. Historical summaries that predate the full records are marked `historical-summary`; absent fields are unknown. Results with no available commit use an `unavailable` path segment.
 
+## Citing a check
+
+Choose **Cite this check** on a paper or build report, then **Copy citation**. The text includes the result, date, abbreviated revision or archive hash, and a link to the observation. Use it in a paper comment or release note. The README badge continues to follow the latest result.
+
+The URL at `checks/<digest>.html` uses the SHA-256 of the original JSON receipt. The page shows the full source identifier and links to the receipt and current report for corrections. The layout can change. The linked observation stays fixed. The current repository entries in `lean/papers.json` and `lean/hexagon-papers.json` and archive observations in `lean/source-builds.json` expose `citation_url`. It is null for missing source identifiers and checks that found no compiled modules. Legacy summaries retain their JSON links only.
+
 The theorem report reads up to 50 source-authored theorem types and their transitive axiom dependencies from Lean's compiled environment. When the declared type is a reducible proposition alias, the report also gives its unfolded type. It includes `sorryAx` and all standard axioms actually used. Author-mapped declarations and named Comparator challenge results take priority; the remaining selection is alphabetical. A report can be partial; its `total` and `complete` fields describe the coverage.
 
 ## Standalone modules

@@ -545,6 +545,22 @@ class LeanCheckTest(unittest.TestCase):
         page = render.lean_repo_html(valid, [], set(), "https://x", "2026-12-24 11:00 UTC")
         self.assertIn("requested pinned revision", page)
 
+    def test_citations_preserve_scope_and_require_a_source(self):
+        for change in (dict(commit=None), dict(axiom_note="no compiled modules were found")):
+            result = dict(build_result("builds"), **change)
+            path, _ = leancheck.evidence_record("x/y", result)
+            self.assertIsNone(render.receipt_urls("https://x", path, result)["citation_url"])
+            self.assertFalse(render.citation_link(path, result, "../"))
+        result = dict(build_result("builds"), custom_build={"scope": "partial", "outcome": "passed"},
+                      detail="Only <one> target")
+        with tempfile.TemporaryDirectory() as tmp:
+            render.write_evidence(Path(tmp), "x/y", result, [], "https://x")
+            page = next((Path(tmp) / "checks").glob("*.html")).read_text()
+            self.assertIn("Partial check passed", page)
+            self.assertIn("Only &lt;one&gt; target", page)
+            self.assertIn("not checked", page)
+            self.assertNotIn("x/y.svg", page)
+
     def test_immutable_records_preserve_previous_result(self):
         old = dict(build_result("builds"), commit="a" * 40, checked_at="2026-11-01T00:00:00Z", axioms=["a"])
         latest = dict(old, commit="b" * 40, axioms=["b"])
@@ -558,6 +574,11 @@ class LeanCheckTest(unittest.TestCase):
             leancheck.add_history(history, {"x/y": latest}, {"x/y"}, {"x/y": old})
             rows = json.loads(history.read_text())["x/y"]
             render.write_evidence(root, "x/y", latest, rows)
+            snapshot = (root / "checks" / (Path(prior_path).stem + ".html")).read_text()
+            self.assertIn(old["commit"], snapshot)
+            self.assertNotIn(latest["commit"], snapshot)
+            self.assertIn("../" + prior_path, snapshot)
+            self.assertEqual(len(list((root / "checks").glob("*.html"))), 2)
             self.assertEqual((root / prior_path).read_text(), prior_content)
             self.assertEqual((root / legacy_path).read_text(), legacy_content)
             self.assertEqual(leancheck.history_evidence("x/y", rows[0])[0], prior_path)

@@ -78,6 +78,10 @@ class ArtifactTest(unittest.TestCase):
             public = json.loads((out / 'lean/source-builds.json').read_text())['builds'][identifier]
             receipt = public['result']['record_url'].removeprefix('https://example.org/')
             self.assertTrue((out / receipt).exists())
+            cite = 'checks/' + Path(receipt).stem + '.html'
+            self.assertEqual(public['result']['citation_url'], 'https://example.org/' + cite)
+            self.assertIn('a' * 64, (out / cite).read_text())
+            self.assertIn('../' + cite, (out / 'p/2610.00001.html').read_text())
             self.assertIn('a' * 64, (out / artifacts.report_path(identifier)).read_text())
             self.assertIn('arXiv source build report', (out / 'p/2610.00001.html').read_text())
             self.assertIn('arxiv-source:' + identifier, (out / 'feed.xml').read_text())

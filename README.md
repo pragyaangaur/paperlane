@@ -40,6 +40,8 @@ The bounded build queue mixes both source backlogs with changed repositories and
 | [`lean/feed.xml`](https://pragyaangaur.dev/paperlane/lean/feed.xml) and [`lean/hexagon-feed.xml`](https://pragyaangaur.dev/paperlane/lean/hexagon-feed.xml) | Source-specific Lean check RSS |
 | [`llms.txt`](https://pragyaangaur.dev/paperlane/llms.txt) | Agent guide to the evidence files |
 
+Use **Cite this check** to share a [dated result for a specific commit or source archive](docs/lean-records.md#citing-a-check). Use the README badge to follow the latest check.
+
 Repository results remain at `lean/<owner>/<repo>.html` and badge SVGs at `lean/<owner>/<repo>.svg`. Individual paper pages and immutable evidence receipts have stable URLs. The catalogue is free to access and needs no account. Paperlane's own data is licensed CC BY 4.0, and the code is Apache 2.0. Each paper and repository retains its author's licence.
 
 ## Run locally

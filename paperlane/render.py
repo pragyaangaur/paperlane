@@ -227,6 +227,8 @@ def history_html(hist, repo=None, prefix="../../"):
         if repo:
             href, _ = leancheck.history_evidence(repo, h)
             date = f'<a href="{prefix}{esc(href)}">{date}</a>'
+            if isinstance(h.get("evidence"), dict):
+                date += " " + citation_link(href, h["evidence"], prefix)
         status = h.get("status") or ""
         if h.get("reviewed_at"):
             status += " (reviewed " + h["reviewed_at"][:10] + ")"
@@ -483,7 +485,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
 {custom_note}
 {build_errors_html(r)}
 {f'<p class="result-error">{esc(scope)}</p>' if scope else ""}
-<div class="badge-actions"><img src="{prefix}lean/{esc(repo)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy README badge</button><button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{revision}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""} · <a href="{esc(correction)}">Report a correction ↗</a></p><pre id="snip-md" hidden>{esc(md)}</pre></section>
+<div class="badge-actions"><img src="{prefix}lean/{esc(repo)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy README badge</button>{citation_link(record_path, r, prefix)}<button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{revision}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""} · <a href="{esc(correction)}">Report a correction ↗</a></p><pre id="snip-md" hidden>{esc(md)}</pre></section>
 <h2>Paper{'' if len(papers) == 1 else 's'}</h2><ul class="lean-papers">{''.join(items) or '<li>Repository listed without an associated paper.</li>'}</ul>
 <details class="technical-panel"><summary>Full check details</summary>
 {"".join(mapping_scope_html(r, p) for p, _ in papers)}<dl class="facts">{facts}</dl>
@@ -556,7 +558,7 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
                                     "discovery": next((g.get("discovery") for g in (p.get("signals") or {}).get("github", []) if g["repo"] == repo), None),
                                     "license": ({k: lic.get(k) for k in ("spdx", "name", "url", "checked_at")} if lic else None),
                                     **{k: r.get(k) for k in LEAN_FIELDS},
-                                    "record_url": f"{base}/{leancheck.evidence_record(repo, r)[0]}",
+                                    **receipt_urls(base, leancheck.evidence_record(repo, r)[0], r),
                                     "assumptions": leancheck.current_assumptions(r.get("assumptions") or []),
                                     "axiom_files": leancheck.current_axiom_files(r),
                                     "external_inputs": leancheck.current_external_inputs(r),
@@ -620,14 +622,70 @@ def lean_feed(data, base, built_dt, limit=60, source="arxiv"):
 """
 
 
-def write_evidence(out, repo, r, history):
+def citation_path(record, result):
+    """Only cite observations with an exact source and usable evidence."""
+    if result.get("axiom_note") == "no compiled modules were found":
+        return None
+    if not re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", Path(record).parent.name):
+        return None
+    return f"checks/{Path(record).stem}.html"
+
+
+def receipt_urls(base, record, result):
+    path = citation_path(record, result)
+    return {"record_url": f"{base}/{record}", "citation_url": f"{base}/{path}" if path else None}
+
+
+def citation_link(record, result, prefix):
+    path = citation_path(record, result)
+    return f'<a class="link mono" href="{prefix}{path}">Cite this check</a>' if path else ""
+
+
+def write_citation(out, record, result, name, report, base, built):
+    path = citation_path(record, result)
+    if not path:
+        return
+    revision = result.get("archive_sha256") or result["commit"]
+    source = result.get("source_url") if result.get("archive_sha256") else f"https://github.com/{name}/tree/{revision}"
+    checked = result["checked_at"]
+    status = result_status(result)
+    citation = f"Paperlane Lean check for {name} at {revision[:12]} ({checked[:10]}). {status}. {base}/{path}"
+    rows = [("checked", esc(checked)), ("archive SHA-256" if result.get("archive_sha256") else "commit",
+            f'<a href="{esc(source)}"><code>{esc(revision)}</code></a>'),
+            ("folder", esc(result.get("path") or "root")), ("Lean", esc(result.get("toolchain") or "unknown")),
+            ("result", esc(leancheck.label(result)))]
+    if result["status"] in ("builds", "sorry"):
+        rows.append(("axioms", axioms_html(result)))
+    if result.get("run"):
+        rows.append(("log", f'<a href="{esc(result["run"])}">Build run</a>'))
+    facts = "".join(f'<div><dt class="mono">{k}</dt><dd>{v}</dd></div>' for k, v in rows)
+    detail = f'<p>{esc(result["detail"])}</p>' if result.get("detail") else ""
+    body = f"""<div class="wrap prose lean-page simple-report">
+<header class="issue-head"><p class="kicker mono">Recorded Lean check · {esc(checked[:10])}</p>
+<h1>{esc(status)}.</h1><p class="repo-name">{esc(name)}</p></header>
+<section class="simple-result">{detail}
+<p>This page shows one check. See the <a href="../{esc(report)}">latest report</a> for later checks and corrections.
+A build alone cannot establish that the formal statements match the paper.</p>
+<dl class="facts">{facts}</dl>{build_errors_html(result)}{external_input_html(result) if result.get("repo") else ""}
+<a href="../{esc(record)}">Original JSON receipt</a></section>
+<h2>Cite this check</h2><p id="citation" style="overflow-wrap:anywhere">{esc(citation)}</p>
+<button type="button" class="btn ghost" data-copy-from="#citation" data-track="copy-check-citation">Copy citation</button></div>"""
+    target = out / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(page(f"{name} · {checked[:10]} · Paperlane", body, "../", built, description=citation, base=base, path=path))
+
+
+def write_evidence(out, repo, r, history, base="", built=""):
     """Publish full observations and preserve legacy summary URLs even after enrichment."""
     records = [leancheck.evidence_record(repo, r)]
     for h in history:
         records.append(leancheck.evidence_record(repo, h, legacy=True))
         if isinstance(h.get("evidence"), dict):
             records.append(leancheck.history_evidence(repo, h))
-    for path, content in records:
+    for path, content in dict(records).items():
+        payload = json.loads(content)
+        if payload["kind"] == "build-result":
+            write_citation(out, path, payload["result"], repo, f"lean/{repo}.html", base, built)
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8")
@@ -643,7 +701,7 @@ def lean_site(out, results, days, kept, base, built, licences=None, history=None
         folder = out / "lean" / repo.split("/")[0]
         folder.mkdir(parents=True, exist_ok=True)
         name = repo.split("/")[1]
-        write_evidence(out, repo, r, history.get(repo, []))
+        write_evidence(out, repo, r, history.get(repo, []), base, built)
         (folder / f"{name}.svg").write_text(badge.svg(r))
         (folder / f"{name}.json").write_text(json.dumps(badge.endpoint(r)) + "\n")
         (folder / f"{name}.html").write_text(lean_repo_html(r, papers_of[repo], kept, base, built, licences.get(repo), history.get(repo)))
@@ -765,6 +823,9 @@ def paper_project_cards(p, results, prefix=""):
         actions = f'<a href="{esc(report)}">View build report →</a>' if result else f'<a href="{esc(code)}">View source ↗</a>'
         if result:
             actions += f'<button class="link mono" data-copy-badge="{esc(svg)}" data-report="{esc(report)}">Copy badge</button>'
+            record = (artifacts.receipt(result["artifact_id"], result) if result.get("artifact_id")
+                      else leancheck.evidence_record(name, result))
+            actions += citation_link(record[0], result, prefix)
         date = f'<span class="mono faint">Checked {esc(result["checked_at"][:10])}</span>' if result else ""
         detail = f'<p class="result-error">{esc(leancheck.label(result))}. {esc(result.get("detail") or "")}</p>' if result and status in ("fails", "error", "timeout") else ""
         if result and result_status(result) == "Partial check passed":
@@ -984,7 +1045,8 @@ def artifact_site(out, source_builds, base, built):
             receipt = out / path
             receipt.parent.mkdir(parents=True, exist_ok=True)
             receipt.write_text(content)
-            records.append({**observation, "record_url": f"{base}/{path}"})
+            write_citation(out, path, observation, f"{label} {versioned_id}", report, base, built)
+            records.append({**observation, **receipt_urls(base, path, observation)})
         current = records[-1]
         facts = [("result", esc(leancheck.label(result))), ("source", f'<a href="{esc(result["source_url"])}">versioned {label} source archive</a>'),
                  ("SHA-256", f'<code>{esc(result.get("archive_sha256") or "unavailable")}</code>'), ("folder", esc(result.get("path") or "root")),
@@ -1000,7 +1062,7 @@ def artifact_site(out, source_builds, base, built):
         history_links = "".join(f'<li>{esc(r["checked_at"])} · {esc(leancheck.label(r))} · <a href="{r["record_url"]}">record</a></li>' for r in reversed(records))
         badge_url = f"{base}/lean/artifacts/{source}/{slug}.svg"
         markdown = f"[![Paperlane Lean: {badge.value(result)}]({badge_url})]({base}/{report})"
-        body = f"""<div class="wrap prose lean-page simple-report"><header class="issue-head"><p class="kicker mono">{label} source files · {esc(versioned_id)}</p><h1>{esc(simple_status(result["status"]))}.</h1><p class="lede small">{esc(status_sentence(result["status"]))}</p></header><section class="simple-result">{f'<p class="result-error">{esc(result["detail"])}</p>' if result.get("detail") else ""}<div class="badge-actions"><img src="{slug}.svg" alt="{esc(badge.value(result))}"><button type="button" class="btn ghost" data-copy-from="#source-snippet">Copy badge</button><button type="button" class="link mono" data-share="source-build">Share</button></div><pre id="source-snippet" hidden>{esc(markdown)}</pre><p class="faint mono">Checked {esc(result["checked_at"][:10])} · <a href="{esc(result["source_url"])}">Source files ↗</a>{f' · <a href="{esc(result["run"])}">Build log ↗</a>' if result.get("run") else ""}</p></section><details class="technical-panel"><summary>Full check details</summary><dl class="facts">{summary}</dl>{theorem_count_html(result)}{theorem_report_html(result)}<h2>Check history</h2><ul>{history_links}</ul><p>The recorded SHA-256 identifies the exact archive used for the check.</p></details></div>"""
+        body = f"""<div class="wrap prose lean-page simple-report"><header class="issue-head"><p class="kicker mono">{label} source files · {esc(versioned_id)}</p><h1>{esc(simple_status(result["status"]))}.</h1><p class="lede small">{esc(status_sentence(result["status"]))}</p></header><section class="simple-result">{f'<p class="result-error">{esc(result["detail"])}</p>' if result.get("detail") else ""}<div class="badge-actions"><img src="{slug}.svg" alt="{esc(badge.value(result))}"><button type="button" class="btn ghost" data-copy-from="#source-snippet">Copy badge</button>{citation_link(path, result, prefix)}<button type="button" class="link mono" data-share="source-build">Share</button></div><pre id="source-snippet" hidden>{esc(markdown)}</pre><p class="faint mono">Checked {esc(result["checked_at"][:10])} · <a href="{esc(result["source_url"])}">Source files ↗</a>{f' · <a href="{esc(result["run"])}">Build log ↗</a>' if result.get("run") else ""}</p></section><details class="technical-panel"><summary>Full check details</summary><dl class="facts">{summary}</dl>{theorem_count_html(result)}{theorem_report_html(result)}<h2>Check history</h2><ul>{history_links}</ul><p>The recorded SHA-256 identifies the exact archive used for the check.</p></details></div>"""
 
         page_path.write_text(page(f"{label} source build {versioned_id} · Paperlane", body, prefix, built, base=base, kind="lean-repo", path=report))
         (page_path.parent / f"{slug}.svg").write_text(badge.svg(result))
