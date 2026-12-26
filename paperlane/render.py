@@ -1022,6 +1022,42 @@ def redirect_html(target):
     return f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Paperlane Lean catalogue</title><script>{script}</script><noscript><meta http-equiv="refresh" content="0; url={esc(target)}"></noscript><a href="{esc(target)}">Open the Lean catalogue</a></html>'
 
 
+def write_build_dataset(out, entries, results, licences, base):
+    """One row per matched paper and repository, with an immutable evidence pointer."""
+    rows = []
+    records = {}
+    for paper, _ in entries:
+        for link in paper["signals"]["github"]:
+            result = leancheck.linked_result(link, results)
+            if not result:
+                continue
+            repo = link["repo"]
+            if repo not in records:
+                records[repo] = leancheck.evidence_record(repo, result)[0]
+            licence = (licences or {}).get(repo)
+            custom = result.get("custom_build") or {}
+            rows.append({
+                "source": paper["source"], "id": paper["id"], "version": paper.get("version"),
+                "paper_url": paper["links"]["abs"], "linked_version": link.get("linked_version"),
+                "discovery": link.get("discovery"), "linked_revision": link.get("linked_revision"),
+                "repo": repo, "url": f"https://github.com/{repo}", "path": result.get("path"),
+                "commit": result.get("commit"), "checked_at": result.get("checked_at"),
+                "status": result["status"], "label": leancheck.label(result),
+                "custom_scope": custom.get("scope"), "custom_outcome": custom.get("outcome"),
+                "license": {k: licence.get(k) for k in ("spdx", "url", "checked_at")} if licence else None,
+                "page": f"{base}/lean/{repo}.html", "record_url": f"{base}/{records[repo]}",
+            })
+    rows.sort(key=lambda row: (row["source"], row["id"], row["repo"]))
+    data = "".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n" for row in rows).encode()
+    dataset = out / "lean" / "v1"
+    dataset.mkdir(exist_ok=True)
+    (dataset / "builds.jsonl").write_bytes(data)
+    manifest = {"schema": 1, "file": "builds.jsonl", "sha256": hashlib.sha256(data).hexdigest(),
+                "rows": len(rows), "repositories": len(records), "bytes": len(data),
+                "base_url": base, "revision": os.environ.get("PAPERLANE_DATA_REVISION") or None}
+    (dataset / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+
 def build(days, out, base, built_dt=None, goatcounter=None, lean=None, licences=None, history=None, hex_data=None, discovered=(), source_builds=None, requested=None):
     """Publish a Lean-only catalogue, permanent paper pages, and repository evidence."""
     code = (goatcounter or "").strip().lower()
@@ -1063,9 +1099,10 @@ def build(days, out, base, built_dt=None, goatcounter=None, lean=None, licences=
     paths += artifact_site(out, source_builds, base, built)
     catalogue = {"schema": 1, "generated": built, "papers": {f'{p["source"]}:{p["id"]}': {"source": p["source"], "id": p["id"], "version": p.get("version"), "title": p["title"], "authors": p.get("authors", []), "url": p["links"]["abs"], "page": f"{base}/p/{catalogue_slug(p)}.html", "repos": [{"repo": g["repo"], "linked_version": g.get("linked_version"), "discovery": g.get("discovery"), "discovery_url": g.get("discovery_url"), "related_paper": g.get("related_paper"), "linked_revision": g.get("linked_revision"), "status": (leancheck.linked_result(g, lean) or {}).get("status", "queued"), "url": f"https://github.com/{g['repo']}"} for g in p["signals"]["github"]], "status": catalogue_status(p, lean), "source_artifact": p.get("source_artifact"), "listed": day["date"]} for p, day in entries}}
     (out / "lean" / "catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, indent=1) + "\n")
+    write_build_dataset(out, entries, lean, licences, base)
     # Keep a small ingestion freshness endpoint for the scheduled deploy check.
     (out / "latest.json").write_text(json.dumps({"date": days[0]["date"] if days else None, "catalogue": f"{base}/lean/catalogue.json"}) + "\n")
-    (out / "llms.txt").write_text(f"# Paperlane\n\nIndependent Lean build checks for arXiv and Hexagon papers. A passing build records compilation at a specific commit.\n\n- [All tracked papers]({base}/lean/catalogue.json)\n- [arXiv checks]({base}/lean/papers.json)\n- [Hexagon checks]({base}/lean/hexagon-papers.json)\n- [Source archive checks]({base}/lean/source-builds.json)\n- [Latest checks RSS]({base}/feed.xml)\n- [Method and submission]({base}/about.html)\n")
+    (out / "llms.txt").write_text(f"# Paperlane\n\nIndependent Lean build checks for arXiv and Hexagon papers. A passing build records compilation at a specific commit.\n\n- [Compact repository builds, v1]({base}/lean/v1/manifest.json)\n- [All tracked papers]({base}/lean/catalogue.json)\n- [arXiv checks]({base}/lean/papers.json)\n- [Hexagon checks]({base}/lean/hexagon-papers.json)\n- [Source archive checks]({base}/lean/source-builds.json)\n- [Latest checks RSS]({base}/feed.xml)\n- [Method and submission]({base}/about.html)\n")
     for name in ("today", "archive"):
         (out / f"{name}.html").write_text(redirect_html("checks.html"))
     (out / "mine.html").write_text(redirect_html("checks.html"))

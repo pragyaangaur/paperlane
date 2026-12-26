@@ -1,4 +1,5 @@
 """Offline tests for the public Hexagon API adapter."""
+import hashlib
 import json
 import tempfile
 import unittest
@@ -81,6 +82,15 @@ class HexagonTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             render.build([sample_day()], tmp, "https://example.org/paperlane", built_dt=NOW, lean=result, hex_data=data)
             out = Path(tmp)
+            manifest = json.loads((out / "lean/v1/manifest.json").read_text())
+            raw = (out / "lean/v1/builds.jsonl").read_bytes()
+            self.assertEqual(manifest["sha256"], hashlib.sha256(raw).hexdigest())
+            self.assertEqual((manifest["rows"], manifest["repositories"]), (2, 1))
+            rows = [json.loads(line) for line in raw.splitlines()]
+            self.assertEqual([r["source"] for r in rows], ["arxiv", "hexagon"])
+            self.assertEqual(rows[0]["record_url"], rows[1]["record_url"])
+            self.assertTrue((out / rows[0]["record_url"].split("/paperlane/")[1]).exists())
+            self.assertIsNone(rows[0]["license"])
             arxiv = json.loads((out / "lean/papers.json").read_text())["papers"]
             hex_data = json.loads((out / "lean/hexagon-papers.json").read_text())["papers"]
             self.assertEqual(arxiv["2610.00001"]["arxiv"], "2610.00001")

@@ -30,6 +30,7 @@ The bounded build queue mixes both source backlogs with changed repositories and
 
 | Endpoint | Contents |
 | --- | --- |
+| [Build dataset v1](https://pragyaangaur.dev/paperlane/lean/v1/manifest.json) | [JSON Lines](https://pragyaangaur.dev/paperlane/lean/v1/builds.jsonl) for both sources with commit, licence, status and receipt. [Import guide](docs/build-dataset.md) |
 | [`check-index.json`](https://pragyaangaur.dev/paperlane/check-index.json) | Paper lookup and requested check status |
 | [`lean/catalogue.json`](https://pragyaangaur.dev/paperlane/lean/catalogue.json) | Namespaced paper catalogue, including pending and unlocated projects |
 | [`lean/papers.json`](https://pragyaangaur.dev/paperlane/lean/papers.json) | Existing arXiv-keyed checked-project API |
