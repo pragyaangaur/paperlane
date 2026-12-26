@@ -202,7 +202,7 @@ def clean(raw, identifier, path):
     digest = raw.get("archive_sha256")
     if (digest is not None and (not isinstance(digest, str) or not SHA256_RE.fullmatch(digest))) or (raw.get("status") != "error" and digest is None):
         return None
-    clean_result = leancheck.clean(raw)
+    clean_result = leancheck.clean(raw, source_archive=True)
     if clean_result is None:
         return None
     for field in ("repo", "commit", "requested_commit"):

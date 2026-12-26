@@ -173,6 +173,13 @@ class LeanCheckTest(unittest.TestCase):
         failed = dict(build_result("error"), custom_build={"scope": "partial", "outcome": "incomplete"})
         self.assertEqual(len(leancheck.plan([day], {"x/y": failed})), 1)
 
+    def test_compilation_needs_a_repository_revision(self):
+        for status in ("builds", "sorry"):
+            for commit in (None, "bad", "a" * 39):
+                result = leancheck.clean(dict(build_result(status), commit=commit))
+                self.assertEqual(result["status"], "error")
+                self.assertIn("Git commit", result["detail"])
+
     def test_clean_rejects_bad_results(self):
         self.assertIsNone(leancheck.clean({"repo": "x/y", "status": "proved"}))
         self.assertIsNone(leancheck.clean({"repo": "../etc", "status": "builds"}))

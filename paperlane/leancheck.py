@@ -1176,6 +1176,9 @@ def run(repo, path, out, build_minutes=60, url=None, revision=None):
         if sh(["git", "checkout", "--detach", revision], cwd=src, timeout=60, log=log) != 0:
             return finish("error", "the pinned revision could not be checked out")
     result["commit"] = subprocess.run(["git", "rev-parse", "HEAD"], cwd=src, capture_output=True, text=True).stdout.strip()
+    if not COMMIT_RE.fullmatch(result["commit"]):
+        result["commit"] = None
+        return finish("error", "Could not identify the checked-out Git commit")
     if revision and result["commit"] != revision:
         result["commit"] = None
         return finish("error", "the pinned revision did not match the checked-out commit")
@@ -1260,7 +1263,7 @@ def build_project(src, path, result, log, build_minutes, finish):
     return finish("sorry" if result["sorries"] or result["depends_on_sorry"] else "builds")
 
 
-def clean(r):
+def clean(r, *, source_archive=False):
     """Keep only well-formed fields from a result written by an untrusted build job."""
     if not isinstance(r, dict) or not REPO_RE.match(str(r.get("repo", ""))) or r.get("status") not in STATUSES:
         return None
@@ -1286,6 +1289,9 @@ def clean(r):
     if requirement:
         status = "error"
         detail = requirement["description"]
+    if not source_archive and status in ("builds", "sorry") and not COMMIT_RE.fullmatch(commit):
+        status = "error"
+        detail = "Compilation was reported but the checked-out Git commit could not be identified"
     if status in ("builds", "sorry") and r.get("axiom_note") == "no compiled modules were found":
         status = "error"
         detail = "The build finished but no compiled proof modules were available for inspection"
