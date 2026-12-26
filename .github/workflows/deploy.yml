@@ -12,7 +12,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["paperlane/**", "data/**", ".github/workflows/deploy.yml"]
+    paths: ["scripts/legacy_bundle.py", "paperlane/**", "data/**", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 permissions:
@@ -74,6 +74,9 @@ jobs:
           export PAPERLANE_DATA_REVISION
           python -m paperlane build --out _site --base-url "${{ steps.pages.outputs.base_url }}"
           git rev-parse HEAD > _site/commit.txt
+          # The domain site serves /Paperlane/ outside this Pages project's routing.
+          python scripts/legacy_bundle.py _site "$RUNNER_TEMP/legacy.zip"
+          mv "$RUNNER_TEMP/legacy.zip" "_site/legacy-$(git rev-parse HEAD).zip"
 
       - uses: actions/upload-pages-artifact@v5
         if: steps.gate.outputs.deploy == 'true'
