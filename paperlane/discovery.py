@@ -216,7 +216,8 @@ def readme_body(text):
                 skip_level = level if title in {
                     "references", "bibliography", "works cited", "prior work", "related work",
                     "related works", "upstream code and related work", "concurrent and related work",
-                    "further reading", "references and related work",
+                    "further reading", "references and related work", "prior work and antecedents",
+                    "prior work and background", "prior work and credits",
                 } else None
         if skip_level is None:
             kept.append(line)

@@ -229,6 +229,8 @@ https://github.com/author/appendix-code
                "arXiv:2404.18794\n### Nested\nhexagon:2612.00001\n"
                "## Reproduce\nhexagon:2612.00002\n## 4. References\n"
                "### Works cited\narXiv:2412.00937\n")
+        for title in ("Prior work and antecedents", "Prior work and background", "3. Prior work and credits"):
+            self.assertEqual(discovery.readme_body(f"# Proof\n## {title}\narXiv:2601.12345\n## Build"), "# Proof\n## Build")
         body = discovery.readme_body(doc)
         self.assertEqual(discovery.referenced_papers(body, "arxiv"), ["2501.00001"])
         self.assertEqual(discovery.referenced_papers(body, "hexagon"), ["2612.00002"])
