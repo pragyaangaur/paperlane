@@ -294,7 +294,7 @@ def reverse_github_scan(store, canonical, cache, token, when, get=github_json, r
             else:
                 papers = []
             for p in papers:
-                checks = [{**check, "discovery": "GitHub README references paper"} for check, content in links.get(p["id"], []) if matches_paper(p, content)]
+                checks = [{**check, "discovery": "GitHub README references paper"} for check, content in links.get(p["id"], []) if not signals.unrelated(p, check["repo"]) and matches_paper(p, content)]
                 if not checks:
                     continue
                 sig = signals.compute(p, {}, check_github=False)
@@ -342,7 +342,7 @@ def add_candidate(store, p, listed=None, requested=False):
 def discover_one(entry, cache, canonical, token=None, text=read_manuscript, search=github_matches, search_unmentioned=False):
     p = entry["paper"]
     sig = p.get("signals") or {}
-    checks = {g["repo"].lower(): g for g in sig.get("github", [])}
+    checks = {g["repo"].lower(): g for g in sig.get("github", []) if not signals.unrelated(p, g["repo"])}
     links = {repo: ("paper metadata", link) for repo, link in signals.preferred_repo_links(sig.get("code_links", [])).items()}
     checked_detail = hexagon.timestamp(entry.get("detail_checked_at"))
     if p.get("source") == "hexagon" and (not checked_detail or leancheck.now() - checked_detail >= REVISIT):
@@ -361,7 +361,7 @@ def discover_one(entry, cache, canonical, token=None, text=read_manuscript, sear
             print(f"  Hexagon detail lookup failed for {key(p)}: {exc}")
     def observe(repos):
         for repo, (origin, link) in repos.items():
-            if repo.lower() in signals.SHARED_LEAN_REPOS:
+            if signals.unrelated(p, repo) or repo.lower() in signals.SHARED_LEAN_REPOS:
                 continue
             actual = canonical.setdefault(repo.lower(), repo)
             old = checks.get(actual.lower())
@@ -605,7 +605,7 @@ def link_crosslisted(store):
         sig = p.get("signals", {})
         checks = {g["repo"].lower(): g for g in sig.get("github", [])}
         for g in (ref.get("signals") or {}).get("github", []):
-            if g.get("lean") and g["repo"].lower() not in checks:
+            if g.get("lean") and not signals.unrelated(ref, g["repo"]) and g["repo"].lower() not in checks:
                 checks[g["repo"].lower()] = {**g, "discovery": "linked arXiv paper", "related_paper": ref["links"]["abs"]}
         sig.update(github=list(checks.values()), lean_repo=any(g.get("lean") for g in checks.values()))
         p["signals"] = sig

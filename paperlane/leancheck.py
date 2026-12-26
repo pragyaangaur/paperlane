@@ -788,6 +788,8 @@ def canonicalize(days, results):
             sig = p.get("signals") or {}
             checks = {}
             for g in sig.get("github", []):
+                if signals.unrelated(p, g["repo"], ident[0]):
+                    continue
                 if g["repo"].lower() in excluded.get(ident, set()) and g.get("discovery") == "paper source or PDF":
                     continue
                 repo = canonical.setdefault(g["repo"].lower(), g["repo"])
@@ -1450,6 +1452,8 @@ def build_of(p):
 
 
 def label(b, short=False):
+    if b.get("custom_build_requirement"):
+        return "setup required" if short else "custom setup required"
     custom = b.get("custom_build") or {}
     if custom.get("scope") == "partial" and custom.get("outcome") == "passed":
         return "partial check passed"

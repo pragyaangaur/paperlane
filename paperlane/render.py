@@ -793,6 +793,8 @@ def simple_status(status):
 
 
 def result_status(result):
+    if result.get("custom_build_requirement"):
+        return "Custom setup required"
     custom = result.get("custom_build") or {}
     if custom.get("scope") == "partial" and custom.get("outcome") == "passed":
         return "Partial check passed"

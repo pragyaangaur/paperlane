@@ -13,6 +13,20 @@ from tests.test_paperlane import sample_day
 
 
 class DiscoveryTest(unittest.TestCase):
+    def test_reviewed_citations_stay_unlinked(self):
+        repo = "AlejandroZarco/kissing-number-5"
+        for pid in ("2412.00937", "2404.18794"):
+            p = {"id": pid, "version": 4, "signals": {"github": [{"repo": repo, "lean": True}]}}
+            leancheck.canonicalize([{"papers": [p]}], {})
+            self.assertFalse(p["signals"]["lean_repo"])
+            discovery.discover_one({"paper": p}, {}, {}, text=lambda p: "",
+                                   search=lambda p, token: [repo], search_unmentioned=True)
+            self.assertEqual(p["signals"]["github"], [])
+            self.assertFalse(signals.unrelated({**p, "source": "hexagon"}, repo))
+            self.assertFalse(signals.unrelated(p, "other/project"))
+        self.assertFalse(signals.unrelated({"id": "2601.12345"}, repo))
+
+
     def test_compact_ingestion_preserves_announcement_ids(self):
         day = sample_day()
         compact = signals.compact_announcement(day)

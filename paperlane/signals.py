@@ -17,6 +17,18 @@ from . import USER_AGENT
 
 CODE_HOSTS = {"github.com", "gitlab.com", "codeberg.org", "bitbucket.org", "git.sr.ht", "huggingface.co"}
 LEAN_FILES = {"lean-toolchain", "lakefile.lean", "lakefile.toml"}
+# Reviewed corrections across versions. A README citation alone can be related work.
+# https://github.com/pragyaangaur/paperlane/issues/1
+UNRELATED_REPOS = {
+    ("arxiv", "2412.00937"): {"alejandrozarco/kissing-number-5"},
+    ("arxiv", "2404.18794"): {"alejandrozarco/kissing-number-5"},
+}
+
+
+def unrelated(paper, repo, source="arxiv"):
+    return repo.lower() in UNRELATED_REPOS.get((paper.get("source", source), paper["id"]), ())
+
+
 # Common libraries and tools, frequently cited as dependencies in manuscripts.
 SHARED_LEAN_REPOS = {"leanprover/lean", "leanprover/lean4", "leanprover/elan", "leanprover/cslib",
                      "leanprover-community/mathlib", "leanprover-community/mathlib4",

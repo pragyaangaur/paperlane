@@ -372,6 +372,16 @@ class LeanCheckTest(unittest.TestCase):
             self.assertIn("file: lean/Proof.lean",errors[0])
             self.assertNotIn(str(root),errors[0])
 
+    def test_documented_setup_is_revision_specific(self):
+        repo = "alejandrozarco/kissing-number-5"
+        commit = "022f0441db273266fd15e4ec5d6ee3464c8e3a23"
+        note = leancheck.custom_build_requirement(repo, commit, "lean")
+        self.assertIn("regen44.sh", note["description"])
+        self.assertIsNone(leancheck.custom_build_requirement(repo, "b" * 40, "lean"))
+        result = {"status": "error", "custom_build_requirement": note}
+        self.assertEqual(render.result_status(result), "Custom setup required")
+        self.assertEqual(badge.value(result), "setup required")
+
     def test_custom_partial_recipe_replays_outputs_and_cannot_get_full_badge(self):
         repo, commit = "weishuyue/Goldbach-H1-Lean", "fdeb6ca657cee04b7afbb1312c1e853122c91630"
         recipe = leancheck.custom_build_recipe(repo, commit, "lean")
@@ -406,7 +416,7 @@ class LeanCheckTest(unittest.TestCase):
         result = leancheck.clean(dict(build_result("fails"), repo="ElVec1o/rifford-n5-lean", path="lean", commit="481a2df6792b51b4612e9f3433f51a36608ca37f"))
         self.assertEqual(result["status"], "error")
         self.assertIn("multi-stage rebuild", result["detail"])
-        self.assertEqual(badge.value(result), "not checked")
+        self.assertEqual(badge.value(result), "setup required")
 
     def test_head_check_rotation(self):
         when = leancheck.datetime(2026, 12, 24, tzinfo=leancheck.timezone.utc)
