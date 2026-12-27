@@ -1,0 +1,1299 @@
+{
+ "LamKappa/research-results": {
+  "repo": "LamKappa/research-results",
+  "path": "results/online-flow-time/paper/formal",
+  "commit": "bffa1109c9a3c853158a0db83f3f95b929586c7c",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 183,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [
+   "results/steiner-forests/approximation/verification/axioms.json",
+   "results/steiner-forests/linear-exchanges/verification/axioms.json"
+  ],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source": "pinned revision",
+  "requested_commit": "bffa1109c9a3c853158a0db83f3f95b929586c7c",
+  "theorems": 1590,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 1043,
+   "definitions": 397,
+   "types": 60,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 1043,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "OFT.Account.cap",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {I : OFT.Instance \u03b9} {B : OFT.Run \u03b9} {\u03b2 : \u2115} {\u039b : \u211d} {lo : \u2124} {s : OFT.State \u03b9}\n  {w : OFT.Pile \u03b9} {h l : \u03b9 \u2192 \u2124}, OFT.Account I B \u03b2 \u039b lo s w h l \u2192 \u2200 (i : \u03b9), s.x i \u2264 \u039b * OFT.dy (l i + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OFT.Account I B \u03b2 \u039b lo s w h l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Account.cuts",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {I : OFT.Instance \u03b9} {s : OFT.State \u03b9} {w : OFT.Pile \u03b9} {B : OFT.Run \u03b9} {h l : \u03b9 \u2192 \u2124}\n  {lo : \u2124} {\u03b2 : \u2115} {\u039b : \u211d},\n  I.OK s \u2192\n    OFT.Feasible I.r I.p B \u2192\n      OFT.Account I B \u03b2 \u039b lo s w h l \u2192\n        w.Q \u2286 (I.stack s).Q \u2192\n          w.c = (I.stack s).c \u2192 (\u2200 i \u2208 w.Q, lo < h i) \u2192 OFT.Cuts (w.Q \\ B.jobs I.r s.t) (B.jobs I.r s.t) h l \u039b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "I.OK s",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "OFT.Feasible I.r I.p B",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "OFT.Account I B \u03b2 \u039b lo s w h l",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "w.Q \u2286 (I.stack s).Q",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "w.c = (I.stack s).c",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "\u2200 i \u2208 w.Q, lo < h i",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i \u2208 w.Q \\ B.jobs I.r s.t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Account.later",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {I : OFT.Instance \u03b9} {B : OFT.Run \u03b9} {\u03b2 : \u2115} {\u039b : \u211d} {lo : \u2124} {s : OFT.State \u03b9}\n  {w : OFT.Pile \u03b9} {h l : \u03b9 \u2192 \u2124}, OFT.Account I B \u03b2 \u039b lo s w h l \u2192 \u2200 (i : \u03b9), s.t < I.r i \u2192 l i = lo",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OFT.Account I B \u03b2 \u039b lo s w h l",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "s.t < I.r i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Account.regular",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {I : OFT.Instance \u03b9} {B : OFT.Run \u03b9} {\u03b2 : \u2115} {\u039b : \u211d} {lo : \u2124} {s : OFT.State \u03b9}\n  {w : OFT.Pile \u03b9} {h l : \u03b9 \u2192 \u2124}, OFT.Account I B \u03b2 \u039b lo s w h l \u2192 w.Regular \u03b2 h",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OFT.Account I B \u03b2 \u039b lo s w h l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Account.safe",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {I : OFT.Instance \u03b9} {B : OFT.Run \u03b9} {\u03b2 : \u2115} {\u039b : \u211d} {lo : \u2124} {s : OFT.State \u03b9}\n  {w : OFT.Pile \u03b9} {h l : \u03b9 \u2192 \u2124}, OFT.Account I B \u03b2 \u039b lo s w h l \u2192 \u2200 (k : \u2124), lo < k \u2192 OFT.Safe B s w h l \u039b k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OFT.Account I B \u03b2 \u039b lo s w h l",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "lo < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Admissible.legal",
+     "statement": "\u2200 {K : OFT.Problem} {P : OFT.Policy},\n  OFT.Admissible K P \u2192\n    \u2200 {\u03b9 : Type} [inst : Fintype \u03b9] (I : OFT.Input \u03b9), K.accepts I \u2192 OFT.Attempt K.slot I.r I.p (P.run I)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OFT.Admissible K P",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "K.accepts I",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Admissible.online",
+     "statement": "\u2200 {K : OFT.Problem} {P : OFT.Policy},\n  OFT.Admissible K P \u2192\n    \u2200 {\u03b9 \u03ba : Type} [inst : Fintype \u03b9] [inst_1 : Fintype \u03ba] (I : OFT.Input \u03b9) (J : OFT.Input \u03ba),\n      K.accepts I \u2192\n        K.accepts J \u2192\n          \u2200 (t : \u211d), OFT.Aligned K.info I J (P.run I) (P.run J) t \u2192 OFT.MatchY I.name J.name (P.run I) (P.run J) t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OFT.Admissible K P",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "K.accepts I",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "K.accepts J",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OFT.Aligned K.info I J (P.run I) (P.run J) t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "I.name i = J.name j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Aligned.back",
+     "statement": "\u2200 {\u03b9 \u03ba : Type} {kind : OFT.Info} {I : OFT.Input \u03b9} {J : OFT.Input \u03ba} {A : OFT.Run \u03b9} {B : OFT.Run \u03ba} {t : \u211d},\n  OFT.Aligned kind I J A B t \u2192 \u2200 (j : \u03ba), OFT.Shown kind J t j \u2192 \u2203 i, OFT.MatchJob kind I J A B t i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OFT.Aligned kind I J A B t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OFT.Shown kind J t j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Aligned.forth",
+     "statement": "\u2200 {\u03b9 \u03ba : Type} {kind : OFT.Info} {I : OFT.Input \u03b9} {J : OFT.Input \u03ba} {A : OFT.Run \u03b9} {B : OFT.Run \u03ba} {t : \u211d},\n  OFT.Aligned kind I J A B t \u2192 \u2200 (i : \u03b9), OFT.Shown kind I t i \u2192 \u2203 j, OFT.MatchJob kind I J A B t i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OFT.Aligned kind I J A B t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OFT.Shown kind I t i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Aligned.identify",
+     "statement": "\u2200 {\u03b9 \u03ba : Type} {I : OFT.Input \u03b9} {J : OFT.Input \u03ba} {A : OFT.Run \u03b9} {B : OFT.Run \u03ba} {t : \u211d} {kind : OFT.Info} {i : \u03b9}\n  {j : \u03ba}, OFT.Aligned kind I J A B t \u2192 I.r i < t \u2192 I.name i = J.name j \u2192 OFT.MatchJob kind I J A B t i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OFT.Aligned kind I J A B t",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "I.r i < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "I.name i = J.name j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Aligned.jobs",
+     "statement": "\u2200 {\u03b9 \u03ba : Type} {I : OFT.Input \u03b9} {J : OFT.Input \u03ba} {A : OFT.Run \u03b9} {B : OFT.Run \u03ba} {t v : \u211d} {kind : OFT.Info}\n  [inst : Fintype \u03b9] [inst_1 : Fintype \u03ba],\n  OFT.Aligned kind I J A B t \u2192\n    A.ends \u2192 B.ends \u2192 v < t \u2192 Finset.map I.name (A.jobs I.r v) = Finset.map J.name (B.jobs J.r v)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OFT.Aligned kind I J A B t",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "A.ends",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "B.ends",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "v < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Aligned.list_boards",
+     "statement": "\u2200 {\u03b9 : Type} {I : OFT.Input \u03b9} {A : OFT.Run \u03b9} {early slot : Bool} [inst : Fintype \u03b9] {\u03ba : Type} [inst_1 : Fintype \u03ba]\n  {J : OFT.Input \u03ba} {B : OFT.Run \u03ba} {t : \u211d},\n  OFT.Aligned (OFT.Info.lists early) I J A B t \u2192\n    OFT.Feasible I.r I.p A \u2192\n      OFT.Feasible J.r J.p B \u2192\n        I.Listed slot \u2192 J.Listed slot \u2192 OFT.MatchBoards I.toInstance J.toInstance I.name J.name A B t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OFT.Aligned (OFT.Info.lists early) I J A B t",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "OFT.Feasible I.r I.p A",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "OFT.Feasible J.r J.p B",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "I.Listed slot",
+       "type_truncated": false
+      },
+      {
+       "name": "hj",
+       "type": "J.Listed slot",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "v < t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OFT.MatchY I.name J.name A B v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Aligned.operation_boards",
+     "statement": "\u2200 {\u03b9 \u03ba : Type} {I : OFT.Input \u03b9} {J : OFT.Input \u03ba} {A : OFT.Run \u03b9} {B : OFT.Run \u03ba} {t : \u211d} [inst : Fintype \u03b9]\n  [inst_1 : Fintype \u03ba] {est : Bool},\n  OFT.Aligned (OFT.Info.operations est) I J A B t \u2192\n    OFT.Feasible I.r I.p A \u2192 OFT.Feasible J.r J.p B \u2192 OFT.MatchBoards I.toInstance J.toInstance I.name J.name A B t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OFT.Aligned (OFT.Info.operations est) I J A B t",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "OFT.Feasible I.r I.p A",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "OFT.Feasible J.r J.p B",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "v < t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OFT.MatchY I.name J.name A B v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Allowance.inter",
+     "statement": "\u2200 {g : OFT.Gaps} {a b : \u211d}, OFT.Allowance g a \u2192 OFT.Allowance g b \u2192 OFT.Allowance g (min a b)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "OFT.Allowance g a",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "OFT.Allowance g b",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "u <+: g",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "u \u2260 []",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Apart.cap",
+     "statement": "\u2200 {\u03b9 : Type} {p s : \u03b9 \u2192 \u211d},\n  (\u2200 (i : \u03b9), 0 < p i) \u2192\n    OFT.Apart p s \u2192\n      \u2200 (S : Finset \u03b9) (a b : \u211d), a \u2264 b \u2192 \u2211 i \u2208 S, (OFT.piece (s i) (p i) b - OFT.piece (s i) (p i) a) \u2264 b - a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : \u03b9), 0 < p i",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "OFT.Apart p s",
+       "type_truncated": false
+      },
+      {
+       "name": "hab",
+       "type": "a \u2264 b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Apart.feasible",
+     "statement": "\u2200 {\u03b9 : Type} {r p s : \u03b9 \u2192 \u211d} [inst : Fintype \u03b9],\n  OFT.Apart p s \u2192\n    (\u2200 (i : \u03b9), 0 \u2264 r i) \u2192 (\u2200 (i : \u03b9), 0 < p i) \u2192 (\u2200 (i : \u03b9), r i \u2264 s i) \u2192 OFT.Feasible r p (OFT.packed p s)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OFT.Apart p s",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "\u2200 (i : \u03b9), 0 \u2264 r i",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (i : \u03b9), 0 < p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "\u2200 (i : \u03b9), r i \u2264 s i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Area.add",
+     "statement": "\u2200 {f g : \u211d \u2192 \u211d} {s t a b : \u211d}, OFT.Area f s t a \u2192 OFT.Area g s t b \u2192 OFT.Area (fun v => f v + g v) s t (a + b)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OFT.Area f s t a",
+       "type_truncated": false
+      },
+      {
+       "name": "h'",
+       "type": "OFT.Area g s t b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Area.congr",
+     "statement": "\u2200 {f g : \u211d \u2192 \u211d} {s t a : \u211d}, OFT.Area f s t a \u2192 Set.EqOn f g (Set.Ico s t) \u2192 OFT.Area g s t a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OFT.Area f s t a",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "Set.EqOn f g (Set.Ico s t)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Area.constant",
+     "statement": "\u2200 {s t : \u211d}, s \u2264 t \u2192 \u2200 (a : \u211d), OFT.Area (fun x => a) s t ((t - s) * a)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "s \u2264 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Area.decline",
+     "statement": "\u2200 {s t : \u211d},\n  s \u2264 t \u2192 \u2200 (p x : \u211d), OFT.Area (fun v => p - (x + (v - s))) s t (((p - x) ^ 2 - (p - (x + (t - s))) ^ 2) / 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "s \u2264 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Area.global",
+     "statement": "\u2200 {f : \u211d \u2192 \u211d} {s t a : \u211d},\n  OFT.Area f s t a \u2192 (\u2200 v \u2209 Set.Ico s t, f v = 0) \u2192 MeasureTheory.Integrable f MeasureTheory.volume \u2227 \u222b (v : \u211d), f v = a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OFT.Area f s t a",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2200 v \u2209 Set.Ico s t, f v = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Area.join",
+     "statement": "\u2200 {f : \u211d \u2192 \u211d} {s t w a b : \u211d}, OFT.Area f s t a \u2192 OFT.Area f t w b \u2192 s \u2264 t \u2192 t \u2264 w \u2192 OFT.Area f s w (a + b)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OFT.Area f s t a",
+       "type_truncated": false
+      },
+      {
+       "name": "h'",
+       "type": "OFT.Area f t w b",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "s \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "t \u2264 w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Area.mirror",
+     "statement": "\u2200 (c : \u211d), MeasureTheory.MeasurePreserving (fun x => c - x) MeasureTheory.volume MeasureTheory.volume",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Area.refl",
+     "statement": "\u2200 (f : \u211d \u2192 \u211d) (s : \u211d), OFT.Area f s s 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Area.sub",
+     "statement": "\u2200 {f g : \u211d \u2192 \u211d} {s t a b : \u211d}, OFT.Area f s t a \u2192 OFT.Area g s t b \u2192 OFT.Area (fun v => f v - g v) s t (a - b)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OFT.Area f s t a",
+       "type_truncated": false
+      },
+      {
+       "name": "h'",
+       "type": "OFT.Area g s t b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Area.time",
+     "statement": "\u2200 {s t : \u211d}, s \u2264 t \u2192 OFT.Area (fun v => v) s t ((t ^ 2 - s ^ 2) / 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "s \u2264 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Attempt.hit",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {slot : Bool} {r p : \u03b9 \u2192 \u211d} {A : OFT.Run \u03b9},\n  OFT.Attempt slot r p A \u2192 \u2200 (i : \u03b9), (A.C i = 0 \u2227 \u2200 (t : \u211d), A.y i t < p i) \u2228 \u2200 (t : \u211d), A.y i t = p i \u2194 A.C i \u2264 t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OFT.Attempt slot r p A",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Attempt.positive_hit",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {A : OFT.Run \u03b9} {r p : \u03b9 \u2192 \u211d} {slot : Bool},\n  OFT.Attempt slot r p A \u2192\n    (\u2200 (i : \u03b9), 0 \u2264 r i) \u2192 (\u2200 (i : \u03b9), 0 < p i) \u2192 \u2200 (i : \u03b9) (t : \u211d), A.y i t = p i \u2194 0 < A.C i \u2227 A.C i \u2264 t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a",
+       "type": "OFT.Attempt slot r p A",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "\u2200 (i : \u03b9), 0 \u2264 r i",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (i : \u03b9), 0 < p i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Attempt.service",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {slot : Bool} {r p : \u03b9 \u2192 \u211d} {A : OFT.Run \u03b9},\n  OFT.Attempt slot r p A \u2192 OFT.PartialService r p A.y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OFT.Attempt slot r p A",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Attempt.slots",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {slot : Bool} {r p : \u03b9 \u2192 \u211d} {A : OFT.Run \u03b9},\n  OFT.Attempt slot r p A \u2192 slot = true \u2192 A.Slots",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OFT.Attempt slot r p A",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "slot = true",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Attempt.success",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {r p : \u03b9 \u2192 \u211d} {A : OFT.Run \u03b9} {slot : Bool},\n  OFT.Attempt slot r p A \u2192 (\u2200 (i : \u03b9), 0 \u2264 r i) \u2192 (\u2200 (i : \u03b9), 0 < p i) \u2192 A.eFlow r < \u22a4 \u2192 OFT.Legal slot r p A",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OFT.Attempt slot r p A",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "\u2200 (i : \u03b9), 0 \u2264 r i",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (i : \u03b9), 0 < p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "A.eFlow r < \u22a4",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Batch.amount",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : LinearOrder \u03b9] (b : OFT.Batch \u03b9) (t : \u211d),\n  \u2211 i, b.run.y i t = OFT.piece 0 (b.Z + b.W) t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Batch.delayed",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : LinearOrder \u03b9] (b : OFT.Batch \u03b9) {a : \u211d},\n  0 < a \u2192\n    (\u2200 (i : \u03b9), a \u2264 b.p i) \u2192\n      \u2200 (T : \u211d), \u2211 i, OFT.bit (T < b.run.C i) \u2264 \u2211 i, OFT.bit (0 < b.v i) + 1 + max (b.Z - T) 0 / a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "\u2200 (i : \u03b9), a \u2264 b.p i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Batch.end_le",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : LinearOrder \u03b9] (b : OFT.Batch \u03b9) (i : \u03b9), b.run.C i \u2264 \u2211 j, b.p j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Batch.feasible",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : LinearOrder \u03b9] (b : OFT.Batch \u03b9), OFT.Feasible (fun x => 0) b.p b.run",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Batch.natural",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : LinearOrder \u03b9] (b : OFT.Batch \u03b9),\n  (\u2200 (i : \u03b9), OFT.NatTime (b.p i)) \u2192 \u2200 (i : \u03b9) {t : \u211d}, OFT.NatTime t \u2192 OFT.NatTime (b.run.y i t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : \u03b9), OFT.NatTime (b.p i)",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "OFT.NatTime t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Batch.pp",
+     "statement": "\u2200 {\u03b9 : Type} (b : OFT.Batch \u03b9) (i : \u03b9), 0 < b.p i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Batch.split",
+     "statement": "\u2200 {\u03b9 : Type} (self : OFT.Batch \u03b9) (i : \u03b9), 0 < self.u i \u2227 self.v i = 0 \u2228 self.u i = 0 \u2227 0 < self.v i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Batch.un",
+     "statement": "\u2200 {\u03b9 : Type} (b : OFT.Batch \u03b9) (i : \u03b9), 0 \u2264 b.u i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Batch.vn",
+     "statement": "\u2200 {\u03b9 : Type} (b : OFT.Batch \u03b9) (i : \u03b9), 0 \u2264 b.v i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Batch.wn",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] (b : OFT.Batch \u03b9), 0 \u2264 b.W",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Batch.zn",
+     "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] (b : OFT.Batch \u03b9), 0 \u2264 b.Z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.BlindUntil.symm",
+     "statement": "\u2200 {\u03b9 : Type} {A B : OFT.Run \u03b9} {T : \u211d}, OFT.BlindUntil A B T \u2192 OFT.BlindUntil B A T",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OFT.BlindUntil A B T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2264 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OFT.SameFeedback B A t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Board.active",
+     "statement": "\u2200 {\u03b9 : Type} (b : OFT.Board \u03b9), b.pile.active = b.live",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Board.apart",
+     "statement": "\u2200 {\u03b9 : Type} (b : OFT.Board \u03b9), Disjoint b.pile.P b.pile.Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x\u271d \u2286 b.pile.P",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x\u271d \u2286 b.pile.Q",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 x\u271d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Board.mapC",
+     "statement": "\u2200 {\u03b9 : Type} {b : OFT.Board \u03b9} {i : \u03b9} (f : \u03b9 \u21aa \u2115), i \u2208 b.live \u2192 (b.named f).pile.c (f i) = b.pile.c i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hi",
+       "type": "i \u2208 b.live",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Board.mapP",
+     "statement": "\u2200 {\u03b9 : Type} (b : OFT.Board \u03b9) (f : \u03b9 \u21aa \u2115), (b.named f).pile.P = Finset.map f b.pile.P",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Board.mapQ",
+     "statement": "\u2200 {\u03b9 : Type} (b : OFT.Board \u03b9) (f : \u03b9 \u21aa \u2115), (b.named f).pile.Q = Finset.map f b.pile.Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Board.mem_P",
+     "statement": "\u2200 {\u03b9 : Type} {b : OFT.Board \u03b9} {i : \u03b9}, i \u2208 b.pile.P \u2194 i \u2208 b.live \u2227 (b.op i).Started (b.x i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OFT.Board.mem_Q",
+     "statement": "\u2200 {\u03b9 : Type} {b : OFT.Board \u03b9} {i : \u03b9}, i \u2208 b.pile.Q \u2194 i \u2208 b.live \u2227 \u00ac(b.op i).Started (b.x i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 117,
+  "lean_lines": 11813,
+  "build_seconds": 87,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T20:54:35Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52168191288"
+ }
+}
