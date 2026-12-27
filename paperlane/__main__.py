@@ -137,7 +137,12 @@ def cmd_lean_plan(args):
         for repo in sorted(force):
             if repo not in results and repo not in candidates:
                 sys.exit(f"The forced repository {repo} is not listed in Paperlane")
-            job = {"repo": repo, "path": results.get(repo, {}).get("path") or candidates.get(repo, {}).get("path", "")}
+            prior = results.get(repo, {})
+            path = prior.get("path") or candidates.get(repo, {}).get("path", "")
+            # A rediscovered project may have moved to the repository root.
+            if repo in candidates and prior.get("status") == "error" and prior.get("detail", "").startswith("no lean-toolchain"):
+                path = candidates[repo]["path"]
+            job = {"repo": repo, "path": path}
             revision = args.revision or (candidates.get(repo, {}).get("revision") if repo not in results else None)
             if revision:
                 job["revision"] = revision
