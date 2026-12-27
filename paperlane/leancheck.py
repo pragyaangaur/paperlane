@@ -825,7 +825,21 @@ def linked_project(check):
     detail = {**signals.github_link_details(check.get("discovery_url") or ""), **check}
     if detail.get("revision_unresolved") and not detail.get("linked_revision"):
         return None
-    return project_dir(detail.get("lean_paths") or [], detail.get("project_hint"))
+    paths = detail.get("lean_paths") or []
+    hint = detail.get("project_hint")
+    root = project_dir(paths, hint)
+    if root and not (hint and (hint == root or hint.startswith(root + "/"))):
+        # A repository can host many unrelated papers. Don't assign the
+        # alphabetically first sibling to a paper with no identifying link.
+        prefix = hint + "/" if hint else ""
+        for path in paths:
+            sibling, _, file = path.rpartition("/")
+            if (file == "lean-toolchain" and sibling.startswith(prefix)
+                    and sibling != root and not sibling.startswith(root + "/")
+                    and not example_directory(sibling)
+                    and any(sibling + "/" + f in paths for f in ("lakefile.toml", "lakefile.lean"))):
+                return None
+    return root
 
 
 def linked_result(check, results):
@@ -924,7 +938,9 @@ def plan(days, results, when=None, force=(), limit=MAX_PER_RUN):
                 custom = (old or {}).get("custom_build") or {}
                 scoped = (old or {}).get("custom_build_requirement") or (
                     custom.get("scope") == "partial" and custom.get("outcome") == "passed")
-                retry = old and old["status"] == "error" and not scoped and old.get("tries", 1) < MAX_TRIES
+                empty = (old and old.get("commit") and old.get("path", "") == path
+                         and (old.get("detail") or "").startswith(("no Lean source files", "lake build did not compile any project Lean modules")))
+                retry = old and old["status"] == "error" and not (scoped or empty) and old.get("tries", 1) < MAX_TRIES
                 due = old is None or repo in force or moved_from_example or retry
                 if old and old["status"] == "error" and not due and not old.get("commit"):
                     due = when - datetime.fromisoformat(old["checked_at"].replace("Z", "+00:00")) >= timedelta(days=30)
@@ -932,7 +948,8 @@ def plan(days, results, when=None, force=(), limit=MAX_PER_RUN):
                     due = (day["date"] > old["checked_at"][:10] and when - datetime.fromisoformat(old["checked_at"].replace("Z", "+00:00")) > RECHECK_AFTER)
                 if due:
                     job = {"repo": repo, "path": path}
-                    revision = g.get("linked_revision")
+                    revision = g.get("linked_revision") or signals.github_link_details(
+                        g.get("discovery_url") or "").get("linked_revision")
                     # A missing artifact or a failed checkout must never turn a
                     # pinned paper check into a build of the default branch.
                     if old and retry and old.get("requested_commit") and not revision:

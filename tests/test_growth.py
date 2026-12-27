@@ -183,3 +183,20 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(leancheck.failure_reason("error: Solution.lean:1:0: cannot import module"), ("lean", 1))
         self.assertEqual(leancheck.failure_reason("error: mathlib: package directory not found: xyz"), ("dependencies", 0))
         self.assertEqual(leancheck.failure_reason("error: no such file or directory (error code: 2) file: A.lean"), ("setup", 0))
+
+    def test_do_not_guess_sibling_projects_or_lose_literal_pin(self):
+        paths = [f"{name}/{file}" for name in ("foo", "bar") for file in ("lean-toolchain", "lakefile.toml")]
+        link = dict(repo="a/b", lean=True, lean_paths=paths)
+        self.assertIsNone(leancheck.linked_project(link))
+        self.assertEqual(leancheck.linked_project(dict(link, project_hint="bar")), "bar")
+        self.assertEqual(leancheck.linked_project(dict(link, lean_paths=paths+["lean-toolchain","lakefile.toml"])), "")
+        link["discovery_url"] = "https://github.com/a/b/tree/" + "c"*40 + "/bar"
+        jobs = leancheck.plan([{"papers":[{"signals":{"github":[link]}}]}], {})
+        self.assertEqual(jobs, [dict(repo="a/b", path="bar", revision="c"*40)])
+
+    def test_skip_repeating_empty_build_until_something_changes(self):
+        days = [dict(papers=[dict(signals={"github":[dict(repo="x/y", lean=True)]})])]
+        results = {"x/y":dict(status="error", commit="a"*40, path="", tries=1,
+                              detail="no Lean source files in the selected Lake project")}
+        self.assertFalse(leancheck.plan(days, results))
+        self.assertEqual(len(leancheck.plan(days, results, force={"x/y"})), 1)
