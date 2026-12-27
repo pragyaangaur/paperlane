@@ -780358,6 +780358,1371 @@
    }
   }
  ],
+ "mathdiscoveries/k-player-war-smallest-cycle-and-period": [
+  {
+   "checked_at": "2026-12-27T21:29:21Z",
+   "commit": "6adb3bd23802675d6d3265fde064ab71a9ee007a",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 816,
+   "declarations": {
+    "theorems": 291,
+    "definitions": 49,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 7,
+   "lean_files": 16,
+   "lean_lines": 6324,
+   "toolchain": "leanprover/lean4:v4.35.0",
+   "mathlib": null,
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "mathdiscoveries/k-player-war-smallest-cycle-and-period",
+    "path": "",
+    "commit": "6adb3bd23802675d6d3265fde064ab71a9ee007a",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 20,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": null,
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 816,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 291,
+     "definitions": 49,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 291,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.five_card_cycle_without_all_active",
+       "statement": "∀ (k : Nat),\n  3 ≤ k →\n    ∃ s,\n      KPlayerWarSmallestCycleAndPeriod.IsWarState k 5 s ∧\n        List.countP (fun q => q.isEmpty) s = k - 2 ∧\n          (∀ (t : Nat),\n              (KPlayerWarSmallestCycleAndPeriod.shownCards (KPlayerWarSmallestCycleAndPeriod.warIter t s)).length = 2) ∧\n            KPlayerWarSmallestCycleAndPeriod.warIter 6 s = s ∧\n              ∀ (p : Nat), 0 < p → p < 6 → KPlayerWarSmallestCycleAndPeriod.warIter p s ≠ s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "3 ≤ k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.lcm_upTo_eq_lcm_upper_half",
+       "statement": "∀ (k : Nat), 2 ≤ k → KPlayerWarSmallestCycleAndPeriod.lcmUpTo (2 * k - 1) = List.foldl Nat.lcm 1 (List.range' k k)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "2 ≤ k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.minimum_deck_size",
+       "statement": "∀ (k : Nat),\n  2 ≤ k →\n    (∃ s,\n        KPlayerWarSmallestCycleAndPeriod.IsWarState k (KPlayerWarSmallestCycleAndPeriod.pentagonal k) s ∧\n          KPlayerWarSmallestCycleAndPeriod.AllActive s ∧\n            ∃ p, 0 < p ∧ KPlayerWarSmallestCycleAndPeriod.warIter p s = s) ∧\n      ∀ (n : Nat) (s : List (List Nat)),\n        KPlayerWarSmallestCycleAndPeriod.IsWarState k n s →\n          KPlayerWarSmallestCycleAndPeriod.AllActive s →\n            ∀ (p : Nat),\n              0 < p →\n                KPlayerWarSmallestCycleAndPeriod.warIter p s = s → KPlayerWarSmallestCycleAndPeriod.pentagonal k ≤ n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "2 ≤ k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.pentagonal_lower_bound",
+       "statement": "∀ (k n : Nat) (s : List (List Nat)) (p : Nat),\n  2 ≤ k →\n    KPlayerWarSmallestCycleAndPeriod.IsWarState k n s →\n      KPlayerWarSmallestCycleAndPeriod.AllActive s →\n        0 < p → KPlayerWarSmallestCycleAndPeriod.warIter p s = s → KPlayerWarSmallestCycleAndPeriod.pentagonal k ≤ n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "2 ≤ k",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "KPlayerWarSmallestCycleAndPeriod.IsWarState k n s",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "KPlayerWarSmallestCycleAndPeriod.AllActive s",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hcyc",
+         "type": "KPlayerWarSmallestCycleAndPeriod.warIter p s = s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.pigeonhole_deck_size",
+       "statement": "∀ (k n : Nat) (s : List (List Nat)),\n  2 ≤ k →\n    KPlayerWarSmallestCycleAndPeriod.IsWarState k n s →\n      KPlayerWarSmallestCycleAndPeriod.AllActive (KPlayerWarSmallestCycleAndPeriod.warIter (k - 1) s) →\n        k * (k + 1) / 2 ≤ n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "2 ≤ k",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "KPlayerWarSmallestCycleAndPeriod.IsWarState k n s",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "KPlayerWarSmallestCycleAndPeriod.AllActive (KPlayerWarSmallestCycleAndPeriod.warIter (k - 1) s)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.pigeonhole_sorted_sizes",
+       "statement": "∀ (k n : Nat) (s : List (List Nat)),\n  2 ≤ k →\n    KPlayerWarSmallestCycleAndPeriod.IsWarState k n s →\n      KPlayerWarSmallestCycleAndPeriod.AllActive (KPlayerWarSmallestCycleAndPeriod.warIter (k - 1) s) →\n        ∀ (j : Nat), 1 ≤ j → List.countP (fun q => decide (q.length < j)) s < j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "2 ≤ k",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "KPlayerWarSmallestCycleAndPeriod.IsWarState k n s",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "KPlayerWarSmallestCycleAndPeriod.AllActive (KPlayerWarSmallestCycleAndPeriod.warIter (k - 1) s)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "1 ≤ j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.rotating_minimal_period",
+       "statement": "∀ (k : Nat) (s : List (List Nat)),\n  2 ≤ k →\n    KPlayerWarSmallestCycleAndPeriod.IsRotating k s →\n      KPlayerWarSmallestCycleAndPeriod.warIter (KPlayerWarSmallestCycleAndPeriod.lcmUpTo (2 * k - 1)) s = s ∧\n        ∀ (p : Nat),\n          0 < p →\n            KPlayerWarSmallestCycleAndPeriod.warIter p s = s → KPlayerWarSmallestCycleAndPeriod.lcmUpTo (2 * k - 1) ≤ p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "2 ≤ k",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "KPlayerWarSmallestCycleAndPeriod.IsRotating k s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.rotating_on_all_active_cycle",
+       "statement": "∀ (k : Nat) (s : List (List Nat)),\n  2 ≤ k →\n    KPlayerWarSmallestCycleAndPeriod.IsRotating k s →\n      KPlayerWarSmallestCycleAndPeriod.IsWarState k (KPlayerWarSmallestCycleAndPeriod.pentagonal k) s ∧\n        KPlayerWarSmallestCycleAndPeriod.AllActive s ∧ ∃ p, 0 < p ∧ KPlayerWarSmallestCycleAndPeriod.warIter p s = s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "2 ≤ k",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "KPlayerWarSmallestCycleAndPeriod.IsRotating k s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.rotating_pile_lengths",
+       "statement": "∀ (k : Nat) (s : List (List Nat)),\n  2 ≤ k →\n    KPlayerWarSmallestCycleAndPeriod.IsRotating k s →\n      ∀ (t : Nat) (q : List Nat), q ∈ KPlayerWarSmallestCycleAndPeriod.warIter t s → k ≤ q.length ∧ q.length < 2 * k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "2 ≤ k",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "KPlayerWarSmallestCycleAndPeriod.IsRotating k s",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "q ∈ KPlayerWarSmallestCycleAndPeriod.warIter t s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.three_player_five_card_example",
+       "statement": "KPlayerWarSmallestCycleAndPeriod.AllActive [[1], [2, 3, 4], [5]] ∧\n  KPlayerWarSmallestCycleAndPeriod.warIter 1 [[1], [2, 3, 4], [5]] = [[], [3, 4], [5, 2, 1]] ∧\n    KPlayerWarSmallestCycleAndPeriod.warIter 3 [[1], [2, 3, 4], [5]] = [[], [4, 2], [1, 5, 3]] ∧\n      KPlayerWarSmallestCycleAndPeriod.warIter 6 [[], [4, 2], [1, 5, 3]] = [[], [4, 2], [1, 5, 3]] ∧\n        ∀ (p : Nat),\n          0 < p → p < 6 → KPlayerWarSmallestCycleAndPeriod.warIter p [[], [4, 2], [1, 5, 3]] ≠ [[], [4, 2], [1, 5, 3]]",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.threshold_cycle_count",
+       "statement": "(∀ (k : Nat),\n    2 ≤ k →\n      KPlayerWarSmallestCycleAndPeriod.lcmUpTo (2 * k - 1) ∣ KPlayerWarSmallestCycleAndPeriod.rotatingCount k ∧\n        (∀ (N : Nat),\n            KPlayerWarSmallestCycleAndPeriod.IsClassCount KPlayerWarSmallestCycleAndPeriod.SameCycleUpToSeats\n                (KPlayerWarSmallestCycleAndPeriod.IsThresholdCycleState k) N ↔\n              N =\n                KPlayerWarSmallestCycleAndPeriod.rotatingCount k /\n                  KPlayerWarSmallestCycleAndPeriod.lcmUpTo (2 * k - 1)) ∧\n          ∀ (N : Nat),\n            KPlayerWarSmallestCycleAndPeriod.IsClassCount KPlayerWarSmallestCycleAndPeriod.SameCycle\n                (KPlayerWarSmallestCycleAndPeriod.IsThresholdCycleState k) N ↔\n              N =\n                KPlayerWarSmallestCycleAndPeriod.factorial k *\n                  (KPlayerWarSmallestCycleAndPeriod.rotatingCount k /\n                    KPlayerWarSmallestCycleAndPeriod.lcmUpTo (2 * k - 1))) ∧\n  ((∀ (N : Nat),\n        KPlayerWarSmallestCycleAndPeriod.IsClassCount KPlayerWarSmallestCycleAndPeriod.SameCycleUpToSeats\n            (KPlayerWarSmallestCycleAndPeriod.IsThresholdCycleState 2) N ↔\n          N = 2) ∧\n      (∀ (N : Nat),\n          KPlayerWarSmallestCycleAndPeriod.IsClassCount KPlayerWarSmallestCycleAndPeriod.SameCycle\n              (KPlayerWarSmallestCycleAndPeriod.IsThresholdCycleState 2) N ↔\n            N = 4) ∧\n        ∀ (s : List (List Nat)),\n          KPlayerWarSmallestCycleAndPeriod.IsThresholdCycleState 2 s →\n            KPlayerWarSmallestCycleAndPeriod.warIter 6 s = s ∧\n              ∀ (q : Nat), 0 < q → KPlayerWarSmallestCycleAndPeriod.warIter q s = s → 6 ≤ q) ∧\n    (∀ (N : Nat),\n        KPlayerWarSmallestCycleAndPeriod.IsClassCount KPlayerWarSmallestCycleAndPeriod.SameCycleUpToSeats\n            (KPlayerWarSmallestCycleAndPeriod.IsThresholdCycleState 3) N ↔\n          N = 288) ∧\n      (∀ (N : Nat),\n          KPlayerWarSmallestCycleAndPeriod.IsClassCount KPlayerWarSmallestCycleAndPeriod.SameCycle\n              (KPlayerWarSmallestCycleAndPeriod.IsThresholdCycleState 3) N ↔\n            N = 1728) ∧\n        ∀ (s : List (List Nat)),\n          KPlayerWarSmallestCycleAndPeriod.IsThresholdCycleState 3 s →\n            KPlayerWarSmallestCycleAndPeriod.warIter 60 s = s ∧\n              ∀ (q : Nat), 0 < q → KPlayerWarSmallestCycleAndPeriod.warIter q s = s → 60 ≤ q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.threshold_cycle_is_rotating",
+       "statement": "∀ (k : Nat) (s : List (List Nat)) (p : Nat),\n  2 ≤ k →\n    KPlayerWarSmallestCycleAndPeriod.IsWarState k (KPlayerWarSmallestCycleAndPeriod.pentagonal k) s →\n      KPlayerWarSmallestCycleAndPeriod.AllActive s →\n        0 < p →\n          KPlayerWarSmallestCycleAndPeriod.warIter p s = s →\n            ∃ s', s'.Perm s ∧ KPlayerWarSmallestCycleAndPeriod.IsRotating k s'",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "2 ≤ k",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "KPlayerWarSmallestCycleAndPeriod.IsWarState k (KPlayerWarSmallestCycleAndPeriod.pentagonal k) s",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "KPlayerWarSmallestCycleAndPeriod.AllActive s",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hcyc",
+         "type": "KPlayerWarSmallestCycleAndPeriod.warIter p s = s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.threshold_cycle_minimal_period",
+       "statement": "∀ (k : Nat) (s : List (List Nat)) (p : Nat),\n  2 ≤ k →\n    KPlayerWarSmallestCycleAndPeriod.IsWarState k (KPlayerWarSmallestCycleAndPeriod.pentagonal k) s →\n      KPlayerWarSmallestCycleAndPeriod.AllActive s →\n        0 < p →\n          KPlayerWarSmallestCycleAndPeriod.warIter p s = s →\n            KPlayerWarSmallestCycleAndPeriod.warIter (KPlayerWarSmallestCycleAndPeriod.lcmUpTo (2 * k - 1)) s = s ∧\n              ∀ (q : Nat),\n                0 < q →\n                  KPlayerWarSmallestCycleAndPeriod.warIter q s = s →\n                    KPlayerWarSmallestCycleAndPeriod.lcmUpTo (2 * k - 1) ≤ q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "2 ≤ k",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "KPlayerWarSmallestCycleAndPeriod.IsWarState k (KPlayerWarSmallestCycleAndPeriod.pentagonal k) s",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "KPlayerWarSmallestCycleAndPeriod.AllActive s",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hcyc",
+         "type": "KPlayerWarSmallestCycleAndPeriod.warIter p s = s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.Good.pile_ne_nil",
+       "statement": "∀ {k : Nat} {s : List (List Nat)},\n  KPlayerWarSmallestCycleAndPeriod.Good k s → ∀ (i : Nat), i < k → KPlayerWarSmallestCycleAndPeriod.pile s i ≠ []",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.Good k s",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "i < k",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "KPlayerWarSmallestCycleAndPeriod.pile s i = []",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.Good.pile_nodup",
+       "statement": "∀ {k : Nat} {s : List (List Nat)},\n  KPlayerWarSmallestCycleAndPeriod.Good k s → ∀ (i : Nat), i < k → (KPlayerWarSmallestCycleAndPeriod.pile s i).Nodup",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.Good k s",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "i < k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.Good.shown_length",
+       "statement": "∀ {k : Nat} {s : List (List Nat)},\n  KPlayerWarSmallestCycleAndPeriod.Good k s → (KPlayerWarSmallestCycleAndPeriod.shownCards s).length = k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.Good k s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.Good.shown_nodup",
+       "statement": "∀ {k : Nat} {s : List (List Nat)},\n  KPlayerWarSmallestCycleAndPeriod.Good k s → (KPlayerWarSmallestCycleAndPeriod.shownCards s).Nodup",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.Good k s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.GoodOrbit.fifo",
+       "statement": "∀ {k : Nat} {s : List (List Nat)},\n  KPlayerWarSmallestCycleAndPeriod.GoodOrbit k s →\n    ∀ (i u t : Nat),\n      u < (KPlayerWarSmallestCycleAndPeriod.pile (KPlayerWarSmallestCycleAndPeriod.warIter t s) i).length →\n        (KPlayerWarSmallestCycleAndPeriod.pile (KPlayerWarSmallestCycleAndPeriod.warIter t s) i)[u]? =\n          (KPlayerWarSmallestCycleAndPeriod.pile (KPlayerWarSmallestCycleAndPeriod.warIter (t + u) s) i).head?",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.GoodOrbit k s",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "u < (KPlayerWarSmallestCycleAndPeriod.pile (KPlayerWarSmallestCycleAndPeriod.warIter t s) i).length",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.GoodOrbit.pile_succ",
+       "statement": "∀ {k : Nat} {s : List (List Nat)},\n  KPlayerWarSmallestCycleAndPeriod.GoodOrbit k s →\n    ∀ (t i : Nat),\n      KPlayerWarSmallestCycleAndPeriod.pile (KPlayerWarSmallestCycleAndPeriod.warIter (t + 1) s) i =\n        KPlayerWarSmallestCycleAndPeriod.turnPile (KPlayerWarSmallestCycleAndPeriod.warIter t s)\n          (KPlayerWarSmallestCycleAndPeriod.pile (KPlayerWarSmallestCycleAndPeriod.warIter t s) i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.GoodOrbit k s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.GoodOrbit.played",
+       "statement": "∀ {k : Nat} {s : List (List Nat)},\n  KPlayerWarSmallestCycleAndPeriod.GoodOrbit k s →\n    ∀ (t : Nat), 2 ≤ (KPlayerWarSmallestCycleAndPeriod.shownCards (KPlayerWarSmallestCycleAndPeriod.warIter t s)).length",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.GoodOrbit k s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.allActive_of_later",
+       "statement": "∀ (t u : Nat) (s : List (List Nat)),\n  t ≤ u →\n    KPlayerWarSmallestCycleAndPeriod.AllActive (KPlayerWarSmallestCycleAndPeriod.warIter u s) →\n      KPlayerWarSmallestCycleAndPeriod.AllActive (KPlayerWarSmallestCycleAndPeriod.warIter t s)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "htu",
+         "type": "t ≤ u",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.AllActive (KPlayerWarSmallestCycleAndPeriod.warIter u s)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "p ∈ KPlayerWarSmallestCycleAndPeriod.warIter t s",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "p = []",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.allActive_of_warIter",
+       "statement": "∀ (t : Nat) (s : List (List Nat)),\n  KPlayerWarSmallestCycleAndPeriod.AllActive (KPlayerWarSmallestCycleAndPeriod.warIter t s) →\n    KPlayerWarSmallestCycleAndPeriod.AllActive s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.AllActive (KPlayerWarSmallestCycleAndPeriod.warIter t s)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "p ∈ s",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "p = []",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.allActive_of_warStep",
+       "statement": "∀ (s : List (List Nat)),\n  KPlayerWarSmallestCycleAndPeriod.AllActive (KPlayerWarSmallestCycleAndPeriod.warStep s) →\n    KPlayerWarSmallestCycleAndPeriod.AllActive s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.AllActive (KPlayerWarSmallestCycleAndPeriod.warStep s)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "p ∈ s",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "p = []",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.allActive_periodic",
+       "statement": "∀ (s : List (List Nat)) (p : Nat),\n  0 < p →\n    KPlayerWarSmallestCycleAndPeriod.warIter p s = s →\n      KPlayerWarSmallestCycleAndPeriod.AllActive s →\n        ∀ (t : Nat), KPlayerWarSmallestCycleAndPeriod.AllActive (KPlayerWarSmallestCycleAndPeriod.warIter t s)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p✝",
+         "type_truncated": false
+        },
+        {
+         "name": "hcyc",
+         "type": "KPlayerWarSmallestCycleAndPeriod.warIter p✝ s = s",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "KPlayerWarSmallestCycleAndPeriod.AllActive s",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "p ∈ KPlayerWarSmallestCycleAndPeriod.warIter t s",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "p = []",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_classCount",
+       "statement": "∀ {α : Type} (R : α → α → Prop) (S : α → Prop) (X : List α) (m : Nat),\n  0 < m →\n    X.Nodup →\n      (∀ (x : α), x ∈ X → S x) →\n        (∀ (x : α), S x → ∃ y, y ∈ X ∧ R y x) →\n          (∀ (x y : α), S x → S y → R x y → R y x) →\n            (∀ (x y z : α), S x → S y → S z → R x y → R y z → R x z) →\n              (∀ (x : α), x ∈ X → ∃ C, C.Nodup ∧ C.length = m ∧ ∀ (y : α), y ∈ C ↔ y ∈ X ∧ R x y) →\n                m ∣ X.length ∧ KPlayerWarSmallestCycleAndPeriod.IsClassCount R S (X.length / m)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hm",
+         "type": "0 < m",
+         "type_truncated": false
+        },
+        {
+         "name": "hX",
+         "type": "X.Nodup",
+         "type_truncated": false
+        },
+        {
+         "name": "hXS",
+         "type": "∀ (x : α), x ∈ X → S x",
+         "type_truncated": false
+        },
+        {
+         "name": "hcover",
+         "type": "∀ (x : α), S x → ∃ y, y ∈ X ∧ R y x",
+         "type_truncated": false
+        },
+        {
+         "name": "hsymm",
+         "type": "∀ (x y : α), S x → S y → R x y → R y x",
+         "type_truncated": false
+        },
+        {
+         "name": "htrans",
+         "type": "∀ (x y z : α), S x → S y → S z → R x y → R y z → R x z",
+         "type_truncated": false
+        },
+        {
+         "name": "hclass",
+         "type": "∀ (x : α), x ∈ X → ∃ C, C.Nodup ∧ C.length = m ∧ ∀ (y : α), y ∈ C ↔ y ∈ X ∧ R x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_classCount_aux",
+       "statement": "∀ {α : Type} (R : α → α → Prop) (S : α → Prop) (X : List α) (m : Nat),\n  0 < m →\n    (∀ (x : α), x ∈ X → S x) →\n      (∀ (x y : α), S x → S y → R x y → R y x) →\n        (∀ (x y z : α), S x → S y → S z → R x y → R y z → R x z) →\n          (∀ (x : α), x ∈ X → ∃ C, C.Nodup ∧ C.length = m ∧ ∀ (y : α), y ∈ C ↔ y ∈ X ∧ R x y) →\n            ∀ (n : Nat) (Y : List α),\n              Y.length = n →\n                Y.Nodup →\n                  (∀ (y : α), y ∈ Y → y ∈ X) →\n                    (∀ (y : α), y ∈ Y → ∀ (z : α), z ∈ X → R y z → z ∈ Y) →\n                      ∃ reps,\n                        reps.length * m = Y.length ∧\n                          (∀ (r : α), r ∈ reps → r ∈ Y) ∧\n                            List.Pairwise (fun a b => ¬R a b) reps ∧ ∀ (y : α), y ∈ Y → ∃ r, r ∈ reps ∧ R r y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hm",
+         "type": "0 < m",
+         "type_truncated": false
+        },
+        {
+         "name": "hXS",
+         "type": "∀ (x : α), x ∈ X → S x",
+         "type_truncated": false
+        },
+        {
+         "name": "hsymm",
+         "type": "∀ (x y : α), S x → S y → R x y → R y x",
+         "type_truncated": false
+        },
+        {
+         "name": "htrans",
+         "type": "∀ (x y z : α), S x → S y → S z → R x y → R y z → R x z",
+         "type_truncated": false
+        },
+        {
+         "name": "hclass",
+         "type": "∀ (x : α), x ∈ X → ∃ C, C.Nodup ∧ C.length = m ∧ ∀ (y : α), y ∈ C ↔ y ∈ X ∧ R x y",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Y.length = n",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Y.Nodup",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (y : α), y ∈ Y → y ∈ X",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (y : α), y ∈ Y → ∀ (z : α), z ∈ X → R y z → z ∈ Y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_classCount_le",
+       "statement": "∀ {α : Type} (R : α → α → Prop) (S : α → Prop),\n  (∀ (x y : α), S x → S y → R x y → R y x) →\n    (∀ (x y z : α), S x → S y → S z → R x y → R y z → R x z) →\n      ∀ (N M : Nat),\n        KPlayerWarSmallestCycleAndPeriod.IsClassCount R S N →\n          KPlayerWarSmallestCycleAndPeriod.IsClassCount R S M → N ≤ M",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hsymm",
+         "type": "∀ (x y : α), S x → S y → R x y → R y x",
+         "type_truncated": false
+        },
+        {
+         "name": "htrans",
+         "type": "∀ (x y z : α), S x → S y → S z → R x y → R y z → R x z",
+         "type_truncated": false
+        },
+        {
+         "name": "h1",
+         "type": "KPlayerWarSmallestCycleAndPeriod.IsClassCount R S N",
+         "type_truncated": false
+        },
+        {
+         "name": "h2",
+         "type": "KPlayerWarSmallestCycleAndPeriod.IsClassCount R S M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_classCount_unique",
+       "statement": "∀ {α : Type} (R : α → α → Prop) (S : α → Prop),\n  (∀ (x y : α), S x → S y → R x y → R y x) →\n    (∀ (x y z : α), S x → S y → S z → R x y → R y z → R x z) →\n      ∀ (N M : Nat),\n        KPlayerWarSmallestCycleAndPeriod.IsClassCount R S N →\n          KPlayerWarSmallestCycleAndPeriod.IsClassCount R S M → N = M",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hsymm",
+         "type": "∀ (x y : α), S x → S y → R x y → R y x",
+         "type_truncated": false
+        },
+        {
+         "name": "htrans",
+         "type": "∀ (x y z : α), S x → S y → S z → R x y → R y z → R x z",
+         "type_truncated": false
+        },
+        {
+         "name": "h1",
+         "type": "KPlayerWarSmallestCycleAndPeriod.IsClassCount R S N",
+         "type_truncated": false
+        },
+        {
+         "name": "h2",
+         "type": "KPlayerWarSmallestCycleAndPeriod.IsClassCount R S M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_eq_of_perm_of_map_nodup",
+       "statement": "∀ {α β : Type} (f : α → β) (a b : List α), a.Perm b → List.map f a = List.map f b → (List.map f a).Nodup → a = b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hperm",
+         "type": "a.Perm b",
+         "type_truncated": false
+        },
+        {
+         "name": "hmap",
+         "type": "List.map f a = List.map f b",
+         "type_truncated": false
+        },
+        {
+         "name": "hnd",
+         "type": "(List.map f a).Nodup",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_fills_length",
+       "statement": "∀ {α : Type} [inst : DecidableEq α] (K : Nat) (ls : List Nat) (B : Nat → List α),\n  (∀ (l : Nat), l ∈ ls → l < K) →\n    (∀ (j : Nat), (B j).length = List.count j ls) →\n      (KPlayerWarSmallestCycleAndPeriod.cnt_fills ls B).length =\n        KPlayerWarSmallestCycleAndPeriod.cnt_prod\n          (fun j => KPlayerWarSmallestCycleAndPeriod.factorial (List.count j ls)) K",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hK",
+         "type": "∀ (l : Nat), l ∈ ls → l < K",
+         "type_truncated": false
+        },
+        {
+         "name": "hcnt",
+         "type": "∀ (j : Nat), (B j).length = List.count j ls",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_fills_nodup",
+       "statement": "∀ {α : Type} [inst : DecidableEq α] (ls : List Nat) (B : Nat → List α),\n  (∀ (j : Nat), (B j).Nodup) → (KPlayerWarSmallestCycleAndPeriod.cnt_fills ls B).Nodup",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hnd",
+         "type": "∀ (j : Nat), (B j).Nodup",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_fits_iff_zip",
+       "statement": "∀ {α : Type} (B : Nat → List α) (π : List α) (ls : List Nat),\n  KPlayerWarSmallestCycleAndPeriod.cnt_Fits B π ls ↔\n    π.length = ls.length ∧ ∀ (p : α × Nat), p ∈ π.zip ls → p.fst ∈ B p.snd",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_fits_imp",
+       "statement": "∀ {α : Type} (B B' : Nat → List α) (π : List α) (ls : List Nat),\n  (∀ (x : α), x ∈ π → ∀ (j : Nat), x ∈ B j → x ∈ B' j) →\n    KPlayerWarSmallestCycleAndPeriod.cnt_Fits B π ls → KPlayerWarSmallestCycleAndPeriod.cnt_Fits B' π ls",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "himp",
+         "type": "∀ (x : α), x ∈ π → ∀ (j : Nat), x ∈ B j → x ∈ B' j",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.cnt_Fits B π ls",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_fits_length",
+       "statement": "∀ {α : Type} (B : Nat → List α) (π : List α) (ls : List Nat),\n  KPlayerWarSmallestCycleAndPeriod.cnt_Fits B π ls → π.length = ls.length",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.cnt_Fits B π ls",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_fits_mem",
+       "statement": "∀ {α : Type} (B : Nat → List α) (π : List α) (ls : List Nat),\n  KPlayerWarSmallestCycleAndPeriod.cnt_Fits B π ls → ∀ (x : α), x ∈ π → ∃ j, j ∈ ls ∧ x ∈ B j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "KPlayerWarSmallestCycleAndPeriod.cnt_Fits B π ls",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x ∈ π",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_fits_replicate",
+       "statement": "∀ {α : Type} (B : Nat → List α) (n : Nat) (x : List α),\n  KPlayerWarSmallestCycleAndPeriod.cnt_Fits B x (List.replicate n 0) ↔ x.length = n ∧ ∀ (a : α), a ∈ x → a ∈ B 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_foldl_mul",
+       "statement": "∀ (l : List Nat) (a : Nat), List.foldl (fun x y => x * y) a l = a * List.foldl (fun x y => x * y) 1 l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_length_eq_of_mem_iff",
+       "statement": "∀ {α : Type} (A B : List α), A.Nodup → B.Nodup → (∀ (x : α), x ∈ A ↔ x ∈ B) → A.length = B.length",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "A.Nodup",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "B.Nodup",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ (x : α), x ∈ A ↔ x ∈ B",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_length_flatMap_const",
+       "statement": "∀ {α β : Type} (L : List α) (f : α → List β) (Q : Nat),\n  (∀ (a : α), a ∈ L → (f a).length = Q) → (List.flatMap f L).length = L.length * Q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (a : α), a ∈ L → (f a).length = Q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_mem_fills",
+       "statement": "∀ {α : Type} [inst : DecidableEq α] (ls : List Nat) (B : Nat → List α),\n  (∀ (j : Nat), (B j).Nodup) →\n    (∀ (i j : Nat), i ≠ j → ∀ (x : α), x ∈ B i → ¬x ∈ B j) →\n      ∀ (π : List α),\n        π ∈ KPlayerWarSmallestCycleAndPeriod.cnt_fills ls B ↔ π.Nodup ∧ KPlayerWarSmallestCycleAndPeriod.cnt_Fits B π ls",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hnd",
+         "type": "∀ (j : Nat), (B j).Nodup",
+         "type_truncated": false
+        },
+        {
+         "name": "hdis",
+         "type": "∀ (i j : Nat), i ≠ j → ∀ (x : α), x ∈ B i → ¬x ∈ B j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_mem_perms",
+       "statement": "∀ {α : Type} [inst : DecidableEq α] (l : List α),\n  l.Nodup → ∀ (x : List α), x ∈ KPlayerWarSmallestCycleAndPeriod.cnt_perms l ↔ x.Perm l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hl",
+         "type": "l.Nodup",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_perms_length",
+       "statement": "∀ {α : Type} [inst : DecidableEq α] (l : List α),\n  (KPlayerWarSmallestCycleAndPeriod.cnt_perms l).length = KPlayerWarSmallestCycleAndPeriod.factorial l.length",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_perms_nodup",
+       "statement": "∀ {α : Type} [inst : DecidableEq α] (l : List α), l.Nodup → (KPlayerWarSmallestCycleAndPeriod.cnt_perms l).Nodup",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hl",
+         "type": "l.Nodup",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_prod_congr",
+       "statement": "∀ (f g : Nat → Nat) (K : Nat),\n  (∀ (j : Nat), j < K → f j = g j) →\n    KPlayerWarSmallestCycleAndPeriod.cnt_prod f K = KPlayerWarSmallestCycleAndPeriod.cnt_prod g K",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (j : Nat), j < K → f j = g j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_prod_one",
+       "statement": "∀ (f : Nat → Nat) (K : Nat), (∀ (j : Nat), j < K → f j = 1) → KPlayerWarSmallestCycleAndPeriod.cnt_prod f K = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (j : Nat), j < K → f j = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_prod_pos",
+       "statement": "∀ (f : Nat → Nat) (K : Nat), (∀ (j : Nat), j < K → 0 < f j) → 0 < KPlayerWarSmallestCycleAndPeriod.cnt_prod f K",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (j : Nat), j < K → 0 < f j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_prod_succ",
+       "statement": "∀ (f : Nat → Nat) (K : Nat),\n  KPlayerWarSmallestCycleAndPeriod.cnt_prod f (K + 1) = KPlayerWarSmallestCycleAndPeriod.cnt_prod f K * f K",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_prod_update",
+       "statement": "∀ (f g : Nat → Nat) (K l c : Nat),\n  l < K →\n    (∀ (j : Nat), j ≠ l → f j = g j) →\n      f l = c * g l → KPlayerWarSmallestCycleAndPeriod.cnt_prod f K = c * KPlayerWarSmallestCycleAndPeriod.cnt_prod g K",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hl",
+         "type": "l < K",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "∀ (j : Nat), j ≠ l → f j = g j",
+         "type_truncated": false
+        },
+        {
+         "name": "heq",
+         "type": "f l = c * g l",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_prod_zero",
+       "statement": "∀ (f : Nat → Nat), KPlayerWarSmallestCycleAndPeriod.cnt_prod f 0 = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "KPlayerWarSmallestCycleAndPeriod.cnt_splitBy_flatten",
+       "statement": "∀ {α : Type} (ns : List Nat) (l : List α),\n  l.length = ns.sum → (KPlayerWarSmallestCycleAndPeriod.cnt_splitBy ns l).flatten = l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "l.length = ns.sum",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 16,
+    "lean_lines": 6324,
+    "build_seconds": 7,
+    "challenge_sorries": 13,
+    "checked_at": "2026-12-27T21:29:21Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52172718241"
+   }
+  }
+ ],
  "mathdiscoveries/lehmer-mahler-measure": [
   {
    "checked_at": "2026-12-26T14:10:32Z",
