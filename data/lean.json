@@ -749569,12 +749569,12 @@
   "path": "lean",
   "commit": "410eddcde2c9d2ca326649be46898f53dd4ebba1",
   "toolchain": "leanprover/lean4:v4.34.0-rc2",
-  "status": "timeout",
-  "depends_on_sorry": null,
+  "status": "builds",
+  "depends_on_sorry": false,
   "sorries": 0,
-  "seconds": 5501,
-  "detail": "lake build ran for more than 90 minutes",
-  "minutes": 90,
+  "seconds": 4298,
+  "detail": "",
+  "minutes": 300,
   "assumptions": [],
   "axiom_files": [],
   "external_inputs": null,
@@ -749584,18 +749584,1755 @@
   "mathlib": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
   "source": "default branch",
   "requested_commit": null,
-  "theorems": null,
-  "axioms": null,
+  "theorems": 23931,
+  "axioms": [],
   "axiom_note": "",
-  "declarations": null,
-  "theorem_report": null,
+  "declarations": {
+   "theorems": 10249,
+   "definitions": 3853,
+   "types": 211,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 10249,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "GptLean.Attainment.attainment_from_repaired_sequence",
+     "statement": "\u2200 {State : Type u_1} {feasible : State \u2192 Prop} {energy : State \u2192 \u211d} {number : State \u2192 ENNReal}\n  {original repaired : \u2115 \u2192 State} {F \u03ba\u2080 C : \u211d} {err : \u2115 \u2192 \u211d},\n  (\u2200 (state : State), feasible state \u2192 F \u2264 energy state) \u2192\n    (\u2200 (n : \u2115), feasible (repaired n)) \u2192\n      (\u2200 (n : \u2115), feasible (original n)) \u2192\n        Filter.Tendsto (fun n => energy (original n)) Filter.atTop (nhds F) \u2192\n          Filter.Tendsto err Filter.atTop (nhds 0) \u2192\n            (\u2200 (n : \u2115), energy (repaired n) \u2264 energy (original n) + err n) \u2192\n              (\u2200 (n : \u2115),\n                  number (repaired n) \u2264\n                    ENNReal.ofReal\n                      (energy (original n) / \u03ba\u2080 +\n                          2 *\n                            ((energy (original n) - F) /\n                              GptLean.Attainment.cutoff (fun j => energy (original j) - F) n) +\n                        C)) \u2192\n                GptLean.Attainment.PhotonLossInput State feasible energy number \u2192\n                  \u2203 state, feasible state \u2227 energy state = F \u2227 number state < \u22a4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hfloor",
+       "type": "\u2200 (state : State), feasible state \u2192 F \u2264 energy state",
+       "type_truncated": false
+      },
+      {
+       "name": "hfeasible",
+       "type": "\u2200 (n : \u2115), feasible (repaired n)",
+       "type_truncated": false
+      },
+      {
+       "name": "horiginal",
+       "type": "\u2200 (n : \u2115), feasible (original n)",
+       "type_truncated": false
+      },
+      {
+       "name": "hmin",
+       "type": "Filter.Tendsto (fun n => energy (original n)) Filter.atTop (nhds F)",
+       "type_truncated": false
+      },
+      {
+       "name": "herr",
+       "type": "Filter.Tendsto err Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "hrepair",
+       "type": "\u2200 (n : \u2115), energy (repaired n) \u2264 energy (original n) + err n",
+       "type_truncated": false
+      },
+      {
+       "name": "hnumber",
+       "type": "\u2200 (n : \u2115),\n  number (repaired n) \u2264\n    ENNReal.ofReal\n      (energy (original n) / \u03ba\u2080 +\n          2 * ((energy (original n) - F) / GptLean.Attainment.cutoff (fun j => energy (original j) - F) n) +\n        C)",
+       "type_truncated": false
+      },
+      {
+       "name": "hloss",
+       "type": "GptLean.Attainment.PhotonLossInput State feasible energy number",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.cutoff_eventually_small",
+     "statement": "\u2200 {d : \u2115 \u2192 \u211d} {\u03ba\u2080 : \u211d},\n  Filter.Tendsto d Filter.atTop (nhds 0) \u2192\n    0 < \u03ba\u2080 \u2192 \u2200\u1da0 (n : \u2115) in Filter.atTop, 0 < GptLean.Attainment.cutoff d n \u2227 GptLean.Attainment.cutoff d n < \u03ba\u2080",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "Filter.Tendsto d Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba\u2080",
+       "type": "0 < \u03ba\u2080",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.cutoff_pos",
+     "statement": "\u2200 (d : \u2115 \u2192 \u211d) (n : \u2115), 0 < GptLean.Attainment.cutoff d n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.cutoff_small_on_tail",
+     "statement": "\u2200 {d : \u2115 \u2192 \u211d} {\u03ba\u2080 : \u211d},\n  Filter.Tendsto d Filter.atTop (nhds 0) \u2192\n    0 < \u03ba\u2080 \u2192 \u2203 n\u2080, \u2200 (n : \u2115), 0 < GptLean.Attainment.cutoff d (n + n\u2080) \u2227 GptLean.Attainment.cutoff d (n + n\u2080) < \u03ba\u2080",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "Filter.Tendsto d Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba\u2080",
+       "type": "0 < \u03ba\u2080",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.cutoff_tendsto_zero",
+     "statement": "\u2200 {d : \u2115 \u2192 \u211d},\n  Filter.Tendsto d Filter.atTop (nhds 0) \u2192 Filter.Tendsto (GptLean.Attainment.cutoff d) Filter.atTop (nhds 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "Filter.Tendsto d Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.excess_div_cutoff_le_sqrt",
+     "statement": "\u2200 {d : \u2115 \u2192 \u211d}, (\u2200 (n : \u2115), 0 \u2264 d n) \u2192 \u2200 (n : \u2115), d n / GptLean.Attainment.cutoff d n \u2264 \u221a(d n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "\u2200 (n : \u2115), 0 \u2264 d n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.excess_div_cutoff_tendsto_zero",
+     "statement": "\u2200 {d : \u2115 \u2192 \u211d},\n  (\u2200 (n : \u2115), 0 \u2264 d n) \u2192\n    Filter.Tendsto d Filter.atTop (nhds 0) \u2192\n      Filter.Tendsto (fun n => d n / GptLean.Attainment.cutoff d n) Filter.atTop (nhds 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "\u2200 (n : \u2115), 0 \u2264 d n",
+       "type_truncated": false
+      },
+      {
+       "name": "hlim",
+       "type": "Filter.Tendsto d Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.fixed_scale_soft_energy_gain",
+     "statement": "\u2200 {energy repaired soft C e a b \u03ba : \u211d},\n  0 \u2264 soft \u2192\n    0 \u2264 C \u2192\n      0 \u2264 e \u2192\n        C * e ^ 2 * a ^ 2 \u2264 1 / 4 \u2192\n          a ^ 2 \u2264 1 \u2192\n            repaired \u2264\n                energy - soft + C * (\u03ba ^ 2 + 2 * e ^ 2 * b ^ 2 + e ^ 2 * a ^ 2 * soft + e * \u03ba * a * \u221asoft + e * \u03ba * b) \u2192\n              repaired \u2264\n                energy - soft / 2 + (C + C * e / 2 + C ^ 2 * e ^ 2) * \u03ba ^ 2 + (2 * C * e ^ 2 + C * e / 2) * b ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "0 \u2264 soft",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "0 \u2264 C",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "0 \u2264 e",
+       "type_truncated": false
+      },
+      {
+       "name": "hsmall",
+       "type": "C * e ^ 2 * a ^ 2 \u2264 1 / 4",
+       "type_truncated": false
+      },
+      {
+       "name": "hbound",
+       "type": "a ^ 2 \u2264 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hrepair",
+       "type": "repaired \u2264 energy - soft + C * (\u03ba ^ 2 + 2 * e ^ 2 * b ^ 2 + e ^ 2 * a ^ 2 * soft + e * \u03ba * a * \u221asoft + e * \u03ba * b)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.near_minimizer_number_bound",
+     "statement": "\u2200 {number energy \u03ba \u03ba\u2080 excess C : \u211d},\n  0 \u2264 excess \u2192\n    0 < \u03ba\u2080 \u2192 number \u2264 energy / \u03ba\u2080 + 2 * excess * (1 / \u03ba - 1 / \u03ba\u2080) + C \u2192 number \u2264 energy / \u03ba\u2080 + 2 * excess / \u03ba + C",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "0 \u2264 excess",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba\u2080",
+       "type": "0 < \u03ba\u2080",
+       "type_truncated": false
+      },
+      {
+       "name": "hnumber",
+       "type": "number \u2264 energy / \u03ba\u2080 + 2 * excess * (1 / \u03ba - 1 / \u03ba\u2080) + C",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.optimizer_soft_energy",
+     "statement": "\u2200 {F repaired soft err : \u211d}, F \u2264 repaired \u2192 repaired \u2264 F - soft / 2 + err \u2192 soft \u2264 2 * err",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hfloor",
+       "type": "F \u2264 repaired",
+       "type_truncated": false
+      },
+      {
+       "name": "hgain",
+       "type": "repaired \u2264 F - soft / 2 + err",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.raw_fixed_scale_soft_energy_gain",
+     "statement": "\u2200 {energy repaired soft C e a b \u03ba : \u211d},\n  0 \u2264 soft \u2192\n    0 \u2264 C \u2192\n      0 \u2264 e \u2192\n        0 \u2264 a \u2192\n          0 \u2264 b \u2192\n            0 \u2264 \u03ba \u2192\n              C * e ^ 2 * a ^ 2 \u2264 1 / 4 \u2192\n                a ^ 2 \u2264 1 \u2192\n                  repaired \u2264\n                      energy - soft +\n                        C * (\u03ba ^ 2 + 2 * e ^ 2 * b ^ 2 + e ^ 2 * a ^ 2 * soft + e * \u03ba * \u221a(a ^ 2 * soft + b ^ 2)) \u2192\n                    repaired \u2264\n                      energy - soft / 2 + (C + C * e / 2 + C ^ 2 * e ^ 2) * \u03ba ^ 2 + (2 * C * e ^ 2 + C * e / 2) * b ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "0 \u2264 soft",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "0 \u2264 C",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "0 \u2264 e",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "0 \u2264 a",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 \u2264 b",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba",
+       "type": "0 \u2264 \u03ba",
+       "type_truncated": false
+      },
+      {
+       "name": "hsmall",
+       "type": "C * e ^ 2 * a ^ 2 \u2264 1 / 4",
+       "type_truncated": false
+      },
+      {
+       "name": "hbound",
+       "type": "a ^ 2 \u2264 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hrepair",
+       "type": "repaired \u2264 energy - soft + C * (\u03ba ^ 2 + 2 * e ^ 2 * b ^ 2 + e ^ 2 * a ^ 2 * soft + e * \u03ba * \u221a(a ^ 2 * soft + b ^ 2))",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.repair_error_tendsto_zero",
+     "statement": "\u2200 {d b : \u2115 \u2192 \u211d} {A B : \u211d},\n  Filter.Tendsto d Filter.atTop (nhds 0) \u2192\n    Filter.Tendsto b Filter.atTop (nhds 0) \u2192\n      Filter.Tendsto (fun n => A * GptLean.Attainment.cutoff d n ^ 2 + B * b n ^ 2) Filter.atTop (nhds 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "Filter.Tendsto d Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "Filter.Tendsto b Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.repaired_energy_tendsto",
+     "statement": "\u2200 {energy repaired err : \u2115 \u2192 \u211d} {F : \u211d},\n  Filter.Tendsto energy Filter.atTop (nhds F) \u2192\n    Filter.Tendsto err Filter.atTop (nhds 0) \u2192\n      (\u2200 (n : \u2115), F \u2264 repaired n) \u2192\n        (\u2200 (n : \u2115), repaired n \u2264 energy n + err n) \u2192 Filter.Tendsto repaired Filter.atTop (nhds F)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "henergy",
+       "type": "Filter.Tendsto energy Filter.atTop (nhds F)",
+       "type_truncated": false
+      },
+      {
+       "name": "herr",
+       "type": "Filter.Tendsto err Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "hlower",
+       "type": "\u2200 (n : \u2115), F \u2264 repaired n",
+       "type_truncated": false
+      },
+      {
+       "name": "hupper",
+       "type": "\u2200 (n : \u2115), repaired n \u2264 energy n + err n",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds F",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.repaired_numbers_bounded",
+     "statement": "\u2200 {energy d number : \u2115 \u2192 \u211d} {F \u03ba\u2080 C : \u211d},\n  Filter.Tendsto energy Filter.atTop (nhds F) \u2192\n    (\u2200 (n : \u2115), 0 \u2264 d n) \u2192\n      Filter.Tendsto d Filter.atTop (nhds 0) \u2192\n        (\u2200 (n : \u2115), number n \u2264 energy n / \u03ba\u2080 + 2 * (d n / GptLean.Attainment.cutoff d n) + C) \u2192\n          \u2203 M, \u2200 (n : \u2115), number n \u2264 M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "henergy",
+       "type": "Filter.Tendsto energy Filter.atTop (nhds F)",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u2200 (n : \u2115), 0 \u2264 d n",
+       "type_truncated": false
+      },
+      {
+       "name": "hlim",
+       "type": "Filter.Tendsto d Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "hnumber",
+       "type": "\u2200 (n : \u2115), number n \u2264 energy n / \u03ba\u2080 + 2 * (d n / GptLean.Attainment.cutoff d n) + C",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.soft_energy_gain",
+     "statement": "\u2200 {energy repaired soft a b remainder : \u211d},\n  0 \u2264 soft \u2192\n    a \u2264 1 / 4 \u2192\n      repaired \u2264 energy - soft + remainder + a * soft + b * \u221asoft \u2192 repaired \u2264 energy - soft / 2 + remainder + b ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "0 \u2264 soft",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "a \u2264 1 / 4",
+       "type_truncated": false
+      },
+      {
+       "name": "hrepair",
+       "type": "repaired \u2264 energy - soft + remainder + a * soft + b * \u221asoft",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.soft_energy_of_near_minimizer",
+     "statement": "\u2200 {F energy repaired soft err : \u211d},\n  F \u2264 repaired \u2192 repaired \u2264 energy - soft / 2 + err \u2192 soft \u2264 2 * (energy - F) + 2 * err",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hfloor",
+       "type": "F \u2264 repaired",
+       "type_truncated": false
+      },
+      {
+       "name": "hgain",
+       "type": "repaired \u2264 energy - soft / 2 + err",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.sqrt_soft_bound",
+     "statement": "\u2200 {soft a b : \u211d}, 0 \u2264 soft \u2192 0 \u2264 a \u2192 0 \u2264 b \u2192 \u221a(a ^ 2 * soft + b ^ 2) \u2264 a * \u221asoft + b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "0 \u2264 soft",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "0 \u2264 a",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 \u2264 b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.Attainment.sqrt_young",
+     "statement": "\u2200 {s b : \u211d}, 0 \u2264 s \u2192 b * \u221as \u2264 s / 4 + b ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.C_nonneg",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (self : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w), 0 \u2264 self.C",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.attainment",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (I : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w) [MeasureTheory.SFinite \u03bc],\n  (\u2200 (s : State), 0 \u2264 A.energy s) \u2192\n    (\u2200 (d : Pair), GptLean.Attainment.PhotonLossInput State (fun s => A.density s = d) A.energy number) \u2192\n      \u2200 (d : Pair),\n        GptLean.DFT.search A d < \u22a4 \u2192\n          \u2203 s,\n            A.density s = d \u2227\n              \u2191(A.energy s) = GptLean.DFT.search A d \u2227 number s \u2264 ENNReal.ofReal (I.numberConstant * (1 + A.energy s))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentConstruction.1758668477._hygCtx._hyg.34",
+       "type": "MeasureTheory.SFinite \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpositive",
+       "type": "\u2200 (s : State), 0 \u2264 A.energy s",
+       "type_truncated": false
+      },
+      {
+       "name": "hloss",
+       "type": "\u2200 (d : Pair), GptLean.Attainment.PhotonLossInput State (fun s => A.density s = d) A.energy number",
+       "type_truncated": false
+      },
+      {
+       "name": "hfinite",
+       "type": "GptLean.DFT.search A d < \u22a4",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.cutoff_finite",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (self : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w), \u222b\u207b (x : \u03a9), w x \u2202\u03bc < \u22a4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.cutoff_measurable",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (self : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w), Measurable w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.dispersion_measurable",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (self : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w), Measurable \u03c9",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.dispersion_positive",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (self : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w), \u2200\u1d50 (x : \u03a9) \u2202\u03bc, 0 < \u03c9 x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.hard_number_bound",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (I : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w) [MeasureTheory.SFinite \u03bc] {d : Pair} {F : \u211d},\n  GptLean.DFT.search A d = \u2191F \u2192\n    \u2200 {s : State},\n      A.density s = d \u2192\n        \u2200 {\u03ba : \u211d},\n          0 < \u03ba \u2192\n            \u03ba < I.\u03ba\u2080 \u2192\n              I.hardNumber s \u03ba \u2264\n                A.energy s / I.\u03ba\u2080 + 2 * (A.energy s - F) / \u03ba + 2 * I.C * (I.\u03ba\u2080 + GptLean.CutoffProfile.asq \u03bc \u03c9 w I.\u03ba\u2080)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentConstruction.3537527126._hygCtx._hyg.34",
+       "type": "MeasureTheory.SFinite \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "GptLean.DFT.search A d = \u2191F",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "A.density s = d",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba",
+       "type": "0 < \u03ba",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba\u2080",
+       "type": "\u03ba < I.\u03ba\u2080",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.moments",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (self : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w) (s : State),\n  GptLean.HardLayerCake.HasPhotonDensity \u03bc \u03c9 (self.photonDensity s) (self.hardNumber s) (self.softEnergy s)\n    (self.radiationEnergy s)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.numberConstant_nonneg",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (I : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w), 0 \u2264 I.numberConstant",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.number_eq",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (self : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w) (s : State),\n  number s = \u222b\u207b (x : \u03a9), self.photonDensity s x \u2202\u03bc",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.optimizer_number_bound",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (I : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w) [MeasureTheory.SFinite \u03bc],\n  (\u2200 (s : State), 0 \u2264 A.energy s) \u2192\n    \u2200 {s : State},\n      \u2191(A.energy s) = GptLean.DFT.search A (A.density s) \u2192\n        number s \u2264 ENNReal.ofReal (I.numberConstant * (1 + A.energy s))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentConstruction.465191917._hygCtx._hyg.34",
+       "type": "MeasureTheory.SFinite \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpositive",
+       "type": "\u2200 (s : State), 0 \u2264 A.energy s",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "\u2191(A.energy s) = GptLean.DFT.search A (A.density s)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.radiation_le",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (self : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w) (s : State),\n  self.radiationEnergy s \u2264 A.energy s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.repair",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (self : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w) (s : State) (\u03ba : \u211d),\n  0 < \u03ba \u2192\n    \u03ba \u2264 self.\u03ba\u2080 \u2192\n      \u2203 r,\n        A.density r = A.density s \u2227\n          A.energy r \u2264 A.energy s - self.softEnergy s \u03ba / 2 + self.C * (\u03ba ^ 2 + GptLean.CutoffProfile.bsq \u03bc \u03c9 w \u03ba) \u2227\n            number r \u2264 ENNReal.ofReal (self.hardNumber s \u03ba)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < \u03ba",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u03ba \u2264 self.\u03ba\u2080",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.soft_bound",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (I : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w) {d : Pair} {F : \u211d},\n  GptLean.DFT.search A d = \u2191F \u2192\n    \u2200 {s : State},\n      A.density s = d \u2192\n        \u2200 {\u03ba : \u211d},\n          0 < \u03ba \u2192\n            \u03ba \u2264 I.\u03ba\u2080 \u2192 I.softEnergy s \u03ba \u2264 2 * (A.energy s - F) + 2 * I.C * (\u03ba ^ 2 + GptLean.CutoffProfile.bsq \u03bc \u03c9 w \u03ba)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hF",
+       "type": "GptLean.DFT.search A d = \u2191F",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "A.density s = d",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba",
+       "type": "0 < \u03ba",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba\u2080",
+       "type": "\u03ba \u2264 I.\u03ba\u2080",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.weighted_finite",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (self : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w),\n  \u222b\u207b (x : \u03a9), w x * ENNReal.ofReal (1 / \u03c9 x) \u2202\u03bc < \u22a4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.InfraredRepairData.\u03ba\u2080_pos",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} {\u03a9 : Type u_3} [inst : MeasurableSpace \u03a9] {A : GptLean.DFT.StateModel State Pair}\n  {number : State \u2192 ENNReal} {\u03bc : MeasureTheory.Measure \u03a9} {\u03c9 : \u03a9 \u2192 \u211d} {w : \u03a9 \u2192 ENNReal}\n  (self : GptLean.AttainmentConstruction.InfraredRepairData A number \u03bc \u03c9 w), 0 < self.\u03ba\u2080",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.attainment_of_cutoff_repair",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} (A : GptLean.DFT.StateModel State Pair) (number : State \u2192 ENNReal) (d : Pair)\n  {F \u03ba\u2080 C : \u211d} {err : \u211d \u2192 \u211d},\n  GptLean.DFT.search A d = \u2191F \u2192\n    0 < \u03ba\u2080 \u2192\n      Filter.Tendsto err (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) \u2192\n        (\u2200 (s : State),\n            A.density s = d \u2192\n              \u2200 (\u03ba : \u211d),\n                0 < \u03ba \u2192\n                  \u03ba < \u03ba\u2080 \u2192\n                    \u2203 r,\n                      A.density r = d \u2227\n                        A.energy r \u2264 A.energy s + err \u03ba \u2227\n                          number r \u2264 ENNReal.ofReal (A.energy s / \u03ba\u2080 + 2 * ((A.energy s - F) / \u03ba) + C)) \u2192\n          GptLean.Attainment.PhotonLossInput State (fun s => A.density s = d) A.energy number \u2192\n            \u2203 s, A.density s = d \u2227 A.energy s = F \u2227 number s < \u22a4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hF",
+       "type": "GptLean.DFT.search A d = \u2191F",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba\u2080",
+       "type": "0 < \u03ba\u2080",
+       "type_truncated": false
+      },
+      {
+       "name": "herr",
+       "type": "Filter.Tendsto err (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "hrepair",
+       "type": "\u2200 (s : State),\n  A.density s = d \u2192\n    \u2200 (\u03ba : \u211d),\n      0 < \u03ba \u2192\n        \u03ba < \u03ba\u2080 \u2192\n          \u2203 r,\n            A.density r = d \u2227\n              A.energy r \u2264 A.energy s + err \u03ba \u2227\n                number r \u2264 ENNReal.ofReal (A.energy s / \u03ba\u2080 + 2 * ((A.energy s - F) / \u03ba) + C)",
+       "type_truncated": false
+      },
+      {
+       "name": "hloss",
+       "type": "GptLean.Attainment.PhotonLossInput State (fun s => A.density s = d) A.energy number",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.exists_minimizing_sequence",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} (A : GptLean.DFT.StateModel State Pair) (d : Pair) {F : \u211d},\n  GptLean.DFT.search A d = \u2191F \u2192\n    \u2203 s,\n      (\u2200 (n : \u2115), A.density (s n) = d) \u2227\n        (\u2200 (n : \u2115), F \u2264 A.energy (s n)) \u2227\n          (\u2200 (n : \u2115), A.energy (s n) < F + 1 / (\u2191n + 1)) \u2227\n            Filter.Tendsto (fun n => A.energy (s n)) Filter.atTop (nhds F)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hF",
+       "type": "GptLean.DFT.search A d = \u2191F",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentConstruction.exists_near_minimizer",
+     "statement": "\u2200 {State : Type u_1} {Pair : Type u_2} (A : GptLean.DFT.StateModel State Pair) (d : Pair) {F \u03b5 : \u211d},\n  GptLean.DFT.search A d = \u2191F \u2192 0 < \u03b5 \u2192 \u2203 s, A.density s = d \u2227 A.energy s < F + \u03b5",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hF",
+       "type": "GptLean.DFT.search A d = \u2191F",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysical.all_conclusions_of_optimized_removal",
+     "statement": "\u2200 {X : Type u_1} {Test : Type u_2} {Pair : Type u_3} {Pure : Type u_4} {Potential : Type u_5} {\u03a9 : Type u_6}\n  {\u03a9density : Type u_7} [inst : NormedAddCommGroup X] [CompleteSpace X] [inst_2 : NormedAddCommGroup Pair]\n  [inst_3 : NormedSpace \u211d Pair] [inst_4 : MeasurableSpace \u03a9] [inst_5 : MeasurableSpace \u03a9density]\n  (D : GptLean.PhotonLoss.LocalizationData X) (T : GptLean.PhotonLoss.TraceData D Test)\n  (J : GptLean.PhotonLoss.LocalizationEstimates D T) (pair : GptLean.PhotonLoss.FiniteEnergyState D T \u2192 Pair)\n  (pairTest : Test \u2192 Pair \u2192 \u211d),\n  (\u2200 (t : Test), Continuous (pairTest t)) \u2192\n    (\u2200 (d d' : Pair), (\u2200 (t : Test), pairTest t d = pairTest t d') \u2192 d = d') \u2192\n      (\u2200 (t : Test) (s : GptLean.PhotonLoss.FiniteEnergyState D T), T.test t \u2191s = pairTest t (pair s)) \u2192\n        \u2200 (\u03bcdensity : MeasureTheory.Measure \u03a9density) (density : X \u2192 \u21a5(MeasureTheory.Lp \u211d 1 \u03bcdensity))\n          (densityComponent : Pair \u2192 \u21a5(MeasureTheory.Lp \u211d 1 \u03bcdensity)),\n          Continuous densityComponent \u2192\n            (\u2200 (s : GptLean.PhotonLoss.FiniteEnergyState D T), density \u2191s = densityComponent (pair s)) \u2192\n              (J.electronicTight = fun u => \u2203 \u03c1, Filter.Tendsto (fun n => density (u n)) Filter.atTop (nhds \u03c1)) \u2192\n                \u2200 (\u03bc : MeasureTheory.Measure \u03a9) [MeasureTheory.SFinite \u03bc] (\u03c9 : \u03a9 \u2192 \u211d) (w : \u03a9 \u2192 ENNReal)\n                  (moments :\n                    GptLean.InfraredRepair.InfraredMoments (GptLean.PhotonLoss.finiteEnergyModel D T pair)\n                      (fun s => T.number \u2191s) \u03bc \u03c9 w)\n                  {C e : \u211d},\n                  0 \u2264 C \u2192\n                    0 \u2264 e \u2192\n                      (\u2200 (s : GptLean.PhotonLoss.FiniteEnergyState D T) (\u03ba : \u211d),\n                          0 < \u03ba \u2192\n                            \u03ba \u2264 1 \u2192\n                              \u2203 r,\n                                pair r = pair s \u2227\n                                  (T.energy \u2191r).toReal \u2264\n                                      (T.energy \u2191s).toReal - moments.softEnergy s \u03ba +\n                                        C *\n                                          GptLean.SoftPurification.removalError e \u03ba\n                                            (\u221a(GptLean.CutoffProfile.asq \u03bc \u03c9 w \u03ba))\n                                            (\u221a(GptLean.CutoffProfile.bsq \u03bc \u03c9 w \u03ba)) (moments.softEnergy s \u03ba) \u2227\n                                    T.number \u2191r \u2264 ENNReal.ofReal (moments.hardNumber s \u03ba)) \u2192\n                        \u2200 (A : GptLean.DFT.StateModel Pure Pair) (m\u2080 : GptLean.PhotonLoss.FiniteEnergyState D T),\n                          GptLean.DFT.MixtureClosed (GptLean.PhotonLoss.finiteEnergyModel D T pair) \u2192\n                            \u2200 (emb : GptLean.DFT.PureEmbedding A (GptLean.PhotonLoss.finiteEnergyModel D T pair))\n                              (duality : Potential \u2192 Pair \u2192 \u211d),\n                              (\u2200 (m : GptLean.PhotonLoss.FiniteEnergyState D T) (v : Potential),\n                                  Nonempty\n                                    (GptLean.Theorem48.SpectralEnsemble A\n                                      (GptLean.PhotonLoss.finiteEnergyModel D T pair) duality m v)) \u2192\n                                GptLean.DFT.FenchelMoreau duality \u2192\n                                  \u2203 Cnumber,\n                                    0 \u2264 Cnumber \u2227\n                                      (\u2200 (d : Pair),\n                                          GptLean.DFT.search (GptLean.PhotonLoss.finiteEnergyModel D T pair) d < \u22a4 \u2192\n                                            \u2203 m, pair m = d \u2227 \u22ef \u2227 \u22ef) \u2227\n                                        (\u2200 (m : GptLean.PhotonLoss.FiniteEnergyState D T),\n                                            \u2191\u22ef =\n                                                GptLean.DFT.search (GptLean.PhotonLoss.finiteEnergyModel D T pair)\n                                                  (pair m) \u2192\n                                              T.number \u22ef \u2264 ENNReal.ofReal \u22ef) \u2227\n                                          LowerSemicontinuous\n                                              (GptLean.D",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": true,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysical.3583643477._hygCtx._hyg.12",
+       "type": "CompleteSpace X",
+       "type_truncated": false
+      },
+      {
+       "name": "hcontinuous",
+       "type": "\u2200 (t : Test), Continuous (pairTest t)",
+       "type_truncated": false
+      },
+      {
+       "name": "hseparates",
+       "type": "\u2200 (d d' : Pair), (\u2200 (t : Test), pairTest t d = pairTest t d') \u2192 d = d'",
+       "type_truncated": false
+      },
+      {
+       "name": "htest",
+       "type": "\u2200 (t : Test) (s : GptLean.PhotonLoss.FiniteEnergyState D T), T.test t \u2191s = pairTest t (pair s)",
+       "type_truncated": false
+      },
+      {
+       "name": "hcomponent",
+       "type": "Continuous densityComponent",
+       "type_truncated": false
+      },
+      {
+       "name": "hdensity",
+       "type": "\u2200 (s : GptLean.PhotonLoss.FiniteEnergyState D T), density \u2191s = densityComponent (pair s)",
+       "type_truncated": false
+      },
+      {
+       "name": "htight",
+       "type": "J.electronicTight = fun u => \u2203 \u03c1, Filter.Tendsto (fun n => density (u n)) Filter.atTop (nhds \u03c1)",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysical.3583643477._hygCtx._hyg.173",
+       "type": "MeasureTheory.SFinite \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "0 \u2264 C",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "0 \u2264 e",
+       "type_truncated": false
+      },
+      {
+       "name": "hremoval",
+       "type": "\u2200 (s : GptLean.PhotonLoss.FiniteEnergyState D T) (\u03ba : \u211d),\n  0 < \u03ba \u2192\n    \u03ba \u2264 1 \u2192\n      \u2203 r,\n        pair r = pair s \u2227\n          (T.energy \u2191r).toReal \u2264\n              (T.energy \u2191s).toReal - moments.softEnergy s \u03ba +\n                C *\n                  GptLean.SoftPurification.removalError e \u03ba (\u221a(GptLean.CutoffProfile.asq \u03bc \u03c9 w \u03ba))\n                    (\u221a(GptLean.CutoffProfile.bsq \u03bc \u03c9 w \u03ba)) (moments.softEnergy s \u03ba) \u2227\n            T.number \u2191r \u2264 ENNReal.ofReal (moments.hardNumber s \u03ba)",
+       "type_truncated": false
+      },
+      {
+       "name": "hmix",
+       "type": "GptLean.DFT.MixtureClosed (GptLean.PhotonLoss.finiteEnergyModel D T pair)",
+       "type_truncated": false
+      },
+      {
+       "name": "spectral",
+       "type": "\u2200 (m : GptLean.PhotonLoss.FiniteEnergyState D T) (v : Potential),\n  Nonempty (GptLean.Theorem48.SpectralEnsemble A (GptLean.PhotonLoss.finiteEnergyModel D T pair) duality m v)",
+       "type_truncated": false
+      },
+      {
+       "name": "fm",
+       "type": "GptLean.DFT.FenchelMoreau duality",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysicalRemoval.CommonRemovalInput.number_identification",
+     "statement": "\u2200 {Q : Type u_1} {\u03a9 : Type u_2} {G : Type u_3} {Ho : Type u_4} {H : Type u_5} {Hr : Type u_6} {F : Type u_7}\n  {T : Type u_8} {Hfull : Type u_9} {Tfull : Type u_10} {Marginal : Type u_11} {HardMarginal : Type u_12}\n  {DensityTest : Type u_13} {CurrentTest : Type u_14} {\u03b9 : Type u_15} [inst : MeasurableSpace Q]\n  [inst_1 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure Q} {\u03bd : MeasureTheory.Measure \u03a9}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_3 : MeasureTheory.SFinite \u03bd]\n  [inst_4 : MeasureTheory.IsSeparable \u03bd] {N : \u2115} [inst_5 : NormedAddCommGroup Ho] [inst_6 : InnerProductSpace \u2102 Ho]\n  [inst_7 : NormedAddCommGroup H] [inst_8 : InnerProductSpace \u2102 H] [inst_9 : NormedAddCommGroup Hr]\n  [inst_10 : InnerProductSpace \u2102 Hr] [inst_11 : NormedAddCommGroup F] [inst_12 : InnerProductSpace \u2102 F]\n  [inst_13 : NormedAddCommGroup T] [inst_14 : NormedSpace \u211d T] [inst_15 : NormedAddCommGroup Hfull]\n  [inst_16 : InnerProductSpace \u2102 Hfull] [inst_17 : NormedAddCommGroup Tfull] [inst_18 : NormedSpace \u211d Tfull]\n  [inst_19 : NormedAddCommGroup Marginal] [inst_20 : NormedSpace \u211d Marginal] [inst_21 : CompleteSpace Marginal]\n  [inst_22 : NormedAddCommGroup HardMarginal] [inst_23 : NormedSpace \u211d HardMarginal]\n  [inst_24 : CompleteSpace HardMarginal] {Qv : Type u_16} {Hv : Type u_17} {Kv : Type u_18} {Gv : Type u_19}\n  [inst_25 : MeasurableSpace Qv] {\u03bcv : MeasureTheory.Measure Qv} [inst_26 : NormedAddCommGroup Hv]\n  [inst_27 : InnerProductSpace \u2102 Hv], \u22ef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.202",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.205",
+       "type": "MeasureTheory.SFinite \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.208",
+       "type": "MeasureTheory.IsSeparable \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.299",
+       "type": "CompleteSpace Marginal",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.311",
+       "type": "CompleteSpace HardMarginal",
+       "type_truncated": false
+      },
+      {
+       "name": "hstates",
+       "type": "\u2200 (x : Tfull), x \u2208 loss.states \u2194 x \u2208 Trfull.positive \u2227 Trfull.trace x = 1 \u2227 compression x = x",
+       "type_truncated": false
+      },
+      {
+       "name": "henergy",
+       "type": "\u2200 x \u2208 loss.states, trace.energy x = Efull.expectation x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysicalRemoval.CommonRemovalInput.pair_identification",
+     "statement": "\u2200 {Q : Type u_1} {\u03a9 : Type u_2} {G : Type u_3} {Ho : Type u_4} {H : Type u_5} {Hr : Type u_6} {F : Type u_7}\n  {T : Type u_8} {Hfull : Type u_9} {Tfull : Type u_10} {Marginal : Type u_11} {HardMarginal : Type u_12}\n  {DensityTest : Type u_13} {CurrentTest : Type u_14} {\u03b9 : Type u_15} [inst : MeasurableSpace Q]\n  [inst_1 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure Q} {\u03bd : MeasureTheory.Measure \u03a9}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_3 : MeasureTheory.SFinite \u03bd]\n  [inst_4 : MeasureTheory.IsSeparable \u03bd] {N : \u2115} [inst_5 : NormedAddCommGroup Ho] [inst_6 : InnerProductSpace \u2102 Ho]\n  [inst_7 : NormedAddCommGroup H] [inst_8 : InnerProductSpace \u2102 H] [inst_9 : NormedAddCommGroup Hr]\n  [inst_10 : InnerProductSpace \u2102 Hr] [inst_11 : NormedAddCommGroup F] [inst_12 : InnerProductSpace \u2102 F]\n  [inst_13 : NormedAddCommGroup T] [inst_14 : NormedSpace \u211d T] [inst_15 : NormedAddCommGroup Hfull]\n  [inst_16 : InnerProductSpace \u2102 Hfull] [inst_17 : NormedAddCommGroup Tfull] [inst_18 : NormedSpace \u211d Tfull]\n  [inst_19 : NormedAddCommGroup Marginal] [inst_20 : NormedSpace \u211d Marginal] [inst_21 : CompleteSpace Marginal]\n  [inst_22 : NormedAddCommGroup HardMarginal] [inst_23 : NormedSpace \u211d HardMarginal]\n  [inst_24 : CompleteSpace HardMarginal] {Qv : Type u_16} {Hv : Type u_17} {Kv : Type u_18} {Gv : Type u_19}\n  [inst_25 : MeasurableSpace Qv] {\u03bcv : MeasureTheory.Measure Qv} [inst_26 : NormedAddCommGroup Hv]\n  [inst_27 : InnerProductSpace \u2102 Hv], \u22ef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.202",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.205",
+       "type": "MeasureTheory.SFinite \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.208",
+       "type": "MeasureTheory.IsSeparable \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.299",
+       "type": "CompleteSpace Marginal",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.311",
+       "type": "CompleteSpace HardMarginal",
+       "type_truncated": false
+      },
+      {
+       "name": "hstates",
+       "type": "\u2200 (x : Tfull), x \u2208 loss.states \u2194 x \u2208 Trfull.positive \u2227 Trfull.trace x = 1 \u2227 compression x = x",
+       "type_truncated": false
+      },
+      {
+       "name": "henergy",
+       "type": "\u2200 x \u2208 loss.states, trace.energy x = Efull.expectation x",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.lattice.pair.rho r =\u1d50[\u03c1Measure] self.lattice.pair.rho m",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.lattice.pair.currentDensity r =\u1d50[\u03c1Measure] self.lattice.pair.currentDensity m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysicalRemoval.CommonRemovalInput.repair",
+     "statement": "\u2200 {Q : Type u_1} {\u03a9 : Type u_2} {G : Type u_3} {Ho : Type u_4} {H : Type u_5} {Hr : Type u_6} {F : Type u_7}\n  {T : Type u_8} {Hfull : Type u_9} {Tfull : Type u_10} {Marginal : Type u_11} {HardMarginal : Type u_12}\n  {DensityTest : Type u_13} {CurrentTest : Type u_14} {\u03b9 : Type u_15} [inst : MeasurableSpace Q]\n  [inst_1 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure Q} {\u03bd : MeasureTheory.Measure \u03a9}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_3 : MeasureTheory.SFinite \u03bd]\n  [inst_4 : MeasureTheory.IsSeparable \u03bd] {N : \u2115} [inst_5 : NormedAddCommGroup Ho] [inst_6 : InnerProductSpace \u2102 Ho]\n  [inst_7 : NormedAddCommGroup H] [inst_8 : InnerProductSpace \u2102 H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]\n  [inst_11 : NormedAddCommGroup Hr] [inst_12 : InnerProductSpace \u2102 Hr] [inst_13 : NormedAddCommGroup F]\n  [inst_14 : InnerProductSpace \u2102 F] [inst_15 : NormedAddCommGroup T] [inst_16 : NormedSpace \u211d T] [CompleteSpace T]\n  [inst_18 : NormedAddCommGroup Hfull] [inst_19 : InnerProductSpace \u2102 Hfull] [inst_20 : NormedAddCommGroup Tfull]\n  [inst_21 : NormedSpace \u211d Tfull] [CompleteSpace Tfull] [inst_23 : NormedAddCommGroup Marginal]\n  [inst_24 : NormedSpace \u211d Marginal] [inst_25 : CompleteSpace Marginal] [inst_26 : NormedAddCommGroup HardMarginal]\n  [inst_27 : NormedSpace \u211d HardMarginal] [inst_28 : CompleteSpace HardMarginal] {Qv : Type u_16} {Hv : Type u_17}\n  {Kv : Type u_18} {Gv : Type u_19}, \u22ef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.1468095256._hygCtx._hyg.27",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.1468095256._hygCtx._hyg.30",
+       "type": "MeasureTheory.SFinite \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.1468095256._hygCtx._hyg.33",
+       "type": "MeasureTheory.IsSeparable \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.1468095256._hygCtx._hyg.58",
+       "type": "CompleteSpace H",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.1468095256._hygCtx._hyg.61",
+       "type": "TopologicalSpace.SeparableSpace H",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.1468095256._hygCtx._hyg.91",
+       "type": "CompleteSpace T",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.1468095256._hygCtx._hyg.112",
+       "type": "CompleteSpace Tfull",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.1468095256._hygCtx._hyg.124",
+       "type": "CompleteSpace Marginal",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.1468095256._hygCtx._hyg.136",
+       "type": "CompleteSpace HardMarginal",
+       "type_truncated": false
+      },
+      {
+       "name": "hstates",
+       "type": "\u2200 (x : Tfull), x \u2208 loss.states \u2194 x \u2208 Trfull.positive \u2227 Trfull.trace x = 1 \u2227 compression x = x",
+       "type_truncated": false
+      },
+      {
+       "name": "henergy",
+       "type": "\u2200 x \u2208 loss.states, trace.energy x = Efull.expectation x",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "0 \u2264 e",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "0 \u2264 C",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba",
+       "type": "0 < \u03ba",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba1",
+       "type": "\u03ba \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysicalRemoval.CommonRemovalInput.soft_identification",
+     "statement": "\u2200 {Q : Type u_1} {\u03a9 : Type u_2} {G : Type u_3} {Ho : Type u_4} {H : Type u_5} {Hr : Type u_6} {F : Type u_7}\n  {T : Type u_8} {Hfull : Type u_9} {Tfull : Type u_10} {Marginal : Type u_11} {HardMarginal : Type u_12}\n  {DensityTest : Type u_13} {CurrentTest : Type u_14} {\u03b9 : Type u_15} [inst : MeasurableSpace Q]\n  [inst_1 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure Q} {\u03bd : MeasureTheory.Measure \u03a9}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_3 : MeasureTheory.SFinite \u03bd]\n  [inst_4 : MeasureTheory.IsSeparable \u03bd] {N : \u2115} [inst_5 : NormedAddCommGroup Ho] [inst_6 : InnerProductSpace \u2102 Ho]\n  [inst_7 : NormedAddCommGroup H] [inst_8 : InnerProductSpace \u2102 H] [inst_9 : NormedAddCommGroup Hr]\n  [inst_10 : InnerProductSpace \u2102 Hr] [inst_11 : NormedAddCommGroup F] [inst_12 : InnerProductSpace \u2102 F]\n  [inst_13 : NormedAddCommGroup T] [inst_14 : NormedSpace \u211d T] [inst_15 : NormedAddCommGroup Hfull]\n  [inst_16 : InnerProductSpace \u2102 Hfull] [inst_17 : NormedAddCommGroup Tfull] [inst_18 : NormedSpace \u211d Tfull]\n  [inst_19 : NormedAddCommGroup Marginal] [inst_20 : NormedSpace \u211d Marginal] [inst_21 : CompleteSpace Marginal]\n  [inst_22 : NormedAddCommGroup HardMarginal] [inst_23 : NormedSpace \u211d HardMarginal]\n  [inst_24 : CompleteSpace HardMarginal] {Qv : Type u_16} {Hv : Type u_17} {Kv : Type u_18} {Gv : Type u_19}\n  [inst_25 : MeasurableSpace Qv] {\u03bcv : MeasureTheory.Measure Qv} [inst_26 : NormedAddCommGroup Hv]\n  [inst_27 : InnerProductSpace \u2102 Hv], \u22ef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.202",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.205",
+       "type": "MeasureTheory.SFinite \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.208",
+       "type": "MeasureTheory.IsSeparable \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.299",
+       "type": "CompleteSpace Marginal",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.311",
+       "type": "CompleteSpace HardMarginal",
+       "type_truncated": false
+      },
+      {
+       "name": "hstates",
+       "type": "\u2200 (x : Tfull), x \u2208 loss.states \u2194 x \u2208 Trfull.positive \u2227 Trfull.trace x = 1 \u2227 compression x = x",
+       "type_truncated": false
+      },
+      {
+       "name": "henergy",
+       "type": "\u2200 x \u2208 loss.states, trace.energy x = Efull.expectation x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysicalRemoval.CommonRemovalInput.target_number",
+     "statement": "\u2200 {Q : Type u_1} {\u03a9 : Type u_2} {G : Type u_3} {Ho : Type u_4} {H : Type u_5} {Hr : Type u_6} {F : Type u_7}\n  {T : Type u_8} {Hfull : Type u_9} {Tfull : Type u_10} {Marginal : Type u_11} {HardMarginal : Type u_12}\n  {DensityTest : Type u_13} {CurrentTest : Type u_14} {\u03b9 : Type u_15} [inst : MeasurableSpace Q]\n  [inst_1 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure Q} {\u03bd : MeasureTheory.Measure \u03a9}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_3 : MeasureTheory.SFinite \u03bd]\n  [inst_4 : MeasureTheory.IsSeparable \u03bd] {N : \u2115} [inst_5 : NormedAddCommGroup Ho] [inst_6 : InnerProductSpace \u2102 Ho]\n  [inst_7 : NormedAddCommGroup H] [inst_8 : InnerProductSpace \u2102 H] [inst_9 : NormedAddCommGroup Hr]\n  [inst_10 : InnerProductSpace \u2102 Hr] [inst_11 : NormedAddCommGroup F] [inst_12 : InnerProductSpace \u2102 F]\n  [inst_13 : NormedAddCommGroup T] [inst_14 : NormedSpace \u211d T] [inst_15 : NormedAddCommGroup Hfull]\n  [inst_16 : InnerProductSpace \u2102 Hfull] [inst_17 : NormedAddCommGroup Tfull] [inst_18 : NormedSpace \u211d Tfull]\n  [inst_19 : NormedAddCommGroup Marginal] [inst_20 : NormedSpace \u211d Marginal] [inst_21 : CompleteSpace Marginal]\n  [inst_22 : NormedAddCommGroup HardMarginal] [inst_23 : NormedSpace \u211d HardMarginal]\n  [inst_24 : CompleteSpace HardMarginal] {Qv : Type u_16} {Hv : Type u_17} {Kv : Type u_18} {Gv : Type u_19}\n  [inst_25 : MeasurableSpace Qv] {\u03bcv : MeasureTheory.Measure Qv} [inst_26 : NormedAddCommGroup Hv]\n  [inst_27 : InnerProductSpace \u2102 Hv], \u22ef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.202",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.205",
+       "type": "MeasureTheory.SFinite \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.208",
+       "type": "MeasureTheory.IsSeparable \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.299",
+       "type": "CompleteSpace Marginal",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3117384764._hygCtx._hyg.311",
+       "type": "CompleteSpace HardMarginal",
+       "type_truncated": false
+      },
+      {
+       "name": "hstates",
+       "type": "\u2200 (x : Tfull), x \u2208 loss.states \u2194 x \u2208 Trfull.positive \u2227 Trfull.trace x = 1 \u2227 compression x = x",
+       "type_truncated": false
+      },
+      {
+       "name": "henergy",
+       "type": "\u2200 x \u2208 loss.states, trace.energy x = Efull.expectation x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysicalRemoval.LatticeRemovalInput.hU",
+     "statement": "\u2200 {Q : Type u_1} {\u03a9 : Type u_2} {G : Type u_3} {Ho : Type u_4} {H : Type u_5} {Hr : Type u_6} {F : Type u_7}\n  {T : Type u_8} {Hfull : Type u_9} {Tfull : Type u_10} {Marginal : Type u_11} {HardMarginal : Type u_12}\n  {DensityTest : Type u_13} {CurrentTest : Type u_14} {\u03b9 : Type u_15} [inst : MeasurableSpace Q]\n  [inst_1 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure Q} {\u03bd : MeasureTheory.Measure \u03a9}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_3 : MeasureTheory.SFinite \u03bd]\n  [inst_4 : MeasureTheory.IsSeparable \u03bd] {N : \u2115} [inst_5 : NormedAddCommGroup Ho] [inst_6 : InnerProductSpace \u2102 Ho]\n  [inst_7 : NormedAddCommGroup H] [inst_8 : InnerProductSpace \u2102 H] [inst_9 : NormedAddCommGroup Hr]\n  [inst_10 : InnerProductSpace \u2102 Hr] [inst_11 : NormedAddCommGroup F] [inst_12 : InnerProductSpace \u2102 F]\n  [inst_13 : NormedAddCommGroup T] [inst_14 : NormedSpace \u211d T] [inst_15 : NormedAddCommGroup Hfull]\n  [inst_16 : InnerProductSpace \u2102 Hfull] [inst_17 : NormedAddCommGroup Tfull] [inst_18 : NormedSpace \u211d Tfull]\n  [inst_19 : NormedAddCommGroup Marginal] [inst_20 : NormedSpace \u211d Marginal] [inst_21 : CompleteSpace Marginal]\n  [inst_22 : NormedAddCommGroup HardMarginal] [inst_23 : NormedSpace \u211d HardMarginal]\n  [inst_24 : CompleteSpace HardMarginal] {Qv : Type u_16} {Hv : Type u_17} {Kv : Type u_18} {Gv : Type u_19}\n  [inst_25 : MeasurableSpace Qv] {\u03bcv : MeasureTheory.Measure Qv} [inst_26 : NormedAddCommGroup Hv]\n  [inst_27 : InnerProductSpace \u2102 Hv], \u22ef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.197",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.200",
+       "type": "MeasureTheory.SFinite \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.203",
+       "type": "MeasureTheory.IsSeparable \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.294",
+       "type": "CompleteSpace Marginal",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.306",
+       "type": "CompleteSpace HardMarginal",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasureTheory.AEStronglyMeasurable g MeasureTheory.volume",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (x : GptLean.SymmetricLift.Configuration N), |g x| \u2264 C",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191\u2191v =\u1d50[MeasureTheory.volume] fun x => \u2191(g x) \u2022 \u2191\u2191u x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysicalRemoval.LatticeRemovalInput.hUr",
+     "statement": "\u2200 {Q : Type u_1} {\u03a9 : Type u_2} {G : Type u_3} {Ho : Type u_4} {H : Type u_5} {Hr : Type u_6} {F : Type u_7}\n  {T : Type u_8} {Hfull : Type u_9} {Tfull : Type u_10} {Marginal : Type u_11} {HardMarginal : Type u_12}\n  {DensityTest : Type u_13} {CurrentTest : Type u_14} {\u03b9 : Type u_15} [inst : MeasurableSpace Q]\n  [inst_1 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure Q} {\u03bd : MeasureTheory.Measure \u03a9}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_3 : MeasureTheory.SFinite \u03bd]\n  [inst_4 : MeasureTheory.IsSeparable \u03bd] {N : \u2115} [inst_5 : NormedAddCommGroup Ho] [inst_6 : InnerProductSpace \u2102 Ho]\n  [inst_7 : NormedAddCommGroup H] [inst_8 : InnerProductSpace \u2102 H] [inst_9 : NormedAddCommGroup Hr]\n  [inst_10 : InnerProductSpace \u2102 Hr] [inst_11 : NormedAddCommGroup F] [inst_12 : InnerProductSpace \u2102 F]\n  [inst_13 : NormedAddCommGroup T] [inst_14 : NormedSpace \u211d T] [inst_15 : NormedAddCommGroup Hfull]\n  [inst_16 : InnerProductSpace \u2102 Hfull] [inst_17 : NormedAddCommGroup Tfull] [inst_18 : NormedSpace \u211d Tfull]\n  [inst_19 : NormedAddCommGroup Marginal] [inst_20 : NormedSpace \u211d Marginal] [inst_21 : CompleteSpace Marginal]\n  [inst_22 : NormedAddCommGroup HardMarginal] [inst_23 : NormedSpace \u211d HardMarginal]\n  [inst_24 : CompleteSpace HardMarginal] {Qv : Type u_16} {Hv : Type u_17} {Kv : Type u_18} {Gv : Type u_19}\n  [inst_25 : MeasurableSpace Qv] {\u03bcv : MeasureTheory.Measure Qv} [inst_26 : NormedAddCommGroup Hv]\n  [inst_27 : InnerProductSpace \u2102 Hv], \u22ef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.197",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.200",
+       "type": "MeasureTheory.SFinite \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.203",
+       "type": "MeasureTheory.IsSeparable \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.294",
+       "type": "CompleteSpace Marginal",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.306",
+       "type": "CompleteSpace HardMarginal",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasureTheory.AEStronglyMeasurable g MeasureTheory.volume",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (x : GptLean.SymmetricLift.Configuration N), |g x| \u2264 C",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191\u2191v =\u1d50[MeasureTheory.volume] fun x => \u2191(g x) \u2022 \u2191\u2191u x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysicalRemoval.LatticeRemovalInput.hVac",
+     "statement": "\u2200 {Q : Type u_1} {\u03a9 : Type u_2} {G : Type u_3} {Ho : Type u_4} {H : Type u_5} {Hr : Type u_6} {F : Type u_7}\n  {T : Type u_8} {Hfull : Type u_9} {Tfull : Type u_10} {Marginal : Type u_11} {HardMarginal : Type u_12}\n  {DensityTest : Type u_13} {CurrentTest : Type u_14} {\u03b9 : Type u_15} [inst : MeasurableSpace Q]\n  [inst_1 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure Q} {\u03bd : MeasureTheory.Measure \u03a9}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_3 : MeasureTheory.SFinite \u03bd]\n  [inst_4 : MeasureTheory.IsSeparable \u03bd] {N : \u2115} [inst_5 : NormedAddCommGroup Ho] [inst_6 : InnerProductSpace \u2102 Ho]\n  [inst_7 : NormedAddCommGroup H] [inst_8 : InnerProductSpace \u2102 H] [inst_9 : NormedAddCommGroup Hr]\n  [inst_10 : InnerProductSpace \u2102 Hr] [inst_11 : NormedAddCommGroup F] [inst_12 : InnerProductSpace \u2102 F]\n  [inst_13 : NormedAddCommGroup T] [inst_14 : NormedSpace \u211d T] [inst_15 : NormedAddCommGroup Hfull]\n  [inst_16 : InnerProductSpace \u2102 Hfull] [inst_17 : NormedAddCommGroup Tfull] [inst_18 : NormedSpace \u211d Tfull]\n  [inst_19 : NormedAddCommGroup Marginal] [inst_20 : NormedSpace \u211d Marginal] [inst_21 : CompleteSpace Marginal]\n  [inst_22 : NormedAddCommGroup HardMarginal] [inst_23 : NormedSpace \u211d HardMarginal]\n  [inst_24 : CompleteSpace HardMarginal] {Qv : Type u_16} {Hv : Type u_17} {Kv : Type u_18} {Gv : Type u_19}\n  [inst_25 : MeasurableSpace Qv] {\u03bcv : MeasureTheory.Measure Qv} [inst_26 : NormedAddCommGroup Hv]\n  [inst_27 : InnerProductSpace \u2102 Hv], \u22ef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.197",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.200",
+       "type": "MeasureTheory.SFinite \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.203",
+       "type": "MeasureTheory.IsSeparable \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.294",
+       "type": "CompleteSpace Marginal",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.306",
+       "type": "CompleteSpace HardMarginal",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysicalRemoval.LatticeRemovalInput.hVacDomain",
+     "statement": "\u2200 {Q : Type u_1} {\u03a9 : Type u_2} {G : Type u_3} {Ho : Type u_4} {H : Type u_5} {Hr : Type u_6} {F : Type u_7}\n  {T : Type u_8} {Hfull : Type u_9} {Tfull : Type u_10} {Marginal : Type u_11} {HardMarginal : Type u_12}\n  {DensityTest : Type u_13} {CurrentTest : Type u_14} {\u03b9 : Type u_15} [inst : MeasurableSpace Q]\n  [inst_1 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure Q} {\u03bd : MeasureTheory.Measure \u03a9}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_3 : MeasureTheory.SFinite \u03bd]\n  [inst_4 : MeasureTheory.IsSeparable \u03bd] {N : \u2115} [inst_5 : NormedAddCommGroup Ho] [inst_6 : InnerProductSpace \u2102 Ho]\n  [inst_7 : NormedAddCommGroup H] [inst_8 : InnerProductSpace \u2102 H] [inst_9 : NormedAddCommGroup Hr]\n  [inst_10 : InnerProductSpace \u2102 Hr] [inst_11 : NormedAddCommGroup F] [inst_12 : InnerProductSpace \u2102 F]\n  [inst_13 : NormedAddCommGroup T] [inst_14 : NormedSpace \u211d T] [inst_15 : NormedAddCommGroup Hfull]\n  [inst_16 : InnerProductSpace \u2102 Hfull] [inst_17 : NormedAddCommGroup Tfull] [inst_18 : NormedSpace \u211d Tfull]\n  [inst_19 : NormedAddCommGroup Marginal] [inst_20 : NormedSpace \u211d Marginal] [inst_21 : CompleteSpace Marginal]\n  [inst_22 : NormedAddCommGroup HardMarginal] [inst_23 : NormedSpace \u211d HardMarginal]\n  [inst_24 : CompleteSpace HardMarginal] {Qv : Type u_16} {Hv : Type u_17} {Kv : Type u_18} {Gv : Type u_19}\n  [inst_25 : MeasurableSpace Qv] {\u03bcv : MeasureTheory.Measure Qv} [inst_26 : NormedAddCommGroup Hv]\n  [inst_27 : InnerProductSpace \u2102 Hv], \u22ef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.197",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.200",
+       "type": "MeasureTheory.SFinite \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.203",
+       "type": "MeasureTheory.IsSeparable \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.294",
+       "type": "CompleteSpace Marginal",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.306",
+       "type": "CompleteSpace HardMarginal",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysicalRemoval.LatticeRemovalInput.hVacOrth",
+     "statement": "\u2200 {Q : Type u_1} {\u03a9 : Type u_2} {G : Type u_3} {Ho : Type u_4} {H : Type u_5} {Hr : Type u_6} {F : Type u_7}\n  {T : Type u_8} {Hfull : Type u_9} {Tfull : Type u_10} {Marginal : Type u_11} {HardMarginal : Type u_12}\n  {DensityTest : Type u_13} {CurrentTest : Type u_14} {\u03b9 : Type u_15} [inst : MeasurableSpace Q]\n  [inst_1 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure Q} {\u03bd : MeasureTheory.Measure \u03a9}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_3 : MeasureTheory.SFinite \u03bd]\n  [inst_4 : MeasureTheory.IsSeparable \u03bd] {N : \u2115} [inst_5 : NormedAddCommGroup Ho] [inst_6 : InnerProductSpace \u2102 Ho]\n  [inst_7 : NormedAddCommGroup H] [inst_8 : InnerProductSpace \u2102 H] [inst_9 : NormedAddCommGroup Hr]\n  [inst_10 : InnerProductSpace \u2102 Hr] [inst_11 : NormedAddCommGroup F] [inst_12 : InnerProductSpace \u2102 F]\n  [inst_13 : NormedAddCommGroup T] [inst_14 : NormedSpace \u211d T] [inst_15 : NormedAddCommGroup Hfull]\n  [inst_16 : InnerProductSpace \u2102 Hfull] [inst_17 : NormedAddCommGroup Tfull] [inst_18 : NormedSpace \u211d Tfull]\n  [inst_19 : NormedAddCommGroup Marginal] [inst_20 : NormedSpace \u211d Marginal] [inst_21 : CompleteSpace Marginal]\n  [inst_22 : NormedAddCommGroup HardMarginal] [inst_23 : NormedSpace \u211d HardMarginal]\n  [inst_24 : CompleteSpace HardMarginal] {Qv : Type u_16} {Hv : Type u_17} {Kv : Type u_18} {Gv : Type u_19}\n  [inst_25 : MeasurableSpace Qv] {\u03bcv : MeasureTheory.Measure Qv} [inst_26 : NormedAddCommGroup Hv]\n  [inst_27 : InnerProductSpace \u2102 Hv], \u22ef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.197",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.200",
+       "type": "MeasureTheory.SFinite \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.203",
+       "type": "MeasureTheory.IsSeparable \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.294",
+       "type": "CompleteSpace Marginal",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.306",
+       "type": "CompleteSpace HardMarginal",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysicalRemoval.LatticeRemovalInput.hVacZero",
+     "statement": "\u2200 {Q : Type u_1} {\u03a9 : Type u_2} {G : Type u_3} {Ho : Type u_4} {H : Type u_5} {Hr : Type u_6} {F : Type u_7}\n  {T : Type u_8} {Hfull : Type u_9} {Tfull : Type u_10} {Marginal : Type u_11} {HardMarginal : Type u_12}\n  {DensityTest : Type u_13} {CurrentTest : Type u_14} {\u03b9 : Type u_15} [inst : MeasurableSpace Q]\n  [inst_1 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure Q} {\u03bd : MeasureTheory.Measure \u03a9}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_3 : MeasureTheory.SFinite \u03bd]\n  [inst_4 : MeasureTheory.IsSeparable \u03bd] {N : \u2115} [inst_5 : NormedAddCommGroup Ho] [inst_6 : InnerProductSpace \u2102 Ho]\n  [inst_7 : NormedAddCommGroup H] [inst_8 : InnerProductSpace \u2102 H] [inst_9 : NormedAddCommGroup Hr]\n  [inst_10 : InnerProductSpace \u2102 Hr] [inst_11 : NormedAddCommGroup F] [inst_12 : InnerProductSpace \u2102 F]\n  [inst_13 : NormedAddCommGroup T] [inst_14 : NormedSpace \u211d T] [inst_15 : NormedAddCommGroup Hfull]\n  [inst_16 : InnerProductSpace \u2102 Hfull] [inst_17 : NormedAddCommGroup Tfull] [inst_18 : NormedSpace \u211d Tfull]\n  [inst_19 : NormedAddCommGroup Marginal] [inst_20 : NormedSpace \u211d Marginal] [inst_21 : CompleteSpace Marginal]\n  [inst_22 : NormedAddCommGroup HardMarginal] [inst_23 : NormedSpace \u211d HardMarginal]\n  [inst_24 : CompleteSpace HardMarginal] {Qv : Type u_16} {Hv : Type u_17} {Kv : Type u_18} {Gv : Type u_19}\n  [inst_25 : MeasurableSpace Qv] {\u03bcv : MeasureTheory.Measure Qv} [inst_26 : NormedAddCommGroup Hv]\n  [inst_27 : InnerProductSpace \u2102 Hv], \u22ef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.197",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.200",
+       "type": "MeasureTheory.SFinite \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.203",
+       "type": "MeasureTheory.IsSeparable \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.294",
+       "type": "CompleteSpace Marginal",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.306",
+       "type": "CompleteSpace HardMarginal",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GptLean.AttainmentPhysicalRemoval.LatticeRemovalInput.hW",
+     "statement": "\u2200 {Q : Type u_1} {\u03a9 : Type u_2} {G : Type u_3} {Ho : Type u_4} {H : Type u_5} {Hr : Type u_6} {F : Type u_7}\n  {T : Type u_8} {Hfull : Type u_9} {Tfull : Type u_10} {Marginal : Type u_11} {HardMarginal : Type u_12}\n  {DensityTest : Type u_13} {CurrentTest : Type u_14} {\u03b9 : Type u_15} [inst : MeasurableSpace Q]\n  [inst_1 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure Q} {\u03bd : MeasureTheory.Measure \u03a9}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_3 : MeasureTheory.SFinite \u03bd]\n  [inst_4 : MeasureTheory.IsSeparable \u03bd] {N : \u2115} [inst_5 : NormedAddCommGroup Ho] [inst_6 : InnerProductSpace \u2102 Ho]\n  [inst_7 : NormedAddCommGroup H] [inst_8 : InnerProductSpace \u2102 H] [inst_9 : NormedAddCommGroup Hr]\n  [inst_10 : InnerProductSpace \u2102 Hr] [inst_11 : NormedAddCommGroup F] [inst_12 : InnerProductSpace \u2102 F]\n  [inst_13 : NormedAddCommGroup T] [inst_14 : NormedSpace \u211d T] [inst_15 : NormedAddCommGroup Hfull]\n  [inst_16 : InnerProductSpace \u2102 Hfull] [inst_17 : NormedAddCommGroup Tfull] [inst_18 : NormedSpace \u211d Tfull]\n  [inst_19 : NormedAddCommGroup Marginal] [inst_20 : NormedSpace \u211d Marginal] [inst_21 : CompleteSpace Marginal]\n  [inst_22 : NormedAddCommGroup HardMarginal] [inst_23 : NormedSpace \u211d HardMarginal]\n  [inst_24 : CompleteSpace HardMarginal] {Qv : Type u_16} {Hv : Type u_17} {Kv : Type u_18} {Gv : Type u_19}\n  [inst_25 : MeasurableSpace Qv] {\u03bcv : MeasureTheory.Measure Qv} [inst_26 : NormedAddCommGroup Hv]\n  [inst_27 : InnerProductSpace \u2102 Hv], \u22ef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.197",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.200",
+       "type": "MeasureTheory.SFinite \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.203",
+       "type": "MeasureTheory.IsSeparable \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.294",
+       "type": "CompleteSpace Marginal",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.GptLean.AttainmentPhysicalRemoval.3810766456._hygCtx._hyg.306",
+       "type": "CompleteSpace HardMarginal",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
   "paper_mappings": null,
   "lean_files": 1281,
   "lean_lines": 195250,
-  "build_seconds": 5400,
+  "build_seconds": 4173,
   "challenge_sorries": 0,
-  "checked_at": "2026-12-27T15:06:49Z",
-  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52116028990"
+  "checked_at": "2026-12-27T17:16:52Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52127666855"
  },
  "xyzw/qedft_pf_pub": {
   "repo": "xyzw/qedft_pf_pub",
