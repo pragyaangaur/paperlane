@@ -656,7 +656,13 @@ def choose_candidates(pending, linked, limit):
         if source == "arxiv":
             budget += (limit - linked_limit) % 2
         rows.sort(key=lambda row: (not row[1]["paper"].get("signals", {}).get("mentions_lean"), row[1].get("attempted_at", ""), row[1]["listed"]))
+        # Reserve up to a quarter for untried metadata links. Keep the
+        # oldest slots and fill unused capacity from the newest papers.
         older = rows[:(budget + 1) // 2]
+        used = {ident for ident, _ in older}
+        leads = [row for row in rows if row[0] not in used and not row[1].get("attempted_at")
+                 and signals.preferred_repo_links(row[1]["paper"].get("signals", {}).get("code_links", []))]
+        older.extend(leads[:budget // 4])
         used = {ident for ident, _ in older}
         newest = sorted((row for row in rows if row[0] not in used), key=lambda row: row[1]["listed"], reverse=True)
         chosen.extend(older + newest[:budget - len(older)])

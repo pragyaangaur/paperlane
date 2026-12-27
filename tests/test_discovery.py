@@ -107,6 +107,13 @@ class DiscoveryTest(unittest.TestCase):
         self.assertIn("arxiv:10", [key for key, _ in chosen])
         self.assertIn("hexagon:1", [key for key, _ in chosen])
 
+    def test_untried_repository_link_gets_a_slot_between_old_and_new(self):
+        pending = [(f"arxiv:{i}", {"listed": str(i), "paper": {"signals": {}}}) for i in range(1, 8)]
+        pending[3][1]["paper"]["signals"]["code_links"] = ["https://github.com/owner/proof"]
+        ids = [key for key, _ in discovery.choose_candidates(pending, [], 7)]
+        self.assertEqual(ids[:4], ["arxiv:1", "arxiv:2", "arxiv:4", "arxiv:7"])
+        self.assertEqual(len(set(ids)), 7)
+
     def test_silent_hexagon_metadata_gets_detail_lookup(self):
         from tests.test_hexagon import work, NOW
         raw = work(pid="2612.00009")
