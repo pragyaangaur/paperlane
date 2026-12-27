@@ -511085,6 +511085,1187 @@
    }
   }
  ],
+ "ixixi/tt-order-dichotomy": [
+  {
+   "checked_at": "2026-12-27T15:25:38Z",
+   "commit": "4f0efb7929c5a27a5b743b8ad5f3a559bb9f9ba5",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 5876,
+   "declarations": {
+    "theorems": 2341,
+    "definitions": 1427,
+    "types": 72,
+    "axioms": 0
+   },
+   "build_seconds": 250,
+   "lean_files": 521,
+   "lean_lines": 57294,
+   "toolchain": "leanprover/lean4:v4.37.1",
+   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "ixixi/tt-order-dichotomy",
+    "path": "",
+    "commit": "4f0efb7929c5a27a5b743b8ad5f3a559bb9f9ba5",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 351,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "source": "pinned revision",
+    "requested_commit": "4f0efb7929c5a27a5b743b8ad5f3a559bb9f9ba5",
+    "theorems": 5876,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 2341,
+     "definitions": 1427,
+     "types": 72,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 2341,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "TTOrder.Auxiliary.Batch.Source.grow",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m D : ℕ} (z : TTOrder.Auxiliary.Batch.Weights K n m)\n  (f : Fin m → TTOrder.Auxiliary.Mat K) {l l' : List K} {x : K},\n  TTOrder.Auxiliary.Batch.Source z f l D x → ∀ (l₀ : List K), l' = l₀ ++ l → TTOrder.Auxiliary.Batch.Source z f l' D x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "TTOrder.Auxiliary.Batch.Source z f l D x",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "l' = l₀ ++ l",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.Source.num",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m D : ℕ} (z : TTOrder.Auxiliary.Batch.Weights K n m)\n  (f : Fin m → TTOrder.Auxiliary.Mat K) {l : List K} {x : K},\n  TTOrder.Auxiliary.Batch.Source z f l D x → ∃ r ≤ D, TTOrder.Auxiliary.Batch.Summands z f l D x r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "TTOrder.Auxiliary.Batch.Source z f l D x",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.assembly",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m D : ℕ} {w : List I} (z : TTOrder.Auxiliary.Batch.Weights K n m)\n  (f : Fin m → TTOrder.Auxiliary.Mat K) (C : TTOrder.Train K n w 1),\n  w ≠ [] →\n    0 < m →\n      (∀ i ∈ w, 0 < n i ∧ n i ≤ D) →\n        have l := TTOrder.Encoding.coefficients C;\n        let out := TTOrder.Encoding.coefficients (TTOrder.Auxiliary.Batch.build z f C);\n        ∃ r,\n          (∀ (j : Fin out.length), TTOrder.Auxiliary.Batch.Summands z f l D out[j] (r j)) ∧\n            ∑ j, 2 * r j ≤ (2 * m ^ 2 * l.length + (9 * m + 9)) * (2 * D)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "w ≠ []",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "0 < m",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ i ∈ w, 0 < n i ∧ n i ≤ D",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.bounded",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m W : ℕ} {w : List I} (z : TTOrder.Auxiliary.Batch.Weights K n m)\n  (f : Fin m → TTOrder.Auxiliary.Mat K) (C : TTOrder.Train K n w 1),\n  0 < m → C.Bounded W → (TTOrder.Auxiliary.Batch.build z f C).Bounded (max 3 (m * W))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hm",
+         "type": "0 < m",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "C.Bounded W",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ≤ (TTOrder.Auxiliary.Batch.word w).length",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.build_eval",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m : ℕ} {w : List I} (z : TTOrder.Auxiliary.Batch.Weights K n m)\n  (f : Fin m → TTOrder.Auxiliary.Mat K) (C : TTOrder.Train K n w 1) (x : TTOrder.Coord (TTOrder.Auxiliary.size n)),\n  (TTOrder.Auxiliary.Batch.build z f C).eval x =\n    ∑ a, TTOrder.Train.weighted (TTOrder.Auxiliary.Batch.cov z x a) C 0 0 * f a (x none) (x (some none))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.close_bond",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {p : ℕ} {u : List (TTOrder.Auxiliary.Axis I)}\n  (C : TTOrder.Train K (TTOrder.Auxiliary.size n) u p) (h : u ≠ []) (t : ℕ),\n  (TTOrder.Auxiliary.Batch.close C h).bond (t + 1) = C.bond (t + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "u ≠ []",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.close_run",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {p : ℕ} {u : List (TTOrder.Auxiliary.Axis I)}\n  (C : TTOrder.Train K (TTOrder.Auxiliary.size n) u p) (h : u ≠ []) (x : TTOrder.Coord (TTOrder.Auxiliary.size n)),\n  (TTOrder.Auxiliary.Batch.close C h).eval x = ∑ i, TTOrder.Train.run x C i 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "u ≠ []",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.dims",
+       "statement": "∀ {I : Type} {n : I → ℕ} {D : ℕ} {w : List I},\n  (∀ i ∈ w, n i ≤ D) → ∀ i ∈ TTOrder.Auxiliary.Batch.word w, TTOrder.Auxiliary.size n i ≤ max 3 (D + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ i ∈ w, n i ≤ D",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "i ∈ TTOrder.Auxiliary.Batch.word w",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.dot_source",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m p q D : ℕ} (z : TTOrder.Auxiliary.Batch.Weights K n m)\n  (f : Fin m → TTOrder.Auxiliary.Mat K) {i : I} (G : TTOrder.Encoding.Core K (n i) p q) (l : List K),\n  n i ≤ D →\n    ∀ (u : Fin (n i + 1)) (a : Fin m) (r : Fin p) (s : Fin q),\n      TTOrder.Auxiliary.Batch.Source z f (TTOrder.Encoding.entries G ++ l) D ((∑ j, z a i u j • G j) r s)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hi",
+         "type": "n i ≤ D",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.first",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m q : ℕ} (z : TTOrder.Auxiliary.Batch.Weights K n m) (i : I)\n  (G : TTOrder.Encoding.Core K (n i) 1 q) (v : Fin (n i + 1)) (a : Fin m) (b : Fin q) (r : Fin 1),\n  ((Matrix.of fun x x_1 => 1) * TTOrder.Auxiliary.Batch.layer z i G v) r (finProdFinEquiv (a, b)) =\n    (∑ j, z a i v j • G j) 0 b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.from_entries",
+       "statement": "∀ {K : Type} {p q n : ℕ} {G : TTOrder.Encoding.Core K n p q} {x : K},\n  x ∈ TTOrder.Encoding.entries G → ∃ u a b, x = G u a b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx",
+         "type": "x ∈ TTOrder.Encoding.entries G",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.full",
+       "statement": "∀ {I : Type} {w : List I} [inst : DecidableEq I] [inst_1 : Fintype I],\n  w.toFinset = Finset.univ → (TTOrder.Auxiliary.Batch.word w).toFinset = Finset.univ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "w.toFinset = Finset.univ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.length",
+       "statement": "∀ {I : Type} (w : List I), (TTOrder.Auxiliary.Batch.word w).length = w.length + 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.ordered",
+       "statement": "∀ {I : Type} {w : List I}, w.Nodup → (TTOrder.Auxiliary.Batch.word w).Nodup",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "w.Nodup",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.slots",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m : ℕ} {w : List I} (z : TTOrder.Auxiliary.Batch.Weights K n m)\n  (f : Fin m → TTOrder.Auxiliary.Mat K) (C : TTOrder.Train K n w 1),\n  0 < m →\n    (∀ i ∈ w, 0 < n i) →\n      (TTOrder.Encoding.coefficients (TTOrder.Auxiliary.Batch.build z f C)).length ≤\n        2 * m ^ 2 * (TTOrder.Encoding.coefficients C).length + (9 * m + 9)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hm",
+         "type": "0 < m",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "∀ i ∈ w, 0 < n i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.sources",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m D : ℕ} {w : List I} (z : TTOrder.Auxiliary.Batch.Weights K n m)\n  (f : Fin m → TTOrder.Auxiliary.Mat K) (C : TTOrder.Train K n w 1),\n  w ≠ [] →\n    (∀ i ∈ w, n i ≤ D) →\n      ∀ x ∈ TTOrder.Encoding.coefficients (TTOrder.Auxiliary.Batch.build z f C),\n        TTOrder.Auxiliary.Batch.Source z f (TTOrder.Encoding.coefficients C) D x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "w ≠ []",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ i ∈ w, n i ≤ D",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ TTOrder.Encoding.coefficients (TTOrder.Auxiliary.Batch.build z f C)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.tail_bonds",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m p W : ℕ} {w : List I} (z : TTOrder.Auxiliary.Batch.Weights K n m)\n  (f : Fin m → TTOrder.Auxiliary.Mat K) (C : TTOrder.Train K n w p),\n  0 < m →\n    (∀ t ≤ w.length, 0 < C.bond t ∧ C.bond t ≤ W) →\n      ∀ t ≤ (TTOrder.Auxiliary.Batch.word w).length,\n        0 < (TTOrder.Auxiliary.Batch.tail z f C).bond t ∧ (TTOrder.Auxiliary.Batch.tail z f C).bond t ≤ max 3 (m * W)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hm",
+         "type": "0 < m",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ t ≤ w.length, 0 < C.bond t ∧ C.bond t ≤ W",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ≤ (TTOrder.Auxiliary.Batch.word w).length",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.tail_run",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m p : ℕ} {w : List I} (z : TTOrder.Auxiliary.Batch.Weights K n m)\n  (f : Fin m → TTOrder.Auxiliary.Mat K) (C : TTOrder.Train K n w p) (x : TTOrder.Coord (TTOrder.Auxiliary.size n))\n  (a : Fin m) (b : Fin p),\n  TTOrder.Train.run x (TTOrder.Auxiliary.Batch.tail z f C) (finProdFinEquiv (a, b)) 0 =\n    TTOrder.Train.weighted (TTOrder.Auxiliary.Batch.cov z x a) C b 0 * f a (x none) (x (some none))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.tail_slots",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m p : ℕ} {w : List I} (z : TTOrder.Auxiliary.Batch.Weights K n m)\n  (f : Fin m → TTOrder.Auxiliary.Mat K) (C : TTOrder.Train K n w p),\n  (∀ i ∈ w, 0 < n i) →\n    (TTOrder.Encoding.coefficients (TTOrder.Auxiliary.Batch.tail z f C)).length ≤\n      2 * m ^ 2 * (TTOrder.Encoding.coefficients C).length + (9 * m + 9)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "∀ i ∈ w, 0 < n i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Batch.tail_source",
+       "statement": "∀ {I K : Type} [inst : Field K] {n : I → ℕ} {m p D : ℕ} {w : List I} (z : TTOrder.Auxiliary.Batch.Weights K n m)\n  (f : Fin m → TTOrder.Auxiliary.Mat K) (C : TTOrder.Train K n w p),\n  (∀ i ∈ w, n i ≤ D) →\n    ∀ x ∈ TTOrder.Encoding.coefficients (TTOrder.Auxiliary.Batch.tail z f C),\n      TTOrder.Auxiliary.Batch.Source z f (TTOrder.Encoding.coefficients C) D x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "∀ i ∈ w, n i ≤ D",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ TTOrder.Encoding.coefficients (TTOrder.Auxiliary.Batch.tail z f C)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.anchor_injective",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {T : TTOrder.Tensor K n}\n  {C D : Finset I} {k : ℕ} (p : TTOrder.Product.Pivot T C D k) {A : Subalgebra K (Matrix (Fin k) (Fin k) K)},\n  Function.Injective ⇑(TTOrder.Auxiliary.Compressed.anchor p A)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(TTOrder.Auxiliary.Compressed.anchor p A) a₁ = (TTOrder.Auxiliary.Compressed.anchor p A) a₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.assembly",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {C D : Finset I} {k : ℕ}\n  {A : Subalgebra K (Matrix (Fin k) (Fin k) K)} {w : List I} (R : TTOrder.Train K n w 1)\n  (P : TTOrder.Product.Pivot R.eval C D k) {M : ℕ} (B : Finset I) (t : TTOrder.Auxiliary.Three K ↥A),\n  w ≠ [] →\n    k ≤ 4 →\n      (∀ i ∈ w, 0 < n i ∧ n i ≤ M) →\n        have l := TTOrder.Encoding.coefficients R;\n        let out := TTOrder.Encoding.coefficients (TTOrder.Auxiliary.Compressed.build R P B t);\n        ∃ r,\n          (∀ (j : Fin out.length),\n              TTOrder.Auxiliary.Batch.Summands (TTOrder.Auxiliary.Compressed.weights P B)\n                (TTOrder.Auxiliary.Compressed.output P t) l M out[j] (r j)) ∧\n            ∑ j, 2 * r j ≤ (512 * l.length + 153) * (2 * M)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "w ≠ []",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "k ≤ 4",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ i ∈ w, 0 < n i ∧ n i ≤ M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.channels_pos",
+       "statement": "∀ {K : Type} [inst : Field K] {k : ℕ} {A : Subalgebra K (Matrix (Fin k) (Fin k) K)} (t : TTOrder.Auxiliary.Three K ↥A),\n  0 < k * k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.cov_weights",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {T : TTOrder.Tensor K n}\n  {C D : Finset I} {k : ℕ} (p : TTOrder.Product.Pivot T C D k) (B : Finset I)\n  (x : TTOrder.Coord (TTOrder.Auxiliary.size n)) (a b : Fin k),\n  TTOrder.Auxiliary.Batch.cov (TTOrder.Auxiliary.Compressed.weights p B) x (finProdFinEquiv (a, b)) =\n    TTOrder.weight C (p.a a)\n      (TTOrder.weight D (p.b b)\n        (TTOrder.Product.splice B (TTOrder.Product.Placement.rest p (TTOrder.Auxiliary.labels x)) p.base))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.eval",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {C D : Finset I} {k : ℕ}\n  {A : Subalgebra K (Matrix (Fin k) (Fin k) K)} {w : List I} (R : TTOrder.Train K n w 1)\n  (P : TTOrder.Product.Pivot R.eval C D k) {H F : Finset (Finset I)} (hf : TTOrder.UniformFamily P.V H F A)\n  {B : Finset I},\n  B ∈ F →\n    ∀ (t : TTOrder.Auxiliary.Three K ↥A),\n      w.Nodup →\n        w.toFinset = Finset.univ →\n          (TTOrder.Auxiliary.Compressed.build R P B t).eval = TTOrder.Auxiliary.tensor (TTOrder.Auxiliary.value hf B t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "TTOrder.UniformFamily P.V H F A",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "B ∈ F",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "w.Nodup",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "w.toFinset = Finset.univ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.expand",
+       "statement": "∀ {K : Type} [inst : Field K] {k : ℕ} (L : Matrix (Fin k) (Fin k) K →ₗ[K] TTOrder.Auxiliary.Mat K)\n  (M : Matrix (Fin k) (Fin k) K) (u v : Fin 3), L M u v = ∑ a, ∑ b, M a b * L (Matrix.single a b 1) u v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.extension",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {T : TTOrder.Tensor K n}\n  {C D : Finset I} {k : ℕ} (p : TTOrder.Product.Pivot T C D k) {A : Subalgebra K (Matrix (Fin k) (Fin k) K)}\n  (t : TTOrder.Auxiliary.Three K ↥A), ∃ L, ∀ (a : ↥A), L (↑a * p.minor) = t.matrix a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.slots",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {C D : Finset I} {k : ℕ}\n  {A : Subalgebra K (Matrix (Fin k) (Fin k) K)} {w : List I} (R : TTOrder.Train K n w 1)\n  (P : TTOrder.Product.Pivot R.eval C D k) (B : Finset I) (t : TTOrder.Auxiliary.Three K ↥A),\n  (∀ i ∈ w, 0 < n i) →\n    (TTOrder.Encoding.coefficients (TTOrder.Auxiliary.Compressed.build R P B t)).length ≤\n      2 * (k * k) ^ 2 * (TTOrder.Encoding.coefficients R).length + (9 * (k * k) + 9)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "∀ i ∈ w, 0 < n i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.solve",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {C D : Finset I} {k : ℕ}\n  {A : Subalgebra K (Matrix (Fin k) (Fin k) K)} {w : List I} (R : TTOrder.Train K n w 1)\n  (P : TTOrder.Product.Pivot R.eval C D k) {H F : Finset (Finset I)} {B : Finset I} (c : TTOrder.Encoding.Code K)\n  (hf : TTOrder.UniformFamily P.V H F A),\n  B ∈ F →\n    ∀ (t : TTOrder.Auxiliary.Three K ↥A),\n      w.Nodup →\n        w.toFinset = Finset.univ →\n          (∀ (i : I), 0 < n i) →\n            (∀ j ≤ w.length, 0 < R.bond j) →\n              k ≤ 4 →\n                have N := List.length (TTOrder.Encoding.encode c R);\n                have U := TTOrder.Auxiliary.Compressed.build R P B t;\n                have out := TTOrder.Auxiliary.Compressed.test R P B t;\n                U.eval = TTOrder.Auxiliary.tensor (TTOrder.Auxiliary.value hf B t) ∧\n                  U.Bounded (16 * N + 3) ∧\n                    (TTOrder.Encoding.coefficients U).length ≤ 512 * N + 153 ∧\n                      (∀ (u : List I), out.1 = some u → TTOrder.Selection.Internal hf B t.kind u) ∧\n                        (out.1 = none ↔ ¬TTOrder.Selection.Viable hf B t.kind) ∧\n                          TTOrder.Auxiliary.tests hf B t ≤ B.card ^ 4 + 1 ∧\n                            out.2 ≤ TTOrder.Auxiliary.Compressed.budget N",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "TTOrder.UniformFamily P.V H F A",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "B ∈ F",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "w.Nodup",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "w.toFinset = Finset.univ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (i : I), 0 < n i",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "∀ j ≤ w.length, 0 < R.bond j",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "k ≤ 4",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.test_eq",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {C D : Finset I} {k : ℕ}\n  {A : Subalgebra K (Matrix (Fin k) (Fin k) K)} {w : List I} (R : TTOrder.Train K n w 1)\n  (P : TTOrder.Product.Pivot R.eval C D k) {H F : Finset (Finset I)} {B : Finset I}\n  (hf : TTOrder.UniformFamily P.V H F A),\n  B ∈ F →\n    ∀ (t : TTOrder.Auxiliary.Three K ↥A),\n      w.Nodup → w.toFinset = Finset.univ → (TTOrder.Auxiliary.Compressed.test R P B t).1 = TTOrder.Auxiliary.run hf B t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "TTOrder.UniformFamily P.V H F A",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "B ∈ F",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "w.Nodup",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "w.toFinset = Finset.univ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.trial_cost",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {C D : Finset I} {k : ℕ}\n  {A : Subalgebra K (Matrix (Fin k) (Fin k) K)} {w : List I} (R : TTOrder.Train K n w 1)\n  (P : TTOrder.Product.Pivot R.eval C D k) {H F : Finset (Finset I)} {B : Finset I} {W M : ℕ},\n  TTOrder.UniformFamily P.V H F A →\n    B ∈ F →\n      ∀ (t : TTOrder.Auxiliary.Three K ↥A),\n        w.Nodup →\n          w.toFinset = Finset.univ →\n            R.Bounded W →\n              (∀ i ∈ w, n i ≤ M) →\n                (TTOrder.Auxiliary.Compressed.test R P B t).2 ≤\n                  (B.card ^ 4 + 1) *\n                    (5 * TTOrder.Oracle.Cut.capWork (w.length + 2) (max 3 (M + 1)) (max 3 (k * k * W)) 5)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "TTOrder.UniformFamily P.V H F A",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "B ∈ F",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "w.Nodup",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "w.toFinset = Finset.univ",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "R.Bounded W",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ i ∈ w, n i ≤ M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.weight_value",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {C D : Finset I} {k : ℕ}\n  {w : List I} (R : TTOrder.Train K n w 1) (P : TTOrder.Product.Pivot R.eval C D k) (B : Finset I) (a : Fin (k * k))\n  (i : I) (u : Fin (n i + 1)) (v : Fin (n i)),\n  have x := TTOrder.Auxiliary.Compressed.weights P B a i u v;\n  x = 0 ∨ x = 1 ∨ x = P.base i v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Compressed.width",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {C D : Finset I} {k : ℕ}\n  {A : Subalgebra K (Matrix (Fin k) (Fin k) K)} {w : List I} (R : TTOrder.Train K n w 1)\n  (P : TTOrder.Product.Pivot R.eval C D k) {W : ℕ} (B : Finset I) (t : TTOrder.Auxiliary.Three K ↥A),\n  R.Bounded W → (TTOrder.Auxiliary.Compressed.build R P B t).Bounded (max 3 (k * k * W))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "R.Bounded W",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ≤ (TTOrder.Auxiliary.Batch.word w).length",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Three.legal",
+       "statement": "∀ {K A : Type} [inst : Field K] [inst_1 : CommRing A] [inst_2 : Algebra K A] (t : TTOrder.Auxiliary.Three K A),\n  TTOrder.Selection.Legal t.kind",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Three.matrix_one",
+       "statement": "∀ {K A : Type} [inst : Field K] [inst_1 : Ring A] [inst_2 : Algebra K A] [inst_3 : FiniteDimensional K A]\n  (t : TTOrder.Auxiliary.Three K A), t.matrix 1 = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.TTOrder.Upper.Auxiliary.Models.2751170792._hygCtx._hyg.14",
+         "type": "FiniteDimensional K A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.Three.matrix_rank",
+       "statement": "∀ {K A U V : Type} [inst : Field K] [inst_1 : CommRing A] [inst_2 : Algebra K A] [inst_3 : FiniteDimensional K A]\n  [Fintype U] [Fintype V] (t : TTOrder.Auxiliary.Three K A) (f : U → V → A),\n  (TTOrder.Frozen.blocks fun x y => t.matrix (f x y)).rank = TTOrder.Selection.rank f t.kind",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.TTOrder.Upper.Auxiliary.Models.2117452194._hygCtx._hyg.16",
+         "type": "FiniteDimensional K A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.axis_injective",
+       "statement": "∀ {I : Type}, Function.Injective TTOrder.Auxiliary.axis",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "TTOrder.Auxiliary.axis a₁ = TTOrder.Auxiliary.axis a₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.block_mix",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {T : TTOrder.Tensor K n}\n  {C D : Finset I} {k : ℕ} {p : TTOrder.Product.Pivot T C D k} {H F : Finset (Finset I)}\n  {A : Subalgebra K (Matrix (Fin k) (Fin k) K)} (hf : TTOrder.UniformFamily p.V H F A) (B Q : Finset I)\n  (x y : TTOrder.Product.Placement.Labels n),\n  TTOrder.Selection.block hf B ∅ (TTOrder.Auxiliary.mix Q x y) (TTOrder.Auxiliary.mix Q x y) =\n    TTOrder.Selection.block hf B Q x y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "TTOrder.UniformFamily p.V H F A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.cut_test",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {T : TTOrder.Tensor K n}\n  {C D : Finset I} {k : ℕ} {p : TTOrder.Product.Pivot T C D k} {H F : Finset (Finset I)}\n  {A : Subalgebra K (Matrix (Fin k) (Fin k) K)} (hf : TTOrder.UniformFamily p.V H F A) (B : Finset I)\n  (t : TTOrder.Auxiliary.Three K ↥A) (Q : Finset I),\n  TTOrder.cutRank (TTOrder.Auxiliary.tensor (TTOrder.Auxiliary.value hf B t)) (TTOrder.Auxiliary.cut Q) =\n    TTOrder.Selection.test hf B t.kind Q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "TTOrder.UniformFamily p.V H F A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.diff",
+       "statement": "∀ {I : Type} [inst : DecidableEq I] (Q : Finset I),\n  TTOrder.Auxiliary.cut Q \\ TTOrder.Auxiliary.start = Finset.image TTOrder.Auxiliary.axis Q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.diff_card",
+       "statement": "∀ {I : Type} [inst : DecidableEq I] (Q : Finset I), (TTOrder.Auxiliary.cut Q \\ TTOrder.Auxiliary.start).card = Q.card",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.endpoints",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ}\n  {f : TTOrder.Product.Placement.Labels n → TTOrder.Auxiliary.Mat K},\n  (f fun x => none) = 1 →\n    TTOrder.cutRank (TTOrder.Auxiliary.tensor f) TTOrder.Auxiliary.start = 3 ∧\n      TTOrder.cutRank (TTOrder.Auxiliary.tensor f) TTOrder.Auxiliary.stop = 3 ∧\n        TTOrder.partialRank (TTOrder.Auxiliary.tensor f) TTOrder.Auxiliary.start TTOrder.Auxiliary.stop = 3",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "(f fun x => none) = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.labels_pack",
+       "statement": "∀ {I : Type} {n : I → ℕ} (x : TTOrder.Product.Placement.Labels n) (u v : Fin 3),\n  TTOrder.Auxiliary.labels (TTOrder.Auxiliary.pack x u v) = x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.left_mem",
+       "statement": "∀ {I : Type} [inst : DecidableEq I] (Q : Finset I), none ∈ TTOrder.Auxiliary.cut Q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.map_decode",
+       "statement": "∀ {I : Type} [inst : DecidableEq I] {B : Finset I} {r : Finset (TTOrder.Auxiliary.Axis I) → ℕ}\n  {w : List (TTOrder.Auxiliary.Axis I)},\n  TTOrder.Walk r 4 TTOrder.Auxiliary.start (TTOrder.Auxiliary.cut B) w →\n    List.map TTOrder.Auxiliary.axis (TTOrder.Auxiliary.decode w) = w",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "TTOrder.Walk r 4 TTOrder.Auxiliary.start (TTOrder.Auxiliary.cut B) w",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.mem_cut",
+       "statement": "∀ {I : Type} [inst : DecidableEq I] (i : I) (Q : Finset I), TTOrder.Auxiliary.axis i ∈ TTOrder.Auxiliary.cut Q ↔ i ∈ Q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.partial_eq",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ}\n  {f : TTOrder.Product.Placement.Labels n → TTOrder.Auxiliary.Mat K},\n  (f fun x => none) = 1 →\n    ∀ (B : Finset I),\n      TTOrder.partialRank (TTOrder.Auxiliary.tensor f) TTOrder.Auxiliary.start (TTOrder.Auxiliary.cut B)ᶜ = 3",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "(f fun x => none) = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.reconstruct",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {T : TTOrder.Tensor K n}\n  {C D : Finset I} {k : ℕ} {p : TTOrder.Product.Pivot T C D k} {H F : Finset (Finset I)}\n  {A : Subalgebra K (Matrix (Fin k) (Fin k) K)} (hf : TTOrder.UniformFamily p.V H F A) (B : Finset I)\n  (t : TTOrder.Auxiliary.Three K ↥A),\n  TTOrder.Selection.Viable hf B t.kind ↔\n    ∃ w, TTOrder.Auxiliary.run hf B t = some w ∧ TTOrder.Selection.Internal hf B t.kind w",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "TTOrder.UniformFamily p.V H F A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.right_notMem",
+       "statement": "∀ {I : Type} [inst : DecidableEq I] (Q : Finset I), some none ∉ TTOrder.Auxiliary.cut Q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "some none ∈ TTOrder.Auxiliary.cut Q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TTOrder.Auxiliary.selected_endpoints",
+       "statement": "∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Field K] {n : I → ℕ} {T : TTOrder.Tensor K n}\n  {C D : Finset I} {k : ℕ} {p : TTOrder.Product.Pivot T C D k} {H F : Finset (Finset I)}\n  {A : Subalgebra K (Matrix (Fin k) (Fin k) K)} (hf : TTOrder.UniformFamily p.V H F A) (B : Finset I)\n  (t : TTOrder.Auxiliary.Three K ↥A),\n  have U := TTOrder.Auxiliary.tensor (TTOrder.Auxiliary.value hf B t);\n  TTOrder.cutRank U TTOrder.Auxiliary.start = 3 ∧\n    TTOrder.cutRank U TTOrder.Auxiliary.stop = 3 ∧\n      TTOrder.partialRank U TTOrder.Auxiliary.start TTOrder.Auxiliary.stop = 3 ∧\n        TTOrder.partialRank U TTOrder.Auxiliary.start (TTOrder.Auxiliary.cut B)ᶜ = 3",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "TTOrder.UniformFamily p.V H F A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 521,
+    "lean_lines": 57294,
+    "build_seconds": 250,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T15:25:38Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52124683649"
+   }
+  }
+ ],
  "j49liu/deciding-ges-iss-on-the-real-line": [
   {
    "checked_at": "2026-12-25T22:56:45Z",
