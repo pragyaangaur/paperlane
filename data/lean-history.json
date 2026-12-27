@@ -238720,6 +238720,560 @@
    }
   }
  ],
+ "ainta/two-n-progressions": [
+  {
+   "checked_at": "2026-12-27T04:13:31Z",
+   "commit": "236f0f4ba9f2f8472d07101484cb61e629e0e8d2",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 43,
+   "declarations": {
+    "theorems": 15,
+    "definitions": 3,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 7,
+   "lean_files": 9,
+   "lean_lines": 676,
+   "toolchain": "leanprover/lean4:v4.33.1",
+   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "ainta/two-n-progressions",
+    "path": "lean",
+    "commit": "236f0f4ba9f2f8472d07101484cb61e629e0e8d2",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 109,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [
+     "results/axioms.txt"
+    ],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 43,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 15,
+     "definitions": 3,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 15,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "Progression.covariance",
+       "statement": "∀ {L : ℕ},\n  0 < ↑L →\n    ∀ (q f : Fin L → ℝ),\n      (∀ (j : Fin L), 0 ≤ q j ∧ q j ≤ 1) →\n        ∀ (t m v c : ℝ),\n          ∑ j, q j = ↑L * t →\n            ∑ j, f j = ↑L * m →\n              ∑ j, (f j - m) ^ 2 = ↑L * v → ∑ j, q j * f j = ↑L * c → (c - t * m) ^ 2 ≤ t * (1 - t) * v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hl",
+         "type": "0 < ↑L",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "∀ (j : Fin L), 0 ≤ q j ∧ q j ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "∑ j, q j = ↑L * t",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "∑ j, f j = ↑L * m",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "∑ j, (f j - m) ^ 2 = ↑L * v",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "∑ j, q j * f j = ↑L * c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.exponent_relation",
+       "statement": "∀ {I G : Type} [inst : Fintype I] [inst_1 : CommGroup G] {n : ℕ} (g : Fin n → G) (x : I → G) (v : I → Fin n → ℤ),\n  (∀ (i : I), x i = ∏ k, g k ^ v i k) → ∀ (c : I → ℤ), ∑ i, c i • v i = 0 → ∏ i, x i ^ c i = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (i : I), x i = ∏ k, g k ^ v i k",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "∑ i, c i • v i = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.finite_row_tail",
+       "statement": "∀ (N p h : ℕ),\n  2 ≤ p →\n    1 ≤ h →\n      ∀ (K L : Finset ℕ) (t : ℕ → ℝ),\n        (∀ j ∈ K ∪ L, 1 ≤ j ∧ j ≤ N) →\n          Disjoint K L →\n            (L.Nonempty → h ≤ K.card) →\n              (∀ j ∈ L, ∀ k ∈ K, t j ≤ t k) →\n                (∀ j ∈ K ∪ L, ∀ k ∈ K ∪ L, j < k → ∀ (e : ℕ), ↑e < t j → ↑e < t k → j + p ^ (e + 1) ≤ k) →\n                  ∑ j ∈ L, t j ≤ ∑ e ∈ Finset.range N, ↑((N - 1) / p ^ (e + 1) + 1 - h)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "2 ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "hh",
+         "type": "1 ≤ h",
+         "type_truncated": false
+        },
+        {
+         "name": "hidx",
+         "type": "∀ j ∈ K ∪ L, 1 ≤ j ∧ j ≤ N",
+         "type_truncated": false
+        },
+        {
+         "name": "hdis",
+         "type": "Disjoint K L",
+         "type_truncated": false
+        },
+        {
+         "name": "hsize",
+         "type": "L.Nonempty → h ≤ K.card",
+         "type_truncated": false
+        },
+        {
+         "name": "htop",
+         "type": "∀ j ∈ L, ∀ k ∈ K, t j ≤ t k",
+         "type_truncated": false
+        },
+        {
+         "name": "hgap",
+         "type": "∀ j ∈ K ∪ L, ∀ k ∈ K ∪ L, j < k → ∀ (e : ℕ), ↑e < t j → ↑e < t k → j + p ^ (e + 1) ≤ k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.fixed_degree",
+       "statement": "∀ (t r : ℝ), 83 / 183 ≤ t → r ^ 2 ≤ t * (1 - t) / 32 → t ≤ (t + 1) / 4 + r → False",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "83 / 183 ≤ t",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "r ^ 2 ≤ t * (1 - t) / 32",
+         "type_truncated": false
+        },
+        {
+         "name": "hub",
+         "type": "t ≤ (t + 1) / 4 + r",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.grouped_maximum",
+       "statement": "∀ {I : Type} [inst : Fintype I] (q B : ℝ) (u P V : I → ℝ),\n  ∑ i, u i ^ 2 = q → (∀ (i : I), B * u i + P i = 0) → ∑ i, P i ^ 2 ≤ ∑ i, V i ^ 2 → B ^ 2 * q ≤ ∑ i, V i ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdiag",
+         "type": "∑ i, u i ^ 2 = q",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "∀ (i : I), B * u i + P i = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "∑ i, P i ^ 2 ≤ ∑ i, V i ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.growing_degree",
+       "statement": "∀ (t : ℝ), 83 / 183 ≤ t → t ≤ t / 2 + 1 / 5 → False",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "83 / 183 ≤ t",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "t ≤ t / 2 + 1 / 5",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.independent_products_le_generators",
+       "statement": "∀ {I G : Type} [inst : Fintype I] [inst_1 : CommGroup G] {n : ℕ} (g : Fin n → G) (x : I → G) (v : I → Fin n → ℤ),\n  (∀ (i : I), x i = ∏ k, g k ^ v i k) → Progression.IndependentProducts x → Fintype.card I ≤ n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (i : I), x i = ∏ k, g k ^ v i k",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "Progression.IndependentProducts x",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.independent_transcendental",
+       "statement": "∀ {L : ℕ} (ξ : ℂ),\n  Transcendental ℚ ξ → ∀ (x : Fin L → ℂˣ), (∀ (j : Fin L), ↑(x j) = ↑↑j - ξ) → Progression.IndependentProducts x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hξ",
+         "type": "Transcendental ℚ ξ",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "∀ (j : Fin L), ↑(x j) = ↑↑j - ξ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∏ i, x i ^ c i = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.local_discriminant_bound",
+       "statement": "∀ {I G : Type} [inst : Fintype I] [inst_1 : Fintype G] [inst_2 : DecidableEq I] [inst_3 : DecidableEq G] (g : I → G)\n  (a eta : I → ℝ) (u : ℝ) (v : I → I → ℝ),\n  (∀ (i : I), 0 ≤ a i) →\n    (∀ (i : I), a i ≤ 1) →\n      (∀ (i : I), eta i ≤ 0) →\n        u = -∑ i, eta i →\n          (∀ (i k : I), i ≠ k → min (eta i) (eta k) ≤ v i k) →\n            (∀ (i k : I), i ≠ k → g i = g k → 0 < a i → 0 < a k → min (a i) (a k) ≤ v i k) →\n              ∑ z, (∑ i, if g i = z then a i else 0) ^ 2 ≤\n                ∑ i, a i + (2 * (↑(Fintype.card I) - 1) * u + ∑ i, ∑ k ∈ Finset.univ.erase i, v i k)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "∀ (i : I), 0 ≤ a i",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "∀ (i : I), a i ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "∀ (i : I), eta i ≤ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hcontent",
+         "type": "u = -∑ i, eta i",
+         "type_truncated": false
+        },
+        {
+         "name": "hall",
+         "type": "∀ (i k : I), i ≠ k → min (eta i) (eta k) ≤ v i k",
+         "type_truncated": false
+        },
+        {
+         "name": "hnear",
+         "type": "∀ (i k : I), i ≠ k → g i = g k → 0 < a i → 0 < a k → min (a i) (a k) ≤ v i k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.matrix_rank_le_generators_add_one",
+       "statement": "∀ {G : Type} [inst : CommGroup G] {L m n : ℕ} (g : Fin n → G) (b : G) (y : Fin L → G) (w : Fin L → Fin m → ℝ),\n  (∀ (j : Fin L), b * y j ∈ Subgroup.closure (Set.range g)) →\n    Progression.Compatible y w → Module.finrank ℝ ↥(Submodule.span ℝ (Set.range w)) ≤ n + 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hg",
+         "type": "∀ (j : Fin L), b * y j ∈ Subgroup.closure (Set.range g)",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "Progression.Compatible y w",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.projected_peaks",
+       "statement": "∀ {I : Type} [inst : Fintype I] (q B E : I → ℝ),\n  (∀ (i : I), 0 ≤ q i) → (∀ (i : I), B i ^ 2 * q i ≤ E i) → (∑ i, q i * B i) ^ 2 ≤ (∑ i, q i) * ∑ i, E i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq",
+         "type": "∀ (i : I), 0 ≤ q i",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ (i : I), B i ^ 2 * q i ≤ E i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.projected_tail_cross",
+       "statement": "∀ {I : Type} [inst : Fintype I] (u Z : I → ℝ) (q h B E : ℝ),\n  0 ≤ h → ∑ i, u i ^ 2 = q → ∑ i, Z i ^ 2 ≤ 2 * h * B ^ 2 → B ^ 2 * q ≤ E → (∑ i, Z i * u i) ^ 2 ≤ 2 * h * E",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hh",
+         "type": "0 ≤ h",
+         "type_truncated": false
+        },
+        {
+         "name": "hdiag",
+         "type": "∑ i, u i ^ 2 = q",
+         "type_truncated": false
+        },
+        {
+         "name": "hz",
+         "type": "∑ i, Z i ^ 2 ≤ 2 * h * B ^ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "B ^ 2 * q ≤ E",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.row_max_bound",
+       "statement": "∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : Nonempty J] (w : J → I → ℝ) (H : ℝ),\n  (∀ (j : J) (i : I), 0 ≤ w j i) →\n    (∀ (j : J), ∑ i, w j i = H) →\n      (∑ i, Finset.univ.sup' ⋯ fun j => w j i) ≤ ↑(Module.finrank ℝ ↥(Submodule.span ℝ (Set.range w))) * H",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.RowMax.3244881134._hygCtx._hyg.10",
+         "type": "Nonempty J",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "∀ (j : J) (i : I), 0 ≤ w j i",
+         "type_truncated": false
+        },
+        {
+         "name": "hH",
+         "type": "∀ (j : J), ∑ i, w j i = H",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.transcendental_length_bound",
+       "statement": "∀ {n L : ℕ} (g : Fin n → ℂˣ) (b : ℂˣ) (ξ : ℂ),\n  Transcendental ℚ ξ →\n    ∀ (x : Fin L → ℂˣ),\n      (∀ (j : Fin L), ↑(x j) = ↑b * (↑↑j - ξ)) → (∀ (j : Fin L), x j ∈ Subgroup.closure (Set.range g)) → L ≤ n + 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hξ",
+         "type": "Transcendental ℚ ξ",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "∀ (j : Fin L), ↑(x j) = ↑b * (↑↑j - ξ)",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "∀ (j : Fin L), x j ∈ Subgroup.closure (Set.range g)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Progression.two_n_of_matrix_estimate",
+       "statement": "Progression.AlgebraicMatrixEstimate →\n  ∃ n₀,\n    ∀ (n : ℕ),\n      n₀ ≤ n →\n        ∀ (g : Fin n → ℂˣ) (L : ℕ),\n          2 * n < L →\n            ∀ (b : ℂˣ) (ξ : ℂ) (x : Fin L → ℂˣ),\n              (∀ (j : Fin L), ↑(x j) = ↑b * (↑↑j - ξ)) →\n                (∀ (j : Fin L), x j ∈ Subgroup.closure (Set.range g)) → ∃ q, ∀ (j : Fin L), ↑(x j) = ↑b * (↑↑j - ↑q)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Progression.AlgebraicMatrixEstimate",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": true
+    },
+    "paper_mappings": null,
+    "lean_files": 9,
+    "lean_lines": 676,
+    "build_seconds": 7,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T04:13:31Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52054273230"
+   }
+  }
+ ],
  "akuncu/MaxCoeff": [
   {
    "checked_at": "2026-11-30T21:12:15Z",
