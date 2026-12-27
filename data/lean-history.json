@@ -107267,6 +107267,1277 @@
    "axiom_count": 0
   }
  ],
+ "KrisjanisP/unit-ball-coverage": [
+  {
+   "checked_at": "2026-12-27T20:31:07Z",
+   "commit": "4b938c0dfb3c9f29b8ca2cd30fe6dee6826830a5",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 11245,
+   "declarations": {
+    "theorems": 3455,
+    "definitions": 2518,
+    "types": 169,
+    "axioms": 0
+   },
+   "build_seconds": 1162,
+   "lean_files": 814,
+   "lean_lines": 85248,
+   "toolchain": "leanprover/lean4:v4.36.0-rc2",
+   "mathlib": "4dcd48f9a8a6bc61472af7148f179a36c4b47c75",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "KrisjanisP/unit-ball-coverage",
+    "path": "formal",
+    "commit": "4b938c0dfb3c9f29b8ca2cd30fe6dee6826830a5",
+    "toolchain": "leanprover/lean4:v4.36.0-rc2",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 1264,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "audit"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "4dcd48f9a8a6bc61472af7148f179a36c4b47c75",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 11245,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 3455,
+     "definitions": 2518,
+     "types": 169,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 3455,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "Lumii.BallSections.ballSection_caps",
+       "statement": "∀ {E : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [Fintype ι]\n  [DecidableEq ι] [inst_4 : FiniteDimensional ℝ E] (p : ι → E) (r : ι → ℝ) (I : Finset ι),\n  (AffineIndependent ℝ fun i => p ↑i) →\n    I.Nonempty →\n      I.card + 2 = Module.finrank ℝ E →\n        (Lumii.BallSections.ballSection p r I).Nonempty →\n          ∃ h ρ L,\n            0 ≤ ρ ∧\n              Lumii.BallSections.ballSection p r I = (fun z => h + ρ • L z) '' Metric.sphere 0 1 ∧\n                ∀ (j : ι) (z : EuclideanSpace ℝ (Fin 3)),\n                  ‖z‖ = 1 →\n                    0 ≤ r j →\n                      (dist (h + ρ • L z) (p j) ≤ r j ↔\n                        (ρ ^ 2 + ‖p j - h‖ ^ 2 - r j ^ 2) / 2 ≤\n                          inner ℝ (ρ • (ContinuousLinearMap.adjoint L.toContinuousLinearMap) (p j - h)) z)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Lumii.BallSections.1862535340._hygCtx._hyg.19",
+         "type": "FiniteDimensional ℝ E",
+         "type_truncated": false
+        },
+        {
+         "name": "hI",
+         "type": "AffineIndependent ℝ fun i => p ↑i",
+         "type_truncated": false
+        },
+        {
+         "name": "hI0",
+         "type": "I.Nonempty",
+         "type_truncated": false
+        },
+        {
+         "name": "hcard",
+         "type": "I.card + 2 = Module.finrank ℝ E",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "(Lumii.BallSections.ballSection p r I).Nonempty",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.BallSections.dist_eq_of_mem_affineSpan",
+       "statement": "∀ {E : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [Fintype ι]\n  [DecidableEq ι] (p : ι → E) (I : Finset ι) {c c' q : E},\n  (∀ i ∈ I, dist c (p i) = dist c' (p i)) → q ∈ affineSpan ℝ (p '' ↑I) → dist c q = dist c' q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ i ∈ I, dist c (p i) = dist c' (p i)",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ affineSpan ℝ (p '' ↑I)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.BallSections.dist_le_iff_inner",
+       "statement": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (h v q : E) {ρ s : ℝ},\n  ‖v‖ = ρ → 0 ≤ s → (dist (h + v) q ≤ s ↔ (ρ ^ 2 + ‖q - h‖ ^ 2 - s ^ 2) / 2 ≤ inner ℝ (q - h) v)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hv",
+         "type": "‖v‖ = ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "0 ≤ s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.BallSections.exists_new_tight_site",
+       "statement": "∀ {E : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : Fintype ι]\n  [inst_3 : DecidableEq ι] (p : ι → E) (r w : ι → ℝ),\n  (∀ (i : ι), 0 ≤ w i) →\n    ∀ (I : Finset ι),\n      IsPreconnected (Lumii.BallSections.ballSection p r I) →\n        ∀ {cstar z : E},\n          cstar ∈ Lumii.BallSections.ballSection p r I →\n            z ∈ Lumii.BallSections.ballSection p r I →\n              (∀ (y : E), Lumii.BallSections.ballWeight p r w y ≤ Lumii.BallSections.ballWeight p r w cstar) →\n                Lumii.BallSections.ballWeight p r w z < Lumii.BallSections.ballWeight p r w cstar →\n                  ∃ j,\n                    p j ∉ affineSpan ℝ (p '' ↑I) ∧\n                      ∃ x ∈ Lumii.BallSections.ballSection p r (insert j I),\n                        ∀ (y : E), Lumii.BallSections.ballWeight p r w y ≤ Lumii.BallSections.ballWeight p r w x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "IsPreconnected (Lumii.BallSections.ballSection p r I)",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "cstar ∈ Lumii.BallSections.ballSection p r I",
+         "type_truncated": false
+        },
+        {
+         "name": "hz",
+         "type": "z ∈ Lumii.BallSections.ballSection p r I",
+         "type_truncated": false
+        },
+        {
+         "name": "hopt",
+         "type": "∀ (y : E), Lumii.BallSections.ballWeight p r w y ≤ Lumii.BallSections.ballWeight p r w cstar",
+         "type_truncated": false
+        },
+        {
+         "name": "hzlt",
+         "type": "Lumii.BallSections.ballWeight p r w z < Lumii.BallSections.ballWeight p r w cstar",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.BallSections.exists_tight_ballWeight_max",
+       "statement": "∀ {E : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup E] [InnerProductSpace ℝ E] [inst_2 : Fintype ι]\n  [DecidableEq ι] [Nontrivial E] [Nonempty ι] (p : ι → E) (r w : ι → ℝ),\n  (∀ (i : ι), 0 ≤ r i) →\n    (∀ (i : ι), 0 ≤ w i) →\n      ∃ c i,\n        dist c (p i) = r i ∧ ∀ (y : E), Lumii.BallSections.ballWeight p r w y ≤ Lumii.BallSections.ballWeight p r w c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Lumii.BallSections.2923841181._hygCtx._hyg.19",
+         "type": "Nontrivial E",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Lumii.BallSections.2923841181._hygCtx._hyg.22",
+         "type": "Nonempty ι",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "∀ (i : ι), 0 ≤ r i",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.BallSections.isPreconnected_ballSection",
+       "statement": "∀ {E : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [Fintype ι]\n  [DecidableEq ι] [FiniteDimensional ℝ E] (p : ι → E) (r : ι → ℝ) (I : Finset ι),\n  (AffineIndependent ℝ fun i => p ↑i) →\n    I.card + 1 ≤ Module.finrank ℝ E → IsPreconnected (Lumii.BallSections.ballSection p r I)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Lumii.BallSections.3222222896._hygCtx._hyg.19",
+         "type": "FiniteDimensional ℝ E",
+         "type_truncated": false
+        },
+        {
+         "name": "hI",
+         "type": "AffineIndependent ℝ fun i => p ↑i",
+         "type_truncated": false
+        },
+        {
+         "name": "hcard",
+         "type": "I.card + 1 ≤ Module.finrank ℝ E",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "IsOpen u",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "IsOpen v",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Lumii.BallSections.ballSection p r I ⊆ u ∪ v",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(Lumii.BallSections.ballSection p r I ∩ u).Nonempty",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(Lumii.BallSections.ballSection p r I ∩ v).Nonempty",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.BallSections.sections_suffice",
+       "statement": "∀ {E : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : Fintype ι]\n  [DecidableEq ι] [FiniteDimensional ℝ E] [Nonempty ι] (D : ℕ),\n  Module.finrank ℝ E = D →\n    3 ≤ D →\n      ∀ (p : ι → E) (r w : ι → ℝ),\n        (∀ (i : ι), 0 ≤ r i) →\n          (∀ (i : ι), 0 ≤ w i) →\n            ∀ (cand : Finset ι → E),\n              (∀ (I : Finset ι),\n                  (AffineIndependent ℝ fun i => p ↑i) →\n                    1 ≤ I.card →\n                      I.card + 3 ≤ D →\n                        (Lumii.BallSections.ballSection p r I).Nonempty →\n                          cand I ∈ Lumii.BallSections.ballSection p r I) →\n                (∀ (I : Finset ι),\n                    (AffineIndependent ℝ fun i => p ↑i) →\n                      I.card + 2 = D →\n                        (Lumii.BallSections.ballSection p r I).Nonempty →\n                          cand I ∈ Lumii.BallSections.ballSection p r I ∧\n                            ∀ y ∈ Lumii.BallSections.ballSection p r I,\n                              Lumii.BallSections.ballWeight p r w y ≤ Lumii.BallSections.ballWeight p r w (cand I)) →\n                  ∃ I,\n                    (AffineIndependent ℝ fun i => p ↑i) ∧\n                      1 ≤ I.card ∧\n                        I.card + 2 ≤ D ∧\n                          ∀ (y : E),\n                            Lumii.BallSections.ballWeight p r w y ≤ Lumii.BallSections.ballWeight p r w (cand I)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Lumii.BallSections.2084841810._hygCtx._hyg.19",
+         "type": "FiniteDimensional ℝ E",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Lumii.BallSections.2084841810._hygCtx._hyg.25",
+         "type": "Nonempty ι",
+         "type_truncated": false
+        },
+        {
+         "name": "hD",
+         "type": "Module.finrank ℝ E = D",
+         "type_truncated": false
+        },
+        {
+         "name": "hD3",
+         "type": "3 ≤ D",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "∀ (i : ι), 0 ≤ r i",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        },
+        {
+         "name": "hsmall",
+         "type": "∀ (I : Finset ι),\n  (AffineIndependent ℝ fun i => p ↑i) →\n    1 ≤ I.card →\n      I.card + 3 ≤ D → (Lumii.BallSections.ballSection p r I).Nonempty → cand I ∈ Lumii.BallSections.ballSection p r I",
+         "type_truncated": false
+        },
+        {
+         "name": "hlast",
+         "type": "∀ (I : Finset ι),\n  (AffineIndependent ℝ fun i => p ↑i) →\n    I.card + 2 = D →\n      (Lumii.BallSections.ballSection p r I).Nonempty →\n        cand I ∈ Lumii.BallSections.ballSection p r I ∧\n          ∀ y ∈ Lumii.BallSections.ballSection p r I,\n            Lumii.BallSections.ballWeight p r w y ≤ Lumii.BallSections.ballWeight p r w (cand I)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.admissibleCandidateSet_nonempty",
+       "statement": "∀\n  (solve :\n    {ι : Type} → [Fintype ι] → (ι → Lumii.SphereChart.Plane) → (ι → ℝ) → (ι → ℝ) → (ι → ℝ) → Lumii.SphereChart.Plane)\n  {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n  (Lumii.CapTransfer.admissibleCandidateSet (fun {ι} [Fintype ι] => solve) a b w).Nonempty",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.capWeight_decomp",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ) {u : Lumii.SphereChart.Space},\n  ‖u‖ = 1 →\n    Lumii.CapTransfer.capWeight a b w u =\n      ((∑ i, if Lumii.CapTransfer.IsFull a b i then w i else 0) +\n          ∑ i, if Lumii.CapTransfer.IsRegular a b i ∧ b i ≤ inner ℝ (a i) u then w i else 0) +\n        ∑ i, if Lumii.CapTransfer.IsSingleton a b i ∧ u = Lumii.SphereDepth.tip (a i) then w i else 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "‖u‖ = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.capWeight_frame",
+       "statement": "∀ (e : Lumii.SphereChart.Space ≃ₗᵢ[ℝ] Lumii.SphereChart.Space) {ι : Type} [inst : Fintype ι]\n  (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ) (u : Lumii.SphereChart.Space),\n  Lumii.CapTransfer.capWeight (fun i => e (a i)) b w (e u) = Lumii.CapTransfer.capWeight a b w u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.capWeight_lift_eq",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n  (∀ (i : ι), Lumii.CapTransfer.IsRegular a b i → (a i).ofLp 2 ≠ b i) →\n    ∀ (x : Lumii.SphereChart.Plane),\n      Lumii.CapTransfer.capWeight a b w (Lumii.SphereChart.lift x) =\n        Lumii.CapTransfer.fullWeight a b w + Lumii.CapTransfer.regularSideWeight a b w x +\n          Lumii.CapTransfer.singletonLiftWeight a b w x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hoff",
+         "type": "∀ (i : ι), Lumii.CapTransfer.IsRegular a b i → (a i).ofLp 2 ≠ b i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.capWeight_lift_ge",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n  (∀ (i : ι), Lumii.CapTransfer.IsRegular a b i → (a i).ofLp 2 ≠ b i) →\n    (∀ (i : ι), 0 ≤ w i) →\n      ∀ (x : Lumii.SphereChart.Plane),\n        Lumii.CapTransfer.fullWeight a b w + Lumii.CapTransfer.regularSideWeight a b w x ≤\n          Lumii.CapTransfer.capWeight a b w (Lumii.SphereChart.lift x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hoff",
+         "type": "∀ (i : ι), Lumii.CapTransfer.IsRegular a b i → (a i).ofLp 2 ≠ b i",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.capWeight_nonneg",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n  (∀ (i : ι), 0 ≤ w i) → ∀ (u : Lumii.SphereChart.Space), 0 ≤ Lumii.CapTransfer.capWeight a b w u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.capWeight_planarCaps_lift",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (center : ι → Lumii.SphereChart.Plane) (q inside outside : ι → ℝ)\n  (x : Lumii.SphereChart.Plane),\n  Lumii.CapTransfer.capWeight (Lumii.CapTransfer.planarCapNormal center q inside outside)\n      (Lumii.CapTransfer.planarCapThreshold center q inside outside)\n      (Lumii.CapTransfer.planarCapWeight center q inside outside) (Lumii.SphereChart.lift x) =\n    Lumii.CapTransfer.circleScore center q inside outside x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.capWeight_planarCaps_north",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (center : ι → Lumii.SphereChart.Plane) (q inside outside : ι → ℝ),\n  Lumii.CapTransfer.capWeight (Lumii.CapTransfer.planarCapNormal center q inside outside)\n      (Lumii.CapTransfer.planarCapThreshold center q inside outside)\n      (Lumii.CapTransfer.planarCapWeight center q inside outside) Lumii.SphereChart.north =\n    ∑ k, outside k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.cap_solver_from_planar_solver",
+       "statement": "∀\n  (solve :\n    {ι : Type} → [Fintype ι] → (ι → Lumii.SphereChart.Plane) → (ι → ℝ) → (ι → ℝ) → (ι → ℝ) → Lumii.SphereChart.Plane),\n  (Lumii.CapTransfer.ExactOnWeightedCircles fun {ι} [Fintype ι] => solve) →\n    Lumii.CapTransfer.ExactOnWeightedCaps fun {ι} [Fintype ι] => Lumii.CapTransfer.capSolve fun {ι} [Fintype ι] => solve",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hsolve",
+         "type": "Lumii.CapTransfer.ExactOnWeightedCircles fun {ι} [Fintype ι] => solve",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.card_planarCapIndex",
+       "statement": "∀ {ι : Type} [inst : Fintype ι], Fintype.card (ι × Bool) = 2 * Fintype.card ι",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.card_regIndex_le_two_mul",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b : ι → ℝ),\n  Fintype.card (Lumii.CapTransfer.RegIndex a b) ≤ 2 * Fintype.card ι",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.card_reg_add_sing_le",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b : ι → ℝ),\n  Fintype.card (Lumii.CapTransfer.RegIndex a b) + Fintype.card (Lumii.CapTransfer.SingIndex a b) ≤ Fintype.card ι",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.card_secondIndex_le_two_mul",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b : ι → ℝ),\n  Fintype.card (Lumii.CapTransfer.SecondIndex a b) ≤ 2 * Fintype.card ι",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.card_tipIndex_le_singIndex",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b : ι → ℝ),\n  Fintype.card (Lumii.CapTransfer.TipIndex a b) ≤ Fintype.card (Lumii.CapTransfer.SingIndex a b)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.circleScore_farRight",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (center : ι → Lumii.SphereChart.Plane) (q inside outside : ι → ℝ),\n  (∀ (k : ι), 0 < q k) →\n    Lumii.CapTransfer.circleScore center q inside outside (Lumii.CapTransfer.farRight center q) = ∑ k, outside k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hpos",
+         "type": "∀ (k : ι), 0 < q k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.circleScore_planarPointOfCap",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (center : ι → Lumii.SphereChart.Plane) (q inside outside : ι → ℝ),\n  (∀ (k : ι), 0 < q k) →\n    ∀ {u : Lumii.SphereChart.Space},\n      ‖u‖ = 1 →\n        Lumii.CapTransfer.circleScore center q inside outside (Lumii.CapTransfer.planarPointOfCap center q u) =\n          Lumii.CapTransfer.capWeight (Lumii.CapTransfer.planarCapNormal center q inside outside)\n            (Lumii.CapTransfer.planarCapThreshold center q inside outside)\n            (Lumii.CapTransfer.planarCapWeight center q inside outside) u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hpos",
+         "type": "∀ (k : ι), 0 < q k",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "‖u‖ = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.circleScore_reg_eq_side",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ) (x : Lumii.SphereChart.Plane),\n  Lumii.CapTransfer.circleScore (fun i => Lumii.CapTransfer.regCenter a b ↑i)\n      (fun i => Lumii.CapTransfer.regRadiusSq a b ↑i) (fun i => Lumii.CapTransfer.regInside a b w ↑i)\n      (fun i => Lumii.CapTransfer.regOutside a b w ↑i) x =\n    Lumii.CapTransfer.regularSideWeight a b w x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.circleScore_second_at_tip_ge",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n  (∀ (i : ι), 0 ≤ w i) →\n    ∀ {r : ℝ},\n      0 < r →\n        (∀ t ∈ Lumii.CapTransfer.tipPoints a b, ∀ t' ∈ Lumii.CapTransfer.tipPoints a b, t ≠ t' → 4 * r < dist t t') →\n          ∀ (t0 : Lumii.CapTransfer.TipIndex a b),\n            2 * (Lumii.CapTransfer.totalWeight w + 1) ≤\n              Lumii.CapTransfer.circleScore (Lumii.CapTransfer.secondCenter a b r) (Lumii.CapTransfer.secondQ a b r)\n                (Lumii.CapTransfer.secondInside a b w r) (Lumii.CapTransfer.secondOutside a b w r) ↑t0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < r",
+         "type_truncated": false
+        },
+        {
+         "name": "hsep",
+         "type": "∀ t ∈ Lumii.CapTransfer.tipPoints a b, ∀ t' ∈ Lumii.CapTransfer.tipPoints a b, t ≠ t' → 4 * r < dist t t'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.circleScore_second_eq",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ) (r : ℝ) (x : Lumii.SphereChart.Plane),\n  Lumii.CapTransfer.circleScore (Lumii.CapTransfer.secondCenter a b r) (Lumii.CapTransfer.secondQ a b r)\n      (Lumii.CapTransfer.secondInside a b w r) (Lumii.CapTransfer.secondOutside a b w r) x =\n    Lumii.CapTransfer.regularSideWeight a b w x + Lumii.CapTransfer.tipGadgetScore a b w r x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.circleScore_second_not_tip_lt",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n  (∀ (i : ι), 0 ≤ w i) →\n    ∀ {r : ℝ},\n      0 < r →\n        (∀ t ∈ Lumii.CapTransfer.tipPoints a b, ∀ t' ∈ Lumii.CapTransfer.tipPoints a b, t ≠ t' → 4 * r < dist t t') →\n          ∀ {x : Lumii.SphereChart.Plane},\n            x ∉ Lumii.CapTransfer.tipPoints a b →\n              Lumii.CapTransfer.circleScore (Lumii.CapTransfer.secondCenter a b r) (Lumii.CapTransfer.secondQ a b r)\n                  (Lumii.CapTransfer.secondInside a b w r) (Lumii.CapTransfer.secondOutside a b w r) x <\n                2 * (Lumii.CapTransfer.totalWeight w + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < r",
+         "type_truncated": false
+        },
+        {
+         "name": "hsep",
+         "type": "∀ t ∈ Lumii.CapTransfer.tipPoints a b, ∀ t' ∈ Lumii.CapTransfer.tipPoints a b, t ≠ t' → 4 * r < dist t t'",
+         "type_truncated": false
+        },
+        {
+         "name": "hxT",
+         "type": "x ∉ Lumii.CapTransfer.tipPoints a b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.disk_cap_iff",
+       "statement": "∀ (c : Lumii.SphereChart.Plane) (q : ℝ) (x : Lumii.SphereChart.Plane),\n  Lumii.CapTransfer.diskThreshold c q ≤ inner ℝ (Lumii.CapTransfer.diskNormal c q) (Lumii.SphereChart.lift x) ↔\n    ‖x - c‖ ^ 2 ≤ q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.dist_le_two_mul_of_mem_moveX",
+       "statement": "∀ (t x : Lumii.SphereChart.Plane) {d r : ℝ},\n  d ^ 2 = r ^ 2 → 0 ≤ r → ‖x - Lumii.CapTransfer.moveX t d‖ ^ 2 ≤ r ^ 2 → dist x t ≤ 2 * r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "d ^ 2 = r ^ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 ≤ r",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "‖x - Lumii.CapTransfer.moveX t d‖ ^ 2 ≤ r ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.eq_of_mem_both_moveX",
+       "statement": "∀ (t x : Lumii.SphereChart.Plane) {r : ℝ},\n  ‖x - Lumii.CapTransfer.moveX t r‖ ^ 2 ≤ r ^ 2 → ‖x - Lumii.CapTransfer.moveX t (-r)‖ ^ 2 ≤ r ^ 2 → x = t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h1",
+         "type": "‖x - Lumii.CapTransfer.moveX t r‖ ^ 2 ≤ r ^ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "h2",
+         "type": "‖x - Lumii.CapTransfer.moveX t (-r)‖ ^ 2 ≤ r ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.eq_of_mem_moveX_of_sep",
+       "statement": "∀ {t t' x : Lumii.SphereChart.Plane} {d d' r : ℝ},\n  0 < r →\n    4 * r < dist t t' →\n      d ^ 2 = r ^ 2 →\n        d' ^ 2 = r ^ 2 →\n          ‖x - Lumii.CapTransfer.moveX t d‖ ^ 2 ≤ r ^ 2 → ‖x - Lumii.CapTransfer.moveX t' d'‖ ^ 2 ≤ r ^ 2 → t = t'",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "0 < r",
+         "type_truncated": false
+        },
+        {
+         "name": "hsep",
+         "type": "4 * r < dist t t'",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "d ^ 2 = r ^ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hd'",
+         "type": "d' ^ 2 = r ^ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "‖x - Lumii.CapTransfer.moveX t d‖ ^ 2 ≤ r ^ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hx'",
+         "type": "‖x - Lumii.CapTransfer.moveX t' d'‖ ^ 2 ≤ r ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.exists_tipRadius",
+       "statement": "∀ (T : Finset Lumii.SphereChart.Plane), ∃ r, 0 < r ∧ ∀ t ∈ T, ∀ t' ∈ T, t ≠ t' → 4 * r < dist t t'",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.exterior_cap_iff",
+       "statement": "∀ (c : Lumii.SphereChart.Plane) (q : ℝ) (x : Lumii.SphereChart.Plane),\n  Lumii.CapTransfer.exteriorThreshold c q ≤ inner ℝ (Lumii.CapTransfer.exteriorNormal c q) (Lumii.SphereChart.lift x) ↔\n    q ≤ ‖x - c‖ ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.firstPlanar_max",
+       "statement": "∀\n  {solve :\n    {ι : Type} → [Fintype ι] → (ι → Lumii.SphereChart.Plane) → (ι → ℝ) → (ι → ℝ) → (ι → ℝ) → Lumii.SphereChart.Plane},\n  (Lumii.CapTransfer.ExactOnWeightedCircles fun {ι} [Fintype ι] => solve) →\n    ∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n      (∀ (i : ι), Lumii.CapTransfer.IsRegular a b i → (a i).ofLp 2 ≠ b i) →\n        (∀ (i : ι), 0 ≤ w i) →\n          ∀ (x : Lumii.SphereChart.Plane),\n            Lumii.CapTransfer.regularSideWeight a b w x ≤\n              Lumii.CapTransfer.regularSideWeight a b w\n                (Lumii.CapTransfer.firstPlanar (fun {ι} [Fintype ι] => solve) a b w)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hsolve",
+         "type": "Lumii.CapTransfer.ExactOnWeightedCircles fun {ι} [Fintype ι] => solve",
+         "type_truncated": false
+        },
+        {
+         "name": "hoff",
+         "type": "∀ (i : ι), Lumii.CapTransfer.IsRegular a b i → (a i).ofLp 2 ≠ b i",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.full_covered",
+       "statement": "∀ {ι : Type} (a : ι → Lumii.SphereChart.Space) (b : ι → ℝ) {i : ι} {u : Lumii.SphereChart.Space},\n  ‖u‖ = 1 → Lumii.CapTransfer.IsFull a b i → b i ≤ inner ℝ (a i) u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "‖u‖ = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "Lumii.CapTransfer.IsFull a b i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.norm_sq_farRight_gt",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (center : ι → Lumii.SphereChart.Plane) (q : ι → ℝ),\n  (∀ (k : ι), 0 < q k) → ∀ (k : ι), q k < ‖Lumii.CapTransfer.farRight center q - center k‖ ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hpos",
+         "type": "∀ (k : ι), 0 < q k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.norm_sq_sub_moveX",
+       "statement": "∀ (x t : Lumii.SphereChart.Plane) (d : ℝ),\n  ‖x - Lumii.CapTransfer.moveX t d‖ ^ 2 = (x.ofLp 0 - t.ofLp 0 - d) ^ 2 + (x.ofLp 1 - t.ofLp 1) ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.norm_sq_sub_moveX_self",
+       "statement": "∀ (t : Lumii.SphereChart.Plane) (d : ℝ), ‖t - Lumii.CapTransfer.moveX t d‖ ^ 2 = d ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.not_mem_moveX_of_sep",
+       "statement": "∀ {t t' : Lumii.SphereChart.Plane} {r : ℝ},\n  0 < r →\n    4 * r < dist t t' →\n      ¬‖t' - Lumii.CapTransfer.moveX t r‖ ^ 2 ≤ r ^ 2 ∧ ¬‖t' - Lumii.CapTransfer.moveX t (-r)‖ ^ 2 ≤ r ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "0 < r",
+         "type_truncated": false
+        },
+        {
+         "name": "hsep",
+         "type": "4 * r < dist t t'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.planarCapWeight_nonneg",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (center : ι → Lumii.SphereChart.Plane) (q inside outside : ι → ℝ),\n  (∀ (i : ι), 0 ≤ inside i ∧ 0 ≤ outside i) →\n    ∀ (p : ι × Bool), 0 ≤ Lumii.CapTransfer.planarCapWeight center q inside outside p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "∀ (i : ι), 0 ≤ inside i ∧ 0 ≤ outside i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.planar_max_of_cap_max",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (center : ι → Lumii.SphereChart.Plane) (q inside outside : ι → ℝ),\n  (∀ (k : ι), 0 < q k) →\n    ∀ {u : Lumii.SphereChart.Space},\n      ‖u‖ = 1 →\n        (∀ (v : Lumii.SphereChart.Space),\n            ‖v‖ = 1 →\n              Lumii.CapTransfer.capWeight (Lumii.CapTransfer.planarCapNormal center q inside outside)\n                  (Lumii.CapTransfer.planarCapThreshold center q inside outside)\n                  (Lumii.CapTransfer.planarCapWeight center q inside outside) v ≤\n                Lumii.CapTransfer.capWeight (Lumii.CapTransfer.planarCapNormal center q inside outside)\n                  (Lumii.CapTransfer.planarCapThreshold center q inside outside)\n                  (Lumii.CapTransfer.planarCapWeight center q inside outside) u) →\n          ∀ (x : Lumii.SphereChart.Plane),\n            Lumii.CapTransfer.circleScore center q inside outside x ≤\n              Lumii.CapTransfer.circleScore center q inside outside (Lumii.CapTransfer.planarPointOfCap center q u)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hpos",
+         "type": "∀ (k : ι), 0 < q k",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "‖u‖ = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hmax",
+         "type": "∀ (v : Lumii.SphereChart.Space),\n  ‖v‖ = 1 →\n    Lumii.CapTransfer.capWeight (Lumii.CapTransfer.planarCapNormal center q inside outside)\n        (Lumii.CapTransfer.planarCapThreshold center q inside outside)\n        (Lumii.CapTransfer.planarCapWeight center q inside outside) v ≤\n      Lumii.CapTransfer.capWeight (Lumii.CapTransfer.planarCapNormal center q inside outside)\n        (Lumii.CapTransfer.planarCapThreshold center q inside outside)\n        (Lumii.CapTransfer.planarCapWeight center q inside outside) u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.planar_solver_from_cap_solver",
+       "statement": "∀ (solveCap : {ι : Type} → [Fintype ι] → (ι → Lumii.SphereChart.Space) → (ι → ℝ) → (ι → ℝ) → Lumii.SphereChart.Space),\n  (Lumii.CapTransfer.ExactOnWeightedCaps fun {ι} [Fintype ι] => solveCap) →\n    Lumii.CapTransfer.ExactOnWeightedCircles fun {ι} [Fintype ι] center q inside outside =>\n      Lumii.CapTransfer.planarPointOfCap center q\n        (solveCap (Lumii.CapTransfer.planarCapNormal center q inside outside)\n          (Lumii.CapTransfer.planarCapThreshold center q inside outside)\n          (Lumii.CapTransfer.planarCapWeight center q inside outside))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hcap",
+         "type": "Lumii.CapTransfer.ExactOnWeightedCaps fun {ι} [Fintype ι] => solveCap",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (i : ι), 0 < q i",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (i : ι), 0 ≤ inside i ∧ 0 ≤ outside i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.quadratic_disk",
+       "statement": "∀ (c : Lumii.SphereChart.Plane) (q : ℝ) (x : Lumii.SphereChart.Plane),\n  Lumii.SphereChart.quadratic (Lumii.CapTransfer.diskNormal c q) (Lumii.CapTransfer.diskThreshold c q) x =\n    2 * (q - ‖x - c‖ ^ 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.quadratic_exterior",
+       "statement": "∀ (c : Lumii.SphereChart.Plane) (q : ℝ) (x : Lumii.SphereChart.Plane),\n  Lumii.SphereChart.quadratic (Lumii.CapTransfer.exteriorNormal c q) (Lumii.CapTransfer.exteriorThreshold c q) x =\n    2 * (‖x - c‖ ^ 2 - q)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.regularCovered_lift_eq",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n  (∀ (i : ι), Lumii.CapTransfer.IsRegular a b i → (a i).ofLp 2 ≠ b i) →\n    ∀ (x : Lumii.SphereChart.Plane),\n      (∑ i, if Lumii.CapTransfer.IsRegular a b i ∧ b i ≤ inner ℝ (a i) (Lumii.SphereChart.lift x) then w i else 0) =\n        Lumii.CapTransfer.regularSideWeight a b w x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hoff",
+         "type": "∀ (i : ι), Lumii.CapTransfer.IsRegular a b i → (a i).ofLp 2 ≠ b i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.regularSideWeight_add_tipWeight_le_totalWeight",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n  (∀ (i : ι), 0 ≤ w i) →\n    ∀ (x t : Lumii.SphereChart.Plane),\n      Lumii.CapTransfer.regularSideWeight a b w x + Lumii.CapTransfer.tipWeight a b w t ≤\n        Lumii.CapTransfer.totalWeight w",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.regularSideWeight_le_regularTotal",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n  (∀ (i : ι), 0 ≤ w i) →\n    ∀ (x : Lumii.SphereChart.Plane), Lumii.CapTransfer.regularSideWeight a b w x ≤ Lumii.CapTransfer.regularTotal a b w",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.regularSideWeight_nonneg",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n  (∀ (i : ι), 0 ≤ w i) → ∀ (x : Lumii.SphereChart.Plane), 0 ≤ Lumii.CapTransfer.regularSideWeight a b w x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.regularTotal_add_singletonTotal_le_totalWeight",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n  (∀ (i : ι), 0 ≤ w i) →\n    Lumii.CapTransfer.regularTotal a b w + Lumii.CapTransfer.singletonTotal a b w ≤ Lumii.CapTransfer.totalWeight w",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Lumii.CapTransfer.secondInside_nonneg",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] (a : ι → Lumii.SphereChart.Space) (b w : ι → ℝ),\n  (∀ (i : ι), 0 ≤ w i) → ∀ (r : ℝ) (i : Lumii.CapTransfer.SecondIndex a b), 0 ≤ Lumii.CapTransfer.secondInside a b w r i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "∀ (i : ι), 0 ≤ w i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 814,
+    "lean_lines": 85248,
+    "build_seconds": 1162,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T20:31:07Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52163435499"
+   }
+  }
+ ],
  "Krymonota/phase-type-moments": [
   {
    "checked_at": "2026-12-25T13:57:33Z",
