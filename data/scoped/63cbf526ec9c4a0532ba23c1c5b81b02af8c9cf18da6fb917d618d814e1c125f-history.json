@@ -1,0 +1,1600 @@
+{
+ "Mattie/math": [
+  {
+   "checked_at": "2026-12-27T20:34:29Z",
+   "commit": "2c37d07b0efbbe340a5ed3e9c64b2b9c1563a4da",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 854,
+   "declarations": {
+    "theorems": 270,
+    "definitions": 39,
+    "types": 1,
+    "axioms": 0
+   },
+   "build_seconds": 43,
+   "lean_files": 60,
+   "lean_lines": 8350,
+   "toolchain": "leanprover/lean4:v4.35.0",
+   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "Mattie/math",
+    "path": "preprints/The-maximum-number-of-zeros-of-a-p-adic-exponential-polynomial-December-14-2026/lean",
+    "commit": "2c37d07b0efbbe340a5ed3e9c64b2b9c1563a4da",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 136,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "source": "pinned revision",
+    "requested_commit": "2c37d07b0efbbe340a5ed3e9c64b2b9c1563a4da",
+    "theorems": 854,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 270,
+     "definitions": 39,
+     "types": 1,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 270,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "Expo.PadicDisk.fixed_envelope",
+       "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (E : IntermediateField ℚ_[p] ℂ_[p]) [FiniteDimensional ℚ_[p] ↥E],\n  ∃ e f t u,\n    1 ≤ e ∧\n      1 ≤ f ∧\n        t ∈ E ∧\n          ‖t‖ < 1 ∧\n            ‖t‖ ^ e = ‖↑p‖ ∧\n              (∀ y ∈ E, ‖y‖ < 1 → ‖y‖ ≤ ‖t‖) ∧\n                (∀ y ∈ E, ‖y‖ ≤ 1 → ‖y ^ p ^ f - y‖ < 1) ∧\n                  u ∈ E ∧\n                    ‖u‖ ≤ 1 ∧\n                      (∀ i < f - 1, ‖u ^ p ^ (f - 1) - u ^ p ^ i‖ = 1) ∧\n                        ∃ Z,\n                          (∀ (n : ℕ),\n                              2 ≤ n →\n                                IsGreatest\n                                  {m |\n                                    ∃ U b x c,\n                                      ∑ i ∈ U, b i ≤ n ∧\n                                        (∀ i ∈ U, ‖x i‖ ≤ 1) ∧\n                                          (∀ i ∈ U, x i ∈ E) ∧\n                                            have F := fun z =>\n                                              ∑ i ∈ U,\n                                                (∑ h ∈ Finset.range (b i), c h i * z ^ h) * NormedSpace.exp (x i * z);\n                                            (∃ z, ‖z‖ < (↑p)⁻¹ ^ (↑(p - 1))⁻¹ ∧ F z ≠ 0) ∧\n                                              ∃ s l,\n                                                (∀ z ∈ s, ‖z‖ < (↑p)⁻¹ ^ (↑(p - 1))⁻¹ ∧ ↑(l z) ≤ analyticOrderAt F z) ∧\n                                                  ∑ z ∈ s, l z = m}\n                                  (Z n)) ∧\n                            (∀ (n : ℕ), 2 ≤ n → Z n < p ^ f * (n + e * Nat.clog p n - 1)) ∧\n                              Filter.limsup (fun n => (↑(Z n) / ↑p ^ f - ↑n) / Real.logb ↑p ↑n) Filter.atTop = ↑e",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.1417848911._hygCtx._hyg.5",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Solution.1417848911._hygCtx._hyg.17",
+         "type": "FiniteDimensional ℚ_[p] ↥E",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.PadicDisk.minimum_degree",
+       "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] {n : ℕ},\n  2 ≤ n →\n    IsLeast\n      {d |\n        ∃ E,\n          ∃ (_ : FiniteDimensional ℚ_[p] ↥E),\n            Module.finrank ℚ_[p] ↥E = d ∧\n              ∃ U b x c,\n                ∑ i ∈ U, b i ≤ n ∧\n                  (∀ i ∈ U, ‖x i‖ ≤ 1) ∧\n                    (∀ i ∈ U, x i ∈ E) ∧\n                      have F := fun z => ∑ i ∈ U, (∑ h ∈ Finset.range (b i), c h i * z ^ h) * NormedSpace.exp (x i * z);\n                      (∃ z, ‖z‖ < (↑p)⁻¹ ^ (↑(p - 1))⁻¹ ∧ F z ≠ 0) ∧\n                        ∃ s l,\n                          (∀ z ∈ s, ‖z‖ < (↑p)⁻¹ ^ (↑(p - 1))⁻¹ ∧ ↑(l z) ≤ analyticOrderAt F z) ∧\n                            ∑ z ∈ s, l z = p ^ (n - 2)}\n      (max 1 (n - if p = 2 then 3 else 2))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.1754346832._hygCtx._hyg.5",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "2 ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.PadicDisk.split_maximum",
+       "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] {n b : ℕ},\n  n ≤ p →\n    1 ≤ b →\n      (b + 1) * (b + 2) / 2 ≤ n →\n        n < (b + 2) * (b + 3) / 2 →\n          IsGreatest\n            {m |\n              ∃ U d x c,\n                ∑ i ∈ U, d i ≤ n ∧\n                  (∀ i ∈ U, ‖x i‖ ≤ 1) ∧\n                    (∀ i ∈ U, ∃ a, (algebraMap ℚ_[p] ℂ_[p]) ↑a = x i) ∧\n                      have F := fun z => ∑ i ∈ U, (∑ h ∈ Finset.range (d i), c h i * z ^ h) * NormedSpace.exp (x i * z);\n                      (∃ z, ‖z‖ < (↑p)⁻¹ ^ (↑(p - 1))⁻¹ ∧ F z ≠ 0) ∧\n                        ∃ s l, (∀ z ∈ s, ‖z‖ < (↑p)⁻¹ ^ (↑(p - 1))⁻¹ ∧ ↑(l z) ≤ analyticOrderAt F z) ∧ ∑ z ∈ s, l z = m}\n            (b * p + if n + 1 = (b + 2) * (b + 3) / 2 then 1 else 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.1808037590._hygCtx._hyg.5",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "n ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "1 ≤ b",
+         "type_truncated": false
+        },
+        {
+         "name": "hlo",
+         "type": "(b + 1) * (b + 2) / 2 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "n < (b + 2) * (b + 3) / 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.PadicDisk.split_two",
+       "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n  IsGreatest\n    {m |\n      ∃ U d x c,\n        ∑ i ∈ U, d i ≤ 2 ∧\n          (∀ i ∈ U, ‖x i‖ ≤ 1) ∧\n            (∀ i ∈ U, ∃ a, (algebraMap ℚ_[p] ℂ_[p]) ↑a = x i) ∧\n              have F := fun z => ∑ i ∈ U, (∑ h ∈ Finset.range (d i), c h i * z ^ h) * NormedSpace.exp (x i * z);\n              (∃ z, ‖z‖ < (↑p)⁻¹ ^ (↑(p - 1))⁻¹ ∧ F z ≠ 0) ∧\n                ∃ s l, (∀ z ∈ s, ‖z‖ < (↑p)⁻¹ ^ (↑(p - 1))⁻¹ ∧ ↑(l z) ≤ analyticOrderAt F z) ∧ ∑ z ∈ s, l z = m}\n    1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.3852854497._hygCtx._hyg.5",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.PadicDisk.third_term",
+       "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (E : IntermediateField ℚ_[p] ℂ_[p]) [FiniteDimensional ℚ_[p] ↥E],\n  ∃ e f t u,\n    1 ≤ e ∧\n      1 ≤ f ∧\n        t ∈ E ∧\n          ‖t‖ < 1 ∧\n            ‖t‖ ^ e = ‖↑p‖ ∧\n              (∀ y ∈ E, ‖y‖ < 1 → ‖y‖ ≤ ‖t‖) ∧\n                (∀ y ∈ E, ‖y‖ ≤ 1 → ‖y ^ p ^ f - y‖ < 1) ∧\n                  u ∈ E ∧\n                    ‖u‖ ≤ 1 ∧\n                      (∀ i < f - 1, ‖u ^ p ^ (f - 1) - u ^ p ^ i‖ = 1) ∧\n                        ∃ Z,\n                          (∀ (n : ℕ),\n                              2 ≤ n →\n                                IsGreatest\n                                  {m |\n                                    ∃ U b x c,\n                                      ∑ i ∈ U, b i ≤ n ∧\n                                        (∀ i ∈ U, ‖x i‖ ≤ 1) ∧\n                                          (∀ i ∈ U, x i ∈ E) ∧\n                                            have F := fun z =>\n                                              ∑ i ∈ U,\n                                                (∑ h ∈ Finset.range (b i), c h i * z ^ h) * NormedSpace.exp (x i * z);\n                                            (∃ z, ‖z‖ < (↑p)⁻¹ ^ (↑(p - 1))⁻¹ ∧ F z ≠ 0) ∧\n                                              ∃ s l,\n                                                (∀ z ∈ s, ‖z‖ < (↑p)⁻¹ ^ (↑(p - 1))⁻¹ ∧ ↑(l z) ≤ analyticOrderAt F z) ∧\n                                                  ∑ z ∈ s, l z = m}\n                                  (Z n)) ∧\n                            ∃ C,\n                              (∀ (n : ℕ),\n                                  2 ≤ n →\n                                    (p - 1) * (Z n / p ^ f) + e * sInf {i | n ≤ (fun x => p ^ x)^[i] 1} ≤\n                                      (p - 1) * (n + e * Nat.clog p n) + C) ∧\n                                ∀ (N : ℕ),\n                                  ∃ n,\n                                    2 ≤ n ∧\n                                      N ≤ n ∧\n                                        (p - 1) * (n + e * Nat.clog p n) ≤\n                                          (p - 1) * (Z n / p ^ f) + e * sInf {i | n ≤ (fun x => p ^ x)^[i] 1} + C",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.2881164097._hygCtx._hyg.5",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Solution.2881164097._hygCtx._hyg.17",
+         "type": "FiniteDimensional ℚ_[p] ↥E",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.PadicDisk.unrestricted_maximum",
+       "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] {n : ℕ},\n  2 ≤ n →\n    IsGreatest\n      {m |\n        ∃ U d x c,\n          ∑ i ∈ U, d i ≤ n ∧\n            (∀ i ∈ U, ‖x i‖ ≤ 1) ∧\n              have F := fun z => ∑ i ∈ U, (∑ h ∈ Finset.range (d i), c h i * z ^ h) * NormedSpace.exp (x i * z);\n              (∃ z, ‖z‖ < (↑p)⁻¹ ^ (↑(p - 1))⁻¹ ∧ F z ≠ 0) ∧\n                ∃ s l, (∀ z ∈ s, ‖z‖ < (↑p)⁻¹ ^ (↑(p - 1))⁻¹ ∧ ↑(l z) ≤ analyticOrderAt F z) ∧ ∑ z ∈ s, l z = m}\n      (p ^ (n - 2))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.1031342181._hygCtx._hyg.5",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "2 ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.AnalyticOrder.hasSum_changeOrigin",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [CompleteSpace K] (p : FormalMultilinearSeries K K K) (x : K),\n  ↑‖x‖₊ < p.radius → ∀ (h : ℕ), HasSum (fun j => ↑(j.choose h) * p.coeff j * x ^ (j - h)) ((p.changeOrigin x).coeff h)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnalyticOrder.2319545223._hygCtx._hyg.9",
+         "type": "CompleteSpace K",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "↑‖x‖₊ < p.radius",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds ((p.changeOrigin x).coeff h)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.AnalyticOrder.hasse_eq",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {ρ : ℝ} [CompleteSpace K] [CharZero K] {a : ℕ → K} {f : K → K},\n  HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars K a) 0 (ENNReal.ofReal ρ) →\n    ∀ (x : K), ‖x‖ < ρ → ∀ (h : ℕ), Expo.Strassmann.hasse a x h = iteratedDeriv h f x / ↑h.factorial",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnalyticOrder.4050548550._hygCtx._hyg.9",
+         "type": "CompleteSpace K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AnalyticOrder.4050548550._hygCtx._hyg.12",
+         "type": "CharZero K",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars K a) 0 (ENNReal.ofReal ρ)",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "‖x‖ < ρ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.AnalyticOrder.hasse_iff",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {ρ : ℝ} [CompleteSpace K] [CharZero K] [IsUltrametricDist K]\n  {p : ℕ},\n  Nat.Prime p →\n    0 < ρ →\n      ρ < 1 →\n        ρ ^ (p - 1) = ‖↑p‖ →\n          ∀ (U : Finset ℕ) (d : ℕ → ℕ) (u : ℕ → K) (w : ℕ → ℕ → K),\n            (∀ i ∈ U, ‖u i‖ ≤ 1) →\n              ∀ (x : K),\n                ‖x‖ < ρ →\n                  ∀ (l : ℕ),\n                    (∀ h < l, Expo.Strassmann.hasse (Expo.Winner.series (Expo.Moments.hasseRow U d u w)) x h = 0) ↔\n                      ↑l ≤\n                        analyticOrderAt\n                          (fun z =>\n                            ∑ i ∈ U,\n                              (∑ h ∈ Finset.range (d i), w h i * z ^ h / ↑h.factorial) * NormedSpace.exp (u i * z))\n                          x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnalyticOrder.2329561229._hygCtx._hyg.9",
+         "type": "CompleteSpace K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AnalyticOrder.2329561229._hygCtx._hyg.12",
+         "type": "CharZero K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AnalyticOrder.2329561229._hygCtx._hyg.23",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr1",
+         "type": "ρ < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hrad",
+         "type": "ρ ^ (p - 1) = ‖↑p‖",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "∀ i ∈ U, ‖u i‖ ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "‖x‖ < ρ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.AnalyticOrder.le_order_iff",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {ρ : ℝ} [CompleteSpace K] [CharZero K] {a : ℕ → K} {f : K → K},\n  HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars K a) 0 (ENNReal.ofReal ρ) →\n    ∀ (x : K), ‖x‖ < ρ → ∀ (l : ℕ), ↑l ≤ analyticOrderAt f x ↔ ∀ h < l, Expo.Strassmann.hasse a x h = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnalyticOrder.3018588226._hygCtx._hyg.9",
+         "type": "CompleteSpace K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AnalyticOrder.3018588226._hygCtx._hyg.12",
+         "type": "CharZero K",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars K a) 0 (ENNReal.ofReal ρ)",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "‖x‖ < ρ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.AnalyticOrder.nonzero_iff",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {ρ : ℝ} [CompleteSpace K] [CharZero K] [IsUltrametricDist K]\n  {p : ℕ},\n  Nat.Prime p →\n    0 < ρ →\n      ρ < 1 →\n        ρ ^ (p - 1) = ‖↑p‖ →\n          ∀ (U : Finset ℕ) (d : ℕ → ℕ) (u : ℕ → K) (w : ℕ → ℕ → K),\n            (∀ i ∈ U, ‖u i‖ ≤ 1) →\n              ((∃ j, Expo.Moments.hasseRow U d u w j ≠ 0) ↔\n                ∃ x,\n                  ‖x‖ < ρ ∧\n                    ∑ i ∈ U, (∑ h ∈ Finset.range (d i), w h i * x ^ h / ↑h.factorial) * NormedSpace.exp (u i * x) ≠ 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnalyticOrder.232662249._hygCtx._hyg.9",
+         "type": "CompleteSpace K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AnalyticOrder.232662249._hygCtx._hyg.12",
+         "type": "CharZero K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AnalyticOrder.232662249._hygCtx._hyg.23",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr1",
+         "type": "ρ < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hrad",
+         "type": "ρ ^ (p - 1) = ‖↑p‖",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "∀ i ∈ U, ‖u i‖ ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.AnalyticOrder.openCounts_eq",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {ρ : ℝ} [CompleteSpace K] [CharZero K] [IsUltrametricDist K]\n  {p : ℕ},\n  Nat.Prime p →\n    0 < ρ →\n      ρ < 1 →\n        ρ ^ (p - 1) = ‖↑p‖ →\n          ∀ (U : Finset ℕ) (d : ℕ → ℕ) (u : ℕ → K) (w : ℕ → ℕ → K),\n            (∀ i ∈ U, ‖u i‖ ≤ 1) →\n              Expo.Strassmann.openCounts (Expo.Winner.series (Expo.Moments.hasseRow U d u w)) ρ =\n                {k |\n                  ∃ s l,\n                    (∀ x ∈ s, ‖x‖ < ρ) ∧\n                      (∀ x ∈ s,\n                          ↑(l x) ≤\n                            analyticOrderAt\n                              (fun z =>\n                                ∑ i ∈ U,\n                                  (∑ h ∈ Finset.range (d i), w h i * z ^ h / ↑h.factorial) * NormedSpace.exp (u i * z))\n                              x) ∧\n                        ∑ x ∈ s, l x = k}",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnalyticOrder.2643898245._hygCtx._hyg.9",
+         "type": "CompleteSpace K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AnalyticOrder.2643898245._hygCtx._hyg.12",
+         "type": "CharZero K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AnalyticOrder.2643898245._hygCtx._hyg.23",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr1",
+         "type": "ρ < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hrad",
+         "type": "ρ ^ (p - 1) = ‖↑p‖",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "∀ i ∈ U, ‖u i‖ ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.AnalyticOrder.powerSeries",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {ρ : ℝ} [CompleteSpace K] [CharZero K] [IsUltrametricDist K]\n  {p : ℕ},\n  Nat.Prime p →\n    0 < ρ →\n      ρ < 1 →\n        ρ ^ (p - 1) = ‖↑p‖ →\n          ∀ (U : Finset ℕ) (d : ℕ → ℕ) (u : ℕ → K) (w : ℕ → ℕ → K),\n            (∀ i ∈ U, ‖u i‖ ≤ 1) →\n              HasFPowerSeriesOnBall\n                (fun z => ∑ i ∈ U, (∑ h ∈ Finset.range (d i), w h i * z ^ h / ↑h.factorial) * NormedSpace.exp (u i * z))\n                (FormalMultilinearSeries.ofScalars K (Expo.Winner.series (Expo.Moments.hasseRow U d u w))) 0\n                (ENNReal.ofReal ρ)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnalyticOrder.1799583381._hygCtx._hyg.9",
+         "type": "CompleteSpace K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AnalyticOrder.1799583381._hygCtx._hyg.12",
+         "type": "CharZero K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AnalyticOrder.1799583381._hygCtx._hyg.23",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr1",
+         "type": "ρ < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hrad",
+         "type": "ρ ^ (p - 1) = ‖↑p‖",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "∀ i ∈ U, ‖u i‖ ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Annihilator.exists_block",
+       "statement": "∀ {R : Type u_1} [inst : CommRing R] [Nontrivial R] {p : ℕ},\n  2 ≤ p →\n    ∀ (good : Polynomial R → Prop),\n      (∀ (x : R), good (Polynomial.X - Polynomial.C x)) →\n        (∀ {P : Polynomial R}, good P → ∀ (b : R), good (P ^ p - Polynomial.C b * P)) →\n          ∀ (a : ℕ) (roots : List R),\n            roots.length ≤ a + 1 →\n              ∃ H,\n                H.Monic ∧\n                  H.natDegree = p ^ a ∧ (List.map (fun x => Polynomial.X - Polynomial.C x) roots).prod ∣ H ∧ good H",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Annihilator.1531740526._hygCtx._hyg.6",
+         "type": "Nontrivial R",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "2 ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "hlin",
+         "type": "∀ (x : R), good (Polynomial.X - Polynomial.C x)",
+         "type_truncated": false
+        },
+        {
+         "name": "hstep",
+         "type": "∀ {P : Polynomial R}, good P → ∀ (b : R), good (P ^ p - Polynomial.C b * P)",
+         "type_truncated": false
+        },
+        {
+         "name": "hlen",
+         "type": "roots.length ≤ a + 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Annihilator.exists_full_block",
+       "statement": "∀ {R : Type u_1} [inst : CommRing R] [Nontrivial R] {p : ℕ},\n  2 ≤ p →\n    ∀ (good : Polynomial R → Prop),\n      (∀ (x : R), good (Polynomial.X - Polynomial.C x)) →\n        (∀ {P : Polynomial R}, good P → ∀ (b : R), good (P ^ p - Polynomial.C b * P)) →\n          ∀ (a : ℕ) (roots : List R),\n            roots.length = a + 1 →\n              ∃ H,\n                H.Monic ∧\n                  H.natDegree = p ^ a ∧ (List.map (fun x => Polynomial.X - Polynomial.C x) roots).prod ∣ H ∧ good H",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Annihilator.3508499830._hygCtx._hyg.6",
+         "type": "Nontrivial R",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "2 ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "hlin",
+         "type": "∀ (x : R), good (Polynomial.X - Polynomial.C x)",
+         "type_truncated": false
+        },
+        {
+         "name": "hstep",
+         "type": "∀ {P : Polynomial R}, good P → ∀ (b : R), good (P ^ p - Polynomial.C b * P)",
+         "type_truncated": false
+        },
+        {
+         "name": "hlen",
+         "type": "roots.length = a + 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Annihilator.exists_good",
+       "statement": "∀ {R : Type u_1} [inst : CommRing R] [Nontrivial R] {p : ℕ},\n  Nat.Prime p →\n    ∀ {π : R},\n      π ^ (p - 1) ∣ ↑p →\n        ∀ (m : ℕ) (roots : List R),\n          roots.length ≤ Expo.Capacity.weight (Expo.Capacity.blocks p m) →\n            ∃ H,\n              H.Monic ∧\n                H.natDegree = m ∧\n                  (List.map (fun x => Polynomial.X - Polynomial.C x) roots).prod ∣ H ∧\n                    Expo.Weighted.good p π (p.digits m).sum H",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Annihilator.2022691845._hygCtx._hyg.6",
+         "type": "Nontrivial R",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hdiv",
+         "type": "π ^ (p - 1) ∣ ↑p",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "roots.length ≤ Expo.Capacity.weight (Expo.Capacity.blocks p m)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Annihilator.exists_of_rules",
+       "statement": "∀ {R : Type u_1} [inst : CommRing R] [Nontrivial R] {p : ℕ},\n  2 ≤ p →\n    ∀ (good : ℕ → Polynomial R → Prop),\n      good 0 1 →\n        (∀ (x : R), good 1 (Polynomial.X - Polynomial.C x)) →\n          (∀ {P : Polynomial R}, good 1 P → ∀ (b : R), good 1 (P ^ p - Polynomial.C b * P)) →\n            (∀ {d e : ℕ} {P Q : Polynomial R}, good d P → good e Q → good (d + e) (P * Q)) →\n              ∀ (m : ℕ) (roots : List R),\n                roots.length ≤ Expo.Capacity.weight (Expo.Capacity.blocks p m) →\n                  ∃ H,\n                    H.Monic ∧\n                      H.natDegree = m ∧\n                        (List.map (fun x => Polynomial.X - Polynomial.C x) roots).prod ∣ H ∧ good (p.digits m).sum H",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Annihilator.3889358098._hygCtx._hyg.6",
+         "type": "Nontrivial R",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "2 ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "hone",
+         "type": "good 0 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hlin",
+         "type": "∀ (x : R), good 1 (Polynomial.X - Polynomial.C x)",
+         "type_truncated": false
+        },
+        {
+         "name": "hstep",
+         "type": "∀ {P : Polynomial R}, good 1 P → ∀ (b : R), good 1 (P ^ p - Polynomial.C b * P)",
+         "type_truncated": false
+        },
+        {
+         "name": "hmul",
+         "type": "∀ {d e : ℕ} {P Q : Polynomial R}, good d P → good e Q → good (d + e) (P * Q)",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "roots.length ≤ Expo.Capacity.weight (Expo.Capacity.blocks p m)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Attain.binomial_weights",
+       "statement": "∀ (R : Type u_2) [inst : Field R] {p s A B : ℕ} [CharP R p],\n  s < p →\n    A + B ≤ s →\n      ∃ v,\n        (∀ (h : ℕ), B < h → v h = 0) ∧\n          Expo.Moments.row R s v A ≠ 0 ∧ ∀ (d : ℕ), A < d → d ≤ A + B → Expo.Moments.row R s v d = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Attain.3096815188._hygCtx._hyg.22",
+         "type": "CharP R p",
+         "type_truncated": false
+        },
+        {
+         "name": "hsp",
+         "type": "s < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "A + B ≤ s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Attain.hasse_digit_witness",
+       "statement": "∀ (R : Type u_2) [inst : Field R] {p s A B : ℕ} [CharP R p],\n  Nat.Prime p →\n    s < p →\n      s = A + B →\n        ∑ i ∈ Finset.range (s + 1), Expo.Triangle.multiplicity A B i = (B + 1) * (B + 2 + 2 * A) / 2 ∧\n          ∃ w,\n            Expo.Moments.hasseRow (Finset.range (s + 1)) (Expo.Triangle.multiplicity A B) (fun i => ↑i) w (B * p + A) ≠\n                0 ∧\n              ∀ (j : ℕ),\n                (p.digits j).sum < (p.digits (B * p + A)).sum ∨\n                    (p.digits j).sum = (p.digits (B * p + A)).sum ∧ j < B * p + A →\n                  Expo.Moments.hasseRow (Finset.range (s + 1)) (Expo.Triangle.multiplicity A B) (fun i => ↑i) w j = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Attain.1051223501._hygCtx._hyg.22",
+         "type": "CharP R p",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hsp",
+         "type": "s < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "s = A + B",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Attain.hasse_witness",
+       "statement": "∀ (R : Type u_2) [inst : Field R] {p s A B : ℕ} [CharP R p],\n  Nat.Prime p →\n    s < p →\n      s = A + B →\n        ∑ i ∈ Finset.range (s + 1), Expo.Triangle.multiplicity A B i = (B + 1) * (B + 2 + 2 * A) / 2 ∧\n          ∃ w,\n            (∀ t < s,\n                ∀ d ≤ t,\n                  Expo.Moments.hasseRow (Finset.range (s + 1)) (Expo.Triangle.multiplicity A B) (fun i => ↑i) w\n                      ((t - d) * p + d) =\n                    0) ∧\n              Expo.Moments.hasseRow (Finset.range (s + 1)) (Expo.Triangle.multiplicity A B) (fun i => ↑i) w\n                    (B * p + A) ≠\n                  0 ∧\n                ∀ (d : ℕ),\n                  A < d →\n                    d ≤ s →\n                      Expo.Moments.hasseRow (Finset.range (s + 1)) (Expo.Triangle.multiplicity A B) (fun i => ↑i) w\n                          ((s - d) * p + d) =\n                        0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Attain.3165791589._hygCtx._hyg.22",
+         "type": "CharP R p",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hsp",
+         "type": "s < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "s = A + B",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Attain.level_weights",
+       "statement": "∀ {R : Type u_1} [inst : Field R] {p s A B : ℕ} [CharP R p],\n  s < p →\n    s = A + B →\n      ∀ (v : ℕ → R),\n        (∀ (h : ℕ), B < h → v h = 0) →\n          ∀ (h : ℕ),\n            ∃ z,\n              (∀ j < s - h,\n                  Expo.Moments.power ({i ∈ Finset.range (s + 1) | h < Expo.Triangle.multiplicity A B i}) (fun i => ↑i) z\n                      j =\n                    0) ∧\n                Expo.Moments.power ({i ∈ Finset.range (s + 1) | h < Expo.Triangle.multiplicity A B i}) (fun i => ↑i) z\n                    (s - h) =\n                  v h",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Attain.599522024._hygCtx._hyg.18",
+         "type": "CharP R p",
+         "type_truncated": false
+        },
+        {
+         "name": "hsp",
+         "type": "s < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "s = A + B",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "∀ (h : ℕ), B < h → v h = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Attain.nat_pow_char",
+       "statement": "∀ (R : Type u_2) [inst : Field R] {p : ℕ} [CharP R p], Nat.Prime p → ∀ (i : ℕ), ↑i ^ p = ↑i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Attain.2590781089._hygCtx._hyg.13",
+         "type": "CharP R p",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Attain.power_weights",
+       "statement": "∀ {R : Type u_1} [inst : Field R] (x : ℕ → R) (a : R) {k : ℕ},\n  (∀ (i j : ℕ), i < j → j ≤ k → x i ≠ x j) →\n    ∃ w,\n      (∀ j < k, Expo.Moments.power (Finset.range (k + 1)) x w j = 0) ∧\n        Expo.Moments.power (Finset.range (k + 1)) x w k = a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx",
+         "type": "∀ (i j : ℕ), i < j → j ≤ k → x i ≠ x j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Attain.row_factor",
+       "statement": "∀ {R : Type u_1} [inst : Field R] {d s : ℕ},\n  d ≤ s →\n    ∀ (v : ℕ → R) (c : R),\n      Expo.Moments.row R s (fun h => (c - ↑h) • v h - ↑h • v (h - 1)) d = (c - ↑d) • Expo.Moments.row R s v d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "d ≤ s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Attain.split_witness",
+       "statement": "∀ (R : Type u_2) [inst : Field R] {p s A B : ℕ} [CharP R p],\n  s < p →\n    s = A + B →\n      ∃ w,\n        (∀ t < s,\n            ∀ d ≤ t,\n              Expo.Moments.splitRow (fun h => {i ∈ Finset.range (s + 1) | h < Expo.Triangle.multiplicity A B i})\n                  (fun i => ↑i) w t d =\n                0) ∧\n          Expo.Moments.splitRow (fun h => {i ∈ Finset.range (s + 1) | h < Expo.Triangle.multiplicity A B i})\n                (fun i => ↑i) w s A ≠\n              0 ∧\n            ∀ (d : ℕ),\n              A < d →\n                d ≤ s →\n                  Expo.Moments.splitRow (fun h => {i ∈ Finset.range (s + 1) | h < Expo.Triangle.multiplicity A B i})\n                      (fun i => ↑i) w s d =\n                    0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Attain.253774222._hygCtx._hyg.22",
+         "type": "CharP R p",
+         "type_truncated": false
+        },
+        {
+         "name": "hsp",
+         "type": "s < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "s = A + B",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Ball.cut_mem",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : IsUltrametricDist K] {c : ℝ} (hc : 0 < c)\n  (x : ↥(Expo.Ball.integers K)), x ∈ Expo.Ball.cut K hc ↔ ‖↑x‖ < c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Ball.1416694568._hygCtx._hyg.6",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Ball.cut_proper",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : IsUltrametricDist K] {c : ℝ} (hc : 0 < c),\n  c ≤ 1 → Expo.Ball.cut K hc ≠ ⊤",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Ball.2060103119._hygCtx._hyg.6",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        },
+        {
+         "name": "hle",
+         "type": "c ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Expo.Ball.cut K hc = ⊤",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Ball.dvd_iff",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : IsUltrametricDist K] {a b : ↥(Expo.Ball.integers K)},\n  ↑a ≠ 0 → (a ∣ b ↔ ‖↑b‖ ≤ ‖↑a‖)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Ball.3740764723._hygCtx._hyg.6",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "↑a ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Ball.full",
+       "statement": "∀ (K : Type u_1) [inst : NontriviallyNormedField K] [inst_1 : IsUltrametricDist K] (x : K),\n  ‖x‖ ≤ 1 ↔ ∃ a, (Expo.Ball.integers K).subtype a = x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Ball.2083379417._hygCtx._hyg.6",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Ball.le_one",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : IsUltrametricDist K] (a : ↥(Expo.Ball.integers K)),\n  ‖↑a‖ ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Ball.1400778522._hygCtx._hyg.6",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Ball.plus_unit",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : IsUltrametricDist K],\n  ∀ z ∈ Expo.Ball.cut K ⋯, IsUnit (1 + z)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Ball.1634721904._hygCtx._hyg.6",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        },
+        {
+         "name": "hz",
+         "type": "z ∈ Expo.Ball.cut K ⋯",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Ball.scale",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : IsUltrametricDist K] [IsAlgClosed K] {p : ℕ},\n  Nat.Prime p → ∀ {ρ : ℝ}, 0 < ρ → ρ < 1 → ρ ^ (p - 1) = ‖↑p‖ → ∃ π, ‖↑π‖ = ρ ∧ π ^ (p - 1) = ↑p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Ball.3239802890._hygCtx._hyg.6",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Ball.3239802890._hygCtx._hyg.9",
+         "type": "IsAlgClosed K",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr1",
+         "type": "ρ < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hrad",
+         "type": "ρ ^ (p - 1) = ‖↑p‖",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Ball.strict",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : IsUltrametricDist K] {a b : ↥(Expo.Ball.integers K)},\n  ‖↑b‖ < ‖↑a‖ → ∃ z ∈ Expo.Ball.cut K ⋯, b = a * z",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Ball.3226112318._hygCtx._hyg.6",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "‖↑b‖ < ‖↑a‖",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Ball.unit_iff",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : IsUltrametricDist K] (a : ↥(Expo.Ball.integers K)),\n  IsUnit a ↔ ‖↑a‖ = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Ball.1965262873._hygCtx._hyg.6",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.BoundaryDominance.count",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {ρ : ℝ} {a : ℕ → K} {m : ℕ} [CompleteSpace K] [IsUltrametricDist K]\n  [IsAlgClosed K],\n  0 < ρ →\n    (∀ (j : ℕ), ‖a j‖ * ρ ^ j ≤ ‖a m‖ * ρ ^ m) →\n      (∀ j < m, ‖a j‖ * ρ ^ j < ‖a m‖ * ρ ^ m) → a m ≠ 0 → IsGreatest (Expo.Strassmann.openCounts a ρ) m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.BoundaryDominance.2383784525._hygCtx._hyg.17",
+         "type": "CompleteSpace K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.BoundaryDominance.2383784525._hygCtx._hyg.20",
+         "type": "IsUltrametricDist K",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.BoundaryDominance.2383784525._hygCtx._hyg.23",
+         "type": "IsAlgClosed K",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "∀ (j : ℕ), ‖a j‖ * ρ ^ j ≤ ‖a m‖ * ρ ^ m",
+         "type_truncated": false
+        },
+        {
+         "name": "hfirst",
+         "type": "∀ j < m, ‖a j‖ * ρ ^ j < ‖a m‖ * ρ ^ m",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "a m ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.BoundaryDominance.dominant_near",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {ρ : ℝ} {a : ℕ → K} {m : ℕ},\n  0 < ρ →\n    (∀ (j : ℕ), ‖a j‖ * ρ ^ j ≤ ‖a m‖ * ρ ^ m) →\n      (∀ j < m, ‖a j‖ * ρ ^ j < ‖a m‖ * ρ ^ m) →\n        a m ≠ 0 → ∃ r₀ < ρ, ∀ (r : ℝ), r₀ < r → r < ρ → Expo.Strassmann.dominant a r m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "∀ (j : ℕ), ‖a j‖ * ρ ^ j ≤ ‖a m‖ * ρ ^ m",
+         "type_truncated": false
+        },
+        {
+         "name": "hfirst",
+         "type": "∀ j < m, ‖a j‖ * ρ ^ j < ‖a m‖ * ρ ^ m",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "a m ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.BoundaryDominance.tendsto_of_bound",
+       "statement": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {ρ : ℝ} {a : ℕ → K},\n  0 < ρ →\n    ∀ {C : ℝ},\n      (∀ (j : ℕ), ‖a j‖ * ρ ^ j ≤ C) →\n        ∀ (r : ℝ), 0 < r → r < ρ → Filter.Tendsto (fun j => ‖a j‖ * r ^ j) Filter.atTop (nhds 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "∀ (j : ℕ), ‖a j‖ * ρ ^ j ≤ C",
+         "type_truncated": false
+        },
+        {
+         "name": "hpos",
+         "type": "0 < r",
+         "type_truncated": false
+        },
+        {
+         "name": "hlt",
+         "type": "r < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.blocks_pow",
+       "statement": "∀ {p : ℕ}, 2 ≤ p → ∀ (a : ℕ), Expo.Capacity.blocks p (p ^ a) = [a]",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "2 ≤ p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.distribute",
+       "statement": "∀ {α : Type u_1} {P : List ℕ → List α → Prop},\n  P [] [] →\n    (∀ (a : ℕ) (bs : List ℕ) (ys zs : List α), ys.length ≤ a + 1 → P bs zs → P (a :: bs) (ys ++ zs)) →\n      ∀ (bs : List ℕ) (xs : List α), xs.length ≤ Expo.Capacity.weight bs → P bs xs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "nil",
+         "type": "P [] []",
+         "type_truncated": false
+        },
+        {
+         "name": "cons",
+         "type": "∀ (a : ℕ) (bs : List ℕ) (ys zs : List α), ys.length ≤ a + 1 → P bs zs → P (a :: bs) (ys ++ zs)",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "xs.length ≤ Expo.Capacity.weight bs",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.le_pow_of_weight_lt",
+       "statement": "∀ {p m n : ℕ}, 2 ≤ p → 2 ≤ n → Expo.Capacity.weight (Expo.Capacity.blocks p m) < n → m ≤ p ^ (n - 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "2 ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "2 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Expo.Capacity.weight (Expo.Capacity.blocks p m) < n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.length_blocks",
+       "statement": "∀ (p m : ℕ), (Expo.Capacity.blocks p m).length = (p.digits m).sum",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.length_expand",
+       "statement": "∀ (k : ℕ) (ds : List ℕ), (Expo.Capacity.expand k ds).length = ds.sum",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.merge",
+       "statement": "∀ {p : ℕ}, 2 ≤ p → ∀ (a b : ℕ), p ^ a + p ^ b ≤ p ^ (a + b + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "2 ≤ p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.partition",
+       "statement": "∀ {α : Type u_1} (bs : List ℕ) (xs : List α),\n  xs.length ≤ Expo.Capacity.weight bs →\n    ∃ groups, groups.flatten = xs ∧ List.Forall₂ (fun a g => g.length ≤ a + 1) bs groups",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "xs.length ≤ Expo.Capacity.weight bs",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.sum_blocks",
+       "statement": "∀ {p : ℕ}, 2 ≤ p → ∀ (m : ℕ), (List.map (fun a => p ^ a) (Expo.Capacity.blocks p m)).sum = m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "_hp",
+         "type": "2 ≤ p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.sum_expand",
+       "statement": "∀ (p k : ℕ) (ds : List ℕ), (List.map (fun a => p ^ a) (Expo.Capacity.expand k ds)).sum = p ^ k * Nat.ofDigits p ds",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.sum_le_pow",
+       "statement": "∀ {p : ℕ}, 2 ≤ p → ∀ (bs : List ℕ), (List.map (fun a => p ^ a) bs).sum ≤ p ^ (Expo.Capacity.weight bs - 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "2 ≤ p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.weight_blocks",
+       "statement": "∀ (p m : ℕ), Expo.Capacity.weight (Expo.Capacity.blocks p m) = (List.mapIdx (fun a d => (a + 1) * d) (p.digits m)).sum",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.weight_cons",
+       "statement": "∀ (a : ℕ) (bs : List ℕ), Expo.Capacity.weight (a :: bs) = a + 1 + Expo.Capacity.weight bs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Expo.Capacity.weight_expand",
+       "statement": "∀ (k : ℕ) (ds : List ℕ),\n  Expo.Capacity.weight (Expo.Capacity.expand k ds) = (List.mapIdx (fun a d => (a + k + 1) * d) ds).sum",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 60,
+    "lean_lines": 8350,
+    "build_seconds": 43,
+    "challenge_sorries": 6,
+    "checked_at": "2026-12-27T20:34:29Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52165541130"
+   }
+  }
+ ]
+}
