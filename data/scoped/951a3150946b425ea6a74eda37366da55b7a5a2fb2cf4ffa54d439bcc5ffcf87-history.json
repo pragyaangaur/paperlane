@@ -1,0 +1,1296 @@
+{
+ "iwiwi/algorithm-proofs": [
+  {
+   "checked_at": "2026-12-27T20:44:29Z",
+   "commit": "fd359033b662b4830ad236258ac5db29879245ea",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 13492,
+   "declarations": {
+    "theorems": 4617,
+    "definitions": 3196,
+    "types": 409,
+    "axioms": 0
+   },
+   "build_seconds": 214,
+   "lean_files": 643,
+   "lean_lines": 72058,
+   "toolchain": "leanprover/lean4:v4.37.0",
+   "mathlib": null,
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "iwiwi/algorithm-proofs",
+    "path": "15-Exact-planar-diameter-below-the-three-halves-exponent/lean",
+    "commit": "fd359033b662b4830ad236258ac5db29879245ea",
+    "toolchain": "leanprover/lean4:v4.37.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 232,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "06-Optimal-Shellsort-gap-sequences-for-48-to-74-keys/verification",
+     "08-Fully-dynamic-longest-increasing-subsequences-with-near-square-root-update-time/verification",
+     "09-Faster-range-mode-queries-in-linear-space/verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": null,
+    "source": "pinned revision",
+    "requested_commit": "fd359033b662b4830ad236258ac5db29879245ea",
+    "theorems": 13492,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 4617,
+     "definitions": 3196,
+     "types": 409,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 4617,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "Diameter.banded_planar_diameter",
+       "statement": "∃ p C,\n  0 < C ∧\n    ∀ {n h f : Nat} (g : Diameter.Instance n h f) (ss : Diameter.Scales),\n      g.Banded ss →\n        ∃ d xs t,\n          Diameter.Machine.Runs p (g.bandInput ss)\n              ((Diameter.Machine.Word.int d).pair (Diameter.Machine.Word.seq (List.map Diameter.Machine.Word.int xs)))\n              t ∧\n            Diameter.IsReport g.arcs d xs ∧ Diameter.Within n g.ceiling C t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.exact_planar_diameter",
+       "statement": "∃ p C,\n  0 < C ∧\n    ∀ {n h f : Nat} (g : Diameter.Instance n h f),\n      g.Legal →\n        ∃ d xs t,\n          Diameter.Machine.Runs p g.input\n              ((Diameter.Machine.Word.int d).pair (Diameter.Machine.Word.seq (List.map Diameter.Machine.Word.int xs)))\n              t ∧\n            Diameter.IsDiameter g.graph (some d) ∧ Diameter.IsReport g.graph d xs ∧ Diameter.Within n g.ceiling C t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.hub_planar_diameter",
+       "statement": "∃ p C,\n  0 < C ∧\n    ∀ {n h f : Nat} (g : Diameter.Instance n h f) (os : List (Fin n)) (w : Fin h → Int),\n      g.Starred os w →\n        ∃ d xs t,\n          Diameter.Machine.Runs p (g.hubInput os w)\n              ((Diameter.Machine.Word.int d).pair (Diameter.Machine.Word.seq (List.map Diameter.Machine.Word.int xs)))\n              t ∧\n            Diameter.IsReport g.arcs d xs ∧ Diameter.Within n g.ceiling C t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.phased_planar_diameter",
+       "statement": "∃ p C,\n  0 < C ∧\n    ∀ {n h f : Nat} (g : Diameter.Instance n h f) (o : Fin n) (P B : Nat),\n      g.Phased o P B →\n        ∃ d xs t,\n          Diameter.Machine.Runs p (g.phaseInput o P B)\n              ((Diameter.Machine.Word.int d).pair (Diameter.Machine.Word.seq (List.map Diameter.Machine.Word.int xs)))\n              t ∧\n            Diameter.IsReport g.arcs d xs ∧ Diameter.Within n g.ceiling C t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.signed_planar_diameter",
+       "statement": "∃ p C,\n  0 < C ∧\n    ∀ {n h f : Nat} (g : Diameter.Instance n h f),\n      g.Directed →\n        ∃ d xs t,\n          Diameter.Machine.Runs p g.input\n              ((Diameter.Machine.Word.int d).pair (Diameter.Machine.Word.seq (List.map Diameter.Machine.Word.int xs)))\n              t ∧\n            Diameter.IsReport g.arcs d xs ∧ Diameter.Within n g.ceiling C t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Base.big",
+       "statement": "∀ {B k : Nat}, Diameter.Analysis.Base B k → Diameter.Analysis.roof B",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Base B k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Base.bits",
+       "statement": "∀ {B k : Nat}, Diameter.Analysis.Base B k → Diameter.Power B k 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Base B k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Base.factor",
+       "statement": "∀ {B k : Nat}, Diameter.Analysis.Base B k → Diameter.Power B (Diameter.Growth.base k) 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Base B k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Base.lit",
+       "statement": "∀ {B k : Nat}, Diameter.Analysis.Base B k → 1024 ≤ B",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Base B k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Base.small",
+       "statement": "∀ {B k : Nat}, Diameter.Analysis.Base B k → k ≤ B",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Base B k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Base.terms",
+       "statement": "∀ {B k d x : Nat},\n  Diameter.Analysis.Base B k →\n    Diameter.Power B x d → d ≤ Diameter.Analysis.E + Diameter.Analysis.half → Diameter.Power B (Diameter.depth x) 3",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Base B k",
+         "type_truncated": false
+        },
+        {
+         "name": "a",
+         "type": "Diameter.Power B x d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "d ≤ Diameter.Analysis.E + Diameter.Analysis.half",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Base.two",
+       "statement": "∀ {B k : Nat}, Diameter.Analysis.Base B k → 2 ≤ B",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Base B k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Environment.capacity",
+       "statement": "∀ {B k W n h f N : Nat}, Diameter.Analysis.Environment B k W n h f N → N ≤ 2 ^ k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "e",
+         "type": "Diameter.Analysis.Environment B k W n h f N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Environment.num",
+       "statement": "∀ {B k W n h f N : Nat}, Diameter.Analysis.Environment B k W n h f N → N ≤ n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Environment B k W n h f N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Environment.scratch",
+       "statement": "∀ {B k W n h f N : Nat}, Diameter.Analysis.Environment B k W n h f N → 7 * h + 2 < 2 ^ k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "e",
+         "type": "Diameter.Analysis.Environment B k W n h f N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Environment.size",
+       "statement": "∀ {B k W n h f N : Nat}, Diameter.Analysis.Environment B k W n h f N → Diameter.Analysis.MapSize B n h f",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Environment B k W n h f N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Environment.space",
+       "statement": "∀ {B k W n h f N : Nat}, Diameter.Analysis.Environment B k W n h f N → Diameter.Analysis.Space B k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Environment B k W n h f N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Environment.weight",
+       "statement": "∀ {B k W n h f N : Nat}, Diameter.Analysis.Environment B k W n h f N → Diameter.Power B W Diameter.Analysis.weightPower",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Environment B k W n h f N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.LastStep.after",
+       "statement": "∀ {X Y : Type} {G : Planar.QCircuit.Layout X Y} {root : Diameter.Patch G} {last : Diameter.Carve.Layer G}\n  {B L h k d : Nat},\n  Diameter.Analysis.LastStep root last B L h k d →\n    Diameter.Carve.Budget root (B ^ Diameter.Analysis.tiny) L (d + Diameter.Carve.height k)\n      (Diameter.Carve.allowance h L) k (Diameter.Carve.children last)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.LastStep root last B L h k d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.LastStep.before",
+       "statement": "∀ {X Y : Type} {G : Planar.QCircuit.Layout X Y} {root : Diameter.Patch G} {last : Diameter.Carve.Layer G}\n  {B L h k d : Nat},\n  Diameter.Analysis.LastStep root last B L h k d →\n    Diameter.Carve.Budget root (Diameter.Analysis.target B Diameter.Analysis.low) L d (Diameter.Carve.allowance h L) k\n      (Diameter.Carve.parents last)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.LastStep root last B L h k d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.LastStep.counts",
+       "statement": "∀ {B k n h f d L : Nat} {X Y : Type} {G : Planar.QCircuit.Layout X Y} {last : Diameter.Carve.Layer G}\n  {root : Diameter.Patch G},\n  Diameter.Analysis.Space B k →\n    Diameter.Analysis.MapSize B n h f →\n      Diameter.Power B L 20 →\n        Diameter.Analysis.LastStep root last B L h k d →\n          Diameter.Power B (Diameter.Carve.parents last).length (Diameter.Analysis.pieceExp Diameter.Analysis.low) ∧\n            Diameter.Power B (Diameter.Carve.children last).length (Diameter.Analysis.pieceExp 7)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "b",
+         "type": "Diameter.Analysis.Space B k",
+         "type_truncated": false
+        },
+        {
+         "name": "size",
+         "type": "Diameter.Analysis.MapSize B n h f",
+         "type_truncated": false
+        },
+        {
+         "name": "sep",
+         "type": "Diameter.Power B L 20",
+         "type_truncated": false
+        },
+        {
+         "name": "e",
+         "type": "Diameter.Analysis.LastStep root last B L h k d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.LastStep.leafLimit",
+       "statement": "∀ {B k W n h f d L : Nat} {X Y F : Type} {G : Planar.QCircuit.Layout X Y} {face : Y → F} {last : Diameter.Carve.Layer G}\n  {o : Diameter.Origin G} {root : Diameter.Patch G},\n  Diameter.Analysis.Space B k →\n    ∀ (S : G.Sphere face n h f),\n      Diameter.Analysis.MapSize B n h f →\n        Diameter.Power B L 20 →\n          root.p.holes = 0 →\n            Diameter.Analysis.LastStep root last B L h k d →\n              ∀ {y : Diameter.Supply o.Point k},\n                Diameter.Analysis.TermSize B W (B ^ Diameter.Analysis.tiny) (Diameter.Analysis.portCap B L) y →\n                  Diameter.Carve.LeafLimits last o face n h f k y.v (n + h + f + 1) (B ^ Diameter.Analysis.tiny)\n                    (Diameter.Analysis.portCap B L) y.R (B ^ Diameter.Analysis.parentBudget)\n                    (B ^ Diameter.Analysis.leafBudget)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "b",
+         "type": "Diameter.Analysis.Space B k",
+         "type_truncated": false
+        },
+        {
+         "name": "size",
+         "type": "Diameter.Analysis.MapSize B n h f",
+         "type_truncated": false
+        },
+        {
+         "name": "sep",
+         "type": "Diameter.Power B L 20",
+         "type_truncated": false
+        },
+        {
+         "name": "no",
+         "type": "root.p.holes = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "e",
+         "type": "Diameter.Analysis.LastStep root last B L h k d",
+         "type_truncated": false
+        },
+        {
+         "name": "info",
+         "type": "Diameter.Analysis.TermSize B W (B ^ Diameter.Analysis.tiny) (Diameter.Analysis.portCap B L) y",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "w ∈ last",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.LastStep.parent",
+       "statement": "∀ {B k h d L : Nat} {X Y : Type} {G : Planar.QCircuit.Layout X Y} {last : Diameter.Carve.Layer G}\n  {root : Diameter.Patch G},\n  Diameter.Analysis.Space B k →\n    Diameter.Power B L 20 →\n      root.p.holes = 0 →\n        Diameter.Analysis.LastStep root last B L h k d →\n          ∀ {w : Diameter.Carve.Group G},\n            w ∈ last → Diameter.Analysis.PatchSize B (Diameter.Analysis.sideExp Diameter.Analysis.low) w.parent",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "b",
+         "type": "Diameter.Analysis.Space B k",
+         "type_truncated": false
+        },
+        {
+         "name": "sep",
+         "type": "Diameter.Power B L 20",
+         "type_truncated": false
+        },
+        {
+         "name": "no",
+         "type": "root.p.holes = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "e",
+         "type": "Diameter.Analysis.LastStep root last B L h k d",
+         "type_truncated": false
+        },
+        {
+         "name": "m",
+         "type": "w ∈ last",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.LastStep.refine",
+       "statement": "∀ {X Y : Type} {G : Planar.QCircuit.Layout X Y} {root : Diameter.Patch G} {last : Diameter.Carve.Layer G}\n  {B L h k d : Nat},\n  Diameter.Analysis.LastStep root last B L h k d →\n    Diameter.Carve.Refines (B ^ Diameter.Analysis.tiny) L d (Diameter.Carve.height k) last",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.LastStep root last B L h k d",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a ∈ last",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.LastStep.terms",
+       "statement": "∀ {B k W n h f d L N : Nat} {X Y : Type} {G : Planar.QCircuit.Layout X Y} {last : Diameter.Carve.Layer G}\n  {o : Diameter.Origin G} {root : Diameter.Patch G},\n  Diameter.Analysis.Space B k →\n    Diameter.Analysis.MapSize B n h f →\n      Diameter.Power B L 20 →\n        Diameter.Analysis.LastStep root last B L h k d →\n          ∀ [inst : DecidableEq o.Point] (I : Planar.QCircuit.Index o.Point N) (cap : N ≤ 2 ^ k),\n            N ≤ n →\n              Diameter.Power B W Diameter.Analysis.weightPower →\n                Diameter.Analysis.TermSize B W (B ^ Diameter.Analysis.tiny) (Diameter.Analysis.portCap B L)\n                  (Diameter.Carve.supply I cap (Diameter.Analysis.largeBlocks B W) (B ^ Diameter.Analysis.tiny)\n                      last).out",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "b",
+         "type": "Diameter.Analysis.Space B k",
+         "type_truncated": false
+        },
+        {
+         "name": "size",
+         "type": "Diameter.Analysis.MapSize B n h f",
+         "type_truncated": false
+        },
+        {
+         "name": "sep",
+         "type": "Diameter.Power B L 20",
+         "type_truncated": false
+        },
+        {
+         "name": "e",
+         "type": "Diameter.Analysis.LastStep root last B L h k d",
+         "type_truncated": false
+        },
+        {
+         "name": "cap",
+         "type": "N ≤ 2 ^ k",
+         "type_truncated": false
+        },
+        {
+         "name": "num",
+         "type": "N ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "weight",
+         "type": "Diameter.Power B W Diameter.Analysis.weightPower",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.LastStep.upto",
+       "statement": "∀ {X Y : Type} {G : Planar.QCircuit.Layout X Y} {root : Diameter.Patch G} {last : Diameter.Carve.Layer G}\n  {B L h k d : Nat}, Diameter.Analysis.LastStep root last B L h k d → d + Diameter.Carve.height k ≤ L",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.LastStep root last B L h k d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Magnitudes.pad",
+       "statement": "∀ {B : Nat} {a : Diameter.Sizes}, Diameter.Analysis.Magnitudes B a → Diameter.Power B a.P (2 * Diameter.Analysis.E)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Magnitudes B a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Magnitudes.range",
+       "statement": "∀ {B : Nat} {a : Diameter.Sizes}, Diameter.Analysis.Magnitudes B a → Diameter.Power B a.H (4 * Diameter.Analysis.E)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Magnitudes B a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Magnitudes.weight",
+       "statement": "∀ {B : Nat} {a : Diameter.Sizes}, Diameter.Analysis.Magnitudes B a → Diameter.Power B a.W Diameter.Analysis.weightPower",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Magnitudes B a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.MapSize.arcs",
+       "statement": "∀ {B n h f : Nat} {X Y F : Type} {G : Planar.QCircuit.Layout X Y} {face : Y → F} (S : G.Sphere face n h f),\n  Diameter.Analysis.MapSize B n h f → ∀ (u : Diameter.Patch G), Diameter.Power B u.p.h (Diameter.Analysis.E + 2000)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "size",
+         "type": "Diameter.Analysis.MapSize B n h f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.MapSize.darts",
+       "statement": "∀ {B n h f : Nat}, Diameter.Analysis.MapSize B n h f → Diameter.Power B h (Diameter.Analysis.E + 2000)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "size",
+         "type": "Diameter.Analysis.MapSize B n h f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.MapSize.faces",
+       "statement": "∀ {B n h f : Nat}, Diameter.Analysis.MapSize B n h f → Diameter.Power B f (Diameter.Analysis.E + 2000)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "size",
+         "type": "Diameter.Analysis.MapSize B n h f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.MapSize.high",
+       "statement": "∀ {B n h f : Nat}, Diameter.Analysis.MapSize B n h f → Diameter.Power B (n + h + f + 1) (Diameter.Analysis.E + 2000)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.MapSize B n h f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.MapSize.vertices",
+       "statement": "∀ {B n h f : Nat}, Diameter.Analysis.MapSize B n h f → Diameter.Power B n (Diameter.Analysis.E + 2000)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "size",
+         "type": "Diameter.Analysis.MapSize B n h f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.bands",
+       "statement": "∀ {a : Diameter.Sizes}, Diameter.Analysis.Narrow a → a.scale.bands = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.barrier",
+       "statement": "∀ {a : Diameter.Sizes}, Diameter.Analysis.Narrow a → a.barrier = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.cap",
+       "statement": "∀ {a : Diameter.Sizes}, Diameter.Analysis.Narrow a → a.C = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.child",
+       "statement": "∀ {B W k n h f i : Nat} {a : Diameter.Sizes} {X Y F : Type} {G : Planar.QCircuit.Layout X Y} {face : Y → F}\n  {u v : Diameter.Patch G} {o : Diameter.Origin G},\n  Diameter.Analysis.Base B k →\n    ∀ (S : G.Sphere face n h f),\n      Diameter.Analysis.MapSize B n h f →\n        Diameter.Analysis.Magnitudes B a →\n          Diameter.Analysis.Narrow a →\n            Diameter.Analysis.low ≤ i →\n              i < Diameter.Analysis.firstLevel B W →\n                Diameter.Analysis.PatchSize B (Diameter.Analysis.sideExp i) u →\n                  Diameter.Power B v.p.h (2 * Diameter.Analysis.sideExp i + 2 * Diameter.Analysis.Q) →\n                    Diameter.Power B a.D (2 * Diameter.Analysis.sideExp i + 2 * Diameter.Analysis.Q + 1) →\n                      Diameter.Carve.ChildLimit u v face n h f (n + h + f + 1) 0 0 1\n                        (B ^ Diameter.Analysis.childExp B W i) a none",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "base",
+         "type": "Diameter.Analysis.Base B k",
+         "type_truncated": false
+        },
+        {
+         "name": "size",
+         "type": "Diameter.Analysis.MapSize B n h f",
+         "type_truncated": false
+        },
+        {
+         "name": "amp",
+         "type": "Diameter.Analysis.Magnitudes B a",
+         "type_truncated": false
+        },
+        {
+         "name": "w",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        },
+        {
+         "name": "lo",
+         "type": "Diameter.Analysis.low ≤ i",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "i < Diameter.Analysis.firstLevel B W",
+         "type_truncated": false
+        },
+        {
+         "name": "r",
+         "type": "Diameter.Analysis.PatchSize B (Diameter.Analysis.sideExp i) u",
+         "type_truncated": false
+        },
+        {
+         "name": "parent",
+         "type": "Diameter.Power B v.p.h (2 * Diameter.Analysis.sideExp i + 2 * Diameter.Analysis.Q)",
+         "type_truncated": false
+        },
+        {
+         "name": "threshold",
+         "type": "Diameter.Power B a.D (2 * Diameter.Analysis.sideExp i + 2 * Diameter.Analysis.Q + 1)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.inner",
+       "statement": "∀ {a : Diameter.Sizes}, Diameter.Analysis.Narrow a → a.inner = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.limits",
+       "statement": "∀ {B k n h f i : Nat} {a : Diameter.Sizes} {X Y F : Type} {G : Planar.QCircuit.Layout X Y} {face : Y → F}\n  {u v : Diameter.Patch G} {o : Diameter.Origin G},\n  Diameter.Analysis.Base B k →\n    ∀ (S : G.Sphere face n h f),\n      Diameter.Analysis.MapSize B n h f →\n        Diameter.Analysis.Magnitudes B a →\n          ∀ (q : Diameter.Opening.Compact u face n o k),\n            Diameter.Analysis.Narrow a →\n              Diameter.Analysis.PatchSize B i u →\n                Diameter.Power B v.p.h (2 * i + 2 * Diameter.Analysis.Q) →\n                  Diameter.Power B a.D (2 * i + 2 * Diameter.Analysis.Q + 1) →\n                    q.Limits a v none 1 0 0 (B ^ (Diameter.Analysis.middleExp i + 300))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "base",
+         "type": "Diameter.Analysis.Base B k",
+         "type_truncated": false
+        },
+        {
+         "name": "size",
+         "type": "Diameter.Analysis.MapSize B n h f",
+         "type_truncated": false
+        },
+        {
+         "name": "amp",
+         "type": "Diameter.Analysis.Magnitudes B a",
+         "type_truncated": false
+        },
+        {
+         "name": "w",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        },
+        {
+         "name": "region",
+         "type": "Diameter.Analysis.PatchSize B i u",
+         "type_truncated": false
+        },
+        {
+         "name": "parent",
+         "type": "Diameter.Power B v.p.h (2 * i + 2 * Diameter.Analysis.Q)",
+         "type_truncated": false
+        },
+        {
+         "name": "threshold",
+         "type": "Diameter.Power B a.D (2 * i + 2 * Diameter.Analysis.Q + 1)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "s.l.WithPrice a v q.vs.n 1 (q.price a none s 0 0) l",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.micro",
+       "statement": "∀ {a : Diameter.Sizes}, Diameter.Analysis.Narrow a → a.micro = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.micro_names",
+       "statement": "∀ {a : Diameter.Sizes}, Diameter.Analysis.Narrow a → a.L = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.names",
+       "statement": "∀ {a : Diameter.Sizes}, Diameter.Analysis.Narrow a → a.R = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.one",
+       "statement": "∀ {B k m u : Nat} {a : Diameter.Sizes},\n  Diameter.Analysis.Base B k →\n    Diameter.Analysis.Narrow a →\n      u ≤ Diameter.Analysis.E →\n        Diameter.Power B m u → Diameter.Power B (Diameter.Opening.Panel.oneCost k m a.scale) (u + 200)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "base",
+         "type": "Diameter.Analysis.Base B k",
+         "type_truncated": false
+        },
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        },
+        {
+         "name": "e",
+         "type": "u ≤ Diameter.Analysis.E",
+         "type_truncated": false
+        },
+        {
+         "name": "num",
+         "type": "Diameter.Power B m u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.options",
+       "statement": "∀ {a : Diameter.Sizes}, Diameter.Analysis.Narrow a → a.scale.options = 3",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.prepare",
+       "statement": "∀ {B k n h f m j N v : Nat} {a : Diameter.Sizes} {X Y F : Type} {G : Planar.QCircuit.Layout X Y} {face : Y → F}\n  {u : Diameter.Patch G} {o : Diameter.Origin G} {s : Diameter.Opening.Gallery u face n} {p : u.p.F},\n  Diameter.Analysis.Base B k →\n    ∀ (S : G.Sphere face n h f),\n      Diameter.Analysis.MapSize B n h f →\n        ∀ (l : Diameter.Opening.Panel s o p k),\n          Diameter.Analysis.Magnitudes B a →\n            Diameter.Analysis.Narrow a →\n              Diameter.Analysis.Q ≤ v →\n                v ≤ Diameter.Analysis.half →\n                  Diameter.Power B l.sites.b v →\n                    Diameter.Power B m v →\n                      Diameter.Power B j v →\n                        Diameter.Power B N (2 * v + 2 * Diameter.Analysis.Q) →\n                          Diameter.Power B a.D (2 * v + 2 * Diameter.Analysis.Q + 1) →\n                            Diameter.Power B (l.prepareCost m j N 1 a)\n                              (max (Diameter.Analysis.E + Diameter.Analysis.Q + 6200)\n                                  (3 * v + 2 * Diameter.Analysis.Q + 500) +\n                                100)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "base",
+         "type": "Diameter.Analysis.Base B k",
+         "type_truncated": false
+        },
+        {
+         "name": "size",
+         "type": "Diameter.Analysis.MapSize B n h f",
+         "type_truncated": false
+        },
+        {
+         "name": "amp",
+         "type": "Diameter.Analysis.Magnitudes B a",
+         "type_truncated": false
+        },
+        {
+         "name": "w",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        },
+        {
+         "name": "lo",
+         "type": "Diameter.Analysis.Q ≤ v",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "v ≤ Diameter.Analysis.half",
+         "type_truncated": false
+        },
+        {
+         "name": "sites",
+         "type": "Diameter.Power B l.sites.b v",
+         "type_truncated": false
+        },
+        {
+         "name": "num",
+         "type": "Diameter.Power B m v",
+         "type_truncated": false
+        },
+        {
+         "name": "micro",
+         "type": "Diameter.Power B j v",
+         "type_truncated": false
+        },
+        {
+         "name": "rows",
+         "type": "Diameter.Power B N (2 * v + 2 * Diameter.Analysis.Q)",
+         "type_truncated": false
+        },
+        {
+         "name": "threshold",
+         "type": "Diameter.Power B a.D (2 * v + 2 * Diameter.Analysis.Q + 1)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.solve",
+       "statement": "∀ {B k m j N b u : Nat} {a : Diameter.Sizes},\n  Diameter.Analysis.Base B k →\n    Diameter.Analysis.Narrow a →\n      Diameter.Analysis.Q ≤ u →\n        Diameter.Power B b u →\n          Diameter.Power B m u →\n            Diameter.Power B j u →\n              Diameter.Power B N (2 * u + 2 * Diameter.Analysis.Q) →\n                Diameter.Power B a.D (2 * u + 2 * Diameter.Analysis.Q + 1) →\n                  Diameter.Power B (Diameter.Cuts.Frame.Scene.solveCost k a.Y b N a.R a.D 1 m j a.scale)\n                    (3 * u + 2 * Diameter.Analysis.Q + 500)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "base",
+         "type": "Diameter.Analysis.Base B k",
+         "type_truncated": false
+        },
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        },
+        {
+         "name": "scale",
+         "type": "Diameter.Analysis.Q ≤ u",
+         "type_truncated": false
+        },
+        {
+         "name": "sites",
+         "type": "Diameter.Power B b u",
+         "type_truncated": false
+        },
+        {
+         "name": "num",
+         "type": "Diameter.Power B m u",
+         "type_truncated": false
+        },
+        {
+         "name": "micro",
+         "type": "Diameter.Power B j u",
+         "type_truncated": false
+        },
+        {
+         "name": "rows",
+         "type": "Diameter.Power B N (2 * u + 2 * Diameter.Analysis.Q)",
+         "type_truncated": false
+        },
+        {
+         "name": "d",
+         "type": "Diameter.Power B a.D (2 * u + 2 * Diameter.Analysis.Q + 1)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.span",
+       "statement": "∀ {a : Diameter.Sizes}, Diameter.Analysis.Narrow a → a.span = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.steps",
+       "statement": "∀ {a : Diameter.Sizes}, Diameter.Analysis.Narrow a → a.steps = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Diameter.Analysis.Narrow.width",
+       "statement": "∀ {a : Diameter.Sizes}, Diameter.Analysis.Narrow a → a.T = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Diameter.Analysis.Narrow a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 643,
+    "lean_lines": 72058,
+    "build_seconds": 214,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T20:44:29Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52168191288"
+   }
+  }
+ ]
+}
