@@ -433,7 +433,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     if custom:
         reference = f'https://github.com/{repo}/blob/{r["commit"]}/{urllib.parse.quote(custom["reference"], safe="/#-")}'
         count = len(custom["verified_modules"])
-        custom_note = f'<p>{count} of {custom["expected_modules"]} documented modules independently replayed. <a href="{esc(reference)}">Build instructions ↗</a></p>'
+        custom_note = f'<p>{esc(custom["description"])} {count} of {custom["expected_modules"]} documented modules independently replayed. <a href="{esc(reference)}">Build instructions ↗</a></p>'
         rows.extend([("verification scope", esc(custom["description"])),
                      ("commands", "<br>".join(f'<code>{esc(shlex.join(command))}</code>' for command in custom["commands"])),
                      ("replayed modules", ", ".join(f'<code>{esc(name)}</code>' for name in custom["verified_modules"]) or "None recorded")])

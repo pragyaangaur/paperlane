@@ -144,3 +144,16 @@ class EvidenceTests(unittest.TestCase):
         data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html)[1])
         self.assertEqual(data["about"]["headline"], paper["title"])
         self.assertEqual(data["about"]["identifier"], "hexagon:2612.01000v2")
+
+    def test_standalone_replay_is_bound_to_commit_and_every_module(self):
+        repo = "catgpp/triple-balance-18"
+        sha = "85630e12470a33ffaf928d741999828f8547111d"
+        recipe = leancheck.custom_build_recipe(repo, sha, "")
+        self.assertTrue(recipe["standalone"])
+        self.assertIsNone(leancheck.custom_build_recipe(repo, "a"*40, ""))
+        result = dict(repo=repo, commit=sha, status="builds", path="")
+        self.assertIsNone(leancheck.clean(result))
+        result["custom_build"] = dict(outcome="passed", verified_modules=recipe["modules"][:-1])
+        self.assertEqual(leancheck.clean(result)["status"], "error")
+        result["custom_build"]["verified_modules"] = recipe["modules"]
+        self.assertEqual(leancheck.clean(result)["status"], "builds")

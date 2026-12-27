@@ -351,7 +351,7 @@ def mathlib_rev(manifest):
     return None
 
 
-def check_axioms(proj, log, preferred=(), modules=None, lean_path=None):
+def check_axioms(proj, log, preferred=(), modules=None, lean_path=None, *, standalone=False):
     """Runs the axiom script inside the built project. Returns (theorems, axioms, note)."""
     # A Palomar challenge restates the solution's theorems under the same names, so importing
     # both would clash. Statements-only files are sorry by design, so they are left out of the check.
@@ -361,7 +361,7 @@ def check_axioms(proj, log, preferred=(), modules=None, lean_path=None):
         return None, None, "no compiled modules were found"
     script = proj / ".paperlane_axioms.lean"
     out = Path(log).parent / "axioms.log"
-    command = ["lake", "env"]
+    command = [] if standalone else ["lake", "env"]
     if lean_path:
         command += ["env", "LEAN_PATH=" + lean_path]
     deadline = time.monotonic() + AXIOM_MINUTES * 60
@@ -1236,6 +1236,23 @@ def custom_verification(proj, result, recipe, log, build_minutes, finish):
             return complete("incomplete", "The documented custom verification ran out of time", "timeout")
         if code != 0:
             return complete("failed", "The documented custom build command did not complete successfully")
+    standalone = recipe.get("standalone") is True
+    if standalone:
+        # The author checks build into temporary directories. Independently
+        # rebuild each reviewed module in dependency order, without Lake.
+        if root.exists() or root.is_symlink():
+            return complete("incomplete", "Standalone output directory was already populated")
+        root.mkdir()
+        for module in recipe["modules"]:
+            source = module.replace(".", "/") + ".lean"
+            obj = root / source.removesuffix(".lean")
+            obj.parent.mkdir(parents=True, exist_ok=True)
+            code = run_step(["env", "LEAN_PATH=" + str(root.resolve()), "lean", "-j1", "-o",
+                             str(obj.resolve()) + ".olean", source])
+            if code is None:
+                return complete("incomplete", "Standalone compilation timed out", "timeout")
+            if code != 0:
+                return complete("failed", "Standalone Lean compilation failed")
     outputs = [p for p in proj.glob(recipe["objects"]) if p.is_dir() and not p.is_symlink() and p.resolve().is_relative_to(root.resolve())]
     if len(outputs) != 1:
         return complete("incomplete", "The custom build did not produce the expected object directory")
@@ -1245,20 +1262,28 @@ def custom_verification(proj, result, recipe, log, build_minutes, finish):
         if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(objects.resolve()) or path.stat().st_size == 0:
             return complete("incomplete", "The custom build did not produce all expected compiled modules")
     try:
-        env = subprocess.run(["lake", "env", "printenv", "LEAN_PATH"], cwd=proj, capture_output=True, text=True, timeout=60)
+        command = ["lean", "--print-prefix"] if standalone else ["lake", "env", "printenv", "LEAN_PATH"]
+        env = subprocess.run(command, cwd=proj, capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired):
         return complete("incomplete", "The dependency environment for independent replay could not be read")
     if env.returncode or not env.stdout.strip():
         return complete("incomplete", "The dependency environment for independent replay could not be read")
-    lean_path = os.pathsep.join((str(objects.resolve()), env.stdout.strip()))
+    lean_path = str(objects.resolve())
+    replay = []
+    checker = "leanchecker"
+    if standalone:
+        checker = str(Path(env.stdout.strip()) / "bin/leanchecker")
+    else:
+        lean_path += os.pathsep + env.stdout.strip()
+        replay = ["lake", "env"]
     for module in recipe["modules"]:
-        code = run_step(["lake", "env", "env", "LEAN_PATH=" + lean_path, "leanchecker", module])
+        code = run_step([*replay, "env", "LEAN_PATH=" + lean_path, checker, module])
         if code is None:
             return complete("incomplete", "The independent replay ran out of time", "timeout")
         if code != 0:
             return complete("failed", "Independent replay of a compiled proof module did not pass")
         verified.append(module)
-    result["theorems"], result["axioms"], result["axiom_note"] = check_axioms(proj, log, mapped_declarations(result["paper_mappings"], proj), verified, lean_path)
+    result["theorems"], result["axioms"], result["axiom_note"] = check_axioms(proj, log, mapped_declarations(result["paper_mappings"], proj), verified, lean_path, standalone=standalone)
     result["declarations"] = declarations_from(log)
     result["theorem_report"] = theorem_report_from(log)
     result["depends_on_sorry"] = sorry_dependency_from(log)
@@ -1329,7 +1354,9 @@ def build_project(src, path, result, log, build_minutes, finish):
         return finish("error", f"no lean-toolchain in {path or 'the root'}")
     result["toolchain"] = tc.read_text().strip()[:100]
     result["lean_files"], result["lean_lines"] = code_size(proj)
-    if not any((proj / f).is_file() for f in ("lakefile.lean", "lakefile.toml")):
+    recipe = custom_build_recipe(repo, result["commit"], path)
+    standalone = recipe and recipe.get("standalone") is True
+    if not standalone and not any((proj / f).is_file() for f in ("lakefile.lean", "lakefile.toml")):
         result["reason"] = "setup"
         return finish("fails", f"no lakefile in {path or 'the root'}")
     requirement = custom_build_requirement(repo, result["commit"], path)
@@ -1341,6 +1368,8 @@ def build_project(src, path, result, log, build_minutes, finish):
     # Fetching Lean itself counts as setup, so a slow download is not blamed on the paper.
     if sh_retry(["elan", "toolchain", "install", result["toolchain"]], timeout=1200, log=log) != 0:
         return finish("error", "the Lean toolchain could not be installed")
+    if standalone:
+        return custom_verification(proj, result, recipe, log, build_minutes, finish)
     config = lake_configuration(proj, log)
     result["lean_files"], result["lean_lines"] = code_size(proj, lake_source_dirs(src, proj, config))
     if not result["lean_files"]:
@@ -1353,7 +1382,6 @@ def build_project(src, path, result, log, build_minutes, finish):
     if manifest.is_file() and '"mathlib"' in manifest.read_text():
         # Downloads Mathlib's compiled files. Without them a build takes hours.
         sh(["lake", "exe", "cache", "get"], cwd=proj, timeout=1800, log=log)
-    recipe = custom_build_recipe(repo, result["commit"], path)
     if recipe:
         return custom_verification(proj, result, recipe, log, build_minutes, finish)
     mark = log.stat().st_size
@@ -1402,6 +1430,9 @@ def clean(r, *, source_archive=False):
     detail = r.get("detail") or ""
     project_path = str(r.get("path") or "")[:200] if PATH_RE.match(str(r.get("path") or "")) else ""
     custom = None
+    # A reviewed recipe must have evidence for every module before a pass.
+    if status in ("builds", "sorry") and not r.get("custom_build") and custom_build_recipe(r["repo"], commit, project_path):
+        return None
     requirement = custom_build_requirement(r["repo"], commit, project_path)
     if r.get("custom_build") is not None:
         recipe = custom_build_recipe(r["repo"], commit, project_path)
