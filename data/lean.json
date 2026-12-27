@@ -275052,6 +275052,993 @@
   "checked_at": "2026-12-25T17:21:03Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/51798354686"
  },
+ "aravindkarthigeyan/total-payoff-lean": {
+  "repo": "aravindkarthigeyan/total-payoff-lean",
+  "path": "TotalPayoffLean",
+  "commit": "3d5e30d07965340ca7189f61266165c6cc727cec",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 25,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "verification",
+   "TotalPayoffLean/reports",
+   "verification/VERIFICATION.md"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": null,
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 675,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 98,
+   "definitions": 92,
+   "types": 10,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 98,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "Payoff.Certificate.legal",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {s : V} {b : Bool} {M : Int} (self : Payoff.Certificate G s b M), Payoff.Legal G self.p",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Certificate.start",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {s : V} {b : Bool} {M : Int} (self : Payoff.Certificate G s b M), self.region s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Certificate.step",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {s : V} {b : Bool} {M : Int} (self : Payoff.Certificate G s b M) (v : V) (e : V \u00d7 Int),\n  self.region v \u2192\n    Payoff.Allows G b self.p v e \u2192\n      self.region e.fst \u2227\n        if b = true then self.x v \u2264 M * e.snd + 1 + self.x e.fst else self.x v \u2265 M * e.snd + 1 + self.x e.fst",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.region v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Payoff.Allows G b self.p v e",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.Valid.hk",
+     "statement": "\u2200 {t : Payoff.Codec.Data}, Payoff.Codec.Valid t \u2192 t.k.natAbs < 2 ^ t.b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Payoff.Codec.Valid t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.Valid.hn",
+     "statement": "\u2200 {t : Payoff.Codec.Data}, Payoff.Codec.Valid t \u2192 t.n < 2 ^ t.d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Payoff.Codec.Valid t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.Valid.ho",
+     "statement": "\u2200 {t : Payoff.Codec.Data}, Payoff.Codec.Valid t \u2192 t.owners.length = t.n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Payoff.Codec.Valid t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.Valid.hr",
+     "statement": "\u2200 {t : Payoff.Codec.Data},\n  Payoff.Codec.Valid t \u2192\n    \u2200 (e : Nat \u00d7 Nat \u00d7 Int), e \u2208 t.rows \u2192 e.fst < t.n \u2227 e.snd.fst < t.n \u2227 e.snd.snd.natAbs < 2 ^ t.b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Payoff.Codec.Valid t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "e \u2208 t.rows",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.Valid.hs",
+     "statement": "\u2200 {t : Payoff.Codec.Data}, Payoff.Codec.Valid t \u2192 t.start < t.n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Payoff.Codec.Valid t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.Valid.live",
+     "statement": "\u2200 {t : Payoff.Codec.Data}, Payoff.Codec.Valid t \u2192 \u2200 (i : Fin t.n), \u2203 e, e \u2208 t.rows \u2227 e.fst = \u2191i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Payoff.Codec.Valid t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.arena_fits",
+     "statement": "\u2200 (t : Payoff.Codec.Data) (h : Payoff.Codec.Valid t), Payoff.Fits (Payoff.Codec.arena t h) t.k t.d t.b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Payoff.Codec.Valid t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.decode_canonical",
+     "statement": "\u2200 {w : List Bool} {t : Payoff.Codec.Data}, Payoff.Codec.decode w = some t \u2192 Payoff.Codec.encode t = w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Payoff.Codec.decode w = some t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.edge_iff",
+     "statement": "\u2200 (t : Payoff.Codec.Data) (h : Payoff.Codec.Valid t) (i j : Fin t.n) (w : Int),\n  (j, w) \u2208 (Payoff.Codec.arena t h).moves i \u2194 (\u2191i, \u2191j, w) \u2208 t.rows",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Payoff.Codec.Valid t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.edge_total",
+     "statement": "\u2200 (t : Payoff.Codec.Data) (h : Payoff.Codec.Valid t), Payoff.edges (Payoff.Codec.arena t h) = t.rows.length",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Payoff.Codec.Valid t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.length_encode",
+     "statement": "\u2200 (t : Payoff.Codec.Data),\n  (Payoff.Codec.encode t).length =\n    t.d + 1 + (t.b + 1) + t.d + t.owners.length + t.d + (t.b + 1) + t.rows.length * (2 * t.d + t.b + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.owner_iff",
+     "statement": "\u2200 (t : Payoff.Codec.Data) (h : Payoff.Codec.Valid t) (i : Fin t.n) (b : Bool),\n  (Payoff.Codec.arena t h).owner i = b \u2194 t.owners[\u2191i]? = some b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Payoff.Codec.Valid t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.round_trip",
+     "statement": "\u2200 (t : Payoff.Codec.Data),\n  t.n < 2 ^ t.d \u2192\n    t.owners.length = t.n \u2192\n      t.start < t.n \u2192\n        t.k.natAbs < 2 ^ t.b \u2192\n          (\u2200 (e : Nat \u00d7 Nat \u00d7 Int), e \u2208 t.rows \u2192 e.fst < t.n \u2227 e.snd.fst < t.n \u2227 e.snd.snd.natAbs < 2 ^ t.b) \u2192\n            Payoff.Codec.decode (Payoff.Codec.encode t) = some t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hn",
+       "type": "t.n < 2 ^ t.d",
+       "type_truncated": false
+      },
+      {
+       "name": "ho",
+       "type": "t.owners.length = t.n",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "t.start < t.n",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "t.k.natAbs < 2 ^ t.b",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "\u2200 (e : Nat \u00d7 Nat \u00d7 Int), e \u2208 t.rows \u2192 e.fst < t.n \u2227 e.snd.fst < t.n \u2227 e.snd.snd.natAbs < 2 ^ t.b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Codec.vertex_total",
+     "statement": "\u2200 (t : Payoff.Codec.Data) (h : Payoff.Codec.Valid t), (Payoff.Codec.arena t h).vertices.length = t.n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Payoff.Codec.Valid t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Game.cover",
+     "statement": "\u2200 {V : Type} (self : Payoff.Game V) (v : V), v \u2208 self.vertices",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Game.live",
+     "statement": "\u2200 {V : Type} (self : Payoff.Game V) (v : V), self.moves v \u2260 []",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.moves v = []",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.Price.pos",
+     "statement": "\u2200 (self : Payoff.Price.Price), 0 < self.den",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.down",
+     "statement": "\u2200 {c d : Nat} {p q : Payoff.Price.Price},\n  Payoff.Price.AdjustedLE false c d p q \u2192 \u2191c - Payoff.Price.floor p \u2264 \u2191d - Payoff.Price.floor q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Payoff.Price.AdjustedLE false c d p q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.fields",
+     "statement": "\u2200 {V : Type} (G : Payoff.Game V) (d b : Nat), G.vertices.length + Payoff.edges G + d + b \u2264 Payoff.tableBits G d b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.radius_log2",
+     "statement": "\u2200 {n W d b : Nat}, n < 2 ^ d \u2192 W < 2 ^ b \u2192 (Payoff.Price.radius n W + 1).log2 \u2264 2 * d + b + 5",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hn",
+       "type": "n < 2 ^ d",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "W < 2 ^ b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.radius_lt",
+     "statement": "\u2200 {n W d b : Nat}, n < 2 ^ d \u2192 W < 2 ^ b \u2192 Payoff.Price.radius n W + 1 < 2 ^ (2 * d + b + 6)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hn",
+       "type": "n < 2 ^ d",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "W < 2 ^ b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.radius_pos",
+     "statement": "\u2200 (n W : Nat), 0 < Payoff.Price.radius n W",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.reset_radius",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {k : Int} {d b : Nat},\n  Payoff.Fits G k d b \u2192\n    \u2200 (s : V),\n      have W := 2 ^ (d + d + (b + 1)) - 1;\n      Payoff.RewardBound (Payoff.construct G s k) \u2191W \u2227\n        (Payoff.Price.radius (Payoff.construct G s k).vertices.length W + 1).log2 \u2264 4 * d + b + 10",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Payoff.Fits G k d b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.safe",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {d b l : Nat},\n  Payoff.Fits G 0 d b \u2192\n    \u2200 (p : V \u2192 Payoff.Price.Price),\n      (\u2200 (u : V), (Payoff.Price.floor (p u)).natAbs < 2 ^ l) \u2192\n        \u2200 (v : V) (e : V \u00d7 Int), e \u2208 G.moves v \u2192 Payoff.Price.SafeEdge G (d + b + l + 4) p e",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Payoff.Fits G 0 d b",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (u : V), (Payoff.Price.floor (p u)).natAbs < 2 ^ l",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "e \u2208 G.moves v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.scan_correct",
+     "statement": "\u2200 {V : Type} (G : Payoff.Game V) (v : V) (p : V \u2192 Payoff.Price.Price),\n  (Payoff.Price.scan G v p).fst = Payoff.Price.reply G v p \u2227 (Payoff.Price.scan G v p).snd \u2264 Payoff.edges G",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.scan_count",
+     "statement": "\u2200 {V : Type} (G : Payoff.Game V) (v : V) (p : V \u2192 Payoff.Price.Price),\n  (Payoff.Price.scan G v p).snd = (G.moves v).length",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.sign_game_iff",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {W : Nat},\n  Payoff.RewardBound G \u2191W \u2192\n    \u2200 (s : V) (b : Bool),\n      Payoff.HistoryWins G s b Payoff.Mean \u2194\n        Payoff.Price.Compatible s (Payoff.Price.radius G.vertices.length W) (Payoff.Price.reply G) b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "Payoff.RewardBound G \u2191W",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.total_sign",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {k : Int} {d b : Nat},\n  Payoff.Fits G k d b \u2192\n    \u2200 (s : V),\n      have H := Payoff.construct G s k;\n      have R := Payoff.Price.radius H.vertices.length (2 ^ (d + d + (b + 1)) - 1);\n      H.vertices.length = 3 * G.vertices.length \u2227\n        0 < R \u2227\n          (R + 1).log2 \u2264 4 * d + b + 10 \u2227\n            \u2200 (player : Bool),\n              Payoff.HistoryWins G s player (Payoff.Total k) \u2194\n                Payoff.Price.Compatible (Payoff.Node.orig s) R (Payoff.Price.reply H) player",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Payoff.Fits G k d b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.unique",
+     "statement": "\u2200 {V : Type} {s : V} {R : Nat} {a : V \u2192 (V \u2192 Payoff.Price.Price) \u2192 Bool} {b b' : Bool},\n  Payoff.Price.Compatible s R a b \u2192 Payoff.Price.Compatible s R a b' \u2192 b = b'",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Payoff.Price.Compatible s R a b",
+       "type_truncated": false
+      },
+      {
+       "name": "h'",
+       "type": "Payoff.Price.Compatible s R a b'",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.up",
+     "statement": "\u2200 {c d : Nat} {p q : Payoff.Price.Price},\n  Payoff.Price.AdjustedLE true c d p q \u2192 \u2191c + Payoff.Price.floor p \u2264 \u2191d + Payoff.Price.floor q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Payoff.Price.AdjustedLE true c d p q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Price.winner_compatible",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {s : V} {b : Bool} {W : Nat},\n  Payoff.RewardBound G \u2191W \u2192\n    Payoff.HistoryWins G s b Payoff.Mean \u2192\n      Payoff.Price.Compatible s (Payoff.Price.radius G.vertices.length W) (Payoff.Price.reply G) b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "Payoff.RewardBound G \u2191W",
+       "type_truncated": false
+      },
+      {
+       "name": "win",
+       "type": "Payoff.HistoryWins G s b Payoff.Mean",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.Budget.bounds",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {C D : Int},\n  Payoff.Search.Budget G C D \u2192\n    \u2200 (v : V) (e : V \u00d7 Int), e \u2208 G.moves v \u2192 -C + 2 \u2264 Payoff.Search.gain G e.snd \u2227 Payoff.Search.gain G e.snd \u2264 C - 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Payoff.Search.Budget G C D",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "e \u2208 G.moves v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.Budget.large",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {C D : Int}, Payoff.Search.Budget G C D \u2192 \u2191G.vertices.length * C < D",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Payoff.Search.Budget G C D",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.Budget.pos",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {C D : Int}, Payoff.Search.Budget G C D \u2192 0 < C",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Payoff.Search.Budget G C D",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.Budget.positive",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {C D : Int}, Payoff.Search.Budget G C D \u2192 0 < D",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "B",
+       "type": "Payoff.Search.Budget G C D",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.F_mono",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {x y : V \u2192 Int},\n  (\u2200 (u : V), x u \u2264 y u) \u2192 \u2200 (v : V), Payoff.Search.F G x v \u2264 Payoff.Search.F G y v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "le",
+       "type": "\u2200 (u : V), x u \u2264 y u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.approx_ok",
+     "statement": "\u2200 {V : Type} [inst : DecidableEq V] (G : Payoff.Game V),\n  Payoff.Search.Residual G (Payoff.Search.discountParam G) (Payoff.Search.approx G)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.bound_ok",
+     "statement": "\u2200 {V : Type} (G : Payoff.Game V) (f : V \u00d7 Int \u2192 Int),\n  0 \u2264 Payoff.Search.bound G f \u2227\n    \u2200 (v : V) (e : V \u00d7 Int), e \u2208 G.moves v \u2192 -Payoff.Search.bound G f \u2264 f e \u2227 f e \u2264 Payoff.Search.bound G f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.budget",
+     "statement": "\u2200 {V : Type} (G : Payoff.Game V), Payoff.Search.Budget G (Payoff.Search.cap G) (Payoff.Search.discountParam G)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.decision",
+     "statement": "\u2200 {V : Type} [inst : DecidableEq V] (G : Payoff.Game V) (s : V) (k : Int) (b : Bool),\n  Payoff.Search.winner G s k = b \u2194 Payoff.HistoryWins G s b (Payoff.Total k)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.exactValue_correct",
+     "statement": "\u2200 {V : Type} [inst : DecidableEq V] (G : Payoff.Game V) (s : V), Payoff.ValueSpec G s (Payoff.Search.exactValue G s)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.favor",
+     "statement": "\u2200 {V : Type} (G : Payoff.Game V) (x : V \u2192 Int) (b : Bool) (v : V) (e : V \u00d7 Int),\n  Payoff.Allows G b (Payoff.Search.greedy G x) v e \u2192\n    if b = true then Payoff.Search.F G x v \u2264 Payoff.Search.value G x e\n    else Payoff.Search.value G x e \u2264 Payoff.Search.F G x v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ok",
+       "type": "Payoff.Allows G b (Payoff.Search.greedy G x) v e",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.from_residual",
+     "statement": "\u2200 {V : Type} {G : Payoff.Game V} {C D : Int} {x : V \u2192 Int},\n  Payoff.Search.Budget G C D \u2192\n    Payoff.Search.Residual G D x \u2192\n      \u2200 (s : V), Payoff.Forces G s (decide (0 \u2264 x s)) (Payoff.Search.greedy G x) Payoff.Mean",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "B",
+       "type": "Payoff.Search.Budget G C D",
+       "type_truncated": false
+      },
+      {
+       "name": "R",
+       "type": "Payoff.Search.Residual G D x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.greedy_ok",
+     "statement": "\u2200 {V : Type} (G : Payoff.Game V) (x : V \u2192 Int) (v : V),\n  Payoff.Search.greedy G x v \u2208 G.moves v \u2227\n    \u2200 (e : V \u00d7 Int),\n      e \u2208 G.moves v \u2192 Payoff.Search.rating G x v e \u2264 Payoff.Search.rating G x v (Payoff.Search.greedy G x v)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.meanWinner_correct",
+     "statement": "\u2200 {V : Type} [inst : DecidableEq V] (G : Payoff.Game V) (s : V),\n  Payoff.HistoryWins G s (Payoff.Search.meanWinner G s) Payoff.Mean",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.rounds_suffice",
+     "statement": "\u2200 {V : Type} (G : Payoff.Game V) (C D : Int),\n  Payoff.Search.room (D * C) (fun x => -(D * C)) G.vertices = Payoff.Search.rounds G C D",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Payoff.Search.sign_iff",
+     "statement": "\u2200 {V : Type} {C D : Int} (G : Payoff.Game V) (s : V) (k : Int) {x : Payoff.Node V \u2192 Int},\n  Payoff.Search.Budget (Payoff.construct G s k) C D \u2192\n    Payoff.Search.Residual (Payoff.construct G s k) D x \u2192\n      (Payoff.HistoryWins G s true (Payoff.Total k) \u2194 0 \u2264 x (Payoff.Node.orig s))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "B",
+       "type": "Payoff.Search.Budget (Payoff.construct G s k) C D",
+       "type_truncated": false
+      },
+      {
+       "name": "R",
+       "type": "Payoff.Search.Residual (Payoff.construct G s k) D x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 38,
+  "lean_lines": 4221,
+  "build_seconds": 9,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T20:32:58Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52167202457"
+ },
  "archiebrowne/hochster": {
   "repo": "archiebrowne/hochster",
   "path": "",
