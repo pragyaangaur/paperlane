@@ -282,8 +282,9 @@
         source = hosts[url.host];
         var path = decodeURIComponent(url.pathname).replace(/\/$/, "");
         var match = path.match(/^\/(?:abs|pdf|src|html)\/(.+)$/);
-        if (!match) return null;
-        ident = match[1].replace(/\.pdf$/, "");
+        if (match) ident = match[1].replace(/\.pdf$/, "");
+        else if (source === "hexagon") ident = path.slice(1);
+        else return null;
       } catch (error) { return null; }
     } else if (value.includes(":")) {
       var parts = value.split(":");
@@ -610,7 +611,7 @@
         var current = new URLSearchParams();
         if (raw) current.set("q", raw);
         if (source.value) current.set("source", source.value);
-        if (status.value !== "checked") current.set("status", status.value);
+        if (status.value !== "checked" || raw) current.set("status", status.value);
         if (sort.value !== "checks") current.set("sort", sort.value);
         history.replaceState(null, "", location.pathname + (current.toString() ? "?" + current.toString() : ""));
         var matches = cards.filter(function (card) {

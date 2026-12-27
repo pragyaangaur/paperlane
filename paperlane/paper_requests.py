@@ -38,6 +38,9 @@ def parse_ref(value):
                    "hexagonmath.org": "hexagon", "www.hexagonmath.org": "hexagon"}
         source = domains.get(url.netloc.lower())
         match = re.fullmatch(r"/(?:abs|pdf|src|html)/(.+?)(?:\.pdf)?/?", urllib.parse.unquote(url.path))
+        if not match and source == "hexagon":
+            # Authors also share the short URL without an /abs/ prefix.
+            match = re.fullmatch(r"/([^/]+)/?", urllib.parse.unquote(url.path))
         if not source or not match:
             raise ValueError("Enter an arXiv or Hexagon paper link.")
         ident = match.group(1)

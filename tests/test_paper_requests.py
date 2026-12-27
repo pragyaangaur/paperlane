@@ -14,11 +14,15 @@ class PaperRequestTest(unittest.TestCase):
             'https://arxiv.org/abs/2612.37669v1': 'arxiv:2612.37669v1',
             'https://arxiv.org/pdf/math/0601001v2.pdf': 'arxiv:math/0601001v2',
             'https://hexagonmath.org/pdf/2612.07135v1.pdf': 'hexagon:2612.07135v1',
+            'https://hexagonmath.org/2612.07135v1?from=pdf': 'hexagon:2612.07135v1',
+            'https://www.hexagonmath.org/2612.07135/': 'hexagon:2612.07135',
             'hexagon:2612.07135': 'hexagon:2612.07135',
         }
         for raw, expected in cases.items():
             self.assertEqual(paper_requests.ref_key(raw), expected)
         for invalid in ['https://evil.example/abs/2612.37669', 'https://arxiv.org.evil.example/abs/2612.37669',
+                        'https://hexagonmath.org/2612.07135v0', 'https://arxiv.org/2612.07135',
+                        'https://hexagonmath.org/path/2612.07135', 'https://hexagonmath.org.evil.example/2612.07135',
                         'arxiv:2612.37669v0', 'https://arxiv.org/abs/2612.37669;ls', 'https://arxiv.org@evil.example/abs/2612.37669']:
             with self.assertRaises(ValueError):
                 paper_requests.ref_key(invalid)
