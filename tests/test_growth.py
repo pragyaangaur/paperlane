@@ -200,3 +200,22 @@ class EvidenceTests(unittest.TestCase):
                               detail="no Lean source files in the selected Lake project")}
         self.assertFalse(leancheck.plan(days, results))
         self.assertEqual(len(leancheck.plan(days, results, force={"x/y"})), 1)
+
+    def test_submodules_only_for_reviewed_revision(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import Mock
+        repo = "EvSorensen/kpz-fixed-point-shocks"
+        commit = "0499eae6ebf3ac20b3d21e6938559f66090fd5f2"
+        with TemporaryDirectory() as tmp, patch.object(leancheck, "sh_retry", return_value=0) as run, \
+                patch.object(leancheck.subprocess, "run", return_value=Mock(stdout=commit)), \
+                patch.object(leancheck, "build_project", return_value=None):
+            leancheck.run(repo, "", Path(tmp))
+            command = run.call_args.args[0]
+            self.assertIn("--recursive", command)
+            self.assertIn("--checkout", command)
+            self.assertNotIn("--remote", command)
+            self.assertIn("protocol.allow=never", command)
+        row = dict(repo=repo, path="", status="builds", commit=commit, recursive_submodules=True)
+        self.assertTrue(leancheck.clean(row)["recursive_submodules"])
+        self.assertNotIn("recursive_submodules", leancheck.clean(dict(row, commit="a"*40)))

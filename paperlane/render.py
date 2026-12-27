@@ -446,6 +446,8 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
         if hint and hint["path"] == r.get("path"):
             reference = f'https://github.com/{repo}/blob/{r["commit"]}/README.md'
             custom_note = f'<p>{esc(hint["description"])} <a href="{esc(reference)}">Project instructions ↗</a></p>'
+    if r.get("recursive_submodules"):
+        rows.append(("checkout", "Included pinned Git submodules recursively"))
     if r.get("build_targets"):
         rows.append(("build command", f'<code>{esc(shlex.join(["lake", "build", *r["build_targets"]]))}</code>'))
     if r.get("reviewed_at"):

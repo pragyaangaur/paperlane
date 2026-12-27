@@ -1362,6 +1362,14 @@ def run(repo, path, out, build_minutes=60, url=None, revision=None):
     if revision and result["commit"] != revision:
         result["commit"] = None
         return finish("error", "the pinned revision did not match the checked-out commit")
+    if documented_project(repo, result["commit"]).get("recursive_submodules") is True:
+        # Only for reviewed source trees at an exact commit. Use recorded
+        # gitlinks, never remote branch tips or custom update procedures.
+        cmd = ["git", "-c", "protocol.allow=never", "-c", "protocol.https.allow=always",
+               "submodule", "update", "--init", "--recursive", "--checkout", "--depth=1"]
+        if sh_retry(cmd, tries=2, cwd=src, timeout=600, log=log) != 0:
+            return finish("error", "The pinned Git submodules could not be fetched")
+        result["recursive_submodules"] = True
     return build_project(src, path, result, log, build_minutes, finish)
 
 
@@ -1500,6 +1508,8 @@ def clean(r, *, source_archive=False):
         "lean_errors": max(0, min(int(r.get("lean_errors") or 0), 100000)) if r["status"] == "fails" else 0,
         "mathlib": r["mathlib"] if isinstance(r.get("mathlib"), str) and re.fullmatch(r"[0-9a-f]{7,40}", r["mathlib"]) else None,
         "source": "pinned revision" if revision else "default branch",
+        **({"recursive_submodules": True} if r.get("recursive_submodules") is True
+           and documented_project(r["repo"], commit).get("recursive_submodules") is True else {}),
         "requested_commit": revision,
         "theorems": max(0, min(int(r["theorems"]), 10**7)) if isinstance(r.get("theorems"), int) else None,
         "axioms": sorted({a for a in r["axioms"] if isinstance(a, str) and AXIOM_NAME_RE.match(a) and a not in IGNORED_AXIOMS})[:MAX_AXIOMS] if isinstance(r.get("axioms"), list) else None,
