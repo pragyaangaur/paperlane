@@ -199813,6 +199813,1382 @@
    }
   }
  ],
+ "SamPetkov/group-rocp-lean": [
+  {
+   "checked_at": "2026-12-27T21:27:38Z",
+   "commit": "79d1c9dd4ef29f8d925ca70cd71126a58a00d10d",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 348,
+   "declarations": {
+    "theorems": 155,
+    "definitions": 68,
+    "types": 1,
+    "axioms": 0
+   },
+   "build_seconds": 34,
+   "lean_files": 2,
+   "lean_lines": 6521,
+   "toolchain": "leanprover/lean4:v4.27.0",
+   "mathlib": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "SamPetkov/group-rocp-lean",
+    "path": "",
+    "commit": "79d1c9dd4ef29f8d925ca70cd71126a58a00d10d",
+    "toolchain": "leanprover/lean4:v4.27.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 136,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+    "source": "pinned revision",
+    "requested_commit": "79d1c9dd4ef29f8d925ca70cd71126a58a00d10d",
+    "theorems": 348,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 155,
+     "definitions": 68,
+     "types": 1,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 155,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP",
+       "statement": "(∀ {X Y A : Type} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Nonempty Y] [inst_3 : Fintype A]\n    [inst_4 : Nonempty A] [inst_5 : DecidableEq Y] [DecidableEq A] {M : ℕ} (ℓ : A → Y → ℝ),\n    (∀ (a : A) (y : Y), 0 ≤ ℓ a y) →\n      ∀ (mode : SolveAll.GroupLabelConditionalROCP.RiskMode X) (P_X : X → ℝ),\n        SolveAll.GroupLabelConditionalROCP.IsProbDist P_X →\n          ∀ (P_cond : X → Y → ℝ),\n            (∀ (x : X), SolveAll.GroupLabelConditionalROCP.IsProbDist (P_cond x)) →\n              ∀ (w : Fin M → X → Y → ℝ),\n                (∀ (m : Fin M) (x : X) (y : Y), 0 ≤ w m x y) →\n                  ∀ (α : Fin M → ℝ),\n                    (∀ (m : Fin M), 0 < α m) →\n                      (∀ (S : Finset Y) (hS : S.Nonempty) (a : A) {β : ℝ},\n                          0 ≤ β →\n                            β ≤ 1 →\n                              SolveAll.GroupLabelConditionalROCP.robustLoss ℓ S a β =\n                                SolveAll.GroupLabelConditionalROCP.lossIn ℓ S hS a +\n                                  β *\n                                    max 0\n                                      (SolveAll.GroupLabelConditionalROCP.lossOut ℓ S hS a -\n                                        SolveAll.GroupLabelConditionalROCP.lossIn ℓ S hS a)) ∧\n                        (∀ (G : Fin M → Set X) (x : X) (S : Finset Y) (a : A),\n                            sSup\n                                ((fun q => ∑ y, q y * ℓ a y) ''\n                                  {q |\n                                    SolveAll.GroupLabelConditionalROCP.IsProbDist q ∧\n                                      ∀ (m : Fin M), x ∈ G m → 1 - α m ≤ ∑ y ∈ S, q y}) =\n                              SolveAll.GroupLabelConditionalROCP.robustLoss ℓ S a\n                                (SolveAll.GroupLabelConditionalROCP.alphaEff G α x)) ∧\n                          Fintype.card (SolveAll.GroupLabelConditionalROCP.Anchor A Y) =\n                              Fintype.card A * Fintype.card Y ∧\n                            SolveAll.GroupLabelConditionalROCP.optRandAllSubsets ℓ mode P_X P_cond w α =\n                                SolveAll.GroupLabelConditionalROCP.optRand ℓ mode P_X P_cond w α ∧\n                              (∃ νStar,\n                                  (∀ (m : Fin M), 0 ≤ νStar m) ∧\n                                    SolveAll.GroupLabelConditionalROCP.dualObj ℓ mode P_X P_cond w α νStar =\n                                        SolveAll.GroupLabelConditionalROCP.optRand ℓ mode P_X P_cond w α ∧\n                                      ∀ (m : Fin M),\n                                        0 < SolveAll.GroupLabelConditionalROCP.weightMass P_X P_cond w m →\n                                          νStar m ≤\n                                            SolveAll.GroupLabelConditionalROCP.Mmin ℓ /\n                                              (α m * SolveAll.GroupLabelConditionalROCP.weightMass P_X P_cond w m)) ∧\n                                ∀ (η : ℝ),\n                                  0 ≤ η →\n                                    η ≤ 1 →\n                                      (SolveAll.GroupLabelConditionalROCP.optRand ℓ mode P_X P_cond w fun m =>\n                                          (1 - η) * α m) ≤\n                                        SolveAll.GroupLabelConditionalROCP.optRand ℓ mode P_X P_cond w α +\n                                          η *\n                                            (SolveAll.GroupLabelConditionalROCP.Mmin ℓ -\n                                              SolveAll.GroupLabelConditionalROCP.optRand ℓ mode P_X P_cond w α)) ∧\n  (∀ {X Y A U V : Type} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype U] [inst_3 : Fintype V] {n K J : ℕ}\n      (ℓ : A → Y → ℝ) (G : Fin K → Set X) (H : Fin J → Set Y) (α_G : Fin K → ℝ),\n      (∀ (k : Fin K), 0 ≤ α_G k ∧ α_G k ≤ 1) →\n        ∀ (α_H : Fin J → ℝ),\n          (∀ (j : Fin J), 0 ≤ α_H j ∧ α_H j ≤ 1) →\n            ∀ (κ : X → U → SolveAll.GroupLabelConditionalROCP.Anchor A Y) (valV : V → ℝ),\n              ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": true,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.Mmax_nonneg",
+       "statement": "∀ {Y : Type u_1} {A : Type u_2} [inst : Fintype Y] [inst_1 : Nonempty Y] [inst_2 : Fintype A] [inst_3 : Nonempty A]\n  (ℓ : A → Y → ℝ), (∀ (a : A) (y : Y), 0 ≤ ℓ a y) → 0 ≤ SolveAll.GroupLabelConditionalROCP.Mmax ℓ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Proof.4031987514._hygCtx._hyg.7",
+         "type": "Nonempty Y",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Proof.4031987514._hygCtx._hyg.13",
+         "type": "Nonempty A",
+         "type_truncated": false
+        },
+        {
+         "name": "hℓ",
+         "type": "∀ (a : A) (y : Y), 0 ≤ ℓ a y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.Mmin_le_maxLoss",
+       "statement": "∀ {Y : Type u_1} {A : Type u_2} [inst : Fintype Y] [inst_1 : Nonempty Y] [inst_2 : Fintype A] [inst_3 : Nonempty A]\n  (ℓ : A → Y → ℝ) (a : A), SolveAll.GroupLabelConditionalROCP.Mmin ℓ ≤ SolveAll.GroupLabelConditionalROCP.maxLoss ℓ a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Proof.2245745139._hygCtx._hyg.7",
+         "type": "Nonempty Y",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Proof.2245745139._hygCtx._hyg.13",
+         "type": "Nonempty A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.Mmin_nonneg",
+       "statement": "∀ {Y : Type u_1} {A : Type u_2} [inst : Fintype Y] [inst_1 : Nonempty Y] [inst_2 : Fintype A] [inst_3 : Nonempty A]\n  (ℓ : A → Y → ℝ), (∀ (a : A) (y : Y), 0 ≤ ℓ a y) → 0 ≤ SolveAll.GroupLabelConditionalROCP.Mmin ℓ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Proof.565314121._hygCtx._hyg.7",
+         "type": "Nonempty Y",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Proof.565314121._hygCtx._hyg.13",
+         "type": "Nonempty A",
+         "type_truncated": false
+        },
+        {
+         "name": "hℓ",
+         "type": "∀ (a : A) (y : Y), 0 ≤ ℓ a y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.abs_sum_mul_sub_le_tv",
+       "statement": "∀ {Y : Type u_1} [inst : Fintype Y] {p q φ : Y → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist p →\n    SolveAll.GroupLabelConditionalROCP.IsProbDist q →\n      (∀ (y : Y), 0 ≤ φ y ∧ φ y ≤ 1) → |∑ y, φ y * (p y - q y)| ≤ SolveAll.GroupLabelConditionalROCP.tvDist p q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist p",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist q",
+         "type_truncated": false
+        },
+        {
+         "name": "hφ",
+         "type": "∀ (y : Y), 0 ≤ φ y ∧ φ y ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.adaptedSum_snoc",
+       "statement": "∀ {Z : Type u_1} (step : (k : ℕ) → (Fin k → Z) → Z → ℝ) (T : ℕ) (D : Fin T → Z) (z : Z),\n  SolveAll.GroupLabelConditionalROCP.adaptedSum step (T + 1) (SolveAll.GroupLabelConditionalROCP.snocTuple D z) =\n    SolveAll.GroupLabelConditionalROCP.adaptedSum step T D + step T D z",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.alphaEff_bounds",
+       "statement": "∀ {X : Type u_1} {M : ℕ} (G : Fin M → Set X) (α_g : Fin M → ℝ),\n  (∀ (m : Fin M), 0 ≤ α_g m ∧ α_g m ≤ 1) →\n    ∀ (x : X),\n      0 ≤ SolveAll.GroupLabelConditionalROCP.alphaEff G α_g x ∧ SolveAll.GroupLabelConditionalROCP.alphaEff G α_g x ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hα",
+         "type": "∀ (m : Fin M), 0 ≤ α_g m ∧ α_g m ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.anchorRisk_anchorUniv",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} [inst : Fintype Y] [inst_1 : Nonempty Y] [inst_2 : Fintype A]\n  [inst_3 : Nonempty A] [DecidableEq Y] (ℓ : A → Y → ℝ) (mode : SolveAll.GroupLabelConditionalROCP.RiskMode X)\n  {p_x : Y → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist p_x →\n    ∀ (x : X),\n      SolveAll.GroupLabelConditionalROCP.anchorRisk ℓ mode p_x x (SolveAll.GroupLabelConditionalROCP.anchorUniv ℓ) =\n        SolveAll.GroupLabelConditionalROCP.Mmin ℓ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Proof.544916684._hygCtx._hyg.8",
+         "type": "Nonempty Y",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Proof.544916684._hygCtx._hyg.14",
+         "type": "Nonempty A",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist p_x",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.bestRespAnchor_spec",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} [inst : Fintype Y] [inst_1 : Nonempty Y] [inst_2 : Fintype A]\n  [inst_3 : Nonempty A] {M : ℕ} (ℓ : A → Y → ℝ) (mode : SolveAll.GroupLabelConditionalROCP.RiskMode X)\n  (f_hat : X → Y → ℝ) (w : Fin M → X → Y → ℝ) (α ν : Fin M → ℝ) (x : X),\n  SolveAll.GroupLabelConditionalROCP.pointwiseLag ℓ mode f_hat w α ν x\n      (SolveAll.GroupLabelConditionalROCP.bestRespAnchor ℓ mode f_hat w α ν x) =\n    Finset.univ.inf' ⋯ (SolveAll.GroupLabelConditionalROCP.pointwiseLag ℓ mode f_hat w α ν x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Proof.2435117697._hygCtx._hyg.8",
+         "type": "Nonempty Y",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Proof.2435117697._hygCtx._hyg.14",
+         "type": "Nonempty A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.calQuantileHi_bounds",
+       "statement": "∀ {n : ℕ} {wt ω : Fin n → ℝ} {α_m : ℝ},\n  (∀ (i : Fin n), 0 ≤ ω i ∧ ω i ≤ 1) →\n    0 ≤ SolveAll.GroupLabelConditionalROCP.calQuantileHi wt ω α_m ∧\n      SolveAll.GroupLabelConditionalROCP.calQuantileHi wt ω α_m ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hω",
+         "type": "∀ (i : Fin n), 0 ≤ ω i ∧ ω i ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.calQuantileHi_gt_implies",
+       "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ {wt ω : Fin n → ℝ},\n      (∀ (i : Fin n), 0 ≤ wt i) →\n        ∀ {α_m η : ℝ},\n          α_m < 1 →\n            η < SolveAll.GroupLabelConditionalROCP.calQuantileHi wt ω α_m →\n              1 / ↑n * ∑ i, wt i * ((if ω i ≤ η then 1 else 0) - (1 - α_m)) < (1 - α_m) / ↑n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "0 < n",
+         "type_truncated": false
+        },
+        {
+         "name": "hwt",
+         "type": "∀ (i : Fin n), 0 ≤ wt i",
+         "type_truncated": false
+        },
+        {
+         "name": "hα1",
+         "type": "α_m < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hgt",
+         "type": "η < SolveAll.GroupLabelConditionalROCP.calQuantileHi wt ω α_m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.canonical_anchor_card",
+       "statement": "∀ {Y : Type u_1} {A : Type u_2} [inst : Fintype Y] [inst_1 : Fintype A],\n  Fintype.card (SolveAll.GroupLabelConditionalROCP.Anchor A Y) = Fintype.card A * Fintype.card Y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.clipBox_bounds",
+       "statement": "∀ {hi : ℝ},\n  0 ≤ hi →\n    ∀ (x : ℝ),\n      0 ≤ SolveAll.GroupLabelConditionalROCP.clipBox hi x ∧ SolveAll.GroupLabelConditionalROCP.clipBox hi x ≤ hi",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hhi",
+         "type": "0 ≤ hi",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.clipBox_nonexpansive",
+       "statement": "∀ {hi z : ℝ}, 0 ≤ z → z ≤ hi → ∀ (y : ℝ), (SolveAll.GroupLabelConditionalROCP.clipBox hi y - z) ^ 2 ≤ (y - z) ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hz0",
+         "type": "0 ≤ z",
+         "type_truncated": false
+        },
+        {
+         "name": "hz1",
+         "type": "z ≤ hi",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.continuous_vecDot_left",
+       "statement": "∀ {d : ℕ} (v : Fin d → ℝ), Continuous fun u => SolveAll.GroupLabelConditionalROCP.vecDot u v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.continuous_vecSqNorm",
+       "statement": "∀ {d : ℕ}, Continuous SolveAll.GroupLabelConditionalROCP.vecSqNorm",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.convex_separation_open",
+       "statement": "∀ {d : ℕ} {C₁ C₂ : Set (Fin d → ℝ)},\n  C₁.Nonempty →\n    C₂.Nonempty →\n      Convex ℝ C₁ →\n        Convex ℝ C₂ →\n          IsOpen C₂ →\n            Disjoint C₁ C₂ →\n              ∃ w c,\n                w ≠ 0 ∧\n                  (∀ x ∈ C₁, c ≤ SolveAll.GroupLabelConditionalROCP.vecDot w x) ∧\n                    ∀ y ∈ C₂, SolveAll.GroupLabelConditionalROCP.vecDot w y < c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hC₁_ne",
+         "type": "C₁.Nonempty",
+         "type_truncated": false
+        },
+        {
+         "name": "hC₂_ne",
+         "type": "C₂.Nonempty",
+         "type_truncated": false
+        },
+        {
+         "name": "hC₁",
+         "type": "Convex ℝ C₁",
+         "type_truncated": false
+        },
+        {
+         "name": "hC₂",
+         "type": "Convex ℝ C₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hC₂_open",
+         "type": "IsOpen C₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hdisj",
+         "type": "Disjoint C₁ C₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.dualObj_le_lagrangian",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Nonempty Y]\n  [inst_3 : Fintype A] [inst_4 : Nonempty A] {M : ℕ} (ℓ : A → Y → ℝ)\n  (mode : SolveAll.GroupLabelConditionalROCP.RiskMode X) {P_X : X → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist P_X →\n    ∀ (P_cond : X → Y → ℝ) (w : Fin M → X → Y → ℝ) (α ν : Fin M → ℝ)\n      {π : X → SolveAll.GroupLabelConditionalROCP.Anchor A Y → ℝ},\n      SolveAll.GroupLabelConditionalROCP.IsAnchorKernel π →\n        SolveAll.GroupLabelConditionalROCP.dualObj ℓ mode P_X P_cond w α ν ≤\n          SolveAll.GroupLabelConditionalROCP.kernelRisk ℓ mode P_X P_cond π +\n            ∑ m, ν m * SolveAll.GroupLabelConditionalROCP.kernelShortfall ℓ P_X P_cond w α π m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Proof.2040845896._hygCtx._hyg.11",
+         "type": "Nonempty Y",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Proof.2040845896._hygCtx._hyg.17",
+         "type": "Nonempty A",
+         "type_truncated": false
+        },
+        {
+         "name": "hPX",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist P_X",
+         "type_truncated": false
+        },
+        {
+         "name": "hπ",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsAnchorKernel π",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.dyadic_expect_le",
+       "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] {μ : Ω → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist μ →\n    ∀ {Z : Ω → ℝ},\n      (∀ (ω : Ω), 0 ≤ Z ω ∧ Z ω ≤ 1) →\n        ∀ {c₀ C : ℝ},\n          0 ≤ c₀ →\n            0 < C →\n              (∀ (t : ℝ), 0 < t → (∑ ω, μ ω * if c₀ + t < Z ω then 1 else 0) ≤ C / t ^ 2) →\n                ∑ ω, μ ω * Z ω ≤ c₀ + 2 * √(2 * C)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hμ",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hZ",
+         "type": "∀ (ω : Ω), 0 ≤ Z ω ∧ Z ω ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hc₀",
+         "type": "0 ≤ c₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hC",
+         "type": "0 < C",
+         "type_truncated": false
+        },
+        {
+         "name": "htail",
+         "type": "∀ (t : ℝ), 0 < t → (∑ ω, μ ω * if c₀ + t < Z ω then 1 else 0) ≤ C / t ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.excessLossScore_eq_zero_iff",
+       "statement": "∀ {Y : Type u_1} {A : Type u_2} [inst : Fintype Y] (ℓ : A → Y → ℝ) (k : SolveAll.GroupLabelConditionalROCP.Anchor A Y)\n  (y : Y),\n  SolveAll.GroupLabelConditionalROCP.excessLossScore ℓ k y = 0 ↔ y ∈ SolveAll.GroupLabelConditionalROCP.sublevelSet ℓ k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.feasibleDists_empty_eq_empty",
+       "statement": "∀ {Y : Type u_1} [inst : Fintype Y] {α : ℝ}, α < 1 → SolveAll.GroupLabelConditionalROCP.feasibleDists ∅ α = ∅",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hα",
+         "type": "α < 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.fin2_inf'",
+       "statement": "∀ (f : Fin 2 → ℝ), Finset.univ.inf' ⋯ f = min (f 0) (f 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.fin2_sup'",
+       "statement": "∀ (f : Fin 2 → ℝ), Finset.univ.sup' ⋯ f = max (f 0) (f 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.finite_markov_le",
+       "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] {μ : Ω → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist μ →\n    ∀ {f : Ω → ℝ},\n      (∀ (ω : Ω), 0 ≤ f ω) → ∀ {t : ℝ}, 0 < t → (∑ ω, μ ω * if t ≤ f ω then 1 else 0) ≤ (∑ ω, μ ω * f ω) / t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hμ",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "∀ (ω : Ω), 0 ≤ f ω",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.finite_markov_lt",
+       "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] {μ : Ω → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist μ →\n    ∀ {f : Ω → ℝ},\n      (∀ (ω : Ω), 0 ≤ f ω) → ∀ {t : ℝ}, 0 < t → (∑ ω, μ ω * if t < f ω then 1 else 0) ≤ (∑ ω, μ ω * f ω) / t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hμ",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "∀ (ω : Ω), 0 ≤ f ω",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.gridVal_bounds",
+       "statement": "∀ {L : ℕ},\n  0 < L →\n    ∀ (v : Fin L),\n      0 ≤ SolveAll.GroupLabelConditionalROCP.gridVal L v ∧ SolveAll.GroupLabelConditionalROCP.gridVal L v ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hL",
+         "type": "0 < L",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.gridVal_cdf_bounds",
+       "statement": "∀ {L : ℕ},\n  0 < L →\n    ∀ {η : ℝ},\n      0 ≤ η →\n        η ≤ 1 →\n          have p := 1 / ↑L * ∑ v, if SolveAll.GroupLabelConditionalROCP.gridVal L v ≤ η then 1 else 0;\n          η - 1 / ↑L ≤ p ∧ p ≤ η",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hL",
+         "type": "0 < L",
+         "type_truncated": false
+        },
+        {
+         "name": "hη0",
+         "type": "0 ≤ η",
+         "type_truncated": false
+        },
+        {
+         "name": "hη1",
+         "type": "η ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.gridVal_pos",
+       "statement": "∀ {L : ℕ}, 0 < L → ∀ (v : Fin L), 0 < SolveAll.GroupLabelConditionalROCP.gridVal L v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hL",
+         "type": "0 < L",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.groupLabelWeights_bounds",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {K J : ℕ} (G : Fin K → Set X) (H : Fin J → Set Y) (m : Fin (K + J)) (x : X) (y : Y),\n  0 ≤ SolveAll.GroupLabelConditionalROCP.groupLabelWeights G H m x y ∧\n    SolveAll.GroupLabelConditionalROCP.groupLabelWeights G H m x y ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.iid_avg_sq_le",
+       "statement": "∀ {Z : Type u_1} [inst : Fintype Z] {q : Z → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist q →\n    ∀ {n : ℕ},\n      0 < n →\n        ∀ (f : Z → ℝ) {V : ℝ},\n          ∑ z, q z * (f z - ∑ z', q z' * f z') ^ 2 ≤ V →\n            have μ_f := ∑ z, q z * f z;\n            ∑ D, SolveAll.GroupLabelConditionalROCP.prodDist n q D * (1 / ↑n * ∑ i, f (D i) - μ_f) ^ 2 ≤ V / ↑n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist q",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "0 < n",
+         "type_truncated": false
+        },
+        {
+         "name": "hvar",
+         "type": "∑ z, q z * (f z - ∑ z', q z' * f z') ^ 2 ≤ V",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.iid_chebyshev_abs",
+       "statement": "∀ {Z : Type u_1} [inst : Fintype Z] {q : Z → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist q →\n    ∀ {n : ℕ},\n      0 < n →\n        ∀ (f : Z → ℝ) {V t : ℝ},\n          0 < t →\n            ∑ z, q z * (f z - ∑ z', q z' * f z') ^ 2 ≤ V →\n              have μ_f := ∑ z, q z * f z;\n              (∑ D,\n                  SolveAll.GroupLabelConditionalROCP.prodDist n q D *\n                    if t < |1 / ↑n * ∑ i, f (D i) - μ_f| then 1 else 0) ≤\n                V / (↑n * t ^ 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist q",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "0 < n",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "hvar",
+         "type": "∑ z, q z * (f z - ∑ z', q z' * f z') ^ 2 ≤ V",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.iid_chebyshev_lower",
+       "statement": "∀ {Z : Type u_1} [inst : Fintype Z] {q : Z → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist q →\n    ∀ {n : ℕ},\n      0 < n →\n        ∀ (f : Z → ℝ) {V t : ℝ},\n          0 < t →\n            ∑ z, q z * (f z - ∑ z', q z' * f z') ^ 2 ≤ V →\n              have μ_f := ∑ z, q z * f z;\n              (∑ D,\n                  SolveAll.GroupLabelConditionalROCP.prodDist n q D *\n                    if 1 / ↑n * ∑ i, f (D i) < μ_f - t then 1 else 0) ≤\n                V / (↑n * t ^ 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist q",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "0 < n",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "hvar",
+         "type": "∑ z, q z * (f z - ∑ z', q z' * f z') ^ 2 ≤ V",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.isAnchorKernel_fullSet",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} [inst : Fintype Y] [inst_1 : Nonempty Y] [inst_2 : Fintype A]\n  [inst_3 : Nonempty A] [inst_4 : DecidableEq Y] [inst_5 : DecidableEq A] (ℓ : A → Y → ℝ),\n  SolveAll.GroupLabelConditionalROCP.IsAnchorKernel (SolveAll.GroupLabelConditionalROCP.fullSetKernel ℓ)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Proof.608715357._hygCtx._hyg.8",
+         "type": "Nonempty Y",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Proof.608715357._hygCtx._hyg.14",
+         "type": "Nonempty A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.isAnchorKernel_inducedKernel",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} {U : Type u_4} [inst : Fintype U] [inst_1 : Fintype Y]\n  [inst_2 : Fintype A] [inst_3 : DecidableEq A] [inst_4 : DecidableEq Y]\n  (κ : X → U → SolveAll.GroupLabelConditionalROCP.Anchor A Y) {pU : U → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist pU →\n    SolveAll.GroupLabelConditionalROCP.IsAnchorKernel (SolveAll.GroupLabelConditionalROCP.inducedKernel κ pU)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hpU",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist pU",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.isExchangeable_prodDist",
+       "statement": "∀ {Z : Type u_1} [inst : Fintype Z] (n : ℕ) {q : Z → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist q →\n    SolveAll.GroupLabelConditionalROCP.IsExchangeable (SolveAll.GroupLabelConditionalROCP.prodDist (n + 1) q)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.isProbDist_calSampleDist",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {U : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype U] {L : ℕ},\n  0 < L →\n    ∀ {P_X : X → ℝ},\n      SolveAll.GroupLabelConditionalROCP.IsProbDist P_X →\n        ∀ {P_cond : X → Y → ℝ},\n          (∀ (x : X), SolveAll.GroupLabelConditionalROCP.IsProbDist (P_cond x)) →\n            ∀ {pU : U → ℝ},\n              SolveAll.GroupLabelConditionalROCP.IsProbDist pU →\n                SolveAll.GroupLabelConditionalROCP.IsProbDist\n                  (SolveAll.GroupLabelConditionalROCP.calSampleDist P_X P_cond pU)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hL",
+         "type": "0 < L",
+         "type_truncated": false
+        },
+        {
+         "name": "hPX",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist P_X",
+         "type_truncated": false
+        },
+        {
+         "name": "hPcond",
+         "type": "∀ (x : X), SolveAll.GroupLabelConditionalROCP.IsProbDist (P_cond x)",
+         "type_truncated": false
+        },
+        {
+         "name": "hpU",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist pU",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.isProbDist_dirac",
+       "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (i₀ : ι),\n  SolveAll.GroupLabelConditionalROCP.IsProbDist (SolveAll.GroupLabelConditionalROCP.diracDist i₀)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.isProbDist_prodDist",
+       "statement": "∀ {Z : Type u_1} [inst : Fintype Z] (n : ℕ) {q : Z → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist q →\n    SolveAll.GroupLabelConditionalROCP.IsProbDist (SolveAll.GroupLabelConditionalROCP.prodDist n q)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.isProbDist_uniformFin",
+       "statement": "∀ {T : ℕ}, 0 < T → SolveAll.GroupLabelConditionalROCP.IsProbDist (SolveAll.GroupLabelConditionalROCP.uniformFin T)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hT",
+         "type": "0 < T",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.kernelRisk_fullSet",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Nonempty Y]\n  [inst_3 : Fintype A] [inst_4 : Nonempty A] [inst_5 : DecidableEq Y] [inst_6 : DecidableEq A] (ℓ : A → Y → ℝ)\n  (mode : SolveAll.GroupLabelConditionalROCP.RiskMode X) {P_X : X → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist P_X →\n    ∀ {P_cond : X → Y → ℝ},\n      (∀ (x : X), SolveAll.GroupLabelConditionalROCP.IsProbDist (P_cond x)) →\n        SolveAll.GroupLabelConditionalROCP.kernelRisk ℓ mode P_X P_cond\n            (SolveAll.GroupLabelConditionalROCP.fullSetKernel ℓ) =\n          SolveAll.GroupLabelConditionalROCP.Mmin ℓ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Proof.3646378411._hygCtx._hyg.11",
+         "type": "Nonempty Y",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Proof.3646378411._hygCtx._hyg.17",
+         "type": "Nonempty A",
+         "type_truncated": false
+        },
+        {
+         "name": "hPX",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist P_X",
+         "type_truncated": false
+        },
+        {
+         "name": "hPcond",
+         "type": "∀ (x : X), SolveAll.GroupLabelConditionalROCP.IsProbDist (P_cond x)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.kernelRisk_nonneg",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype A]\n  [DecidableEq Y] (ℓ : A → Y → ℝ),\n  (∀ (a : A) (y : Y), 0 ≤ ℓ a y) →\n    ∀ (mode : SolveAll.GroupLabelConditionalROCP.RiskMode X) {P_X : X → ℝ},\n      SolveAll.GroupLabelConditionalROCP.IsProbDist P_X →\n        ∀ {P_cond : X → Y → ℝ},\n          (∀ (x : X), SolveAll.GroupLabelConditionalROCP.IsProbDist (P_cond x)) →\n            ∀ {π : X → SolveAll.GroupLabelConditionalROCP.Anchor A Y → ℝ},\n              SolveAll.GroupLabelConditionalROCP.IsAnchorKernel π →\n                0 ≤ SolveAll.GroupLabelConditionalROCP.kernelRisk ℓ mode P_X P_cond π",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hℓ",
+         "type": "∀ (a : A) (y : Y), 0 ≤ ℓ a y",
+         "type_truncated": false
+        },
+        {
+         "name": "hPX",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist P_X",
+         "type_truncated": false
+        },
+        {
+         "name": "hPcond",
+         "type": "∀ (x : X), SolveAll.GroupLabelConditionalROCP.IsProbDist (P_cond x)",
+         "type_truncated": false
+        },
+        {
+         "name": "hπ",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsAnchorKernel π",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.kernelSetRisk_bounds",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Nonempty Y]\n  [inst_3 : Fintype A] [inst_4 : Nonempty A] [DecidableEq Y] (ℓ : A → Y → ℝ),\n  (∀ (a : A) (y : Y), 0 ≤ ℓ a y) →\n    ∀ (mode : SolveAll.GroupLabelConditionalROCP.RiskMode X) {P_X : X → ℝ},\n      SolveAll.GroupLabelConditionalROCP.IsProbDist P_X →\n        ∀ {P_cond : X → Y → ℝ},\n          (∀ (x : X), SolveAll.GroupLabelConditionalROCP.IsProbDist (P_cond x)) →\n            ∀ {π : X → SolveAll.GroupLabelConditionalROCP.Anchor A Y → ℝ},\n              SolveAll.GroupLabelConditionalROCP.IsAnchorKernel π →\n                0 ≤ SolveAll.GroupLabelConditionalROCP.kernelSetRisk ℓ mode P_X P_cond π ∧\n                  SolveAll.GroupLabelConditionalROCP.kernelSetRisk ℓ mode P_X P_cond π ≤\n                    SolveAll.GroupLabelConditionalROCP.Mmin ℓ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Proof.1683955469._hygCtx._hyg.11",
+         "type": "Nonempty Y",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Proof.1683955469._hygCtx._hyg.17",
+         "type": "Nonempty A",
+         "type_truncated": false
+        },
+        {
+         "name": "hℓ",
+         "type": "∀ (a : A) (y : Y), 0 ≤ ℓ a y",
+         "type_truncated": false
+        },
+        {
+         "name": "hPX",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist P_X",
+         "type_truncated": false
+        },
+        {
+         "name": "hPcond",
+         "type": "∀ (x : X), SolveAll.GroupLabelConditionalROCP.IsProbDist (P_cond x)",
+         "type_truncated": false
+        },
+        {
+         "name": "hπ",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsAnchorKernel π",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.kernelSetRisk_le_kernelRisk",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype A]\n  [inst_3 : Nonempty A] (ℓ : A → Y → ℝ) (mode : SolveAll.GroupLabelConditionalROCP.RiskMode X) {P_X : X → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist P_X →\n    ∀ (P_cond : X → Y → ℝ) {π : X → SolveAll.GroupLabelConditionalROCP.Anchor A Y → ℝ},\n      SolveAll.GroupLabelConditionalROCP.IsAnchorKernel π →\n        SolveAll.GroupLabelConditionalROCP.kernelSetRisk ℓ mode P_X P_cond π ≤\n          SolveAll.GroupLabelConditionalROCP.kernelRisk ℓ mode P_X P_cond π",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Proof.1213974069._hygCtx._hyg.14",
+         "type": "Nonempty A",
+         "type_truncated": false
+        },
+        {
+         "name": "hPX",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist P_X",
+         "type_truncated": false
+        },
+        {
+         "name": "hπ",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsAnchorKernel π",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.kernelShortfall_eq",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype A] {M : ℕ}\n  (ℓ : A → Y → ℝ) (P_X : X → ℝ) (P_cond : X → Y → ℝ) (w : Fin M → X → Y → ℝ) (α : Fin M → ℝ)\n  (π : X → SolveAll.GroupLabelConditionalROCP.Anchor A Y → ℝ) (m : Fin M),\n  SolveAll.GroupLabelConditionalROCP.kernelShortfall ℓ P_X P_cond w α π m =\n    (1 - α m) * SolveAll.GroupLabelConditionalROCP.weightMass P_X P_cond w m -\n      SolveAll.GroupLabelConditionalROCP.kernelCov ℓ P_X P_cond w π m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.kernelShortfall_fullSet",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Nonempty Y]\n  [inst_3 : Fintype A] [inst_4 : Nonempty A] [inst_5 : DecidableEq Y] [inst_6 : DecidableEq A] {M : ℕ} (ℓ : A → Y → ℝ)\n  (P_X : X → ℝ) (P_cond : X → Y → ℝ) (w : Fin M → X → Y → ℝ) (α : Fin M → ℝ) (m : Fin M),\n  SolveAll.GroupLabelConditionalROCP.kernelShortfall ℓ P_X P_cond w α\n      (SolveAll.GroupLabelConditionalROCP.fullSetKernel ℓ) m =\n    -α m * SolveAll.GroupLabelConditionalROCP.weightMass P_X P_cond w m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Proof.630402815._hygCtx._hyg.11",
+         "type": "Nonempty Y",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Proof.630402815._hygCtx._hyg.17",
+         "type": "Nonempty A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.kernelShortfall_zero_of_weightMass_zero",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype A] {M : ℕ}\n  (ℓ : A → Y → ℝ) {P_X : X → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsProbDist P_X →\n    ∀ {P_cond : X → Y → ℝ},\n      (∀ (x : X), SolveAll.GroupLabelConditionalROCP.IsProbDist (P_cond x)) →\n        ∀ {w : Fin M → X → Y → ℝ},\n          (∀ (m : Fin M) (x : X) (y : Y), 0 ≤ w m x y) →\n            ∀ (α : Fin M → ℝ) {π : X → SolveAll.GroupLabelConditionalROCP.Anchor A Y → ℝ},\n              SolveAll.GroupLabelConditionalROCP.IsAnchorKernel π →\n                ∀ {m : Fin M},\n                  SolveAll.GroupLabelConditionalROCP.weightMass P_X P_cond w m = 0 →\n                    SolveAll.GroupLabelConditionalROCP.kernelShortfall ℓ P_X P_cond w α π m = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hPX",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsProbDist P_X",
+         "type_truncated": false
+        },
+        {
+         "name": "hPcond",
+         "type": "∀ (x : X), SolveAll.GroupLabelConditionalROCP.IsProbDist (P_cond x)",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "∀ (m : Fin M) (x : X) (y : Y), 0 ≤ w m x y",
+         "type_truncated": false
+        },
+        {
+         "name": "hπ",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsAnchorKernel π",
+         "type_truncated": false
+        },
+        {
+         "name": "hμ0",
+         "type": "SolveAll.GroupLabelConditionalROCP.weightMass P_X P_cond w m = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.lagrangian_identity",
+       "statement": "∀ {X : Type u_1} {Y : Type u_2} {A : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype A] {M : ℕ}\n  (ℓ : A → Y → ℝ) (mode : SolveAll.GroupLabelConditionalROCP.RiskMode X) (P_X : X → ℝ) (P_cond : X → Y → ℝ)\n  (w : Fin M → X → Y → ℝ) (α ν : Fin M → ℝ) {π : X → SolveAll.GroupLabelConditionalROCP.Anchor A Y → ℝ},\n  SolveAll.GroupLabelConditionalROCP.IsAnchorKernel π →\n    ∑ x, P_X x * ∑ k, π x k * SolveAll.GroupLabelConditionalROCP.pointwiseLag ℓ mode P_cond w α ν x k =\n      SolveAll.GroupLabelConditionalROCP.kernelRisk ℓ mode P_X P_cond π +\n        ∑ m, ν m * SolveAll.GroupLabelConditionalROCP.kernelShortfall ℓ P_X P_cond w α π m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hπ",
+         "type": "SolveAll.GroupLabelConditionalROCP.IsAnchorKernel π",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.le_maxLoss",
+       "statement": "∀ {Y : Type u_1} {A : Type u_2} [inst : Fintype Y] [inst_1 : Nonempty Y] (ℓ : A → Y → ℝ) (a : A) (y : Y),\n  ℓ a y ≤ SolveAll.GroupLabelConditionalROCP.maxLoss ℓ a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Proof.3006205609._hygCtx._hyg.7",
+         "type": "Nonempty Y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.lexLt_asym",
+       "statement": "∀ {M : ℕ} {a b : Fin M → ℝ},\n  SolveAll.GroupLabelConditionalROCP.lexLt a b → ¬SolveAll.GroupLabelConditionalROCP.lexLt b a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h1",
+         "type": "SolveAll.GroupLabelConditionalROCP.lexLt a b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SolveAll.GroupLabelConditionalROCP.lexLt b a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GroupLabelConditionalROCP.lexLt_strict_convex_tiebreaker",
+       "statement": "∀ {M : ℕ} {u₁ u₂ : Fin M → ℝ},\n  SolveAll.GroupLabelConditionalROCP.lexLt u₂ u₁ →\n    ∀ {lam : ℝ}, 0 < lam → lam < 1 → SolveAll.GroupLabelConditionalROCP.lexLt ((1 - lam) • u₁ + lam • u₂) u₁",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hprec",
+         "type": "SolveAll.GroupLabelConditionalROCP.lexLt u₂ u₁",
+         "type_truncated": false
+        },
+        {
+         "name": "h0",
+         "type": "0 < lam",
+         "type_truncated": false
+        },
+        {
+         "name": "_h1",
+         "type": "lam < 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 2,
+    "lean_lines": 6521,
+    "build_seconds": 34,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T21:27:38Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52173039286"
+   }
+  }
+ ],
  "SamPetkov/multirisk-dag-lean": [
   {
    "checked_at": "2026-12-27T21:24:23Z",
