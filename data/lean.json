@@ -339757,6 +339757,1383 @@
   "checked_at": "2026-12-26T19:06:20Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/51978906645"
  },
+ "ixixi/polynomial-degree-gaps": {
+  "repo": "ixixi/polynomial-degree-gaps",
+  "path": "",
+  "commit": "dc03f90c743abf6036d9606d13a0e03be66a79ef",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 88,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 244,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 122,
+   "definitions": 25,
+   "types": 1,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 122,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "PolynomialDegreeGaps.Bounded.diff",
+     "statement": "\u2200 {N i h d B : \u2115} {c : \u2115 \u2192 \u2124},\n  PolynomialDegreeGaps.Bounded N B c \u2192 i + h * d \u2264 N \u2192 ((fwdDiff h)^[d] c i).natAbs \u2264 2 ^ d * B",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hb",
+       "type": "PolynomialDegreeGaps.Bounded N B c",
+       "type_truncated": false
+      },
+      {
+       "name": "w",
+       "type": "i + h * d \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Bounded.slice",
+     "statement": "\u2200 {N s r : \u2115} {c : PolynomialDegreeGaps.Seq} {B : \u2115},\n  PolynomialDegreeGaps.Bounded N B c \u2192\n    r \u2264 N \u2192 PolynomialDegreeGaps.Bounded ((N - r) / s) B (PolynomialDegreeGaps.slice s r c)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hb",
+       "type": "PolynomialDegreeGaps.Bounded N B c",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "r \u2264 N",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "j \u2264 (N - r) / s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Cost.adj",
+     "statement": "\u2200 {D M : \u2115} {I : Type u_1} [inst : DecidableEq I] [inst_1 : Fintype I] (A : Matrix I I (Polynomial \u2124)),\n  (\u2200 (i j : I), PolynomialDegreeGaps.Cost (A i j) D M) \u2192\n    0 < M \u2192\n      \u2200 (i j : I),\n        PolynomialDegreeGaps.Cost (A.adjugate i j) (Fintype.card I * D)\n          ((Fintype.card I).factorial * M ^ Fintype.card I)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (i j : I), PolynomialDegreeGaps.Cost (A i j) D M",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 < M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Cost.bound",
+     "statement": "\u2200 {Q : Polynomial \u2124} {D M : \u2115},\n  PolynomialDegreeGaps.Cost Q D M \u2192\n    \u2200 (x : \u2115 \u2192 \u2124) (t b : \u2115), (\u2200 j \u2264 D, (x (t + j)).natAbs \u2264 b) \u2192 (PolynomialDegreeGaps.act Q x t).natAbs \u2264 M * b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PolynomialDegreeGaps.Cost Q D M",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 j \u2264 D, (x (t + j)).natAbs \u2264 b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Cost.degree",
+     "statement": "\u2200 {Q : Polynomial \u2124} {D M : \u2115}, PolynomialDegreeGaps.Cost Q D M \u2192 Q.natDegree \u2264 D",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PolynomialDegreeGaps.Cost Q D M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Cost.det",
+     "statement": "\u2200 {D M : \u2115} {I : Type u_1} [inst : DecidableEq I] [inst_1 : Fintype I] (A : Matrix I I (Polynomial \u2124)),\n  (\u2200 (i j : I), PolynomialDegreeGaps.Cost (A i j) D M) \u2192\n    PolynomialDegreeGaps.Cost A.det (Fintype.card I * D) ((Fintype.card I).factorial * M ^ Fintype.card I)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (i j : I), PolynomialDegreeGaps.Cost (A i j) D M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Cost.mono",
+     "statement": "\u2200 {D M : \u2115} {z : \u2124} {k : \u2115}, k \u2264 D \u2192 z.natAbs \u2264 M \u2192 PolynomialDegreeGaps.Cost (Polynomial.X ^ k * Polynomial.C z) D M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "k \u2264 D",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "z.natAbs \u2264 M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Cost.mul",
+     "statement": "\u2200 {P Q : Polynomial \u2124} {D D' M M' : \u2115},\n  PolynomialDegreeGaps.Cost P D M \u2192\n    PolynomialDegreeGaps.Cost Q D' M' \u2192 PolynomialDegreeGaps.Cost (P * Q) (D + D') (M * M')",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "PolynomialDegreeGaps.Cost P D M",
+       "type_truncated": false
+      },
+      {
+       "name": "h'",
+       "type": "PolynomialDegreeGaps.Cost Q D' M'",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Cost.neg",
+     "statement": "\u2200 {P : Polynomial \u2124} {D M : \u2115}, PolynomialDegreeGaps.Cost P D M \u2192 PolynomialDegreeGaps.Cost (-P) D M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "PolynomialDegreeGaps.Cost P D M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Cost.prod",
+     "statement": "\u2200 {D M : \u2115} {I : Type u_1} (s : Finset I) (r : I \u2192 Polynomial \u2124),\n  (\u2200 i \u2208 s, PolynomialDegreeGaps.Cost (r i) D M) \u2192 PolynomialDegreeGaps.Cost (\u220f i \u2208 s, r i) (s.card * D) (M ^ s.card)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 i \u2208 s, PolynomialDegreeGaps.Cost (r i) D M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Cost.sum",
+     "statement": "\u2200 {D M : \u2115} {I : Type u_1} (s : Finset I) (r : I \u2192 Polynomial \u2124),\n  (\u2200 i \u2208 s, PolynomialDegreeGaps.Cost (r i) D M) \u2192 PolynomialDegreeGaps.Cost (\u2211 i \u2208 s, r i) D (s.card * M)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 i \u2208 s, PolynomialDegreeGaps.Cost (r i) D M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Kills.vanish",
+     "statement": "\u2200 {s N m : \u2115} {c : PolynomialDegreeGaps.Seq} {H : Polynomial \u2102},\n  PolynomialDegreeGaps.Kills N H c \u2192 0 < s \u2192 H \u2223 (Polynomial.X ^ s - 1) ^ m \u2192 PolynomialDegreeGaps.Vanishes s m N c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hz",
+       "type": "PolynomialDegreeGaps.Kills N H c",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "H \u2223 (Polynomial.X ^ s - 1) ^ m",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i + s * m \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Params.log_scale",
+     "statement": "\u2200 {N : \u2115} {L : \u211d}, 128 \u2264 L \u2192 Real.log \u2191N = L \u2192 1 \u2264 Real.log L \u2227 8 * Real.log L < L \u2227 L ^ 7 \u2264 \u2191N",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "128 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hN",
+       "type": "Real.log \u2191N = L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Params.parameters",
+     "statement": "\u2200 {N B k : \u2115} {L : \u211d},\n  128 \u2264 L \u2192\n    Real.log \u2191N = L \u2192\n      0 < B \u2192\n        k \u2264 N \u2192\n          \u2191k < \u2191N - 264192 * (1 + Real.log \u2191B / L) * \u2191N * Real.log L / L \u2192\n            \u2203 d l p H,\n              PolynomialDegreeGaps.size d l \u2264 (Finset.filter Nat.Prime (Finset.Icc p (p + H))).card \u2227\n                0 < p \u2227\n                  k < d * p \u2227\n                    PolynomialDegreeGaps.threshold d l H (2 ^ d * B) < p ^ (l + 1) \u2227\n                      2 * PolynomialDegreeGaps.delay d l H + p + d * (p + H) \u2264 N + 1 \u2227\n                        2 * \u2191(PolynomialDegreeGaps.delay d l H) \u2264 L ^ 6",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "128 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hN",
+       "type": "Real.log \u2191N = L",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "0 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "k \u2264 N",
+       "type_truncated": false
+      },
+      {
+       "name": "hgap",
+       "type": "\u2191k < \u2191N - 264192 * (1 + Real.log \u2191B / L) * \u2191N * Real.log L / L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Params.prime_window",
+     "statement": "\u2200 {x L N : \u211d} {H : \u2115},\n  128 \u2264 L \u2192\n    64 * L ^ 2 \u2264 x \u2192\n      64 * x + 2 \u2264 N \u2192\n        Real.log N = L \u2192\n          L ^ 2 \u2264 \u2191H \u2192\n            \u2203 p, Nat.Prime p \u2227 x < \u2191p \u2227 \u2191p \u2264 64 * x \u2227 L < 128 * \u2191(Finset.filter Nat.Prime (Finset.Icc p (p + H))).card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "128 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "64 * L ^ 2 \u2264 x",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "64 * x + 2 \u2264 N",
+       "type_truncated": false
+      },
+      {
+       "name": "hlog",
+       "type": "Real.log N = L",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "L ^ 2 \u2264 \u2191H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Params.small_degree",
+     "statement": "\u2200 {N B k : \u2115} {L : \u211d},\n  128 \u2264 L \u2192\n    Real.log \u2191N = L \u2192\n      0 < B \u2192\n        k \u2264 N \u2192\n          \u2191k \u2264 L ^ 6 \u2192 (\u2200 (h : \u2115), 0 < h \u2192 h * k \u2264 N \u2192 h ^ k \u2264 2 ^ k * B) \u2192 \u2191k \u2264 Real.log \u2191B / (L - 8 * Real.log L)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "128 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hN",
+       "type": "Real.log \u2191N = L",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "0 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "k \u2264 N",
+       "type_truncated": false
+      },
+      {
+       "name": "hsmall",
+       "type": "\u2191k \u2264 L ^ 6",
+       "type_truncated": false
+      },
+      {
+       "name": "hstep",
+       "type": "\u2200 (h : \u2115), 0 < h \u2192 h * k \u2264 N \u2192 h ^ k \u2264 2 ^ k * B",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Params.threshold_lt",
+     "statement": "\u2200 {B p l d H : \u2115} {L : \u211d},\n  128 \u2264 L \u2192\n    0 < B \u2192\n      1 \u2264 l \u2192\n        0 < p \u2192\n          L - Real.log L \u2264 Real.log \u2191p \u2192\n            Real.log \u2191B \u2264 \u2191l * L / 2 \u2192\n              1 + \u2191H \u2264 L ^ 3 \u2192\n                128 * \u2191(PolynomialDegreeGaps.size d l) * Real.log L \u2264 L \u2192\n                  PolynomialDegreeGaps.threshold d l H (2 ^ d * B) < p ^ (l + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "128 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "0 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "1 \u2264 l",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 < p",
+       "type_truncated": false
+      },
+      {
+       "name": "hp'",
+       "type": "L - Real.log L \u2264 Real.log \u2191p",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "Real.log \u2191B \u2264 \u2191l * L / 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "1 + \u2191H \u2264 L ^ 3",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "128 * \u2191(PolynomialDegreeGaps.size d l) * Real.log L \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Rows.eliminate",
+     "statement": "\u2200 {d l p H B W : \u2115} {h : PolynomialDegreeGaps.Grid d l \u2192 \u2115}\n  {z : PolynomialDegreeGaps.Grid d l \u2192 PolynomialDegreeGaps.Seq} {v : Fin (d + 1) \u2192 PolynomialDegreeGaps.Seq},\n  PolynomialDegreeGaps.Rows h p W z v \u2192\n    (\u2200 (i : PolynomialDegreeGaps.Grid d l), h i \u2264 H) \u2192\n      0 < p \u2192\n        (\u2200 (i : PolynomialDegreeGaps.Grid d l), \u2200 t \u2264 W, p * (z i t).natAbs \u2264 B) \u2192\n          PolynomialDegreeGaps.threshold d l H B < p ^ (l + 1) \u2192\n            \u2200 (j : Fin (d + 1)) (t : \u2115),\n              t + 2 * PolynomialDegreeGaps.delay d l H \u2264 W \u2192\n                PolynomialDegreeGaps.act ((PolynomialDegreeGaps.design h).det ^ 2) (v j) t = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "rows",
+       "type": "PolynomialDegreeGaps.Rows h p W z v",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "\u2200 (i : PolynomialDegreeGaps.Grid d l), h i \u2264 H",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 < p",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2200 (i : PolynomialDegreeGaps.Grid d l), \u2200 t \u2264 W, p * (z i t).natAbs \u2264 B",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "PolynomialDegreeGaps.threshold d l H B < p ^ (l + 1)",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "t + 2 * PolynomialDegreeGaps.delay d l H \u2264 W",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Rows.iter",
+     "statement": "\u2200 {d l p H W : \u2115} {h : PolynomialDegreeGaps.Grid d l \u2192 \u2115} {z : PolynomialDegreeGaps.Grid d l \u2192 PolynomialDegreeGaps.Seq}\n  {v : Fin (d + 1) \u2192 PolynomialDegreeGaps.Seq},\n  PolynomialDegreeGaps.Rows h p W z v \u2192\n    (\u2200 (i : PolynomialDegreeGaps.Grid d l), h i \u2264 H) \u2192\n      \u2200 (j : Fin (d + 1)) {t : \u2115},\n        t + PolynomialDegreeGaps.delay d l H \u2264 W \u2192\n          \u2200 u \u2264 l,\n            PolynomialDegreeGaps.applyMat (PolynomialDegreeGaps.design h).adjugate (PolynomialDegreeGaps.twist h u z)\n                (j, Fin.last l) t =\n              (-\u2191p) ^ u * PolynomialDegreeGaps.applyMat (PolynomialDegreeGaps.design h).adjugate z (j, Fin.last l) t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "rows",
+       "type": "PolynomialDegreeGaps.Rows h p W z v",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "\u2200 (i : PolynomialDegreeGaps.Grid d l), h i \u2264 H",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "t + PolynomialDegreeGaps.delay d l H \u2264 W",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "u \u2264 l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Rows.step",
+     "statement": "\u2200 {d l p W : \u2115} {h : PolynomialDegreeGaps.Grid d l \u2192 \u2115} {z : PolynomialDegreeGaps.Grid d l \u2192 PolynomialDegreeGaps.Seq}\n  {v : Fin (d + 1) \u2192 PolynomialDegreeGaps.Seq},\n  PolynomialDegreeGaps.Rows h p W z v \u2192\n    \u2200 (u : Fin (l + 1)) (i : PolynomialDegreeGaps.Grid d l),\n      \u2200 t \u2264 W,\n        PolynomialDegreeGaps.applyMat (PolynomialDegreeGaps.design h) (PolynomialDegreeGaps.layer u v) i t =\n          (\u2191p \u2022 PolynomialDegreeGaps.twist h (\u2191u) z + PolynomialDegreeGaps.twist h (\u2191u + 1) z) i t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "rows",
+       "type": "PolynomialDegreeGaps.Rows h p W z v",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "t \u2264 W",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Rows.stretch",
+     "statement": "\u2200 {d l p H W : \u2115} {h : PolynomialDegreeGaps.Grid d l \u2192 \u2115} {z : PolynomialDegreeGaps.Grid d l \u2192 PolynomialDegreeGaps.Seq}\n  {v : Fin (d + 1) \u2192 PolynomialDegreeGaps.Seq},\n  PolynomialDegreeGaps.Rows h p W z v \u2192\n    (\u2200 (i : PolynomialDegreeGaps.Grid d l), h i \u2264 H) \u2192\n      (\u2200 (j : Fin (d + 1)) (t : \u2115),\n          t + PolynomialDegreeGaps.delay d l H \u2264 W \u2192\n            PolynomialDegreeGaps.applyMat (PolynomialDegreeGaps.design h).adjugate z (j, Fin.last l) t = 0) \u2192\n        \u2200 (i : PolynomialDegreeGaps.Grid d l) (n : \u2115),\n          n + d * H + PolynomialDegreeGaps.delay d l H \u2264 W \u2192\n            have A := PolynomialDegreeGaps.design h;\n            have y := PolynomialDegreeGaps.applyMat A.adjugate z;\n            PolynomialDegreeGaps.applyMat A (fun j => PolynomialDegreeGaps.act A.det (PolynomialDegreeGaps.layer 0 v j))\n                i n =\n              PolynomialDegreeGaps.applyMat A (\u2191p \u2022 y + PolynomialDegreeGaps.raise y) i n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "rows",
+       "type": "PolynomialDegreeGaps.Rows h p W z v",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "\u2200 (i : PolynomialDegreeGaps.Grid d l), h i \u2264 H",
+       "type_truncated": false
+      },
+      {
+       "name": "htop",
+       "type": "\u2200 (j : Fin (d + 1)) (t : \u2115),\n  t + PolynomialDegreeGaps.delay d l H \u2264 W \u2192\n    PolynomialDegreeGaps.applyMat (PolynomialDegreeGaps.design h).adjugate z (j, Fin.last l) t = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "n + d * H + PolynomialDegreeGaps.delay d l H \u2264 W",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Rows.system",
+     "statement": "\u2200 {d l p H W : \u2115} {h : PolynomialDegreeGaps.Grid d l \u2192 \u2115} {z : PolynomialDegreeGaps.Grid d l \u2192 PolynomialDegreeGaps.Seq}\n  {v : Fin (d + 1) \u2192 PolynomialDegreeGaps.Seq},\n  PolynomialDegreeGaps.Rows h p W z v \u2192\n    (\u2200 (i : PolynomialDegreeGaps.Grid d l), h i \u2264 H) \u2192\n      (\u2200 (j : Fin (d + 1)) (t : \u2115),\n          t + PolynomialDegreeGaps.delay d l H \u2264 W \u2192\n            PolynomialDegreeGaps.applyMat (PolynomialDegreeGaps.design h).adjugate z (j, Fin.last l) t = 0) \u2192\n        \u2200 (i : PolynomialDegreeGaps.Grid d l) (n : \u2115),\n          n + 2 * PolynomialDegreeGaps.delay d l H \u2264 W \u2192\n            have A := PolynomialDegreeGaps.design h;\n            have y := PolynomialDegreeGaps.applyMat A.adjugate z;\n            PolynomialDegreeGaps.act (A.det ^ 2) (PolynomialDegreeGaps.layer 0 v i) n =\n              \u2191p * PolynomialDegreeGaps.act A.det (y i) n +\n                PolynomialDegreeGaps.act A.det (PolynomialDegreeGaps.raise y i) n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "rows",
+       "type": "PolynomialDegreeGaps.Rows h p W z v",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "\u2200 (i : PolynomialDegreeGaps.Grid d l), h i \u2264 H",
+       "type_truncated": false
+      },
+      {
+       "name": "htop",
+       "type": "\u2200 (j : Fin (d + 1)) (t : \u2115),\n  t + PolynomialDegreeGaps.delay d l H \u2264 W \u2192\n    PolynomialDegreeGaps.applyMat (PolynomialDegreeGaps.design h).adjugate z (j, Fin.last l) t = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "n + 2 * PolynomialDegreeGaps.delay d l H \u2264 W",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Rows.top_zero",
+     "statement": "\u2200 {d l p H B W : \u2115} {h : PolynomialDegreeGaps.Grid d l \u2192 \u2115}\n  {z : PolynomialDegreeGaps.Grid d l \u2192 PolynomialDegreeGaps.Seq} {v : Fin (d + 1) \u2192 PolynomialDegreeGaps.Seq},\n  PolynomialDegreeGaps.Rows h p W z v \u2192\n    (\u2200 (i : PolynomialDegreeGaps.Grid d l), h i \u2264 H) \u2192\n      0 < p \u2192\n        (\u2200 (i : PolynomialDegreeGaps.Grid d l), \u2200 t \u2264 W, p * (z i t).natAbs \u2264 B) \u2192\n          PolynomialDegreeGaps.threshold d l H B < p ^ (l + 1) \u2192\n            \u2200 (j : Fin (d + 1)) (t : \u2115),\n              t + PolynomialDegreeGaps.delay d l H \u2264 W \u2192\n                PolynomialDegreeGaps.applyMat (PolynomialDegreeGaps.design h).adjugate z (j, Fin.last l) t = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "rows",
+       "type": "PolynomialDegreeGaps.Rows h p W z v",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "\u2200 (i : PolynomialDegreeGaps.Grid d l), h i \u2264 H",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 < p",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2200 (i : PolynomialDegreeGaps.Grid d l), \u2200 t \u2264 W, p * (z i t).natAbs \u2264 B",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "PolynomialDegreeGaps.threshold d l H B < p ^ (l + 1)",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "t + PolynomialDegreeGaps.delay d l H \u2264 W",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Samples.dilate",
+     "statement": "\u2200 {N h d : \u2115} {P : Polynomial \u2102} {c : \u2115 \u2192 \u2124},\n  PolynomialDegreeGaps.Samples N P c \u2192\n    h * d \u2264 N \u2192 PolynomialDegreeGaps.Samples d (P.comp (Polynomial.C \u2191h * Polynomial.X)) fun j => c (j * h)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "PolynomialDegreeGaps.Samples N P c",
+       "type_truncated": false
+      },
+      {
+       "name": "w",
+       "type": "h * d \u2264 N",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "j \u2264 d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Samples.eval_step",
+     "statement": "\u2200 {N i d : \u2115} {P : Polynomial \u2102} {c : \u2115 \u2192 \u2124},\n  PolynomialDegreeGaps.Samples N P c \u2192\n    i + d \u2264 N \u2192 \u2191((fwdDiff 1)^[d] c i) = (fwdDiff 1)^[d] (fun x => Polynomial.eval x P) \u2191i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "PolynomialDegreeGaps.Samples N P c",
+       "type_truncated": false
+      },
+      {
+       "name": "w",
+       "type": "i + d \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Samples.height_bound",
+     "statement": "\u2200 {N h B : \u2115} {P : Polynomial \u2102} {c : \u2115 \u2192 \u2124},\n  PolynomialDegreeGaps.Samples N P c \u2192\n    P \u2260 0 \u2192 PolynomialDegreeGaps.Bounded N B c \u2192 0 < h \u2192 h * P.natDegree \u2264 N \u2192 h ^ P.natDegree \u2264 2 ^ P.natDegree * B",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "PolynomialDegreeGaps.Samples N P c",
+       "type_truncated": false
+      },
+      {
+       "name": "hP",
+       "type": "P \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "PolynomialDegreeGaps.Bounded N B c",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "0 < h",
+       "type_truncated": false
+      },
+      {
+       "name": "w",
+       "type": "h * P.natDegree \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Samples.highest",
+     "statement": "\u2200 {N h : \u2115} {P : Polynomial \u2102} {c : \u2115 \u2192 \u2124},\n  PolynomialDegreeGaps.Samples N P c \u2192\n    0 < h \u2192\n      h * P.natDegree \u2264 N \u2192\n        \u2191((fwdDiff h)^[P.natDegree] c 0) = P.leadingCoeff * \u2191h ^ P.natDegree * \u2191P.natDegree.factorial",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "PolynomialDegreeGaps.Samples N P c",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "0 < h",
+       "type_truncated": false
+      },
+      {
+       "name": "w",
+       "type": "h * P.natDegree \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Samples.highest_ne",
+     "statement": "\u2200 {N : \u2115} {P : Polynomial \u2102} {c : \u2115 \u2192 \u2124},\n  PolynomialDegreeGaps.Samples N P c \u2192 P \u2260 0 \u2192 P.natDegree \u2264 N \u2192 (fwdDiff 1)^[P.natDegree] c 0 \u2260 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "PolynomialDegreeGaps.Samples N P c",
+       "type_truncated": false
+      },
+      {
+       "name": "hP",
+       "type": "P \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "w",
+       "type": "P.natDegree \u2264 N",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(fwdDiff 1)^[P.natDegree] c 0 = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Samples.stride_dvd",
+     "statement": "\u2200 {N i d p : \u2115} {P : Polynomial \u2102} {c : \u2115 \u2192 \u2124},\n  PolynomialDegreeGaps.Samples N P c \u2192 Nat.Prime p \u2192 i + p * d \u2264 N \u2192 P.natDegree < p * d \u2192 \u2191p \u2223 (fwdDiff p)^[d] c i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "PolynomialDegreeGaps.Samples N P c",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "Nat.Prime p",
+       "type_truncated": false
+      },
+      {
+       "name": "w",
+       "type": "i + p * d \u2264 N",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "P.natDegree < p * d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Samples.vanish",
+     "statement": "\u2200 {N k : \u2115} {c : \u2115 \u2192 \u2124} {P : Polynomial \u2102},\n  PolynomialDegreeGaps.Samples N P c \u2192 P.natDegree \u2264 k \u2192 PolynomialDegreeGaps.Vanishes 1 (k + 1) N c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "PolynomialDegreeGaps.Samples N P c",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "P.natDegree \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i + 1 * (k + 1) \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Vanishes.higher",
+     "statement": "\u2200 {N k i : \u2115} {c : \u2115 \u2192 \u2124} {m : \u2115}, PolynomialDegreeGaps.Vanishes 1 m N c \u2192 m \u2264 k \u2192 i + k \u2264 N \u2192 (fwdDiff 1)^[k] c i = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hz",
+       "type": "PolynomialDegreeGaps.Vanishes 1 m N c",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "m \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "i + k \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Vanishes.of_slices",
+     "statement": "\u2200 {N d s : \u2115} {c : PolynomialDegreeGaps.Seq},\n  0 < s \u2192\n    (\u2200 r < s, PolynomialDegreeGaps.Vanishes 1 d ((N - r) / s) (PolynomialDegreeGaps.slice s r c)) \u2192\n      PolynomialDegreeGaps.Vanishes s d N c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2200 r < s, PolynomialDegreeGaps.Vanishes 1 d ((N - r) / s) (PolynomialDegreeGaps.slice s r c)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i + s * d \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.Vanishes.slice",
+     "statement": "\u2200 {N d s r : \u2115} {c : PolynomialDegreeGaps.Seq},\n  PolynomialDegreeGaps.Vanishes s d N c \u2192\n    r \u2264 N \u2192 PolynomialDegreeGaps.Vanishes 1 d ((N - r) / s) (PolynomialDegreeGaps.slice s r c)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hz",
+       "type": "PolynomialDegreeGaps.Vanishes s d N c",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "r \u2264 N",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i + 1 * d \u2264 (N - r) / s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_C",
+     "statement": "\u2200 {G : Type u_1} [inst : AddCommGroup G] (z : \u2124) (x : \u2115 \u2192 G), PolynomialDegreeGaps.act (Polynomial.C z) x = z \u2022 x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_X_pow",
+     "statement": "\u2200 {G : Type u_1} [inst : AddCommGroup G] (n : \u2115) (x : \u2115 \u2192 G) (i : \u2115),\n  PolynomialDegreeGaps.act (Polynomial.X ^ n) x i = x (i + n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_add",
+     "statement": "\u2200 {G : Type u_1} [inst : AddCommGroup G] (P Q : Polynomial \u2124) (x : \u2115 \u2192 G),\n  PolynomialDegreeGaps.act (P + Q) x = PolynomialDegreeGaps.act P x + PolynomialDegreeGaps.act Q x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_add_seq",
+     "statement": "\u2200 (P : Polynomial \u2124) (x y : PolynomialDegreeGaps.Seq),\n  PolynomialDegreeGaps.act P (x + y) = PolynomialDegreeGaps.act P x + PolynomialDegreeGaps.act P y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_const",
+     "statement": "\u2200 (Q : Polynomial \u2124) (b : \u2102) (i : \u2115), PolynomialDegreeGaps.act Q (fun x => b) i = \u2191(Polynomial.eval 1 Q) * b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_diff",
+     "statement": "\u2200 {G : Type u_1} [inst : AddCommGroup G] (k : \u2115) (x : \u2115 \u2192 G),\n  PolynomialDegreeGaps.act ((Polynomial.X - Polynomial.C 1) ^ k) x = (fwdDiff 1)^[k] x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_expand",
+     "statement": "\u2200 {G : Type u_1} [inst : AddCommGroup G] (Q : Polynomial \u2124) (x : \u2115 \u2192 G) (i : \u2115),\n  PolynomialDegreeGaps.act Q x i = \u2211 j \u2208 Finset.range (Q.natDegree + 1), Q.coeff j \u2022 x (i + j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_local",
+     "statement": "\u2200 {G : Type u_1} [inst : AddCommGroup G] (Q : Polynomial \u2124) {x y : \u2115 \u2192 G} {i : \u2115},\n  (\u2200 j \u2264 Q.natDegree, x (i + j) = y (i + j)) \u2192 PolynomialDegreeGaps.act Q x i = PolynomialDegreeGaps.act Q y i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 j \u2264 Q.natDegree, x (i + j) = y (i + j)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_local_zero",
+     "statement": "\u2200 {G : Type u_1} [inst : AddCommGroup G] (Q : Polynomial \u2124) {x : \u2115 \u2192 G} {i : \u2115},\n  (\u2200 j \u2264 Q.natDegree, x (i + j) = 0) \u2192 PolynomialDegreeGaps.act Q x i = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 j \u2264 Q.natDegree, x (i + j) = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_mul",
+     "statement": "\u2200 {G : Type u_1} [inst : AddCommGroup G] (P Q : Polynomial \u2124) (x : \u2115 \u2192 G),\n  PolynomialDegreeGaps.act (P * Q) x = PolynomialDegreeGaps.act P (PolynomialDegreeGaps.act Q x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_one",
+     "statement": "\u2200 {G : Type u_1} [inst : AddCommGroup G] (x : \u2115 \u2192 G), PolynomialDegreeGaps.act 1 x = x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_over_sum",
+     "statement": "\u2200 {I : Type u_1} [inst : Fintype I] (P : Polynomial \u2124) (x : I \u2192 PolynomialDegreeGaps.Seq),\n  PolynomialDegreeGaps.act P (\u2211 j, x j) = \u2211 j, PolynomialDegreeGaps.act P (x j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_scale",
+     "statement": "\u2200 (P : Polynomial \u2124) (c : \u2124) (x : PolynomialDegreeGaps.Seq),\n  PolynomialDegreeGaps.act P (c \u2022 x) = c \u2022 PolynomialDegreeGaps.act P x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_sum",
+     "statement": "\u2200 {G : Type u_1} [inst : AddCommGroup G] {\u03b9 : Type u_2} (s : Finset \u03b9) (r : \u03b9 \u2192 Polynomial \u2124) (x : \u2115 \u2192 G),\n  PolynomialDegreeGaps.act (\u2211 j \u2208 s, r j) x = \u2211 j \u2208 s, PolynomialDegreeGaps.act (r j) x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.act_zero",
+     "statement": "\u2200 {G : Type u_1} [inst : AddCommGroup G] (x : \u2115 \u2192 G), PolynomialDegreeGaps.act 0 x = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.action_pack",
+     "statement": "\u2200 {d p : \u2115} {a : Fin (d + 1) \u2192 \u2124} {c : PolynomialDegreeGaps.Seq} (Q : Polynomial \u2124) (j : Fin (d + 1)) (t : \u2115),\n  PolynomialDegreeGaps.act Q (PolynomialDegreeGaps.pack a p c j) t = a j * PolynomialDegreeGaps.act Q c (t + p * \u2191j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PolynomialDegreeGaps.adj_cost",
+     "statement": "\u2200 {d l H : \u2115} {h : PolynomialDegreeGaps.Grid d l \u2192 \u2115},\n  (\u2200 (i : PolynomialDegreeGaps.Grid d l), h i \u2264 H) \u2192\n    \u2200 (i j : PolynomialDegreeGaps.Grid d l),\n      PolynomialDegreeGaps.Cost ((PolynomialDegreeGaps.design h).adjugate i j) (PolynomialDegreeGaps.delay d l H)\n        (PolynomialDegreeGaps.amp d l H)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hh",
+       "type": "\u2200 (i : PolynomialDegreeGaps.Grid d l), h i \u2264 H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 25,
+  "lean_lines": 3123,
+  "build_seconds": 19,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T03:47:50Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52052291486"
+ },
  "ixixi/quadratic-multiplication-rank": {
   "repo": "ixixi/quadratic-multiplication-rank",
   "path": "",
