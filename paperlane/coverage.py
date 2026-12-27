@@ -1,0 +1,72 @@
+"""Derived coverage, historical comparisons and downloadable research tables."""
+import csv
+import hashlib
+import io
+import json
+import re
+
+from . import leancheck
+
+
+def comparison(result, history):
+    """Compare with the last clean observation, preserving uncertainty about scope."""
+    if result["status"] == "builds":
+        return None
+    current = result.get("commit")
+    for item in sorted(history or [], key=lambda h: h.get("checked_at", ""), reverse=True):
+        previous = item.get("evidence") or item
+        old = previous.get("commit")
+        if (previous.get("status") != "builds" or not old or not leancheck.COMMIT_RE.fullmatch(old)
+                or previous.get("checked_at", "") >= result["checked_at"]
+                or previous.get("path", result.get("path")) != result.get("path")):
+            continue
+        known = "path" in previous
+        changed = bool(current and leancheck.COMMIT_RE.fullmatch(current) and current != old)
+        status = result["status"]
+        reason = {"timeout": "The latest check exceeded its time limit.",
+                  "error": "The latest check was incomplete.",
+                  "sorry": "The latest build reported proof gaps.",
+                  "fails": {"dependencies": "Dependency resolution failed.",
+                            "setup": "The build reported a project setup issue.",
+                            "lean": "The Lean compiler reported errors."}.get(result.get("reason"), "The build failed.")}[status]
+        return dict(last_clean=old, checked_at=previous["checked_at"], current=current,
+                    changed=changed, comparable=known, explanation=reason,
+                    possible_regression=known and changed and status in ("fails", "sorry"))
+    return None
+
+
+def backlog(projects, links):
+    if any("record_url" in p for p in projects):
+        return "checked"
+    if not projects:
+        return "unlocated"
+    if any(p["status"] == "queued" and link.get("lean") and leancheck.linked_project(link) is not None
+           for p, link in zip(projects, links)):
+        return "candidate"
+    return "review"
+
+
+def spreadsheet(value):
+    if isinstance(value, (dict, list)):
+        value = json.dumps(value, ensure_ascii=False, sort_keys=True)
+    if isinstance(value, str) and re.match(r"^\s*[=+@-]|^[\t\r\n]", value):
+        return "'" + value
+    return value
+
+
+def snapshots(dataset, rows, revision):
+    """Stable v1 downloads and content identifiers for a particular build."""
+    stream = io.StringIO(newline="")
+    writer = csv.writer(stream)
+    fields = list(rows[0]) if rows else ["source", "id", "repo", "status"]
+    writer.writerow(fields)
+    for row in rows:
+        writer.writerow(spreadsheet(row[k]) for k in fields)
+    files = {"builds.csv": stream.getvalue().encode(),
+             "builds.json": json.dumps(dict(schema=1, revision=revision, builds=rows),
+                                       ensure_ascii=False, separators=(",", ":")).encode()}
+    entries = {}
+    for filename, data in files.items():
+        (dataset / filename).write_bytes(data)
+        entries[filename] = dict(sha256=hashlib.sha256(data).hexdigest(), bytes=len(data))
+    return entries

@@ -102,3 +102,17 @@ curl -fsSL https://pragyaangaur.dev/paperlane/lean/v1/hexagon/2612.03560.json |
 A name match only confirms that the compiled report included that declaration. Read the author's scope and the Lean statement to assess correspondence. Missing rows in a sampled report cannot establish absence from the library. Names can be shared or spelled differently across records. Historical activity counts unique repository and observation-time pairs including retries, while coverage counts each source ID once.
 
 When a paper has a single matched repository, `paper_badge` gives its source-specific SVG path. Pair that image with the paper's `page`. For multiple projects use each project's own badge and report to avoid presenting a single status for the entire paper.
+
+## Coverage and snapshots
+
+[Coverage](https://pragyaangaur.dev/paperlane/stats.html) counts source-qualified paper IDs. Multiple revisions count once. An arXiv and a Hexagon record can describe the same work. Inclusion requires a Lean mention or a detected Lean repository. Neither denominator is the platform's total output.
+
+A paper with at least one matching repository or source archive receipt is checked, including failed and incomplete attempts. A clean paper count requires at least one result marked `builds`. A second project on that paper can still have proof gaps. Each paper lookup has a stage of `checked`, `candidate` (a selectable repository), `review` (a link or source that needs resolution), or `unlocated`. Candidates are potential work, not a count of running jobs. The history in `current_papers_by_first_check` projects today's links onto the earliest available project evidence with matching directory and, where specified, revision. It cannot reconstruct when a link first appeared.
+
+Repository reports compare an unsuccessful observation with the last recorded clean build. Only a changed commit with a known matching directory and new failures or proof gaps triggers a possible regression. Timeouts, incomplete observations and missing historical directory data remain inconclusive. A comparison link identifies a range of changes, without attributing the cause to a particular commit.
+
+The [CSV](https://pragyaangaur.dev/paperlane/lean/v1/builds.csv), [JSON](https://pragyaangaur.dev/paperlane/lean/v1/builds.json) and JSON Lines formats share one row per matched paper and repository. Source archive records are separate. The CSV quotes formula-like text with a leading apostrophe. Read IDs as strings to preserve trailing zeros. Use JSON for native types and exact values. Missing measurements must not be interpreted as zero. A count of warnings is not a count of missing mathematical proofs.
+
+The v1 manifest includes the source revision and download digests. Fixed ZIP snapshots include both formats and a checksum manifest. Cite the full revision and the receipt links. Paperlane's own data is CC BY 4.0. Original works and repository content retain their respective rights.
+
+To freeze a release, run a site build from a clean checkout with `PAPERLANE_DATA_REVISION=$(git rev-parse HEAD)` and the production base URL, then run `python3 scripts/freeze_dataset.py`. The filename contains the latest observed check date and the abbreviated revision. A subsequent site build publishes the archived file alongside the rolling downloads.

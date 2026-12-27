@@ -90,3 +90,57 @@ class BacklogTests(unittest.TestCase):
         papers[-2]["signals"]["github"][0]["linked_revision"] = "a"*40
         jobs = leancheck.plan_hexagon([{"papers": papers}], {}, limit=5)
         self.assertEqual(jobs[3]["repo"], "a/d")
+
+class EvidenceTests(unittest.TestCase):
+    def test_compare_only_known_like_for_like_failures(self):
+        from paperlane.coverage import comparison
+        old = dict(status="builds", checked_at="2025-10-01", commit="a"*40, path="foo")
+        new = dict(status="fails", checked_at="2025-11-01", commit="b"*40, path="foo")
+        self.assertTrue(comparison(new, [old])["possible_regression"])
+        self.assertIsNone(comparison(new, [dict(old, path="other")]))
+        self.assertIsNone(comparison(dict(new, status="builds"), [old]))
+        for change in ({"status":"timeout"}, {"status":"error"}, {"commit":"a"*40}):
+            self.assertFalse(comparison(dict(new, **change), [old])["possible_regression"])
+        old.pop("path")
+        self.assertFalse(comparison(new, [old])["possible_regression"])
+
+    def test_downloads(self):
+        from paperlane.coverage import snapshots
+        from pathlib import Path
+        import tempfile, json, csv, hashlib
+        rows = [dict(source="hexagon", id="2612.01000", repo="a/b", status="sorry",
+                     toolchain=" =danger", sorries=2, license={"spdx": "MIT"})]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = snapshots(root, rows, "rev")
+            raw = (root / "builds.json").read_bytes()
+            self.assertEqual(manifest["builds.json"]["sha256"], hashlib.sha256(raw).hexdigest())
+            self.assertEqual(json.loads(raw)["builds"], rows)
+            self.assertEqual(next(csv.DictReader((root / "builds.csv").read_text().splitlines()))["toolchain"], "' =danger")
+
+    def test_unresolved_revisions_are_not_queued(self):
+        from paperlane import coverage, render
+        link = dict(repo="a/b", lean=True, revision_unresolved=True)
+        self.assertEqual(render.project_status("a/b", None, {}, link), "unmatched")
+        self.assertEqual(coverage.backlog([{"status":"queued"}], [link]), "review")
+        self.assertEqual(coverage.backlog([], []), "unlocated")
+
+    def test_footnotes_and_supplements_skip_bibliography(self):
+        from paperlane.supplements import references
+        direct, deposits, profiles = references(
+            "\\footnote{https://github.com/\na/b} https://github.com/person\n"
+            "References\nhttps://github.com/other/work\nSupplementary Material\n"
+            "https://doi.org/10.5281/zenodo.123456")
+        self.assertEqual(direct, {"a/b"})
+        self.assertEqual(deposits, {"123456"})
+        self.assertIn("person", profiles)
+
+    def test_scholarly_metadata_does_not_end_script(self):
+        from paperlane import render
+        import re, json
+        paper = dict(source="hexagon", id="2612.01000", title="A </script> B", version=2,
+                     links={"abs":"https://example.org/article"}, authors=["Author"], signals={"github":[]})
+        html = render.catalogue_paper_html(paper, {}, {}, "https://example.org", "2026-12-27")
+        data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html)[1])
+        self.assertEqual(data["about"]["headline"], paper["title"])
+        self.assertEqual(data["about"]["identifier"], "hexagon:2612.01000v2")
