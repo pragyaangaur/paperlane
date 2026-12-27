@@ -1273,22 +1273,23 @@ def custom_verification(proj, result, recipe, log, build_minutes, finish):
         if code != 0:
             return complete("failed", "The documented custom build command did not complete successfully")
     standalone = recipe.get("standalone") is True
-    if standalone:
+    if standalone or recipe.get("recompile_with_lake") is True:
         # The author checks build into temporary directories. Independently
-        # rebuild each reviewed module in dependency order, without Lake.
+        # rebuild each reviewed module in dependency order. For a Lake project
+        # use its pinned dependencies and its configured object directory.
         if root.exists() or root.is_symlink():
-            return complete("incomplete", "Standalone output directory was already populated")
-        root.mkdir()
+            return complete("incomplete", "Module output directory was already populated")
+        root.mkdir(parents=True)
         for module in recipe["modules"]:
             source = module.replace(".", "/") + ".lean"
             obj = root / source.removesuffix(".lean")
             obj.parent.mkdir(parents=True, exist_ok=True)
-            code = run_step(["env", "LEAN_PATH=" + str(root.resolve()), "lean", "-j1", "-o",
-                             str(obj.resolve()) + ".olean", source])
+            prefix = ["env", "LEAN_PATH=" + str(root.resolve())] if standalone else ["lake", "env"]
+            code = run_step([*prefix, "lean", "-j1", "-o", str(obj.resolve()) + ".olean", source])
             if code is None:
-                return complete("incomplete", "Standalone compilation timed out", "timeout")
+                return complete("incomplete", "Module compilation timed out", "timeout")
             if code != 0:
-                return complete("failed", "Standalone Lean compilation failed")
+                return complete("failed", "Lean module compilation failed")
     outputs = [p for p in proj.glob(recipe["objects"]) if p.is_dir() and not p.is_symlink() and p.resolve().is_relative_to(root.resolve())]
     if len(outputs) != 1:
         return complete("incomplete", "The custom build did not produce the expected object directory")
