@@ -1,0 +1,1502 @@
+{
+ "iwiwi/algorithm-proofs": [
+  {
+   "checked_at": "2026-12-27T20:42:07Z",
+   "commit": "fd359033b662b4830ad236258ac5db29879245ea",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 6594,
+   "declarations": {
+    "theorems": 2084,
+    "definitions": 1647,
+    "types": 137,
+    "axioms": 0
+   },
+   "build_seconds": 61,
+   "lean_files": 52,
+   "lean_lines": 33820,
+   "toolchain": "leanprover/lean4:v4.37.0",
+   "mathlib": null,
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "iwiwi/algorithm-proofs",
+    "path": "13-Exact-two-dimensional-range-LIS-lengths-in-almost-linear-time/lean",
+    "commit": "fd359033b662b4830ad236258ac5db29879245ea",
+    "toolchain": "leanprover/lean4:v4.37.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 84,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "06-Optimal-Shellsort-gap-sequences-for-48-to-74-keys/verification",
+     "08-Fully-dynamic-longest-increasing-subsequences-with-near-square-root-update-time/verification",
+     "09-Faster-range-mode-queries-in-linear-space/verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": null,
+    "source": "pinned revision",
+    "requested_commit": "fd359033b662b4830ad236258ac5db29879245ea",
+    "theorems": 6594,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 2084,
+     "definitions": 1647,
+     "types": 137,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 2084,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "RangeLIS.accelerated_range_lis",
+       "statement": "∀ (sched : RangeLIS.Schedule),\n  sched.grows →\n    ∃ pre ask k C reserve,\n      0 < C ∧\n        ∀ (d : Nat),\n          ∃ D,\n            0 < D ∧\n              ∀ (n : Nat) (A : List Nat),\n                RangeLIS.Permutation n A →\n                  RangeLIS.IndexLaw pre ask (RangeLIS.CPU.bits k n) n (reserve n) d\n                    (C * (n + 1) * RangeLIS.swiftSetupFactor sched n) (C * RangeLIS.swiftFactor sched n)\n                    (D * (n + 1) ^ (d + 1)) (D * (RangeLIS.logN n + 2) ^ (d + 1)) A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "sched.grows",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.constant_range_lis",
+       "statement": "∀ (d : Nat),\n  0 < d →\n    ∃ pre ask k C D reserve,\n      0 < C ∧\n        0 < D ∧\n          ∀ (n : Nat) (A : List Nat),\n            RangeLIS.Permutation n A →\n              RangeLIS.IndexLaw pre ask (RangeLIS.CPU.packetBits k n) n (reserve n) d (D * (n + 1) ^ 2) C\n                (D * (n + 1) ^ (d + 1)) (C ^ d) A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.output_linear_range_lis",
+       "statement": "∀ (d : Nat),\n  0 < d →\n    ∃ pre ask k C D reserve,\n      0 < C ∧\n        0 < D ∧\n          ∀ (n : Nat) (A : List Nat),\n            RangeLIS.Permutation n A →\n              RangeLIS.ReportingLaw pre ask (RangeLIS.CPU.packetBits k n) n (reserve n) d (D * (n + 1) ^ 2) C\n                (D * (n + 1) ^ (d + 1)) (C ^ d) A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.packet_range_lis",
+       "statement": "∀ (sched : RangeLIS.Schedule),\n  sched.grows →\n    ∃ pre ask k C reserve,\n      0 < C ∧\n        (∀ (c : Nat), ∃ N, ∀ (n : Nat), N ≤ n → c * (C * RangeLIS.packetFactor sched n) ≤ RangeLIS.logN n) ∧\n          ∀ (d : Nat),\n            ∃ D,\n              0 < D ∧\n                ∀ (n : Nat) (A : List Nat),\n                  RangeLIS.Permutation n A →\n                    RangeLIS.IndexLaw pre ask (RangeLIS.CPU.packetBits k n) n (reserve n) d\n                      (C * (n + 1) * RangeLIS.packetSetupFactor sched n) (C * RangeLIS.packetFactor sched n)\n                      (D * (n + 1) ^ (d + 1)) (D * (RangeLIS.logN (RangeLIS.logN n) + 2) ^ (d + 1)) A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "sched.grows",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.range_lis",
+       "statement": "∃ p k C,\n  0 < C ∧\n    ∀ (d : Nat),\n      ∃ D,\n        0 < D ∧\n          ∀ (n : Nat) (A : List Nat) (Q : List RangeLIS.Rect),\n            RangeLIS.Permutation n A →\n              Q.length ≤ n →\n                (∀ (q : RangeLIS.Rect), q ∈ Q → RangeLIS.Legal n q) →\n                  have w := RangeLIS.CPU.bits k n;\n                  have s := RangeLIS.CPU.start (RangeLIS.CPU.tape n A Q);\n                  (∃ z t j, RangeLIS.CPU.Halts w p s z t j) ∧\n                    ∀ (z : Nat) (t : RangeLIS.CPU.State) (j : Nat),\n                      RangeLIS.CPU.Halts w p s z t j →\n                        z = 0 ∧\n                          t.tape = [] ∧\n                            (∃ ys,\n                                t.out = ys.reverse ∧\n                                  ys.length = Q.length ∧\n                                    ∀ (i : Nat) (q : RangeLIS.Rect),\n                                      Q[i]? = some q → ∃ a, ys[i]? = some a ∧ RangeLIS.Exact (RangeLIS.points A) q a) ∧\n                              RangeLIS.CPU.Safe w p.mass p s j (RangeLIS.CPU.cost p.mass n t.b.base j) ∧\n                                RangeLIS.CPU.cost p.mass n t.b.base j < 2 ^ w ∧\n                                  RangeLIS.CPU.cost p.mass n t.b.base j ≤\n                                      C * (n + 1) * RangeLIS.setupFactor RangeLIS.Setting.batch n ∧\n                                    RangeLIS.CPU.cost p.mass n t.b.base j ^ d ≤ D * (n + 1) ^ (d + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.range_lis_space",
+       "statement": "∃ p k C,\n  0 < C ∧\n    ∀ (d : Nat),\n      ∃ D,\n        0 < D ∧\n          ∀ (n : Nat) (A : List Nat) (Q : List RangeLIS.Rect),\n            RangeLIS.Permutation n A →\n              Q.length ≤ n →\n                (∀ (q : RangeLIS.Rect), q ∈ Q → RangeLIS.Legal n q) →\n                  RangeLIS.CPU.SweepLaw (RangeLIS.CPU.bits k n) p n A Q\n                    (C * (n + 1) * RangeLIS.setupFactor RangeLIS.Setting.batch n)\n                    (C * (n + 1) * (RangeLIS.logN n + 2) ^ 3) d (D * (n + 1) ^ (d + 1))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.reporting_range_lis",
+       "statement": "∀ (sched : RangeLIS.Schedule),\n  sched.grows →\n    ∃ pre ask k C reserve,\n      0 < C ∧\n        (∀ (c : Nat), ∃ N, ∀ (n : Nat), N ≤ n → c * (C * RangeLIS.packetFactor sched n) ≤ RangeLIS.logN n) ∧\n          ∀ (d : Nat),\n            ∃ D,\n              0 < D ∧\n                ∀ (n : Nat) (A : List Nat),\n                  RangeLIS.Permutation n A →\n                    RangeLIS.ReportingLaw pre ask (RangeLIS.CPU.packetBits k n) n (reserve n) d\n                      (C * (n + 1) * RangeLIS.packetSetupFactor sched n) (C * RangeLIS.packetFactor sched n)\n                      (D * (n + 1) ^ (d + 1)) (D * (RangeLIS.logN (RangeLIS.logN n) + 2) ^ (d + 1)) A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "sched.grows",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.static_range_lis",
+       "statement": "∀ (mode : RangeLIS.Setting),\n  mode.grows →\n    ∃ pre ask k C reserve,\n      0 < C ∧\n        ∀ (d : Nat),\n          ∃ D,\n            0 < D ∧\n              ∀ (n : Nat) (A : List Nat),\n                RangeLIS.Permutation n A →\n                  RangeLIS.IndexLaw pre ask (RangeLIS.CPU.bits k n) n (reserve n) d\n                    (C * (n + 1) * RangeLIS.setupFactor mode n) (C * RangeLIS.askFactor mode n) (D * (n + 1) ^ (d + 1))\n                    (D * (n + 1)) A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "mode.grows",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Alike.join",
+       "statement": "∀ {f g : RangeLIS.Curve} {a c r : Nat}, RangeLIS.Alike f g a c → a ≤ c → RangeLIS.Alike f g c r → RangeLIS.Alike f g a r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "e",
+         "type": "RangeLIS.Alike f g a c",
+         "type_truncated": false
+        },
+        {
+         "name": "i",
+         "type": "a ≤ c",
+         "type_truncated": false
+        },
+        {
+         "name": "t",
+         "type": "RangeLIS.Alike f g c r",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a ≤ i",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "i ≤ r",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Alike.restrict",
+       "statement": "∀ {f g : RangeLIS.Curve} {a c j : Nat}, RangeLIS.Alike f g a c → a ≤ j → j ≤ c → RangeLIS.Alike f g j c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "e",
+         "type": "RangeLIS.Alike f g a c",
+         "type_truncated": false
+        },
+        {
+         "name": "i",
+         "type": "a ≤ j",
+         "type_truncated": false
+        },
+        {
+         "name": "k",
+         "type": "j ≤ c",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "j ≤ i",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "i ≤ c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Alike.tab",
+       "statement": "∀ {f g : RangeLIS.Curve} {s h : Nat},\n  RangeLIS.Alike f g s (s + RangeLIS.width h) → RangeLIS.Up f → RangeLIS.Up g → RangeLIS.tab h s f = RangeLIS.tab h s g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "e",
+         "type": "RangeLIS.Alike f g s (s + RangeLIS.width h)",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "RangeLIS.Up f",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "RangeLIS.Up g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Best.unionEnv",
+       "statement": "∀ {H a c i j m r : Nat} {g : RangeLIS.Curve} {w : List Nat},\n  RangeLIS.Best a c (RangeLIS.reward (RangeLIS.width H) (RangeLIS.env w a m) g) i →\n    RangeLIS.Best a c (RangeLIS.reward (RangeLIS.width H) (RangeLIS.env w m r) g) j →\n      a ≤ m → m ≤ r → RangeLIS.Best a c (RangeLIS.reward (RangeLIS.width H) (RangeLIS.env w a r) g) (max i j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "u",
+         "type": "RangeLIS.Best a c (RangeLIS.reward (RangeLIS.width H) (RangeLIS.env w a m) g) i",
+         "type_truncated": false
+        },
+        {
+         "name": "z",
+         "type": "RangeLIS.Best a c (RangeLIS.reward (RangeLIS.width H) (RangeLIS.env w m r) g) j",
+         "type_truncated": false
+        },
+        {
+         "name": "am",
+         "type": "a ≤ m",
+         "type_truncated": false
+        },
+        {
+         "name": "mr",
+         "type": "m ≤ r",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Annotated.finish",
+       "statement": "∀ {H u D : Nat} {b : RangeLIS.Budget} {g : RangeLIS.Curve} {ps : List (RangeLIS.Blocks.Panel H)},\n  RangeLIS.Blocks.Annotated b H D u H ps g → RangeLIS.Blocks.Routed b H u g ∧ RangeLIS.Blocks.StoredWords b H D ps g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "r",
+         "type": "RangeLIS.Blocks.Annotated b H D u H ps g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Balanced.ask",
+       "statement": "∀ {α : Type} {K : RangeLIS.Fast.Keys α} {xs : List α} {d h : Nat} {T : RangeLIS.Blocks.Cuts α} {b : RangeLIS.Budget}\n  {v : RangeLIS.V} {cmp : RangeLIS.Code} {j : Nat},\n  RangeLIS.Blocks.Balanced d h xs T →\n    RangeLIS.Fast.CanCompare b cmp v K j →\n      RangeLIS.width (d + 1) ≤ b.cap →\n        ∀ (x : α) (p : RangeLIS.Code),\n          RangeLIS.Work b p (RangeLIS.Blocks.askCut cmp)\n            ((v.pair (K.name x)).pair (RangeLIS.Blocks.Cuts.encode K.name T)) (RangeLIS.Blocks.replyV K x T)\n            (RangeLIS.Blocks.seekCutCost j d)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "RangeLIS.Blocks.Balanced d h xs T",
+         "type_truncated": false
+        },
+        {
+         "name": "ok",
+         "type": "RangeLIS.Fast.CanCompare b cmp v K j",
+         "type_truncated": false
+        },
+        {
+         "name": "cap",
+         "type": "RangeLIS.width (d + 1) ≤ b.cap",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Balanced.bound",
+       "statement": "∀ {α : Type} {xs : List α} {d h : Nat} {T : RangeLIS.Blocks.Cuts α},\n  RangeLIS.Blocks.Balanced d h xs T →\n    ∀ (K : RangeLIS.Fast.Keys α) (x : α), (RangeLIS.Blocks.reply K x T).fst + 1 < RangeLIS.width (d + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "RangeLIS.Blocks.Balanced d h xs T",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Balanced.collision",
+       "statement": "∀ {α : Type} {K : RangeLIS.Fast.Keys α} {x y : α} {xs : List α} {d h : Nat} {T : RangeLIS.Blocks.Cuts α},\n  RangeLIS.Blocks.Balanced d h xs T →\n    K.key x ≠ K.key y →\n      (RangeLIS.Blocks.reply K x T).fst = (RangeLIS.Blocks.reply K y T).fst →\n        (RangeLIS.Blocks.reply K x T).snd = (RangeLIS.Blocks.reply K y T).snd ∧\n          RangeLIS.Blocks.Below (RangeLIS.Blocks.reply K x T).snd T",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "RangeLIS.Blocks.Balanced d h xs T",
+         "type_truncated": false
+        },
+        {
+         "name": "neq",
+         "type": "K.key x ≠ K.key y",
+         "type_truncated": false
+        },
+        {
+         "name": "tie",
+         "type": "(RangeLIS.Blocks.reply K x T).fst = (RangeLIS.Blocks.reply K y T).fst",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Balanced.inside",
+       "statement": "∀ {α : Type} {K : RangeLIS.Fast.Keys α} {x : α} {xs : List α} {d h : Nat} {T : RangeLIS.Blocks.Cuts α},\n  RangeLIS.Blocks.Balanced d h xs T →\n    RangeLIS.Blocks.Ordered K xs →\n      x ∈ xs → (RangeLIS.Blocks.reply K x T).snd ≠ [] → x ∈ (RangeLIS.Blocks.reply K x T).snd",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "RangeLIS.Blocks.Balanced d h xs T",
+         "type_truncated": false
+        },
+        {
+         "name": "s",
+         "type": "RangeLIS.Blocks.Ordered K xs",
+         "type_truncated": false
+        },
+        {
+         "name": "mem",
+         "type": "x ∈ xs",
+         "type_truncated": false
+        },
+        {
+         "name": "ne",
+         "type": "(RangeLIS.Blocks.reply K x T).snd ≠ []",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Balanced.monotone",
+       "statement": "∀ {α : Type} {K : RangeLIS.Fast.Keys α} {x y : α} {xs : List α} {d h : Nat} {T : RangeLIS.Blocks.Cuts α},\n  RangeLIS.Blocks.Balanced d h xs T →\n    K.key x < K.key y → (RangeLIS.Blocks.reply K x T).fst ≤ (RangeLIS.Blocks.reply K y T).fst",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "RangeLIS.Blocks.Balanced d h xs T",
+         "type_truncated": false
+        },
+        {
+         "name": "lt",
+         "type": "K.key x < K.key y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Balanced.positive",
+       "statement": "∀ {α : Type} {xs : List α} {d h : Nat} {T : RangeLIS.Blocks.Cuts α}, RangeLIS.Blocks.Balanced d h xs T → 0 < xs.length",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "RangeLIS.Blocks.Balanced d h xs T",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Balanced.result",
+       "statement": "∀ {α : Type} {K : RangeLIS.Fast.Keys α} {x y : α} {xs : List α} {d h : Nat} {T : RangeLIS.Blocks.Cuts α},\n  RangeLIS.Blocks.Balanced d h xs T →\n    RangeLIS.Blocks.Ordered K xs →\n      x ∈ xs →\n        y ∈ xs →\n          K.key x ≠ K.key y →\n            (RangeLIS.Blocks.reply K x T).fst = (RangeLIS.Blocks.reply K y T).fst →\n              RangeLIS.Blocks.Below (RangeLIS.Blocks.reply K x T).snd T ∧\n                x ∈ (RangeLIS.Blocks.reply K x T).snd ∧ y ∈ (RangeLIS.Blocks.reply K x T).snd",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "RangeLIS.Blocks.Balanced d h xs T",
+         "type_truncated": false
+        },
+        {
+         "name": "s",
+         "type": "RangeLIS.Blocks.Ordered K xs",
+         "type_truncated": false
+        },
+        {
+         "name": "a",
+         "type": "x ∈ xs",
+         "type_truncated": false
+        },
+        {
+         "name": "z",
+         "type": "y ∈ xs",
+         "type_truncated": false
+        },
+        {
+         "name": "neq",
+         "type": "K.key x ≠ K.key y",
+         "type_truncated": false
+        },
+        {
+         "name": "tie",
+         "type": "(RangeLIS.Blocks.reply K x T).fst = (RangeLIS.Blocks.reply K y T).fst",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Balanced.size",
+       "statement": "∀ {α : Type} {xs zs : List α} {d h : Nat} {T : RangeLIS.Blocks.Cuts α},\n  RangeLIS.Blocks.Balanced d h xs T → RangeLIS.Blocks.Below zs T → 0 < zs.length ∧ zs.length ≤ RangeLIS.width (h - d)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "RangeLIS.Blocks.Balanced d h xs T",
+         "type_truncated": false
+        },
+        {
+         "name": "z",
+         "type": "RangeLIS.Blocks.Below zs T",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Balanced.subset",
+       "statement": "∀ {α : Type} {h : Nat} {xs ys : List α} {d : Nat} {T : RangeLIS.Blocks.Cuts α},\n  RangeLIS.Blocks.Balanced d h xs T → RangeLIS.Blocks.Below ys T → ys ⊆ xs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "s",
+         "type": "RangeLIS.Blocks.Balanced d h xs T",
+         "type_truncated": false
+        },
+        {
+         "name": "p",
+         "type": "RangeLIS.Blocks.Below ys T",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a ∈ ys",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Bank.bound",
+       "statement": "∀ {α : Type} {F : RangeLIS.Blocks.Features α} {xs : List α} {T : Nat → RangeLIS.Blocks.Cuts α} {k i h : Nat},\n  RangeLIS.Blocks.Bank F h xs T k → ∀ (x : α), i < k → (F.rank T x i).fst + 1 < RangeLIS.width (F.scale + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ok",
+         "type": "RangeLIS.Blocks.Bank F h xs T k",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "i < k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Bank.decisions",
+       "statement": "∀ {α : Type} {F : RangeLIS.Blocks.Features α} {xs : List α} {x y : α} {T : Nat → RangeLIS.Blocks.Cuts α} {h u : Nat},\n  RangeLIS.Blocks.Bank F h xs T F.count →\n    RangeLIS.Blocks.Threshold F x y u → RangeLIS.Blocks.Decisions F.count u (F.codes T x) (F.codes T y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "s",
+         "type": "RangeLIS.Blocks.Bank F h xs T F.count",
+         "type_truncated": false
+        },
+        {
+         "name": "th",
+         "type": "RangeLIS.Blocks.Threshold F x y u",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < i",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "i < F.count",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Bank.distinct",
+       "statement": "∀ {α : Type} {F : RangeLIS.Blocks.Features α} {xs : List α} {T : Nat → RangeLIS.Blocks.Cuts α} {h : Nat} {ys : List α},\n  RangeLIS.Blocks.Bank F h xs T F.count → RangeLIS.Fast.Strict (RangeLIS.Blocks.digest F T) ys → ys.length ≤ F.kinds",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "k",
+         "type": "RangeLIS.Blocks.Bank F h xs T F.count",
+         "type_truncated": false
+        },
+        {
+         "name": "s",
+         "type": "RangeLIS.Fast.Strict (RangeLIS.Blocks.digest F T) ys",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Bank.lt_key",
+       "statement": "∀ {i : Nat} {α : Type} {F : RangeLIS.Blocks.Features α} {xs : List α} {T : Nat → RangeLIS.Blocks.Cuts α} {x y : α}\n  {h : Nat}, RangeLIS.Blocks.Bank F h xs T F.count → i < F.count → F.codes T x i < F.codes T y i → F.key i x < F.key i y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "k",
+         "type": "RangeLIS.Blocks.Bank F h xs T F.count",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "i < F.count",
+         "type_truncated": false
+        },
+        {
+         "name": "lt",
+         "type": "F.codes T x i < F.codes T y i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Bank.mono",
+       "statement": "∀ {α : Type} {F : RangeLIS.Blocks.Features α} {xs : List α} {T : Nat → RangeLIS.Blocks.Cuts α} {k i h : Nat},\n  RangeLIS.Blocks.Bank F h xs T k → ∀ {x y : α}, i < k → F.key i x < F.key i y → (F.rank T x i).fst ≤ (F.rank T y i).fst",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ok",
+         "type": "RangeLIS.Blocks.Bank F h xs T k",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "i < k",
+         "type_truncated": false
+        },
+        {
+         "name": "lt",
+         "type": "F.key i x < F.key i y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Bank.resume",
+       "statement": "∀ {α : Type} {F : RangeLIS.Blocks.Features α} {xs : List α} {T : Nat → RangeLIS.Blocks.Cuts α} {k i h : Nat},\n  RangeLIS.Blocks.Bank F h xs T k →\n    ∀ {x y : α},\n      x ∈ xs →\n        y ∈ xs →\n          i < k →\n            F.key i x ≠ F.key i y →\n              (F.rank T x i).fst = (F.rank T y i).fst →\n                RangeLIS.Blocks.Below (F.rank T x i).snd (T i) ∧ x ∈ (F.rank T x i).snd ∧ y ∈ (F.rank T x i).snd",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ok",
+         "type": "RangeLIS.Blocks.Bank F h xs T k",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x ∈ xs",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "y ∈ xs",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "i < k",
+         "type_truncated": false
+        },
+        {
+         "name": "ne",
+         "type": "F.key i x ≠ F.key i y",
+         "type_truncated": false
+        },
+        {
+         "name": "eq",
+         "type": "(F.rank T x i).fst = (F.rank T y i).fst",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Bank.rising",
+       "statement": "∀ {α : Type} {F : RangeLIS.Blocks.Features α} {xs : List α} {T : Nat → RangeLIS.Blocks.Cuts α} {x y : α} {h : Nat},\n  RangeLIS.Blocks.Bank F h xs T F.count →\n    RangeLIS.Blocks.turns F x y → RangeLIS.Blocks.RankRise (F.codes T x) (F.codes T y) F.count",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "k",
+         "type": "RangeLIS.Blocks.Bank F h xs T F.count",
+         "type_truncated": false
+        },
+        {
+         "name": "t",
+         "type": "RangeLIS.Blocks.turns F x y",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "i < j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "j < F.count",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "F.codes T x i < F.codes T y i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Bank.sameCodes",
+       "statement": "∀ {i : Nat} {α : Type} {F : RangeLIS.Blocks.Features α} {xs : List α} {T : Nat → RangeLIS.Blocks.Cuts α} {x y : α}\n  {h : Nat},\n  RangeLIS.Blocks.Bank F h xs T F.count →\n    RangeLIS.Blocks.Separated F xs →\n      x ∈ xs →\n        RangeLIS.Blocks.flagged F x = true →\n          y ∈ xs →\n            RangeLIS.Blocks.flagged F y = true →\n              (RangeLIS.Blocks.digest F T).key x = (RangeLIS.Blocks.digest F T).key y →\n                i < F.count → F.codes T x i = F.codes T y i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "k",
+         "type": "RangeLIS.Blocks.Bank F h xs T F.count",
+         "type_truncated": false
+        },
+        {
+         "name": "s",
+         "type": "RangeLIS.Blocks.Separated F xs",
+         "type_truncated": false
+        },
+        {
+         "name": "ax",
+         "type": "x ∈ xs",
+         "type_truncated": false
+        },
+        {
+         "name": "bx",
+         "type": "RangeLIS.Blocks.flagged F x = true",
+         "type_truncated": false
+        },
+        {
+         "name": "ay",
+         "type": "y ∈ xs",
+         "type_truncated": false
+        },
+        {
+         "name": "byy",
+         "type": "RangeLIS.Blocks.flagged F y = true",
+         "type_truncated": false
+        },
+        {
+         "name": "eq",
+         "type": "(RangeLIS.Blocks.digest F T).key x = (RangeLIS.Blocks.digest F T).key y",
+         "type_truncated": false
+        },
+        {
+         "name": "lt",
+         "type": "i < F.count",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Bank.stats",
+       "statement": "∀ {n : Nat} {α : Type} {F : RangeLIS.Blocks.Features α} {xs : List α} {T : Nat → RangeLIS.Blocks.Cuts α} {h : Nat},\n  RangeLIS.Blocks.Bank F h xs T F.count →\n    ∀ (x : α),\n      n ≤ F.count →\n        RangeLIS.Blocks.total (F.codes T x) n ≤ F.ceiling ∧ RangeLIS.Blocks.moment (F.codes T x) n ≤ F.ceiling",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "k",
+         "type": "RangeLIS.Blocks.Bank F h xs T F.count",
+         "type_truncated": false
+        },
+        {
+         "name": "le",
+         "type": "n ≤ F.count",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Child.aligned",
+       "statement": "∀ {s d a e : Nat}, RangeLIS.Blocks.Child s d a e → RangeLIS.Fast.aligned (RangeLIS.width e) a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Child s d a e",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Child.hi",
+       "statement": "∀ {s d a e : Nat}, RangeLIS.Blocks.Child s d a e → a + RangeLIS.width e ≤ s + RangeLIS.width d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Child s d a e",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Child.lo",
+       "statement": "∀ {s d a e : Nat}, RangeLIS.Blocks.Child s d a e → s ≤ a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Child s d a e",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Coherent.compatible",
+       "statement": "∀ {a : Nat} {S : RangeLIS.Strip} {f g : RangeLIS.Curve},\n  RangeLIS.Blocks.Coherent S a f →\n    RangeLIS.Blocks.Coherent S a g → RangeLIS.Up f → RangeLIS.Up g → RangeLIS.Valley 0 f g ∨ RangeLIS.Valley 0 g f",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "u",
+         "type": "RangeLIS.Blocks.Coherent S a f",
+         "type_truncated": false
+        },
+        {
+         "name": "v",
+         "type": "RangeLIS.Blocks.Coherent S a g",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "RangeLIS.Up f",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "RangeLIS.Up g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Coherent.slope",
+       "statement": "∀ {a : Nat} {S : RangeLIS.Strip} {f : RangeLIS.Curve}, RangeLIS.Blocks.Coherent S a f → RangeLIS.Rising 0 id f",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "u",
+         "type": "RangeLIS.Blocks.Coherent S a f",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "p ≤ q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Collected.bands",
+       "statement": "∀ {b : RangeLIS.Budget} {H : Nat} {t : RangeLIS.Blocks.Tuning} {S : RangeLIS.Strip} {v : RangeLIS.V}\n  {fs rs gs zs : List RangeLIS.Curve} {T : RangeLIS.V} {ys : RangeLIS.Blocks.Archive H},\n  RangeLIS.Blocks.Collected b H t S v fs rs gs zs T ys → RangeLIS.Blocks.SavedBands b H S v rs zs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Collected b H t S v fs rs gs zs T ys",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RangeLIS.Fast.Holds H rs f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Collected.locate",
+       "statement": "∀ {b : RangeLIS.Budget} {H : Nat} {t : RangeLIS.Blocks.Tuning} {S : RangeLIS.Strip} {v : RangeLIS.V}\n  {fs rs gs zs : List RangeLIS.Curve} {T : RangeLIS.V} {ys : RangeLIS.Blocks.Archive H},\n  RangeLIS.Blocks.Collected b H t S v fs rs gs zs T ys →\n    ∀ (x y : Nat), RangeLIS.Fast.Holds H zs (S.right x y) → RangeLIS.Blocks.InPlace ys t.D (S.right x y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Collected b H t S v fs rs gs zs T ys",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RangeLIS.Fast.Holds H zs (S.right x y✝)",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "h ≤ H",
+         "type_truncated": false
+        },
+        {
+         "name": "le",
+         "type": "w ≤ h",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RangeLIS.Fast.aligned (RangeLIS.width h) a",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a + RangeLIS.width h ≤ RangeLIS.width H",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "RangeLIS.Up (S.right x y✝)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "y ∈ ys.guides",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "y.zone = [a, RangeLIS.width h, RangeLIS.width w]",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Collected.paths",
+       "statement": "∀ {b : RangeLIS.Budget} {H : Nat} {t : RangeLIS.Blocks.Tuning} {S : RangeLIS.Strip} {v : RangeLIS.V}\n  {fs rs gs zs : List RangeLIS.Curve} {T : RangeLIS.V} {ys : RangeLIS.Blocks.Archive H},\n  RangeLIS.Blocks.Collected b H t S v fs rs gs zs T ys → RangeLIS.Blocks.PathData S H t.u t.k t.D v fs b ys.guides gs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Collected b H t S v fs rs gs zs T ys",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Collected.search",
+       "statement": "∀ {b : RangeLIS.Budget} {H : Nat} {t : RangeLIS.Blocks.Tuning} {S : RangeLIS.Strip} {v : RangeLIS.V}\n  {fs rs gs zs : List RangeLIS.Curve} {T : RangeLIS.V} {ys : RangeLIS.Blocks.Archive H},\n  RangeLIS.Blocks.Collected b H t S v fs rs gs zs T ys →\n    RangeLIS.Blocks.Available b RangeLIS.Blocks.pageCmp (t.features H) ys.objects (t.decisions H)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Collected b H t S v fs rs gs zs T ys",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ ys.objects",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "y ∈ ys.objects",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RangeLIS.Blocks.flagged (t.features H) y = true",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ≠ y",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "u < (t.features H).count",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RangeLIS.Blocks.Threshold (t.features H) x y u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Collected.supply",
+       "statement": "∀ {b : RangeLIS.Budget} {H : Nat} {t : RangeLIS.Blocks.Tuning} {S : RangeLIS.Strip} {v : RangeLIS.V}\n  {fs rs gs zs : List RangeLIS.Curve} {T : RangeLIS.V} {ys : RangeLIS.Blocks.Archive H},\n  RangeLIS.Blocks.Collected b H t S v fs rs gs zs T ys → RangeLIS.Blocks.InStock b H t.D t.u fs gs zs T ys.plain",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Collected b H t S v fs rs gs zs T ys",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Collection.stock",
+       "statement": "∀ {b : RangeLIS.Budget} {H : Nat} {t : RangeLIS.Blocks.Tuning} {A : List Nat} {F : RangeLIS.V} {L X R : Nat}\n  {T : RangeLIS.V} {ys : RangeLIS.Blocks.Archive H},\n  RangeLIS.Blocks.Collection b H t A F L X R T ys →\n    ∃ U W fs rs gs zs,\n      RangeLIS.Fast.SideReady b H t.u A (RangeLIS.view H 0 F) L X U fs ∧\n        RangeLIS.Fast.SideReady b H t.u (RangeLIS.reflect (RangeLIS.width H) A) (RangeLIS.view H A.length F)\n            (A.length - R) (A.length - X) W rs ∧\n          RangeLIS.Supplied b H (RangeLIS.fromRight H A X R) (RangeLIS.view H A.length F) ∧\n            RangeLIS.Blocks.Collected b H t (RangeLIS.fromRight H A X R) (RangeLIS.view H A.length F) fs rs gs zs T ys",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Collection b H t A F L X R T ys",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Common.left",
+       "statement": "∀ {D x y X a t : Nat} {C : RangeLIS.Blocks.Game},\n  RangeLIS.Blocks.Common C D x y X →\n    RangeLIS.Fast.aligned D a →\n      RangeLIS.Fast.aligned D t →\n        a ≤ C.w x y →\n          C.w x y < t →\n            a ≤ C.mark X t ∧ C.mark X t < t ∧ (C.mark X t ≤ C.w x y → RangeLIS.Blocks.Twin D (C.w x y) (C.mark X t))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "cg",
+         "type": "RangeLIS.Blocks.Common C D x y X",
+         "type_truncated": false
+        },
+        {
+         "name": "al",
+         "type": "RangeLIS.Fast.aligned D a",
+         "type_truncated": false
+        },
+        {
+         "name": "at'",
+         "type": "RangeLIS.Fast.aligned D t",
+         "type_truncated": false
+        },
+        {
+         "name": "lo",
+         "type": "a ≤ C.w x y",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "C.w x y < t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Common.right",
+       "statement": "∀ {D x y X a t : Nat} {C : RangeLIS.Blocks.Game},\n  RangeLIS.Blocks.Common C D x y X →\n    RangeLIS.Fast.aligned D t → t ≤ C.w x y → C.test x y X a t → RangeLIS.Blocks.Twin D (C.w x y) (C.rightMark X t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "cg",
+         "type": "RangeLIS.Blocks.Common C D x y X",
+         "type_truncated": false
+        },
+        {
+         "name": "at'",
+         "type": "RangeLIS.Fast.aligned D t✝",
+         "type_truncated": false
+        },
+        {
+         "name": "lo",
+         "type": "t✝ ≤ C.w x y",
+         "type_truncated": false
+        },
+        {
+         "name": "yes",
+         "type": "C.test x y X a t✝",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RangeLIS.Fast.aligned D t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Cross.aligned",
+       "statement": "∀ {n l r s h : Nat}, RangeLIS.Blocks.Cross n l r s h → RangeLIS.Fast.aligned (RangeLIS.width h) s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Cross n l r s h",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Cross.high",
+       "statement": "∀ {n l r s h : Nat}, RangeLIS.Blocks.Cross n l r s h → r ≤ s + RangeLIS.width h",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Cross n l r s h",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Cross.left",
+       "statement": "∀ {n l r s h : Nat}, RangeLIS.Blocks.Cross n l r s h → l < RangeLIS.pivot n s h",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Cross n l r s h",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Cross.low",
+       "statement": "∀ {n l r s h : Nat}, RangeLIS.Blocks.Cross n l r s h → s ≤ l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Cross n l r s h",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Cross.right",
+       "statement": "∀ {n l r s h : Nat}, RangeLIS.Blocks.Cross n l r s h → RangeLIS.pivot n s h ≤ r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "RangeLIS.Blocks.Cross n l r s h",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RangeLIS.Blocks.Directions.atBoundary",
+       "statement": "∀ {C : RangeLIS.Blocks.Game} {b : RangeLIS.Budget} {x y X e u t : Nat} {v B : RangeLIS.V} {gs rs : List RangeLIS.Curve},\n  RangeLIS.Blocks.Directions b C e X x y u v B gs rs →\n    C.l ≤ t →\n      t ≤ C.r →\n        RangeLIS.Fast.aligned (RangeLIS.width e) t →\n          ∀ (D : Nat) (R : RangeLIS.V) (p : RangeLIS.Code),\n            ∃ i,\n              RangeLIS.Aims i (C.mark X t) (C.w x y) ∧\n                RangeLIS.Work b p RangeLIS.Blocks.oneDirection\n                  ((RangeLIS.Blocks.station C D u X x y v R B).pair (RangeLIS.V.num t))\n                  (RangeLIS.Blocks.atSample C X t i) (RangeLIS.Blocks.exactTime C.H u)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "data",
+         "type": "RangeLIS.Blocks.Directions b C e X x y u v B gs rs",
+         "type_truncated": false
+        },
+        {
+         "name": "lo",
+         "type": "C.l ≤ t",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "t ≤ C.r",
+         "type_truncated": false
+        },
+        {
+         "name": "al",
+         "type": "RangeLIS.Fast.aligned (RangeLIS.width e) t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 52,
+    "lean_lines": 33820,
+    "build_seconds": 61,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T20:42:07Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52168191288"
+   }
+  }
+ ]
+}
