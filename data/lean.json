@@ -668574,6 +668574,1461 @@
   "checked_at": "2026-12-15T12:09:32Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/49507409586"
  },
+ "lixiviant-ai/palomar-complete-two-star": {
+  "repo": "lixiviant-ai/palomar-complete-two-star",
+  "path": "",
+  "commit": "a73af0eff2417b52a2cea375e0af256bc1469f64",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 114,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source": "pinned revision",
+  "requested_commit": "a73af0eff2417b52a2cea375e0af256bc1469f64",
+  "theorems": 736,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 288,
+   "definitions": 233,
+   "types": 5,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 288,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "TwoStar.binary_refinement_omit",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U Q : Finset \u03b1} {L : Finset (Finset \u03b1)},\n  TwoStar.IsLaminar L \u2192\n    TwoStar.Bounded U L \u2192\n      TwoStar.HasSingletons U L \u2192\n        U \u2208 L \u2192\n          Q \u2286 U \u2192 Q.Nonempty \u2192 Q \u2209 L \u2192 \u2203 C, L \u2286 C \u2227 TwoStar.IsLaminar C \u2227 TwoStar.Bounded U C \u2227 TwoStar.Binary C \u2227 Q \u2209 C",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "TwoStar.IsLaminar L",
+       "type_truncated": false
+      },
+      {
+       "name": "hU",
+       "type": "TwoStar.Bounded U L",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "TwoStar.HasSingletons U L",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "U \u2208 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "Q \u2286 U",
+       "type_truncated": false
+      },
+      {
+       "name": "hne",
+       "type": "Q.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hQ",
+       "type": "Q \u2209 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.bitAddresses_spec",
+     "statement": "\u2200 (x y : List Bool),\n  x.length = y.length \u2192\n    TwoStar.leWord x y = (decide (TwoStar.wordValue x \u2264 TwoStar.wordValue y), TwoStar.bitAllowance x.length) \u2227\n      (TwoStar.incWord x).2.2 = TwoStar.bitAllowance x.length \u2227\n        (TwoStar.incWord x).2.1.length = x.length \u2227\n          ((TwoStar.incWord x).1 = true \u2194 TwoStar.wordValue x + 1 = 2 ^ x.length) \u2227\n            TwoStar.wordValue (TwoStar.incWord x).2.1 = (TwoStar.wordValue x + 1) % 2 ^ x.length",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "x.length = y.length",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.bitBudget_spec",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (U Q : Finset \u03b1) (supports seeds : Finset (Finset \u03b1)),\n  TwoStar.Bounded U supports \u2192\n    TwoStar.Bounded U seeds \u2192\n      (\u2200 A \u2208 seeds, A.Nonempty) \u2192\n        Q \u2286 U \u2192\n          (\u2200 z \u2264 TwoStar.totalCharge U.card supports.card seeds.card,\n              \u2203 x, x.length = TwoStar.addressWidth U.card \u2227 TwoStar.wordValue x = z) \u2227\n            TwoStar.bitCharge U.card (TwoStar.measured U Q supports seeds).2 \u2264\n              2 ^ 26 * (2 * U.card + 1) ^ 4 * (supports.card + U.card + seeds.card + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hsu",
+       "type": "TwoStar.Bounded U supports",
+       "type_truncated": false
+      },
+      {
+       "name": "hsb",
+       "type": "TwoStar.Bounded U seeds",
+       "type_truncated": false
+      },
+      {
+       "name": "hsn",
+       "type": "\u2200 A \u2208 seeds, A.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "Q \u2286 U",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.bitSets_spec",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (xs : List \u03b1) (A B : Finset \u03b1),\n  (\u2200 x \u2208 A, x \u2208 xs) \u2192\n    (\u2200 x \u2208 B, x \u2208 xs) \u2192\n      have x := TwoStar.setWord xs A;\n      have y := TwoStar.setWord xs B;\n      have k := TwoStar.bitAllowance xs.length;\n      TwoStar.mapWord (fun a x => a) x x = (x, k) \u2227\n        TwoStar.mapWord (fun a b => a || b) x y = (TwoStar.setWord xs (A \u222a B), k) \u2227\n          TwoStar.mapWord (fun a b => a && b) x y = (TwoStar.setWord xs (A \u2229 B), k) \u2227\n            TwoStar.mapWord (fun a b => a && !b) x y = (TwoStar.setWord xs (A \\ B), k) \u2227\n              TwoStar.testWord (fun a b => a == b) x y = (decide (A = B), k) \u2227\n                TwoStar.testWord (fun a b => !a || b) x y = (decide (A \u2286 B), k) \u2227\n                  TwoStar.testWord (fun a b => !(a && b)) x y = (decide (Disjoint A B), k)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "\u2200 x \u2208 A, x \u2208 xs",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "\u2200 x \u2208 B, x \u2208 xs",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.bitTrace_spec",
+     "statement": "\u2200 (n m p steps : \u2115),\n  m \u2264 2 ^ n \u2192\n    p \u2264 2 ^ n \u2192\n      steps \u2264 2048 * (2 * n + 1) ^ 3 * (m + n + p + 1) \u2192\n        (\u2200 z \u2264 steps, \u2203 x, x.length = TwoStar.addressWidth n \u2227 TwoStar.wordValue x = z) \u2227\n          (\u2200 (trace : List TwoStar.BitInstruction),\n              TwoStar.WithinBudget n steps trace \u2192 TwoStar.traceCost trace \u2264 TwoStar.bitCharge n steps) \u2227\n            TwoStar.bitCharge n steps \u2264 2 ^ 26 * (2 * n + 1) ^ 4 * (m + n + p + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "m \u2264 2 ^ n",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "p \u2264 2 ^ n",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "steps \u2264 2048 * (2 * n + 1) ^ 3 * (m + n + p + 1)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.certCheck_size",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U Q : Finset \u03b1} {supports seeds H : Finset (Finset \u03b1)} {ans : Bool}\n  {traces : Finset (List (Finset \u03b1 \u00d7 Finset \u03b1))},\n  TwoStar.certCheck U Q supports seeds ans H traces = true \u2192\n    H.card \u2264 2 * U.card \u2227\n      TwoStar.Bounded U H \u2227\n        traces.card \u2264 (2 * U.card) ^ 2 + 1 \u2227 \u2200 t \u2208 traces, t.length \u2264 2 * U.card + 1 \u2227 \u2200 p \u2208 t, p.1 \u2286 U \u2227 p.2 \u2286 U",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ok",
+       "type": "TwoStar.certCheck U Q supports seeds ans H traces = true",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.certCheck_spec",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (U Q : Finset \u03b1) (supports seeds : Finset (Finset \u03b1)) (ans : Bool),\n  TwoStar.Bounded U supports \u2192\n    TwoStar.Bounded U seeds \u2192\n      (\u2200 A \u2208 seeds, A.Nonempty) \u2192\n        Q \u2286 U \u2192\n          ((\u2203 H traces, TwoStar.certCheck U Q supports seeds ans H traces = true) \u2194\n            (ans = true \u2194 \u2203 C, TwoStar.Realizes U supports C \u2227 seeds \u2286 C \u2227 Q \u2209 C))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hsu",
+       "type": "TwoStar.Bounded U supports",
+       "type_truncated": false
+      },
+      {
+       "name": "hsb",
+       "type": "TwoStar.Bounded U seeds",
+       "type_truncated": false
+      },
+      {
+       "name": "hsn",
+       "type": "\u2200 A \u2208 seeds, A.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "Q \u2286 U",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.closed_family_safe",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {supports H : Finset (Finset \u03b1)},\n  TwoStar.IsLaminar H \u2192\n    (\u2200 F \u2208 H, F.Nonempty) \u2192\n      TwoStar.ClosedFor supports H \u2192\n        TwoStar.Feasible supports \u2192 \u2203 L, TwoStar.IsLaminar L \u2227 H \u2286 L \u2227 TwoStar.CoversAll L supports",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hH",
+       "type": "TwoStar.IsLaminar H",
+       "type_truncated": false
+      },
+      {
+       "name": "hne",
+       "type": "\u2200 F \u2208 H, F.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hclosed",
+       "type": "TwoStar.ClosedFor supports H",
+       "type_truncated": false
+      },
+      {
+       "name": "hfeas",
+       "type": "TwoStar.Feasible supports",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.closed_omit_safe",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {supports H : Finset (Finset \u03b1)} {Q : Finset \u03b1},\n  TwoStar.IsLaminar H \u2192\n    (\u2200 F \u2208 H, F.Nonempty) \u2192\n      TwoStar.ClosedFor supports H \u2192\n        Q.Nonempty \u2192\n          Q \u2209 H \u2192\n            (\u2203 L, TwoStar.IsLaminar L \u2227 TwoStar.CoversAll L supports \u2227 Q \u2209 L) \u2192\n              \u2203 L, TwoStar.IsLaminar L \u2227 H \u2286 L \u2227 TwoStar.CoversAll L supports \u2227 Q \u2209 L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hH",
+       "type": "TwoStar.IsLaminar H",
+       "type_truncated": false
+      },
+      {
+       "name": "hne",
+       "type": "\u2200 F \u2208 H, F.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hclosed",
+       "type": "TwoStar.ClosedFor supports H",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "Q.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hQ",
+       "type": "Q \u2209 H",
+       "type_truncated": false
+      },
+      {
+       "name": "hfeas",
+       "type": "\u2203 L, TwoStar.IsLaminar L \u2227 TwoStar.CoversAll L supports \u2227 Q \u2209 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.complete_data_k2_decision",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (U : Finset \u03b1) (supports : Finset (Finset \u03b1)),\n  TwoStar.Bounded U supports \u2192 (TwoStar.decide U supports = true \u2194 \u2203 L, TwoStar.Realizes U supports L)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hSU",
+       "type": "TwoStar.Bounded U supports",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.compress_iff",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U V : Finset \u03b1} {supports : Finset (Finset \u03b1)},\n  (\u2200 S \u2208 supports, S \u2286 U) \u2192\n    (\u2200 x \u2208 U, (\u2203 S \u2208 supports, x \u2208 S) \u2192 \u2203 y \u2208 V, \u2200 S \u2208 supports, x \u2208 S \u2194 y \u2208 S) \u2192\n      (TwoStar.Feasible supports \u2194 TwoStar.Feasible (Finset.image (fun S => S \u2229 V) supports))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hb",
+       "type": "\u2200 S \u2208 supports, S \u2286 U",
+       "type_truncated": false
+      },
+      {
+       "name": "hrep",
+       "type": "\u2200 x \u2208 U, (\u2203 S \u2208 supports, x \u2208 S) \u2192 \u2203 y \u2208 V, \u2200 S \u2208 supports, x \u2208 S \u2194 y \u2208 S",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.compression_bound",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U : Finset \u03b1} {supports : Finset (Finset \u03b1)},\n  (\u2200 S \u2208 supports, S \u2286 U) \u2192\n    ((Finset.image (fun x => {S \u2208 supports | x \u2208 S}) U).erase \u2205).card \u2264 2 * supports.card \u2192\n      \u2203 V \u2286 U,\n        V.card \u2264 2 * supports.card \u2227\n          (TwoStar.Feasible supports \u2194 TwoStar.Feasible (Finset.image (fun S => S \u2229 V) supports))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hb",
+       "type": "\u2200 S \u2208 supports, S \u2286 U",
+       "type_truncated": false
+      },
+      {
+       "name": "hcount",
+       "type": "((Finset.image (fun x => {S \u2208 supports | x \u2208 S}) U).erase \u2205).card \u2264 2 * supports.card",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.constrained_correct",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (U Q : Finset \u03b1) (supports seeds : Finset (Finset \u03b1)),\n  TwoStar.Bounded U supports \u2192\n    TwoStar.Bounded U seeds \u2192\n      (\u2200 A \u2208 seeds, A.Nonempty) \u2192\n        Q \u2286 U \u2192\n          Q.Nonempty \u2192\n            (TwoStar.constrained U Q supports seeds = true \u2194 \u2203 C, TwoStar.Realizes U supports C \u2227 seeds \u2286 C \u2227 Q \u2209 C)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hsu",
+       "type": "TwoStar.Bounded U supports",
+       "type_truncated": false
+      },
+      {
+       "name": "hsb",
+       "type": "TwoStar.Bounded U seeds",
+       "type_truncated": false
+      },
+      {
+       "name": "hsn",
+       "type": "\u2200 A \u2208 seeds, A.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "Q \u2286 U",
+       "type_truncated": false
+      },
+      {
+       "name": "hne",
+       "type": "Q.Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.crossed_support_forces",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {C : Finset (Finset \u03b1)} {S F : Finset \u03b1},\n  TwoStar.IsLaminar C \u2192 F \u2208 C \u2192 TwoStar.TwoCladeCover C S \u2192 \u00acTwoStar.Compatible S F \u2192 S \u2229 F \u2208 C \u2227 S \\ F \u2208 C",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hC",
+       "type": "TwoStar.IsLaminar C",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "F \u2208 C",
+       "type_truncated": false
+      },
+      {
+       "name": "hS",
+       "type": "TwoStar.TwoCladeCover C S",
+       "type_truncated": false
+      },
+      {
+       "name": "hcross",
+       "type": "\u00acTwoStar.Compatible S F",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.edge_iff_tree",
+     "statement": "\u2200 {m n : \u2115} (T : TwoStar.TaxonTree m) (M : Fin m \u2192 Fin n \u2192 \u2115), TwoStar.EdgeExplains T M \u2194 TwoStar.TreeExplains T M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.incidence_bound",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U : Finset \u03b1} {supports : Finset (Finset \u03b1)},\n  TwoStar.Feasible supports \u2192 ((Finset.image (fun x => {S \u2208 supports | x \u2208 S}) U).erase \u2205).card \u2264 2 * supports.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hfeas",
+       "type": "TwoStar.Feasible supports",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.laminar_card_attained",
+     "statement": "\u2200 {\u03b1 : Type} [DecidableEq \u03b1] (U : Finset \u03b1),\n  \u2203 H, TwoStar.IsLaminar H \u2227 (\u2200 A \u2208 H, A.Nonempty) \u2227 TwoStar.Bounded U H \u2227 H.card = 2 * U.card - 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.laminar_card_sharp",
+     "statement": "\u2200 {\u03b1 : Type} [DecidableEq \u03b1] {U : Finset \u03b1} {H : Finset (Finset \u03b1)},\n  TwoStar.IsLaminar H \u2192 (\u2200 A \u2208 H, A.Nonempty) \u2192 TwoStar.Bounded U H \u2192 H.card \u2264 2 * U.card - 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hH",
+       "type": "TwoStar.IsLaminar H",
+       "type_truncated": false
+      },
+      {
+       "name": "hne",
+       "type": "\u2200 A \u2208 H, A.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hHU",
+       "type": "TwoStar.Bounded U H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.local_merge",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U S : Finset \u03b1} {H C : Finset (Finset \u03b1)},\n  TwoStar.IsLaminar C \u2192\n    TwoStar.Bounded U C \u2192\n      TwoStar.Binary C \u2192\n        TwoStar.HasSingletons U H \u2192\n          U \u2208 H \u2192\n            H \u2286 C \u2192\n              TwoStar.TwoCladeCover C S \u2192\n                \u00acTwoStar.TwoCladeCover H S \u2192\n                  \u2203 A B P, TwoStar.Child H A P \u2227 TwoStar.Child H B P \u2227 Disjoint A B \u2227 A \u222a B \u2286 S \u2227 A \u222a B \u2208 C \u2227 A \u222a B \u2209 H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hl",
+       "type": "TwoStar.IsLaminar C",
+       "type_truncated": false
+      },
+      {
+       "name": "hcu",
+       "type": "TwoStar.Bounded U C",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "TwoStar.Binary C",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "TwoStar.HasSingletons U H",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "U \u2208 H",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "H \u2286 C",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "TwoStar.TwoCladeCover C S",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "\u00acTwoStar.TwoCladeCover H S",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.matrixList_nodup",
+     "statement": "\u2200 {m n : \u2115} (M : Fin m \u2192 Fin n \u2192 \u2115), (TwoStar.matrixList M).Nodup",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.matrixList_set",
+     "statement": "\u2200 {m n : \u2115} (M : Fin m \u2192 Fin n \u2192 \u2115), (TwoStar.matrixList M).toFinset = TwoStar.matrixSupports M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.matrixScan_bound",
+     "statement": "\u2200 {m n : \u2115} (M : Fin m \u2192 Fin n \u2192 \u2115), (TwoStar.matrixScan M).2 \u2264 m * n * (1 + m + m * n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.matrixSupports_card",
+     "statement": "\u2200 {m n : \u2115} (M : Fin m \u2192 Fin n \u2192 \u2115), (TwoStar.matrixSupports M).card \u2264 m * n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.measured_spec",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (U Q : Finset \u03b1) (supports seeds : Finset (Finset \u03b1)),\n  TwoStar.Bounded U supports \u2192\n    TwoStar.Bounded U seeds \u2192\n      (\u2200 A \u2208 seeds, A.Nonempty) \u2192\n        Q \u2286 U \u2192\n          ((TwoStar.measured U Q supports seeds).1 = true \u2194 \u2203 C, TwoStar.Realizes U supports C \u2227 seeds \u2286 C \u2227 Q \u2209 C) \u2227\n            (TwoStar.measured U Q supports seeds).2 \u2264\n              2048 * (2 * U.card + 1) ^ 3 * (supports.card + U.card + seeds.card + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hsu",
+       "type": "TwoStar.Bounded U supports",
+       "type_truncated": false
+      },
+      {
+       "name": "hsb",
+       "type": "TwoStar.Bounded U seeds",
+       "type_truncated": false
+      },
+      {
+       "name": "hsn",
+       "type": "\u2200 A \u2208 seeds, A.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "Q \u2286 U",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.measured_tree_spec",
+     "statement": "\u2200 {m n : \u2115},\n  0 < m \u2192\n    \u2200 (M : Fin m \u2192 Fin n \u2192 \u2115) (Q : Finset (Fin m)) (seeds : Finset (Finset (Fin m))),\n      (\u2200 A \u2208 seeds, A.Nonempty) \u2192\n        ((TwoStar.measured Finset.univ Q (TwoStar.matrixSupports M) seeds).1 = true \u2194\n            \u2203 T, TwoStar.TreeExplains T M \u2227 seeds \u2286 TwoStar.TreeClades T \u2227 Q \u2209 TwoStar.TreeClades T) \u2227\n          (TwoStar.measured Finset.univ Q (TwoStar.matrixSupports M) seeds).2 \u2264\n            2048 * (2 * m + 1) ^ 3 * ((TwoStar.matrixSupports M).card + m + seeds.card + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hsn",
+       "type": "\u2200 A \u2208 seeds, A.Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.not_closed_pair",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {supports H : Finset (Finset \u03b1)},\n  \u00acTwoStar.ClosedFor supports H \u2192 \u2203 p \u2208 supports \u00d7\u02e2 H, \u00acTwoStar.Compatible p.1 p.2 \u2227 \u00acTwoStar.TwoCladeCover H p.1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u00acTwoStar.ClosedFor supports H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.omission_correct",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (U Q : Finset \u03b1) (supports : Finset (Finset \u03b1)),\n  TwoStar.Bounded U supports \u2192\n    Q \u2286 U \u2192 Q.Nonempty \u2192 (TwoStar.omitDecide U Q supports = true \u2194 \u2203 C, TwoStar.Realizes U supports C \u2227 Q \u2209 C)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hsu",
+       "type": "TwoStar.Bounded U supports",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "Q \u2286 U",
+       "type_truncated": false
+      },
+      {
+       "name": "hne",
+       "type": "Q.Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.one_saturation",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (U : Finset \u03b1) (supports seeds : Finset (Finset \u03b1)),\n  TwoStar.Bounded U supports \u2192\n    TwoStar.Bounded U seeds \u2192\n      (\u2200 A \u2208 seeds, A.Nonempty) \u2192\n        TwoStar.Feasible supports \u2192\n          ((\u2203 H, TwoStar.saturate supports (U.card * (U.card + 1) + 1) (TwoStar.initial U \u222a seeds) = some H) \u2194\n            \u2203 C, TwoStar.Realizes U supports C \u2227 seeds \u2286 C)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hsu",
+       "type": "TwoStar.Bounded U supports",
+       "type_truncated": false
+      },
+      {
+       "name": "hsb",
+       "type": "TwoStar.Bounded U seeds",
+       "type_truncated": false
+      },
+      {
+       "name": "hsn",
+       "type": "\u2200 A \u2208 seeds, A.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "TwoStar.Feasible supports",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.pair_bound",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U : Finset \u03b1} {H : Finset (Finset \u03b1)},\n  TwoStar.IsLaminar H \u2192\n    (\u2200 A \u2208 H, A.Nonempty) \u2192 TwoStar.Bounded U H \u2192 (TwoStar.candidatePairs H).card \u2264 (2 * U.card - 1) ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hl",
+       "type": "TwoStar.IsLaminar H",
+       "type_truncated": false
+      },
+      {
+       "name": "hne",
+       "type": "\u2200 A \u2208 H, A.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "TwoStar.Bounded U H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.query_correct",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (U Q : Finset \u03b1) (supports : Finset (Finset \u03b1)),\n  TwoStar.Bounded U supports \u2192\n    Q \u2286 U \u2192\n      Q.Nonempty \u2192\n        (TwoStar.seededDecide U supports {Q} = false \u2194 TwoStar.Forbidden U supports Q) \u2227\n          (TwoStar.omitDecide U Q supports = false \u2194 TwoStar.Forced U supports Q) \u2227\n            (TwoStar.seededDecide U supports {Q} = true \u2227 TwoStar.omitDecide U Q supports = true \u2194\n              TwoStar.Alias U supports Q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hsu",
+       "type": "TwoStar.Bounded U supports",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "Q \u2286 U",
+       "type_truncated": false
+      },
+      {
+       "name": "hne",
+       "type": "Q.Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.quotient_exclusive",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U F : Finset \u03b1} {supports : Finset (Finset \u03b1)},\n  (\u2203 C, TwoStar.Realizes U supports C) \u2192\n    \u00ac(TwoStar.Forbidden U supports F \u2227 TwoStar.Forced U supports F) \u2227\n      \u00ac(TwoStar.Forbidden U supports F \u2227 TwoStar.Alias U supports F) \u2227\n        \u00ac(TwoStar.Forced U supports F \u2227 TwoStar.Alias U supports F)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hfeas",
+       "type": "\u2203 C, TwoStar.Realizes U supports C",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.saturate_spec",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (U : Finset \u03b1) (supports : Finset (Finset \u03b1)),\n  TwoStar.Bounded U supports \u2192\n    \u2200 (fuel : \u2115) (H : Finset (Finset \u03b1)),\n      (\u2200 A \u2208 H, A.Nonempty) \u2192\n        TwoStar.Bounded U H \u2192\n          U.card * (U.card + 1) < H.card + fuel \u2192\n            match TwoStar.saturate supports fuel H with\n            | none => \u2200 (C : Finset (Finset \u03b1)), \u00acTwoStar.Model supports H C\n            | some K => TwoStar.ClosureResult U supports H K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hSU",
+       "type": "TwoStar.Bounded U supports",
+       "type_truncated": false
+      },
+      {
+       "name": "hne",
+       "type": "\u2200 A \u2208 H, A.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hHU",
+       "type": "TwoStar.Bounded U H",
+       "type_truncated": false
+      },
+      {
+       "name": "hbudget",
+       "type": "U.card * (U.card + 1) < H.card + fuel",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.seeded_clade_realizable_iff",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (U : Finset \u03b1) (supports seeds : Finset (Finset \u03b1)),\n  TwoStar.Bounded U supports \u2192\n    TwoStar.Bounded U seeds \u2192\n      (\u2200 A \u2208 seeds, A.Nonempty) \u2192\n        (TwoStar.seededDecide U supports seeds = true \u2194 \u2203 C, TwoStar.Realizes U supports C \u2227 seeds \u2286 C)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hSU",
+       "type": "TwoStar.Bounded U supports",
+       "type_truncated": false
+      },
+      {
+       "name": "hsU",
+       "type": "TwoStar.Bounded U seeds",
+       "type_truncated": false
+      },
+      {
+       "name": "hsne",
+       "type": "\u2200 A \u2208 seeds, A.Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TwoStar.tree_iff_realizes",
+     "statement": "\u2200 {m n : \u2115},\n  0 < m \u2192\n    \u2200 (M : Fin m \u2192 Fin n \u2192 \u2115) (L : Finset (Finset (Fin m))),\n      (\u2203 T, TwoStar.TreeExplains T M \u2227 TwoStar.TreeClades T = L) \u2194\n        TwoStar.Realizes Finset.univ (TwoStar.matrixSupports M) L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarDollo.binary_of_maximal",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (U : Finset \u03b1) (C : Finset (Finset \u03b1)),\n  StarDollo.Laminar C \u2192\n    (\u2200 A \u2208 C, A \u2286 U) \u2192\n      (\u2200 x \u2208 U, {x} \u2208 C) \u2192\n        (\u2200 (D : Finset (Finset \u03b1)), C \u2286 D \u2192 StarDollo.Laminar D \u2192 (\u2200 A \u2208 D, A \u2286 U) \u2192 D.card \u2264 C.card) \u2192\n          StarDollo.Binary C",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "StarDollo.Laminar C",
+       "type_truncated": false
+      },
+      {
+       "name": "hU",
+       "type": "\u2200 A \u2208 C, A \u2286 U",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "\u2200 x \u2208 U, {x} \u2208 C",
+       "type_truncated": false
+      },
+      {
+       "name": "hmax",
+       "type": "\u2200 (D : Finset (Finset \u03b1)), C \u2286 D \u2192 StarDollo.Laminar D \u2192 (\u2200 A \u2208 D, A \u2286 U) \u2192 D.card \u2264 C.card",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "A \u2208 C",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "2 \u2264 A.card",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarDollo.exists_binary_refinement",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (U : Finset \u03b1) (C : Finset (Finset \u03b1)),\n  StarDollo.Laminar C \u2192\n    (\u2200 A \u2208 C, A \u2286 U) \u2192\n      (\u2200 x \u2208 U, {x} \u2208 C) \u2192 \u2203 C', C \u2286 C' \u2227 StarDollo.Laminar C' \u2227 (\u2200 A \u2208 C', A \u2286 U) \u2227 StarDollo.Binary C'",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "StarDollo.Laminar C",
+       "type_truncated": false
+      },
+      {
+       "name": "hU",
+       "type": "\u2200 A \u2208 C, A \u2286 U",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "\u2200 x \u2208 U, {x} \u2208 C",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarDollo.one_block_overlap",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {O\u2081 O\u2082 A B : Finset \u03b1},\n  A \u222a B = O\u2082 \u2192\n    (O\u2081 \\ O\u2082).Nonempty \u2192\n      (O\u2082 \u2229 O\u2081).Nonempty \u2192\n        (O\u2082 \\ O\u2081).Nonempty \u2192 StarDollo.Lam O\u2081 A \u2192 StarDollo.Lam O\u2081 B \u2192 StarDollo.PairEq A B (O\u2082 \\ O\u2081) (O\u2082 \u2229 O\u2081)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hAB",
+       "type": "A \u222a B = O\u2082",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "(O\u2081 \\ O\u2082).Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hI",
+       "type": "(O\u2082 \u2229 O\u2081).Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hR",
+       "type": "(O\u2082 \\ O\u2081).Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "lA",
+       "type": "StarDollo.Lam O\u2081 A",
+       "type_truncated": false
+      },
+      {
+       "name": "lB",
+       "type": "StarDollo.Lam O\u2081 B",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarDollo.unmixed_split",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {O\u2081 O\u2082 A B : Finset \u03b1},\n  A \u222a B = O\u2081 \u2192\n    (O\u2081 \\ O\u2082).Nonempty \u2192\n      (O\u2081 \u2229 O\u2082).Nonempty \u2192\n        \u00ac((A \u2229 (O\u2081 \\ O\u2082)).Nonempty \u2227 (A \u2229 (O\u2081 \u2229 O\u2082)).Nonempty) \u2192\n          \u00ac((B \u2229 (O\u2081 \\ O\u2082)).Nonempty \u2227 (B \u2229 (O\u2081 \u2229 O\u2082)).Nonempty) \u2192 StarDollo.PairEq A B (O\u2081 \\ O\u2082) (O\u2081 \u2229 O\u2082)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hAB",
+       "type": "A \u222a B = O\u2081",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "(O\u2081 \\ O\u2082).Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hI",
+       "type": "(O\u2081 \u2229 O\u2082).Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hA",
+       "type": "\u00ac((A \u2229 (O\u2081 \\ O\u2082)).Nonempty \u2227 (A \u2229 (O\u2081 \u2229 O\u2082)).Nonempty)",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "\u00ac((B \u2229 (O\u2081 \\ O\u2082)).Nonempty \u2227 (B \u2229 (O\u2081 \u2229 O\u2082)).Nonempty)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarHomoplasyK2.State.bounded",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U : Finset \u03b1} {supports H : Finset (Finset \u03b1)},\n  StarHomoplasyK2.State U supports H \u2192 StarHomoplasyK2.Bounded U H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "StarHomoplasyK2.State U supports H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "A \u2208 H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 A",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarHomoplasyK2.State.closed",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U : Finset \u03b1} {supports H : Finset (Finset \u03b1)},\n  StarHomoplasyK2.State U supports H \u2192 StarHomoplasyK2.ClosedFor supports H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "StarHomoplasyK2.State U supports H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "S \u2208 supports",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarHomoplasyK2.State.laminar",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U : Finset \u03b1} {supports H : Finset (Finset \u03b1)},\n  StarHomoplasyK2.State U supports H \u2192 StarHomoplasyK2.IsLaminar H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "StarHomoplasyK2.State U supports H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "A \u2208 H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "B \u2208 H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarHomoplasyK2.State.nonempty",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U : Finset \u03b1} {supports H : Finset (Finset \u03b1)},\n  StarHomoplasyK2.State U supports H \u2192 \u2200 A \u2208 H, A.Nonempty",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "StarHomoplasyK2.State U supports H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "A \u2208 H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarHomoplasyK2.State.singletons",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {U : Finset \u03b1} {supports H : Finset (Finset \u03b1)},\n  StarHomoplasyK2.State U supports H \u2192 StarHomoplasyK2.HasSingletons U H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "StarHomoplasyK2.State U supports H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 U",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarHomoplasyK2.TaxonTree.allNodes",
+     "statement": "\u2200 {m : \u2115} (self : StarHomoplasyK2.TaxonTree m) (v : self.V), v \u2208 self.nodes",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarHomoplasyK2.TaxonTree.antisymm",
+     "statement": "\u2200 {m : \u2115} (self : StarHomoplasyK2.TaxonTree m) {a b : self.V}, self.anc a b \u2192 self.anc b a \u2192 a = b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.anc a b",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.anc b a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarHomoplasyK2.TaxonTree.path",
+     "statement": "\u2200 {m : \u2115} (self : StarHomoplasyK2.TaxonTree m) {a b v : self.V},\n  self.anc a v \u2192 self.anc b v \u2192 self.anc a b \u2228 self.anc b a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.anc a v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.anc b v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarHomoplasyK2.TaxonTree.reaches",
+     "statement": "\u2200 {m : \u2115} (self : StarHomoplasyK2.TaxonTree m) (v : self.V), \u2203 i, self.anc v (self.tip i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarHomoplasyK2.TaxonTree.refl",
+     "statement": "\u2200 {m : \u2115} (self : StarHomoplasyK2.TaxonTree m) (v : self.V), self.anc v v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarHomoplasyK2.TaxonTree.rooted",
+     "statement": "\u2200 {m : \u2115} (self : StarHomoplasyK2.TaxonTree m) (v : self.V), self.anc self.crown v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "StarHomoplasyK2.TaxonTree.tips",
+     "statement": "\u2200 {m : \u2115} (self : StarHomoplasyK2.TaxonTree m) (i k : Fin m), self.anc (self.tip i) (self.tip k) \u2192 i = k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.anc (self.tip i) (self.tip k)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 63,
+  "lean_lines": 7380,
+  "build_seconds": 30,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T21:48:49Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52174897494"
+ },
  "loretoparisi/riemann-test-py": {
   "repo": "loretoparisi/riemann-test-py",
   "path": "lean",
