@@ -709033,6 +709033,559 @@
   "checked_at": "2026-11-26T09:15:21Z",
   "run": "https://github.com/pragyaangaur/Paperlane/actions/runs/45782909283"
  },
+ "yaugenst/maxwell-universality": {
+  "repo": "yaugenst/maxwell-universality",
+  "path": "lean",
+  "commit": "d85ec0118ecff8cd4484cd35782f91e58dba7098",
+  "toolchain": "leanprover/lean4:v4.35.0-rc2",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 105,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "experiments/report"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 67,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 28,
+   "definitions": 27,
+   "types": 4,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 28,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "Maxwell.Dyadic.denominator_bitLength",
+     "statement": "\u2200 (precision : \u2115), Maxwell.unsignedBitLength (2 ^ precision) = precision + 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.Dyadic.denominator_ne_zero",
+     "statement": "\u2200 (precision : \u2115), 2 ^ precision \u2260 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "2 ^ precision = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.Dyadic.value_add",
+     "statement": "\u2200 {precision : \u2115} (a b : Maxwell.Dyadic precision), { numerator := a.numerator + b.numerator }.value = a.value + b.value",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.FiniteDecoderPlan.decode_error",
+     "statement": "\u2200 {physicalDim decodedDim : \u2115} (plan : Maxwell.FiniteDecoderPlan physicalDim decodedDim) (samples : plan.Samples)\n  (y : Fin physicalDim \u2192 \u211d),\n  plan.Accurate samples y \u2192\n    \u2200 (i : Fin decodedDim),\n      |\u2191(plan.decode samples i) - \u2191plan.scale * y (plan.coordinate i)| \u2264 |\u2191plan.scale| / 2 ^ plan.precision",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "plan.Accurate samples y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.ScalarMaterial.bounds",
+     "statement": "\u2200 {nx ny nz : \u2115} (self : Maxwell.ScalarMaterial nx ny nz) (c : Maxwell.Cell nx ny nz),\n  1 \u2264 self.value c \u2227 self.value c \u2264 25",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.SparseRationalMatrix.coefficient_ne_zero",
+     "statement": "\u2200 {rows cols : \u2115} (self : Maxwell.SparseRationalMatrix rows cols) (p : \u21a5self.support), self.coefficient p \u2260 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.coefficient p = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.SparseRationalMatrix.coordinates_nodup",
+     "statement": "\u2200 {rows cols : \u2115} (M : Maxwell.SparseRationalMatrix rows cols), M.support.toList.Nodup",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.SparseRationalMatrix.toMatrix_at_stored",
+     "statement": "\u2200 {rows cols : \u2115} (M : Maxwell.SparseRationalMatrix rows cols) (i : Fin rows) (j : Fin cols) (h : (i, j) \u2208 M.support),\n  M.toMatrix i j = M.coefficient \u27e8(i, j), h\u27e9",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "(i, j) \u2208 M.support",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.SparseRationalMatrix.toMatrix_ne_zero_iff",
+     "statement": "\u2200 {rows cols : \u2115} (M : Maxwell.SparseRationalMatrix rows cols) (i : Fin rows) (j : Fin cols),\n  M.toMatrix i j \u2260 0 \u2194 (i, j) \u2208 M.support",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.composedExponent_at_boundary",
+     "statement": "\u2200 (\u03b3 : \u211d), 3 / 2 \u2264 \u03b3 \u2192 Maxwell.composedExponent (2 * \u03b3 / 3) = \u03b3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b3",
+       "type": "3 / 2 \u2264 \u03b3",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.composedExponent_lt_iff",
+     "statement": "\u2200 (\u03b8 \u03b3 : \u211d), Maxwell.composedExponent \u03b8 < \u03b3 \u2194 3 / 2 < \u03b3 \u2227 \u03b8 < 2 * \u03b3 / 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.composedExponent_not_lt_of_le_floor",
+     "statement": "\u2200 (\u03b8 \u03b3 : \u211d), \u03b3 \u2264 3 / 2 \u2192 \u00acMaxwell.composedExponent \u03b8 < \u03b3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b3",
+       "type": "\u03b3 \u2264 3 / 2",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Maxwell.composedExponent \u03b8 < \u03b3",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.edgeAverage_bounds",
+     "statement": "\u2200 {nx ny nz : \u2115} (material : Maxwell.ScalarMaterial nx ny nz) (e : Maxwell.RetainedEdge nx ny nz),\n  1 \u2264 Maxwell.edgeAverage material.value e \u2227 Maxwell.edgeAverage material.value e \u2264 25",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.edgeAverage_constant",
+     "statement": "\u2200 {nx ny nz : \u2115} (a : \u211a) (e : Maxwell.RetainedEdge nx ny nz), Maxwell.edgeAverage (fun x => a) e = a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.edgeAverage_uniform_shift",
+     "statement": "\u2200 {nx ny nz : \u2115} (material : Maxwell.Cell nx ny nz \u2192 \u211a) (a : \u211a) (e : Maxwell.RetainedEdge nx ny nz),\n  Maxwell.edgeAverage (fun c => material c + a) e = Maxwell.edgeAverage material e + a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.full_block_factorization",
+     "statement": "\u2200 {m : Type u_1} {n : Type u_2} {R : Type u_3} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : CommRing R]\n  [inst_3 : DecidableEq m] [inst_4 : DecidableEq n] (A : Matrix m m R) (B : Matrix m n R) (C : Matrix n m R)\n  (D : Matrix n n R) [inst_5 : Invertible D],\n  Matrix.fromBlocks A B C D =\n    Matrix.fromBlocks 1 (B * \u215fD) 0 1 * Matrix.fromBlocks (A - B * \u215fD * C) 0 0 D * Matrix.fromBlocks 1 0 (\u215fD * C) 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.incidentCells_injective",
+     "statement": "\u2200 {nx ny nz : \u2115} (e : Maxwell.RetainedEdge nx ny nz), Function.Injective (Maxwell.incidentCells e)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Maxwell.incidentCells e a\u2081 = Maxwell.incidentCells e a\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.interiorLower_ne_upper",
+     "statement": "\u2200 {n : \u2115} (v : Fin (n - 1)), Maxwell.interiorLower v \u2260 Maxwell.interiorUpper v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Maxwell.interiorLower v = Maxwell.interiorUpper v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.interiorUpper_positive",
+     "statement": "\u2200 {n : \u2115} (v : Fin (n - 1)), 0 < \u2191(Maxwell.interiorUpper v)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.mass_diagonal_uniform_shift",
+     "statement": "\u2200 {nx ny nz : \u2115} (material : Maxwell.Cell nx ny nz \u2192 \u211a) (u : \u211a) (e : Maxwell.RetainedEdge nx ny nz),\n  -(1 / 64) * Maxwell.edgeAverage (fun c => material c + 64 * u) e = -(1 / 64) * Maxwell.edgeAverage material e - u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.physical_mediator_schur",
+     "statement": "\u2200 {K : Type u_1} [inst : Field K] (alpha beta : K),\n  alpha \u2260 0 \u2192 beta \u2260 0 \u2192 -(beta * (1 / (-(beta * beta) / alpha)) * beta) = alpha",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "alpha \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "beta \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.retainedEdge_card",
+     "statement": "\u2200 (nx ny nz : \u2115),\n  Fintype.card (Maxwell.RetainedEdge nx ny nz) =\n    nx * (ny - 1) * (nz - 1) + (nx - 1) * ny * (nz - 1) + (nx - 1) * (ny - 1) * nz",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.retainedEdge_card_one_by_two_by_two",
+     "statement": "Fintype.card (Maxwell.RetainedEdge 1 2 2) = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.saddle_normal_residual",
+     "statement": "\u2200 {m : Type u_1} {n : Type u_2} {R : Type u_3} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : CommRing R]\n  (F : Matrix m n R) (y : m \u2192 R) (z q : n \u2192 R),\n  (F.transpose * F).mulVec z - q = F.transpose.mulVec (y + F.mulVec z) - (F.transpose.mulVec y + q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.saddle_projected_error",
+     "statement": "\u2200 {m : Type u_1} {n : Type u_2} {R : Type u_3} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : CommRing R]\n  [inst_3 : DecidableEq n] (F : Matrix m n R) (X : Matrix n n R),\n  X * (F.transpose * F) = 1 \u2192\n    \u2200 (y : m \u2192 R) (z zstar q : n \u2192 R),\n      (F.transpose * F).mulVec zstar = q \u2192\n        F.mulVec (z - zstar) = (F * X * F.transpose).mulVec (y + F.mulVec z) - (F * X).mulVec (F.transpose.mulVec y + q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hX",
+       "type": "X * (F.transpose * F) = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hstar",
+       "type": "(F.transpose * F).mulVec zstar = q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.schur_residual_identity",
+     "statement": "\u2200 {m : Type u_1} {n : Type u_2} {R : Type u_3} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : CommRing R]\n  [inst_3 : DecidableEq n] (A : Matrix m m R) (B : Matrix m n R) (C : Matrix n m R) (D X : Matrix n n R),\n  X * D = 1 \u2192\n    \u2200 (x : m \u2192 R) (y : n \u2192 R) (f : m \u2192 R) (g : n \u2192 R),\n      (A - B * X * C).mulVec x - (f - (B * X).mulVec g) =\n        A.mulVec x + B.mulVec y - f - (B * X).mulVec (C.mulVec x + D.mulVec y - g)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hXD",
+       "type": "X * D = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.signed_mediator_schur",
+     "statement": "\u2200 (w : \u211a), w \u2260 0 \u2192 -(1 / (-1 / w)) = w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "w \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Maxwell.symmetrization_residual",
+     "statement": "\u2200 {m : Type u_1} {n : Type u_2} {R : Type u_3} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : CommRing R]\n  (H : Matrix m n R) (v : m \u2192 R) (z : n \u2192 R) (h : m \u2192 R) (i : m),\n  ((Matrix.fromBlocks 0 H H.transpose 0).mulVec (Sum.elim v z) - Sum.elim h 0) (Sum.inl i) = (H.mulVec z - h) i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": true
+  },
+  "paper_mappings": null,
+  "lean_files": 5273,
+  "lean_lines": 490575,
+  "build_seconds": 6,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T07:45:22Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52074798893"
+ },
  "yewensun/weakly-ample-lean": {
   "repo": "yewensun/weakly-ample-lean",
   "path": "",
