@@ -1,0 +1,947 @@
+{
+ "iwiwi/algorithm-proofs": [
+  {
+   "checked_at": "2026-12-27T20:24:57Z",
+   "commit": "5fa38547e45a965f9a4abf4555362f4561beef97",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 8501,
+   "declarations": {
+    "theorems": 4260,
+    "definitions": 1998,
+    "types": 302,
+    "axioms": 0
+   },
+   "build_seconds": 108,
+   "lean_files": 395,
+   "lean_lines": 42855,
+   "toolchain": "leanprover/lean4:v4.37.1",
+   "mathlib": null,
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "iwiwi/algorithm-proofs",
+    "path": "10-Breaking-the-two-thirds-barrier-for-online-dynamic-planar-distances/lean",
+    "commit": "5fa38547e45a965f9a4abf4555362f4561beef97",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 125,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "06-Optimal-Shellsort-gap-sequences-for-48-to-74-keys/verification",
+     "08-Fully-dynamic-longest-increasing-subsequences-with-near-square-root-update-time/verification",
+     "09-Faster-range-mode-queries-in-linear-space/verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": null,
+    "source": "pinned revision",
+    "requested_commit": "5fa38547e45a965f9a4abf4555362f4561beef97",
+    "theorems": 8501,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 4260,
+     "definitions": 1998,
+     "types": 302,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 4260,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "Planar.SCPU.Heap.online_distances",
+       "statement": "∀ (density degree : Nat),\n  ∃ v b h width,\n    ∀ (n : Nat),\n      2 ≤ n →\n        have F := (n.log2 + 2) ^ h;\n        ∃ P B J A Q,\n          P ≤ n ^ b * F ∧\n            Planar.SCPU.Heap.wordRange P density degree n < 2 ^ (width * (n.log2 + 2)) ∧\n              B ^ 23 ≤ n ^ 24 * F ^ 23 ∧\n                J ^ 23 ≤ n ^ 17 * F ^ 23 ∧\n                  A ^ 23 ≤ n ^ 15 * F ^ 23 ∧\n                    Q ^ 23 ≤ n ^ 15 * F ^ 23 ∧\n                      ∀ (m k : Nat),\n                        m ≤ density * n →\n                          k ≤ n →\n                            ∀ (g : Planar.Target.Map n m k),\n                              Planar.Target.spherical g →\n                                ∀ (w : Planar.Target.Weights m),\n                                  (∀ (e : Fin m), w e ≤ n ^ degree) →\n                                    Nonempty (Planar.SCPU.Heap.Service g w v (n ^ degree) P B J A Q) ∧\n                                      Planar.SCPU.Heap.Guarantee g w v (n ^ degree) P B J A Q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Buffer.process_inv",
+       "statement": "∀ {E : Type} [inst : DecidableEq E] {a : Planar.Buffer E},\n  a.Valid →\n    ∀ (xs : List (E × Nat)),\n      (a.process xs).Valid ∧\n        (a.process xs).now = Planar.Buffer.write a.now xs ∧\n          (a.process xs).log.length = a.log.length + xs.length ∧ ∀ (f : E), a.base f ≤ (a.process xs).base f",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "a.Valid",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Buffer.start_valid",
+       "statement": "∀ {E : Type} (w : E → Nat), (Planar.Buffer.start w).Valid",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Buffer.step_mono",
+       "statement": "∀ {E : Type} [inst : DecidableEq E] (a : Planar.Buffer E) (e : E) (v : Nat) (f : E), a.base f ≤ (a.step e v).base f",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Buffer.step_valid",
+       "statement": "∀ {E : Type} [inst : DecidableEq E] {a : Planar.Buffer E}, a.Valid → ∀ (e : E) (v : Nat), (a.step e v).Valid",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "a.Valid",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Columns.one_if_distinct",
+       "statement": "∀ {R : Type} (xs : List R) (p : R → Bool),\n  List.Pairwise (fun x y => ¬(p x = true ∧ p y = true)) xs → Planar.Credit.total (fun x => (p x).toNat) xs ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "unique",
+         "type": "List.Pairwise (fun x y => ¬(p x = true ∧ p y = true)) xs",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Columns.subset_weight",
+       "statement": "∀ {C : Type} [DecidableEq C] (xs ys : List C) (f : C → Nat),\n  List.Pairwise (fun i j => i ≠ j) xs →\n    (∀ (x : C), x ∈ xs → x ∈ ys) → Planar.Credit.total f xs ≤ Planar.Credit.total f ys",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "distinct",
+         "type": "List.Pairwise (fun i j => i ≠ j) xs",
+         "type_truncated": false
+        },
+        {
+         "name": "inc",
+         "type": "∀ (x : C), x ∈ xs → x ∈ ys",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Columns.sum_swap",
+       "statement": "∀ {R C : Type} (a : List R) (b : List C) (f : R → C → Nat),\n  Planar.Credit.total (fun i => Planar.Credit.total (f i) b) a =\n    Planar.Credit.total (fun j => Planar.Credit.total (fun i => f i j) a) b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Interval.facial",
+       "statement": "∀ {α : Type} {p : α → Bool} {xs : List α}, Planar.Credit.Interval p xs → Planar.Credit.Facial p xs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Planar.Credit.Interval p xs",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.bank",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (self : Planar.Credit.Move p a b), b.left + self.debit = self.give",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.classifies",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (self : Planar.Credit.Move p a b),\n  self.ordinary = true → b.clean = false → self.cut = true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "self.ordinary = true",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "b.clean = false",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.fresh",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (self : Planar.Credit.Move p a b), self.mark = true → self.give = self.offer",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "self.mark = true",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.funded",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (m : Planar.Credit.Move p a b), m.give ≤ p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.keep",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (self : Planar.Credit.Move p a b),\n  self.mark = false → self.offer = a.live ∧ self.give = a.left",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "self.mark = false",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.limit",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (self : Planar.Credit.Move p a b), self.offer ≤ p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.local_charge",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (m : Planar.Credit.Move p a b),\n  b.potential + m.evict + 2 * m.light ≤ a.potential + m.debit + 2 * m.extra",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.noHit",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (self : Planar.Credit.Move p a b),\n  a.clean = true → self.mark = true → self.gap = true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a.clean = true",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "self.mark = true",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.ordinary_le",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (m : Planar.Credit.Move p a b), m.light ≤ m.debit",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.paid",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (m : Planar.Credit.Move p a b), b.paid + m.evict ≤ a.paid + m.debit",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.persists",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (self : Planar.Credit.Move p a b), a.clean = true → b.clean = true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a.clean = true",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.reserve",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (m : Planar.Credit.Move p a b), b.reserve + m.light ≤ a.reserve + m.extra",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Move.stock",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (self : Planar.Credit.Move p a b), b.live + self.evict = self.offer",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Record.start_empty",
+       "statement": "∀ (self : Planar.Credit.Record), self.start.live = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Round.budget",
+       "statement": "∀ {limit : Nat} (self : Planar.Credit.Round limit), self.privileged ≤ limit",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.Round.crowded",
+       "statement": "∀ {limit : Nat} (self : Planar.Credit.Round limit), 2 * limit < self.privileged + self.ordinary",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.State.fits",
+       "statement": "∀ {p : Nat} (self : Planar.Credit.State p), self.left ≤ self.live",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.State.size",
+       "statement": "∀ {p : Nat} (self : Planar.Credit.State p), self.live ≤ p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.block_cuts",
+       "statement": "∀ {α β : Type} (p : β → α → Bool) (gs : List (List α)) (es : List β),\n  (∀ (e : β), e ∈ es → Planar.Credit.Interval (p e) gs.flatten) →\n    Planar.Credit.total (Planar.Credit.splitCost p es) gs ≤ 2 * es.length",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (e : β), e ∈ es → Planar.Credit.Interval (p e) gs.flatten",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.combined_charge",
+       "statement": "∀ (rs : List Planar.Credit.Record),\n  Planar.Credit.total (fun r => r.receipt.removed) rs + 2 * Planar.Credit.total (fun r => r.receipt.ordinary) rs ≤\n    2 * Planar.Credit.total Planar.Credit.Record.mass rs + Planar.Credit.total (fun r => r.receipt.spent) rs +\n      2 * Planar.Credit.total (fun r => r.receipt.extra) rs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.evictions",
+       "statement": "∀ {limit : Nat} (rs : List Planar.Credit.Record) (ds : List (Planar.Credit.Round limit)),\n  Planar.Credit.total (fun r => r.receipt.spent) rs = Planar.Credit.total Planar.Credit.Round.all ds →\n    Planar.Credit.total (fun r => r.receipt.ordinary) rs = Planar.Credit.total Planar.Credit.Round.light ds →\n      Planar.Credit.total (fun r => r.receipt.removed) rs ≤\n        2 * Planar.Credit.total Planar.Credit.Record.mass rs + 2 * Planar.Credit.total (fun r => r.receipt.extra) rs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "allCount",
+         "type": "Planar.Credit.total (fun r => r.receipt.spent) rs = Planar.Credit.total Planar.Credit.Round.all ds",
+         "type_truncated": false
+        },
+        {
+         "name": "ordCount",
+         "type": "Planar.Credit.total (fun r => r.receipt.ordinary) rs = Planar.Credit.total Planar.Credit.Round.light ds",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.grouped_charge",
+       "statement": "∀ {α : Type} (p : α → Bool) (gs : List (List α)) (b : Bool),\n  Planar.Credit.total (Planar.Credit.mixed p) gs ≤ Planar.Credit.toggles p b gs.flatten",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.history_charge",
+       "statement": "∀ {p : Nat} {a b : Planar.Credit.State p} (t : Planar.Credit.History p a b),\n  b.potential + t.bill.removed + 2 * t.bill.ordinary ≤ a.potential + t.bill.spent + 2 * t.bill.extra",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.mixed_charge",
+       "statement": "∀ {α : Type} (p : α → Bool) (xs : List α) (b : Bool), Planar.Credit.mixed p xs ≤ Planar.Credit.toggles p b xs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.receipt_charge",
+       "statement": "∀ (r : Planar.Credit.Record),\n  r.receipt.removed + 2 * r.receipt.ordinary ≤ 2 * r.mass + r.receipt.spent + 2 * r.receipt.extra",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.split_witness",
+       "statement": "∀ {α β : Type} (p : β → α → Bool) (es : List β) (g : List α) {e : β} {u v : α},\n  e ∈ es → u ∈ g → v ∈ g → p e u = true → p e v = false → 1 ≤ Planar.Credit.splitCost p es g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "he",
+         "type": "e ∈ es",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "u ∈ g",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "v ∈ g",
+         "type_truncated": false
+        },
+        {
+         "name": "used",
+         "type": "p e u = true",
+         "type_truncated": false
+        },
+        {
+         "name": "missed",
+         "type": "p e v = false",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.toggles_append",
+       "statement": "∀ {α : Type} (p : α → Bool) (prev : Bool) (xs ys : List α),\n  Planar.Credit.toggles p prev (xs ++ ys) =\n    Planar.Credit.toggles p prev xs + Planar.Credit.toggles p (Planar.Credit.finalBit p prev xs) ys",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.toggles_const",
+       "statement": "∀ {α : Type} (p : α → Bool) (xs : List α) (b : Bool), (∀ (x : α), x ∈ xs → p x = b) → Planar.Credit.toggles p b xs = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (x : α), x ∈ xs → p x = b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.toggles_uniform",
+       "statement": "∀ {α : Type} (p : α → Bool) (xs : List α) (prev b : Bool),\n  (∀ (x : α), x ∈ xs → p x = b) → Planar.Credit.toggles p prev xs ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (x : α), x ∈ xs → p x = b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.toggles_zero",
+       "statement": "∀ {α : Type} (p : α → Bool) (xs : List α) (b : Bool), Planar.Credit.toggles p b xs = 0 → ∀ (x : α), x ∈ xs → p x = b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Planar.Credit.toggles p b xs = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ xs",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.total_add",
+       "statement": "∀ {α : Type} (xs : List α) (f g : α → Nat),\n  Planar.Credit.total (fun x => f x + g x) xs = Planar.Credit.total f xs + Planar.Credit.total g xs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.total_const",
+       "statement": "∀ {α : Type} (xs : List α) (c : Nat), Planar.Credit.total (fun x => c) xs = c * xs.length",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.total_le",
+       "statement": "∀ {α : Type} (xs : List α) (f g : α → Nat),\n  (∀ (x : α), x ∈ xs → f x ≤ g x) → Planar.Credit.total f xs ≤ Planar.Credit.total g xs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (x : α), x ∈ xs → f x ≤ g x",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.total_scale",
+       "statement": "∀ {α : Type} (xs : List α) (c : Nat) (f : α → Nat),\n  Planar.Credit.total (fun x => c * f x) xs = c * Planar.Credit.total f xs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Credit.water_level",
+       "statement": "∀ {limit : Nat} (ds : List (Planar.Credit.Round limit)),\n  Planar.Credit.total Planar.Credit.Round.all ds ≤ 2 * Planar.Credit.total Planar.Credit.Round.light ds",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Cuttings.length_of_subset",
+       "statement": "∀ {R : Type} [DecidableEq R] {xs ys : List R}, xs.Nodup → xs ⊆ ys → xs.length ≤ ys.length",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "u",
+         "type": "xs.Nodup",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "xs ⊆ ys",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.Offer.realize",
+       "statement": "∀ {V E : Type} {G : Planar.Graph V E} {a : Planar.Buffer E} {s t : V} {c : Nat},\n  a.Valid → Planar.Offer G a s t c → ∃ b, b ≤ c ∧ Planar.Walk G a.now s t b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "a.Valid",
+         "type_truncated": false
+        },
+        {
+         "name": "o",
+         "type": "Planar.Offer G a s t c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.QArtificial.answer",
+       "statement": "∀ {W n m k : Nat} (g : Planar.Target.Map n m k) (ok : Planar.Target.spherical g) {w : Fin m → Nat} {fee : Nat},\n  (∀ (e : Fin m), w e ≤ W) →\n    n * W < fee →\n      ∀ {s t : Fin n} {a : Nat},\n        Planar.Exact (Planar.QArtificial.completed g ok) (Planar.QArtificial.amount k fee w)\n            (Planar.QArtificial.oldNode g s) (Planar.QArtificial.oldNode g t) (some a) →\n          Planar.Exact (Planar.Target.graph g) w s t (Planar.QArtificial.decode fee a)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ok",
+         "type": "Planar.Target.spherical g",
+         "type_truncated": false
+        },
+        {
+         "name": "small",
+         "type": "∀ (e : Fin m), w e ≤ W",
+         "type_truncated": false
+        },
+        {
+         "name": "big",
+         "type": "n * W < fee",
+         "type_truncated": false
+        },
+        {
+         "name": "opt",
+         "type": "Planar.Exact (Planar.QArtificial.completed g ok) (Planar.QArtificial.amount k fee w) (Planar.QArtificial.oldNode g s)\n  (Planar.QArtificial.oldNode g t) (some a)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.QArtificial.arc_amount",
+       "statement": "∀ {m : Nat} (k fee : Nat) (w : Fin m → Nat) (p : Planar.QSplit.Part (Fin m)),\n  Planar.QArtificial.amount k fee w (Planar.QAugment.arc k p) = Planar.QSplit.price w p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.QArtificial.assignment",
+       "statement": "∀ {m : Nat} (k fee : Nat) (w : Fin m → Nat) (i : Fin m) (c : Nat),\n  Planar.QArtificial.amount k fee (Planar.set w i c) =\n    Planar.set (Planar.QArtificial.amount k fee w) (Planar.QAugment.arc k (Planar.QSplit.Part.mid i)) c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Planar.QArtificial.bound_iterate",
+       "statement": "∀ {V : Type} {W : Nat} [inst : DecidableEq V] {es : List (Planar.QSearch.Link V)},\n  (∀ (e : Planar.QSearch.Link V), e ∈ es → e.cost ≤ W) →\n    ∀ (s : V) (j : Nat) {t : V} {a : Nat},\n      Planar.QSearch.iterate es (fun x => true) (Planar.QSearch.seed s) j t = some a → a ≤ j * W",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "cost",
+         "type": "∀ (e : Planar.QSearch.Link V), e ∈ es → e.cost ≤ W",
+         "type_truncated": false
+        },
+        {
+         "name": "hit",
+         "type": "Planar.QSearch.iterate es (fun x => true) (Planar.QSearch.seed s) j t = some a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 395,
+    "lean_lines": 42855,
+    "build_seconds": 108,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T20:24:57Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52165541130"
+   }
+  }
+ ]
+}
