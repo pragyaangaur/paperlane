@@ -20,6 +20,12 @@ LEAN_FILES = {"lean-toolchain", "lakefile.lean", "lakefile.toml"}
 # Reviewed corrections across versions. A README citation alone can be related work.
 # https://github.com/pragyaangaur/paperlane/issues/1
 UNRELATED_REPOS = {
+    # Earlier Hexagon metadata included the registry checker or the problem
+    # library alongside the authors' actual proof repositories.
+    ("hexagon", "2612.05828"): {"palomarregistry/palomarsubmission"},
+    ("hexagon", "2612.05448"): {"palomarregistry/palomarsubmission"},
+    ("hexagon", "2612.05375"): {"google-deepmind/formal-conjectures"},
+    ("hexagon", "2612.05374"): {"google-deepmind/formal-conjectures"},
     ("arxiv", "2412.00937"): {"alejandrozarco/kissing-number-5"},
     ("arxiv", "2404.18794"): {"alejandrozarco/kissing-number-5"},
 }

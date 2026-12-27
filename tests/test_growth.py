@@ -219,3 +219,10 @@ class EvidenceTests(unittest.TestCase):
         row = dict(repo=repo, path="", status="builds", commit=commit, recursive_submodules=True)
         self.assertTrue(leancheck.clean(row)["recursive_submodules"])
         self.assertNotIn("recursive_submodules", leancheck.clean(dict(row, commit="a"*40)))
+
+    def test_prior_registry_tool_links_do_not_generate_build_jobs(self):
+        paper = dict(id="2612.05828", source="hexagon", signals={"github":[
+            dict(repo="PalomarRegistry/PalomarSubmission", lean=True),
+            dict(repo="ad-he-nx/ordinal-sums-lean", lean=True)]})
+        days = leancheck.canonicalize([dict(source="hexagon", papers=[paper])], {})
+        self.assertEqual(leancheck.plan(days, {}), [dict(repo="ad-he-nx/ordinal-sums-lean", path="")])
