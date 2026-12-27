@@ -301493,6 +301493,1156 @@
   "checked_at": "2026-12-22T16:27:00Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/51082422464"
  },
+ "changlongwu1993/stable-sample-compression": {
+  "repo": "changlongwu1993/stable-sample-compression",
+  "path": "",
+  "commit": "6486f4cd3f33937284eb0119332f54579c2febd3",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 110,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "Verification.txt"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": null,
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 538,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 180,
+   "definitions": 131,
+   "types": 4,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 180,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "Alignment.between",
+     "statement": "\u2200 {M N d : \u2115},\n  1 \u2264 d \u2192\n    Stable.middle d \u2264 M \u2192\n      M < Stable.middle (d + 1) \u2192\n        d \u2264 N \u2192 Paper.VC M N d \u2227 Paper.Pure M N (80 * (d + 1)) \u2227 \u2200 (k : \u2115), Paper.Pure M N k \u2192 d \u2264 k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "1 \u2264 d",
+       "type_truncated": false
+      },
+      {
+       "name": "lo",
+       "type": "Stable.middle d \u2264 M",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "M < Stable.middle (d + 1)",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "d \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.cross",
+     "statement": "\u2200 {Y : Type} {g : Stable.Rule Y} {S T K J : Stable.Sample Y},\n  K \u2286 S \u2192 J \u2286 T \u2192 Stable.Supports g S K \u2192 Stable.Supports g T J \u2192 K \u2286 T \u2192 J \u2286 S \u2192 g S = g (K \u222a J) \u2227 g (K \u222a J) = g T",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "K \u2286 S",
+       "type_truncated": false
+      },
+      {
+       "name": "hJ",
+       "type": "J \u2286 T",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "Stable.Supports g S K",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "Stable.Supports g T J",
+       "type_truncated": false
+      },
+      {
+       "name": "kst",
+       "type": "K \u2286 T",
+       "type_truncated": false
+      },
+      {
+       "name": "jts",
+       "type": "J \u2286 S",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.data_card",
+     "statement": "\u2200 {M k : \u2115} {L : \u2124} {i : Fin M} {R : Finset (Stable.Row M)},\n  R \u2286 Stable.rows k L i \u2192 Finset.card (Stable.data L R) = R.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "R \u2286 Stable.rows k L i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.encoded_overlap",
+     "statement": "\u2200 {M k : \u2115},\n  2 * k * k + k < M \u2192\n    \u2200 (L : \u2124) {g : Stable.Rule (Stable.Loc M)},\n      (\u2200 (i : Fin M), Stable.Works k g (Stable.data L (Stable.rows k L i))) \u2192\n        \u2203 i,\n          \u2203 K \u2286 Stable.data L (Stable.rows k L i),\n            Finset.card K \u2264 k \u2227\n              (\u2200 (U : Stable.Sample (Stable.Loc M)), K \u2286 U \u2192 U \u2286 Stable.data L (Stable.rows k L i) \u2192 g U = g K) \u2227\n                \u2200 (u : Stable.Loc M), Stable.Admissible L k u \u2192 \u2200 (b : Bool), g K (Stable.loc L (u, b)) \u2194 b = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hM",
+       "type": "2 * k * k + k < M",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "\u2200 (i : Fin M), Stable.Works k g (Stable.data L (Stable.rows k L i))",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.few_immovable",
+     "statement": "\u2200 {M k : \u2115} {Y : Type} (R : Finset Y),\n  R.card \u2264 k \u2192 \u2200 (J : Y \u2192 Finset (Fin M)), {j | \u00acStable.Move R J (Stable.width M k) j}.card \u2264 k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "R.card \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.membership",
+     "statement": "\u2200 {M k : \u2115} {L : \u2124} {a : Stable.Loc M \u00d7 Bool},\n  (\u2203 i, a \u2208 Stable.data L (Stable.rows k L i)) \u2192\n    \u2200 (j : Fin M), a \u2208 Stable.data L (Stable.rows k L j) \u2194 0 < Alignment.recover L a j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2203 i, a \u2208 Stable.data L (Stable.rows k L i)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.middle_next",
+     "statement": "\u2200 (d : \u2115), Stable.middle (d + 1) \u2264 2 ^ d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.middle_size",
+     "statement": "\u2200 {d : \u2115}, 1 \u2264 d \u2192 4 ^ d \u2264 16 * d * Stable.middle d ^ 2 \u2227 d * Stable.middle d ^ 2 \u2264 4 ^ d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "1 \u2264 d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.middle_step",
+     "statement": "\u2200 (d : \u2115), Stable.middle (d + 1) \u2264 2 * Stable.middle d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.proper_iff",
+     "statement": "\u2200 {M N k : \u2115} (A : Type) [inst : Nonempty A], Alignment.ProperScheme M N k A \u2194 Paper.ProperStable M N k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Alignment._hyg.279",
+       "type": "Nonempty A",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.raw_pair_conflict",
+     "statement": "\u2200 {M : \u2115} (u : Stable.Loc M), \u00acStable.Sep {(u, false), (u, true)}",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@.Init.Prelude._hyg.161",
+       "type": "Stable.Sep {(u, false), (u, true)}",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.recover_lab",
+     "statement": "\u2200 {M k : \u2115} {L : \u2124} (r : Stable.Row M), Stable.Admissible L k r.1 \u2192 Alignment.recover L (Stable.lab L r) = r.1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hu",
+       "type": "Stable.Admissible L k r.1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.rows_alone",
+     "statement": "\u2200 {M k : \u2115}, k < M \u2192 \u2200 (L : \u2124), \u2203 g, \u2200 S \u2286 Stable.data L (Stable.allRows M k L), Stable.Works 0 g S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hM",
+       "type": "k < M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.separate_at",
+     "statement": "\u2200 {M k : \u2115} {L : \u2124} (i : Fin M) {x y : Stable.Loc M},\n  (x, false) \u2208 Stable.data L (Stable.rows k L i) \u2192\n    (y, true) \u2208 Stable.data L (Stable.rows k L i) \u2192 1 \u2264 x i \u2227 x i \u2264 L \u2227 L < 3 * L \u2227 3 * L \u2264 y i \u2227 y i < 4 * L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "(x, false) \u2208 Stable.data L (Stable.rows k L i)",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "(y, true) \u2208 Stable.data L (Stable.rows k L i)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.slide_encoding",
+     "statement": "\u2200 {L c w s : \u2124} (b : Bool),\n  1 \u2264 c \u2192\n    0 \u2264 s \u2192\n      s \u2264 L \u2192\n        (c \u2264 s \u2192 0 < s + w) \u2192 Stable.slide L c w (Stable.entry L b s) = Stable.entry L b (if s < c then s else s + w)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "1 \u2264 c",
+       "type_truncated": false
+      },
+      {
+       "name": "h0",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "s \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "c \u2264 s \u2192 0 < s + w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Alignment.tied_iff",
+     "statement": "\u2200 {M k : \u2115} {L : \u2124} {u : Stable.Loc M},\n  Stable.Admissible L k u \u2192 \u2200 (i : Fin M), Stable.loc L (u, false) i = Stable.loc L (u, true) i \u2194 u i = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hu",
+       "type": "Stable.Admissible L k u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.bits_iff",
+     "statement": "\u2200 {M N b : \u2115}, Paper.OneWithBits M N b \u2194 Stable.OneWithBits M N b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.grid",
+     "statement": "\u2200 {M k : \u2115},\n  2 * k * k + k < M \u2192\n    \u2203 N\u2080, \u2200 N \u2265 N\u2080, (\u2200 (g : Paper.Rule M N), \u00acPaper.StableRule k g) \u2227 \u2200 (A : Type), \u00acPaper.Scheme M N k A",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hM",
+       "type": "2 * k * k + k < M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.gridCutoff_formula",
+     "statement": "\u2200 (M k : \u2115),\n  let H := (M + 1) ^ k + 1;\n  let T := k * M * (3 * H + 1) + 1;\n  let L := M * T + 4 * H + 10;\n  let q := 4 * L + 1;\n  Stable.gridCutoff M k = Stable.Ramsey.number (M * q) (2 * M * q) (2 ^ (q ^ M * 3 ^ q ^ M))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.gridCutoff_le_explicitSide",
+     "statement": "\u2200 (M k : \u2115), Stable.gridCutoff M k \u2264 Paper.explicitSide M k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.grid_at",
+     "statement": "\u2200 {M N k : \u2115},\n  2 * k * k + k < M \u2192\n    Stable.gridCutoff M k \u2264 N \u2192 (\u2200 (g : Paper.Rule M N), \u00acPaper.StableRule k g) \u2227 \u2200 (A : Type), \u00acPaper.Scheme M N k A",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hM",
+       "type": "2 * k * k + k < M",
+       "type_truncated": false
+      },
+      {
+       "name": "hN",
+       "type": "Stable.gridCutoff M k \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.grid_explicit",
+     "statement": "\u2200 {M N k : \u2115},\n  2 * k * k + k < M \u2192\n    Paper.explicitSide M k \u2264 N \u2192 (\u2200 (g : Paper.Rule M N), \u00acPaper.StableRule k g) \u2227 \u2200 (A : Type), \u00acPaper.Scheme M N k A",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hM",
+       "type": "2 * k * k + k < M",
+       "type_truncated": false
+      },
+      {
+       "name": "hN",
+       "type": "Paper.explicitSide M k \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.labeled",
+     "statement": "\u2200 {M b : \u2115}, 0 < M \u2192 M \u2264 2 ^ b \u2192 \u2200 (N : \u2115), Paper.OneWithBits M N b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < M",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "M \u2264 2 ^ b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.messages_iff",
+     "statement": "\u2200 {M N k : \u2115} (A : Type) [inst : Nonempty A], Paper.Scheme M N k A \u2194 \u2203 g, Paper.StableRule k g",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Paper._hyg.1672",
+       "type": "Nonempty A",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.nonclashing_iff",
+     "statement": "\u2200 {M N k : \u2115}, Paper.Nonclashing M N k \u2194 Stable.Nonclashing M N k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.order_reduction",
+     "statement": "\u2200 {M N k : \u2115} (D : Type) [inst : Fintype D] [inst_1 : LinearOrder D],\n  Stable.FiniteOrder.cutoff M (Fintype.card D) \u2264 N \u2192\n    \u2200 {g : Paper.Rule M N}, Paper.StableRule k g \u2192 \u2203 A, Stable.Good k A \u2227 Paper.OrderInvariant A",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hN",
+       "type": "Stable.FiniteOrder.cutoff M (Fintype.card D) \u2264 N",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "Paper.StableRule k g",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.proper",
+     "statement": "\u2200 {M N : \u2115}, 0 < M \u2192 2 \u2264 N \u2192 Paper.ProperStable M N (2 * M - 1) \u2227 \u2200 (k : \u2115), Paper.ProperStable M N k \u2192 M \u2264 2 * k + 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < M",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "2 \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.proper_iff",
+     "statement": "\u2200 {M N k : \u2115}, Paper.ProperStable M N k \u2194 Stable.ProperStable M N k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.pure_iff",
+     "statement": "\u2200 {M N k : \u2115}, Paper.Pure M N k \u2194 Stable.Pure M N k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.realizable_iff",
+     "statement": "\u2200 {M N : \u2115} (S : Paper.Data M N), Paper.Realizable S \u2194 Stable.Sep S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.recursive_iff",
+     "statement": "\u2200 {M N k : \u2115}, Paper.Recursive M N k \u2194 Stable.Recursive M N k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.rule_iff",
+     "statement": "\u2200 {M N k : \u2115} (g : Paper.Rule M N), Paper.StableRule k g \u2194 Stable.Good k g",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.scheme_iff",
+     "statement": "\u2200 {M N k : \u2115} (A : Type), Paper.Scheme M N k A \u2194 Stable.Scheme M N k A",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.separation",
+     "statement": "\u2200 (d : \u2115),\n  1 \u2264 d \u2192\n    let M := d.choose (d / 2);\n    \u2203 N\u2080,\n      \u2200 N \u2265 N\u2080,\n        Paper.VC M N d \u2227\n          (\u2200 (k : \u2115) (g : Paper.Rule M N), Paper.StableRule k g \u2192 Paper.Bounds M d k) \u2227\n            (\u2200 (k : \u2115) (A : Type), Paper.Scheme M N k A \u2192 Paper.Bounds M d k) \u2227\n              Paper.Pure M N (80 * (d + 1)) \u2227\n                (\u2200 (k : \u2115), Paper.Pure M N k \u2192 d \u2264 k) \u2227\n                  (\u2200 (b : \u2115), M \u2264 2 ^ b \u2192 Paper.OneWithBits M N b) \u2227\n                    Paper.Recursive M N 1 \u2227\n                      Paper.Nonclashing M N 1 \u2227\n                        \u00acPaper.Recursive M N 0 \u2227\n                          \u00acPaper.Nonclashing M N 0 \u2227\n                            Paper.ProperStable M N (2 * M - 1) \u2227 \u2200 (k : \u2115), Paper.ProperStable M N k \u2192 M \u2264 2 * k + 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "1 \u2264 d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.separation_at",
+     "statement": "\u2200 {N : \u2115} (d : \u2115),\n  1 \u2264 d \u2192\n    Stable.commonCutoff d \u2264 N \u2192\n      let M := d.choose (d / 2);\n      Paper.VC M N d \u2227\n        (\u2200 (k : \u2115) (g : Paper.Rule M N), Paper.StableRule k g \u2192 Paper.Bounds M d k) \u2227\n          (\u2200 (k : \u2115) (A : Type), Paper.Scheme M N k A \u2192 Paper.Bounds M d k) \u2227\n            Paper.Pure M N (80 * (d + 1)) \u2227\n              (\u2200 (k : \u2115), Paper.Pure M N k \u2192 d \u2264 k) \u2227\n                (\u2200 (b : \u2115), M \u2264 2 ^ b \u2192 Paper.OneWithBits M N b) \u2227\n                  Paper.Recursive M N 1 \u2227\n                    Paper.Nonclashing M N 1 \u2227\n                      \u00acPaper.Recursive M N 0 \u2227\n                        \u00acPaper.Nonclashing M N 0 \u2227\n                          Paper.ProperStable M N (2 * M - 1) \u2227 \u2200 (k : \u2115), Paper.ProperStable M N k \u2192 M \u2264 2 * k + 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "1 \u2264 d",
+       "type_truncated": false
+      },
+      {
+       "name": "hN",
+       "type": "Stable.commonCutoff d \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.shattering",
+     "statement": "\u2200 {M N s : \u2115}, s \u2264 N \u2192 (Paper.Shatters M N s \u2194 s.choose (s / 2) \u2264 M)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "s \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.supports_iff",
+     "statement": "\u2200 {M N k : \u2115}, (\u2203 g, Paper.StableRule k g) \u2194 Paper.Scheme M N k Unit",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.teaching",
+     "statement": "\u2200 {M N : \u2115},\n  0 < M \u2192 0 < N \u2192 Paper.Recursive M N 1 \u2227 Paper.Nonclashing M N 1 \u2227 \u00acPaper.Recursive M N 0 \u2227 \u00acPaper.Nonclashing M N 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < M",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "0 < N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.unlabeled",
+     "statement": "\u2200 {M N d : \u2115}, Paper.VC M N d \u2192 0 < M \u2192 M \u2264 2 ^ d \u2192 Paper.Pure M N (80 * (d + 1)) \u2227 \u2200 (k : \u2115), Paper.Pure M N k \u2192 d \u2264 k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "Paper.VC M N d",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "0 < M",
+       "type_truncated": false
+      },
+      {
+       "name": "hM",
+       "type": "M \u2264 2 ^ d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Paper.vc_iff",
+     "statement": "\u2200 {M N d : \u2115}, Paper.VC M N d \u2194 Stable.VCExact M N d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Stable.Admissible.bound",
+     "statement": "\u2200 {M k : \u2115} {L : \u2124} {u : Stable.Loc M}, Stable.Admissible L k u \u2192 \u2200 (i : Fin M), u i \u2264 L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Stable.Admissible L k u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Stable.Admissible.few",
+     "statement": "\u2200 {M : \u2115} {L : \u2124} {k : \u2115} {u : Stable.Loc M}, Stable.Admissible L k u \u2192 (Stable.inactive u).card \u2264 k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Stable.Admissible L k u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Stable.Admissible.nn",
+     "statement": "\u2200 {M : \u2115} {L : \u2124} {k : \u2115} {u : Stable.Loc M}, Stable.Admissible L k u \u2192 \u2200 (i : Fin M), 0 \u2264 u i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Stable.Admissible L k u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Stable.Admissible.total",
+     "statement": "\u2200 {M : \u2115} {L : \u2124} {k : \u2115} {u : Stable.Loc M}, Stable.Admissible L k u \u2192 \u2211 i, u i \u2264 L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Stable.Admissible L k u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Stable.Band.big",
+     "statement": "\u2200 {M : \u2115} {L H t : \u2124} {R : Finset (Stable.Row M)}, Stable.Band L H t R \u2192 t + 2 * H < L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Stable.Band L H t R",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Stable.Band.gap",
+     "statement": "\u2200 {M : \u2115} {L H t : \u2124} {R : Finset (Stable.Row M)},\n  Stable.Band L H t R \u2192 \u2200 r \u2208 R, \u2200 (j : Fin M), r.1 j < t \u2228 t + 3 * H < r.1 j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Stable.Band L H t R",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@.StableCompression.Shift._hyg.253",
+       "type": "r \u2208 R",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Stable.Band.hp",
+     "statement": "\u2200 {M : \u2115} {L H t : \u2124} {R : Finset (Stable.Row M)}, Stable.Band L H t R \u2192 0 < H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Stable.Band L H t R",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Stable.Band.loc_slide",
+     "statement": "\u2200 {M : \u2115} {L H t : \u2124} {R : Finset (Stable.Row M)} {v : Stable.Loc M},\n  Stable.Band L H t R \u2192\n    Stable.Motion H t R v \u2192\n      \u2200 (j : Fin M) (r : Stable.Row M),\n        (\u2200 (l : Fin M), r.1 l \u2264 L) \u2192\n          (\u2200 (l : Fin M), r.1 l < t \u2228 t + 2 * H < r.1 l) \u2192\n            (\u2200 (l : Fin M), Stable.Safe L H (Stable.cut t j l) (v l) (Stable.loc L r l)) \u2227\n              Stable.transform L t j v (Stable.loc L r) = Stable.loc L (Stable.shift t v r)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "Stable.Band L H t R",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "Stable.Motion H t R v",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "\u2200 (l : Fin M), r.1 l \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "gap",
+       "type": "\u2200 (l : Fin M), r.1 l < t \u2228 t + 2 * H < r.1 l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Stable.Band.shift_mem",
+     "statement": "\u2200 {M k : \u2115} {L H t : \u2124} {R : Finset (Stable.Row M)} {i : Fin M} {v : Stable.Loc M},\n  Stable.Band L H t R \u2192\n    Stable.Motion H t R v \u2192 R \u2286 Stable.rows k L i \u2192 \u2200 {r : Stable.Row M}, r \u2208 R \u2192 Stable.shift t v r \u2208 Stable.rows k L i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "Stable.Band L H t R",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "Stable.Motion H t R v",
+       "type_truncated": false
+      },
+      {
+       "name": "hR",
+       "type": "R \u2286 Stable.rows k L i",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "r \u2208 R",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Stable.Band.tp",
+     "statement": "\u2200 {M : \u2115} {L H t : \u2124} {R : Finset (Stable.Row M)}, Stable.Band L H t R \u2192 1 \u2264 t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Stable.Band L H t R",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 24,
+  "lean_lines": 3323,
+  "build_seconds": 94,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T20:20:28Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52165489357"
+ },
  "chenle02/stratonovich-ham-second-moment-lean": {
   "repo": "chenle02/stratonovich-ham-second-moment-lean",
   "path": "",
