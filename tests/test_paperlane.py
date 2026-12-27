@@ -465,6 +465,37 @@ class LeanCheckTest(unittest.TestCase):
         self.assertEqual(render.result_status(result), "Custom setup required")
         self.assertEqual(badge.value(result), "setup required")
 
+    def test_lake_driver_requires_every_fresh_object_and_kernel_replay(self):
+        repo = "joshnunley/gaussian-k-means-products"
+        commit = "49c91ecd2675e832ec9c6e08b9bd8cf98bbb815c"
+        recipe = leancheck.custom_build_recipe(repo, commit, "lean")
+        self.assertIsNone(leancheck.custom_build_recipe(repo, "a"*40, "lean"))
+        self.assertIsNone(leancheck.custom_build_recipe(repo, commit, ""))
+        self.assertEqual(len(recipe["modules"]), 15)
+        for mode in ("complete", "missing", "bad replay"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                log = root / "build.log"
+                log.touch()
+                result = dict(repo=repo, commit=commit, path="lean", paper_mappings=[])
+                calls = []
+
+                def run(command, **kwargs):
+                    calls.append(command)
+                    if command[:3] == ["lake", "env", "lean"]:
+                        if mode != "missing" or command[-1] != "FiveCells.lean":
+                            Path(command[-2]).write_bytes(b"object")
+                    return int(mode == "bad replay" and "leanchecker" in command and command[-1] == "FiveCells")
+
+                with patch.object(leancheck, "sh", side_effect=run), \
+                        patch.object(leancheck.subprocess, "run", return_value=Mock(returncode=0, stdout="/dep")), \
+                        patch.object(leancheck, "check_axioms", return_value=(1, [], "")):
+                    status = leancheck.custom_verification(root, result, recipe, log, 1, lambda status, *args: status)
+                self.assertEqual(calls[0], ["python3", "../verify.py"])
+                self.assertEqual(status, "builds" if mode == "complete" else "error")
+                if mode == "complete":
+                    self.assertEqual(result["custom_build"]["verified_modules"], recipe["modules"])
+
     def test_custom_partial_recipe_replays_outputs_and_cannot_get_full_badge(self):
         repo, commit = "weishuyue/Goldbach-H1-Lean", "fdeb6ca657cee04b7afbb1312c1e853122c91630"
         recipe = leancheck.custom_build_recipe(repo, commit, "lean")
