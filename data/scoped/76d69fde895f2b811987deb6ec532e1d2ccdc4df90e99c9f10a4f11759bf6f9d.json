@@ -1,0 +1,1236 @@
+{
+ "iwiwi/algorithm-proofs": {
+  "repo": "iwiwi/algorithm-proofs",
+  "path": "11-Deterministic-fully-dynamic-planar-reachability/lean",
+  "commit": "5fa38547e45a965f9a4abf4555362f4561beef97",
+  "toolchain": "leanprover/lean4:v4.35.0-rc2",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 408,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "06-Optimal-Shellsort-gap-sequences-for-48-to-74-keys/verification",
+   "08-Fully-dynamic-longest-increasing-subsequences-with-near-square-root-update-time/verification",
+   "09-Faster-range-mode-queries-in-linear-space/verification"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": null,
+  "source": "pinned revision",
+  "requested_commit": "5fa38547e45a965f9a4abf4555362f4561beef97",
+  "theorems": 11718,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 7003,
+   "definitions": 3025,
+   "types": 388,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 7003,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "ContractAudit.checked",
+     "statement": "ContractAudit.Statement",
+     "expanded_statement": "\u2203 start next C d,\n  0 < C \u2227\n    \u2200 (n : Nat),\n      have log := (n + 2).log2 + 1;\n      have w := C * log;\n      have K := C * log ^ d;\n      \u2203 s T,\n        5 + n \u2264 s \u2227\n          s \u2264 2 ^ w \u2227\n            s \u2264 K * (n + 2) \u2227\n              T ^ 8 \u2264 K ^ 8 * (n + 2) ^ 5 \u2227\n                \u2200 (E : ContractAudit.Edges n),\n                  List.Nodup E \u2192\n                    ContractAudit.planar E \u2192\n                      5 + 2 * List.length E \u2264 s \u2227\n                        ContractAudit.fits w s (ContractAudit.initWords E) \u2227\n                          match ContractAudit.run start w s (K * (n + 2)) 0 (ContractAudit.initWords E) with\n                          | none => False\n                          | some (t, m) =>\n                            t + 5 + 2 * List.length E \u2264 K * (n + 2) \u2227\n                              ContractAudit.fits w s m \u2227\n                                \u2200 (qs : List (ContractAudit.Request n)),\n                                  ContractAudit.legal E qs \u2192 ContractAudit.succeeds next w s T E m 0 qs",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ContractAudit.all_requests",
+     "statement": "\u2200 {n : Nat} {E : ContractAudit.Edges n} {m : ContractAudit.Memory} {p : List Reach.Model.Ins} {w s T left : Nat},\n  ContractAudit.Budget p w s T (Reach.Model.inputGraph E) m left \u2192\n    \u2200 {qs : List (ContractAudit.Request n)}, ContractAudit.legal E qs \u2192 ContractAudit.succeeds p w s T E m left qs",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "b",
+       "type": "ContractAudit.Budget p w s T (Reach.Model.inputGraph E) m left",
+       "type_truncated": false
+      },
+      {
+       "name": "l",
+       "type": "ContractAudit.legal E qs",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ContractAudit.applied",
+     "statement": "\u2200 {n : Nat} (E : ContractAudit.Edges n) (q : ContractAudit.Request n),\n  Reach.Model.inputGraph (ContractAudit.applyRequest E q) =\n    Reach.Model.after (Reach.Model.inputGraph E) (ContractAudit.translate q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ContractAudit.asks",
+     "statement": "\u2200 {n : Nat} (q : ContractAudit.Request n),\n  (ContractAudit.translate q).kind = Reach.Model.Kind.ask \u2194 q.how = ContractAudit.Action.ask",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ContractAudit.bit",
+     "statement": "\u2200 {n : Nat} {E : ContractAudit.Edges n} {i : Nat} (q : ContractAudit.Request n),\n  Reach.Model.answer (Reach.Model.inputGraph E) (ContractAudit.translate q) i \u2192\n    q.how = ContractAudit.Action.ask \u2192\n      have yes := ContractAudit.walk (fun x y => (x, y) \u2208 E) q.x q.y;\n      i = 1 \u2227 yes \u2228 i = 0 \u2227 \u00acyes",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a",
+       "type": "Reach.Model.answer (Reach.Model.inputGraph E) (ContractAudit.translate q) i",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "q.how = ContractAudit.Action.ask",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ContractAudit.contains_iff",
+     "statement": "\u2200 {n k : Nat} {E : ContractAudit.Edges n} {F : Fin k \u2192 Fin k \u2192 Prop},\n  (\u2200 (i j : Fin k), F i j \u2192 i \u2260 j) \u2192 (ContractAudit.contains E k F \u2194 Reach.Model.minor F (Reach.Model.inputGraph E))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "simple",
+       "type": "\u2200 (i j : Fin k), F i j \u2192 i \u2260 j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ContractAudit.first",
+     "statement": "\u2200 {n : Nat} {E : ContractAudit.Edges n} {m : ContractAudit.Memory} {p : List Reach.Model.Ins} {w s T left : Nat}\n  {q : ContractAudit.Request n},\n  ContractAudit.Budget p w s T (Reach.Model.inputGraph E) m left \u2192\n    ContractAudit.planar (ContractAudit.applyRequest E q) \u2192\n      \u2203 t h,\n        Reach.Model.Run p w s 0 (Reach.Model.command m (ContractAudit.translate q)) t h \u2227\n          t + 4 \u2264 ContractAudit.spendable T left q \u2227\n            Reach.Model.InSpace w s h \u2227 Reach.Model.answer (Reach.Model.inputGraph E) (ContractAudit.translate q) (h 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "b",
+       "type": "ContractAudit.Budget p w s T (Reach.Model.inputGraph E) m left",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "ContractAudit.planar (ContractAudit.applyRequest E q)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ContractAudit.planar_iff",
+     "statement": "\u2200 {n : Nat} {E : ContractAudit.Edges n}, ContractAudit.planar E \u2194 Reach.Model.planar (Reach.Model.inputGraph E)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ContractAudit.rest",
+     "statement": "\u2200 {n : Nat} {E : ContractAudit.Edges n} {m h : ContractAudit.Memory} {p : List Reach.Model.Ins} {w s T t left : Nat}\n  {q : ContractAudit.Request n},\n  ContractAudit.Budget p w s T (Reach.Model.inputGraph E) m left \u2192\n    ContractAudit.planar (ContractAudit.applyRequest E q) \u2192\n      Reach.Model.Run p w s 0 (Reach.Model.command m (ContractAudit.translate q)) t h \u2192\n        ContractAudit.Budget p w s T (Reach.Model.inputGraph (ContractAudit.applyRequest E q)) h\n          (ContractAudit.remain T left q t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "b",
+       "type": "ContractAudit.Budget p w s T (Reach.Model.inputGraph E) m left",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "ContractAudit.planar (ContractAudit.applyRequest E q)",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "Reach.Model.Run p w s 0 (Reach.Model.command m (ContractAudit.translate q)) t h",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Reach.Model.admissible (Reach.Model.inputGraph (ContractAudit.applyRequest E q)) l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ContractAudit.run_exact",
+     "statement": "\u2200 {m h : ContractAudit.Memory} {p : List Reach.Model.Ins} {i w s t fuel : Nat},\n  Reach.Model.Run p w s i m t h \u2192 t \u2264 fuel \u2192 ContractAudit.run p w s fuel i m = some (t, h)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a",
+       "type": "Reach.Model.Run p w s i m t h",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "t \u2264 fuel",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ContractAudit.sized",
+     "statement": "\u2200 {m : ContractAudit.Memory} {w s : Nat}, Reach.Model.InSpace w s m \u2192 ContractAudit.fits w s m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a",
+       "type": "Reach.Model.InSpace w s m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ContractAudit.supplied",
+     "statement": "\u2200 {n : Nat} (m : ContractAudit.Memory) (q : ContractAudit.Request n),\n  ContractAudit.supply m q = Reach.Model.command m (ContractAudit.translate q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ContractAudit.walk_iff",
+     "statement": "\u2200 {V : Type} {R : V \u2192 V \u2192 Prop} {v u : V}, ContractAudit.walk R v u \u2194 Reach.Path R v u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Access.after",
+     "statement": "\u2200 {I X Y Z : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y]\n  [inst_2 : Reach.Alg.Store Z] {t : I \u2192 X \u2192 Y} {s : I \u2192 Y \u2192 Z},\n  Reach.Alg.Access \u0393 s \u2192 Reach.Alg.Access \u0393 t \u2192 Reach.Alg.Access \u0393 fun i x => s i (t i x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Access \u0393 s",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "Reach.Alg.Access \u0393 t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Reach.Alg.Link \u0393 \u0394 \u03c0",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Reach.Alg.Quick \u0394 x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Access.atArg",
+     "statement": "\u2200 {I X Y : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {f : I \u2192 X}\n  {t : I \u2192 X \u2192 Y}, Reach.Alg.Access \u0393 t \u2192 Reach.Alg.Quick \u0393 f \u2192 Reach.Alg.Quick \u0393 fun i => t i (f i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Access \u0393 t",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "Reach.Alg.Quick \u0393 f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Access.congr",
+     "statement": "\u2200 {I X Y : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {t u : I \u2192 X \u2192 Y},\n  Reach.Alg.Access \u0393 t \u2192 (\u2200 (i : I), t i = u i) \u2192 Reach.Alg.Access \u0393 u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Access \u0393 t",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "\u2200 (i : I), t i = u i",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Reach.Alg.Link \u0393 \u0394 \u03c0",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Reach.Alg.Quick \u0394 x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Access.get",
+     "statement": "\u2200 {I J X Y : Type} {\u0393 : Reach.Alg.Env I} {\u0394 : Reach.Alg.Env J} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y]\n  {t : I \u2192 X \u2192 Y} {\u03c0 : J \u2192 I}, Reach.Alg.Access \u0393 t \u2192 Reach.Alg.Link \u0393 \u0394 \u03c0 \u2192 Reach.Alg.Access \u0394 fun j => t (\u03c0 j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Access \u0393 t",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "Reach.Alg.Link \u0393 \u0394\u271d \u03c0\u271d",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Reach.Alg.Link \u0394\u271d \u0394 \u03c0",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Reach.Alg.Quick \u0394 x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Copies.fold",
+     "statement": "\u2200 {X Y : Type} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {F : Y \u2192 X \u2192 Y} {B : Nat},\n  Reach.Alg.Copies F \u2192\n    1 < B \u2192\n      \u2200 {v : Y} {p : List X},\n        Reach.Alg.valid B (Reach.Alg.put v) \u2192\n          Reach.Alg.valid B (Reach.Alg.put p) \u2192 Reach.Alg.valid B (Reach.Alg.put (List.foldl F v p))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Copies F",
+       "type_truncated": false
+      },
+      {
+       "name": "l",
+       "type": "1 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "s",
+       "type": "Reach.Alg.valid B (Reach.Alg.put v)",
+       "type_truncated": false
+      },
+      {
+       "name": "u",
+       "type": "Reach.Alg.valid B (Reach.Alg.put p)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Covering.fastL",
+     "statement": "\u2200 {X Y : Type} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {P : X \u2192 Y \u2192 Prop}\n  (self : Reach.Alg.Covering X Y P), Reach.Alg.Sparse self.left",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Reach.Alg.Quick \u0393 x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Covering.fastR",
+     "statement": "\u2200 {X Y : Type} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {P : X \u2192 Y \u2192 Prop}\n  (self : Reach.Alg.Covering X Y P), Reach.Alg.Sparse self.right",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Reach.Alg.Quick \u0393 x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Covering.ok",
+     "statement": "\u2200 {X Y : Type} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {P : X \u2192 Y \u2192 Prop}\n  (self : Reach.Alg.Covering X Y P) (x : X) (y : Y), P x y \u2194 \u2203 i, i \u2208 self.left x \u2227 i \u2208 self.right y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Each.bound",
+     "statement": "\u2200 {I X Y : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {L : I \u2192 List X}\n  {w : I \u2192 X \u2192 Nat} {op : I \u2192 X \u2192 Y},\n  Reach.Alg.Each \u0393 L op w \u2192 Reach.Alg.bounded \u0393.size L \u2192 Reach.Alg.bounded \u0393.size fun i => List.map (op i) (L i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "q",
+       "type": "Reach.Alg.Each \u0393 L op w",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "Reach.Alg.bounded \u0393.size L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Env.small",
+     "statement": "\u2200 {I : Type} (self : Reach.Alg.Env I), Reach.Alg.bounded self.size self.input",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Ext.last",
+     "statement": "\u2200 {I X : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] {f : I \u2192 X} (h : Reach.Alg.bounded \u0393.size f),\n  Reach.Alg.Quick (\u0393.ext h) f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.bounded \u0393.size f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Ext.old",
+     "statement": "\u2200 {I X : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] {f : I \u2192 X} (h : Reach.Alg.bounded \u0393.size f),\n  Reach.Alg.Quick (\u0393.ext h) \u0393.input",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.bounded \u0393.size f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Fast.pair",
+     "statement": "\u2200 {X Y Z : Type} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] [inst_2 : Reach.Alg.Store Z] {u : X \u2192 Y}\n  {v : X \u2192 Z}, Reach.Alg.Fast u \u2192 Reach.Alg.Fast v \u2192 Reach.Alg.Fast fun x => (u x, v x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Fast u",
+       "type_truncated": false
+      },
+      {
+       "name": "k",
+       "type": "Reach.Alg.Fast v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Reach.Alg.Quick \u0393 x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Fast.pre",
+     "statement": "\u2200 {X Y Z : Type} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] [inst_2 : Reach.Alg.Store Z] {u : X \u2192 Y}\n  {v : Y \u2192 List Z}, Reach.Alg.Fast u \u2192 Reach.Alg.Sparse v \u2192 Reach.Alg.Sparse fun x => v (u x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Fast u",
+       "type_truncated": false
+      },
+      {
+       "name": "k",
+       "type": "Reach.Alg.Sparse v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Reach.Alg.Quick \u0393 x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Fast.thenDo",
+     "statement": "\u2200 {X Y Z : Type} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] [inst_2 : Reach.Alg.Store Z] {u : X \u2192 Y}\n  {v : Y \u2192 Z}, Reach.Alg.Fast u \u2192 Reach.Alg.Fast v \u2192 Reach.Alg.Fast fun x => v (u x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Fast u",
+       "type_truncated": false
+      },
+      {
+       "name": "k",
+       "type": "Reach.Alg.Fast v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Reach.Alg.Quick \u0393 x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.append",
+     "statement": "\u2200 {I X : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] {L U : I \u2192 List X},\n  Reach.Alg.Few \u0393 L \u2192 Reach.Alg.Few \u0393 U \u2192 Reach.Alg.Few \u0393 fun i => L i ++ U i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "k",
+       "type": "Reach.Alg.Few \u0393 U",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.collect",
+     "statement": "\u2200 {I X Y : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {a : I \u2192 Nat}\n  {L : I \u2192 List X} {f : I \u2192 X \u2192 List Y},\n  Reach.Alg.Few \u0393 L \u2192\n    (Reach.Alg.Each \u0393 L f fun i x => a i) \u2192\n      (\u2200 (i : I) (x : X), x \u2208 L i \u2192 (f i x).length \u2264 a i) \u2192 Reach.Alg.Makes \u0393 (fun i => List.flatMap (f i) (L i)) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "q",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Reach.Alg.Each \u0393 L f fun i x => a i",
+       "type_truncated": false
+      },
+      {
+       "name": "z",
+       "type": "\u2200 (i : I) (x : X), x \u2208 L i \u2192 (f i x).length \u2264 a i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.cons",
+     "statement": "\u2200 {I X : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] {f : I \u2192 X} {L : I \u2192 List X},\n  Reach.Alg.Few \u0393 L \u2192 Reach.Alg.Quick \u0393 f \u2192 Reach.Alg.Few \u0393 fun i => f i :: L i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "v",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "Reach.Alg.Quick \u0393 f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.count",
+     "statement": "\u2200 {I X : Type} [inst : Reach.Alg.Store X] {\u0393 : Reach.Alg.Env I} {L : I \u2192 List X},\n  Reach.Alg.Few \u0393 L \u2192 Reach.Alg.TinyCost \u0393 fun i => (L i).length",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.cross",
+     "statement": "\u2200 {I X Y Z : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y]\n  [inst_2 : Reach.Alg.Store Z] {L : I \u2192 List X} {R : I \u2192 List Y} {m : X \u2192 Y \u2192 Z},\n  Reach.Alg.Few \u0393 L \u2192\n    Reach.Alg.Few \u0393 R \u2192\n      (Reach.Alg.Fast fun p => m p.fst p.snd) \u2192\n        Reach.Alg.Few \u0393 fun i => List.flatMap (fun x => List.map (m x) (R i)) (L i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "v",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "u",
+       "type": "Reach.Alg.Few \u0393 R",
+       "type_truncated": false
+      },
+      {
+       "name": "k",
+       "type": "Reach.Alg.Fast fun p => m p.fst p.snd",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.filter",
+     "statement": "\u2200 {I X : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] {L : I \u2192 List X} {op : I \u2192 X \u2192 Bool},\n  Reach.Alg.Few \u0393 L \u2192 (Reach.Alg.Each \u0393 L op fun x x_1 => 0) \u2192 Reach.Alg.Few \u0393 fun i => List.filter (op i) (L i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "q",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "Reach.Alg.Each \u0393 L op fun x x_1 => 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.filterWork",
+     "statement": "\u2200 {I X : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] {a : I \u2192 Nat} {L : I \u2192 List X} {op : I \u2192 X \u2192 Bool},\n  Reach.Alg.Few \u0393 L \u2192 (Reach.Alg.Each \u0393 L op fun i x => a i) \u2192 Reach.Alg.Makes \u0393 (fun i => List.filter (op i) (L i)) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "q",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "Reach.Alg.Each \u0393 L op fun i x => a i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.flatMap",
+     "statement": "\u2200 {I X Y : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {L : I \u2192 List X}\n  {u : X \u2192 List Y}, Reach.Alg.Few \u0393 L \u2192 Reach.Alg.Sparse u \u2192 Reach.Alg.Few \u0393 fun i => List.flatMap u (L i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "v",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Reach.Alg.Sparse u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.flatThin",
+     "statement": "\u2200 {I X Y : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {L : I \u2192 List X}\n  {op : I \u2192 X \u2192 List Y}, Reach.Alg.Few \u0393 L \u2192 Reach.Alg.Thin \u0393 L op \u2192 Reach.Alg.Few \u0393 fun i => List.flatMap (op i) (L i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "v",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Reach.Alg.Thin \u0393 L op",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.get",
+     "statement": "\u2200 {I J X : Type} {\u0393 : Reach.Alg.Env I} {\u0394 : Reach.Alg.Env J} [inst : Reach.Alg.Store X] {L : I \u2192 List X} {\u03c0 : J \u2192 I},\n  Reach.Alg.Few \u0393 L \u2192 Reach.Alg.Link \u0393 \u0394 \u03c0 \u2192 Reach.Alg.Few \u0394 fun j => L (\u03c0 j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "Reach.Alg.Link \u0393 \u0394 \u03c0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.keyed",
+     "statement": "\u2200 {I Y : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store Y] {a : I \u2192 Nat} {L : I \u2192 List Nat} {op : I \u2192 Nat \u2192 Y},\n  Reach.Alg.Few \u0393 L \u2192\n    (Reach.Alg.Each \u0393 L op fun i x => a i) \u2192 Reach.Alg.Makes \u0393 (fun i => Reach.Alg.keyed (L i) (op i)) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "q",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "Reach.Alg.Each \u0393 L op fun i x => a i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.length",
+     "statement": "\u2200 {I X : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] {L : I \u2192 List X},\n  Reach.Alg.Few \u0393 L \u2192 Reach.Alg.Quick \u0393 fun i => (L i).length",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.map",
+     "statement": "\u2200 {I X Y : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {L : I \u2192 List X}\n  {m : I \u2192 X \u2192 Y},\n  Reach.Alg.Few \u0393 L \u2192\n    (\u2200 {J : Type} (\u0394 : Reach.Alg.Env J) (\u03c0 : J \u2192 I) (x : J \u2192 X),\n        Reach.Alg.Link \u0393 \u0394 \u03c0 \u2192\n          (\u2200 (j : J), x j \u2208 L (\u03c0 j)) \u2192 Reach.Alg.Quick \u0394 x \u2192 Reach.Alg.Quick \u0394 fun j => m (\u03c0 j) (x j)) \u2192\n      Reach.Alg.Few \u0393 fun i => List.map (m i) (L i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "body",
+       "type": "\u2200 {J : Type} (\u0394 : Reach.Alg.Env J) (\u03c0 : J \u2192 I) (x : J \u2192 X),\n  Reach.Alg.Link \u0393 \u0394 \u03c0 \u2192 (\u2200 (j : J), x j \u2208 L (\u03c0 j)) \u2192 Reach.Alg.Quick \u0394 x \u2192 Reach.Alg.Quick \u0394 fun j => m (\u03c0 j) (x j)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.read",
+     "statement": "\u2200 {I X : Type} [inst : Reach.Alg.Store X] {\u0393 : Reach.Alg.Env I} {L : I \u2192 List X},\n  Reach.Alg.Few \u0393 L \u2192 Reach.Alg.Quick \u0393 L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.reverse",
+     "statement": "\u2200 {I X : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] {L : I \u2192 List X},\n  Reach.Alg.Few \u0393 L \u2192 Reach.Alg.Few \u0393 fun i => (L i).reverse",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.subset",
+     "statement": "\u2200 {I X : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] {L U : I \u2192 List X},\n  Reach.Alg.Few \u0393 L \u2192 Reach.Alg.Quick \u0393 U \u2192 (\u2200 (i : I), (U i).length \u2264 (L i).length) \u2192 Reach.Alg.Few \u0393 U",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "k",
+       "type": "Reach.Alg.Quick \u0393 U",
+       "type_truncated": false
+      },
+      {
+       "name": "s",
+       "type": "\u2200 (i : I), (U i).length \u2264 (L i).length",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.thread",
+     "statement": "\u2200 {I X Y : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {a : I \u2192 Nat}\n  {L : I \u2192 List X} {op : I \u2192 X \u2192 Y},\n  Reach.Alg.Few \u0393 L \u2192 (Reach.Alg.Each \u0393 L op fun i x => a i) \u2192 Reach.Alg.Makes \u0393 (fun i => List.map (op i) (L i)) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "q",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Reach.Alg.Each \u0393 L op fun i x => a i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Few.zipIdx",
+     "statement": "\u2200 {I X : Type} {\u0393 : Reach.Alg.Env I} [inst : Reach.Alg.Store X] {L : I \u2192 List X},\n  Reach.Alg.Few \u0393 L \u2192 Reach.Alg.Few \u0393 fun i => (L i).zipIdx",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "v",
+       "type": "Reach.Alg.Few \u0393 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Indexable.both",
+     "statement": "\u2200 {X Y : Type} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {P Q : X \u2192 Y \u2192 Prop},\n  Reach.Alg.Indexable P \u2192 Reach.Alg.Indexable Q \u2192 Reach.Alg.Indexable fun x y => P x y \u2227 Q x y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "p",
+       "type": "Reach.Alg.Indexable P",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "Reach.Alg.Indexable Q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Indexable.either",
+     "statement": "\u2200 {X Y : Type} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {P Q : X \u2192 Y \u2192 Prop},\n  Reach.Alg.Indexable P \u2192 Reach.Alg.Indexable Q \u2192 Reach.Alg.Indexable fun x y => P x y \u2228 Q x y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "p",
+       "type": "Reach.Alg.Indexable P",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "Reach.Alg.Indexable Q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Indexable.flip",
+     "statement": "\u2200 {X Y : Type} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {P : X \u2192 Y \u2192 Prop},\n  Reach.Alg.Indexable P \u2192 Reach.Alg.Indexable fun y x => P x y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "p",
+       "type": "Reach.Alg.Indexable P",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Reach.Alg.Indexable.iff",
+     "statement": "\u2200 {X Y : Type} [inst : Reach.Alg.Store X] [inst_1 : Reach.Alg.Store Y] {P Q : X \u2192 Y \u2192 Prop},\n  Reach.Alg.Indexable P \u2192 (\u2200 (x : X) (y : Y), P x y \u2194 Q x y) \u2192 Reach.Alg.Indexable Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "p",
+       "type": "Reach.Alg.Indexable P",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "\u2200 (x : X) (y : Y), P x y \u2194 Q x y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 1029,
+  "lean_lines": 83287,
+  "build_seconds": 388,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T20:30:44Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52165541130"
+ }
+}
