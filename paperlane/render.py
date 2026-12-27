@@ -410,6 +410,8 @@ def next_step(result):
         text = "The runner reached its time limit. Check the last completed target in the build log before trying a longer run."
     elif status == "sorry":
         text = "Review the theorem dependencies below to see which results may rely on unfinished proofs."
+    elif result.get("custom_build") and leancheck.missing_replay_tool(errors):
+        text = "The replay tool was unavailable. This check gives no verdict on the compiled proofs."
     elif "machine stopped" in detail:
         text = "The runner stopped before it returned evidence. Check the workflow log for a setup failure or a resource limit."
     elif "no lakefile" in detail or "no lean-toolchain" in detail:
@@ -459,6 +461,8 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None, report=Non
     md = f"[![{badge.LEFT}: {badge.value(r)}]({img})]({page_url})"
     html_snip = f'<a href="{page_url}"><img src="{img}" alt="{badge.LEFT}: {badge.value(r)}"></a>'
     detail = (r.get("custom_build_requirement") or {}).get("description") or r.get("detail")
+    if r.get("custom_build") and leancheck.missing_replay_tool(r.get("build_errors") or []):
+        detail = leancheck.REPLAY_UNAVAILABLE
     comparison = coverage.comparison(r, hist)
     warning = ""
     if comparison:

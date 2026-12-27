@@ -1245,6 +1245,13 @@ def lake_output(src, proj, config):
     return lib
 
 
+REPLAY_UNAVAILABLE = "The selected Lean toolchain does not include leanchecker. Independent replay is incomplete."
+
+
+def missing_replay_tool(lines):
+    return any("does not have the binary" in line and "leanchecker" in line for line in lines)
+
+
 def custom_verification(proj, result, recipe, log, build_minutes, finish):
     """Run revision-reviewed commands, then independently replay their declared modules."""
     started = time.monotonic()
@@ -1320,10 +1327,15 @@ def custom_verification(proj, result, recipe, log, build_minutes, finish):
         lean_path += os.pathsep + env.stdout.strip()
         replay = ["lake", "env"]
     for module in recipe["modules"]:
+        offset = log.stat().st_size
         code = run_step([*replay, "env", "LEAN_PATH=" + lean_path, checker, module])
         if code is None:
             return complete("incomplete", "The independent replay ran out of time", "timeout")
         if code != 0:
+            with log.open("rb") as output:
+                output.seek(offset)
+                if missing_replay_tool(line.decode(errors="replace") for line in output):
+                    return complete("incomplete", REPLAY_UNAVAILABLE)
             return complete("failed", "Independent replay of a compiled proof module did not pass")
         verified.append(module)
     result["theorems"], result["axioms"], result["axiom_note"] = check_axioms(proj, log, mapped_declarations(result["paper_mappings"], proj), verified, lean_path, standalone=standalone)

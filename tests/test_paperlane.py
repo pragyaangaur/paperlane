@@ -472,7 +472,7 @@ class LeanCheckTest(unittest.TestCase):
         self.assertIsNone(leancheck.custom_build_recipe(repo, "a"*40, "lean"))
         self.assertIsNone(leancheck.custom_build_recipe(repo, commit, ""))
         self.assertEqual(len(recipe["modules"]), 15)
-        for mode in ("complete", "missing", "bad replay", "source directory"):
+        for mode in ("complete", "missing", "bad replay", "no checker", "source directory"):
             recipe = dict(recipe, source_root="lean" if mode == "source directory" else "")
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
@@ -486,6 +486,10 @@ class LeanCheckTest(unittest.TestCase):
                     if command[:3] == ["lake", "env", "lean"]:
                         if mode != "missing" or command[-1] != "FiveCells.lean":
                             Path(command[-2]).write_bytes(b"object")
+                    if mode == "no checker" and "leanchecker" in command:
+                        with log.open("a") as output:
+                            output.write("error: toolchain does not have the binary `bin/leanchecker`")
+                        return 1
                     return int(mode == "bad replay" and "leanchecker" in command and command[-1] == "FiveCells")
 
                 with patch.object(leancheck, "sh", side_effect=run), \
@@ -494,6 +498,9 @@ class LeanCheckTest(unittest.TestCase):
                     status = leancheck.custom_verification(root, result, recipe, log, 1, lambda status, *args: status)
                 self.assertEqual(calls[0], ["python3", "../verify.py"])
                 self.assertEqual(status, "builds" if mode in ("complete", "source directory") else "error")
+                if mode in ("no checker", "bad replay"):
+                    self.assertEqual(result["custom_build"]["outcome"],
+                                     "incomplete" if mode == "no checker" else "failed")
                 if mode == "source directory":
                     self.assertEqual(calls[1][4:6], ["-R", "lean"])
                     self.assertEqual(calls[1][-1], "lean/FiveBase.lean")
