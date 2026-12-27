@@ -606,6 +606,59 @@
     if (q.value || source.value || status.value !== "checked" || sort.value !== "checks") update();
   }
 
+  function authorDashboard() {
+    var q = $("#author-q");
+    if (!q) return;
+    var list = $("#author-list"), count = $("#author-count");
+    var initial = new URLSearchParams(location.search).get("name") || "";
+    q.value = initial;
+    function normalize(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+    fetch("lean/v1/authors.json").then(function (response) {
+      if (!response.ok) throw Error("authors");
+      return response.json();
+    }).then(function (index) {
+      var authors = Object.keys(index.authors).sort(function (a, b) { return a.localeCompare(b); });
+      var names = authors.map(normalize);
+      function show() {
+        var name = q.value.trim(), term = normalize(name);
+        var url = new URL(location.href);
+        if (name) url.searchParams.set("name", name); else url.searchParams.delete("name");
+        history.replaceState(null, "", url);
+        if (!term) {
+          count.textContent = authors.length.toLocaleString() + " published names in the catalogue";
+          list.innerHTML = "";
+          return;
+        }
+        var matches = authors.filter(function (_, i) { return names[i].includes(term); });
+        var exact = matches.find(function (a) { return a === name; });
+        if (!exact && matches.length === 1 && normalize(matches[0]) === term) exact = matches[0];
+        if (!exact) {
+          count.textContent = matches.length ? "Showing " + Math.min(25, matches.length) + " of " + matches.length + " names" : "No matches. Try a surname or a different spelling.";
+          list.innerHTML = matches.slice(0, 25).map(function (a) {
+            return '<a class="author-choice" href="?name=' + encodeURIComponent(a) + '">' + esc(a) + '<span class="mono">' + index.authors[a].length + ' →</span></a>';
+          }).join("");
+          return;
+        }
+        var keys = index.authors[exact], total = keys.filter(function (k) {
+          return index.papers[k].projects.some(function (p) { return p.badge; });
+        }).length;
+        count.textContent = exact + " · " + keys.length + (keys.length === 1 ? " paper" : " papers") + " · " + total + " with checks";
+        list.innerHTML = keys.map(function (k) {
+          var paper = index.papers[k];
+          var projects = paper.projects.map(function (p) {
+            var link = p.report ? '<a href="' + esc(p.report) + '">' + esc(p.name) + '</a>' : esc(p.name);
+            var button = p.badge ? '<button class="link mono" data-copy-badge="' + esc(p.badge) + '" data-report="' + esc(p.report) + '">Copy badge</button>' : "";
+            return '<div class="author-project">' + link + '<strong>' + esc(p.label) + '</strong>' + button + '</div>';
+          }).join("");
+          return '<article class="author-work"><span class="mono">' + esc(k) + 'v' + paper.version + '</span><h2><a href="' + esc(paper.page) + '">' + esc(paper.title) + '</a></h2>' + (projects || '<p>Lean project not located yet.</p>') + '</article>';
+        }).join("");
+        copyBadgeButtons(list);
+      }
+      q.addEventListener("input", show);
+      show();
+    }).catch(function () { count.textContent = "Could not load the author index. Please reload the page."; });
+  }
+
   function theoremBrowser() {
     var tools = $(".theorem-tools");
     if (!tools) return;
@@ -643,6 +696,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    authorDashboard();
     theoremBrowser();
     theme();
     shares();

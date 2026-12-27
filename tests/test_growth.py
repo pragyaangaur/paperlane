@@ -24,3 +24,30 @@ class LayoutTests(unittest.TestCase):
         tree.reset_mock()
         leancheck.refresh_layouts([dict(repo=repo, path="lean", revision=head)], {}, {repo: head})
         tree.assert_not_called()
+
+
+class OverviewTests(unittest.TestCase):
+    def test_shared_project_counts_and_lookup(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from paperlane import render
+        from tests.test_paperlane import build_result
+        r = build_result("sorry", 1)
+        paper = {"id": "2610.00001", "version": 1, "title": "A paper", "authors": ["A Name"],
+                 "links": {"abs": "https://example.org"}, "signals": {"github": [{"repo": "x/y"}]}}
+        entries = [(dict(paper, source=source), {}) for source in ("arxiv", "hexagon")]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dataset = root / "lean/v1"
+            dataset.mkdir(parents=True)
+            render.public_overview(root, entries, {"x/y": r}, {"x/y": [r]}, {}, "https://example.org", r["checked_at"][:10])
+            stats = json.loads((dataset / "stats.json").read_text())
+            self.assertEqual((stats["checked"], stats["with_gaps"], stats["repositories"]), (2, 2, 1))
+            self.assertEqual(sum(stats["repository_checks_by_day"].values()), 1)
+            index = json.loads((dataset / "authors.json").read_text())
+            self.assertEqual(index["authors"]["A Name"], ["arxiv:2610.00001", "hexagon:2610.00001"])
+            for key in index["authors"]["A Name"]:
+                info = json.loads((dataset / (key.replace(":", "/") + ".json")).read_text())
+                self.assertEqual(info["key"], key)
+                self.assertIn("/lean/records/", info["projects"][0]["record_url"])

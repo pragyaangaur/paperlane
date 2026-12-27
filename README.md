@@ -30,6 +30,8 @@ The bounded build queue mixes both source backlogs with changed repositories and
 
 | Endpoint | Contents |
 | --- | --- |
+| [Author dashboard](https://pragyaangaur.dev/paperlane/authors.html) | [Name index](https://pragyaangaur.dev/paperlane/lean/v1/authors.json) and [per-paper API](docs/lean-records.md#lookup-by-paper-or-author) |
+| [Build coverage](https://pragyaangaur.dev/paperlane/stats.html) | [Statistics JSON](https://pragyaangaur.dev/paperlane/lean/v1/stats.json) |
 | [Build dataset v1](https://pragyaangaur.dev/paperlane/lean/v1/manifest.json) | [JSON Lines](https://pragyaangaur.dev/paperlane/lean/v1/builds.jsonl) for both sources with commit, licence, status and receipt. [Import guide](docs/build-dataset.md) |
 | [`check-index.json`](https://pragyaangaur.dev/paperlane/check-index.json) | Paper lookup and requested check status |
 | [`lean/catalogue.json`](https://pragyaangaur.dev/paperlane/lean/catalogue.json) | Namespaced paper catalogue, including pending and unlocated projects |

@@ -131,6 +131,8 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
     <nav class="mono">
       {nav("index.html", "check", "home")}
       {nav("checks.html", "results", "checks")}
+      {nav("authors.html", "authors", "authors")}
+      {nav("stats.html", "stats", "stats")}
       {nav("about.html", "about", "about")}
     </nav>
     <div class="tools">
@@ -145,7 +147,7 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
 <footer class="site">
   <div class="foot mono">
     <a class="brand small" href="{prefix}index.html">{LOGO}<span>Paperlane</span></a>
-    <nav><a href="{prefix}checks.html">recent checks</a><a href="{prefix}about.html">about</a><a href="{prefix}feed.xml">RSS</a><a href="{REPO}" target="_blank" rel="noopener">GitHub</a></nav>
+    <nav><a href="{prefix}checks.html">recent checks</a><a href="{prefix}authors.html">authors</a><a href="{prefix}stats.html">stats</a><a href="{prefix}about.html">about</a><a href="{prefix}feed.xml">RSS</a><a href="{REPO}" target="_blank" rel="noopener">GitHub</a></nav>
     <span class="built">updated {esc(built)}</span>
   </div>
 </footer>
@@ -1019,7 +1021,7 @@ def catalogue_paper_html(p, day, results, base, built):
     check = "../check.html?paper=" + urllib.parse.quote(ref, safe="")
     body = f"""<div class="wrap prose paper-report"><header class="issue-head"><p class="kicker mono">{source} · {esc(p['id'])}v{p.get('version', 1)}</p><h1>{tex_text(p['title'])}</h1><p class="authors">{esc(authors_text(p.get('authors', []), 12))}</p><p class="mono"><a href="{esc(p['links']['abs'])}">Read paper ↗</a> · <button type="button" class="link mono" data-share="paper">share</button> · <a href="{esc(correction)}">Report a correction ↗</a></p></header>
 <section class="simple-result"><div class="result-heading"><h2>Lean check</h2></div>{catalogue_links(p, results, '../', detailed=False)}<a class="btn ghost" href="{check}" data-run-paper-check="{esc(ref)}">Run a fresh check</a><p class="faint result-note">A green badge means the Lean project ran successfully. Open the report for proof gaps, assumptions and the exact code checked.</p></section>
-<details class="technical-panel"><summary>More about the formalization</summary>{catalogue_links(p, results, '../')}{single_mapping_html(p)}<p><a href="{catalogue_slug(p)}.md">Paper and check details as Markdown</a></p></details></div>"""
+<details class="technical-panel"><summary>More about the formalization</summary>{catalogue_links(p, results, '../')}{single_mapping_html(p)}<p><a href="{catalogue_slug(p)}.md">Paper and check details as Markdown</a> · <a href="../lean/v1/{p["source"]}/{anchor(p)}.json">Paper JSON</a></p></details></div>"""
     return page(f"{p['title']} · Paperlane", body, "../", built, f"Lean check for {p['title']}", base, "single", "", f"p/{catalogue_slug(p)}.html")
 
 def catalogue_paper_md(p, day, results, base):
@@ -1162,6 +1164,93 @@ def write_build_dataset(out, entries, results, licences, base):
     (dataset / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
+def public_overview(out, entries, results, history, archives, base, built):
+    """Generate exact paper lookups, a compact author index and reproducible counts."""
+    from collections import Counter
+    from datetime import timedelta
+    dataset = out / "lean/v1"
+    counts, sources, names, cards = Counter(), {}, {}, {}
+    seen = set()
+    for p, _ in entries:
+        key = f'{p["source"]}:{p["id"]}'
+        slug = catalogue_slug(p)
+        projects = []
+        for g in p["signals"]["github"]:
+            repo = g["repo"]
+            r = leancheck.linked_result(g, results)
+            state = project_status(repo, r, results)
+            item = {"name": repo, "status": state, "label": result_status(r) if r else simple_status(state)}
+            if r:
+                seen.add(repo)
+                item.update(report=f"lean/{repo}.html", badge=f"lean/{repo}.svg", commit=r.get("commit"),
+                            checked_at=r["checked_at"], path=r.get("path"),
+                            **receipt_urls(base, leancheck.evidence_record(repo, r)[0], r),
+                            mappings=leancheck.paper_mapping(r, p["source"], p["id"], p["version"]))
+            projects.append(item)
+        if p.get("source_artifact"):
+            r = p["source_artifact"].get("result")
+            item = {"name": "Source archive", "status": "source-only", "label": "Lean files found"}
+            if r:
+                report = artifacts.report_path(r["artifact_id"])
+                item.update(status=r["status"], label=result_status(r), report=report,
+                            badge=report.removesuffix(".html") + ".svg", archive_sha256=r.get("archive_sha256"),
+                            checked_at=r["checked_at"], **receipt_urls(base, artifacts.receipt(r["artifact_id"], r)[0], r))
+            projects.append(item)
+        checked = any("record_url" in pr for pr in projects)
+        group = sources.setdefault(p["source"], {"listed": 0, "checked": 0})
+        group["listed"] += 1
+        group["checked"] += int(checked)
+        counts["checked"] += int(checked)
+        counts["gaps"] += int(any(pr["status"] == "sorry" for pr in projects))
+        counts["unlocated"] += int(not projects)
+        page_url = f"p/{slug}.html"
+        record = dict(schema=1, key=key, version=p["version"], title=p["title"], authors=p.get("authors", []),
+                      source_url=p["links"]["abs"], page=base + "/" + page_url, projects=projects)
+        folder = dataset / p["source"]
+        folder.mkdir(exist_ok=True)
+        (folder / (anchor(p) + ".json")).write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n")
+        cards[key] = dict(title=p["title"], version=p["version"], page=page_url,
+                          projects=[{k: pr[k] for k in ("name", "label", "badge", "report") if k in pr} for pr in projects])
+        for author in dict.fromkeys(p.get("authors", [])):
+            if author.strip():
+                names.setdefault(author, []).append(key)
+    (dataset / "authors.json").write_text(json.dumps(dict(schema=1, authors=names, papers=cards), ensure_ascii=False, separators=(",", ":")))
+    today = datetime.strptime(built[:10], "%Y-%m-%d").date()
+    dates = [(today - timedelta(days=i)).isoformat() for i in reversed(range(14))]
+    daily = Counter()
+    for repo, result in results.items():
+        times = {h.get("checked_at") for h in history.get(repo, [])} | {result.get("checked_at")}
+        daily.update(t[:10] for t in times if t)
+    statuses = Counter(results[r]["status"] for r in seen)
+    trend = {day: daily[day] for day in dates}
+    stats = dict(schema=1, generated=built, papers=len(entries), checked=counts["checked"], with_gaps=counts["gaps"],
+                 unlocated=counts["unlocated"], sources=sources, repositories=len(seen), repository_statuses=statuses,
+                 archive_versions=sum(bool(rows) for rows in archives.values()), repository_checks_by_day=trend)
+    (dataset / "stats.json").write_text(json.dumps(stats, indent=2) + "\n")
+    peak = max(1, *trend.values())
+    columns = "".join(f'<div><b>{n}</b><i style="height:{n*120/peak:.1f}px"></i><time datetime="{day}">{day[-2:]}</time></div>' for day,n in trend.items())
+    bars = "".join(f'<div><strong>{esc(label)}</strong><span>{g["checked"]:,} of {g["listed"]:,} papers</span><progress value="{g["checked"]}" max="{g["listed"]}"></progress></div>'
+                   for source,label in (("arxiv","arXiv"),("hexagon","Hexagon")) if (g := sources.get(source)))
+    rows = "".join(f'<div><dt>{esc(simple_status(state))}</dt><dd>{statuses[state]:,}</dd></div>' for state in leancheck.STATUSES)
+    body = f"""<div class="wrap insights"><header class="issue-head"><p class="kicker mono">Updated {esc(built)}</p><h1>Build <em>coverage.</em></h1>
+<p class="lede small">We have checked code for <strong>{counts['checked']:,}</strong> of {len(entries):,} paper records. {counts['gaps']:,} have at least one build with proof gaps.</p></header>
+<section class="source-bars">{bars}</section>
+<p>Each source ID counts once. A check includes unsuccessful attempts. {counts['unlocated']:,} records still have no located project or archive.</p>
+<h2>Daily repository checks</h2><p class="mono">{dates[0]} to {dates[-1]} · UTC · includes rechecks</p>
+<div class="check-trend mono">{columns}</div>
+<h2>{len(seen):,} linked repositories</h2><dl class="status-counts">{rows}</dl>
+<p>A repository shared by several papers counts once here. The chart includes historical repository checks, including projects no longer linked. We track {stats['archive_versions']:,} source archive versions separately.</p>
+<p><a href="lean/v1/stats.json">Statistics JSON</a> · <a href="lean/v1/manifest.json">Dataset manifest</a> · <a href="authors.html">Find an author</a></p></div>"""
+    (out / "stats.html").write_text(page("Build coverage · Paperlane", body, "", built, base=base, path="stats.html", active="stats"))
+    body = """<div class="wrap insights"><header class="issue-head"><p class="kicker mono">Author dashboard</p>
+<h1>Find your <em>papers.</em></h1><p class="lede small">Search by an author's published name to find reports and copy README badges.</p></header>
+<label class="catalog-search"><span class="sr">Author name</span><input id="author-q" type="search" placeholder="Search by name" autocomplete="off"></label>
+<p id="author-count" role="status" class="mono">Loading names…</p><div id="author-list"></div>
+<p class="mono">Names come from paper metadata. Different people may share a name, and spelling variants appear separately.</p>
+<noscript><a href="lean/v1/authors.json">Download the author index</a></noscript></div>"""
+    (out / "authors.html").write_text(page("Author dashboard · Paperlane", body, "", built, base=base, path="authors.html", active="authors"))
+
+
 def build(days, out, base, built_dt=None, goatcounter=None, lean=None, licences=None, history=None, hex_data=None, discovered=(), source_builds=None, requested=None):
     """Publish a Lean-only catalogue, permanent paper pages, and repository evidence."""
     code = (goatcounter or "").strip().lower()
@@ -1204,6 +1293,8 @@ def build(days, out, base, built_dt=None, goatcounter=None, lean=None, licences=
     catalogue = {"schema": 1, "generated": built, "papers": {f'{p["source"]}:{p["id"]}': {"source": p["source"], "id": p["id"], "version": p.get("version"), "title": p["title"], "authors": p.get("authors", []), "url": p["links"]["abs"], "page": f"{base}/p/{catalogue_slug(p)}.html", "repos": [{"repo": g["repo"], "linked_version": g.get("linked_version"), "discovery": g.get("discovery"), "discovery_url": g.get("discovery_url"), "related_paper": g.get("related_paper"), "linked_revision": g.get("linked_revision"), "status": (leancheck.linked_result(g, lean) or {}).get("status", "queued"), "url": f"https://github.com/{g['repo']}"} for g in p["signals"]["github"]], "status": catalogue_status(p, lean), "source_artifact": p.get("source_artifact"), "listed": day["date"]} for p, day in entries}}
     (out / "lean" / "catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, indent=1) + "\n")
     write_build_dataset(out, entries, lean, licences, base)
+    public_overview(out, entries, lean, history or {}, source_builds, base, built)
+    paths += ["stats.html", "authors.html"]
     # Keep a small ingestion freshness endpoint for the scheduled deploy check.
     (out / "latest.json").write_text(json.dumps({"date": days[0]["date"] if days else None, "catalogue": f"{base}/lean/catalogue.json"}) + "\n")
     (out / "llms.txt").write_text(f"# Paperlane\n\nIndependent Lean build checks for arXiv and Hexagon papers. A passing build records compilation at a specific commit.\n\n- [Compact repository builds, v1]({base}/lean/v1/manifest.json)\n- [All tracked papers]({base}/lean/catalogue.json)\n- [arXiv checks]({base}/lean/papers.json)\n- [Hexagon checks]({base}/lean/hexagon-papers.json)\n- [Source archive checks]({base}/lean/source-builds.json)\n- [Latest checks RSS]({base}/feed.xml)\n- [Method and submission]({base}/about.html)\n")

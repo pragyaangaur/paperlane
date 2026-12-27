@@ -78,3 +78,25 @@ The theorem counts distinguish source-authored declarations (those with their ow
 ## Versioned source archives
 
 A paper can supply a Lake project in its public arXiv or Hexagon source archive. These builds use the same Lean collector, and record the downloaded archive SHA-256 in place of a Git commit, along with the source identifier, exact version, project directory and result. The checked-source API is `lean/source-builds.json`. Archive receipts are published under `lean/artifacts/<source>/<versioned-id>/records/<archive-sha256>/<receipt-sha256>.json`. An arXiv and a Hexagon paper with the same numeric identifier have distinct archive records. The combined Lean RSS includes archive builds.
+
+## Lookup by paper or author
+
+Start at [the author dashboard](https://pragyaangaur.dev/paperlane/authors.html) or [coverage](https://pragyaangaur.dev/paperlane/stats.html). The following files are public JSON under `https://pragyaangaur.dev/paperlane/lean/v1/`.
+
+| File | What it contains |
+| --- | --- |
+| `hexagon/2612.03560.json` | Latest catalogued Hexagon version, source URL, authors and projects |
+| `arxiv/2611.17373.json` | Corresponding arXiv lookup. Replace the slash in a legacy identifier with a hyphen. |
+| `authors.json` | Exact published names mapped to source-qualified keys, plus compact paper summaries |
+| `stats.json` | Coverage by source, linked repository statuses, archive count and 14 days of activity in UTC |
+
+Use the unversioned identifier in the filename and compare the returned version to the revision you need. A missing file means the ID is absent from this snapshot. Resolve relative `report`, `page` and `badge` paths against the site root above `lean/`. Only checked projects include a receipt. A project marked `unmatched` has a repository report whose revision or folder could not be matched. A shared repository may occur in many records. Use the receipt URL to deduplicate observations.
+
+For example, to list the declarations actually observed for the current paper version, run
+
+```sh
+curl -fsSL https://pragyaangaur.dev/paperlane/lean/v1/hexagon/2612.03560.json |
+  jq '.projects[].mappings[]? | select(.current_version) | .results[] | select(.declaration_found == true) | .declaration'
+```
+
+A name match only confirms that the compiled report included that declaration. Read the author's scope and the Lean statement to assess correspondence. Missing rows in a sampled report cannot establish absence from the library. Names can be shared or spelled differently across records. Historical activity counts unique repository and observation-time pairs including retries, while coverage counts each source ID once.
