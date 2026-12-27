@@ -48,3 +48,7 @@ When authors document a custom build that the current runner cannot reproduce, a
 After building the site, run `python -m paperlane.similarity` to rank unlocated titles against repository names in the local catalogue. Add `--searches 10` to also query public Lean repositories through an authenticated GitHub CLI. The optional search compares descriptions and the beginning of each README after removing reference sections. Only unresolved papers with Lean in the title use the external search budget.
 
 The output is JSON Lines for private review. Coverage measures the share of weighted title terms found, with less weight given to common words. It is not a probability. Shared terminology is common in mathematics. Confirm the exact paper, author, relevant source revision and Lake project before adding any link. The tool cannot publish observations or queue builds.
+
+## Supplement review
+
+After building the catalogue, run `python3 -m paperlane.supplements --limit 20 --offset 0` to generate private review leads from versioned manuscripts, Zenodo records and public GitHub profile repositories. This optional tool uses the GitHub CLI. The offset follows the current candidate order and can shift when the catalogue changes. A matching author string can identify the wrong person. Verify the paper, project scope, README and Lake configuration before linking any candidate. The tool never writes to the catalogue.
