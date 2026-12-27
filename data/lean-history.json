@@ -519752,6 +519752,1567 @@
    }
   }
  ],
+ "jjtripodo-lgtm/exact-quantum-marginals-lean": [
+  {
+   "checked_at": "2026-12-27T07:50:17Z",
+   "commit": "ddb13bdc6480b8895f041924153fc0180a512f6c",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 864,
+   "declarations": {
+    "theorems": 493,
+    "definitions": 144,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 60,
+   "lean_files": 35,
+   "lean_lines": 8413,
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "jjtripodo-lgtm/exact-quantum-marginals-lean",
+    "path": "",
+    "commit": "ddb13bdc6480b8895f041924153fc0180a512f6c",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 142,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "source": "pinned revision",
+    "requested_commit": "ddb13bdc6480b8895f041924153fc0180a512f6c",
+    "theorems": 864,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 493,
+     "definitions": 144,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 493,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "ExactMarginal.exactMarginalMeasureW1_bounds_psd",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] [Nonempty I] [Nonempty J] (B : Matrix I I ℂ) (A : Matrix J J ℂ) (hB : B.PosSemidef)\n  (hA : A.PosSemidef),\n  B.trace = 1 →\n    A.trace = 1 →\n      have b := ExactMarginal.posWeight ⋯.eigenvalues;\n      have a := ExactMarginal.posWeight ⋯.eigenvalues;\n      have W :=\n        sInf\n          (ExactMarginal.realMeasureTransportCosts (ExactMarginal.atomicLaw b fun i => -Real.log (b i))\n            (ExactMarginal.atomicLaw a fun j => -Real.log (a j)));\n      have HB := ExactMarginal.shannon (ExactMarginal.binMass b (ExactMarginal.surprisalBinIndex b));\n      have HA := ExactMarginal.shannon (ExactMarginal.binMass a (ExactMarginal.surprisalBinIndex a));\n      max |ExactMarginal.spectralEntropy B - ExactMarginal.spectralEntropy A| (W - HB - HA - 2 * Real.log 2) ≤\n          ExactMarginal.instrumentCost B A ∧\n        ExactMarginal.instrumentCost B A ≤ W + 2 * (HB + HA) + Real.log 6 + 2 * Real.log 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.MeasureW1Endpoint.516502615._hygCtx._hyg.16",
+         "type": "Nonempty I",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.MeasureW1Endpoint.516502615._hygCtx._hyg.19",
+         "type": "Nonempty J",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "B.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "A.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "htB",
+         "type": "B.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "htA",
+         "type": "A.trace = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.exactMarginalMeasureW1_entropy_bounds",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] [Nonempty I] [Nonempty J] (B : Matrix I I ℂ) (A : Matrix J J ℂ) (hB : B.PosSemidef)\n  (hA : A.PosSemidef),\n  B.trace = 1 →\n    A.trace = 1 →\n      have b := ExactMarginal.posWeight ⋯.eigenvalues;\n      have a := ExactMarginal.posWeight ⋯.eigenvalues;\n      have W :=\n        sInf\n          (ExactMarginal.realMeasureTransportCosts (ExactMarginal.atomicLaw b fun i => -Real.log (b i))\n            (ExactMarginal.atomicLaw a fun j => -Real.log (a j)));\n      have MB := 1 + Real.log (1 + ExactMarginal.spectralEntropy B / Real.log 2);\n      have MA := 1 + Real.log (1 + ExactMarginal.spectralEntropy A / Real.log 2);\n      max |ExactMarginal.spectralEntropy B - ExactMarginal.spectralEntropy A| (W - MB - MA - 2 * Real.log 2) ≤\n          ExactMarginal.instrumentCost B A ∧\n        ExactMarginal.instrumentCost B A ≤ W + 2 * (MB + MA) + Real.log 6 + 2 * Real.log 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.SecondOrderTransfer.3322531870._hygCtx._hyg.16",
+         "type": "Nonempty I",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.SecondOrderTransfer.3322531870._hygCtx._hyg.19",
+         "type": "Nonempty J",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "B.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "A.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "htB",
+         "type": "B.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "htA",
+         "type": "A.trace = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.instrumentCost_attained_psd",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] [DecidableEq J]\n  [Nonempty I] [Nonempty J] (B : Matrix I I ℂ) (A : Matrix J J ℂ),\n  B.PosSemidef →\n    A.PosSemidef →\n      B.trace = 1 →\n        A.trace = 1 →\n          ∃ K,\n            ∑ z, (K z).conjTranspose * K z = 1 ∧\n              ∑ z, K z * B * (K z).conjTranspose = A ∧\n                (ExactMarginal.shannon fun z => (K z * B * (K z).conjTranspose).trace.re) =\n                  ExactMarginal.instrumentCost B A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.CompactAttainment.3292196500._hygCtx._hyg.23",
+         "type": "Nonempty I",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.CompactAttainment.3292196500._hygCtx._hyg.26",
+         "type": "Nonempty J",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "B.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "A.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "htB",
+         "type": "B.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "htA",
+         "type": "A.trace = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.instrumentCost_zero_iff_positiveMatching",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] [Nonempty I] [Nonempty J] (B : Matrix I I ℂ) (A : Matrix J J ℂ) (hB : B.PosSemidef)\n  (hA : A.PosSemidef),\n  B.trace = 1 →\n    A.trace = 1 →\n      (ExactMarginal.instrumentCost B A = 0 ↔\n        ∃ e,\n          ∀ (i : ExactMarginal.PositiveIndex ⋯.eigenvalues),\n            ExactMarginal.posWeight ⋯.eigenvalues i = ExactMarginal.posWeight ⋯.eigenvalues (e i))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ZeroSpectraCriterion.3953056036._hygCtx._hyg.23",
+         "type": "Nonempty I",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.ZeroSpectraCriterion.3953056036._hygCtx._hyg.26",
+         "type": "Nonempty J",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "B.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "A.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "htB",
+         "type": "B.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "htA",
+         "type": "A.trace = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.instrumentCost_zero_iff_positiveSpectra",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] [Nonempty I] [Nonempty J] (B : Matrix I I ℂ) (A : Matrix J J ℂ) (hB : B.PosSemidef)\n  (hA : A.PosSemidef),\n  B.trace = 1 →\n    A.trace = 1 →\n      (ExactMarginal.instrumentCost B A = 0 ↔\n        ExactMarginal.positiveSpectralMultiset B hB = ExactMarginal.positiveSpectralMultiset A hA)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ZeroSpectraCriterion.3060161391._hygCtx._hyg.23",
+         "type": "Nonempty I",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.ZeroSpectraCriterion.3060161391._hygCtx._hyg.26",
+         "type": "Nonempty J",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "B.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "A.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "htB",
+         "type": "B.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "htA",
+         "type": "A.trace = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.operational_budget_identity",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] (B : Matrix I I ℂ) (A : Matrix J J ℂ),\n  B.PosSemidef → B.trace = 1 → ∀ (j0 : J), ExactMarginal.quantumBudget B A = ExactMarginal.instrumentBudget B A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hB",
+         "type": "B.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "B.trace = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.operational_cost_identity",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] (B : Matrix I I ℂ) (A : Matrix J J ℂ),\n  B.PosSemidef → B.trace = 1 → ∀ (j0 : J), ExactMarginal.quantumCost B A = ExactMarginal.instrumentCost B A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hB",
+         "type": "B.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "B.trace = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.quantumCost_attained_psd",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] [Nonempty I] [Nonempty J] (B : Matrix I I ℂ) (A : Matrix J J ℂ),\n  B.PosSemidef →\n    A.PosSemidef →\n      B.trace = 1 →\n        A.trace = 1 →\n          ∃ Ω,\n            Ω.PosSemidef ∧\n              Ω.trace = 1 ∧\n                ExactMarginal.traceJ Ω = B.transpose ∧\n                  ExactMarginal.traceI Ω = A ∧ ExactMarginal.spectralEntropy Ω = ExactMarginal.quantumCost B A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.CompactAttainment.3765155804._hygCtx._hyg.23",
+         "type": "Nonempty I",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.CompactAttainment.3765155804._hygCtx._hyg.26",
+         "type": "Nonempty J",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "B.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "A.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "htB",
+         "type": "B.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "htA",
+         "type": "A.trace = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.surprisalBin_entropy",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] (p : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ExactMarginal.shannon (ExactMarginal.binMass p (ExactMarginal.surprisalBinIndex p)) ≤\n        1 + Real.log (1 + ExactMarginal.shannon p / Real.log 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 ≤ p i",
+         "type_truncated": false
+        },
+        {
+         "name": "hp1",
+         "type": "∑ i, p i = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.tensor_instrument_finite_nonzero_type_upper",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] [Nonempty I] [Nonempty J] (B : Matrix I I ℂ) (A : Matrix J J ℂ) (hB : B.PosSemidef)\n  (hA : A.PosSemidef),\n  B.trace = 1 →\n    A.trace = 1 →\n      ∀ (n : ℕ),\n        0 < n →\n          ExactMarginal.spectralEntropy B - ExactMarginal.spectralEntropy A ≠ 0 →\n            ExactMarginal.instrumentCost (ExactMarginal.tensorPower B n) (ExactMarginal.tensorPower A n) ≤\n              ↑n * |ExactMarginal.spectralEntropy B - ExactMarginal.spectralEntropy A| +\n                    2 * (ExactMarginal.spectralTypeEntropy B hB n + ExactMarginal.spectralTypeEntropy A hA n) +\n                  Real.log 3 +\n                (ExactMarginal.spectralSurprisalVariance B hB + ExactMarginal.spectralSurprisalVariance A hA) /\n                  (2 * |ExactMarginal.spectralEntropy B - ExactMarginal.spectralEntropy A|)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FiniteIIDTypeBounds.4118945775._hygCtx._hyg.16",
+         "type": "Nonempty I",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.FiniteIIDTypeBounds.4118945775._hygCtx._hyg.19",
+         "type": "Nonempty J",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "B.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "A.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "htB",
+         "type": "B.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "htA",
+         "type": "A.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "0 < n",
+         "type_truncated": false
+        },
+        {
+         "name": "hΔ",
+         "type": "ExactMarginal.spectralEntropy B - ExactMarginal.spectralEntropy A ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.tensor_instrument_finite_type_bounds",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] [Nonempty I] [Nonempty J] (B : Matrix I I ℂ) (A : Matrix J J ℂ) (hB : B.PosSemidef)\n  (hA : A.PosSemidef),\n  B.trace = 1 →\n    A.trace = 1 →\n      ∀ (n : ℕ),\n        ↑n * |ExactMarginal.spectralEntropy B - ExactMarginal.spectralEntropy A| ≤\n            ExactMarginal.instrumentCost (ExactMarginal.tensorPower B n) (ExactMarginal.tensorPower A n) ∧\n          ExactMarginal.instrumentCost (ExactMarginal.tensorPower B n) (ExactMarginal.tensorPower A n) ≤\n            ↑n * |ExactMarginal.spectralEntropy B - ExactMarginal.spectralEntropy A| +\n                  2 * (ExactMarginal.spectralTypeEntropy B hB n + ExactMarginal.spectralTypeEntropy A hA n) +\n                Real.log 3 +\n              √(↑n * (ExactMarginal.spectralSurprisalVariance B hB + ExactMarginal.spectralSurprisalVariance A hA))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FiniteIIDTypeBounds.3575327597._hygCtx._hyg.16",
+         "type": "Nonempty I",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.FiniteIIDTypeBounds.3575327597._hygCtx._hyg.19",
+         "type": "Nonempty J",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "B.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "A.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "htB",
+         "type": "B.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "htA",
+         "type": "A.trace = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.tensor_instrument_rate_psd",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] [Nonempty I] [Nonempty J] (B : Matrix I I ℂ) (A : Matrix J J ℂ),\n  B.PosSemidef →\n    A.PosSemidef →\n      B.trace = 1 →\n        A.trace = 1 →\n          Filter.Tendsto\n            (fun k =>\n              ExactMarginal.instrumentCost (ExactMarginal.tensorPower B (k + 1)) (ExactMarginal.tensorPower A (k + 1)) /\n                (↑k + 1))\n            Filter.atTop (nhds |ExactMarginal.spectralEntropy B - ExactMarginal.spectralEntropy A|)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.SingularIID.3549175500._hygCtx._hyg.16",
+         "type": "Nonempty I",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.SingularIID.3549175500._hygCtx._hyg.19",
+         "type": "Nonempty J",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "B.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "A.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "htB",
+         "type": "B.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "htA",
+         "type": "A.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds |ExactMarginal.spectralEntropy B - ExactMarginal.spectralEntropy A|",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.tensor_instrument_second_order_psd",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] [Nonempty I] [Nonempty J] (B : Matrix I I ℂ) (A : Matrix J J ℂ) (hB : B.PosSemidef)\n  (hA : A.PosSemidef),\n  B.trace = 1 →\n    A.trace = 1 →\n      ExactMarginal.spectralEntropy B = ExactMarginal.spectralEntropy A →\n        Filter.Tendsto\n          (fun k =>\n            ExactMarginal.instrumentCost (ExactMarginal.tensorPower B (k + 1)) (ExactMarginal.tensorPower A (k + 1)) /\n              √(↑k + 1))\n          Filter.atTop\n          (nhds\n            (|√(ExactMarginal.spectralSurprisalVariance B hB) - √(ExactMarginal.spectralSurprisalVariance A hA)| *\n              √(2 / Real.pi)))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExactSecondOrder.4180585359._hygCtx._hyg.16",
+         "type": "Nonempty I",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.ExactSecondOrder.4180585359._hygCtx._hyg.19",
+         "type": "Nonempty J",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "B.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "A.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "htB",
+         "type": "B.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "htA",
+         "type": "A.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hE",
+         "type": "ExactMarginal.spectralEntropy B = ExactMarginal.spectralEntropy A",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈\n  nhds\n    (|√(ExactMarginal.spectralSurprisalVariance B hB) - √(ExactMarginal.spectralSurprisalVariance A hA)| *\n      √(2 / Real.pi))",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.abs_le_meanShift",
+       "statement": "∀ (x m : ℝ), 0 < m → |x| ≤ x + (x - m) ^ 2 / (2 * m)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hm",
+         "type": "0 < m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.activeConditional_comparable",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ) (hp : ∀ (i : I), 0 < p i),\n  ∑ i, p i = 1 →\n    ∀ (t : ExactMarginal.ActiveLabel p) (x : Fin (ExactMarginal.activeSize p hp t)),\n      1 / (2 * ↑(ExactMarginal.activeSize p hp t)) ≤ ExactMarginal.activeConditional p hp t x ∧\n        ExactMarginal.activeConditional p hp t x ≤ 2 / ↑(ExactMarginal.activeSize p hp t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        },
+        {
+         "name": "hp1",
+         "type": "∑ i, p i = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.activeConditional_norm",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ) (hp : ∀ (i : I), 0 < p i)\n  (t : ExactMarginal.ActiveLabel p), ∑ x, ExactMarginal.activeConditional p hp t x = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.activeConditional_weight",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ) (hp : ∀ (i : I), 0 < p i)\n  (x : ExactMarginal.TypeWord (ExactMarginal.activeSize p hp)),\n  ExactMarginal.activeMass p x.fst * ExactMarginal.activeConditional p hp x.fst x.snd =\n    p ((ExactMarginal.activeWordEquiv p hp) x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.activeLabelMap_surjective",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ) (hp : ∀ (i : I), 0 < p i),\n  Function.Surjective (ExactMarginal.activeLabelMap p hp)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.activeMass_entropy",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (p : I → ℝ),\n  (∀ (i : I), 0 < p i) →\n    ExactMarginal.shannon (ExactMarginal.activeMass p) =\n      ExactMarginal.shannon (ExactMarginal.binMass p (ExactMarginal.surprisalBinIndex p))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.activeMass_fiber",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ) (hp : ∀ (i : I), 0 < p i)\n  (t : ExactMarginal.ActiveLabel p), ExactMarginal.activeMass p t = ∑ x, p ((ExactMarginal.activeWordEquiv p hp) ⟨t, x⟩)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.activeMass_norm",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (p : I → ℝ),\n  (∀ (i : I), 0 < p i) → ∑ i, p i = 1 → ∑ t, ExactMarginal.activeMass p t = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        },
+        {
+         "name": "hp1",
+         "type": "∑ i, p i = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.activeMass_pos",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (p : I → ℝ) (t : ExactMarginal.ActiveLabel p),\n  0 < ExactMarginal.activeMass p t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.activeSize_pos",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ) (hp : ∀ (i : I), 0 < p i)\n  (t : ExactMarginal.ActiveLabel p), 0 < ExactMarginal.activeSize p hp t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.activeWeight_comparable",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ) (hp : ∀ (i : I), 0 < p i),\n  ∑ i, p i = 1 →\n    ∀ (t : ExactMarginal.ActiveLabel p) (x y : Fin (ExactMarginal.activeSize p hp t)),\n      p ((ExactMarginal.activeWordEquiv p hp) ⟨t, x⟩) ≤ 2 * p ((ExactMarginal.activeWordEquiv p hp) ⟨t, y⟩)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        },
+        {
+         "name": "hp1",
+         "type": "∑ i, p i = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.activeWordEquiv_bin",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ) (hp : ∀ (i : I), 0 < p i)\n  (x : ExactMarginal.TypeWord (ExactMarginal.activeSize p hp)),\n  ExactMarginal.surprisalBinIndex p ((ExactMarginal.activeWordEquiv p hp) x) = ↑x.fst",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.activeWordEquiv_label",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ) (hp : ∀ (i : I), 0 < p i)\n  (x : ExactMarginal.TypeWord (ExactMarginal.activeSize p hp)),\n  ExactMarginal.activeLabelMap p hp ((ExactMarginal.activeWordEquiv p hp) x) = x.fst",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.actualFloor_coupling_upper",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] (p : I → ℝ) (a : J → ℝ),\n  (∀ (i : I), 0 < p i) →\n    (∀ (j : J), 0 < a j) →\n      ∑ i, p i = 1 →\n        ∑ j, a j = 1 →\n          ∀ (r : I × J → ℝ),\n            (∀ (w : I × J), 0 ≤ r w) →\n              ExactMarginal.probLeft r = p →\n                ExactMarginal.probRight r = a →\n                  ∃ Ω,\n                    Ω.PosSemidef ∧\n                      Ω.trace = 1 ∧\n                        (ExactMarginal.traceJ Ω = Matrix.diagonal fun i => ↑(p i)) ∧\n                          (ExactMarginal.traceI Ω = Matrix.diagonal fun j => ↑(a j)) ∧\n                            ExactMarginal.spectralEntropy Ω ≤\n                              2 *\n                                      (ExactMarginal.shannon\n                                          (ExactMarginal.binMass p (ExactMarginal.surprisalBinIndex p)) +\n                                        ExactMarginal.shannon\n                                          (ExactMarginal.binMass a (ExactMarginal.surprisalBinIndex a))) +\n                                    Real.log 6 +\n                                  2 * Real.log 2 +\n                                ∑ w, r w * |-Real.log (p w.1) - -Real.log (a w.2)|",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (j : J), 0 < a j",
+         "type_truncated": false
+        },
+        {
+         "name": "hp1",
+         "type": "∑ i, p i = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "ha1",
+         "type": "∑ j, a j = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "∀ (w : I × J), 0 ≤ r w",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "ExactMarginal.probLeft r = p",
+         "type_truncated": false
+        },
+        {
+         "name": "hR",
+         "type": "ExactMarginal.probRight r = a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.actualSurprisalBin_lower",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] {Ω : Matrix (I × J) (I × J) ℂ},\n  Ω.PosSemidef →\n    Ω.trace = 1 →\n      ∀ (p : I → ℝ) (a : J → ℝ),\n        (∀ (i : I), 0 < p i) →\n          (∀ (j : J), 0 < a j) →\n            ∑ i, p i = 1 →\n              ∑ j, a j = 1 →\n                (ExactMarginal.traceJ Ω = Matrix.diagonal fun i => ↑(p i)) →\n                  (ExactMarginal.traceI Ω = Matrix.diagonal fun j => ↑(a j)) →\n                    (∑ z,\n                                ExactMarginal.binJointTrace Ω (ExactMarginal.surprisalBinIndex p)\n                                    (ExactMarginal.surprisalBinIndex a) z *\n                                  |↑↑z.1 - ↑↑z.2|) *\n                              Real.log 2 -\n                            Real.log 2 -\n                          ExactMarginal.shannon (ExactMarginal.binMass p (ExactMarginal.surprisalBinIndex p)) -\n                        ExactMarginal.shannon (ExactMarginal.binMass a (ExactMarginal.surprisalBinIndex a)) ≤\n                      ExactMarginal.spectralEntropy Ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hΩ",
+         "type": "Ω.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "Ω.trace = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 < p i",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (j : J), 0 < a j",
+         "type_truncated": false
+        },
+        {
+         "name": "hp1",
+         "type": "∑ i, p i = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "ha1",
+         "type": "∑ j, a j = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hJ",
+         "type": "ExactMarginal.traceJ Ω = Matrix.diagonal fun i => ↑(p i)",
+         "type_truncated": false
+        },
+        {
+         "name": "hI",
+         "type": "ExactMarginal.traceI Ω = Matrix.diagonal fun j => ↑(a j)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.admissibleEntropy_lower",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] [Nonempty I] [Nonempty J] (p : I → ℝ) (q : J → ℝ) {s : ℝ},\n  s ∈ ExactMarginal.admissibleEntropy p q → |ExactMarginal.shannon p - ExactMarginal.shannon q| ≤ s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.RateAndBin.3917393118._hygCtx._hyg.16",
+         "type": "Nonempty I",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.RateAndBin.3917393118._hygCtx._hyg.19",
+         "type": "Nonempty J",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "s ∈ ExactMarginal.admissibleEntropy p q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.amp_col_disjoint",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} {C : Type u_3} [Fintype I] [Fintype J] [Fintype C] [DecidableEq I] [DecidableEq J]\n  [inst : DecidableEq C] (w : I → J → ℝ) (color : I → J → C),\n  ExactMarginal.IsMatching w color →\n    ∀ (c : C) (j : J) {i i' : I}, i ≠ i' → ExactMarginal.amp w color c i j * star (ExactMarginal.amp w color c i' j) = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ExactMarginal.IsMatching w color",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "i ≠ i'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.amp_mul_star_self",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} {C : Type u_3} [Fintype I] [Fintype J] [Fintype C] [DecidableEq I] [DecidableEq J]\n  [inst : DecidableEq C] (w : I → J → ℝ) (color : I → J → C),\n  (∀ (i : I) (j : J), 0 ≤ w i j) →\n    ∀ (c : C) (i : I) (j : J),\n      ExactMarginal.amp w color c i j * star (ExactMarginal.amp w color c i j) = ↑(ExactMarginal.cw w color c i j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "∀ (i : I) (j : J), 0 ≤ w i j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.amp_row_disjoint",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} {C : Type u_3} [Fintype I] [Fintype J] [Fintype C] [DecidableEq I] [DecidableEq J]\n  [inst : DecidableEq C] (w : I → J → ℝ) (color : I → J → C),\n  ExactMarginal.IsMatching w color →\n    ∀ (c : C) (i : I) {j j' : J}, j ≠ j' → ExactMarginal.amp w color c i j * star (ExactMarginal.amp w color c i j') = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ExactMarginal.IsMatching w color",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "j ≠ j'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.araki_lieb_actual",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] {Ω : Matrix (I × J) (I × J) ℂ},\n  Ω.PosSemidef →\n    Ω.trace = 1 →\n      |ExactMarginal.spectralEntropy (ExactMarginal.traceJ Ω) -\n            ExactMarginal.spectralEntropy (ExactMarginal.traceI Ω)| ≤\n        ExactMarginal.spectralEntropy Ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Ω.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "Ω.trace = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.araki_lieb_subnormalized",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] {Ω : Matrix (I × J) (I × J) ℂ},\n  Ω.PosSemidef →\n    ∀ (q : ℝ),\n      0 < q →\n        Ω.trace = ↑q →\n          ExactMarginal.shTerm q +\n              |ExactMarginal.spectralEntropy (ExactMarginal.traceJ Ω) -\n                  ExactMarginal.spectralEntropy (ExactMarginal.traceI Ω)| ≤\n            ExactMarginal.spectralEntropy Ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hΩ",
+         "type": "Ω.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "0 < q",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "Ω.trace = ↑q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.arbitrary_measure_is_atomic_product",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [DecidableEq I] [DecidableEq J] (p : I → ℝ)\n  (a : J → ℝ) (u : I → ℝ) (v : J → ℝ),\n  Function.Injective u →\n    Function.Injective v →\n      ∀ (γ : MeasureTheory.Measure (ℝ × ℝ)) [MeasureTheory.IsProbabilityMeasure γ],\n        MeasureTheory.Measure.map Prod.fst γ = ExactMarginal.atomicLaw p u →\n          MeasureTheory.Measure.map Prod.snd γ = ExactMarginal.atomicLaw a v →\n            γ = ExactMarginal.atomicLaw (fun w => (γ {(u w.1, v w.2)}).toReal) fun w => (u w.1, v w.2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "Function.Injective u",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "Function.Injective v",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.ScalarLawCoupling.1229288663._hygCtx._hyg.52",
+         "type": "MeasureTheory.IsProbabilityMeasure γ",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "MeasureTheory.Measure.map Prod.fst γ = ExactMarginal.atomicLaw p u",
+         "type_truncated": false
+        },
+        {
+         "name": "hR",
+         "type": "MeasureTheory.Measure.map Prod.snd γ = ExactMarginal.atomicLaw a v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_ae_image",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {X : Type u_3} [inst_2 : MeasurableSpace X]\n  [MeasurableSingletonClass X] (p : I → ℝ) (u : I → X), ∀ᵐ (x : X) ∂ExactMarginal.atomicLaw p u, x ∈ Set.range u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ScalarLawCoupling.3523033251._hygCtx._hyg.20",
+         "type": "MeasurableSingletonClass X",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_aggregate",
+       "statement": "∀ {I : Type u_1} {C : Type u_2} {X : Type u_3} [inst : Fintype I] [inst_1 : Fintype C] [DecidableEq I]\n  [inst_3 : DecidableEq C] [inst_4 : MeasurableSpace X] (p : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∀ (f : I → C) (u : C → X),\n      ExactMarginal.atomicLaw p (u ∘ f) = ExactMarginal.atomicLaw (ExactMarginal.marginalBinMass p f) u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 ≤ p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_atom",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {X : Type u_3} [inst_2 : MeasurableSpace X]\n  [MeasurableSingletonClass X] (p : I → ℝ) (u : I → X),\n  Function.Injective u → ∀ (i : I), (ExactMarginal.atomicLaw p u) {u i} = ENNReal.ofReal (p i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ScalarLawCoupling.501841558._hygCtx._hyg.20",
+         "type": "MeasurableSingletonClass X",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "Function.Injective u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_clipBin",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (p : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∀ (u : I → ℝ) (N : ℕ) (R δ : ℝ),\n      0 < δ →\n        0 < N →\n          ∀ (c : Fin (N + 1)),\n            (ExactMarginal.atomicLaw p u) (ExactMarginal.clipBin N R δ c) =\n              ENNReal.ofReal (ExactMarginal.marginalBinMass p (fun i => ExactMarginal.clipLabel N R δ (u i)) c)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 ≤ p i",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hN",
+         "type": "0 < N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_cost_real",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [DecidableEq I] [DecidableEq J] (r : I × J → ℝ),\n  (∀ (w : I × J), 0 ≤ r w) →\n    ∀ (u : I → ℝ) (v : J → ℝ),\n      (∫⁻ (z : ℝ × ℝ), ENNReal.ofReal |z.1 - z.2| ∂ExactMarginal.atomicLaw r fun w => (u w.1, v w.2)).toReal =\n        ∑ w, r w * |u w.1 - v w.2|",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "∀ (w : I × J), 0 ≤ r w",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_integral_complex",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (p : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) → ∀ (u : I → ℝ) (f : ℝ → ℂ), ∫ (x : ℝ), f x ∂ExactMarginal.atomicLaw p u = ∑ i, ↑(p i) * f (u i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 ≤ p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_integral_real",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (p : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) → ∀ (u : I → ℝ) (f : ℝ → ℝ), ∫ (x : ℝ), f x ∂ExactMarginal.atomicLaw p u = ∑ i, p i * f (u i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 ≤ p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_lintegral",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {X : Type u_3} [inst_2 : MeasurableSpace X]\n  [MeasurableSingletonClass X] (p : I → ℝ) (u : I → X) (f : X → ENNReal),\n  ∫⁻ (x : X), f x ∂ExactMarginal.atomicLaw p u = ∑ i, ENNReal.ofReal (p i) * f (u i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ScalarLawCoupling.3040381434._hygCtx._hyg.20",
+         "type": "MeasurableSingletonClass X",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_map",
+       "statement": "∀ {I : Type u_1} {X : Type u_3} {Y : Type u_4} [inst : Fintype I] [DecidableEq I] [inst_2 : MeasurableSpace X]\n  [inst_3 : MeasurableSpace Y] (p : I → ℝ) (u : I → X) (f : X → Y),\n  Measurable f → MeasureTheory.Measure.map f (ExactMarginal.atomicLaw p u) = ExactMarginal.atomicLaw p (f ∘ u)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "Measurable f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_positiveSupport",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] [Nonempty I] (p : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    (ExactMarginal.atomicLaw (ExactMarginal.posWeight p) fun i => -Real.log (ExactMarginal.posWeight p i)) =\n      ExactMarginal.atomicLaw p fun i => -Real.log (p i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.TensorSurprisalLaw.2089142539._hygCtx._hyg.9",
+         "type": "Nonempty I",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 ≤ p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_prod_left",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [DecidableEq I] [DecidableEq J] (r : I × J → ℝ),\n  (∀ (w : I × J), 0 ≤ r w) →\n    ∀ (u : I → ℝ) (v : J → ℝ),\n      MeasureTheory.Measure.map Prod.fst (ExactMarginal.atomicLaw r fun w => (u w.1, v w.2)) =\n        ExactMarginal.atomicLaw (ExactMarginal.probLeft r) u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "∀ (w : I × J), 0 ≤ r w",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_prod_right",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [DecidableEq I] [DecidableEq J] (r : I × J → ℝ),\n  (∀ (w : I × J), 0 ≤ r w) →\n    ∀ (u : I → ℝ) (v : J → ℝ),\n      MeasureTheory.Measure.map Prod.snd (ExactMarginal.atomicLaw r fun w => (u w.1, v w.2)) =\n        ExactMarginal.atomicLaw (ExactMarginal.probRight r) v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "∀ (w : I × J), 0 ≤ r w",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.atomicLaw_univ",
+       "statement": "∀ {I : Type u_1} {X : Type u_3} [inst : Fintype I] [DecidableEq I] [inst_2 : MeasurableSpace X] (p : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) → ∑ i, p i = 1 → ∀ (u : I → X), (ExactMarginal.atomicLaw p u) Set.univ = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : I), 0 ≤ p i",
+         "type_truncated": false
+        },
+        {
+         "name": "hp1",
+         "type": "∑ i, p i = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.binJointTrace_left",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] [DecidableEq J]\n  {C : Type u_3} {D : Type u_4} [Fintype C] [inst_5 : Fintype D] [inst_6 : DecidableEq C] [inst_7 : DecidableEq D]\n  (Ω : Matrix (I × J) (I × J) ℂ) (f : I → C) (g : J → D) (p : I → ℝ),\n  (ExactMarginal.traceJ Ω = Matrix.diagonal fun i => ↑(p i)) →\n    ExactMarginal.probLeft (ExactMarginal.binJointTrace Ω f g) = ExactMarginal.marginalBinMass p f",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hJ",
+         "type": "ExactMarginal.traceJ Ω = Matrix.diagonal fun i => ↑(p i)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExactMarginal.binJointTrace_nonneg",
+       "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [DecidableEq I] [DecidableEq J] {C : Type u_3}\n  {D : Type u_4} [Fintype C] [Fintype D] [inst_6 : DecidableEq C] [inst_7 : DecidableEq D]\n  (Ω : Matrix (I × J) (I × J) ℂ),\n  Ω.PosSemidef → ∀ (f : I → C) (g : J → D) (z : C × D), 0 ≤ ExactMarginal.binJointTrace Ω f g z",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hΩ",
+         "type": "Ω.PosSemidef",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 35,
+    "lean_lines": 8413,
+    "build_seconds": 60,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T07:50:17Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52074798893"
+   }
+  }
+ ],
  "jjtripodo-lgtm/m4-platypus-superadditivity-lean": [
   {
    "checked_at": "2026-12-26T23:02:52Z",
