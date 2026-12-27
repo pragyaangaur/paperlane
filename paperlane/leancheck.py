@@ -1038,7 +1038,26 @@ def plan_hexagon(days, results, skip=(), force=(), limit=HEXAGON_PER_RUN):
     backlog = limit // 4
     newest = jobs[:limit - backlog]
     older = list(reversed(jobs[len(newest):]))[:backlog]
-    return newest + older
+    # Keep fresh and oldest slots. Reserve a middle slice for shared projects
+    # only when all their links agree on one directory and revision.
+    if limit < 5 or len(jobs) <= limit or force:
+        return newest + older
+    papers, targets = {}, {}
+    for day in days:
+        for paper in day["papers"]:
+            for link in (paper.get("signals") or {}).get("github", []):
+                repo = link["repo"]
+                if repo in results or not link.get("lean"):
+                    continue
+                papers.setdefault(repo, set()).add(paper.get("id"))
+                targets.setdefault(repo, set()).add((linked_project(link), link.get("linked_revision")))
+    keep = newest[:len(newest) - limit // 5]
+    taken = {job["repo"] for job in keep + older}
+    pool = [j for j in jobs if j["repo"] not in taken]
+    def priority(job):
+        repo = job["repo"]
+        return -len(papers[repo]) if len(targets.get(repo, ())) == 1 and len(papers[repo]) > 1 else 0
+    return keep + sorted(pool, key=priority)[:len(newest)-len(keep)] + older
 
 
 def plan_evidence(results, skip=(), limit=EVIDENCE_PER_RUN):

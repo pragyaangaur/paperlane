@@ -140,15 +140,20 @@ def cmd_lean_plan(args):
             prior = results.get(repo, {})
             path = prior.get("path") or candidates.get(repo, {}).get("path", "")
             # A rediscovered project may have moved to the repository root.
-            if repo in candidates and prior.get("status") == "error" and prior.get("detail", "").startswith("no lean-toolchain"):
+            if repo in candidates and prior.get("detail", "").startswith(("no lean-toolchain", "no lakefile")):
                 path = candidates[repo]["path"]
             job = {"repo": repo, "path": path}
-            revision = args.revision or (candidates.get(repo, {}).get("revision") if repo not in results else None)
+            revision = args.revision or candidates.get(repo, {}).get("revision") or prior.get("requested_commit")
             if revision:
                 job["revision"] = revision
             jobs.append(job)
         if len(jobs) > leancheck.MAX_PER_RUN:
             sys.exit(f"A forced run supports up to {leancheck.MAX_PER_RUN} repositories")
+        repairs = [j for j in jobs if not j.get("revision") and
+                   results.get(j["repo"], {}).get("detail", "").startswith(("no lean-toolchain", "no lakefile"))]
+        if repairs and args.updates:
+            token = os.environ.get("GITHUB_TOKEN")
+            leancheck.refresh_layouts(repairs, results, leancheck.heads([j["repo"] for j in repairs], token), token)
     elif args.long:
         jobs = leancheck.plan_long(all_days + hex_days, results)
     else:

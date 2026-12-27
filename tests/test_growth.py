@@ -80,3 +80,13 @@ class DeclarationSummaryTests(unittest.TestCase):
         self.assertEqual(declaration_summary([old]), "")
         current = dict(current_version=True, results=[dict(declaration_found=v) for v in (True, False, None)])
         self.assertIn("1 of 3 mapped declarations", declaration_summary([old, current]))
+
+class BacklogTests(unittest.TestCase):
+    def test_shared_projects_preserve_recent_and_oldest(self):
+        papers = [dict(id=i, signals={"github": [dict(repo="a/"+k, lean=True)]})
+                  for i,k in enumerate("abcdefgffh")]
+        jobs = leancheck.plan_hexagon([{"papers": papers}], {}, limit=5)
+        self.assertEqual([j["repo"] for j in jobs], ["a/a","a/b","a/c","a/f","a/h"])
+        papers[-2]["signals"]["github"][0]["linked_revision"] = "a"*40
+        jobs = leancheck.plan_hexagon([{"papers": papers}], {}, limit=5)
+        self.assertEqual(jobs[3]["repo"], "a/d")
