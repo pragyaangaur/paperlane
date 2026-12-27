@@ -758256,6 +758256,1409 @@
    "axiom_count": 0
   }
  ],
+ "lijiaming1996/spherical-cap-lean": [
+  {
+   "checked_at": "2026-12-27T21:53:03Z",
+   "commit": "802d111e19fc72b5b63e363442d14f2837ce62c6",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 1242,
+   "declarations": {
+    "theorems": 548,
+    "definitions": 162,
+    "types": 10,
+    "axioms": 0
+   },
+   "build_seconds": 123,
+   "lean_files": 67,
+   "lean_lines": 15817,
+   "toolchain": "leanprover/lean4:v4.24.0",
+   "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "lijiaming1996/spherical-cap-lean",
+    "path": "",
+    "commit": "802d111e19fc72b5b63e363442d14f2837ce62c6",
+    "toolchain": "leanprover/lean4:v4.24.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 229,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "source": "pinned revision",
+    "requested_commit": "802d111e19fc72b5b63e363442d14f2837ce62c6",
+    "theorems": 1242,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 548,
+     "definitions": 162,
+     "types": 10,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 548,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "SphericalCap.AnalyticRidgeChart.data",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {W : Matrix (Fin n) (Fin n) ℝ} {i j : Fin n},\n  SphericalCap.AnalyticRidgeChart U t W i j →\n    ∃ m,\n      m 0 = 0 ∧\n        (ConvexOn ℝ (Set.Icc 0 1) fun θ => Real.exp (-m θ / W i j)) ∧\n          HasDerivWithinAt m (W i j - W i i) (Set.Icc 0 1) 0 ∧\n            HasDerivWithinAt m (W j j - W i j) (Set.Icc 0 1) 1 ∧\n              ∀ (k : Fin n),\n                k ≠ i →\n                  k ≠ j →\n                    ∀ θ ∈ Set.Ioo 0 1,\n                      Real.exp (-m θ / W i j) = 1 - θ + θ * Real.exp (-m 1 / W i j) →\n                        SphericalCap.ridgeChartPiece U t i j k θ =\n                          SphericalCap.minkowskiChord θ (SphericalCap.ridgeChartPiece U t i j k 0)\n                            (SphericalCap.ridgeChartPiece U t i j k 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.AnalyticRidgeChart U t W i j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.FiniteRelative.refl",
+       "statement": "∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) (A : Set X), SphericalCap.FiniteRelative μ A A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.FiniteRelative.trans",
+       "statement": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {A B C : Set X},\n  SphericalCap.FiniteRelative μ A B → SphericalCap.FiniteRelative μ B C → SphericalCap.FiniteRelative μ A C",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hAB",
+         "type": "SphericalCap.FiniteRelative μ A B",
+         "type_truncated": false
+        },
+        {
+         "name": "hBC",
+         "type": "SphericalCap.FiniteRelative μ B C",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.HeightBounds.bounds",
+       "statement": "∀ {V : Type u_2} {A : Set (ℝ × V)} (self : SphericalCap.HeightBounds A), ∀ p ∈ A, p.1 ∈ Set.Icc self.lower self.upper",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "p ∈ A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.HeightBounds.le",
+       "statement": "∀ {V : Type u_2} {A : Set (ℝ × V)} (H : SphericalCap.HeightBounds A), H.lower ≤ H.upper",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.HeightBounds.lower_mem",
+       "statement": "∀ {V : Type u_2} {A : Set (ℝ × V)} (self : SphericalCap.HeightBounds A), (self.lower, self.lowerPoint) ∈ A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.HeightBounds.upper_mem",
+       "statement": "∀ {V : Type u_2} {A : Set (ℝ × V)} (self : SphericalCap.HeightBounds A), (self.upper, self.upperPoint) ∈ A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.LocalAnalysis.first",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ},\n  SphericalCap.LocalAnalysis U t →\n    SphericalCap.FirstVariationAt U t ((SphericalCap.angularHaar d) Set.univ).toReal (SphericalCap.ridgeWeights d U t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.LocalAnalysis U t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "inner ℝ (U i) v = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.LocalAnalysis.normal",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ},\n  SphericalCap.LocalAnalysis U t →\n    ∀ (e : SphericalCap.E d),\n      (∀ (i : Fin n), inner ℝ (U i) e = 0) →\n        ‖e‖ = 1 →\n          SphericalCap.NormalVariationAt U t ((SphericalCap.angularHaar d) Set.univ).toReal\n            (SphericalCap.ridgeWeights d U t) e",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.LocalAnalysis U✝ t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (i : Fin n), inner ℝ (U✝ i) e = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "‖e‖ = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (η ⬝ᵥ Matrix.mulVec (SphericalCap.ridgeWeights d U✝ t) η / 2)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.LocalAnalysis.reflection",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ},\n  SphericalCap.LocalAnalysis U t → SphericalCap.LocalReflection U t (SphericalCap.ridgeWeights d U t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.LocalAnalysis U t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.LocalReflection.exterior",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {W : Matrix (Fin n) (Fin n) ℝ},\n  SphericalCap.LocalReflection U t W →\n    W.PosSemidef →\n      ∀ (i j : Fin n),\n        SphericalCap.ActiveRidge W i j →\n          ∀ (k : Fin n),\n            k ≠ i →\n              k ≠ j →\n                SphericalCap.ActiveRidge W i k →\n                  SphericalCap.ExteriorRidge U t i k → SphericalCap.centerGram U i k = SphericalCap.centerGram U j k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.LocalReflection U t W",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "W.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SphericalCap.ActiveRidge W i j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "k ≠ i",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "k ≠ j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SphericalCap.ActiveRidge W i k",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SphericalCap.ExteriorRidge U t i k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.LocalReflection.minor",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {W : Matrix (Fin n) (Fin n) ℝ},\n  SphericalCap.LocalReflection U t W →\n    W.PosSemidef → ∀ (i j : Fin n), SphericalCap.ActiveRidge W i j → W i j ^ 2 = W i i * W j j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.LocalReflection U t W",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "W.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SphericalCap.ActiveRidge W i j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.MovingDomainAndCharts.chart",
+       "statement": "SphericalCap.MovingDomainAndCharts →\n  ∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ},\n    3 ≤ n →\n      n ≤ d + 1 →\n        SphericalCap.InIntermediate n d t →\n          SphericalCap.IsMinimizer U t →\n            Function.Injective U →\n              ∀ (i j : Fin n),\n                SphericalCap.ActiveRidge (SphericalCap.ridgeWeights d U t) i j →\n                  SphericalCap.AnalyticRidgeChart U t (SphericalCap.ridgeWeights d U t) i j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.MovingDomainAndCharts",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "3 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "n ≤ d + 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SphericalCap.InIntermediate n d t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SphericalCap.IsMinimizer U t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Function.Injective U",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SphericalCap.ActiveRidge (SphericalCap.ridgeWeights d U t) i j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.MovingDomainAndCharts.first",
+       "statement": "SphericalCap.MovingDomainAndCharts →\n  ∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ},\n    3 ≤ n →\n      n ≤ d + 1 →\n        SphericalCap.InIntermediate n d t →\n          SphericalCap.IsMinimizer U t →\n            Function.Injective U →\n              SphericalCap.FirstVariationAt U t ((SphericalCap.angularHaar d) Set.univ).toReal\n                (SphericalCap.ridgeWeights d U t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.MovingDomainAndCharts",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "3 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "n ≤ d + 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SphericalCap.InIntermediate n d t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SphericalCap.IsMinimizer U t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Function.Injective U",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "inner ℝ (U i) v = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.MovingDomainAndCharts.normal",
+       "statement": "SphericalCap.MovingDomainAndCharts →\n  ∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ},\n    3 ≤ n →\n      n ≤ d + 1 →\n        SphericalCap.InIntermediate n d t →\n          SphericalCap.IsMinimizer U t →\n            Function.Injective U →\n              ∀ (e : SphericalCap.E d),\n                (∀ (i : Fin n), inner ℝ (U i) e = 0) →\n                  ‖e‖ = 1 →\n                    SphericalCap.NormalVariationAt U t ((SphericalCap.angularHaar d) Set.univ).toReal\n                      (SphericalCap.ridgeWeights d U t) e",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.MovingDomainAndCharts",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "3 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "n ≤ d + 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SphericalCap.InIntermediate n d t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SphericalCap.IsMinimizer U✝ t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Function.Injective U✝",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (i : Fin n), inner ℝ (U✝ i) e = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "‖e‖ = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (η ⬝ᵥ Matrix.mulVec (SphericalCap.ridgeWeights d U✝ t) η / 2)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeChartRegularity.cutoffFinite",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n},\n  SphericalCap.RidgeChartRegularity U t i j →\n    ∀ (H : ℝ),\n      (SphericalCap.ridgeChartMeasure U t i j)\n          (SphericalCap.ridgeChartCone U t i j ∩ {z | (SphericalCap.ridgeChartHeight U t i) z ≤ H}) ≠\n        ⊤",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.RidgeChartRegularity U t i j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(SphericalCap.ridgeChartMeasure U t i j)\n    (SphericalCap.ridgeChartCone U t i j ∩ {z | (SphericalCap.ridgeChartHeight U t i) z ≤ H}) =\n  ⊤",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeChartRegularity.cutoffPositive",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n},\n  SphericalCap.RidgeChartRegularity U t i j →\n    ∀ θ ∈ Set.Icc 0 1,\n      ∃ H,\n        0 <\n          (SphericalCap.ridgeChartMeasure U t i j)\n            (SphericalCap.ridgeChart U t i j θ ∩ {z | (SphericalCap.ridgeChartHeight U t i) z ≤ H})",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.RidgeChartRegularity U t i j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "θ ∈ Set.Icc 0 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeChartRegularity.relativeFinite",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n},\n  SphericalCap.RidgeChartRegularity U t i j →\n    ∀ θ ∈ Set.Icc 0 1,\n      (SphericalCap.ridgeChartMeasure U t i j) (SphericalCap.ridgeChart U t i j θ \\ SphericalCap.ridgeChart U t i j 0) ≠\n          ⊤ ∧\n        (SphericalCap.ridgeChartMeasure U t i j)\n            (SphericalCap.ridgeChart U t i j 0 \\ SphericalCap.ridgeChart U t i j θ) ≠\n          ⊤",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.RidgeChartRegularity U t i j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "θ ∈ Set.Icc 0 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeChartRegularity.relativeOpenPositive",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n},\n  SphericalCap.RidgeChartRegularity U t i j →\n    ∀ θ ∈ Set.Icc 0 1,\n      ∀ (O : Set (SphericalCap.E d)),\n        IsOpen O →\n          (SphericalCap.ridgeChart U t i j θ ∩ O).Nonempty →\n            0 < (SphericalCap.ridgeChartMeasure U t i j) (SphericalCap.ridgeChart U t i j θ ∩ O)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SphericalCap.RidgeChartRegularity U t i j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "θ ∈ Set.Icc 0 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "IsOpen O",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(SphericalCap.ridgeChart U t i j θ ∩ O).Nonempty",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.a_eq",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (self : SphericalCap.RidgeFrame u v t), self.a = √(1 - inner ℝ u v ^ 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.a_pos",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (self : SphericalCap.RidgeFrame u v t), 0 < self.a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.chartMeasureReal_eq_product",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} (P : SphericalCap.RidgeFrame (U i) (U j) t),\n  0 < t →\n    Module.finrank ℝ ↥P.horizontal + 1 = d - 1 →\n      P.WeightedLIntegralFormula →\n        ∀ {A : Set (SphericalCap.E d)},\n          IsCompact A →\n            A ⊆ SphericalCap.ridgeChartCone U t i j →\n              (SphericalCap.ridgeChartMeasure U t i j).real A =\n                P.a⁻¹ * ∫ (q : ℝ × ↥P.horizontal) in P.intoChart ⁻¹' A, P.invPowerWeight q ∂P.prodVol",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "hdim",
+         "type": "Module.finrank ℝ ↥P.horizontal + 1 = d - 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hformula",
+         "type": "P.WeightedLIntegralFormula",
+         "type_truncated": false
+        },
+        {
+         "name": "hAc",
+         "type": "IsCompact A",
+         "type_truncated": false
+        },
+        {
+         "name": "hAK",
+         "type": "A ⊆ SphericalCap.ridgeChartCone U t i j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.chartMeasure_ne_top_compact",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} {A : Set (SphericalCap.E d)},\n  0 < t → IsCompact A → A ⊆ SphericalCap.ridgeChartCone U t i j → (SphericalCap.ridgeChartMeasure U t i j) A ≠ ⊤",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "hAc",
+         "type": "IsCompact A",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "A ⊆ SphericalCap.ridgeChartCone U t i j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(SphericalCap.ridgeChartMeasure U t i j) A = ⊤",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.chart_transverse",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (self : SphericalCap.RidgeFrame u v t) (z : SphericalCap.E d),\n  z ∈ SphericalCap.jointWallSubmodule u v ↔ inner ℝ (u - v) z = 0 ∧ inner ℝ self.x₀ z = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.compact_intoChart_preimage",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} (P : SphericalCap.RidgeFrame (U i) (U j) t),\n  0 < t → ∀ {A : Set (SphericalCap.E d)}, IsCompact A → IsCompact (P.intoChart ⁻¹' A)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "IsCompact A",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Mathlib.Topology.Defs.Filter.2388087301._hygCtx._hyg.16",
+         "type": "f.NeBot",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "f ≤ Filter.principal (P.intoChart ⁻¹' A)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.continuousOn_invPowerWeight",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} (P : SphericalCap.RidgeFrame (U i) (U j) t)\n  {S : Set (ℝ × ↥P.horizontal)}, (∀ q ∈ S, 0 < q.1) → ContinuousOn P.invPowerWeight S",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "∀ q ∈ S, 0 < q.1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ S",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (P.invPowerWeight x)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.continuous_intoChart",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} (P : SphericalCap.RidgeFrame (U i) (U j) t),\n  Continuous P.intoChart",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.continuous_physical",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (P : SphericalCap.RidgeFrame u v t), Continuous P.physical",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.continuous_projective",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (P : SphericalCap.RidgeFrame u v t), Continuous P.projective",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.convex_intoChart_preimage",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} (P : SphericalCap.RidgeFrame (U i) (U j) t)\n  {A : Set (SphericalCap.E d)}, Convex ℝ A → Convex ℝ (P.intoChart ⁻¹' A)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "Convex ℝ A",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ P.intoChart ⁻¹' A",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "y ∈ P.intoChart ⁻¹' A",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 ≤ a",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 ≤ b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a + b = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.criticalBBL_of_weighted_formula",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} (P : SphericalCap.RidgeFrame (U i) (U j) t),\n  0 < t →\n    Module.finrank ℝ ↥P.horizontal + 1 = d - 1 →\n      Module.finrank ℝ ↥P.horizontal ≠ 0 → P.WeightedLIntegralFormula → SphericalCap.RidgeChartCriticalBBL U t i j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "hdim",
+         "type": "Module.finrank ℝ ↥P.horizontal + 1 = d - 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "Module.finrank ℝ ↥P.horizontal ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hformula",
+         "type": "P.WeightedLIntegralFormula",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "IsCompact A",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "IsCompact B",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Convex ℝ A",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Convex ℝ B",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "A ⊆ SphericalCap.ridgeChartCone U t i j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "B ⊆ SphericalCap.ridgeChartCone U t i j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < (SphericalCap.ridgeChartMeasure U t i j) A",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < (SphericalCap.ridgeChartMeasure U t i j) B",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "θ ∈ Set.Ioo 0 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(SphericalCap.ridgeChartMeasure U t i j) (SphericalCap.minkowskiChord θ A B) = ↑a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.e_u",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (self : SphericalCap.RidgeFrame u v t), inner ℝ u self.e = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.e_unit",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (self : SphericalCap.RidgeFrame u v t), ‖self.e‖ = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.e_v",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (self : SphericalCap.RidgeFrame u v t), inner ℝ v self.e = -self.a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.intoChart_affine",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} (P : SphericalCap.RidgeFrame (U i) (U j) t)\n  (x y : ℝ × ↥P.horizontal) {a b : ℝ}, a + b = 1 → P.intoChart (a • x + b • y) = a • P.intoChart x + b • P.intoChart y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "a + b = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.intoChart_height",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} (P : SphericalCap.RidgeFrame (U i) (U j) t),\n  0 < t → ∀ (q : ℝ × ↥P.horizontal), (SphericalCap.ridgeChartHeight U t i) (P.intoChart q) = q.1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.intoChart_preimage_pos",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} (P : SphericalCap.RidgeFrame (U i) (U j) t),\n  0 < t → ∀ {A : Set (SphericalCap.E d)}, A ⊆ SphericalCap.ridgeChartCone U t i j → ∀ y ∈ P.intoChart ⁻¹' A, 0 < y.1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "hAK",
+         "type": "A ⊆ SphericalCap.ridgeChartCone U t i j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "y ∈ P.intoChart ⁻¹' A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.norm_relation",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (self : SphericalCap.RidgeFrame u v t), ‖self.x₀‖ * self.a = t * ‖u - v‖",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.perspective",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (P : SphericalCap.RidgeFrame u v t)\n  (y : ↥(SphericalCap.jointWallSubmodule u v) × ℝ), y.2 ≠ 0 → y.2⁻¹ • P.physical y = P.projective (y.2⁻¹ • y.1, y.2⁻¹)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hy",
+         "type": "y.2 ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.physical_inner",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (P : SphericalCap.RidgeFrame u v t)\n  (y : ↥(SphericalCap.jointWallSubmodule u v) × ℝ), inner ℝ u (P.physical y) = t ∧ t - inner ℝ v (P.physical y) = y.2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.physical_lintegral",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (P : SphericalCap.RidgeFrame u v t),\n  0 < t →\n    ∀ (F : SphericalCap.E d → ENNReal),\n      Measurable F →\n        ∫⁻ (x : SphericalCap.E d) in {x | inner ℝ u x = t}, F x ∂SphericalCap.surfaceHausdorff (d - 1) =\n          ENNReal.ofReal P.a⁻¹ * ∫⁻ (s : ℝ) (y : ↥(SphericalCap.jointWallSubmodule u v)), F (P.physical (y, s))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "hF",
+         "type": "Measurable F",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.physical_transverse",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (self : SphericalCap.RidgeFrame u v t) (z : SphericalCap.E d),\n  z ∈ SphericalCap.jointWallSubmodule u v ↔ inner ℝ u z = 0 ∧ inner ℝ self.e z = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.physical_weighted_lintegral",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} (P : SphericalCap.RidgeFrame (U i) (U j) t),\n  0 < t →\n    ∀ (F : SphericalCap.E d → ENNReal),\n      Measurable F →\n        ∫⁻ (x : SphericalCap.E d), F x ∂SphericalCap.physicalChartMeasure U t i j =\n          ENNReal.ofReal P.a⁻¹ *\n            ∫⁻ (s : ℝ) in Set.Ioi 0,\n              ENNReal.ofReal s⁻¹ * ∫⁻ (y : ↥(SphericalCap.jointWallSubmodule (U i) (U j))), F (P.physical (y, s))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "hF",
+         "type": "Measurable F",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.projective_inner",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (P : SphericalCap.RidgeFrame u v t)\n  (y : ↥(SphericalCap.jointWallSubmodule u v) × ℝ),\n  inner ℝ (u - v) (P.projective y) = 1 ∧ inner ℝ u (P.projective y) = t * y.2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.projective_lintegral",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (P : SphericalCap.RidgeFrame u v t),\n  0 < t →\n    ∀ (F : SphericalCap.E d → ENNReal),\n      Measurable F →\n        ∫⁻ (z : SphericalCap.E d) in {z | inner ℝ (u - v) z = 1}, F z ∂SphericalCap.surfaceHausdorff (d - 1) =\n          ENNReal.ofReal ‖P.x₀‖ * ∫⁻ (q : ℝ) (y : ↥(SphericalCap.jointWallSubmodule u v)), F (P.projective (y, q))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "_ht",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "hF",
+         "type": "Measurable F",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.projective_weighted_lintegral",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} (P : SphericalCap.RidgeFrame (U i) (U j) t),\n  0 < t →\n    ∀ (F : SphericalCap.E d → ENNReal),\n      Measurable F →\n        ∫⁻ (z : SphericalCap.E d), F z ∂SphericalCap.ridgeChartMeasure U t i j =\n          ENNReal.ofReal P.a⁻¹ *\n            ∫⁻ (q : ℝ) in Set.Ioi 0,\n              ENNReal.ofReal (q ^ (d - 1))⁻¹ *\n                ∫⁻ (y : ↥(SphericalCap.jointWallSubmodule (U i) (U j))), F (P.projective (y, q))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "hF",
+         "type": "Measurable F",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.weightedBodySum_subset_chartCone",
+       "statement": "∀ {n d : ℕ} {U : Fin n → SphericalCap.E d} {t : ℝ} {i j : Fin n} {A B : Set (SphericalCap.E d)},\n  A ⊆ SphericalCap.ridgeChartCone U t i j →\n    B ⊆ SphericalCap.ridgeChartCone U t i j →\n      ∀ {a b : ℝ},\n        0 < a → 0 < b → a + b = 1 → SphericalCap.weightedBodySum a b A B ⊆ SphericalCap.ridgeChartCone U t i j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "A ⊆ SphericalCap.ridgeChartCone U t i j",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "B ⊆ SphericalCap.ridgeChartCone U t i j",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "0 < a✝¹",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "hab",
+         "type": "a✝¹ + b = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a ∈ SphericalCap.weightedBodySum a✝¹ b A B",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.x₀_ne",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (self : SphericalCap.RidgeFrame u v t), self.x₀ ≠ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "self.x₀ = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.x₀_u",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (self : SphericalCap.RidgeFrame u v t), inner ℝ u self.x₀ = t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SphericalCap.RidgeFrame.x₀_v",
+       "statement": "∀ {d : ℕ} {u v : SphericalCap.E d} {t : ℝ} (self : SphericalCap.RidgeFrame u v t), inner ℝ v self.x₀ = t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 67,
+    "lean_lines": 15817,
+    "build_seconds": 123,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T21:53:03Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52175383169"
+   }
+  }
+ ],
  "linh-math-proofs/bhsw-conjecture-6-1-and-sokal-halfplane-k4-minor-free": [
   {
    "checked_at": "2026-12-26T07:17:41Z",
