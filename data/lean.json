@@ -558313,6 +558313,1472 @@
   "checked_at": "2026-12-17T14:28:38Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/50065582537"
  },
+ "jasondavies/projection-plane-completion": {
+  "repo": "jasondavies/projection-plane-completion",
+  "path": "",
+  "commit": "80f5875a9f96860021b35f58c4f7abfe086bfe2d",
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 137,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [
+   "validation/Axioms.lean",
+   "validation/axioms.txt"
+  ],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 1143,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 488,
+   "definitions": 95,
+   "types": 15,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 488,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "PlaneCompletion.Recovery.affineExact",
+     "statement": "\u2200 {q : \u2124},\n  2 \u2264 q \u2192\n    PlaneCompletion.HasPlane q \u2192\n      PlaneCompletion.Recovery.RectExact (q ^ 2) (PlaneCompletion.planeSize q) ((q + 1) * q ^ 2 + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "PlaneCompletion.HasPlane q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.beforeAffine",
+     "statement": "\u2200 {q : \u2124},\n  2 \u2264 q \u2192\n    PlaneCompletion.HasPlane q \u2192\n      PlaneCompletion.Recovery.RectExact (q ^ 2 - 1) (PlaneCompletion.planeSize q)\n        ((q + 1) * (q ^ 2 - 1) + 1 + if q = 4 then 1 else 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "PlaneCompletion.HasPlane q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.belowAffineIff",
+     "statement": "\u2200 {q m : \u2124},\n  2 \u2264 q \u2192\n    2 \u2264 m \u2192\n      m < q ^ 2 \u2192\n        (PlaneCompletion.Recovery.RectExact m (PlaneCompletion.planeSize q) (q * m + q ^ 2 + 1) \u2194\n          q = (q ^ 2 + 1 - m) ^ 2 \u2227 PlaneCompletion.ContainsPlane q (q ^ 2 + 1 - m))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "lo",
+       "type": "2 \u2264 m",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "m < q ^ 2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.deletionExact",
+     "statement": "\u2200 {q b c e : \u2124},\n  2 \u2264 q \u2192\n    0 \u2264 b \u2192\n      0 \u2264 c \u2192\n        9 * max b c ^ 2 \u2264 q \u2192\n          PlaneCompletion.Recovery.Best q b c e \u2192\n            PlaneCompletion.Recovery.RectExact (PlaneCompletion.side q b) (PlaneCompletion.side q c)\n                (PlaneCompletion.Recovery.baseline q b c + e) \u2227\n              \u2200 \u2983\u03b1 \u03b2 : Type\u2984 [inst : Fintype \u03b1] [inst_1 : Fintype \u03b2] (M : \u03b1 \u2192 \u03b2 \u2192 \u2124),\n                PlaneCompletion.Free M \u2192\n                  \u2191(Fintype.card \u03b1) = PlaneCompletion.side q b \u2192\n                    \u2191(Fintype.card \u03b2) = PlaneCompletion.side q c \u2192\n                      PlaneCompletion.mass M Finset.univ Finset.univ = PlaneCompletion.Recovery.baseline q b c + e \u2192\n                        \u2203 \u03b3 \u03b4 x x_1 N f g,\n                          PlaneCompletion.Recovery.IntoPlane q M N f g \u2227\n                            PlaneCompletion.mass N (PlaneCompletion.Recovery.outside f)\n                                  (PlaneCompletion.Recovery.outside g) =\n                                e \u2227\n                              \u2200 (i : \u03b1) (j : \u03b2), N (f i) (g j) = M i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 \u2264 b",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 \u2264 c",
+       "type_truncated": false
+      },
+      {
+       "name": "lim",
+       "type": "9 * max b c ^ 2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "PlaneCompletion.Recovery.Best q b c e",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.deletionIff",
+     "statement": "\u2200 {q b c e : \u2124},\n  2 \u2264 q \u2192\n    0 \u2264 b \u2192\n      0 \u2264 c \u2192\n        9 * max b c ^ 2 \u2264 q \u2192\n          0 \u2264 e \u2192\n            PlaneCompletion.Recovery.RectUpper b c e \u2192\n              (PlaneCompletion.Recovery.RectExact (PlaneCompletion.side q b) (PlaneCompletion.side q c)\n                  (PlaneCompletion.Recovery.baseline q b c + e) \u2194\n                PlaneCompletion.Recovery.Block q b c e)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 \u2264 b",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 \u2264 c",
+       "type_truncated": false
+      },
+      {
+       "name": "lim",
+       "type": "9 * max b c ^ 2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "0 \u2264 e",
+       "type_truncated": false
+      },
+      {
+       "name": "small",
+       "type": "PlaneCompletion.Recovery.RectUpper b c e",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.deletionUpper",
+     "statement": "\u2200 {q b c e : \u2124},\n  2 \u2264 q \u2192\n    0 \u2264 b \u2192\n      0 \u2264 c \u2192\n        9 * max b c ^ 2 \u2264 q \u2192\n          0 \u2264 e \u2192\n            PlaneCompletion.Recovery.RectUpper b c e \u2192\n              PlaneCompletion.Recovery.RectUpper (PlaneCompletion.side q b) (PlaneCompletion.side q c)\n                (PlaneCompletion.Recovery.baseline q b c + e)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 \u2264 b",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 \u2264 c",
+       "type_truncated": false
+      },
+      {
+       "name": "lim",
+       "type": "9 * max b c ^ 2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "nonneg",
+       "type": "0 \u2264 e",
+       "type_truncated": false
+      },
+      {
+       "name": "small",
+       "type": "PlaneCompletion.Recovery.RectUpper b c e",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "PlaneCompletion.Free M",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191A.card = PlaneCompletion.side q b",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191B.card = PlaneCompletion.side q c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.exact15by21",
+     "statement": "PlaneCompletion.Recovery.RectExact 15 21 77",
+     "expanded_statement": "PlaneCompletion.Recovery.RectUpper 15 21 77 \u2227\n  \u2203 \u03b1 \u03b2 M A B, PlaneCompletion.Free M \u2227 \u2191A.card = 15 \u2227 \u2191B.card = 21 \u2227 PlaneCompletion.mass M A B = 77",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.exactFormula",
+     "statement": "\u2200 {q b c : \u2124},\n  2 \u2264 q \u2192\n    0 \u2264 b \u2192\n      0 \u2264 c \u2192\n        9 * max b c ^ 2 \u2264 q \u2192\n          PlaneCompletion.HasPlane q \u2192\n            \u2203 e,\n              PlaneCompletion.Recovery.Best q b c e \u2227\n                PlaneCompletion.Recovery.RectExact (PlaneCompletion.side q b) (PlaneCompletion.side q c)\n                  (PlaneCompletion.Recovery.baseline q b c + e)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 \u2264 b",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 \u2264 c",
+       "type_truncated": false
+      },
+      {
+       "name": "lim",
+       "type": "9 * max b c ^ 2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "PlaneCompletion.HasPlane q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.nestedSwitch",
+     "statement": "\u2200 {t : \u2115},\n  IsPrimePow t \u2192\n    have b := \u2191t ^ 4 - (\u2191t - 1) / 2;\n    have q := \u2191t ^ 6;\n    \u2203 e, 2 \u2264 e \u2227 PlaneCompletion.Recovery.BoundedObstruction q b b (PlaneCompletion.Recovery.baseline q b b + e)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ht",
+       "type": "IsPrimePow t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.oneSidedExact",
+     "statement": "\u2200 {q m : \u2124},\n  2 \u2264 q \u2192\n    q ^ 2 \u2264 m \u2192\n      m \u2264 PlaneCompletion.planeSize q \u2192\n        PlaneCompletion.HasPlane q \u2192\n          PlaneCompletion.Recovery.RectExact m (PlaneCompletion.planeSize q) (q * m + max m (q ^ 2 + 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "lo",
+       "type": "q ^ 2 \u2264 m",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "m \u2264 PlaneCompletion.planeSize q",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "PlaneCompletion.HasPlane q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.oneSidedGap",
+     "statement": "\u2200 {q m : \u2124},\n  2 \u2264 q \u2192\n    m \u2264 PlaneCompletion.planeSize q \u2192\n      \u00acPlaneCompletion.HasPlane q \u2192\n        PlaneCompletion.Recovery.RectUpper m (PlaneCompletion.planeSize q) (q * m + q ^ 2 + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "lim",
+       "type": "m \u2264 PlaneCompletion.planeSize q",
+       "type_truncated": false
+      },
+      {
+       "name": "no",
+       "type": "\u00acPlaneCompletion.HasPlane q",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "PlaneCompletion.Free M",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191A.card = m",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191B.card = PlaneCompletion.planeSize q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.oneSidedThreshold",
+     "statement": "\u2200 {q m : \u2124} {\u03b1 \u03b2 : Type} [inst : Fintype \u03b1] [inst_1 : Fintype \u03b2] {M : \u03b1 \u2192 \u03b2 \u2192 \u2124},\n  2 \u2264 q \u2192\n    m \u2264 PlaneCompletion.planeSize q \u2192\n      PlaneCompletion.Free M \u2192\n        \u2191(Fintype.card \u03b1) = m \u2192\n          \u2191(Fintype.card \u03b2) = PlaneCompletion.planeSize q \u2192\n            q * m + q ^ 2 + 1 < PlaneCompletion.mass M Finset.univ Finset.univ \u2192\n              q ^ 2 + 1 < m \u2227 PlaneCompletion.Recovery.UniqueCompletion q M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "lim",
+       "type": "m \u2264 PlaneCompletion.planeSize q",
+       "type_truncated": false
+      },
+      {
+       "name": "f",
+       "type": "PlaneCompletion.Free M",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "\u2191(Fintype.card \u03b1) = m",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "\u2191(Fintype.card \u03b2) = PlaneCompletion.planeSize q",
+       "type_truncated": false
+      },
+      {
+       "name": "ex",
+       "type": "q * m + q ^ 2 + 1 < PlaneCompletion.mass M Finset.univ Finset.univ",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.oneSidedUpper",
+     "statement": "\u2200 {q m : \u2124},\n  2 \u2264 q \u2192\n    m \u2264 PlaneCompletion.planeSize q \u2192\n      PlaneCompletion.Recovery.RectUpper m (PlaneCompletion.planeSize q) (q * m + max m (q ^ 2 + 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "lim",
+       "type": "m \u2264 PlaneCompletion.planeSize q",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "PlaneCompletion.Free M",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191A.card = m",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191B.card = PlaneCompletion.planeSize q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.powersEight",
+     "statement": "\u2200 {k : \u2115}, 6 \u2264 k \u2192 PlaneCompletion.Exact (PlaneCompletion.side (3 ^ k) 8) (PlaneCompletion.bound (3 ^ k) 8 24)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "6 \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.powersEleven",
+     "statement": "\u2200 {k : \u2115}, 7 \u2264 k \u2192 PlaneCompletion.Exact (PlaneCompletion.side (3 ^ k) 11) (PlaneCompletion.bound (3 ^ k) 11 39)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "7 \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.rectangularGap",
+     "statement": "\u2200 {q b c : \u2124},\n  2 \u2264 q \u2192\n    0 \u2264 b \u2192\n      0 \u2264 c \u2192\n        9 * max b c ^ 2 \u2264 q \u2192\n          \u00acPlaneCompletion.HasPlane q \u2192\n            PlaneCompletion.Recovery.RectUpper (PlaneCompletion.side q b) (PlaneCompletion.side q c)\n              (PlaneCompletion.Recovery.baseline q b c - (q / 9 - max b c ^ 2) - 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 \u2264 b",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 \u2264 c",
+       "type_truncated": false
+      },
+      {
+       "name": "lim",
+       "type": "9 * max b c ^ 2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "no",
+       "type": "\u00acPlaneCompletion.HasPlane q",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "PlaneCompletion.Free M",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191A.card = PlaneCompletion.side q b",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191B.card = PlaneCompletion.side q c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.sharpEight",
+     "statement": "\u2200 {q : \u2124}, 576 \u2264 q \u2192 PlaneCompletion.Upper (PlaneCompletion.side q 8) (PlaneCompletion.bound q 8 24)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "576 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "PlaneCompletion.Free M",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191A.card = PlaneCompletion.side q 8",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191B.card = PlaneCompletion.side q 8",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.sharpEleven",
+     "statement": "\u2200 {q : \u2124}, 1089 \u2264 q \u2192 PlaneCompletion.Upper (PlaneCompletion.side q 11) (PlaneCompletion.bound q 11 39)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "1089 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "PlaneCompletion.Free M",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191A.card = PlaneCompletion.side q 11",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191B.card = PlaneCompletion.side q 11",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.sharpThreshold",
+     "statement": "\u2200 {q m : \u2124},\n  2 \u2264 q \u2192\n    q ^ 2 \u2264 m \u2192\n      m \u2264 PlaneCompletion.planeSize q \u2192\n        PlaneCompletion.HasPlane q \u2192\n          PlaneCompletion.Recovery.Obstruction q (PlaneCompletion.planeSize q - m) 0 (q * m + q ^ 2 + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "lo",
+       "type": "q ^ 2 \u2264 m",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "m \u2264 PlaneCompletion.planeSize q",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "PlaneCompletion.HasPlane q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.splitObstruction",
+     "statement": "\u2200 {q b c t : \u2124},\n  3 \u2264 q \u2192\n    PlaneCompletion.HasPlane q \u2192\n      0 \u2264 b \u2192\n        0 \u2264 c \u2192\n          0 \u2264 t \u2192\n            b + c + t = q \u2192\n              PlaneCompletion.Recovery.BoundedObstruction q b c (PlaneCompletion.Recovery.baseline q b c - t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "3 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "PlaneCompletion.HasPlane q",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 \u2264 b",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 \u2264 c",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "b + c + t = q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.squareOrder",
+     "statement": "\u2200 {s : \u2115},\n  IsPrimePow s \u2192\n    have q := \u2191s ^ 2;\n    PlaneCompletion.Recovery.RectExact (q ^ 2 + 1 - \u2191s) (PlaneCompletion.planeSize q) (q * (q ^ 2 + 1 - \u2191s) + q ^ 2 + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "IsPrimePow s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.stability",
+     "statement": "\u2200 {q b c t : \u2124} {\u03b1 \u03b2 : Type} [inst : Fintype \u03b1] [inst_1 : Fintype \u03b2] {M : \u03b1 \u2192 \u03b2 \u2192 \u2124},\n  2 \u2264 q \u2192\n    0 \u2264 b \u2192\n      0 \u2264 c \u2192\n        0 \u2264 t \u2192\n          9 * (max b c ^ 2 + t) \u2264 q \u2192\n            PlaneCompletion.Free M \u2192\n              \u2191(Fintype.card \u03b1) = PlaneCompletion.planeSize q - b \u2192\n                \u2191(Fintype.card \u03b2) = PlaneCompletion.planeSize q - c \u2192\n                  (q + 1) * (PlaneCompletion.planeSize q - b - c) - t \u2264 PlaneCompletion.mass M Finset.univ Finset.univ \u2192\n                    PlaneCompletion.Recovery.UniqueCompletion q M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 \u2264 b",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 \u2264 c",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "lim",
+       "type": "9 * (max b c ^ 2 + t) \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "f",
+       "type": "PlaneCompletion.Free M",
+       "type_truncated": false
+      },
+      {
+       "name": "na",
+       "type": "\u2191(Fintype.card \u03b1) = PlaneCompletion.planeSize q - b",
+       "type_truncated": false
+      },
+      {
+       "name": "nb",
+       "type": "\u2191(Fintype.card \u03b2) = PlaneCompletion.planeSize q - c",
+       "type_truncated": false
+      },
+      {
+       "name": "lo",
+       "type": "(q + 1) * (PlaneCompletion.planeSize q - b - c) - t \u2264 PlaneCompletion.mass M Finset.univ Finset.univ",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.switchedCubic",
+     "statement": "\u2200 {s : \u2115},\n  IsPrimePow s \u2192\n    \u2203 e,\n      2 * \u2191s - 2 \u2264 e \u2227\n        PlaneCompletion.Recovery.BoundedObstruction (\u2191s ^ 3) (\u2191s ^ 2) (\u2191s ^ 2)\n          (PlaneCompletion.Recovery.baseline (\u2191s ^ 3) (\u2191s ^ 2) (\u2191s ^ 2) + e)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "IsPrimePow s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Recovery.triangleObstruction",
+     "statement": "\u2200 {q : \u2124},\n  6 \u2264 q \u2192\n    PlaneCompletion.HasPlane q \u2192\n      PlaneCompletion.Recovery.BoundedObstruction q 3 2 (PlaneCompletion.Recovery.baseline q 3 2 - (q - 6))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "6 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "PlaneCompletion.HasPlane q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.noPlaneGap",
+     "statement": "\u2200 {q : \u2124},\n  2 \u2264 q \u2192\n    \u00acPlaneCompletion.HasPlane q \u2192\n      PlaneCompletion.Upper (PlaneCompletion.planeSize q) ((q + 1) * PlaneCompletion.planeSize q - q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "no",
+       "type": "\u00acPlaneCompletion.HasPlane q",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "PlaneCompletion.Free M",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191A.card = PlaneCompletion.planeSize q",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191B.card = PlaneCompletion.planeSize q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.noPlaneSixMod36",
+     "statement": "\u2200 {q : \u2124}, 2 \u2264 q \u2192 q % 36 = 6 \u2192 \u00acPlaneCompletion.HasPlane q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "q % 36 = 6",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "PlaneCompletion.HasPlane q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.sixMod36Gap",
+     "statement": "\u2200 {q : \u2124},\n  2 \u2264 q \u2192 q % 36 = 6 \u2192 PlaneCompletion.Upper (PlaneCompletion.planeSize q) ((q + 1) * PlaneCompletion.planeSize q - q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "2 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "q % 36 = 6",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "PlaneCompletion.Free M",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191A.card = PlaneCompletion.planeSize q",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191B.card = PlaneCompletion.planeSize q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.CompletesRows.keeps",
+     "statement": "\u2200 {\u03b1 \u03b2 \u03b3 : Type} [inst : Fintype \u03b2] [inst_1 : Fintype \u03b3] {q : \u2124} {M : \u03b1 \u2192 \u03b2 \u2192 \u2124} {P : \u03b3 \u2192 \u03b2 \u2192 \u2124} {f : \u03b1 \u21aa \u03b3},\n  PlaneCompletion.CompletesRows q M P f \u2192 \u2200 (i : \u03b1) (x : \u03b2), M i x = 1 \u2192 P (f i) x = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.CompletesRows q M P f",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "M i x = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.CompletesRows.plane",
+     "statement": "\u2200 {\u03b1 \u03b2 \u03b3 : Type} [inst : Fintype \u03b2] [inst_1 : Fintype \u03b3] {q : \u2124} {M : \u03b1 \u2192 \u03b2 \u2192 \u2124} {P : \u03b3 \u2192 \u03b2 \u2192 \u2124} {f : \u03b1 \u21aa \u03b3},\n  PlaneCompletion.CompletesRows q M P f \u2192 PlaneCompletion.Plane q P Finset.univ Finset.univ",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.CompletesRows q M P f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Coord.degree",
+     "statement": "\u2200 {F : Type} [inst : Field F] [inst_1 : Fintype F] (p : PlaneCompletion.Coord.Idx F),\n  PlaneCompletion.deg PlaneCompletion.Coord.entry Finset.univ p = \u2191(Fintype.card F) + 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Coord.free",
+     "statement": "\u2200 {F : Type} [inst : Field F], PlaneCompletion.Free PlaneCompletion.Coord.entry",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Coord.inj",
+     "statement": "\u2200 {K F : Type} [inst : Field K] [inst_1 : Field F] (f : K \u2192+* F), Function.Injective (PlaneCompletion.Coord.lift f)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "PlaneCompletion.Coord.lift f a\u2081 = PlaneCompletion.Coord.lift f a\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Coord.mark",
+     "statement": "\u2200 {F : Type} [inst : Field F] (p l : PlaneCompletion.Coord.Idx F),\n  PlaneCompletion.Coord.entry p l = 1 \u2194 PlaneCompletion.Coord.incident p l",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Coord.plane",
+     "statement": "\u2200 {F : Type} [inst : Field F] [inst_1 : Fintype F],\n  PlaneCompletion.Plane (\u2191(Fintype.card F)) PlaneCompletion.Coord.entry Finset.univ Finset.univ",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Coord.preserve",
+     "statement": "\u2200 {K F : Type} [inst : Field K] [inst_1 : Field F] (f : K \u2192+* F) (i j : PlaneCompletion.Coord.Idx K),\n  PlaneCompletion.Coord.entry (PlaneCompletion.Coord.lift f i) (PlaneCompletion.Coord.lift f j) =\n    PlaneCompletion.Coord.entry i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Coord.subfield",
+     "statement": "\u2200 {K F : Type} [inst : Field K] [inst_1 : Field F] (f : K \u2192+* F) [inst_2 : Fintype K],\n  PlaneCompletion.Plane (\u2191(Fintype.card K)) PlaneCompletion.Coord.entry\n    (Finset.image (PlaneCompletion.Coord.lift f) Finset.univ) (Finset.image (PlaneCompletion.Coord.lift f) Finset.univ)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Coord.symm",
+     "statement": "\u2200 {F : Type} [inst : Field F] (p l : PlaneCompletion.Coord.Idx F),\n  PlaneCompletion.Coord.entry p l = PlaneCompletion.Coord.entry l p",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Coord.unique",
+     "statement": "\u2200 {F : Type} [inst : Field F] {p p' l l' : PlaneCompletion.Coord.Idx F},\n  p \u2260 p' \u2192\n    PlaneCompletion.Coord.incident p l \u2192\n      PlaneCompletion.Coord.incident p' l \u2192\n        PlaneCompletion.Coord.incident p l' \u2192 PlaneCompletion.Coord.incident p' l' \u2192 l = l'",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ne",
+       "type": "p \u2260 p'",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "PlaneCompletion.Coord.incident p l",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "PlaneCompletion.Coord.incident p' l",
+       "type_truncated": false
+      },
+      {
+       "name": "c",
+       "type": "PlaneCompletion.Coord.incident p l'",
+       "type_truncated": false
+      },
+      {
+       "name": "d",
+       "type": "PlaneCompletion.Coord.incident p' l'",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Counts.big",
+     "statement": "\u2200 {q r n a e h k H X : \u2124}, PlaneCompletion.Counts q r n a e h k H X \u2192 (q + 1) * h \u2264 H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.Counts q r n a e h k H X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Counts.cs",
+     "statement": "\u2200 {q r n a e h k H X : \u2124},\n  PlaneCompletion.Counts q r n a e h k H X \u2192\n    \u2200 (L D : \u2124), 0 \u2264 D \u2192 D \u2264 L * k - X \u2192 (2 * L * H - n * L * (L + 1) + D - h * (h - 1)) * h + D ^ 2 \u2264 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.Counts q r n a e h k H X",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 D",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "D \u2264 L * k - X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Counts.cut",
+     "statement": "\u2200 {q r n a e h k H X : \u2124},\n  PlaneCompletion.Counts q r n a e h k H X \u2192\n    \u2200 (m j : \u2124), 0 \u2264 m \u2192 m \u2264 h \u2192 0 \u2264 j \u2192 2 * j * (q + 1) * m - n * j * (j + 1) \u2264 m * (m - 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.Counts q r n a e h k H X",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 m",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "m \u2264 h",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Counts.kpos",
+     "statement": "\u2200 {q r n a e h k H X : \u2124}, PlaneCompletion.Counts q r n a e h k H X \u2192 0 < k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.Counts q r n a e h k H X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Counts.lines",
+     "statement": "\u2200 {q r n a e h k H X : \u2124},\n  PlaneCompletion.Counts q r n a e h k H X \u2192\n    \u2200 (b L : \u2124), 2 * b * X - k * b * (b + 1) + 2 * L * (H - X) - (n - k) * L * (L + 1) \u2264 h * (h - 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.Counts q r n a e h k H X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Counts.marks",
+     "statement": "\u2200 {q r n a e h k H X : \u2124}, PlaneCompletion.Counts q r n a e h k H X \u2192 q * n + a \u2264 e",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.Counts q r n a e h k H X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Counts.nonneg",
+     "statement": "\u2200 {q r n a e h k H X : \u2124}, PlaneCompletion.Counts q r n a e h k H X \u2192 0 \u2264 X",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.Counts q r n a e h k H X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Counts.order",
+     "statement": "\u2200 {q r n a e h k H X : \u2124}, PlaneCompletion.Counts q r n a e h k H X \u2192 k \u2264 h",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.Counts q r n a e h k H X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Counts.overlap",
+     "statement": "\u2200 {q r n a e h k H X : \u2124}, PlaneCompletion.Counts q r n a e h k H X \u2192 2 * X \u2264 (2 * q - r) * (h + k) - 2 * (q - 1) * a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.Counts q r n a e h k H X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Counts.pos",
+     "statement": "\u2200 {q r n a e h k H X : \u2124}, PlaneCompletion.Counts q r n a e h k H X \u2192 0 < h",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.Counts q r n a e h k H X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Counts.rest",
+     "statement": "\u2200 {q r n a e h k H X : \u2124}, PlaneCompletion.Counts q r n a e h k H X \u2192 e - q * (n - h) \u2264 H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.Counts q r n a e h k H X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PlaneCompletion.Counts.size",
+     "statement": "\u2200 {q r n a e h k H X : \u2124}, PlaneCompletion.Counts q r n a e h k H X \u2192 n = q ^ 2 + q + 1 - r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "PlaneCompletion.Counts q r n a e h k H X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 53,
+  "lean_lines": 7298,
+  "build_seconds": 50,
+  "challenge_sorries": 27,
+  "checked_at": "2026-12-27T21:37:05Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52174736375"
+ },
  "jasondavies/rectangle-free-18x31": {
   "repo": "jasondavies/rectangle-free-18x31",
   "path": "",
