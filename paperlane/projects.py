@@ -44,3 +44,31 @@ if __name__ == "__main__":
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
         print("matrix=" + json.dumps({"include": jobs}), file=out)
         print("count=" + str(len(jobs)), file=out)
+
+
+def attach(days, results, history, links, read):
+    """Bind only reviewed links to the matching version, path and pinned checkout."""
+    for day in days:
+        for paper in day["papers"]:
+            source = paper.get("source", "hexagon" if day.get("source") == "hexagon" else "arxiv")
+            name = f'{source}:{paper["id"]}v{paper.get("version", 1)}'
+            spec = links.get(name)
+            if not spec:
+                continue
+            validate(spec)
+            repo, path, revision = spec["repo"], spec["path"], spec["revision"]
+            token = key(spec)
+            report = "_projects/" + token
+            for link in (paper.get("signals") or {}).get("github", []):
+                if link["repo"].lower() != repo.lower() or not link.get("lean"):
+                    continue
+                if link.get("discovery_url") not in (None, "", spec["url"]) or link.get("linked_revision") not in (None, revision):
+                    continue
+                result = read(token + ".json").get(repo)
+                if not result or result.get("commit") != revision or result.get("path") != path or result.get("repo") != repo:
+                    continue
+                link.update(project_key=report, project_hint=path, linked_revision=revision,
+                            discovery_url=spec["url"], lean_paths=[path + "/lean-toolchain", path + "/" + spec["lake"]])
+                link.pop("revision_unresolved", None)
+                results[report] = result
+                history[report] = read(token + "-history.json").get(repo, [])

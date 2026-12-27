@@ -118,3 +118,11 @@ The v1 manifest includes the source revision and download digests. Fixed ZIP sna
 To freeze a release, run a site build from a clean checkout with `PAPERLANE_DATA_REVISION=$(git rev-parse HEAD)` and the production base URL, then run `python3 scripts/freeze_dataset.py`. The filename contains the latest observed check date and the abbreviated revision. A subsequent site build publishes the archived file alongside the rolling downloads.
 
 The public table uses `coverage_by_day` instead. It reconstructs counts from each day's own Git tree using the current matching rules. Revisions are included with the counts. A library added later does not increase a previous day's total. The last row is a live partial day. Discovery fills missing recent days on its normal schedule. To backfill a gap, run `python3 -m scripts.coverage_history YYYY-MM-DD YYYY-MM-DD` in a full checkout with inclusive UTC dates.
+
+### Papers sharing a repository
+
+Use the report and badge URLs supplied by the paper API. A repository can host several independent Lake projects. The general repository URL still describes the repository check. A reviewed paper can instead point to a dedicated report under `lean/_projects/`. Its identifier hashes the lowercased repository name, full Git revision and exact directory. Two papers citing the same checkout and directory can share one result. A different directory or revision gets a separate check.
+
+The reviewed links in `data/project-links.json` specify a source ID, paper version, citation URL, commit, directory and Lake configuration. The manual **Pinned paper projects** workflow checks up to 12 missing targets per run. Each result and its history are published independently under `data/scoped/`. The renderer checks the project identity and paper version before displaying a badge. A checkout without the requested commit cannot establish a match. A green badge covers the project at that revision. Assessing which statements correspond to the paper requires separate evidence.
+
+In `lean/v1/stats.json`, `projects` and `project_statuses` count linked project reports. The repository totals group by repository name and use its most recent linked check. Downloadable build rows retain the real repository name, project directory, commit and immutable receipt.

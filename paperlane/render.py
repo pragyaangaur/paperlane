@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime, parsedate_to_datetime
 from pathlib import Path
 
-from . import artifacts, badge, coverage, hexagon, leancheck, licenses, paper_requests, signals
+from . import artifacts, badge, coverage, hexagon, leancheck, licenses, paper_requests, projects as pinned, signals
 
 
 ASSETS = Path(__file__).parent / "assets"
@@ -170,13 +170,17 @@ def authors_text(authors, limit=6):
 LEAN_ORDER = {s: i for i, s in enumerate(leancheck.STATUSES)}
 
 
+def report_key(link):
+    return link.get("project_key", link["repo"])
+
+
 def matched_papers(results, days):
     """Only expose repository results associated with the current catalogue links."""
     matches = {repo: [] for repo in results}
     for paper, day in catalogue_papers(days):
         for link in paper["signals"]["github"]:
             if leancheck.linked_result(link, results):
-                matches[link["repo"]].append((paper, day))
+                matches[report_key(link)].append((paper, day))
     return matches
 
 
@@ -403,11 +407,12 @@ def correction_url(subject, report, record=None):
     return REPO + "/issues/new?" + urllib.parse.urlencode({"title": f"Correction for {subject}", "body": body})
 
 
-def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
+def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None, report=None):
     repo = r["repo"]
+    report = report or repo
     prefix = "../../"
-    img = f"{base}/lean/{repo}.svg"
-    page_url = f"{base}/lean/{repo}.html"
+    img = f"{base}/lean/{report}.svg"
+    page_url = f"{base}/lean/{report}.html"
     md = f"[![{badge.LEFT}: {badge.value(r)}]({img})]({page_url})"
     html_snip = f'<a href="{page_url}"><img src="{img}" alt="{badge.LEFT}: {badge.value(r)}"></a>'
     detail = (r.get("custom_build_requirement") or {}).get("description") or r.get("detail")
@@ -501,40 +506,44 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
     error_detail = detail or ""
     if error_detail and r["status"] == "fails":
         error_detail = f'{leancheck.label(r).capitalize()}. {error_detail}'
+    project_label = ""
+    if report != repo:
+        project_label = f'<p class="mono faint project-directory">Checked directory · {esc(r["path"])}</p>'
     body = f"""<div class="wrap prose lean-page simple-report">
-<header class="issue-head"><p class="kicker mono">Lean check</p><h1>{esc(result_status(r))}.</h1><p class="repo-name"><a href="https://github.com/{esc(repo)}" target="_blank" rel="noopener">{esc(repo)} ↗</a></p></header>
+<header class="issue-head"><p class="kicker mono">Lean check</p><h1>{esc(result_status(r))}.</h1><p class="repo-name"><a href="https://github.com/{esc(repo)}" target="_blank" rel="noopener">{esc(repo)} ↗</a></p>{project_label}</header>
 <section class="simple-result"><p>{esc(r["detail"] if partial_passed else status_sentence(r["status"]))}</p>
 {f'<p class="result-error">{esc(error_detail)}</p>' if error_detail and r["status"] not in ("builds", "sorry") and not partial_passed else ""}
 {warning}{custom_note}
 {build_errors_html(r)}
 {f'<p class="result-error">{esc(scope)}</p>' if scope else ""}
-<div class="badge-actions"><img src="{prefix}lean/{esc(repo)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy README badge</button>{citation_link(record_path, r, prefix)}<button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{revision}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""} · <a href="{esc(correction)}">Report a correction ↗</a></p><pre id="snip-md" hidden>{esc(md)}</pre></section>
+<div class="badge-actions"><img src="{prefix}lean/{esc(report)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy README badge</button>{citation_link(record_path, r, prefix)}<button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{revision}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""} · <a href="{esc(correction)}">Report a correction ↗</a></p><pre id="snip-md" hidden>{esc(md)}</pre></section>
 <h2>Paper{'' if len(papers) == 1 else 's'}</h2><ul class="lean-papers">{''.join(items) or '<li>Repository listed without an associated paper.</li>'}</ul>
 <details class="technical-panel"><summary>Full check details</summary>
 {"".join(mapping_scope_html(r, p) for p, _ in papers)}<dl class="facts">{facts}</dl>
 {theorem_count_html(r)}{note}{assumed}{mapping_html(r, papers)}{theorem_report_html(r)}{history_html(hist, repo, prefix)}
 <p>A passing build means the project compiles at that revision. The formal statements and their relationship to the paper require their own review.</p></details>
-<details class="technical-panel"><summary>Badge options</summary><p>The badge updates with the newest check and links to this report.</p><div class="snippet"><div class="md-bar"><span class="mono">HTML</span><button type="button" class="link mono" data-copy-from="#snip-html" data-track="copy-badge-html">copy</button></div><pre id="snip-html">{esc(html_snip)}</pre></div><p><a href="{prefix}lean/{esc(repo)}.json">Shields endpoint JSON</a></p></details></div>"""
+<details class="technical-panel"><summary>Badge options</summary><p>The badge updates with the newest check and links to this report.</p><div class="snippet"><div class="md-bar"><span class="mono">HTML</span><button type="button" class="link mono" data-copy-from="#snip-html" data-track="copy-badge-html">copy</button></div><pre id="snip-html">{esc(html_snip)}</pre></div><p><a href="{prefix}lean/{esc(report)}.json">Shields endpoint JSON</a></p></details></div>"""
     desc = f"Paperlane's Lean build check for {repo}: {leancheck.label(r)}."
-    return page(f"{repo} · Lean build · Paperlane", body, prefix, built, desc, base, "lean-repo", "", f"lean/{repo}.html")
+    return page(f"{repo} · Lean build · Paperlane", body, prefix, built, desc, base, "lean-repo", "", f"lean/{report}.html")
 
 
 def lean_index_html(results, papers_of, kept, base, built):
-    order = sorted(results.values(), key=lambda r: (LEAN_ORDER[r["status"]], r["repo"].lower()))
-    counts = {s: sum(1 for r in order if r["status"] == s) for s in leancheck.STATUSES}
+    order = sorted(results, key=lambda k: (LEAN_ORDER[results[k]["status"]], results[k]["repo"].lower(), k))
+    counts = {s: sum(1 for k in order if results[k]["status"] == s) for s in leancheck.STATUSES}
     rows = []
-    for r in order:
-        first = papers_of[r["repo"]][0][0] if papers_of[r["repo"]] else None
+    for key in order:
+        r = results[key]
+        first = papers_of[key][0][0] if papers_of[key] else None
         title = f'<span class="t">{tex_text(first["title"])}</span>' if first else ""
-        rows.append(f'<li><a href="lean/{esc(r["repo"])}.html"><img src="lean/{esc(r["repo"])}.svg" alt="{esc(badge.value(r))}" loading="lazy">'
+        rows.append(f'<li><a href="lean/{esc(key)}.html"><img src="lean/{esc(key)}.svg" alt="{esc(badge.value(r))}" loading="lazy">'
                     f'<span class="mono repo">{esc(r["repo"])}</span>{title}'
                     + ('<span class="mono faint assumed-tag">has input documentation</span>' if leancheck.current_assumptions(r.get("assumptions") or []) else "")
                     + (f'<span class="mono faint assumed-tag">{len(r["axioms"])} extra axiom{"s" if len(r["axioms"]) != 1 else ""}</span>' if r.get("axioms") and r["status"] in ("builds", "sorry") else "") + '</a></li>')
-    summary = (f'{len(order)} repositories checked: {counts["builds"]} build with no sorry, {counts["sorry"]} build with sorry, '
+    summary = (f'{len(order)} project checks: {counts["builds"]} build with no sorry, {counts["sorry"]} build with sorry, '
                f'{counts["fails"]} fail, {counts["timeout"]} too large to build within the time limit and {counts["error"]} could not be checked.')
     body = f"""<div class="wrap">
-  <header class="issue-head"><p class="kicker mono">lean builds</p><h1>Checked <em>repositories</em></h1>
-  <p class="lede small">{len(order):,} repositories checked. Open a result to see what happened and copy its badge.</p></header>
+  <header class="issue-head"><p class="kicker mono">lean builds</p><h1>Checked <em>projects</em></h1>
+  <p class="lede small">{len(order):,} project checks. Open a result to see what happened and copy its badge.</p></header>
   <p class="mono faint"><a href="checks.html">Browse recent papers →</a></p>
   <ul class="lean-list">{''.join(rows)}</ul>
   <details class="prose lean-data technical-panel" id="data">
@@ -563,7 +572,7 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
     current = {(p["id"], repo) for repo, rows in matched_papers(results, days).items() for p, _ in rows}
     for d in sorted(days, key=lambda d: d["date"]):
         for p in d["papers"]:
-            repos = [g["repo"] for g in (p.get("signals") or {}).get("github", []) if g.get("lean") and (p["id"], g["repo"]) in current and leancheck.linked_result(g, results)]
+            repos = [report_key(g) for g in (p.get("signals") or {}).get("github", []) if g.get("lean") and (p["id"], report_key(g)) in current and leancheck.linked_result(g, results)]
             if not repos:
                 continue
             metadata = {source: p["id"], "title": p["title"], "listed": d["date"],
@@ -575,13 +584,14 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
             e = papers.setdefault(p["id"], metadata)
             if (p.get("version") or 1) >= (e.get("version") or 1):
                 e.update(metadata, listed=e["listed"], repos=e["repos"], version=p.get("version"))
-            for repo in repos:
+            for key in repos:
+                repo = results[key].get("repo", key)
                 if (e["repos"].get(repo, {}).get("linked_version") or 0) > (p.get("version") or 1):
                     continue
-                r = results[repo]
+                r = results[key]
                 lic = (licences or {}).get(repo)
-                e["repos"][repo] = {"repo": repo, "url": f"https://github.com/{repo}", "page": f"{base}/lean/{repo}.html",
-                                    "badge": f"{base}/lean/{repo}.svg", "label": leancheck.label(r),
+                e["repos"][repo] = {"repo": repo, "url": f"https://github.com/{repo}", "page": f"{base}/lean/{key}.html",
+                                    "badge": f"{base}/lean/{key}.svg", "label": leancheck.label(r),
                                     "linked_version": None if any(((g.get("discovery") or "").startswith("GitHub README") or g.get("discovery") == "linked arXiv paper") for g in (p.get("signals") or {}).get("github", []) if g["repo"] == repo) else p.get("version"),
                                     "discovery": next((g.get("discovery") for g in (p.get("signals") or {}).get("github", []) if g["repo"] == repo), None),
                                     "license": ({k: lic.get(k) for k in ("spdx", "name", "url", "checked_at")} if lic else None),
@@ -593,7 +603,7 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
                                     "paper_mapping": leancheck.paper_mapping(r, p.get("source", "arxiv"), p["id"], p.get("version")),
                                     "history": [{**{k: v for k, v in h.items() if k != "evidence"},
                                                  "record_url": f"{base}/{leancheck.history_evidence(repo, h)[0]}"}
-                                                for h in (history or {}).get(repo, [])]}
+                                                for h in (history or {}).get(key, [])]}
     for e in papers.values():
         e["repos"] = list(e["repos"].values())
         for r in e["repos"]:
@@ -703,7 +713,7 @@ A build alone cannot establish that the formal statements match the paper.</p>
     target.write_text(page(f"{name} · {checked[:10]} · Paperlane", body, "../", built, description=citation, base=base, path=path))
 
 
-def write_evidence(out, repo, r, history, base="", built=""):
+def write_evidence(out, repo, r, history, base="", built="", report=None):
     """Publish full observations and preserve legacy summary URLs even after enrichment."""
     records = [leancheck.evidence_record(repo, r)]
     for h in history:
@@ -713,7 +723,7 @@ def write_evidence(out, repo, r, history, base="", built=""):
     for path, content in dict(records).items():
         payload = json.loads(content)
         if payload["kind"] == "build-result":
-            write_citation(out, path, payload["result"], repo, f"lean/{repo}.html", base, built)
+            write_citation(out, path, payload["result"], repo, f"lean/{report or repo}.html", base, built)
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8")
@@ -729,10 +739,10 @@ def lean_site(out, results, days, kept, base, built, licences=None, history=None
         folder = out / "lean" / repo.split("/")[0]
         folder.mkdir(parents=True, exist_ok=True)
         name = repo.split("/")[1]
-        write_evidence(out, repo, r, history.get(repo, []), base, built)
+        write_evidence(out, r["repo"], r, history.get(repo, []), base, built, repo)
         (folder / f"{name}.svg").write_text(badge.svg(r))
         (folder / f"{name}.json").write_text(json.dumps(badge.endpoint(r)) + "\n")
-        (folder / f"{name}.html").write_text(lean_repo_html(r, papers_of[repo], kept, base, built, licences.get(repo), history.get(repo)))
+        (folder / f"{name}.html").write_text(lean_repo_html(r, papers_of[repo], kept, base, built, licences.get(r["repo"]), history.get(repo), repo))
         paths.append(f"lean/{repo}.html")
     (out / "lean.html").write_text(lean_index_html(results, papers_of, kept, base, built))
     data = lean_by_arxiv(results, days, base, built, licences, history)
@@ -741,7 +751,7 @@ def lean_site(out, results, days, kept, base, built, licences=None, history=None
     (out / "lean" / "arxiv").mkdir(exist_ok=True)
     for pid, e in data["papers"].items():
         best = min(e["repos"], key=lambda x: LEAN_ORDER[x["status"]])
-        (out / "lean" / "arxiv" / f"{pid.replace('/', '-')}.svg").write_text(badge.svg(results[best["repo"]]))
+        (out / "lean" / "arxiv" / f"{pid.replace('/', '-')}.svg").write_text(badge.svg(best))
     built_dt = datetime.strptime(built, "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
     (out / "lean" / "feed.xml").write_text(lean_feed(data, base, built_dt))
     hdata = lean_by_source(results, hex_days, base, built, licences, history, source="hexagon")
@@ -750,21 +760,21 @@ def lean_site(out, results, days, kept, base, built, licences=None, history=None
     (out / "lean" / "hexagon").mkdir(exist_ok=True)
     for pid, entry in hdata["papers"].items():
         best = min(entry["repos"], key=lambda x: LEAN_ORDER[x["status"]])
-        (out / "lean" / "hexagon" / f"{pid}.svg").write_text(badge.svg(results[best["repo"]]))
+        (out / "lean" / "hexagon" / f"{pid}.svg").write_text(badge.svg(best))
     combined = {"papers": {**{f"arxiv:{k}": v for k, v in data["papers"].items()}, **{f"hexagon:{k}": v for k, v in hdata["papers"].items()}}}
     (out / "feed.xml").write_text(lean_feed(combined, base, built_dt, source="all"))
     return ["lean.html"] + sorted(paths)
 
 
 def paper_builds(p):
-    return [g["build"] for g in (p.get("signals") or {}).get("github", []) if g.get("build")]
+    return [(g.get("project_key") or g["build"]["repo"], g["build"]) for g in (p.get("signals") or {}).get("github", []) if g.get("build")]
 
 
 def single_mapping_html(p):
     parts = []
-    for r in paper_builds(p):
+    for report, r in paper_builds(p):
         scope = mapping_scope_html(r, p, current_only=True)
-        results = mapping_results_html(r, p, f'../lean/{r["repo"]}.html', current_only=True)
+        results = mapping_results_html(r, p, f'../lean/{report}.html', current_only=True)
         if scope or results:
             parts.append(scope + (f'<section class="paper-correspondence"><h2>Numbered results in Lean</h2><p>Author-documented correspondence. Source links open the checked revision; a compiled lookup is reported separately.</p>{results}</section>' if results else ""))
     return "".join(parts)
@@ -772,7 +782,7 @@ def single_mapping_html(p):
 
 def single_mapping_md(p, base):
     sections = []
-    for r in paper_builds(p):
+    for report, r in paper_builds(p):
         for m in leancheck.paper_mapping(r, p.get("source", "arxiv"), p["id"], p.get("version")):
             if not m["current_version"]:
                 continue
@@ -783,7 +793,7 @@ def single_mapping_md(p, base):
                 for row in m["results"]:
                     url = row.get("source_url")
                     if not url and row.get("declaration_found"):
-                        url = f'{base}/lean/{r["repo"]}.html#theorem-{urllib.parse.quote(row["declaration"], safe="")}'
+                        url = f'{base}/lean/{report}.html#theorem-{urllib.parse.quote(row["declaration"], safe="")}'
                     link = f'[{row["declaration"]}]({url})' if url else f'`{row["declaration"]}`'
                     sections.append(f'- {row["label"]}: {link}' + (f' ({row["note"]})' if row.get("note") else ""))
             if m.get("reference") and r.get("commit"):
@@ -814,6 +824,8 @@ def catalogue_papers(days):
         linked = {}
         for earlier, _, checks in rows:
             for g in checks:
+                if g.get("project_key") and earlier.get("version") != p.get("version"):
+                    continue
                 linked.setdefault(g["repo"].lower(), {**g, "linked_version": None if ((g.get("discovery") or "").startswith("GitHub README") or g.get("discovery") == "linked arXiv paper") else earlier.get("version")})
         sig = {**p.get("signals", {}), "github": list(linked.values()), "lean_repo": bool(linked)}
         entries.append(({**p, "source": source, "signals": sig, "source_artifact": artifact}, day))
@@ -840,8 +852,8 @@ def paper_project_cards(p, results, prefix=""):
     for g in p["signals"]["github"]:
         repo = g["repo"]
         result = leancheck.linked_result(g, results)
-        report = f"{prefix}lean/{repo}.html" if result else f"https://github.com/{repo}"
-        svg = f"{prefix}lean/{repo}.svg" if result else None
+        report = f"{prefix}lean/{report_key(g)}.html" if result else f"https://github.com/{repo}"
+        svg = f"{prefix}lean/{report_key(g)}.svg" if result else None
         fallback = project_status(repo, result, results, g)
         items.append((repo, f"https://github.com/{repo}", result, report, svg, fallback))
     if p.get("source_artifact"):
@@ -886,7 +898,7 @@ def catalogue_links(p, results, prefix="", detailed=True):
         r = leancheck.linked_result(g, results)
         state = project_status(repo, r, results, g)
         status = leancheck.label(r) if r else simple_status(state)
-        path = f'{prefix}lean/{repo}.html' if r else f'https://github.com/{repo}'
+        path = f'{prefix}lean/{report_key(g)}.html' if r else f'https://github.com/{repo}'
         older = f' <span class="faint">linked in v{g["linked_version"]}</span>' if g.get("linked_version") and g["linked_version"] != p.get("version") else ""
         if g.get("discovery_url") and signals.github_repo(g["discovery_url"]):
             provenance = f' <a class="mono faint" href="{esc(g["discovery_url"])}">{esc(g.get("discovery") or "paper link")}</a>'
@@ -1022,7 +1034,7 @@ def public_check_index(entries, results, requested):
             r = leancheck.linked_result(g, results)
             mappings = leancheck.paper_mapping(r, p["source"], p["id"], p.get("version")) if r else []
             scope = next((m["scope"] for m in mappings if m["current_version"] and m.get("scope")), None)
-            projects.append({"name": repo, "status": project_status(repo, r, results, g), "scope": scope, "report": f"lean/{repo}.html" if r else f"https://github.com/{repo}", "badge": f"lean/{repo}.svg" if r else None,
+            projects.append({"name": repo, "status": project_status(repo, r, results, g), "scope": scope, "report": f"lean/{report_key(g)}.html" if r else f"https://github.com/{repo}", "badge": f"lean/{report_key(g)}.svg" if r else None,
                              "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None,
                              "custom_build": r.get("custom_build") if r else None, "project_path": r.get("path") if r else None,
                              "build_targets": r.get("build_targets") if r else None, "build_errors": r.get("build_errors") if r else None})
@@ -1061,7 +1073,7 @@ def catalogue_paper_md(p, day, results, base):
     for g in p["signals"]["github"]:
         result = leancheck.linked_result(g, results)
         repo = g["repo"]
-        links.append(f'- [{repo}]({base}/lean/{repo}.html): {leancheck.label(result)}' if result else f'- [{repo}](https://github.com/{repo}): {simple_status(project_status(repo, result, results, g))}')
+        links.append(f'- [{repo}]({base}/lean/{report_key(g)}.html): {leancheck.label(result)}' if result else f'- [{repo}](https://github.com/{repo}): {simple_status(project_status(repo, result, results, g))}')
     if p.get("source_artifact"):
         artifact = p["source_artifact"]
         result = artifact.get("result")
@@ -1170,8 +1182,9 @@ def write_build_dataset(out, entries, results, licences, base):
             if not result:
                 continue
             repo = link["repo"]
-            if repo not in records:
-                records[repo] = leancheck.evidence_record(repo, result)[0]
+            key = report_key(link)
+            if key not in records:
+                records[key] = leancheck.evidence_record(repo, result)[0]
             licence = (licences or {}).get(repo)
             custom = result.get("custom_build") or {}
             rows.append({
@@ -1186,7 +1199,7 @@ def write_build_dataset(out, entries, results, licences, base):
                 "reason": result.get("reason"), "seconds": result.get("seconds"),
                 "custom_scope": custom.get("scope"), "custom_outcome": custom.get("outcome"),
                 "license": {k: licence.get(k) for k in ("spdx", "url", "checked_at")} if licence else None,
-                "page": f"{base}/lean/{repo}.html", "record_url": f"{base}/{records[repo]}",
+                "page": f"{base}/lean/{key}.html", "record_url": f"{base}/{records[key]}",
             })
     rows.sort(key=lambda row: (row["source"], row["id"], row["repo"]))
     data = "".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n" for row in rows).encode()
@@ -1194,7 +1207,7 @@ def write_build_dataset(out, entries, results, licences, base):
     dataset.mkdir(exist_ok=True)
     (dataset / "builds.jsonl").write_bytes(data)
     manifest = {"schema": 1, "file": "builds.jsonl", "sha256": hashlib.sha256(data).hexdigest(),
-                "rows": len(rows), "repositories": len(records), "bytes": len(data),
+                "rows": len(rows), "repositories": len({row["repo"] for row in rows}), "bytes": len(data),
                 "base_url": base, "revision": os.environ.get("PAPERLANE_DATA_REVISION") or None}
     manifest["downloads"] = coverage.snapshots(dataset, rows, manifest["revision"])
     snapshots = Path("data/snapshots")
@@ -1251,8 +1264,8 @@ def public_overview(out, entries, results, history, archives, base, built):
             state = project_status(repo, r, results, g)
             item = {"name": repo, "status": state, "label": result_status(r) if r else simple_status(state)}
             if r:
-                seen.add(repo)
-                item.update(report=f"lean/{repo}.html", badge=f"lean/{repo}.svg", commit=r.get("commit"),
+                seen.add(report_key(g))
+                item.update(report=f"lean/{report_key(g)}.html", badge=f"lean/{report_key(g)}.svg", commit=r.get("commit"),
                             checked_at=r["checked_at"], path=r.get("path"),
                             **receipt_urls(base, leancheck.evidence_record(repo, r)[0], r),
                             mappings=leancheck.paper_mapping(r, p["source"], p["id"], p["version"]))
@@ -1277,7 +1290,7 @@ def public_overview(out, entries, results, history, archives, base, built):
         dates_seen = [pr["checked_at"] for pr in projects if pr.get("checked_at")]
         for pr, link in zip(projects, p["signals"]["github"]):
             if pr.get("commit"):
-                dates_seen.extend(h["checked_at"] for h in history.get(pr["name"], [])
+                dates_seen.extend(h["checked_at"] for h in history.get(report_key(link), [])
                                   if h.get("checked_at") and (h.get("evidence") or h).get("path") == pr["path"]
                                   and (not link.get("linked_revision") or link["linked_revision"] == h.get("commit")))
         if checked and dates_seen:
@@ -1312,12 +1325,16 @@ def public_overview(out, entries, results, history, archives, base, built):
         times = {h.get("checked_at") for h in history.get(repo, [])} | {result.get("checked_at")}
         daily.update(t[:10] for t in times if t)
     statuses = Counter(results[r]["status"] for r in seen)
+    latest = {}
+    for key in sorted(seen, key=lambda k: (results[k]["checked_at"], k)):
+        latest[results[key]["repo"].lower()] = results[key]["status"]
     trend = {day: daily[day] for day in dates}
     comparisons = {repo: c for repo in sorted(seen) if (c := coverage.comparison(results[repo], history.get(repo)))}
     cumulative = {d: sum(n for day, n in first_checks.items() if day <= d) for d in dates}
     stats = dict(schema=1, generated=built, clean=counts["clean"], candidate=counts["candidate_records"],
                  review=counts["review_records"], comparisons=comparisons, current_papers_by_first_check=cumulative, papers=len(entries), checked=counts["checked"], with_gaps=counts["gaps"],
-                 unlocated=counts["unlocated"], sources=sources, repositories=len(seen), repository_statuses=statuses,
+                 unlocated=counts["unlocated"], sources=sources, repositories=len(latest), projects=len(seen),
+                 repository_statuses=Counter(latest.values()), project_statuses=statuses,
                  archive_versions=sum(bool(rows) for rows in archives.values()), repository_checks_by_day=trend)
     past = leancheck.load("data/coverage-history.json")
     history_rows = {d: past[d] for d in dates[:-1] if d in past}
@@ -1349,8 +1366,8 @@ def public_overview(out, entries, results, history, archives, base, built):
 <table class="coverage-history"><thead><tr><th scope="col">UTC</th><th scope="col">Discovered</th><th scope="col">Checked</th><th scope="col">Clean</th></tr></thead><tbody>{table}</tbody></table>
 <h2>Daily repository checks</h2><p class="mono">{dates[0]} to {dates[-1]} · UTC · includes rechecks</p>
 <div class="check-trend mono">{columns}</div>
-<h2>{len(seen):,} linked repositories</h2><dl class="status-counts">{rows}</dl>
-<p>A repository shared by several papers counts once here. The chart includes historical repository checks, including projects no longer linked. We track {stats['archive_versions']:,} source archive versions separately.</p>
+<h2>{len(seen):,} projects in {stats["repositories"]:,} repositories</h2><dl class="status-counts">{rows}</dl>
+<p>A shared repository can contain independent projects. Each pinned directory and revision has its own result. The chart includes historical repository checks, including projects no longer linked. We track {stats['archive_versions']:,} source archive versions separately.</p>
 {comparison_panel(comparisons)}
 <h2>Download the research dataset</h2>
 <p>One row per paper and matched repository. Includes toolchains, proof gaps and links to build receipts. Source archives are separate.</p>
@@ -1384,6 +1401,9 @@ def build(days, out, base, built_dt=None, goatcounter=None, lean=None, licences=
     arxiv_days = sorted(days + leancheck.registered() + [d for d in discovered if d["source"] == "arxiv"], key=lambda d: d["date"], reverse=True)
     hex_days = sorted(hexagon.days(hex_data or {}) + [d for d in discovered if d["source"] == "hexagon"], key=lambda d: d["date"], reverse=True)
     leancheck.canonicalize(arxiv_days + hex_days, lean)
+    lean, history = dict(lean), dict(history or {})
+    pinned.attach(arxiv_days + hex_days, lean, history, leancheck.load("data/project-links.json"),
+                  lambda name: leancheck.load(Path("data/scoped") / name))
     entries = catalogue_papers(arxiv_days + hex_days)
     source_builds = source_builds or {}
     for p, day in entries:

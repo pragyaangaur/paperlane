@@ -846,7 +846,7 @@ def linked_project(check):
 
 def linked_result(check, results):
     """A repository badge belongs to a paper only when its explicit link matches the build."""
-    result = results.get(check["repo"])
+    result = results.get(check.get("project_key", check["repo"]))
     if not result:
         return None
     detail = {**signals.github_link_details(check.get("discovery_url") or ""), **check}

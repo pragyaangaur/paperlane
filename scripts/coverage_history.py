@@ -13,12 +13,12 @@ from pathlib import Path
 import subprocess
 import tarfile
 
-from paperlane import artifacts, discovery, hexagon, leancheck, paper_requests, render
+from paperlane import artifacts, discovery, hexagon, leancheck, paper_requests, render, projects
 
 
 def snapshot(revision):
     paths = ["lean.json", "registered.json", "hexagon.json", "discovery.json",
-             "source-builds.json", "paper-requests.json"]
+             "source-builds.json", "paper-requests.json", "project-links.json", "scoped/"]
     raw = subprocess.check_output(["git", "archive", revision, "data/days"] +
                                   [f":(glob)data/{name}*" for name in paths
                                    if subprocess.run(["git", "cat-file", "-e", f"{revision}:data/{name}"],
@@ -40,6 +40,8 @@ def stats(files):
     days += hexagon.days(files.get("hexagon.json", {}))
     days += [day for day in extra if day["source"] == "hexagon"]
     leancheck.canonicalize(days, results)
+    projects.attach(days, results, {}, files.get("project-links.json", {}),
+                    lambda name: files.get("scoped/" + name, {}))
     counts = Counter()
     for p, _ in render.catalogue_papers(days):
         outcomes = [leancheck.linked_result(g, results) for g in p["signals"]["github"]]
