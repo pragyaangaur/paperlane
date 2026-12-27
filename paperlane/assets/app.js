@@ -647,8 +647,9 @@
           var paper = index.papers[k];
           var projects = paper.projects.map(function (p) {
             var link = p.report ? '<a href="' + esc(p.report) + '">' + esc(p.name) + '</a>' : esc(p.name);
-            var button = p.badge ? '<button class="link mono" data-copy-badge="' + esc(p.badge) + '" data-report="' + esc(p.report) + '">Copy badge</button>' : "";
-            return '<div class="author-project">' + link + '<strong>' + esc(p.label) + '</strong>' + button + '</div>';
+            var evidence = p.evidence ? '<p class="author-evidence">' + esc(p.evidence) + '</p>' : "";
+            var button = p.badge ? '<button class="link mono" data-copy-badge="' + esc(paper.paper_badge || p.badge) + '" data-report="' + esc(paper.paper_badge ? paper.page : p.report) + '">Copy badge</button>' : "";
+            return '<div class="author-project">' + link + '<strong>' + esc(p.label) + '</strong>' + button + '</div>' + evidence;
           }).join("");
           return '<article class="author-work"><span class="mono">' + esc(k) + 'v' + paper.version + '</span><h2><a href="' + esc(paper.page) + '">' + esc(paper.title) + '</a></h2>' + (projects || '<p>Lean project not located yet.</p>') + '</article>';
         }).join("");

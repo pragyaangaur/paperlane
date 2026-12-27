@@ -100,3 +100,5 @@ curl -fsSL https://pragyaangaur.dev/paperlane/lean/v1/hexagon/2612.03560.json |
 ```
 
 A name match only confirms that the compiled report included that declaration. Read the author's scope and the Lean statement to assess correspondence. Missing rows in a sampled report cannot establish absence from the library. Names can be shared or spelled differently across records. Historical activity counts unique repository and observation-time pairs including retries, while coverage counts each source ID once.
+
+When a paper has a single matched repository, `paper_badge` gives its source-specific SVG path. Pair that image with the paper's `page`. For multiple projects use each project's own badge and report to avoid presenting a single status for the entire paper.

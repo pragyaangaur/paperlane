@@ -71,3 +71,12 @@ class SimilarityTests(unittest.TestCase):
         papers = {"arxiv:1": dict(title="Some graph coloring bounds in Lean", status=["unlocated"], repos=[])}
         with patch.object(similarity, "github", return_value={"items": [{"full_name":"x/graph-coloring-bounds","private":True}]}), patch.object(similarity.time,"sleep"):
             self.assertFalse(list(similarity.review(papers, 1)))
+
+
+class DeclarationSummaryTests(unittest.TestCase):
+    def test_only_count_current_positive_matches(self):
+        from paperlane.render import declaration_summary
+        old = dict(current_version=False, results=[dict(declaration_found=True)])
+        self.assertEqual(declaration_summary([old]), "")
+        current = dict(current_version=True, results=[dict(declaration_found=v) for v in (True, False, None)])
+        self.assertIn("1 of 3 mapped declarations", declaration_summary([old, current]))

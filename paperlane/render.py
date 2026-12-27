@@ -852,6 +852,10 @@ def paper_project_cards(p, results, prefix=""):
             detail = f'<p class="progress-return">{esc(result.get("detail") or "")}</p>'
         if result:
             detail += build_errors_html(result)
+            if not result.get("artifact_id") and p.get("id"):
+                summary = declaration_summary(leancheck.paper_mapping(result, p.get("source", "arxiv"), p["id"], p.get("version")))
+                if summary:
+                    detail += f'<p class="result-note">{esc(summary)} See the formalization details below for scope and source links.</p>'
         rows.append(f'<li><div><a href="{esc(code)}" class="project-name">{esc(name)}</a><span class="status-pill {status}">{esc(result_status(result) if result else simple_status(status))}</span></div>{detail}<div class="request-actions">{actions}{date}</div></li>')
     return '<ul class="request-projects paper-projects">' + ''.join(rows) + '</ul>'
 
@@ -1164,6 +1168,18 @@ def write_build_dataset(out, entries, results, licences, base):
     (dataset / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
+def declaration_summary(mappings):
+    """Count positive name matches for this version only, including sampled reports."""
+    rows = [row for m in mappings if m["current_version"] for row in m["results"]]
+    if not rows:
+        return ""
+    found = sum(row["declaration_found"] is True for row in rows)
+    if found == 0:
+        return "Mapped declarations have not been confirmed in the displayed report."
+    noun = "declaration" if len(rows) == 1 else "declarations"
+    return f"{found} of {len(rows)} mapped {noun} found in the compiled report."
+
+
 def public_overview(out, entries, results, history, archives, base, built):
     """Generate exact paper lookups, a compact author index and reproducible counts."""
     from collections import Counter
@@ -1186,6 +1202,9 @@ def public_overview(out, entries, results, history, archives, base, built):
                             checked_at=r["checked_at"], path=r.get("path"),
                             **receipt_urls(base, leancheck.evidence_record(repo, r)[0], r),
                             mappings=leancheck.paper_mapping(r, p["source"], p["id"], p["version"]))
+                summary = declaration_summary(item["mappings"])
+                if summary:
+                    item["evidence"] = summary
             projects.append(item)
         if p.get("source_artifact"):
             r = p["source_artifact"].get("result")
@@ -1206,11 +1225,15 @@ def public_overview(out, entries, results, history, archives, base, built):
         page_url = f"p/{slug}.html"
         record = dict(schema=1, key=key, version=p["version"], title=p["title"], authors=p.get("authors", []),
                       source_url=p["links"]["abs"], page=base + "/" + page_url, projects=projects)
+        # Multi-project badges can reflect another project's status. Offer the
+        # paper-level shortcut only for a single checked repository.
+        if len(projects) == 1 and "commit" in projects[0]:
+            record["paper_badge"] = f'lean/{p["source"]}/{anchor(p)}.svg'
         folder = dataset / p["source"]
         folder.mkdir(exist_ok=True)
         (folder / (anchor(p) + ".json")).write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n")
-        cards[key] = dict(title=p["title"], version=p["version"], page=page_url,
-                          projects=[{k: pr[k] for k in ("name", "label", "badge", "report") if k in pr} for pr in projects])
+        cards[key] = dict(title=p["title"], version=p["version"], page=page_url, paper_badge=record.get("paper_badge"),
+                          projects=[{k: pr[k] for k in ("name", "label", "badge", "report", "evidence") if k in pr} for pr in projects])
         for author in dict.fromkeys(p.get("authors", [])):
             if author.strip():
                 names.setdefault(author, []).append(key)
