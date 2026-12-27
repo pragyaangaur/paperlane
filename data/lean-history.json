@@ -433448,6 +433448,1542 @@
    "axiom_count": 0
   }
  ],
+ "georgevenven/Match3-Research": [
+  {
+   "checked_at": "2026-12-27T06:23:36Z",
+   "commit": "e84c39477b8cee19325fa1ff3a65acdac42edbd2",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 4284,
+   "declarations": {
+    "theorems": 1577,
+    "definitions": 1291,
+    "types": 54,
+    "axioms": 0
+   },
+   "build_seconds": 688,
+   "lean_files": 358,
+   "lean_lines": 103636,
+   "toolchain": "leanprover/lean4:v4.24.0",
+   "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "georgevenven/Match3-Research",
+    "path": "work",
+    "commit": "e84c39477b8cee19325fa1ff3a65acdac42edbd2",
+    "toolchain": "leanprover/lean4:v4.24.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 816,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [
+     "sprint/Columns/axioms.txt",
+     "sprint/Arithmetic/BMM/axioms.txt"
+    ],
+    "external_inputs": null,
+    "reports": [
+     "verification",
+     "sprint/verification.txt",
+     "foundations/two-layer-positional/verification.txt"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 4284,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 1577,
+     "definitions": 1291,
+     "types": 54,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 1577,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "ActiveRows.bound",
+       "statement": "∀ {N C L R : ℕ} {r : CountOracle.Rule N} {O : CountOracle.Oracle N} {P : Finset ℕ} (S : Finset (Fin N)),\n  CountOracle.implements r C O →\n    P.Nonempty →\n      (∀ p ∈ P, Nat.Prime p) →\n        (∀ p ∈ P, p ≤ R) →\n          0 < R →\n            ∀ (x : Fin N → ℕ),\n              (∀ (i j k : Fin N), CountOracle.add x i j k < 2 ^ L) →\n                ∀ t < 2 ^ L,\n                  ∀ (s : ℕ),\n                    90 * R ^ s ≤ C →\n                      have a := CountGreedy.run (ActiveRows.mask S O) C P x t s;\n                      0 < a ∧\n                        a ≤ R ^ s ∧ P.card ^ s * PrimeLoss.bad (ActiveRows.active S r) x t a ≤ S.card * N ^ 2 * L ^ s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ho",
+         "type": "CountOracle.implements r C O",
+         "type_truncated": false
+        },
+        {
+         "name": "hP",
+         "type": "P.Nonempty",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "∀ p ∈ P, Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "∀ p ∈ P, p ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "hR",
+         "type": "0 < R",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "∀ (i j k : Fin N), CountOracle.add x i j k < 2 ^ L",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "t < 2 ^ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "90 * R ^ s ≤ C",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ActiveRows.initial",
+       "statement": "∀ {N : ℕ} (S : Finset (Fin N)) (r : CountOracle.Rule N) (x : Fin N → ℕ) (t : ℕ),\n  PrimeLoss.bad (ActiveRows.active S r) x t 1 ≤ S.card * N ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ActiveRows.masked",
+       "statement": "∀ {N C : ℕ} {r : CountOracle.Rule N} {O : CountOracle.Oracle N},\n  CountOracle.implements r C O →\n    ∀ (S : Finset (Fin N)), CountOracle.implements (ActiveRows.active S r) C (ActiveRows.mask S O)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ho",
+         "type": "CountOracle.implements r C O",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (i : Fin N), x i < C",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AffineExample.bounds",
+       "statement": "∀ {N : ℕ},\n  3 ≤ N → 3 ∣ N → ∀ (i : Fin N), AffineExample.x i < N ^ 3 ∧ AffineExample.x i % N = (AffineExample.start N + ↑i) % N",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "3 ≤ N",
+         "type_truncated": false
+        },
+        {
+         "name": "h3",
+         "type": "3 ∣ N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AffineExample.hit_iff",
+       "statement": "∀ {N : ℕ},\n  3 ≤ N →\n    3 ∣ N →\n      ∀ (i j k : Fin N), (AffineExample.x i + AffineExample.x j + AffineExample.x k) % N ^ 3 = 0 ↔ ↑i + ↑j + ↑k = N",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "3 ≤ N",
+         "type_truncated": false
+        },
+        {
+         "name": "h3",
+         "type": "3 ∣ N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AffineExample.injective",
+       "statement": "∀ {N : ℕ},\n  3 ≤ N → (Function.Injective fun i => AffineExample.x i % N) ∧ Function.Injective fun i => AffineExample.x i / N",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "3 ≤ N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AffineExample.support",
+       "statement": "∀ {N : ℕ},\n  3 ≤ N →\n    ∀ (a : ℕ),\n      (Finset.image (fun b => AffineExample.x b.1 + AffineExample.x b.2)\n            {b | (a + (AffineExample.x b.1 + AffineExample.x b.2)) % N = 0}).card ≤\n        2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "3 ≤ N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AllEncoding.correct",
+       "statement": "∀ {N M : ℕ} [inst : NeZero N] [NeZero M],\n  5 ≤ N →\n    N < M →\n      ∀ (a b : DisjointCounts.Bits (AllEncoding.k N)),\n        (∃ j l, AllEncoding.xs N M a b 0 + AllEncoding.xs N M a b j + AllEncoding.xs N M a b l = 0) ↔\n          DisjointCounts.meets a b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AllEncoding.1666412190._hygCtx._hyg.8",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AllEncoding.1666412190._hygCtx._hyg.11",
+         "type": "NeZero M",
+         "type_truncated": false
+        },
+        {
+         "name": "hN",
+         "type": "5 ≤ N",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "N < M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AllEncoding.encode_valid",
+       "statement": "∀ {N M : ℕ} (a b : DisjointCounts.Bits (AllEncoding.k N)) (j : Fin N),\n  AllEncoding.Valid N M (AllEncoding.encode N M a b j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AllEncoding.exists_target_zmod_eq_zero_iff",
+       "statement": "∀ {N M : ℕ},\n  5 ≤ N →\n    N < M →\n      ∀ (x : Fin N → ℕ),\n        (∀ (j : Fin N), AllEncoding.Valid N M (x j)) →\n          ∀ (i : Fin N),\n            x i = 1 →\n              ((∃ j l, ↑(x i) + ↑(x j) + ↑(x l) = 0) ↔\n                ∃ t, AllEncoding.InRange N t ∧ (∃ j, x j = t) ∧ ∃ l, x l = M - 1 - t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hN",
+         "type": "5 ≤ N",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "N < M",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "∀ (j : Fin N), AllEncoding.Valid N M (x j)",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "x i = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AllEncoding.low_lt_high",
+       "statement": "∀ {N M t₁ t₂ : ℕ}, 5 ≤ N → N < M → AllEncoding.InRange N t₁ → AllEncoding.InRange N t₂ → t₁ < M - 1 - t₂",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hN",
+         "type": "5 ≤ N",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "N < M",
+         "type_truncated": false
+        },
+        {
+         "name": "h₁",
+         "type": "AllEncoding.InRange N t₁",
+         "type_truncated": false
+        },
+        {
+         "name": "h₂",
+         "type": "AllEncoding.InRange N t₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AllEncoding.mod_eq_zero_iff_eq",
+       "statement": "∀ {M s : ℕ}, 0 < s → s < 2 * M → (s % M = 0 ↔ s = M)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hpos",
+         "type": "0 < s",
+         "type_truncated": false
+        },
+        {
+         "name": "hlt",
+         "type": "s < 2 * M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AllEncoding.pair_sum_mod_eq_zero_iff",
+       "statement": "∀ {N M u v : ℕ},\n  5 ≤ N →\n    N < M →\n      AllEncoding.Valid N M u →\n        AllEncoding.Valid N M v →\n          ((1 + u + v) % M = 0 ↔ ∃ t, AllEncoding.InRange N t ∧ (u = t ∧ v = M - 1 - t ∨ u = M - 1 - t ∧ v = t))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hN",
+         "type": "5 ≤ N",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "N < M",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "AllEncoding.Valid N M u",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "AllEncoding.Valid N M v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AllEncoding.target",
+       "statement": "∀ {N M : ℕ} [inst : NeZero N] [NeZero M],\n  5 ≤ N → N < M → ∀ (a b : DisjointCounts.Bits (AllEncoding.k N)), AllEncoding.xs N M a b 0 = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AllEncoding.1748803355._hygCtx._hyg.8",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AllEncoding.1748803355._hygCtx._hyg.11",
+         "type": "NeZero M",
+         "type_truncated": false
+        },
+        {
+         "name": "hN",
+         "type": "5 ≤ N",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "N < M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AllEncoding.valid_bounds",
+       "statement": "∀ {N M v : ℕ}, 5 ≤ N → N < M → AllEncoding.Valid N M v → 1 ≤ v ∧ v ≤ M - 3",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hN",
+         "type": "5 ≤ N",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "N < M",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "AllEncoding.Valid N M v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AllEncoding.xs_eq_cast",
+       "statement": "∀ (N M : ℕ) (a b : DisjointCounts.Bits (AllEncoding.k N)) (j : Fin N),\n  AllEncoding.xs N M a b j = ↑(AllEncoding.encode N M a b j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AlphabetTransfer.equivalence",
+       "statement": "∀ (A : AlphabetTransfer.Allowed) (task : LengthBridge.Task),\n  ((AlphabetTransfer.easy A task fun n => n + 1) ↔ AlphabetTransfer.easy A task fun n => n ^ 3) ∧\n    ((AlphabetTransfer.easy A task fun n => n ^ 3) ↔ AlphabetTransfer.easy A task fun n => n ^ 4)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AlphabetTransfer.iff_all",
+       "statement": "∀ {k : ℕ} {task : LengthBridge.Task} {A : AlphabetTransfer.Allowed} {U : ℕ → ℕ},\n  (∀ᶠ (n : ℕ) in Filter.atTop, n ≤ U n) →\n    (∀ᶠ (n : ℕ) in Filter.atTop, U n ≤ n ^ k) → (AlphabetTransfer.easy A task U ↔ AlphabetTransfer.allPoly A task)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop, n ≤ U n",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop, U n ≤ n ^ k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AlphabetTransfer.linear",
+       "statement": "∀ (A : AlphabetTransfer.Allowed) (task : LengthBridge.Task),\n  (AlphabetTransfer.easy A task fun n => n + 1) ↔ AlphabetTransfer.allPoly A task",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AlphabetTransfer.power",
+       "statement": "∀ {k : ℕ} (A : AlphabetTransfer.Allowed) (task : LengthBridge.Task),\n  1 ≤ k → ((AlphabetTransfer.easy A task fun n => n ^ k) ↔ AlphabetTransfer.allPoly A task)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "1 ≤ k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AlphabetTransfer.resize",
+       "statement": "∀ {n r M B w : ℕ} {task : LengthBridge.Task} {A : AlphabetTransfer.Allowed},\n  LengthBridge.adequate task n r →\n    0 < B → 9 * M ≤ B → AlphabetTransfer.feasible A task (n * r) B w → AlphabetTransfer.feasible A task n M (9 * w)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "LengthBridge.adequate task n r",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "0 < B",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "9 * M ≤ B",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "AlphabetTransfer.feasible A task (n * r) B w",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AlphabetTransfer.shape",
+       "statement": "∀ {n : ℕ} (k : ℕ),\n  9 ≤ n →\n    n ≤ AlphabetTransfer.large k n ∧\n      AlphabetTransfer.large k n ≤ n ^ (max k 3 + 1) ∧\n        n ^ 2 < AlphabetTransfer.mult k n - 1 ∧ 9 * n ^ k ≤ AlphabetTransfer.large k n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "9 ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AlphabetTransfer.specialize",
+       "statement": "∀ {k : ℕ} {task : LengthBridge.Task} {A : AlphabetTransfer.Allowed} {U : ℕ → ℕ},\n  AlphabetTransfer.allPoly A task → (∀ᶠ (n : ℕ) in Filter.atTop, U n ≤ n ^ k) → AlphabetTransfer.easy A task U",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "AlphabetTransfer.allPoly A task",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop, U n ≤ n ^ k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AlphabetTransfer.upward",
+       "statement": "∀ {task : LengthBridge.Task} {A : AlphabetTransfer.Allowed} {U : ℕ → ℕ},\n  (∀ᶠ (n : ℕ) in Filter.atTop, n ≤ U n) → AlphabetTransfer.easy A task U → AlphabetTransfer.allPoly A task",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop, n ≤ U n",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "AlphabetTransfer.easy A task U",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorBank.Reference.small",
+       "statement": "∀ {N M : ℕ} {b : Fin N → ZMod M} {a : Fin N → ℝ}, AnchorBank.Reference b a → ∀ (j : Fin N), |a j| ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AnchorBank.Reference b a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorBank.Reference.source",
+       "statement": "∀ {N M : ℕ} {b : Fin N → ZMod M} {a : Fin N → ℝ}, AnchorBank.Reference b a → ∀ (j : Fin N), a j ≠ 0 → b j = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AnchorBank.Reference b a",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a j ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorBank.Reference.sum",
+       "statement": "∀ {N M : ℕ} {b : Fin N → ZMod M} {a : Fin N → ℝ}, AnchorBank.Reference b a → ∑ j, a j = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AnchorBank.Reference b a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorBank.error",
+       "statement": "∀ {N M L : ℕ} {R : ℝ} [inst : NeZero M] [NeZero N] (mode : FourierLayer.Mode),\n  2 ≤ L →\n    R = 2 ^ L →\n      N ≤ 2 ^ L →\n        M ≤ 2 ^ L →\n          ∀ (u : ZMod M) {b : Fin N → ZMod M} {a : Fin N → ℝ},\n            AnchorBank.Reference b a →\n              ∀ (v : Fin N → ℂ) (V : ℝ),\n                (∀ (j : Fin N), ‖v j‖ ≤ V) →\n                  V ≤ 4 * R ^ 2 →\n                    ‖AnchorBank.run mode R L u b a v - Transforms.exact u b v‖ ≤ 2 / R ^ 24 + ↑N * (1 / R ^ 10 * V)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnchorBank.1202741468._hygCtx._hyg.14",
+         "type": "NeZero M",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AnchorBank.1202741468._hygCtx._hyg.17",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "2 ≤ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hR",
+         "type": "R = 2 ^ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "N ≤ 2 ^ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "M ≤ 2 ^ L",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "AnchorBank.Reference b a",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "∀ (j : Fin N), ‖v j‖ ≤ V",
+         "type_truncated": false
+        },
+        {
+         "name": "hV",
+         "type": "V ≤ 4 * R ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorBank.marker",
+       "statement": "∀ {N M : ℕ} (R : ℝ) (L : ℕ) (u : ZMod M) {b : Fin N → ZMod M} {a : Fin N → ℝ},\n  AnchorBank.Reference b a → ∀ (h : ℕ), AnchorRaw.Marker (fun j => FixedScores.score R L u (b j) h) a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "AnchorBank.Reference b a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorBank.roundoff",
+       "statement": "∀ {N M L : ℕ} {R : ℝ} [NeZero M] [NeZero N] (mode : FourierLayer.Mode),\n  2 ≤ L →\n    R = 2 ^ L →\n      N ≤ 2 ^ L →\n        M ≤ 2 ^ L →\n          ∀ (u : ZMod M) {b : Fin N → ZMod M} {a : Fin N → ℝ},\n            AnchorBank.Reference b a →\n              ∀ (v : Fin N → ℂ),\n                (∀ (j : Fin N), ‖v j‖ ≤ 4 * R ^ 2) →\n                  ‖AnchorBank.run mode R L u b a v - Transforms.transform L u b v‖ ≤ 2 / R ^ 24",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnchorBank.3957555404._hygCtx._hyg.14",
+         "type": "NeZero M",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.AnchorBank.3957555404._hygCtx._hyg.17",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "2 ≤ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hR",
+         "type": "R = 2 ^ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "N ≤ 2 ^ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "M ≤ 2 ^ L",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "AnchorBank.Reference b a",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "∀ (j : Fin N), ‖v j‖ ≤ 4 * R ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorHead.coord_error",
+       "statement": "∀ {N : ℕ} [NeZero N] {R : ℝ} (mode : FourierLayer.Mode),\n  4 ≤ R →\n    Grid.q R 1 = 1 →\n      ↑N ≤ R →\n        ∀ (s t a v : Fin N → ℝ),\n          (∀ (j : Fin N), s j ≤ 0) →\n            (∀ (j : Fin N), t j ≤ 0) →\n              AnchorRaw.Marker s a →\n                (∀ (j : Fin N), |GenericHead.expVal mode R (s j) - Real.exp (t j)| ≤ R ^ 3 / R ^ 192) →\n                  (∀ (j : Fin N), |v j| ≤ 4 * R ^ 2) →\n                    |AnchorHead.coord mode R s a v - ∑ j, Real.exp (t j) * v j| ≤ R ^ 16 / R ^ 192",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnchorHead.3535828692._hygCtx._hyg.5",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "4 ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "ho",
+         "type": "Grid.q R 1 = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "↑N ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "∀ (j : Fin N), s j ≤ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "∀ (j : Fin N), t j ≤ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "AnchorRaw.Marker s a",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "∀ (j : Fin N), |GenericHead.expVal mode R (s j) - Real.exp (t j)| ≤ R ^ 3 / R ^ 192",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "∀ (j : Fin N), |v j| ≤ 4 * R ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorHead.error",
+       "statement": "∀ {N : ℕ} [NeZero N] {R : ℝ} (mode : FourierLayer.Mode),\n  4 ≤ R →\n    Grid.q R 1 = 1 →\n      ↑N ≤ R →\n        ∀ (s t a : Fin N → ℝ) (v : Fin N → ℂ),\n          (∀ (j : Fin N), s j ≤ 0) →\n            (∀ (j : Fin N), t j ≤ 0) →\n              AnchorRaw.Marker s a →\n                (∀ (j : Fin N), |GenericHead.expVal mode R (s j) - Real.exp (t j)| ≤ R ^ 3 / R ^ 192) →\n                  (∀ (j : Fin N), ‖v j‖ ≤ 4 * R ^ 2) →\n                    ‖AnchorHead.moment mode R s a v - ∑ j, ↑(Real.exp (t j)) * v j‖ ≤ 1 / R ^ 170",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnchorHead.1202741468._hygCtx._hyg.5",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "4 ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "ho",
+         "type": "Grid.q R 1 = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "↑N ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "∀ (j : Fin N), s j ≤ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "∀ (j : Fin N), t j ≤ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "AnchorRaw.Marker s a",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "∀ (j : Fin N), |GenericHead.expVal mode R (s j) - Real.exp (t j)| ≤ R ^ 3 / R ^ 192",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "∀ (j : Fin N), ‖v j‖ ≤ 4 * R ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorHead.size",
+       "statement": "∀ {N : ℕ} {R : ℝ},\n  4 ≤ R →\n    ↑N ≤ R →\n      ∀ (t v : Fin N → ℝ),\n        (∀ (j : Fin N), t j ≤ 0) → (∀ (j : Fin N), |v j| ≤ 4 * R ^ 2) → |∑ j, Real.exp (t j) * v j| ≤ R ^ 4",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "4 ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "↑N ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "∀ (j : Fin N), t j ≤ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "∀ (j : Fin N), |v j| ≤ 4 * R ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorMatrix.dimensions",
+       "statement": "∀ {A : Type} [inst : Fintype A] (L P : ℕ),\n  Fintype.card (AnchorMatrix.H L) = 48 * L + 2 ∧\n    Fintype.card (AnchorMatrix.I A L P) = 2 * L + 7 + P + 2 * Fintype.card A ∧\n      Fintype.card (AnchorMatrix.H L × AnchorMatrix.O A P) = (48 * L + 2) * (P + 2 * Fintype.card A + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorMatrix.keep",
+       "statement": "∀ {A : Type} {N M L P : ℕ} [inst : Fintype A] (mode : FourierLayer.Mode),\n  2 ≤ L →\n    N ≤ 2 ^ L →\n      ∀ (x : Fin N → AnchorMatrix.Port A M P) (i : Fin N) (k : Fin P),\n        (∀ (j : Fin N), (x j).metaData k ≤ 2 ^ L) →\n          (∀ (j : Fin N), (x i).tag = (x j).tag → (x j).metaData k = (x i).metaData k) →\n            MeanOps.nearest (AnchorMatrix.run mode L x i (none, some (Sum.inl k))) = (x i).metaData k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hl",
+         "type": "2 ≤ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "N ≤ 2 ^ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "∀ (j : Fin N), (x j).metaData k ≤ 2 ^ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "∀ (j : Fin N), (x i).tag = (x j).tag → (x j).metaData k = (x i).metaData k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorMatrix.raw",
+       "statement": "∀ {A : Type} {N M P : ℕ} [inst : Fintype A] (mode : FourierLayer.Mode) (L : ℕ) (x : Fin N → AnchorMatrix.Port A M P)\n  (i : Fin N) (h : Fin (48 * L + 1)) (o : AnchorMatrix.O A P),\n  AnchorMatrix.run mode L x i (some h, o) =\n    GenericHead.head mode (2 ^ L) (fun j => FixedScores.score (2 ^ L) L (x i).ask (x j).src ↑h) fun j =>\n      AnchorMatrix.payload L (x j) o",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorMatrix.realize",
+       "statement": "∀ {A : Type} {N M P : ℕ} [inst : Fintype A] (mode : FourierLayer.Mode) (L : ℕ) (x : Fin N → AnchorMatrix.Port A M P)\n  (i : Fin N) (c : A),\n  AnchorMatrix.decode (AnchorMatrix.run mode L x i) c =\n    AnchorBank.run mode (2 ^ L) L (x i).ask (fun j => (x j).src) (fun j => (x j).marker) fun j => (x j).signal c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorRaw.Marker.small",
+       "statement": "∀ {N : ℕ} {s a : Fin N → ℝ}, AnchorRaw.Marker s a → ∀ (j : Fin N), |a j| ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AnchorRaw.Marker s a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorRaw.Marker.sum",
+       "statement": "∀ {N : ℕ} {s a : Fin N → ℝ}, AnchorRaw.Marker s a → ∑ j, a j = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AnchorRaw.Marker s a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorRaw.Marker.where_zero",
+       "statement": "∀ {N : ℕ} {s a : Fin N → ℝ}, AnchorRaw.Marker s a → ∀ (j : Fin N), a j ≠ 0 → s j = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AnchorRaw.Marker s a",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a j ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorRaw.bounds",
+       "statement": "∀ {N : ℕ} {R : ℝ} (mode : FourierLayer.Mode),\n  4 ≤ R →\n    Grid.q R 1 = 1 →\n      ↑N ≤ R →\n        ∀ (s : Fin N → ℝ),\n          (∀ (j : Fin N), s j ≤ 0) → (∃ i, s i = 0) → 1 ≤ AnchorRaw.Z mode R s ∧ AnchorRaw.Z mode R s ≤ R",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "4 ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "ho",
+         "type": "Grid.q R 1 = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "↑N ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "∀ (j : Fin N), s j ≤ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hz",
+         "type": "∃ i, s i = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorRaw.exists_zero",
+       "statement": "∀ {N : ℕ} {s a : Fin N → ℝ}, AnchorRaw.Marker s a → ∃ i, s i = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "AnchorRaw.Marker s a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorRaw.flag",
+       "statement": "∀ {N : ℕ} {R : ℝ} [NeZero N] (mode : FourierLayer.Mode),\n  4 ≤ R →\n    Grid.q R 1 = 1 →\n      ↑N ≤ R →\n        ∀ (s a : Fin N → ℝ),\n          1 ≤ AnchorRaw.Z mode R s →\n            AnchorRaw.Z mode R s ≤ R →\n              AnchorRaw.Marker s a → |AnchorRaw.raw mode R s (Grid.q R ∘ a) - 1| ≤ R ^ 8 / R ^ 192",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnchorRaw.3425317802._hygCtx._hyg.8",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "4 ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "ho",
+         "type": "Grid.q R 1 = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "↑N ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "hz",
+         "type": "1 ≤ AnchorRaw.Z mode R s",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "AnchorRaw.Z mode R s ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "AnchorRaw.Marker s a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorRaw.scaled",
+       "statement": "∀ {N : ℕ} {R : ℝ} [NeZero N] (mode : FourierLayer.Mode),\n  4 ≤ R →\n    ↑N ≤ R →\n      ∀ (s v : Fin N → ℝ),\n        1 ≤ AnchorRaw.Z mode R s →\n          AnchorRaw.Z mode R s ≤ R →\n            (∀ (j : Fin N), |v j| ≤ 4 * R ^ 2) →\n              |AnchorRaw.raw mode R s v - ∑ j, GenericHead.expVal mode R (s j) * v j| ≤ R ^ 6 / R ^ 192",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnchorRaw.52141077._hygCtx._hyg.8",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "4 ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "↑N ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "hz",
+         "type": "1 ≤ AnchorRaw.Z mode R s",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "AnchorRaw.Z mode R s ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "∀ (j : Fin N), |v j| ≤ 4 * R ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchorRaw.signal",
+       "statement": "∀ {N : ℕ} {R : ℝ} [NeZero N] (mode : FourierLayer.Mode),\n  4 ≤ R →\n    ↑N ≤ R →\n      ∀ (s t v : Fin N → ℝ),\n        1 ≤ AnchorRaw.Z mode R s →\n          AnchorRaw.Z mode R s ≤ R →\n            (∀ (j : Fin N), |GenericHead.expVal mode R (s j) - Real.exp (t j)| ≤ R ^ 3 / R ^ 192) →\n              (∀ (j : Fin N), |v j| ≤ 4 * R ^ 2) →\n                |AnchorRaw.raw mode R s v - ∑ j, Real.exp (t j) * v j| ≤ R ^ 8 / R ^ 192",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AnchorRaw.1204721835._hygCtx._hyg.8",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "4 ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "↑N ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "hz",
+         "type": "1 ≤ AnchorRaw.Z mode R s",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "AnchorRaw.Z mode R s ≤ R",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "∀ (j : Fin N), |GenericHead.expVal mode R (s j) - Real.exp (t j)| ≤ R ^ 3 / R ^ 192",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "∀ (j : Fin N), |v j| ≤ 4 * R ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Anchored.reduction",
+       "statement": "∀ {N M H m p n : ℕ} [inst : NeZero N] (A : Anchored.Family N M H m),\n  Anchored.bits A p →\n    ∀ (z : ZMod M) (S : Finset (Fin N)) (l r : DisjointCounts.Bits n → Fin N → ZMod M),\n      (∀ (a b : DisjointCounts.Bits n), RealLower.assemble S l r a b 0 = z) →\n        (∀ (a b : DisjointCounts.Bits n),\n            Anchored.answers A (RealLower.assemble S l r a b) ↔ DisjointCounts.meets a b) →\n          n ≤ 256 * (H * m * p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Anchored.2197989386._hygCtx._hyg.20",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "Anchored.bits A p",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "∀ (a b : DisjointCounts.Bits n), RealLower.assemble S l r a b 0 = z",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "∀ (a b : DisjointCounts.Bits n), Anchored.answers A (RealLower.assemble S l r a b) ↔ DisjointCounts.meets a b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchoredGap.room",
+       "statement": "∀ (N d : ℕ), 2 ≤ d → 8 * d * (d + 1) ≤ DepthGap.envelope N d ∧ 4096 * d ≤ DepthGap.envelope N d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "2 ≤ d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AnchoredGap.separation",
+       "statement": "∀ᶠ (N : ℕ) in Filter.atTop,\n  ∀ [inst : NeZero N] (M d : ℕ) [inst_1 : NeZero M],\n    2 ≤ N →\n      N < M →\n        M ≤ 2 * N →\n          2 ≤ d →\n            d + 1 ≤ FixedMatch.bits N →\n              FiniteGroups.Good (CyclicChart.chart M (OrderBudget.base N M) ⋯) 2 d (Equiv.refl (ZMod M)) ∧\n                SharedCertificate.cost (Fin (OrderBudget.base N M)) 2 (OrderBudget.bits N M d) ≤ DepthGap.envelope N d ∧\n                  ∀ (H m p : ℕ) (A : Anchored.Family N M H m),\n                    Anchored.bits A p →\n                      IntervalLower.ordered A d ∨ IntervalLower.distinct A d →\n                        N ≤ 4096 * d * (H * m * p) ∧ DepthGap.envelope N d < H * m * p",
+       "expanded_statement": "Filter.atTop.1\n  {x |\n    (fun N =>\n        ∀ [inst : NeZero N] (M d : ℕ) [inst_1 : NeZero M],\n          2 ≤ N →\n            N < M →\n              M ≤ 2 * N →\n                2 ≤ d →\n                  d + 1 ≤ FixedMatch.bits N →\n                    FiniteGroups.Good (CyclicChart.chart M (OrderBudget.base N M) ⋯) 2 d (Equiv.refl (ZMod M)) ∧\n                      SharedCertificate.cost (Fin (OrderBudget.base N M)) 2 (OrderBudget.bits N M d) ≤\n                          DepthGap.envelope N d ∧\n                        ∀ (H m p : ℕ) (A : Anchored.Family N M H m),\n                          Anchored.bits A p →\n                            IntervalLower.ordered A d ∨ IntervalLower.distinct A d →\n                              N ≤ 4096 * d * (H * m * p) ∧ DepthGap.envelope N d < H * m * p)\n      x}",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Balanced.Groups.left_big",
+       "statement": "∀ {N : ℕ} (self : Balanced.Groups N), N ≤ 3 * self.left.card",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Balanced.Groups.right_big",
+       "statement": "∀ {N : ℕ} (self : Balanced.Groups N), N ≤ 3 * self.right.card",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 358,
+    "lean_lines": 103636,
+    "build_seconds": 688,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T06:23:36Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52065871601"
+   }
+  }
+ ],
  "gilbertalexandre/relativity-lean": [
   {
    "checked_at": "2026-12-27T02:44:36Z",
