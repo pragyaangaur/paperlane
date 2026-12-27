@@ -495,6 +495,18 @@ class LeanCheckTest(unittest.TestCase):
         self.assertIn("x/timeout", set.union(*groups))
         self.assertNotIn("x/fresh", set.union(*groups))
 
+    def test_retries_and_enrichment_keep_the_pinned_revision(self):
+        sha = "b" * 40
+        link = {"repo": "x/y", "lean": True, "lean_paths": ["lean/lean-toolchain"]}
+        days = [{"papers": [{"signals": {"github": [link]}}]}]
+        prior = dict(build_result("error"), requested_commit=sha, path="lean")
+        expected = [{"repo": "x/y", "revision": sha, "path": "lean"}]
+        self.assertEqual(leancheck.plan(days, {"x/y": prior}), expected)
+        link["linked_revision"] = "d" * 40
+        self.assertEqual(leancheck.plan(days, {"x/y": prior})[0]["revision"], "d" * 40)
+        prior["status"] = "builds"
+        self.assertEqual(leancheck.plan_evidence({"x/y": prior}, limit=1), expected)
+
     def test_plan_updates(self):
         when = leancheck.datetime(2026, 11, 20, tzinfo=leancheck.timezone.utc)
         old = dict(build_result("builds"), commit="a" * 40, checked_at="2026-11-10T00:00:00Z", path="lean")

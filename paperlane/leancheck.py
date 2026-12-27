@@ -894,7 +894,7 @@ def load(path):
 
 
 def plan(days, results, when=None, force=(), limit=MAX_PER_RUN):
-    """Repositories from these days that have no recent build result, oldest paper first."""
+    """Repositories from these days that have no recent build result, in supplied order."""
     when = when or now()
     jobs = {}
     for day in days:
@@ -921,7 +921,12 @@ def plan(days, results, when=None, force=(), limit=MAX_PER_RUN):
                 if due:
                     job = {"repo": repo, "path": path}
                     revision = g.get("linked_revision")
-                    if not old and isinstance(revision, str) and COMMIT_RE.fullmatch(revision):
+                    # A missing artifact or a failed checkout must never turn a
+                    # pinned paper check into a build of the default branch.
+                    if old and retry and old.get("requested_commit") and not revision:
+                        revision = old["requested_commit"]
+                        job["path"] = old.get("path") or ""
+                    if isinstance(revision, str) and COMMIT_RE.fullmatch(revision):
                         job["revision"] = revision
                     jobs[repo] = job
     return list(jobs.values())[:limit]
@@ -1012,7 +1017,9 @@ def plan_evidence(results, skip=(), limit=EVIDENCE_PER_RUN):
                 or ((r.get("theorem_report") or {}).get("rows") and not r["theorem_report"].get("expanded_types_collected")))]
     old.sort(key=lambda r: (not bool(current_assumptions(r.get("assumptions") or []) or current_axiom_files(r)),
                             r.get("checked_at") or "", r["repo"]))
-    return [{"repo": r["repo"], "path": r.get("path") or ""} for r in old[:max(0, limit)]]
+    return [{"repo": r["repo"], "path": r.get("path") or "",
+             **({"revision": r["requested_commit"]} if r.get("requested_commit") else {})}
+            for r in old[:max(0, limit)]]
 
 
 def plan_long(days, results, when=None, force=()):
