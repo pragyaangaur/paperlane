@@ -1,0 +1,1264 @@
+{
+ "iwiwi/algorithm-proofs": {
+  "repo": "iwiwi/algorithm-proofs",
+  "path": "12-Polylogarithmic-updates-for-two-machine-interval-scheduling/lean",
+  "commit": "fd359033b662b4830ad236258ac5db29879245ea",
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 110,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "06-Optimal-Shellsort-gap-sequences-for-48-to-74-keys/verification",
+   "08-Fully-dynamic-longest-increasing-subsequences-with-near-square-root-update-time/verification",
+   "09-Faster-range-mode-queries-in-linear-space/verification"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": null,
+  "source": "pinned revision",
+  "requested_commit": "fd359033b662b4830ad236258ac5db29879245ea",
+  "theorems": 7704,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 2137,
+   "definitions": 2032,
+   "types": 220,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 2137,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "Two.dynamic_two_machines",
+     "statement": "\u2203 A k C,\n  \u2200 (\u03b1 : Type) [inst : LE \u03b1] [inst_1 : LT \u03b1] [inst_2 : DecidableLE \u03b1] [inst_3 : DecidableLT \u03b1] [inst_4 : DecidableEq \u03b1]\n    [Std.IsLinearOrder \u03b1] [Std.LawfulOrderLT \u03b1], Two.Ordered.SchedulesOnline \u03b1 A k C",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.execution_unique",
+     "statement": "\u2200 {\u03b1 : Type} [inst : LE \u03b1] [inst_1 : DecidableLE \u03b1] {p : Two.Machine.Code} {a x y : Two.RAM.Datum \u03b1} {s t width : Nat},\n  Two.RAM.Executes width p a x s \u2192 Two.RAM.Executes width p a y t \u2192 x = y \u2227 s = t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "u",
+       "type": "Two.RAM.Executes width p a x s",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "Two.RAM.Executes width p a y t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.two_machines",
+     "statement": "\u2200 {\u03b1 : Type} [inst : LE \u03b1] [inst_1 : LT \u03b1] [inst_2 : DecidableLE \u03b1] [inst_3 : DecidableLT \u03b1] [Std.IsLinearOrder \u03b1]\n  [Std.LawfulOrderLT \u03b1] (p : List (Two.Ordered.Job \u03b1)),\n  (\u2200 (j : Two.Ordered.Job \u03b1), j \u2208 p \u2192 j.l < j.r) \u2192 (Two.Ordered.Feasible p \u2194 Two.Ordered.Scheduled p)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Solution.1311238741._hygCtx._hyg.15",
+       "type": "Std.IsLinearOrder \u03b1",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Solution.1311238741._hygCtx._hyg.18",
+       "type": "Std.LawfulOrderLT \u03b1",
+       "type_truncated": false
+      },
+      {
+       "name": "valid",
+       "type": "\u2200 (j : Two.Ordered.Job \u03b1), j \u2208 p \u2192 j.l < j.r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Accurate.join",
+     "statement": "\u2200 {c : Two.Zone} {l r : Two.Face},\n  c.Ok \u2192 0 < c.h \u2192 Two.Accurate (c.kid false) l \u2192 Two.Accurate (c.kid true) r \u2192 Two.Combine c l r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "v",
+       "type": "c.Ok",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "0 < c.h",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "Two.Accurate (c.kid false) l",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "Two.Accurate (c.kid true) r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Accurate.unit",
+     "statement": "\u2200 {c : Two.Zone}, c.Ok \u2192 c.jobs = [] \u2192 Two.Accurate c Two.Face.unit",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "u",
+       "type": "c.Ok",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "c.jobs = []",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Active.advance",
+     "statement": "\u2200 {P : Int} {s : List Two.Job} {u : Two.Request}, Two.Active P s \u2192 Two.Allowed P s u \u2192 Two.Active P (u.apply s)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Active P s",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "Two.Allowed P s u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Active.found",
+     "statement": "\u2200 {P : Int} {s : List Two.Job} {i : Nat},\n  Two.Active P s \u2192\n    i \u2208 List.map Two.Job.id s \u2192\n      Two.findJob i s \u2208 s \u2227 (Two.findJob i s).id = i \u2227 Two.archive s \u2191i = (Two.findJob i s).bytes",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Active P s",
+       "type_truncated": false
+      },
+      {
+       "name": "m",
+       "type": "i \u2208 List.map Two.Job.id s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Active.nodup",
+     "statement": "\u2200 {P : Int} {s : List Two.Job}, Two.Active P s \u2192 s.Nodup",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Active P s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Active.perm",
+     "statement": "\u2200 {P : Int} {s l : List Two.Job}, Two.Active P s \u2192 s.Perm l \u2192 Two.Active P l",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Active P s",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "s.Perm l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Active.sound",
+     "statement": "\u2200 {P : Int} {s : List Two.Job} {u : Two.Request}, Two.Active P s \u2192 Two.Allowed P s u \u2192 Two.Sound P (Two.Request.job s u)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Active P s",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "Two.Allowed P s u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Active.unique",
+     "statement": "\u2200 {P : Int} {s : List Two.Job}, Two.Active P s \u2192 \u2200 {a b : Two.Job}, a \u2208 s \u2192 b \u2208 s \u2192 a.id = b.id \u2192 a = b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Active P s",
+       "type_truncated": false
+      },
+      {
+       "name": "x",
+       "type": "a \u2208 s",
+       "type_truncated": false
+      },
+      {
+       "name": "y",
+       "type": "b \u2208 s",
+       "type_truncated": false
+      },
+      {
+       "name": "eq",
+       "type": "a.id = b.id",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Fits.cap",
+     "statement": "\u2200 {H j : Nat} {d : Two.Agenda} {x f : Two.Agenda.Sizes},\n  Two.Large H \u2192\n    Two.Agenda.Valid H d \u2192\n      Two.Agenda.Fits H j d x f \u2192 d.score H j x f \u2264 Two.amp H 37 2 (x 1) + Two.amp H 18 0 (Two.group H j (d.age x 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "p",
+       "type": "Two.Large H",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "Two.Agenda.Valid H d",
+       "type_truncated": false
+      },
+      {
+       "name": "u",
+       "type": "Two.Agenda.Fits H j d x f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Fits.lose",
+     "statement": "\u2200 {H j k : Nat} {d : Two.Agenda} {x f : Two.Agenda.Sizes} {w : Nat},\n  Two.Large H \u2192\n    Two.Agenda.Fits H j d x f \u2192\n      1 \u2264 k \u2192 Two.portion k (d.span x) d.len \u2264 w \u2192 Two.portion k f d.len \u2264 Two.amp H 16 0 (Two.group H j w)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "p",
+       "type": "Two.Large H",
+       "type_truncated": false
+      },
+      {
+       "name": "u",
+       "type": "Two.Agenda.Fits H j d x f",
+       "type_truncated": false
+      },
+      {
+       "name": "l",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "Two.portion k (d.span x) d.len \u2264 w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.accumulate",
+     "statement": "\u2200 {H k : Nat} {d e : Two.Agenda},\n  Two.Agenda.Next H d e k \u2192\n    \u2200 (x : Two.Agenda.Sizes) (a : Nat), d.renew x k a 1 = x 1 \u2227 e.after (d.renew x k a) 1 = d.after x 1 + a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.added",
+     "statement": "\u2200 {d e : Two.Agenda} {i k H : Nat},\n  Two.Agenda.Next H d e k \u2192 \u2200 (x : Two.Agenda.Sizes) (a : Nat), i \u2264 k \u2192 e.after (d.renew x k a) i = d.after x i + a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      },
+      {
+       "name": "t",
+       "type": "i \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.bigger",
+     "statement": "\u2200 {H : Nat} {d e : Two.Agenda} {k : Nat},\n  Two.Agenda.Next H d e k \u2192 \u2200 (i : Nat), k < i \u2192 i \u2264 d.len \u2192 d.factor i + (i - k) \u2264 e.factor (k + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "k < i",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i \u2264 d.len",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.born",
+     "statement": "\u2200 {d e : Two.Agenda} {k H : Nat},\n  Two.Agenda.Next H d e k \u2192\n    \u2200 (x : Two.Agenda.Sizes) (a : Nat),\n      e.after (d.renew x k a) (k + 1) = 0 \u2227 e.span (d.renew x k a) (k + 1) = d.arrive x k a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.count",
+     "statement": "\u2200 {d e : Two.Agenda} {H k : Nat},\n  Two.Agenda.Next H d e k \u2192\n    \u2200 (x : Two.Agenda.Sizes) (a : Nat), e.used (d.renew x k a) = if d.arrive x k a = 0 then d.used x else e.len",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "v",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.earn",
+     "statement": "\u2200 {d e : Two.Agenda} {i k H : Nat},\n  Two.Agenda.Next H d e k \u2192\n    \u2200 (x : Two.Agenda.Sizes) (a : Nat),\n      i \u2264 k \u2192 d.age x i + Two.portion k (fun j => (j - k) * x j) d.len + (k + 1) * a \u2264 e.age (d.renew x k a) i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      },
+      {
+       "name": "t",
+       "type": "i \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.head",
+     "statement": "\u2200 {d e : Two.Agenda} {k H : Nat},\n  Two.Agenda.Next H d e k \u2192\n    \u2200 (x : Two.Agenda.Sizes) (a : Nat), e.age (d.renew x k a) k = e.factor (k + 1) * d.arrive x k a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.increase",
+     "statement": "\u2200 {d e : Two.Agenda} {i k H : Nat},\n  Two.Agenda.Next H d e k \u2192\n    \u2200 (x : Two.Agenda.Sizes) (a : Nat), i \u2264 k \u2192 d.age x i + d.arrive x k a \u2264 e.age (d.renew x k a) i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      },
+      {
+       "name": "t",
+       "type": "i \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.len",
+     "statement": "\u2200 {H : Nat} {d e : Two.Agenda} {k : Nat}, Two.Agenda.Next H d e k \u2192 e.len = k + 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.live",
+     "statement": "\u2200 {H : Nat} {d e : Two.Agenda} {k : Nat}, Two.Agenda.Next H d e k \u2192 Two.Agenda.Valid H e",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.noShift",
+     "statement": "\u2200 {d e : Two.Agenda} {i k H a : Nat},\n  Two.Agenda.Next H d e k \u2192 \u2200 (x : Two.Agenda.Sizes), i \u2264 k \u2192 d.arrive x k a = 0 \u2192 e.age (d.renew x k a) i = d.age x i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      },
+      {
+       "name": "t",
+       "type": "i \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "s",
+       "type": "d.arrive x k a = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.old",
+     "statement": "\u2200 {H : Nat} {d e : Two.Agenda} {k : Nat}, Two.Agenda.Next H d e k \u2192 Two.Agenda.Valid H d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.paid",
+     "statement": "\u2200 {H j k a : Nat} {d e : Two.Agenda} {x f g fee : Two.Agenda.Sizes},\n  Two.Large H \u2192\n    Two.Agenda.Next H d e k \u2192\n      Two.Agenda.Fits H j d x f \u2192\n        (0 < d.arrive x k a \u2192 \u2200 (i : Nat), 1 \u2264 i \u2192 i \u2264 k \u2192 f i + fee i \u2264 g i + Two.amp H 5 1 (d.arrive x k a)) \u2192\n          (d.arrive x k a = 0 \u2192 \u2200 (i : Nat), 1 \u2264 i \u2192 i \u2264 k \u2192 f i = g i) \u2192\n            d.score H j x f + d.payment H j x k a fee \u2264 e.score H j (d.renew x k a) g",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "p",
+       "type": "Two.Large H",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      },
+      {
+       "name": "u",
+       "type": "Two.Agenda.Fits H j d x f",
+       "type_truncated": false
+      },
+      {
+       "name": "repair",
+       "type": "0 < d.arrive x k a \u2192 \u2200 (i : Nat), 1 \u2264 i \u2192 i \u2264 k \u2192 f i + fee i \u2264 g i + Two.amp H 5 1 (d.arrive x k a)",
+       "type_truncated": false
+      },
+      {
+       "name": "skip",
+       "type": "d.arrive x k a = 0 \u2192 \u2200 (i : Nat), 1 \u2264 i \u2192 i \u2264 k \u2192 f i = g i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.pay",
+     "statement": "\u2200 {d e : Two.Agenda} {i k H : Nat},\n  Two.Agenda.Next H d e k \u2192\n    \u2200 (x : Two.Agenda.Sizes) (a : Nat), i \u2264 k \u2192 d.age x i + d.swept x k a \u2264 e.age (d.renew x k a) i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      },
+      {
+       "name": "t",
+       "type": "i \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.start",
+     "statement": "\u2200 {H : Nat} {d e : Two.Agenda} {k : Nat}, Two.Agenda.Next H d e k \u2192 1 \u2264 k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.stay",
+     "statement": "\u2200 {H : Nat} {d e : Two.Agenda} {k : Nat}, Two.Agenda.Next H d e k \u2192 \u2200 (i : Nat), 1 \u2264 i \u2192 i \u2264 k \u2192 d.factor i = e.factor i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "1 \u2264 i",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.stop",
+     "statement": "\u2200 {H : Nat} {d e : Two.Agenda} {k : Nat}, Two.Agenda.Next H d e k \u2192 k \u2264 d.len",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Next.unchanged",
+     "statement": "\u2200 {d e : Two.Agenda} {i k H : Nat},\n  Two.Agenda.Next H d e k \u2192\n    \u2200 (x : Two.Agenda.Sizes) (a : Nat),\n      i \u2264 k \u2192 d.age x i + e.age (d.renew x k a) k = e.age (d.renew x k a) i + d.age x k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Agenda.Next H d e k",
+       "type_truncated": false
+      },
+      {
+       "name": "t",
+       "type": "i \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Valid.bound",
+     "statement": "\u2200 {H : Nat} {d : Two.Agenda}, Two.Agenda.Valid H d \u2192 \u2200 (i : Nat), 1 \u2264 i \u2192 i \u2264 d.len \u2192 d.factor i \u2264 H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Two.Agenda.Valid H d",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "1 \u2264 i",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i \u2264 d.len",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Valid.finalView",
+     "statement": "\u2200 {d : Two.Agenda} {x : Two.Deck} {l r : Two.Ribbon} {P : Int} {b : Bool} {H k : Nat},\n  Two.Agenda.Valid H d \u2192\n    Two.Deck.State P b H d l r x \u2192 d.after x.width k = 0 \u2192 k \u2264 d.len \u2192 (x.site d.len).base = (x.site k).base",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "v",
+       "type": "Two.Agenda.Valid H d",
+       "type_truncated": false
+      },
+      {
+       "name": "w",
+       "type": "Two.Deck.State P b H d l r x",
+       "type_truncated": false
+      },
+      {
+       "name": "z",
+       "type": "d.after x.width k = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "k \u2264 d.len",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Valid.hi",
+     "statement": "\u2200 {d : Two.Agenda} {H : Nat}, Two.Agenda.Valid H d \u2192 \u2200 (x : Two.Agenda.Sizes) (i : Nat), d.age x i \u2264 H * d.after x i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Agenda.Valid H d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Valid.index",
+     "statement": "\u2200 {H : Nat} {d : Two.Agenda}, Two.Agenda.Valid H d \u2192 \u2200 (i : Nat), 1 \u2264 i \u2192 i \u2264 d.len \u2192 i \u2264 d.factor i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Two.Agenda.Valid H d",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "1 \u2264 i",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i \u2264 d.len",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Valid.lo",
+     "statement": "\u2200 {d : Two.Agenda} {H : Nat}, Two.Agenda.Valid H d \u2192 \u2200 (x : Two.Agenda.Sizes) (i : Nat), d.after x i \u2264 d.age x i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Agenda.Valid H d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Valid.lower",
+     "statement": "\u2200 {H : Nat} {d : Two.Agenda}, Two.Agenda.Valid H d \u2192 \u2200 (i : Nat), 1 \u2264 i \u2192 i \u2264 d.len \u2192 1 \u2264 d.factor i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Two.Agenda.Valid H d",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "1 \u2264 i",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i \u2264 d.len",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Valid.older",
+     "statement": "\u2200 {d : Two.Agenda} {i H : Nat},\n  Two.Agenda.Valid H d \u2192 \u2200 (x : Two.Agenda.Sizes), 1 < i \u2192 i \u2264 d.len \u2192 d.after x (i - 1) \u2264 d.span x i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "_h",
+       "type": "Two.Agenda.Valid H d",
+       "type_truncated": false
+      },
+      {
+       "name": "u",
+       "type": "1 < i",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "i \u2264 d.len",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Valid.plain",
+     "statement": "\u2200 {d : Two.Agenda} {H : Nat},\n  Two.Agenda.Valid H d \u2192\n    \u2200 (x : Two.Agenda.Sizes) (k : Nat), Two.portion k (fun j => x j + d.after x j) d.len \u2264 d.age x k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Two.Agenda.Valid H d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Valid.positive",
+     "statement": "\u2200 {H : Nat} {d : Two.Agenda}, Two.Agenda.Valid H d \u2192 1 \u2264 d.len",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Two.Agenda.Valid H d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Valid.short",
+     "statement": "\u2200 {H : Nat} {d : Two.Agenda}, Two.Agenda.Valid H d \u2192 d.len \u2264 H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Two.Agenda.Valid H d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Valid.split",
+     "statement": "\u2200 {d : Two.Agenda} {x l r : Two.Agenda.Sizes},\n  (\u2200 (i : Nat), 1 \u2264 i \u2192 i \u2264 d.len \u2192 l i + r i \u2264 x i) \u2192\n    \u2200 (j : Nat), d.after l j + d.after r j \u2264 d.after x j \u2227 d.age l j + d.age r j \u2264 d.age x j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (i : Nat), 1 \u2264 i \u2192 i \u2264 d.len \u2192 l i + r i \u2264 x i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.Valid.zeroTail",
+     "statement": "\u2200 {d : Two.Agenda} {x : Two.Agenda.Sizes} {i k H : Nat},\n  Two.Agenda.Valid H d \u2192 d.after x k = 0 \u2192 k < i \u2192 i \u2264 d.len \u2192 d.span x i = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "_v",
+       "type": "Two.Agenda.Valid H d",
+       "type_truncated": false
+      },
+      {
+       "name": "z",
+       "type": "d.after x k = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "s",
+       "type": "k < i",
+       "type_truncated": false
+      },
+      {
+       "name": "u",
+       "type": "i \u2264 d.len",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.after_empty",
+     "statement": "\u2200 {d : Two.Agenda} {x : Two.Agenda.Sizes} {i : Nat}, d.used x \u2264 i \u2192 d.after x i = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a",
+       "type": "d.used x \u2264 i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.age_empty",
+     "statement": "\u2200 {d : Two.Agenda} {x : Two.Agenda.Sizes} {i : Nat}, d.used x \u2264 i \u2192 d.age x i = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a",
+       "type": "d.used x \u2264 i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.billable",
+     "statement": "\u2200 (d : Two.Agenda) (x : Two.Agenda.Sizes) (k a : Nat), d.arrive x k a = 0 \u2194 a = 0 \u2227 d.used x \u2264 k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.discard",
+     "statement": "\u2200 (d : Two.Agenda) (x : Two.Agenda.Sizes) (k a : Nat), Two.portion k (d.span x) d.len \u2264 d.swept x k a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.endTail",
+     "statement": "\u2200 (d : Two.Agenda) (x : Two.Agenda.Sizes), d.after x d.len = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.gone",
+     "statement": "\u2200 (d : Two.Agenda) (x : Two.Agenda.Sizes), d.age x d.len = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Two.Agenda.inside",
+     "statement": "\u2200 {i j : Nat} (d : Two.Agenda) (x : Two.Agenda.Sizes), i < j \u2192 j \u2264 d.len \u2192 d.span x j \u2264 d.after x i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "u",
+       "type": "i < j",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "j \u2264 d.len",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 289,
+  "lean_lines": 32462,
+  "build_seconds": 91,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T20:42:38Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52168191288"
+ }
+}
