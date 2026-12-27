@@ -1,0 +1,990 @@
+{
+ "iwiwi/algorithm-proofs": [
+  {
+   "checked_at": "2026-12-27T20:45:45Z",
+   "commit": "fd359033b662b4830ad236258ac5db29879245ea",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 8773,
+   "declarations": {
+    "theorems": 2022,
+    "definitions": 2244,
+    "types": 98,
+    "axioms": 0
+   },
+   "build_seconds": 98,
+   "lean_files": 347,
+   "lean_lines": 37498,
+   "toolchain": "leanprover/lean4:v4.37.0",
+   "mathlib": null,
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "iwiwi/algorithm-proofs",
+    "path": "16-Faster-min-sum-subset-convolution-by-sharing-rows/lean",
+    "commit": "fd359033b662b4830ad236258ac5db29879245ea",
+    "toolchain": "leanprover/lean4:v4.37.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 120,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "06-Optimal-Shellsort-gap-sequences-for-48-to-74-keys/verification",
+     "08-Fully-dynamic-longest-increasing-subsequences-with-near-square-root-update-time/verification",
+     "09-Faster-range-mode-queries-in-linear-space/verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": null,
+    "source": "pinned revision",
+    "requested_commit": "fd359033b662b4830ad236258ac5db29879245ea",
+    "theorems": 8773,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 2022,
+     "definitions": 2244,
+     "types": 98,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 2022,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "MSSC.additive_convolution",
+       "statement": "∃ p c e,\n  ∀ (n b : Nat) (f g : List Int),\n    f.length = 2 ^ n →\n      g.length = 2 ^ n →\n        (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n          (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n            ∃ h w a,\n              MSSC.Convolution n f g h ∧\n                MSSC.LeastWitness n f g h w ∧\n                  MSSC.Time p (MSSC.arrays n b f g) ((MSSC.array h).pair (MSSC.array w)) a ∧\n                    MSSC.Space p (MSSC.arrays n b f g) ((MSSC.array h).pair (MSSC.array w)) (32 * a) ∧\n                      32 * a + 2 * 2 ^ n * (n + b + 2) ≤ (n + 2) ^ e * (2 ^ n * (b + 1) + 2 ^ (c * n)) ∧\n                        (∀ (fuel : Nat),\n                            fuel ≥ a →\n                              MSSC.execute fuel p (MSSC.arrays n b f g) = some ((MSSC.array h).pair (MSSC.array w))) ∧\n                          ∀ (y : MSSC.Datum) (t : Nat),\n                            MSSC.Time p (MSSC.arrays n b f g) y t → y = (MSSC.array h).pair (MSSC.array w)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.batched_convolution",
+       "statement": "∃ p e,\n  ∀ (n b : Nat) (f g : List Int),\n    f.length = 2 ^ n →\n      g.length = 2 ^ n →\n        (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n          (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n            ∃ h t s,\n              MSSC.Convolution n f g h ∧\n                MSSC.Passes p n b f g (MSSC.passes n) (MSSC.ceilingArray n b) h t s ∧\n                  t ≤ (n + b + 2) ^ e * (MSSC.passRate n + 1) ∧\n                    s ≤ (n + b + 2) ^ e * 2 ^ n ∧\n                      (∀ (fuel : Nat),\n                          fuel ≥ t → MSSC.repeatPass p fuel n b f g (MSSC.passes n) (MSSC.ceilingArray n b) = some h) ∧\n                        ∀ (y : List Int) (t' s' : Nat),\n                          MSSC.Passes p n b f g (MSSC.passes n) (MSSC.ceilingArray n b) y t' s' → y = h",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.batched_with_witnesses",
+       "statement": "∃ p r q e,\n  ∀ (n b : Nat) (f g : List Int),\n    f.length = 2 ^ n →\n      g.length = 2 ^ n →\n        (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n          (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n            ∃ h w t s,\n              MSSC.Convolution n f g h ∧\n                MSSC.LeastWitness n f g h w ∧\n                  MSSC.Pipeline p r q n b f g ((MSSC.array h).pair (MSSC.array w)) t s ∧\n                    t ≤ (n + b + 2) ^ e * (MSSC.passRate n + 1) ∧\n                      s ≤ (n + b + 2) ^ e * 2 ^ n ∧\n                        (∀ (fuel : Nat),\n                            fuel ≥ t → MSSC.pipeline p r q fuel n b f g = some ((MSSC.array h).pair (MSSC.array w))) ∧\n                          ∀ (y : MSSC.Datum) (t' s' : Nat),\n                            MSSC.Pipeline p r q n b f g y t' s' → y = (MSSC.array h).pair (MSSC.array w)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.blockwise_convolution",
+       "statement": "∃ p e r,\n  (∀ (b : Nat), b + 1 ≤ r b ^ 3 ∧ r b ^ 3 ≤ (b + 1) * 32) ∧\n    ∀ (n b : Nat) (f g : List Int),\n      f.length = 2 ^ n →\n        g.length = 2 ^ n →\n          (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n            (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n              ∃ h w a,\n                MSSC.Convolution n f g h ∧\n                  MSSC.LeastWitness n f g h w ∧\n                    MSSC.Allowance (MSSC.pace n) p (MSSC.arrays n b f g) ((MSSC.array h).pair (MSSC.array w)) a ∧\n                      (MSSC.pace n + 1) * a + 2 * 2 ^ n * (n + b + 2) ≤\n                          (n + 2) ^ e * ((b + 1) * r b * (MSSC.rate n + 1)) ∧\n                        32 * a + 2 * 2 ^ n * (n + b + 2) ≤ (n + 2) ^ e * ((b + 1) * r b * (MSSC.peakRate n + 1)) ∧\n                          (∀ (fuel : Nat),\n                              fuel ≥ (MSSC.pace n + 1) * a →\n                                MSSC.dispatch fuel p (MSSC.arrays n b f g) =\n                                  some ((MSSC.array h).pair (MSSC.array w))) ∧\n                            ∀ (y : MSSC.Datum) (a' : Nat),\n                              MSSC.Allowance (MSSC.pace n) p (MSSC.arrays n b f g) y a' →\n                                y = (MSSC.array h).pair (MSSC.array w)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.convolution_with_witnesses",
+       "statement": "∃ p e,\n  ∀ (n b : Nat) (f g : List Int),\n    f.length = 2 ^ n →\n      g.length = 2 ^ n →\n        (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n          (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n            ∃ h w t,\n              MSSC.Convolution n f g h ∧\n                MSSC.LeastWitness n f g h w ∧\n                  MSSC.Time p ((MSSC.array f).pair (MSSC.array g)) ((MSSC.array h).pair (MSSC.array w)) t ∧\n                    MSSC.Space p ((MSSC.array f).pair (MSSC.array g)) ((MSSC.array h).pair (MSSC.array w)) (32 * t) ∧\n                      t + 2 * 2 ^ n * (n + b + 2) ^ 3 ≤ (n + b + 2) ^ e * (MSSC.rate n + 1) ∧\n                        (∀ (fuel : Nat),\n                            fuel ≥ t →\n                              MSSC.execute fuel p ((MSSC.array f).pair (MSSC.array g)) =\n                                some ((MSSC.array h).pair (MSSC.array w))) ∧\n                          ∀ (y : MSSC.Datum) (t' : Nat),\n                            MSSC.Time p ((MSSC.array f).pair (MSSC.array g)) y t' →\n                              y = (MSSC.array h).pair (MSSC.array w)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.digit_convolution",
+       "statement": "∀ (j : Nat),\n  ∃ p e r,\n    (∀ (n b : Nat), 0 < r n b ∧ r n b ^ (j + 1) ≤ (b + 1) * (4 * 2 ^ (j + 1)) ∧ (2 ^ (n / 3) ≤ b → r n b = 1)) ∧\n      ∀ (n b : Nat) (f g : List Int),\n        f.length = 2 ^ n →\n          g.length = 2 ^ n →\n            (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n              (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n                ∃ h w a,\n                  MSSC.Convolution n f g h ∧\n                    MSSC.LeastWitness n f g h w ∧\n                      MSSC.Allowance (MSSC.pace n) p (MSSC.arrays n b f g) ((MSSC.array h).pair (MSSC.array w)) a ∧\n                        (MSSC.pace n + 1) * a + 2 * 2 ^ n * (n + b + 2) ≤\n                            (n + MSSC.bits (n + b + 1) + 2) ^ e * ((n + b + 1) * r n (n + b) * (MSSC.rate n + 1)) ∧\n                          32 * a + 2 * 2 ^ n * (n + b + 2) ≤\n                              (n + MSSC.bits (n + b + 1) + 2) ^ e *\n                                ((n + b + 1) * r n (n + b) * (MSSC.peakRate n + 1)) ∧\n                            (∀ (fuel : Nat),\n                                fuel ≥ (MSSC.pace n + 1) * a →\n                                  MSSC.dispatch fuel p (MSSC.arrays n b f g) =\n                                    some ((MSSC.array h).pair (MSSC.array w))) ∧\n                              ∀ (y : MSSC.Datum) (a' : Nat),\n                                MSSC.Allowance (MSSC.pace n) p (MSSC.arrays n b f g) y a' →\n                                  y = (MSSC.array h).pair (MSSC.array w)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.linear_precision_convolution",
+       "statement": "∃ p e,\n  ∀ (n b : Nat) (f g : List Int),\n    f.length = 2 ^ n →\n      g.length = 2 ^ n →\n        (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n          (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n            have v := if 2 ^ (n * n + 3 * n) ≤ b then 0 else MSSC.pace n;\n            have R := if 2 ^ (n * n + 3 * n) ≤ b then 2 ^ n else 280873500 ^ n / 100000000 ^ n + 1;\n            have H := if 2 ^ (n * n + 3 * n) ≤ b then 2 ^ n else 257998900 ^ n / 100000000 ^ n + 1;\n            ∃ h w a,\n              MSSC.Convolution n f g h ∧\n                MSSC.LeastWitness n f g h w ∧\n                  MSSC.Allowance v p (MSSC.arrays n b f g) ((MSSC.array h).pair (MSSC.array w)) a ∧\n                    (v + 1) * a + 2 * 2 ^ n * (n + b + 2) ≤ (n + 2) ^ e * ((b + 1) * R) ∧\n                      32 * a + 2 * 2 ^ n * (n + b + 2) ≤ (n + 2) ^ e * ((b + 1) * H) ∧\n                        (∀ (fuel : Nat),\n                            fuel ≥ (v + 1) * a →\n                              MSSC.dispatch fuel p (MSSC.arrays n b f g) = some ((MSSC.array h).pair (MSSC.array w))) ∧\n                          ∀ (y : MSSC.Datum) (a' : Nat),\n                            MSSC.Allowance v p (MSSC.arrays n b f g) y a' → y = (MSSC.array h).pair (MSSC.array w)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.low_space_convolution",
+       "statement": "∃ p e,\n  ∀ (n b : Nat) (f g : List Int),\n    f.length = 2 ^ n →\n      g.length = 2 ^ n →\n        (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n          (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n            ∃ h t s,\n              MSSC.Convolution n f g h ∧\n                MSSC.Stages p (MSSC.kept n) b (n - MSSC.kept n) f g h t s ∧\n                  t ≤ (n + b + 2) ^ e * (MSSC.streamRate n + 1) ∧\n                    s ≤ (n + b + 2) ^ e * 2 ^ n ∧\n                      (∀ (fuel : Nat), fuel ≥ t → MSSC.stream p fuel (MSSC.kept n) b (n - MSSC.kept n) f g = some h) ∧\n                        ∀ (y : List Int) (t' s' : Nat),\n                          MSSC.Stages p (MSSC.kept n) b (n - MSSC.kept n) f g y t' s' → y = h",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.min_sum_subset_convolution",
+       "statement": "∃ p e,\n  ∀ (n b : Nat) (f g : List Int),\n    f.length = 2 ^ n →\n      g.length = 2 ^ n →\n        (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n          (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n            ∃ h t,\n              MSSC.Convolution n f g h ∧\n                MSSC.Time p ((MSSC.array f).pair (MSSC.array g)) (MSSC.array h) t ∧\n                  MSSC.Space p ((MSSC.array f).pair (MSSC.array g)) (MSSC.array h) (32 * t) ∧\n                    t + 2 ^ n * (n + b + 2) ^ 3 ≤ (n + b + 2) ^ e * (MSSC.rate n + 1) ∧\n                      (∀ (fuel : Nat),\n                          fuel ≥ t → MSSC.execute fuel p ((MSSC.array f).pair (MSSC.array g)) = some (MSSC.array h)) ∧\n                        ∀ (y : MSSC.Datum) (t' : Nat),\n                          MSSC.Time p ((MSSC.array f).pair (MSSC.array g)) y t' → y = MSSC.array h",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.quadratic_bit_convolution",
+       "statement": "∃ p e,\n  ∀ (n b : Nat) (f g : List Int),\n    f.length = 2 ^ n →\n      g.length = 2 ^ n →\n        (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n          (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n            ∃ h w a,\n              MSSC.Convolution n f g h ∧\n                MSSC.LeastWitness n f g h w ∧\n                  MSSC.Allowance (MSSC.pace n) p (MSSC.arrays n b f g) ((MSSC.array h).pair (MSSC.array w)) a ∧\n                    (MSSC.pace n + 1) * a + 2 * 2 ^ n * (n + b + 2) ^ 2 ≤\n                        (n + 2) ^ e * ((b + 1) ^ 2 * (MSSC.rate n + 1)) ∧\n                      32 * a + 2 * 2 ^ n * (n + b + 2) ^ 2 ≤ (n + 2) ^ e * ((b + 1) ^ 2 * (MSSC.peakRate n + 1)) ∧\n                        (∀ (fuel : Nat),\n                            fuel ≥ (MSSC.pace n + 1) * a →\n                              MSSC.dispatch fuel p (MSSC.arrays n b f g) = some ((MSSC.array h).pair (MSSC.array w))) ∧\n                          ∀ (y : MSSC.Datum) (a' : Nat),\n                            MSSC.Allowance (MSSC.pace n) p (MSSC.arrays n b f g) y a' →\n                              y = (MSSC.array h).pair (MSSC.array w)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.quasilinear_convolution",
+       "statement": "∃ p e,\n  ∀ (n b : Nat) (f g : List Int),\n    f.length = 2 ^ n →\n      g.length = 2 ^ n →\n        (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n          (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n            ∃ h w a,\n              MSSC.Convolution n f g h ∧\n                MSSC.LeastWitness n f g h w ∧\n                  MSSC.Allowance (MSSC.pace n) p (MSSC.arrays n b f g) ((MSSC.array h).pair (MSSC.array w)) a ∧\n                    (MSSC.pace n + 1) * a + 2 * 2 ^ n * (n + b + 2) ≤\n                        (n + MSSC.bits (b + 1) + 2) ^ e * ((b + 1) * (280873500 ^ n / 100000000 ^ n + 1)) ∧\n                      32 * a + 2 * 2 ^ n * (n + b + 2) ≤\n                          (n + MSSC.bits (b + 1) + 2) ^ e * ((b + 1) * (257998900 ^ n / 100000000 ^ n + 1)) ∧\n                        (∀ (fuel : Nat),\n                            fuel ≥ (MSSC.pace n + 1) * a →\n                              MSSC.dispatch fuel p (MSSC.arrays n b f g) = some ((MSSC.array h).pair (MSSC.array w))) ∧\n                          ∀ (y : MSSC.Datum) (a' : Nat),\n                            MSSC.Allowance (MSSC.pace n) p (MSSC.arrays n b f g) y a' →\n                              y = (MSSC.array h).pair (MSSC.array w)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.streamed_convolution",
+       "statement": "∃ p e,\n  ∀ (n b : Nat) (f g : List Int),\n    f.length = 2 ^ n →\n      g.length = 2 ^ n →\n        (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n          (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n            ∃ h w a,\n              MSSC.Convolution n f g h ∧\n                MSSC.LeastWitness n f g h w ∧\n                  MSSC.Allowance (MSSC.pace n) p ((MSSC.array f).pair (MSSC.array g))\n                      ((MSSC.array h).pair (MSSC.array w)) a ∧\n                    (MSSC.pace n + 1) * a + 2 * 2 ^ n * (n + b + 2) ^ 3 ≤ (n + b + 2) ^ e * (MSSC.rate n + 1) ∧\n                      32 * a + 2 * 2 ^ n * (n + b + 2) ^ 3 ≤ (n + b + 2) ^ e * (MSSC.peakRate n + 1) ∧\n                        (∀ (fuel : Nat),\n                            fuel ≥ (MSSC.pace n + 1) * a →\n                              MSSC.dispatch fuel p ((MSSC.array f).pair (MSSC.array g)) =\n                                some ((MSSC.array h).pair (MSSC.array w))) ∧\n                          ∀ (y : MSSC.Datum) (a' : Nat),\n                            MSSC.Allowance (MSSC.pace n) p ((MSSC.array f).pair (MSSC.array g)) y a' →\n                              y = (MSSC.array h).pair (MSSC.array w)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.tradeoff_convolution",
+       "statement": "∃ p q r e,\n  ∀ (m n b : Nat) (f g : List Int),\n    m ≤ n →\n      f.length = 2 ^ n →\n        g.length = 2 ^ n →\n          (∀ (v : Int), v ∈ f → v.natAbs < 2 ^ b) →\n            (∀ (v : Int), v ∈ g → v.natAbs < 2 ^ b) →\n              ∃ h w t s,\n                MSSC.Convolution n f g h ∧\n                  MSSC.LeastWitness n f g h w ∧\n                    MSSC.Tuned p r q m n b f g ((MSSC.array h).pair (MSSC.array w)) t s ∧\n                      t ≤ (n + 2) ^ e * ((b + 1) * (3 ^ (n - m) * (280873500 ^ m / 100000000 ^ m + 1))) ∧\n                        s ≤ (n + 2) ^ e * ((b + 1) * (2 ^ n + (257998900 ^ m / 100000000 ^ m + 1))) ∧\n                          (m = 2243 * n / 3067 →\n                              t ≤ (n + 2) ^ e * ((b + 1) * (285889000 ^ n / 100000000 ^ n + 1)) ∧\n                                s ≤ (n + 2) ^ e * ((b + 1) * 2 ^ n)) ∧\n                            (∀ (fuel : Nat),\n                                fuel ≥ t →\n                                  MSSC.tuned p r q fuel m n b f g = some ((MSSC.array h).pair (MSSC.array w))) ∧\n                              ∀ (y : MSSC.Datum) (t' s' : Nat),\n                                MSSC.Tuned p r q m n b f g y t' s' → y = (MSSC.array h).pair (MSSC.array w)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Act.bound_of_run",
+       "statement": "∀ {A B I : Type} [inst : MSSC.Model A] [inst_1 : MSSC.Model B] {n b v : I → Nat} {x : I → A} {y : I → B}\n  (p : MSSC.Schedule) {t : I → Nat},\n  (∀ (i : I), MSSC.Renders (v i) p (x i) (y i) (t i)) →\n    MSSC.Within n t b → ∃ e, ∀ (i : I), MSSC.Renders (v i) p (x i) (y i) ((n i + 2) ^ e * (b i + 1))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (i : I), MSSC.Renders (v i) p (x i) (y i) (t i)",
+         "type_truncated": false
+        },
+        {
+         "name": "w",
+         "type": "MSSC.Within n t b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Act.realized",
+       "statement": "∀ {A B I : Type} [inst : MSSC.Model A] [inst_1 : MSSC.Model B] {n v : I → Nat} {x : I → A} {y : I → B} {b : I → Nat}\n  (self : MSSC.Act n v x y b), ∃ e, ∀ (i : I), MSSC.Renders (v i) self.schedule (x i) (y i) ((n i + 2) ^ e * (b i + 1))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Active.valid",
+       "statement": "∀ {A I : Type} [inst : MSSC.Model A] {n : I → Nat} {x : I → A} {q : I → MSSC.Chart} {k : I → Nat}\n  {u : I → List MSSC.Cell} (self : MSSC.Active n x q k u) (z : I), (u z).Sublist ((q z).domain (k z))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Allocate.flatten",
+       "statement": "∀ (u : MSSC.Datum),\n  MSSC.Allocate u (MSSC.Datum.store (List.flatMap MSSC.Datum.items u.items))\n    (MSSC.mass u.items fun v => v.items.length + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Allocate.path",
+       "statement": "∀ {x u v d : MSSC.Datum} {a : Nat},\n  MSSC.Reach x u →\n    MSSC.Reach x d → MSSC.Allocate x v a → ∀ (s : List Bool), MSSC.Allocate x (d.put v s u) (a + s.length + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "MSSC.Reach x u",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "MSSC.Reach x d",
+         "type_truncated": false
+        },
+        {
+         "name": "g",
+         "type": "MSSC.Allocate x v a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Allocate.range",
+       "statement": "∀ {x : MSSC.Datum} {a : Nat} (l : List Nat),\n  (∀ (n : Nat), n ∈ l → n ≤ a) →\n    MSSC.Allocate x (MSSC.Datum.store (List.map MSSC.Datum.num l)) (l.length * (MSSC.bits a + 2))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (n : Nat), n ∈ l → n ≤ a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Allocate.store",
+       "statement": "∀ {x : MSSC.Datum} (l : List MSSC.Datum),\n  (∀ (z : MSSC.Datum), z ∈ l → MSSC.Reach x z) → MSSC.Allocate x (MSSC.Datum.store l) l.length",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (z : MSSC.Datum), z ∈ l → MSSC.Reach x z",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Allocate.zip",
+       "statement": "∀ {x u v : MSSC.Datum}, MSSC.Reach x u → MSSC.Reach x v → MSSC.Allocate x (u.zip v) (2 * u.items.length)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "MSSC.Reach x u",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "MSSC.Reach x v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Allowance.evaluates",
+       "statement": "∀ {v : Nat} {p : MSSC.Schedule} {x y : MSSC.Datum} {a b : Nat},\n  MSSC.Allowance v p x y a → (v + 1) * a ≤ b → MSSC.dispatch b p x = some y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "MSSC.Allowance v p x y a",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "(v + 1) * a ≤ b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Allowance.relax",
+       "statement": "∀ {v v' : Nat} {p : MSSC.Schedule} {x y : MSSC.Datum} {a : Nat},\n  MSSC.Allowance v p x y a → v ≤ v' → MSSC.Allowance v' p x y a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "MSSC.Allowance v p x y a",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "v ≤ v'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Allowance.serial_eval",
+       "statement": "∀ {p : MSSC.Schedule} {x : MSSC.Datum} {b u a w : Nat} {l r : List MSSC.Datum},\n  r.length = l.length →\n    (∀ (y z : MSSC.Datum), (y, z) ∈ l.zip r → ∀ (f : Nat), (u + 1) * a ≤ f → MSSC.dispatch f p (x.pair y) = some z) →\n      l.length * ((u + 1) * a + w + 1) + 1 ≤ b →\n        MSSC.dispatch b p.serial (x.pair (MSSC.Datum.store l)) = some (MSSC.Datum.store r)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "len",
+         "type": "r.length = l.length",
+         "type_truncated": false
+        },
+        {
+         "name": "run",
+         "type": "∀ (y z : MSSC.Datum), (y, z) ∈ l.zip r → ∀ (f : Nat), (u + 1) * a ≤ f → MSSC.dispatch f p (x.pair y) = some z",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "l.length * ((u + 1) * a + w + 1) + 1 ≤ b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Allowance.split",
+       "statement": "∀ {v a b i j c : Nat}, i + j + c ≤ a → 0 < c → (v + 1) * a ≤ b → (v + 1) * i < b ∧ (v + 1) * j < b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "i + j + c ≤ a",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "(v + 1) * a ≤ b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Allowance.unique",
+       "statement": "∀ {v v' : Nat} {p : MSSC.Schedule} {x y z : MSSC.Datum} {a b : Nat},\n  MSSC.Allowance v p x y a → MSSC.Allowance v' p x z b → y = z",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "MSSC.Allowance v p x y a",
+         "type_truncated": false
+        },
+        {
+         "name": "g",
+         "type": "MSSC.Allowance v' p x z b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Arithmetic.cost_le",
+       "statement": "∀ (a : MSSC.Arithmetic) (u v : Nat), a.cost u v ≤ (u + v) ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Arithmetic.lower",
+       "statement": "∀ (a : MSSC.Arithmetic) (x y : Nat), MSSC.bits x + MSSC.bits y ≤ a.cost (MSSC.bits x) (MSSC.bits y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Back.legal",
+       "statement": "∀ {I : Type} {l : I → List Nat} {q : MSSC.Chart} {k : Nat} (z : MSSC.Back l),\n  q.legal k (l z.fst) → q.legal k (MSSC.tailAt l z) ∧ MSSC.factorAt l z ∈ q.primesFor k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hl",
+         "type": "q.legal k (l z.fst)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Back.size",
+       "statement": "∀ {I : Type} {l : I → List Nat} (z : MSSC.Back l), (MSSC.tailAt l z).length < (l z.fst).length",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Band.a_half",
+       "statement": "∀ (j : MSSC.Band), j.bias.a₁ < j.bias.a₀",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Band.a_pos",
+       "statement": "∀ (j : MSSC.Band), 0 < j.bias.a₀",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Band.b_half",
+       "statement": "∀ (j : MSSC.Band), j.bias.b₁ < j.bias.b₀",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Band.b_pos",
+       "statement": "∀ (j : MSSC.Band), 0 < j.bias.b₀",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Band.c_half",
+       "statement": "∀ (j : MSSC.Band), j.bias.c₁ < j.bias.c₀",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Band.c_pos",
+       "statement": "∀ (j : MSSC.Band), 0 < j.bias.c₀",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Band.left_pos",
+       "statement": "∀ (j : MSSC.Band), 0 < j.bias.leftFactors.left ∧ 0 < j.bias.leftFactors.right ∧ 0 < j.bias.leftFactors.absent",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Band.move_pos",
+       "statement": "∀ (j : MSSC.Band), 0 < j.bias.moveFactors.left ∧ 0 < j.bias.moveFactors.right ∧ 0 < j.bias.moveFactors.absent",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Batch.count",
+       "statement": "∀ {A B I : Type} [inst : MSSC.Model A] [inst_1 : MSSC.Model B] {n : I → Nat} {x : I → A} {xs : I → List B} {b : I → Nat}\n  (self : MSSC.Batch n x xs b), MSSC.Within n (fun i => (xs i).length) b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Batch.mass_cost",
+       "statement": "∀ {A B I : Type} [inst : MSSC.Model A] [inst_1 : MSSC.Model B] {n b : I → Nat} {x : I → A} {xs : I → List B}\n  {w : I → B → Nat} (h : MSSC.Batch n x xs b),\n  (MSSC.Poly (fun p => n p.fst) fun p => w p.fst p.snd.val) → MSSC.Within n (fun i => MSSC.mass (xs i) (w i)) b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "MSSC.Poly (fun p => n p.fst) fun p => w p.fst p.snd.val",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Block.allocate",
+       "statement": "∀ (t : MSSC.Block),\n  0 < t.freq →\n    ∀ {a b c : Nat},\n      a ≤ t.a →\n        b ≤ t.b →\n          c ≤ t.c →\n            a + b + c = t.n / 2 →\n              ∃ u,\n                u ∈ t.allocations ∧\n                  (MSSC.firstBlock u).a = a ∧\n                    (MSSC.firstBlock u).b = b ∧ (MSSC.firstBlock u).x ≤ t.x ∧ (MSSC.firstBlock u).y ≤ t.y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "0 < t.freq",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "a ≤ t.a",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "b ≤ t.b",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "c ≤ t.c",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "a + b + c = t.n / 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Block.allocations_size",
+       "statement": "∀ (t : MSSC.Block), t.allocations.length ≤ (t.n + 1) ^ 6",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Block.average",
+       "statement": "∀ (t : MSSC.Block) {U : List MSSC.Pair},\n  U ⊆ t.targets → MSSC.mass (MSSC.layer t.n t.d) (t.penalty U) + U.length * t.freq = U.length * t.count",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "U ⊆ t.targets",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Block.bound",
+       "statement": "∀ (h : Nat) (t : MSSC.Block), 0 < t.freq → (MSSC.Block.cover h t).length * t.freq ≤ MSSC.Block.slack t.n h * t.count",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "0 < t.freq",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Block.copies_bound",
+       "statement": "∀ (x : MSSC.Block), x.copies * x.freq ≤ (2 * x.n + 1) * 2 * x.count",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Block.copies_pos",
+       "statement": "∀ (t : MSSC.Block), 0 < t.copies",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Block.covered",
+       "statement": "∀ (d : Nat) (t : MSSC.Block),\n  0 < t.freq →\n    ∀ {a b s : MSSC.Mask},\n      List.length s = t.n →\n        MSSC.Cut a b s →\n          MSSC.pop a = t.a →\n            MSSC.pop b = t.b →\n              ∃ D,\n                D ∈ MSSC.Block.cover d t ∧\n                  List.length D = List.length s ∧ MSSC.pop (MSSC.meet D a) = t.x ∧ MSSC.pop (MSSC.meet D b) = t.y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "0 < t.freq",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "List.length s = t.n",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "MSSC.Cut a b s",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "MSSC.pop a = t.a",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "MSSC.pop b = t.b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Block.dispatch",
+       "statement": "∀ (x : MSSC.Block), 0 < x.freq → ∀ {r : MSSC.Pair}, r ∈ x.targets → ∃ D, D ∈ x.family ∧ x.accepts D r = true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "0 < x.freq",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "r ∈ x.targets",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Block.done",
+       "statement": "∀ (x : MSSC.Block), 0 < x.freq → x.waiting x.copies = []",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "0 < x.freq",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "MSSC.Block.family_length",
+       "statement": "∀ (x : MSSC.Block), x.family.length = x.copies",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 347,
+    "lean_lines": 37498,
+    "build_seconds": 98,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T20:45:45Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52168191288"
+   }
+  }
+ ]
+}
