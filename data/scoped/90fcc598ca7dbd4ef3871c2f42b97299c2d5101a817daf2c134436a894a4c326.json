@@ -1,0 +1,853 @@
+{
+ "piggy20060821/automata-rank-and-compression": {
+  "repo": "piggy20060821/automata-rank-and-compression",
+  "path": "period-three-minimum-rank/code",
+  "commit": "281fcd2916dd49109def3a96d53f94d6a45c9891",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 99,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "avoiding-a-state/verification",
+   "merging-a-specified-state/verification",
+   "monolith-ranks-and-radicals/verification"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source": "pinned revision",
+  "requested_commit": "281fcd2916dd49109def3a96d53f94d6a45c9891",
+  "theorems": 269,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 54,
+   "definitions": 44,
+   "types": 2,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 54,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "CycleFold.Optimal.all_inside",
+     "statement": "\u2200 {m : \u2115} (I : CycleFold.Optimal.Interval m),\n  (\u2200 (q : CycleFold.State m), CycleFold.Optimal.inside I q) \u2194 I = CycleFold.Optimal.Interval.full",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.Optimal.back_correct",
+     "statement": "\u2200 {m : \u2115} (I : CycleFold.Optimal.Interval m) (a : Bool) (q : CycleFold.State m),\n  CycleFold.Optimal.inside (CycleFold.Optimal.back I a) q \u2194 CycleFold.Optimal.inside I (CycleFold.step m q a)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.Optimal.classical_threshold",
+     "statement": "\u2200 (m : \u2115),\n  ((CycleFold.word m).length = (m + 1) ^ 2 \u2227 \u2200 (q : CycleFold.State m), CycleFold.run m q (CycleFold.word m) = 0) \u2227\n    \u2200 (w : List Bool), (\u2203 t, \u2200 (q : CycleFold.State m), CycleFold.run m q w = t) \u2192 (m + 1) ^ 2 \u2264 w.length",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.Optimal.pred_val",
+     "statement": "\u2200 {m : \u2115} (q : CycleFold.State m), \u2191(CycleFold.Optimal.predSite q) = if \u2191q = 0 then m + 1 else \u2191q - 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.Optimal.rot_val",
+     "statement": "\u2200 (m : \u2115) (q : CycleFold.State m), \u2191(CycleFold.step m q false) = if \u2191q = m + 1 then 0 else \u2191q + 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.Optimal.single_correct",
+     "statement": "\u2200 {m : \u2115} (t q : CycleFold.State m), CycleFold.Optimal.inside (CycleFold.Optimal.single t) q \u2194 q = t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.Optimal.step_cost",
+     "statement": "\u2200 {m : \u2115} (I : CycleFold.Optimal.Interval m) (a : Bool),\n  CycleFold.Optimal.cost I \u2264 CycleFold.Optimal.cost (CycleFold.Optimal.back I a) + 1 \u2227\n    (CycleFold.Optimal.cost I = CycleFold.Optimal.cost (CycleFold.Optimal.back I a) + 1 \u2192\n      a = CycleFold.Optimal.preferred I)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.Optimal.target_lower",
+     "statement": "\u2200 {m : \u2115} (t : CycleFold.State m) (w : List Bool),\n  (\u2200 (q : CycleFold.State m), CycleFold.run m q w = t) \u2192 (m + 1) ^ 2 + \u2191t \u2264 w.length",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "\u2200 (q : CycleFold.State m), CycleFold.run m q w = t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.Optimal.trail_cost",
+     "statement": "\u2200 {m : \u2115} (I : CycleFold.Optimal.Interval m) (w : List Bool),\n  CycleFold.Optimal.cost I \u2264 CycleFold.Optimal.cost (CycleFold.Optimal.trail I w) + \u2191w.length",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.Optimal.trail_semantic",
+     "statement": "\u2200 {m : \u2115} (I : CycleFold.Optimal.Interval m) (w : List Bool) (q : CycleFold.State m),\n  CycleFold.Optimal.inside (CycleFold.Optimal.trail I w) q \u2194 CycleFold.Optimal.inside I (CycleFold.run m q w.reverse)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.blockEffect",
+     "statement": "\u2200 (m : \u2115) (q : CycleFold.State m), \u2191(CycleFold.run m q (CycleFold.block m)) = \u2191q - 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.firstFold",
+     "statement": "\u2200 (m : \u2115) (q : CycleFold.State m), \u2191(CycleFold.step m q true) \u2264 m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.repeatsEffect",
+     "statement": "\u2200 (m k : \u2115) (q : CycleFold.State m), \u2191(CycleFold.run m q (CycleFold.repeatBlock m k)) = \u2191q - k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.repeatsLength",
+     "statement": "\u2200 (m k : \u2115), (CycleFold.repeatBlock m k).length = (m + 2) * k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.rotation",
+     "statement": "\u2200 (m k : \u2115) (q : CycleFold.State m), \u2191(CycleFold.run m q (List.replicate k false)) = (\u2191q + k) % (m + 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.run_append",
+     "statement": "\u2200 (m : \u2115) (q : CycleFold.State m) (v w : List Bool),\n  CycleFold.run m q (v ++ w) = CycleFold.run m (CycleFold.run m q v) w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CycleFold.word_spec",
+     "statement": "\u2200 (m : \u2115), (CycleFold.word m).length = (m + 1) ^ 2 \u2227 \u2200 (q : CycleFold.State m), CycleFold.run m q (CycleFold.word m) = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.at_least",
+     "statement": "\u2200 (m : \u2115) (w : List Bool), 3 \u2264 PeriodRanks.Serial.rank m w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.at_most",
+     "statement": "\u2200 {m : \u2115} {w : List Bool}, PeriodRanks.Serial.rank m w \u2264 3 \u2192 PeriodRanks.Serial.solved m w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "c",
+       "type": "PeriodRanks.Serial.rank m w \u2264 3",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "g \u2208 [PeriodRanks.Serial.Gate.core, PeriodRanks.Serial.Gate.one false, PeriodRanks.Serial.Gate.two false]",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.base_route",
+     "statement": "\u2200 {m : \u2115} (x y : CycleFold.State m),\n  \u2203 w, PeriodRanks.Serial.walk (PeriodRanks.Serial.Gate.core, x) w = (PeriodRanks.Serial.Gate.core, y)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.burst_length",
+     "statement": "\u2200 (k : \u2115), (PeriodRanks.Serial.burst k).length = 3 * k + 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.burst_step",
+     "statement": "\u2200 {m : \u2115} (k : \u2115) (x : CycleFold.State m),\n  PeriodRanks.Serial.walk (PeriodRanks.Serial.Gate.one true, x) (PeriodRanks.Serial.burst k) =\n      (PeriodRanks.Serial.Gate.core, PeriodRanks.Serial.localAct m k x) \u2227\n    PeriodRanks.Serial.walk (PeriodRanks.Serial.Gate.core, x) (PeriodRanks.Serial.burst k) =\n        (PeriodRanks.Serial.Gate.two false, x) \u2227\n      PeriodRanks.Serial.walk (PeriodRanks.Serial.Gate.two false, x) (PeriodRanks.Serial.burst k) =\n        (PeriodRanks.Serial.Gate.one true, x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.charge_cons",
+     "statement": "\u2200 (b : Bool) (w : List Bool),\n  PeriodRanks.Serial.charge (b :: w) = PeriodRanks.Serial.charge w + if b = true then 2 else 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.charge_lower",
+     "statement": "\u2200 {m : \u2115} (w : List Bool),\n  (\u2203 t, \u2200 (q : CycleFold.State m), CycleFold.run m q w = t) \u2192\n    2 * (m + 1) ^ 2 + m * (m + 1) \u2264 PeriodRanks.Serial.charge w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "\u2203 t, \u2200 (q : CycleFold.State m), CycleFold.run m q w = t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.connected",
+     "statement": "\u2200 {m : \u2115} (x y : PeriodRanks.Serial.Point m), \u2203 w, PeriodRanks.Serial.walk x w = y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.exact_threshold",
+     "statement": "\u2200 (m : \u2115),\n  2 \u2264 m \u2192\n    PeriodRanks.Serial.Profile (m - 2) \u2227\n      Fintype.card (PeriodRanks.Serial.Point (m - 2)) = 5 * m \u2227\n        PeriodRanks.Serial.target (m - 2) + 21 * m = 9 * m ^ 2 + 13",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "2 \u2264 m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.family",
+     "statement": "\u2200 (m : \u2115), PeriodRanks.Serial.Profile m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.gap",
+     "statement": "\u2200 (K N : \u2115),\n  \u2203 m,\n    PeriodRanks.Serial.Profile m \u2227\n      N \u2264 Fintype.card (PeriodRanks.Serial.Point m) \u2227\n        (Fintype.card (PeriodRanks.Serial.Point m) - 3) ^ 2 + 3 * K * Fintype.card (PeriodRanks.Serial.Point m) <\n          3 * PeriodRanks.Serial.target m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.lastOne_one",
+     "statement": "\u2200 (w : List Bool), PeriodRanks.Serial.lastOne (w ++ [true]) = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.next_slot",
+     "statement": "\u2200 (g : PeriodRanks.Serial.Gate) (a : Bool),\n  PeriodRanks.Serial.slot (PeriodRanks.Serial.next g a) = (PeriodRanks.Serial.slot g + 1) % 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.order",
+     "statement": "\u2200 (m : \u2115), Fintype.card (PeriodRanks.Serial.Point m) = 5 * (m + 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.period",
+     "statement": "\u2200 (m : \u2115), PeriodRanks.Serial.PeriodThree m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.program_length",
+     "statement": "\u2200 (m : \u2115), (PeriodRanks.Serial.program m).length = PeriodRanks.Serial.target m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.program_rank",
+     "statement": "\u2200 (m : \u2115), PeriodRanks.Serial.rank m (PeriodRanks.Serial.program m) = 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.program_step",
+     "statement": "\u2200 {m : \u2115} (x : PeriodRanks.Serial.Point m),\n  PeriodRanks.Serial.walk x (PeriodRanks.Serial.program m) = (PeriodRanks.Serial.next x.1 true, 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.rotation_inj",
+     "statement": "\u2200 {m : \u2115} {x y : CycleFold.State m}, CycleFold.step m x false = CycleFold.step m y false \u2192 x = y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "e",
+       "type": "CycleFold.step m x false = CycleFold.step m y false",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.rounds_length",
+     "statement": "\u2200 (m j : \u2115), (PeriodRanks.Serial.rounds m j).length = j * (3 * (3 * (m + 1) + 2))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.rounds_step",
+     "statement": "\u2200 {m : \u2115} (g : PeriodRanks.Serial.Gate),\n  PeriodRanks.Serial.Ready g \u2192\n    \u2200 (j : \u2115) (x : CycleFold.State m),\n      PeriodRanks.Serial.walk (g, x) (PeriodRanks.Serial.rounds m j) =\n        (g, CycleFold.run m x (CycleFold.repeatBlock m j))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ok",
+       "type": "PeriodRanks.Serial.Ready g",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.same_slot",
+     "statement": "\u2200 {m : \u2115} (x y : PeriodRanks.Serial.Point m) (w : List Bool),\n  PeriodRanks.Serial.walk x w = PeriodRanks.Serial.walk y w \u2192 PeriodRanks.Serial.slot x.1 = PeriodRanks.Serial.slot y.1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "e",
+       "type": "PeriodRanks.Serial.walk x w = PeriodRanks.Serial.walk y w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.seed_card",
+     "statement": "\u2200 (m : \u2115) (w : List Bool), (PeriodRanks.Serial.seed m w).card = 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.seed_sub",
+     "statement": "\u2200 (m : \u2115) (w : List Bool), PeriodRanks.Serial.seed m w \u2286 Finset.image (fun x => PeriodRanks.Serial.walk x w) Finset.univ",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 PeriodRanks.Serial.seed m w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.slot_bound",
+     "statement": "\u2200 (g : PeriodRanks.Serial.Gate), PeriodRanks.Serial.slot g < 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.solved_drop",
+     "statement": "\u2200 {m : \u2115} {w : List Bool}, PeriodRanks.Serial.solved m (w ++ [false]) \u2192 PeriodRanks.Serial.solved m w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "s",
+       "type": "PeriodRanks.Serial.solved m (w ++ [false])",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "g \u2208 [PeriodRanks.Serial.Gate.core, PeriodRanks.Serial.Gate.one false, PeriodRanks.Serial.Gate.two false]",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.solved_lower",
+     "statement": "\u2200 {m : \u2115} (w : List Bool), PeriodRanks.Serial.solved m w \u2192 PeriodRanks.Serial.target m \u2264 w.length",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "s",
+       "type": "PeriodRanks.Serial.solved m w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.spin_step",
+     "statement": "\u2200 {m : \u2115} (k : \u2115) (x : CycleFold.State m),\n  PeriodRanks.Serial.walk (PeriodRanks.Serial.Gate.core, x) (PeriodRanks.Serial.spin k) =\n    (PeriodRanks.Serial.Gate.core, CycleFold.run m x (List.replicate k false))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.ticket_bound",
+     "statement": "\u2200 (f g : Bool),\n  \u00ac(f = true \u2227 g = true) \u2192\n    \u2200 (w : List Bool),\n      PeriodRanks.Serial.tickets f g w + PeriodRanks.Serial.lastOne w \u2264 w.length + PeriodRanks.Serial.value f g",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ok",
+       "type": "\u00ac(f = true \u2227 g = true)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.tickets_cons",
+     "statement": "\u2200 (f g a : Bool) (w : List Bool),\n  PeriodRanks.Serial.tickets f g (a :: w) =\n    PeriodRanks.Serial.tickets a (f && !a) w + if g = true then if a = true then 2 else 3 else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.triple_step",
+     "statement": "\u2200 {m : \u2115} (g : PeriodRanks.Serial.Gate),\n  PeriodRanks.Serial.Ready g \u2192\n    \u2200 (k : \u2115) (x : CycleFold.State m),\n      PeriodRanks.Serial.walk (g, x) (PeriodRanks.Serial.triple k) = (g, PeriodRanks.Serial.localAct m k x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ok",
+       "type": "PeriodRanks.Serial.Ready g",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.turn_step",
+     "statement": "\u2200 {m : \u2115} (I : CycleFold.Optimal.Interval m) (a : Bool),\n  PeriodRanks.Serial.turns I \u2264 PeriodRanks.Serial.turns (CycleFold.Optimal.back I a) + if a = true then 0 else 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PeriodRanks.Serial.turn_trail",
+     "statement": "\u2200 {m : \u2115} (I : CycleFold.Optimal.Interval m) (w : List Bool),\n  PeriodRanks.Serial.turns I \u2264 PeriodRanks.Serial.turns (CycleFold.Optimal.trail I w) + \u2191(List.count false w)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 5,
+  "lean_lines": 696,
+  "build_seconds": 7,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T20:36:20Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52165541130"
+ }
+}
