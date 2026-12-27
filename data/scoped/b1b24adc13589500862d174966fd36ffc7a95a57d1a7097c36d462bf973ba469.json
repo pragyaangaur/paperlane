@@ -1,0 +1,1577 @@
+{
+ "LamKappa/research-results": {
+  "repo": "LamKappa/research-results",
+  "path": "results/online-tsp/unknown-locations/formal",
+  "commit": "44c133a609d4d4c7e99d57483333e61a4191921b",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 85,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [
+   "results/steiner-forests/approximation/verification/axioms.json",
+   "results/steiner-forests/linear-exchanges/verification/axioms.json"
+  ],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": null,
+  "source": "pinned revision",
+  "requested_commit": "44c133a609d4d4c7e99d57483333e61a4191921b",
+  "theorems": 3902,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 1654,
+   "definitions": 825,
+   "types": 86,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 1654,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "OnlineRTSP.Bit.Apply.atArg",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A B : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  [cb : (i : I) \u2192 OnlineRTSP.Bit.Codec (B i)] {f : (i : I) \u2192 A i \u2192 B i} {x : (i : I) \u2192 A i},\n  OnlineRTSP.Bit.Apply n s f \u2192 OnlineRTSP.Bit.Calc n s x \u2192 OnlineRTSP.Bit.Calc n s fun i => f i (x i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "u",
+       "type": "OnlineRTSP.Bit.Apply n s f",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "OnlineRTSP.Bit.Calc n s x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Apply.pull",
+     "statement": "\u2200 {I J : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A B : I \u2192 Type}\n  [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)] [cb : (i : I) \u2192 OnlineRTSP.Bit.Codec (B i)] {f : (i : I) \u2192 A i \u2192 B i},\n  OnlineRTSP.Bit.Apply n s f \u2192\n    \u2200 (p : J \u2192 I) {z : J \u2192 OnlineRTSP.Stack.Expr},\n      (OnlineRTSP.Bit.Ready (fun j => n (p j)) z fun j => s (p j)) \u2192\n        OnlineRTSP.Bit.Apply (fun j => n (p j)) z fun j => f (p j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "u",
+       "type": "OnlineRTSP.Bit.Apply n s f",
+       "type_truncated": false
+      },
+      {
+       "name": "ctx",
+       "type": "OnlineRTSP.Bit.Ready (fun j => n (p\u271d j)) z\u271d fun j => s (p\u271d j)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Ready (fun j => (fun j => n (p\u271d j)) (p j)) z fun j => z\u271d (p j)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Calc (fun j => (fun j => n (p\u271d j)) (p j)) z a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.AtStep.bounded",
+     "statement": "\u2200 {A I : Type} [inst : OnlineRTSP.Bit.Codec A] {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {l : I \u2192 List A},\n  OnlineRTSP.Bit.Ready n s l \u2192 OnlineRTSP.Stack.Bounded (fun j => n j.i) fun j => OnlineRTSP.Bit.width j.a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Ready n s l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.AtStep.eq",
+     "statement": "\u2200 {A I : Type} {l : I \u2192 List A} (self : OnlineRTSP.Bit.AtStep l), l self.i = self.prev ++ self.a :: self.rest",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.AtStep.len_le",
+     "statement": "\u2200 {A I : Type} [inst : OnlineRTSP.Bit.Codec A] {l : I \u2192 List A} (j : OnlineRTSP.Bit.AtStep l),\n  j.prev.length \u2264 OnlineRTSP.Bit.width (l j.i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.AtStep.mem",
+     "statement": "\u2200 {A I : Type} {l : I \u2192 List A} (j : OnlineRTSP.Bit.AtStep l), j.a \u2208 l j.i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.AtStep.prev_le",
+     "statement": "\u2200 {A I : Type} [inst : OnlineRTSP.Bit.Codec A] {l : I \u2192 List A} (j : OnlineRTSP.Bit.AtStep l),\n  OnlineRTSP.Bit.width j.prev \u2264 OnlineRTSP.Bit.width (l j.i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.AtStep.prev_mem",
+     "statement": "\u2200 {A I : Type} {l : I \u2192 List A} (j : OnlineRTSP.Bit.AtStep l) {a : A}, a \u2208 j.prev \u2192 a \u2208 l j.i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "a \u2208 j.prev",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.advance",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] [dv : (i : I) \u2192 DecidableEq (V i)] [de : (i : I) \u2192 DecidableEq (E i)]\n  [fv : \u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] [fe : \u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)]\n  {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)} {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)}\n  {w : (i : I) \u2192 E i \u2192 Nat} {f : (i : I) \u2192 OnlineRTSP.Flow.Current (E i)}\n  {m : (i : I) \u2192 OnlineRTSP.Flow.Frontier (V i) (E i)},\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192\n    OnlineRTSP.Bit.Apply n s f \u2192\n      OnlineRTSP.Bit.OpenTable n s vs l m \u2192\n        OnlineRTSP.Bit.OpenTable n s vs l fun i => OnlineRTSP.Bit.firstAdvance (p i) (l i) (w i) (f i) (m i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fv",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "fe",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p w",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "OnlineRTSP.Bit.Apply n s f",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.OpenTable n s vs l m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.begin",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)}\n  {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)} {w : (i : I) \u2192 E i \u2192 Nat}\n  {f : (i : I) \u2192 OnlineRTSP.Flow.Current (E i)} {u : (i : I) \u2192 V i} [inst : (i : I) \u2192 DecidableEq (V i)]\n  [\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)],\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192\n    OnlineRTSP.Bit.Calc n s u \u2192\n      OnlineRTSP.Bit.Apply n s f \u2192 OnlineRTSP.Bit.OpenTable n s vs l fun i => OnlineRTSP.Flow.beginSearch (f i) (u i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.StaticCore.FlowAccess.3885404103._hygCtx._hyg.106",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p w",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "OnlineRTSP.Bit.Calc n s u",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "OnlineRTSP.Bit.Apply n s f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.candidate",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)}\n  {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)} {w : (i : I) \u2192 E i \u2192 Nat}\n  {f : (i : I) \u2192 OnlineRTSP.Flow.Current (E i)} {m : (i : I) \u2192 OnlineRTSP.Flow.Frontier (V i) (E i)}\n  [(i : I) \u2192 DecidableEq (V i)] [\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)],\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192\n    OnlineRTSP.Bit.Apply n s f \u2192\n      OnlineRTSP.Bit.OpenTable n s vs l m \u2192\n        OnlineRTSP.Bit.Calc n s fun i => List.find? (OnlineRTSP.Flow.available (p i) (w i) (f i) (m i).seen) (l i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.StaticCore.FlowAccess.193969413._hygCtx._hyg.106",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p w",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "OnlineRTSP.Bit.Apply n s f",
+       "type_truncated": false
+      },
+      {
+       "name": "t",
+       "type": "OnlineRTSP.Bit.OpenTable n s vs l m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.cheapest",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] [dv : (i : I) \u2192 DecidableEq (V i)] [de : (i : I) \u2192 DecidableEq (E i)]\n  [fv : \u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] [fe : \u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)]\n  {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)} {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)}\n  {w : (i : I) \u2192 E i \u2192 Nat} {key : (i : I) \u2192 List (E i)},\n  OnlineRTSP.Bit.Atlas n s vs key p w \u2192\n    (OnlineRTSP.Bit.Calc n s fun i => (p i).target) \u2192\n      OnlineRTSP.Bit.Calc n s l \u2192\n        OnlineRTSP.Bit.Calc n s fun i => OnlineRTSP.Join.cheapestJoin (OnlineRTSP.Flow.detect (vs i)) (p i) (l i) (w i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fv",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "fe",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs key p w",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "OnlineRTSP.Bit.Calc n s fun i => (p i).target",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.costs",
+     "statement": "\u2200 {I : Type} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)] [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)]\n  {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)}\n  {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)} {w : (i : I) \u2192 E i \u2192 Nat},\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192 OnlineRTSP.Bit.Apply n s w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p\u271d w",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Ready (fun j => n (p j)) z fun j => s (p j)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Calc (fun j => n (p j)) z a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.crossing",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] {vs : (i : I) \u2192 List (V i)}\n  {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)} {w : (i : I) \u2192 E i \u2192 Nat} {key : (i : I) \u2192 List (E i)}\n  {c : (i : I) \u2192 OnlineRTSP.Join.Mask (V i)},\n  OnlineRTSP.Bit.Atlas n s vs key p w \u2192\n    OnlineRTSP.Bit.Apply n s c \u2192 OnlineRTSP.Bit.Apply n s fun i => OnlineRTSP.Join.cross (p i) (c i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs key p\u271d w",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Apply n s c",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Ready (fun j => n (p j)) z fun j => s (p j)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Calc (fun j => n (p j)) z a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.current",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)}\n  {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)} {w : (i : I) \u2192 E i \u2192 Nat}\n  {f : (i : I) \u2192 OnlineRTSP.Flow.Current (E i)},\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192\n    OnlineRTSP.Bit.Apply n s f \u2192\n      OnlineRTSP.Stack.Bounded n fun i => OnlineRTSP.Bit.width (OnlineRTSP.Stored.save (l i) (f i))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p w",
+       "type_truncated": false
+      },
+      {
+       "name": "t",
+       "type": "OnlineRTSP.Bit.Apply n s f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.decision",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] [dv : (i : I) \u2192 DecidableEq (V i)] [de : (i : I) \u2192 DecidableEq (E i)]\n  [fv : \u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] [fe : \u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)]\n  {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)} {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)}\n  {w : (i : I) \u2192 E i \u2192 Nat} {key : (i : I) \u2192 List (E i)} {B : I \u2192 Nat},\n  OnlineRTSP.Bit.Atlas n s vs key p w \u2192\n    (OnlineRTSP.Bit.Calc n s fun i => (p i).target) \u2192\n      OnlineRTSP.Bit.Ready n s B \u2192\n        OnlineRTSP.Bit.Calc n s l \u2192\n          OnlineRTSP.Bit.Ready n s fun i =>\n            OnlineRTSP.Join.decision (OnlineRTSP.Flow.detect (vs i)) (p i) (w i) (B i) (l i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fv",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "fe",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs key p w",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "OnlineRTSP.Bit.Calc n s fun i => (p i).target",
+       "type_truncated": false
+      },
+      {
+       "name": "price",
+       "type": "OnlineRTSP.Bit.Ready n s B",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.edges",
+     "statement": "\u2200 {I : Type} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)] [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)]\n  {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)}\n  {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)} {w : (i : I) \u2192 E i \u2192 Nat},\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192 OnlineRTSP.Bit.Pool n s l",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.ends",
+     "statement": "\u2200 {I : Type} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)] [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)]\n  {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)}\n  {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)} {w : (i : I) \u2192 E i \u2192 Nat},\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192 OnlineRTSP.Bit.Apply n s fun i => (p i).ends",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p\u271d w",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Ready (fun j => n (p j)) z fun j => s (p j)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Calc (fun j => n (p j)) z a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.exhaust",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] [dv : (i : I) \u2192 DecidableEq (V i)] [de : (i : I) \u2192 DecidableEq (E i)]\n  [fv : \u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] [fe : \u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)]\n  {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)} {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)}\n  {w : (i : I) \u2192 E i \u2192 Nat} {f : (i : I) \u2192 OnlineRTSP.Flow.Current (E i)} {a b : (i : I) \u2192 V i} {k d : I \u2192 Nat},\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192\n    OnlineRTSP.Bit.Calc n s a \u2192\n      OnlineRTSP.Bit.Calc n s b \u2192\n        OnlineRTSP.Bit.Apply n s f \u2192\n          OnlineRTSP.Bit.Ready n s d \u2192\n            OnlineRTSP.Bit.Unary n s k \u2192\n              OnlineRTSP.Bit.Calc n s fun i =>\n                OnlineRTSP.Bit.cutTable (vs i) (l i)\n                  (OnlineRTSP.Flow.exhaust (vs i) (p i) (l i) (w i) (a i) (b i) (k i) (f i) (d i))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fv",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "fe",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p w",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "OnlineRTSP.Bit.Calc n s a",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "OnlineRTSP.Bit.Calc n s b",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "OnlineRTSP.Bit.Apply n s f",
+       "type_truncated": false
+      },
+      {
+       "name": "base",
+       "type": "OnlineRTSP.Bit.Ready n s d",
+       "type_truncated": false
+      },
+      {
+       "name": "fuel",
+       "type": "OnlineRTSP.Bit.Unary n s k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.finalCut",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] [dv : (i : I) \u2192 DecidableEq (V i)] [de : (i : I) \u2192 DecidableEq (E i)]\n  [fv : \u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] [fe : \u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)]\n  {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)} {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)}\n  {w : (i : I) \u2192 E i \u2192 Nat} {key : (i : I) \u2192 List (E i)} {j : (i : I) \u2192 E i}\n  {v : (i : I) \u2192 OnlineRTSP.Polytope.Vec (E i)},\n  OnlineRTSP.Bit.Atlas n s vs key p w \u2192\n    OnlineRTSP.Bit.Calc n s l \u2192\n      OnlineRTSP.Bit.Calc n s j \u2192\n        OnlineRTSP.Bit.Apply n s v \u2192\n          (OnlineRTSP.Bit.Calc n s fun i => (p i).target) \u2192\n            OnlineRTSP.Bit.Calc n s fun i =>\n              Option.map (OnlineRTSP.Stored.save (key i))\n                (Option.map (fun c => OnlineRTSP.Join.cutVector (l i) (p i) c (j i))\n                  (OnlineRTSP.Flow.detect (vs i) (p i) (l i) (v i)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fv",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "fe",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs key p w",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "fallback",
+       "type": "OnlineRTSP.Bit.Calc n s j",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Apply n s v",
+       "type_truncated": false
+      },
+      {
+       "name": "target",
+       "type": "OnlineRTSP.Bit.Calc n s fun i => (p i).target",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.increment",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] [dv : (i : I) \u2192 DecidableEq (V i)] [de : (i : I) \u2192 DecidableEq (E i)]\n  [fv : \u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] [fe : \u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)]\n  {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)} {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)}\n  {w : (i : I) \u2192 E i \u2192 Nat} {a b : (i : I) \u2192 V i} {x : (i : I) \u2192 OnlineRTSP.Flow.FlowCut (V i) (E i)},\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192\n    OnlineRTSP.Bit.Calc n s a \u2192\n      OnlineRTSP.Bit.Calc n s b \u2192\n        (OnlineRTSP.Bit.Calc n s fun i => OnlineRTSP.Bit.cutTable (vs i) (l i) (x i)) \u2192\n          OnlineRTSP.Bit.Calc n s fun i =>\n            OnlineRTSP.Bit.cutTable (vs i) (l i) (OnlineRTSP.Bit.increment (vs i) (p i) (l i) (w i) (a i) (b i) (x i))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fv",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "fe",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p w",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "OnlineRTSP.Bit.Calc n s a",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "OnlineRTSP.Bit.Calc n s b",
+       "type_truncated": false
+      },
+      {
+       "name": "t",
+       "type": "OnlineRTSP.Bit.Calc n s fun i => OnlineRTSP.Bit.cutTable (vs i) (l i) (x i)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.lift",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] [dv : (i : I) \u2192 DecidableEq (V i)] [de : (i : I) \u2192 DecidableEq (E i)]\n  [fv : \u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] [fe : \u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)]\n  {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)} {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)}\n  {w : (i : I) \u2192 E i \u2192 Nat} {a b : (i : I) \u2192 V i} {k : I \u2192 Nat},\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192\n    OnlineRTSP.Bit.Calc n s a \u2192\n      OnlineRTSP.Bit.Calc n s b \u2192\n        OnlineRTSP.Bit.Unary n s k \u2192\n          OnlineRTSP.Bit.Calc n s fun i =>\n            OnlineRTSP.Bit.cutTable (vs i) (l i) (OnlineRTSP.Flow.liftAll (vs i) (p i) (l i) (a i) (b i) (k i) (w i))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fv",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "fe",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p w",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "OnlineRTSP.Bit.Calc n s a",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "OnlineRTSP.Bit.Calc n s b",
+       "type_truncated": false
+      },
+      {
+       "name": "fuel",
+       "type": "OnlineRTSP.Bit.Unary n s k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.maxCut",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] [dv : (i : I) \u2192 DecidableEq (V i)] [de : (i : I) \u2192 DecidableEq (E i)]\n  [fv : \u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] [fe : \u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)]\n  {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)} {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)}\n  {w : (i : I) \u2192 E i \u2192 Nat} {a b : (i : I) \u2192 V i},\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192\n    OnlineRTSP.Bit.Calc n s a \u2192\n      OnlineRTSP.Bit.Calc n s b \u2192\n        OnlineRTSP.Bit.Calc n s fun i =>\n          OnlineRTSP.Stored.save (vs i) (OnlineRTSP.Flow.bitMax (vs i) (p i) (l i) (w i) (a i) (b i)).cut",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fv",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "fe",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p w",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "OnlineRTSP.Bit.Calc n s a",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "OnlineRTSP.Bit.Calc n s b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.pull",
+     "statement": "\u2200 {I J : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type}\n  [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)] [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] {vs : (i : I) \u2192 List (V i)}\n  {l : (i : I) \u2192 List (E i)} {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)} {w : (i : I) \u2192 E i \u2192 Nat},\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192\n    \u2200 (a : J \u2192 I) {z : J \u2192 OnlineRTSP.Stack.Expr},\n      (OnlineRTSP.Bit.Ready (fun j => n (a j)) z fun j => s (a j)) \u2192\n        OnlineRTSP.Bit.Atlas (fun j => n (a j)) z (fun j => vs (a j)) (fun j => l (a j)) (fun j => p (a j)) fun j =>\n          w (a j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p w",
+       "type_truncated": false
+      },
+      {
+       "name": "ctx",
+       "type": "OnlineRTSP.Bit.Ready (fun j => n (a j)) z fun j => s (a j)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.query",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] [dv : (i : I) \u2192 DecidableEq (V i)] [de : (i : I) \u2192 DecidableEq (E i)]\n  [fv : \u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] [fe : \u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)]\n  {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)} {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)}\n  {w : (i : I) \u2192 E i \u2192 Nat} {key : (i : I) \u2192 List (E i)} {B : I \u2192 Nat} {j : (i : I) \u2192 E i}\n  {v : (i : I) \u2192 OnlineRTSP.Polytope.Vec (E i)},\n  OnlineRTSP.Bit.Atlas n s vs key p w \u2192\n    OnlineRTSP.Bit.Calc n s l \u2192\n      OnlineRTSP.Bit.Calc n s j \u2192\n        OnlineRTSP.Bit.Apply n s v \u2192\n          OnlineRTSP.Bit.Ready n s B \u2192\n            (OnlineRTSP.Bit.Calc n s fun i => (p i).target) \u2192\n              OnlineRTSP.Bit.Calc n s fun i =>\n                Option.map (OnlineRTSP.Stored.save (key i))\n                  (OnlineRTSP.Join.query (OnlineRTSP.Flow.detect (vs i)) (l i) (p i) (w i) (B i) (j i) (v i))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fv",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "fe",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs key p w",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "fb",
+       "type": "OnlineRTSP.Bit.Calc n s j",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Apply n s v",
+       "type_truncated": false
+      },
+      {
+       "name": "price",
+       "type": "OnlineRTSP.Bit.Ready n s B",
+       "type_truncated": false
+      },
+      {
+       "name": "targets",
+       "type": "OnlineRTSP.Bit.Calc n s fun i => (p i).target",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.rates",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)}\n  {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)} {w : (i : I) \u2192 E i \u2192 Nat} {key : (i : I) \u2192 List (E i)}\n  {v : (i : I) \u2192 OnlineRTSP.Polytope.Vec (E i)},\n  OnlineRTSP.Bit.Atlas n s vs key p w \u2192\n    OnlineRTSP.Bit.Calc n s l \u2192 OnlineRTSP.Bit.Apply n s v \u2192 OnlineRTSP.Bit.CutInput n s vs l p v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs key p w",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Apply n s v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.search",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] [dv : (i : I) \u2192 DecidableEq (V i)] [de : (i : I) \u2192 DecidableEq (E i)]\n  [fv : \u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] [fe : \u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)]\n  {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)} {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)}\n  {w : (i : I) \u2192 E i \u2192 Nat} {f : (i : I) \u2192 OnlineRTSP.Flow.Current (E i)} {a : (i : I) \u2192 V i},\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192\n    OnlineRTSP.Bit.Apply n s f \u2192\n      OnlineRTSP.Bit.Calc n s a \u2192\n        OnlineRTSP.Bit.OpenTable n s vs l fun i =>\n          OnlineRTSP.Flow.sweep (p i) (l i) (w i) (f i) (vs i).length (OnlineRTSP.Flow.beginSearch (f i) (a i))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fv",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "fe",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p w",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "OnlineRTSP.Bit.Apply n s f",
+       "type_truncated": false
+      },
+      {
+       "name": "root",
+       "type": "OnlineRTSP.Bit.Calc n s a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.separator",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] [dv : (i : I) \u2192 DecidableEq (V i)] [de : (i : I) \u2192 DecidableEq (E i)]\n  [fv : \u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] [fe : \u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)]\n  {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)} {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)}\n  {w : (i : I) \u2192 E i \u2192 Nat} {key : (i : I) \u2192 List (E i)} {B : I \u2192 Nat} {j : (i : I) \u2192 E i},\n  OnlineRTSP.Bit.Atlas n s vs key p w \u2192\n    OnlineRTSP.Bit.Calc n s l \u2192\n      OnlineRTSP.Bit.Calc n s j \u2192\n        OnlineRTSP.Bit.Ready n s B \u2192\n          (OnlineRTSP.Bit.Calc n s fun i => (p i).target) \u2192\n            OnlineRTSP.Bit.Separating n s key fun i =>\n              OnlineRTSP.Join.query (OnlineRTSP.Flow.detect (vs i)) (l i) (p i) (w i) (B i) (j i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fv",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "fe",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs key p\u271d w",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "fb",
+       "type": "OnlineRTSP.Bit.Calc n s j",
+       "type_truncated": false
+      },
+      {
+       "name": "price",
+       "type": "OnlineRTSP.Bit.Ready n s B",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "OnlineRTSP.Bit.Calc n s fun i => (p\u271d i).target",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Ready (fun j => n (p j)) z fun j => s (p j)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Apply (fun j => n (p j)) z v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.vector",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)] [de : (i : I) \u2192 DecidableEq (E i)]\n  [fe : \u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)] {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)}\n  {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)} {w : (i : I) \u2192 E i \u2192 Nat} {key : (i : I) \u2192 List (E i)}\n  {j : (i : I) \u2192 E i} {c : (i : I) \u2192 OnlineRTSP.Join.Mask (V i)},\n  OnlineRTSP.Bit.Atlas n s vs key p w \u2192\n    OnlineRTSP.Bit.Calc n s l \u2192\n      OnlineRTSP.Bit.Calc n s j \u2192\n        OnlineRTSP.Bit.Apply n s c \u2192 OnlineRTSP.Bit.Apply n s fun i => OnlineRTSP.Join.cutVector (l i) (p i) (c i) (j i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fe",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (E i)",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Atlas n s vs key p\u271d w",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "fallback",
+       "type": "OnlineRTSP.Bit.Calc n s j",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Apply n s c",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Ready (fun j => n (p j)) z fun j => s (p j)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Calc (fun j => n (p j)) z a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Atlas.vert",
+     "statement": "\u2200 {I : Type} {V E : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)] [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)]\n  {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {vs : (i : I) \u2192 List (V i)} {l : (i : I) \u2192 List (E i)}\n  {p : (i : I) \u2192 OnlineRTSP.Join.Instance (V i) (E i)} {w : (i : I) \u2192 E i \u2192 Nat},\n  OnlineRTSP.Bit.Atlas n s vs l p w \u2192 OnlineRTSP.Bit.Pool n s vs",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "OnlineRTSP.Bit.Atlas n s vs l p w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.any",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  {l : (i : I) \u2192 List (A i)},\n  OnlineRTSP.Bit.Calc n s l \u2192\n    \u2200 (p : (i : I) \u2192 A i \u2192 Bool),\n      (\u2200 {z : OnlineRTSP.Bit.Visit l \u2192 OnlineRTSP.Stack.Expr},\n          (OnlineRTSP.Bit.Calc (fun j => n j.i) z fun j => j.a) \u2192\n            (OnlineRTSP.Bit.Ready (fun j => n j.i) z fun j => s j.i) \u2192\n              OnlineRTSP.Bit.Ready (fun j => n j.i) z fun j => p j.i j.a) \u2192\n        OnlineRTSP.Bit.Ready n s fun i => (l i).any (p i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "step",
+       "type": "\u2200 {z : OnlineRTSP.Bit.Visit l \u2192 OnlineRTSP.Stack.Expr},\n  (OnlineRTSP.Bit.Calc (fun j => n j.i) z fun j => j.a) \u2192\n    (OnlineRTSP.Bit.Ready (fun j => n j.i) z fun j => s j.i) \u2192\n      OnlineRTSP.Bit.Ready (fun j => n j.i) z fun j => p j.i j.a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.append",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  {l v : (i : I) \u2192 List (A i)},\n  OnlineRTSP.Bit.Calc n s l \u2192 OnlineRTSP.Bit.Calc n s v \u2192 OnlineRTSP.Bit.Calc n s fun i => l i ++ v i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Calc n s v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.asDisplay",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  {l : (i : I) \u2192 List (A i)}, OnlineRTSP.Bit.Calc n s l \u2192 OnlineRTSP.Bit.Display n s l fun x => OnlineRTSP.Bit.encode",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.atPoint",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V : I \u2192 Type} [cv : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [dv : (i : I) \u2192 DecidableEq (V i)] [fv : \u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] {a : (i : I) \u2192 V i},\n  OnlineRTSP.Bit.Calc n s a \u2192 OnlineRTSP.Bit.Apply n s fun i => OnlineRTSP.Join.point (a i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "fv",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s a\u271d\u00b2",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Ready (fun j => n (p j)) z fun j => s (p j)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Calc (fun j => n (p j)) z a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.baseCost",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {E : I \u2192 Type} [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)]\n  {l : (i : I) \u2192 List (E i)},\n  OnlineRTSP.Bit.Pool n s l \u2192\n    \u2200 (f : (i : I) \u2192 OnlineRTSP.Flow.Current (E i)) (i : I),\n      OnlineRTSP.Bit.FlowCost (f i) (OnlineRTSP.Bit.width (OnlineRTSP.Stored.save (l i) (f i)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Pool n s l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.bound",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  {a : (i : I) \u2192 A i}, OnlineRTSP.Bit.Calc n s a \u2192 OnlineRTSP.Stack.Bounded n fun i => OnlineRTSP.Bit.width (a i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.byCase",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  {u : I \u2192 Bool} {a : (i : I) \u2192 A i},\n  OnlineRTSP.Bit.Ready n s u \u2192\n    (OnlineRTSP.Bit.Calc (fun j => n j.val) (fun j => s j.val) fun j => a j.val) \u2192\n      (OnlineRTSP.Bit.Calc (fun j => n j.val) (fun j => s j.val) fun j => a j.val) \u2192 OnlineRTSP.Bit.Calc n s a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Ready n s u",
+       "type_truncated": false
+      },
+      {
+       "name": "no",
+       "type": "OnlineRTSP.Bit.Calc (fun j => n j.val) (fun j => s j.val) fun j => a j.val",
+       "type_truncated": false
+      },
+      {
+       "name": "yes",
+       "type": "OnlineRTSP.Bit.Calc (fun j => n j.val) (fun j => s j.val) fun j => a j.val",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.casesOf",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {X A B : I \u2192 Type}\n  [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)] [cb : (i : I) \u2192 OnlineRTSP.Bit.Codec (B i)] {t : (i : I) \u2192 Option (X i)}\n  {f : (i : I) \u2192 X i \u2192 A i},\n  (OnlineRTSP.Bit.Calc n s fun i => Option.map (f i) (t i)) \u2192\n    \u2200 (g : (i : I) \u2192 Option (X i) \u2192 B i),\n      (OnlineRTSP.Bit.Calc n s fun i => g i none) \u2192\n        (\u2200 {J : Type} {z : J \u2192 OnlineRTSP.Stack.Expr} (p : J \u2192 I) (x : (j : J) \u2192 X (p j)),\n            (\u2200 (j : J), t (p j) = some (x j)) \u2192\n              (OnlineRTSP.Bit.Ready (fun j => n (p j)) z fun j => s (p j)) \u2192\n                (OnlineRTSP.Bit.Calc (fun j => n (p j)) z fun j => f (p j) (x j)) \u2192\n                  OnlineRTSP.Bit.Calc (fun j => n (p j)) z fun j => g (p j) (some (x j))) \u2192\n          OnlineRTSP.Bit.Calc n s fun i => g i (t i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s fun i => Option.map (f i) (t i)",
+       "type_truncated": false
+      },
+      {
+       "name": "nil",
+       "type": "OnlineRTSP.Bit.Calc n s fun i => g i none",
+       "type_truncated": false
+      },
+      {
+       "name": "yes",
+       "type": "\u2200 {J : Type} {z : J \u2192 OnlineRTSP.Stack.Expr} (p : J \u2192 I) (x : (j : J) \u2192 X (p j)),\n  (\u2200 (j : J), t (p j) = some (x j)) \u2192\n    (OnlineRTSP.Bit.Ready (fun j => n (p j)) z fun j => s (p j)) \u2192\n      (OnlineRTSP.Bit.Calc (fun j => n (p j)) z fun j => f (p j) (x j)) \u2192\n        OnlineRTSP.Bit.Calc (fun j => n (p j)) z fun j => g (p j) (some (x j))",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.cheapest",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  {l : (i : I) \u2192 List (A i)} {a : (i : I) \u2192 A i},\n  OnlineRTSP.Bit.Calc n s l \u2192\n    OnlineRTSP.Bit.Calc n s a \u2192\n      \u2200 {c : (i : I) \u2192 A i \u2192 Rat},\n        OnlineRTSP.Bit.Apply n s c \u2192 OnlineRTSP.Bit.Calc n s fun i => OnlineRTSP.cheapest (c i) (a i) (l i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "base",
+       "type": "OnlineRTSP.Bit.Calc n s a",
+       "type_truncated": false
+      },
+      {
+       "name": "price",
+       "type": "OnlineRTSP.Bit.Apply n s c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.code",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  {a : (i : I) \u2192 A i}, OnlineRTSP.Bit.Calc n s a \u2192 OnlineRTSP.Bit.Ready n s fun i => OnlineRTSP.Bit.encode (a i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.common",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {E : I \u2192 Type} [ce : (i : I) \u2192 OnlineRTSP.Bit.Codec (E i)]\n  {l : (i : I) \u2192 List (E i)},\n  OnlineRTSP.Bit.Calc n s l \u2192\n    \u2200 {f : (i : I) \u2192 E i \u2192 Rat},\n      OnlineRTSP.Bit.Apply n s f \u2192 OnlineRTSP.Bit.Ready n s fun i => OnlineRTSP.Flow.common (f i) (l i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "t",
+       "type": "OnlineRTSP.Bit.Apply n s f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.cons",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  {a : (i : I) \u2192 A i},\n  OnlineRTSP.Bit.Calc n s a \u2192\n    \u2200 {l : (i : I) \u2192 List (A i)}, OnlineRTSP.Bit.Calc n s l \u2192 OnlineRTSP.Bit.Calc n s fun i => a i :: l i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s a",
+       "type_truncated": false
+      },
+      {
+       "name": "f",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.constant",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A B : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  [cb : (i : I) \u2192 OnlineRTSP.Bit.Codec (B i)] {a : (i : I) \u2192 B i},\n  OnlineRTSP.Bit.Calc n s a \u2192 OnlineRTSP.Bit.Apply n s fun i x => a i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s a\u271d\u00b2",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Ready (fun j => n (p j)) z fun j => s (p j)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "OnlineRTSP.Bit.Calc (fun j => n (p j)) z a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.dot",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {D : I \u2192 Type} [cd : (i : I) \u2192 OnlineRTSP.Bit.Codec (D i)]\n  {l : (i : I) \u2192 List (D i)} {x y : (i : I) \u2192 OnlineRTSP.Polytope.Vec (D i)},\n  OnlineRTSP.Bit.Calc n s l \u2192\n    OnlineRTSP.Bit.Apply n s x \u2192\n      OnlineRTSP.Bit.Apply n s y \u2192 OnlineRTSP.Bit.Ready n s fun i => OnlineRTSP.Polytope.dot (l i) (x i) (y i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "OnlineRTSP.Bit.Apply n s x",
+       "type_truncated": false
+      },
+      {
+       "name": "q",
+       "type": "OnlineRTSP.Bit.Apply n s y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.empty",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  {l : (i : I) \u2192 List (A i)}, OnlineRTSP.Bit.Calc n s l \u2192 OnlineRTSP.Bit.Ready n s fun i => (l i).isEmpty",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.eq",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  {a a' : (i : I) \u2192 A i} [\u2200 (i : I), OnlineRTSP.Bit.Faithful (A i)] [inst : (i : I) \u2192 DecidableEq (A i)],\n  OnlineRTSP.Bit.Calc n s a \u2192 OnlineRTSP.Bit.Calc n s a' \u2192 OnlineRTSP.Bit.Ready n s fun i => decide (a i = a' i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.StaticCore.DependentBits.2921514041._hygCtx._hyg.47",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (A i)",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s a",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "OnlineRTSP.Bit.Calc n s a'",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.erase",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {V : I \u2192 Type} [inst : (i : I) \u2192 OnlineRTSP.Bit.Codec (V i)]\n  [inst_1 : (i : I) \u2192 DecidableEq (V i)] [\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)] {l : (i : I) \u2192 List (V i)}\n  {v : (i : I) \u2192 V i},\n  OnlineRTSP.Bit.Calc n s l \u2192 OnlineRTSP.Bit.Calc n s v \u2192 OnlineRTSP.Bit.Calc n s fun i => (l i).erase (v i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.StaticCore.BitPrune.4132535615._hygCtx._hyg.34",
+       "type": "\u2200 (i : I), OnlineRTSP.Bit.Faithful (V i)",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "OnlineRTSP.Bit.Calc n s v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.every",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {D : I \u2192 Type} [cd : (i : I) \u2192 OnlineRTSP.Bit.Codec (D i)]\n  {l : (i : I) \u2192 List (D i)},\n  OnlineRTSP.Bit.Calc n s l \u2192\n    \u2200 {test : (i : I) \u2192 D i \u2192 Bool},\n      OnlineRTSP.Bit.Apply n s test \u2192 OnlineRTSP.Bit.Ready n s fun i => (l i).all (test i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "f",
+       "type": "OnlineRTSP.Bit.Apply n s test",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.filter",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  {l : (i : I) \u2192 List (A i)},\n  OnlineRTSP.Bit.Calc n s l \u2192\n    \u2200 (p : (i : I) \u2192 A i \u2192 Bool),\n      (\u2200 {z : OnlineRTSP.Bit.Visit l \u2192 OnlineRTSP.Stack.Expr},\n          (OnlineRTSP.Bit.Calc (fun j => n j.i) z fun j => j.a) \u2192\n            (OnlineRTSP.Bit.Ready (fun j => n j.i) z fun j => s j.i) \u2192\n              OnlineRTSP.Bit.Ready (fun j => n j.i) z fun j => p j.i j.a) \u2192\n        OnlineRTSP.Bit.Calc n s fun i => List.filter (p i) (l i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "step",
+       "type": "\u2200 {z : OnlineRTSP.Bit.Visit l \u2192 OnlineRTSP.Stack.Expr},\n  (OnlineRTSP.Bit.Calc (fun j => n j.i) z fun j => j.a) \u2192\n    (OnlineRTSP.Bit.Ready (fun j => n j.i) z fun j => s j.i) \u2192\n      OnlineRTSP.Bit.Ready (fun j => n j.i) z fun j => p j.i j.a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineRTSP.Bit.Calc.finGet",
+     "statement": "\u2200 {I : Type} {n : I \u2192 Nat} {s : I \u2192 OnlineRTSP.Stack.Expr} {A : I \u2192 Type} [ca : (i : I) \u2192 OnlineRTSP.Bit.Codec (A i)]\n  {l : (i : I) \u2192 List (A i)},\n  OnlineRTSP.Bit.Calc n s l \u2192\n    \u2200 {x : (i : I) \u2192 Fin (l i).length}, OnlineRTSP.Bit.Calc n s x \u2192 OnlineRTSP.Bit.Calc n s fun i => (l i).get (x i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "OnlineRTSP.Bit.Calc n s l",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "OnlineRTSP.Bit.Calc n s x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 183,
+  "lean_lines": 20041,
+  "build_seconds": 64,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T20:55:54Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52168191288"
+ }
+}
