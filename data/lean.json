@@ -147998,6 +147998,1505 @@
   "checked_at": "2026-12-27T04:15:17Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52054680067"
  },
+ "SatoriYoukai/goldman-incomplete-blocks": {
+  "repo": "SatoriYoukai/goldman-incomplete-blocks",
+  "path": "lean",
+  "commit": "652dfe074005a026f3a063cfc97c43a63c0916b9",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 171,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 149,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 57,
+   "definitions": 27,
+   "types": 0,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 57,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "Goldman.Dom.mono",
+     "statement": "\u2200 {N : \u2115} {K : Goldman.M N} {J I : Goldman.Fam N}, Goldman.Dom J K \u2192 I \u2286 J \u2192 Goldman.Dom I K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "Goldman.Dom J K",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "I\u271d \u2286 J",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "I \u2286 I\u271d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.Lift.delta_upd",
+     "statement": "\u2200 {N : \u2115} {f : Goldman.M N \u2192 \u211d},\n  Goldman.Lift.Aff f \u2192\n    \u2200 (K : Goldman.M N) (u v : Goldman.V N) (t : \u211d),\n      Goldman.delta f (Goldman.upd K u t) v = Goldman.delta f K v + t * Goldman.Lift.mix f K u v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "Goldman.Lift.Aff f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.Lift.mix_comm",
+     "statement": "\u2200 {N : \u2115} (f : Goldman.M N \u2192 \u211d) (K : Goldman.M N) (u v : Goldman.V N),\n  Goldman.Lift.mix f K u v = Goldman.Lift.mix f K v u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.Lift.pivot_upd",
+     "statement": "\u2200 {N : \u2115} {K : Goldman.M N} {u : Goldman.V N} {x : Fin N} {r : \u211d},\n  Matrix.IsHermitian K \u2192\n    (K x x).re \u2260 0 \u2192\n      u x = \u2191r \u2192\n        \u2200 (t : \u211d),\n          (K x x).re + t * r ^ 2 \u2260 0 \u2192\n            Goldman.pivot (Goldman.upd K u t) x =\n              Goldman.upd (Goldman.pivot K x) (Goldman.Lift.proj K x u) ((K x x).re * t / ((K x x).re + t * r ^ 2))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.IsHermitian K",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "(K x x).re \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "u x = \u2191r",
+       "type_truncated": false
+      },
+      {
+       "name": "hA",
+       "type": "(K x x).re + t * r ^ 2 \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.Lift.proj_upd",
+     "statement": "\u2200 {N : \u2115} {K : Goldman.M N} {u v : Goldman.V N} {x : Fin N} {r s : \u211d},\n  Matrix.IsHermitian K \u2192\n    (K x x).re \u2260 0 \u2192\n      u x = \u2191r \u2192\n        v x = \u2191s \u2192\n          \u2200 (t : \u211d),\n            (K x x).re + t * r ^ 2 \u2260 0 \u2192\n              Goldman.Lift.proj (Goldman.upd K u t) x v =\n                Goldman.Lift.proj K x v + \u2191(-t * r * s / ((K x x).re + t * r ^ 2)) \u2022 Goldman.Lift.proj K x u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.IsHermitian K",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "(K x x).re \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "u x = \u2191r",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "v x = \u2191s",
+       "type_truncated": false
+      },
+      {
+       "name": "hA",
+       "type": "(K x x).re + t * r ^ 2 \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.Lift.ray_real",
+     "statement": "\u2200 {N : \u2115} {f : Goldman.M N \u2192 \u211d} {K : Goldman.M N} {x : Fin N},\n  Goldman.Lift.Aff f \u2192\n    (\u2200 (u v : Goldman.V N) (r s : \u211d), u x = \u2191r \u2192 v x = \u2191s \u2192 0 \u2264 Goldman.lam f K u v) \u2192 Goldman.Ray f K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "Goldman.Lift.Aff f",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 (u v : Goldman.V N) (r s : \u211d), u x = \u2191r \u2192 v x = \u2191s \u2192 0 \u2264 Goldman.lam f K u v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.Lift.sharp",
+     "statement": "\u2200 {N : \u2115} {f : Goldman.M N \u2192 \u211d} {K : Goldman.M N},\n  Goldman.Lift.Aff f \u2192\n    Goldman.Ray f K \u2192\n      \u2200 (u v : Goldman.V N), ((Goldman.g f K (u + v) - Goldman.g f K u - Goldman.g f K v) / 2) ^ 2 \u2264 Goldman.lam f K u v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "Goldman.Lift.Aff f",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "Goldman.Ray f K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.Lift.shear_delta",
+     "statement": "\u2200 {N : \u2115} {f : Goldman.M N \u2192 \u211d},\n  Goldman.Lift.Aff f \u2192\n    \u2200 (K : Goldman.M N) (u v : Goldman.V N) (t : \u211d),\n      Goldman.delta f K (u + \u2191t \u2022 v) =\n        Goldman.delta f K u + t * (Goldman.delta f K (u + v) - Goldman.delta f K u - Goldman.delta f K v) +\n          t ^ 2 * Goldman.delta f K v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "Goldman.Lift.Aff f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.Lift.shear_mix",
+     "statement": "\u2200 {N : \u2115} {f : Goldman.M N \u2192 \u211d},\n  Goldman.Lift.Aff f \u2192\n    \u2200 (K : Goldman.M N) (u v : Goldman.V N) (t : \u211d), Goldman.Lift.mix f K (u + \u2191t \u2022 v) v = Goldman.Lift.mix f K u v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "Goldman.Lift.Aff f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.Lift.upd_diag",
+     "statement": "\u2200 {N : \u2115} {u : Goldman.V N} {x : Fin N} {r : \u211d} (K : Goldman.M N),\n  u x = \u2191r \u2192 \u2200 (t : \u211d), (Goldman.upd K u t x x).re = (K x x).re + t * r ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hu",
+       "type": "u x = \u2191r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.Valid.mono",
+     "statement": "\u2200 {N : \u2115} {J I : Goldman.Fam N}, Goldman.Valid J \u2192 I \u2286 J \u2192 Goldman.Valid I",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "Goldman.Valid J",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "I \u2286 J",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x\u271d\u00b9 \u2208 \u2191I",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "y \u2208 \u2191I",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x\u271d\u00b9 \u2260 y",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x\u271d \u2286 x\u271d\u00b9",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x\u271d \u2286 y",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 x\u271d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.binet",
+     "statement": "\u2200 {N p : \u2115} (A : Matrix (Fin p) (Fin N) \u2102) (B : Matrix (Fin N) (Fin p) \u2102),\n  (A * B).det = \u2211 S, (A.submatrix id \u21d1((\u2191S).orderEmbOfFin \u22ef)).det * (B.submatrix (\u21d1((\u2191S).orderEmbOfFin \u22ef)) id).det",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.bound",
+     "statement": "\u2200 {N : \u2115} {K : Goldman.M N} {I J : Goldman.Fam N} {T : Goldman.Bl N},\n  Matrix.PosSemidef K \u2192\n    Goldman.Valid J \u2192\n      Goldman.Dom J K \u2192\n        I \u2286 J \u2192 Disjoint T (Goldman.supp J) \u2192 Goldman.q I T K * Goldman.q J \u2205 K \u2264 Goldman.q J T K * Goldman.q I \u2205 K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.PosSemidef K",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "Goldman.Valid J",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Goldman.Dom J K",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "I \u2286 J",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "Disjoint T (Goldman.supp J)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.bound_limit",
+     "statement": "\u2200 {N : \u2115} {K : Goldman.M N} {I J : Goldman.Fam N} {T : Goldman.Bl N},\n  Matrix.PosSemidef K \u2192\n    Goldman.Dom J K \u2192\n      (\u2200 (L : Goldman.M N),\n          Matrix.PosDef L \u2192 Goldman.Dom J L \u2192 Goldman.q I T L * Goldman.q J \u2205 L \u2264 Goldman.q J T L * Goldman.q I \u2205 L) \u2192\n        Goldman.q I T K * Goldman.q J \u2205 K \u2264 Goldman.q J T K * Goldman.q I \u2205 K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.PosSemidef K",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Goldman.Dom J K",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 (L : Goldman.M N),\n  Matrix.PosDef L \u2192 Goldman.Dom J L \u2192 Goldman.q I T L * Goldman.q J \u2205 L \u2264 Goldman.q J T L * Goldman.q I \u2205 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.diag_pos",
+     "statement": "\u2200 {N : \u2115} {K : Goldman.M N}, Matrix.PosDef K \u2192 \u2200 (x : Fin N), 0 < (K x x).re",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.PosDef K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.dom_of_prob",
+     "statement": "\u2200 {N p : \u2115} (Z : Matrix (Fin N) (Fin p) \u2102),\n  Z.conjTranspose * Z = 1 \u2192\n    \u2200 {J : Goldman.Fam N}, 0 < Goldman.prob Z (Goldman.avoid J) \u2192 Goldman.Dom J (Z * Z.conjTranspose)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hZ",
+       "type": "Z.conjTranspose * Z = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "0 < Goldman.prob Z (Goldman.avoid J)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "I \u2286 J",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.dom_pivot",
+     "statement": "\u2200 {N : \u2115} {J : Goldman.Fam N} {K : Goldman.M N} {x : Fin N},\n  Matrix.PosDef K \u2192 Goldman.Valid J \u2192 Goldman.Dom J K \u2192 x \u2209 Goldman.supp J \u2192 Goldman.Dom J (Goldman.pivot K x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.PosDef K",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "Goldman.Valid J",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Goldman.Dom J K",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2209 Goldman.supp J",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "I \u2286 J",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.downward",
+     "statement": "\u2200 {N : \u2115} {J : Goldman.Fam N} {K L : Goldman.M N},\n  Matrix.PosDef K \u2192 Goldman.Valid J \u2192 Goldman.Dom J K \u2192 Matrix.PosDef L \u2192 Matrix.PosSemidef (K - L) \u2192 Goldman.Dom J L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.PosDef K",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "Goldman.Valid J",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Goldman.Dom J K",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "Matrix.PosDef L",
+       "type_truncated": false
+      },
+      {
+       "name": "hdif",
+       "type": "Matrix.PosSemidef (K - L)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "I \u2286 J",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.goldman",
+     "statement": "\u2200 {N p n : \u2115},\n  1 < p \u2192\n    p < N \u2192\n      \u2200 (Z : Matrix (Fin N) (Fin p) \u2102),\n        Z.conjTranspose * Z = 1 \u2192\n          2 \u2264 n \u2192\n            \u2200 (A : Goldman.Bl N) (B : Fin n \u2192 Goldman.Bl N),\n              (\u2200 (i : Fin n), Disjoint A (B i)) \u2192\n                (Pairwise fun i j => Disjoint (B i) (B j)) \u2192\n                  0 < Goldman.prob Z (Goldman.C B n) \u2192\n                    0 < Goldman.prob Z (Goldman.C B n) \u2227\n                      0 < Goldman.prob Z (Goldman.C B (n - 1)) \u2227\n                        (Goldman.prob Z fun S => Goldman.D A S \u2227 Goldman.C B n S) / Goldman.prob Z (Goldman.C B n) \u2264\n                          (Goldman.prob Z fun S => Goldman.D A S \u2227 Goldman.C B (n - 1) S) /\n                            Goldman.prob Z (Goldman.C B (n - 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "_hp",
+       "type": "1 < p",
+       "type_truncated": false
+      },
+      {
+       "name": "_hpN",
+       "type": "p < N",
+       "type_truncated": false
+      },
+      {
+       "name": "hZ",
+       "type": "Z.conjTranspose * Z = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "_hn",
+       "type": "2 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "\u2200 (i : Fin n), Disjoint A (B i)",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "Pairwise fun i j => Disjoint (B i) (B j)",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 < Goldman.prob Z (Goldman.C B n)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.goldman_family",
+     "statement": "\u2200 {N p : \u2115} (Z : Matrix (Fin N) (Fin p) \u2102),\n  Z.conjTranspose * Z = 1 \u2192\n    \u2200 {I J : Goldman.Fam N} {A : Goldman.Bl N},\n      Goldman.Valid J \u2192\n        I \u2286 J \u2192\n          Disjoint A (Goldman.supp J) \u2192\n            0 < Goldman.prob Z (Goldman.avoid J) \u2192\n              0 < Goldman.prob Z (Goldman.avoid J) \u2227\n                0 < Goldman.prob Z (Goldman.avoid I) \u2227\n                  (Goldman.prob Z fun S => Goldman.D A S \u2227 Goldman.avoid J S) / Goldman.prob Z (Goldman.avoid J) \u2264\n                    (Goldman.prob Z fun S => Goldman.D A S \u2227 Goldman.avoid I S) / Goldman.prob Z (Goldman.avoid I)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hZ",
+       "type": "Z.conjTranspose * Z = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "Goldman.Valid J",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "I \u2286 J",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "Disjoint A (Goldman.supp J)",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 < Goldman.prob Z (Goldman.avoid J)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.goldman_general",
+     "statement": "\u2200 {N n : \u2115} (P : (Goldman.Bl N \u2192 Prop) \u2192 \u211d) (K : Goldman.M N),\n  Matrix.PosSemidef K \u2192\n    (P fun x => True) = 1 \u2192\n      (\u2200 (E : Goldman.Bl N \u2192 Prop), 0 \u2264 P E) \u2192\n        (\u2200 (E F : Goldman.Bl N \u2192 Prop), P E = (P fun S => E S \u2227 F S) + P fun S => E S \u2227 \u00acF S) \u2192\n          (\u2200 (T : Goldman.Bl N), (P fun S => T \u2286 S) = Goldman.md T K) \u2192\n            2 \u2264 n \u2192\n              \u2200 (A : Goldman.Bl N) (B : Fin n \u2192 Goldman.Bl N),\n                (\u2200 (i : Fin n), Disjoint A (B i)) \u2192\n                  (Pairwise fun i j => Disjoint (B i) (B j)) \u2192\n                    0 < P (Goldman.C B n) \u2192\n                      0 < P (Goldman.C B n) \u2227\n                        0 < P (Goldman.C B (n - 1)) \u2227\n                          (P fun S => Goldman.D A S \u2227 Goldman.C B n S) / P (Goldman.C B n) \u2264\n                            (P fun S => Goldman.D A S \u2227 Goldman.C B (n - 1) S) / P (Goldman.C B (n - 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.PosSemidef K",
+       "type_truncated": false
+      },
+      {
+       "name": "_hone",
+       "type": "(P fun x => True) = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hnonneg",
+       "type": "\u2200 (E : Goldman.Bl N \u2192 Prop), 0 \u2264 P E",
+       "type_truncated": false
+      },
+      {
+       "name": "hsplit",
+       "type": "\u2200 (E F : Goldman.Bl N \u2192 Prop), P E = (P fun S => E S \u2227 F S) + P fun S => E S \u2227 \u00acF S",
+       "type_truncated": false
+      },
+      {
+       "name": "hinc",
+       "type": "\u2200 (T : Goldman.Bl N), (P fun S => T \u2286 S) = Goldman.md T K",
+       "type_truncated": false
+      },
+      {
+       "name": "_hn",
+       "type": "2 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "\u2200 (i : Fin n), Disjoint A (B i)",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "Pairwise fun i j => Disjoint (B i) (B j)",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 < P (Goldman.C B n)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.good",
+     "statement": "\u2200 {N : \u2115} {J : Goldman.Fam N} {K : Goldman.M N}, Matrix.PosDef K \u2192 Goldman.Valid J \u2192 Goldman.Dom J K \u2192 Goldman.Good J K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.PosDef K",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "Goldman.Valid J",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Goldman.Dom J K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.inclusion",
+     "statement": "\u2200 {N p : \u2115} (Z : Matrix (Fin N) (Fin p) \u2102),\n  Z.conjTranspose * Z = 1 \u2192\n    \u2200 (T : Finset (Fin N)),\n      (\u2211 S, if T \u2286 \u2191S then \u2016(Z.submatrix (\u21d1((\u2191S).orderEmbOfFin \u22ef)) id).det\u2016 ^ 2 else 0) =\n        ((Z * Z.conjTranspose).submatrix (fun i => \u2191i) fun i => \u2191i).det.re",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hZ",
+       "type": "Z.conjTranspose * Z = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.lift_ray",
+     "statement": "\u2200 {N : \u2115} {K : Goldman.M N} {T : Goldman.Bl N} {x : Fin N} {J : Goldman.Fam N},\n  Matrix.IsHermitian K \u2192\n    (K x x).re \u2260 0 \u2192\n      x \u2209 T \u2192\n        x \u2209 Goldman.supp J \u2192\n          Goldman.q J T (Goldman.pivot K x) \u2260 0 \u2192\n            Goldman.Ray (Goldman.q J T) (Goldman.pivot K x) \u2192 Goldman.Ray (Goldman.q J (insert x T)) K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.IsHermitian K",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "(K x x).re \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2209 T",
+       "type_truncated": false
+      },
+      {
+       "name": "hxJ",
+       "type": "x \u2209 Goldman.supp J",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "Goldman.q J T (Goldman.pivot K x) \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "Goldman.Ray (Goldman.q J T) (Goldman.pivot K x)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.md_empty",
+     "statement": "\u2200 {N : \u2115} (K : Goldman.M N), Goldman.md \u2205 K = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.md_pivot",
+     "statement": "\u2200 {N : \u2115} {K : Goldman.M N} {T : Goldman.Bl N} {x : Fin N},\n  Matrix.IsHermitian K \u2192\n    (K x x).re \u2260 0 \u2192 x \u2209 T \u2192 Goldman.md (insert x T) K = (K x x).re * Goldman.md T (Goldman.pivot K x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.IsHermitian K",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "(K x x).re \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2209 T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.md_pos",
+     "statement": "\u2200 {N : \u2115} {K : Goldman.M N}, Matrix.PosDef K \u2192 \u2200 (T : Goldman.Bl N), 0 < Goldman.md T K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.PosDef K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.md_unit",
+     "statement": "\u2200 {N : \u2115} {T : Goldman.Bl N} {x : Fin N} (K : Goldman.M N) (t : \u211d),\n  x \u2209 T \u2192 Goldman.md (insert x T) (Goldman.upd K (Goldman.unitVec x) t) = Goldman.md (insert x T) K + t * Goldman.md T K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x \u2209 T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.md_upd",
+     "statement": "\u2200 {N : \u2115} (K : Goldman.M N) (T : Goldman.Bl N) (u : Goldman.V N) (t : \u211d),\n  Goldman.md T (Goldman.upd K u t) = Goldman.md T K + t * Goldman.delta (Goldman.md T) K u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.neg_base",
+     "statement": "\u2200 {N : \u2115} {J : Goldman.Fam N} {K : Goldman.M N} {x : Fin N} {t : \u211d},\n  (\u2200 (L : Goldman.M N), Matrix.PosDef L \u2192 Goldman.Dom J L \u2192 Goldman.Good J L) \u2192\n    Matrix.PosDef K \u2192\n      Goldman.Dom J K \u2192\n        x \u2209 Goldman.supp J \u2192\n          Goldman.q J {x} K + t * Goldman.q J \u2205 K < 0 \u2192\n            (Goldman.upd K (Goldman.unitVec x) t x x).re \u2260 0 \u2227\n              Goldman.q J \u2205 (Goldman.pivot (Goldman.upd K (Goldman.unitVec x) t) x) \u2260 0 \u2227\n                Goldman.Ray (Goldman.q J \u2205) (Goldman.pivot (Goldman.upd K (Goldman.unitVec x) t) x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hG",
+       "type": "\u2200 (L : Goldman.M N), Matrix.PosDef L \u2192 Goldman.Dom J L \u2192 Goldman.Good J L",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "Matrix.PosDef K",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Goldman.Dom J K",
+       "type_truncated": false
+      },
+      {
+       "name": "hxJ",
+       "type": "x \u2209 Goldman.supp J",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "Goldman.q J {x} K + t * Goldman.q J \u2205 K < 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.pin_comparison",
+     "statement": "\u2200 {N : \u2115} {J : Goldman.Fam N} {K : Goldman.M N} {T : Goldman.Bl N},\n  Goldman.Strong J \u2192\n    Matrix.PosDef K \u2192\n      Goldman.Dom J K \u2192\n        Disjoint T (Goldman.supp J) \u2192\n          0 < Goldman.q J T K \u2227 Goldman.Ray (Goldman.q J T) K \u2227 Goldman.step (Goldman.q J T) (Goldman.q J \u2205) K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "Goldman.Strong J",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "Matrix.PosDef K",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Goldman.Dom J K",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "Disjoint T (Goldman.supp J)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.pin_g_mono",
+     "statement": "\u2200 {N : \u2115} {J : Goldman.Fam N} {K : Goldman.M N} {T : Goldman.Bl N} {x : Fin N},\n  x \u2209 T \u2192\n    x \u2209 Goldman.supp J \u2192\n      0 < Goldman.q J (insert x T) K \u2192\n        0 < Goldman.q J T K \u2192\n          Goldman.Ray (Goldman.q J (insert x T)) K \u2192\n            \u2200 (u : Goldman.V N), Goldman.g (Goldman.q J T) K u \u2264 Goldman.g (Goldman.q J (insert x T)) K u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x \u2209 T",
+       "type_truncated": false
+      },
+      {
+       "name": "hxJ",
+       "type": "x \u2209 Goldman.supp J",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "0 < Goldman.q J (insert x T) K",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "0 < Goldman.q J T K",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "Goldman.Ray (Goldman.q J (insert x T)) K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.pin_ray_mix",
+     "statement": "\u2200 {N : \u2115} {J : Goldman.Fam N} {K : Goldman.M N} {T : Goldman.Bl N} {x : Fin N},\n  x \u2209 T \u2192\n    x \u2209 Goldman.supp J \u2192\n      \u2200 (t : \u211d),\n        Goldman.Ray (Goldman.q J (insert x T)) (Goldman.upd K (Goldman.unitVec x) t) \u2192\n          Goldman.Ray (fun L => Goldman.q J (insert x T) L + t * Goldman.q J T L) K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x \u2209 T",
+       "type_truncated": false
+      },
+      {
+       "name": "hxJ",
+       "type": "x \u2209 Goldman.supp J",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "Goldman.Ray (Goldman.q J (insert x T)) (Goldman.upd K (Goldman.unitVec x) t)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.pivot_dom",
+     "statement": "\u2200 {N : \u2115} {J : Goldman.Fam N} {K : Goldman.M N} {x : Fin N},\n  Goldman.Strong J \u2192 Matrix.PosDef K \u2192 Goldman.Dom J K \u2192 x \u2209 Goldman.supp J \u2192 Goldman.Dom J (Goldman.pivot K x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "Goldman.Strong J",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "Matrix.PosDef K",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Goldman.Dom J K",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2209 Goldman.supp J",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "I \u2286 J",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.pivot_pos",
+     "statement": "\u2200 {N : \u2115} {K : Goldman.M N}, Matrix.PosDef K \u2192 \u2200 (x : Fin N), Matrix.PosDef (Goldman.pivot K x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.PosDef K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.pivot_unit_comm",
+     "statement": "\u2200 {N : \u2115} {x y : Fin N},\n  y \u2260 x \u2192\n    \u2200 (K : Goldman.M N) (t : \u211d),\n      Goldman.pivot (Goldman.upd K (Goldman.unitVec x) t) y = Goldman.upd (Goldman.pivot K y) (Goldman.unitVec x) t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hy",
+       "type": "y \u2260 x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.prob_miss",
+     "statement": "\u2200 {N p : \u2115} (Z : Matrix (Fin N) (Fin p) \u2102),\n  Z.conjTranspose * Z = 1 \u2192\n    \u2200 (J : Goldman.Fam N) (A : Goldman.Bl N),\n      (Goldman.prob Z fun S => Goldman.D A S \u2227 Goldman.avoid J S) =\n        Goldman.q J \u2205 (Z * Z.conjTranspose) - Goldman.q J A (Z * Z.conjTranspose)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hZ",
+       "type": "Z.conjTranspose * Z = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.prob_mono",
+     "statement": "\u2200 {N p : \u2115} (Z : Matrix (Fin N) (Fin p) \u2102) {E F : Goldman.Bl N \u2192 Prop},\n  (\u2200 (S : Goldman.Bl N), E S \u2192 F S) \u2192 Goldman.prob Z E \u2264 Goldman.prob Z F",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (S : Goldman.Bl N), E S \u2192 F S",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.prob_univ",
+     "statement": "\u2200 {N p : \u2115} (Z : Matrix (Fin N) (Fin p) \u2102), Z.conjTranspose * Z = 1 \u2192 (Goldman.prob Z fun x => True) = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hZ",
+       "type": "Z.conjTranspose * Z = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.q_avoid",
+     "statement": "\u2200 {N p : \u2115} (Z : Matrix (Fin N) (Fin p) \u2102),\n  Z.conjTranspose * Z = 1 \u2192\n    \u2200 (J : Goldman.Fam N), Goldman.q J \u2205 (Z * Z.conjTranspose) = Goldman.prob Z (Goldman.avoid J)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hZ",
+       "type": "Z.conjTranspose * Z = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.q_congr",
+     "statement": "\u2200 {N : \u2115} {K : Goldman.M N} {T : Goldman.Bl N} {J : Goldman.Fam N} {L : Goldman.M N},\n  (\u2200 i \u2208 T \u222a Goldman.supp J, \u2200 j \u2208 T \u222a Goldman.supp J, K i j = L i j) \u2192 Goldman.q J T K = Goldman.q J T L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "he",
+       "type": "\u2200 i \u2208 T \u222a Goldman.supp J, \u2200 j \u2208 T \u222a Goldman.supp J, K i j = L i j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.q_empty",
+     "statement": "\u2200 {N : \u2115} (T : Goldman.Bl N) (K : Goldman.M N), Goldman.q \u2205 T K = Goldman.md T K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.q_insert",
+     "statement": "\u2200 {N : \u2115} {A : Goldman.Bl N} {J : Goldman.Fam N},\n  A \u2209 J \u2192 \u2200 (T : Goldman.Bl N) (K : Goldman.M N), Goldman.q (insert A J) T K = Goldman.q J T K - Goldman.q J (T \u222a A) K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "A \u2209 J",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.q_pivot",
+     "statement": "\u2200 {N : \u2115} {J : Goldman.Fam N} {K : Goldman.M N} {T : Goldman.Bl N} {x : Fin N},\n  Matrix.IsHermitian K \u2192\n    (K x x).re \u2260 0 \u2192\n      x \u2209 T \u2192 x \u2209 Goldman.supp J \u2192 Goldman.q J (insert x T) K = (K x x).re * Goldman.q J T (Goldman.pivot K x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.IsHermitian K",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "(K x x).re \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2209 T",
+       "type_truncated": false
+      },
+      {
+       "name": "hxJ",
+       "type": "x \u2209 Goldman.supp J",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.q_prob",
+     "statement": "\u2200 {N p : \u2115} (Z : Matrix (Fin N) (Fin p) \u2102),\n  Z.conjTranspose * Z = 1 \u2192\n    \u2200 (J : Goldman.Fam N) (T : Goldman.Bl N),\n      Goldman.q J T (Z * Z.conjTranspose) = Goldman.prob Z fun S => T \u2286 S \u2227 Goldman.avoid J S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hZ",
+       "type": "Z.conjTranspose * Z = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.q_single",
+     "statement": "\u2200 {N : \u2115} {J : Goldman.Fam N} {K : Goldman.M N} {x : Fin N},\n  Matrix.PosDef K \u2192\n    x \u2209 Goldman.supp J \u2192\n      Goldman.q J {x} K = (K x x).re * Goldman.q J \u2205 K - Goldman.delta (Goldman.q J \u2205) K (Goldman.col K x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Matrix.PosDef K",
+       "type_truncated": false
+      },
+      {
+       "name": "hxJ",
+       "type": "x \u2209 Goldman.supp J",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.q_unit_in",
+     "statement": "\u2200 {N : \u2115} {J : Goldman.Fam N} {T : Goldman.Bl N} {x : Fin N},\n  x \u2209 T \u2192\n    x \u2209 Goldman.supp J \u2192\n      \u2200 (K : Goldman.M N) (t : \u211d),\n        Goldman.q J (insert x T) (Goldman.upd K (Goldman.unitVec x) t) =\n          Goldman.q J (insert x T) K + t * Goldman.q J T K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x \u2209 T",
+       "type_truncated": false
+      },
+      {
+       "name": "hxJ",
+       "type": "x \u2209 Goldman.supp J",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.q_unit_out",
+     "statement": "\u2200 {N : \u2115} {T : Goldman.Bl N} {x : Fin N} {J : Goldman.Fam N},\n  x \u2209 T \u2192\n    x \u2209 Goldman.supp J \u2192\n      \u2200 (K : Goldman.M N) (t : \u211d), Goldman.q J T (Goldman.upd K (Goldman.unitVec x) t) = Goldman.q J T K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x \u2209 T",
+       "type_truncated": false
+      },
+      {
+       "name": "hxJ",
+       "type": "x \u2209 Goldman.supp J",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.q_upd",
+     "statement": "\u2200 {N : \u2115} (K : Goldman.M N) (J : Goldman.Fam N) (T : Goldman.Bl N) (u : Goldman.V N) (t : \u211d),\n  Goldman.q J T (Goldman.upd K u t) = Goldman.q J T K + t * Goldman.delta (Goldman.q J T) K u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Goldman.ray_sub",
+     "statement": "\u2200 {N : \u2115} {h f : Goldman.M N \u2192 \u211d} {K : Goldman.M N},\n  0 < h K \u2192\n    h K < f K \u2192\n      Goldman.Ray f K \u2192\n        Goldman.step h f K \u2192\n          Goldman.Ray (fun L => f L - h L) K \u2227 \u2200 (u : Goldman.V N), Goldman.g (fun L => f L - h L) K u \u2264 Goldman.g f K u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hh",
+       "type": "0 < h K",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "h K < f K",
+       "type_truncated": false
+      },
+      {
+       "name": "hfR",
+       "type": "Goldman.Ray f K",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "Goldman.step h f K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 26,
+  "lean_lines": 2061,
+  "build_seconds": 64,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T04:20:13Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52055482240"
+ },
  "SatoriYoukai/hilbert-threshold-metric-cotype": {
   "repo": "SatoriYoukai/hilbert-threshold-metric-cotype",
   "path": "lean",
