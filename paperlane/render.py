@@ -798,6 +798,12 @@ def catalogue_papers(days):
     return sorted(entries, key=lambda row: (row[1]["date"], row[0]["id"]), reverse=True)
 
 
+def project_status(repo, result, results):
+    if result:
+        return result["status"]
+    return "unmatched" if repo in results else "queued"
+
+
 def catalogue_status(p, results):
     checks = p["signals"]["github"]
     statuses = [(leancheck.linked_result(g, results) or {}).get("status", "queued") for g in checks]
@@ -814,7 +820,7 @@ def paper_project_cards(p, results, prefix=""):
         result = leancheck.linked_result(g, results)
         report = f"{prefix}lean/{repo}.html" if result else f"https://github.com/{repo}"
         svg = f"{prefix}lean/{repo}.svg" if result else None
-        fallback = "unmatched" if not result and repo in results else "queued"
+        fallback = project_status(repo, result, results)
         items.append((repo, f"https://github.com/{repo}", result, report, svg, fallback))
     if p.get("source_artifact"):
         artifact = p["source_artifact"]
@@ -852,9 +858,9 @@ def catalogue_links(p, results, prefix="", detailed=True):
     for g in p["signals"]["github"]:
         repo = g["repo"]
         r = leancheck.linked_result(g, results)
-        status = leancheck.label(r) if r else "awaiting check"
+        state = project_status(repo, r, results)
+        status = leancheck.label(r) if r else simple_status(state)
         path = f'{prefix}lean/{repo}.html' if r else f'https://github.com/{repo}'
-        state = r["status"] if r else "queued"
         older = f' <span class="faint">linked in v{g["linked_version"]}</span>' if g.get("linked_version") and g["linked_version"] != p.get("version") else ""
         if g.get("discovery_url") and signals.github_repo(g["discovery_url"]):
             provenance = f' <a class="mono faint" href="{esc(g["discovery_url"])}">{esc(g.get("discovery") or "paper link")}</a>'
@@ -920,7 +926,8 @@ def catalogue_cards(entries, results):
         search = " ".join([p["title"], p["id"], f'{p["id"]}v{p.get("version", 1)}', *p.get("authors", []), *p.get("categories", []), *(g["repo"] for g in p["signals"]["github"])])
         project_results = [(g, leancheck.linked_result(g, results)) for g in p["signals"]["github"]]
         checked_projects = [(g, result) for g, result in project_results if result]
-        labels = [result_status(result) if result else simple_status("queued") for _, result in project_results]
+        statuses[:len(project_results)] = [project_status(g["repo"], r, results) for g, r in project_results]
+        labels = [result_status(r) if r else simple_status(state) for (_, r), state in zip(project_results, statuses)]
         dates = [result.get("checked_at", "") for _, result in checked_projects]
         if p.get("source_artifact"):
             artifact_result = p["source_artifact"].get("result")
@@ -968,7 +975,7 @@ def catalogue_html(entries, results, base, built, cards=None):
     checked = [row for row in cards if row["checked_at"]]
     body = f"""<div class="wrap catalog"><header class="issue-head"><h1>Recent <em>checks.</em></h1><p class="lede small">New results from arXiv and Hexagon, updated every day.</p></header>
 <div class="catalog-controls"><label class="catalog-search"><span class="sr">Search papers</span><input id="catalog-q" type="search" placeholder="Search by title, author, paper ID or repository" autocomplete="off"></label>
-<div class="catalog-filters mono"><label><span class="sr">Source</span><select id="catalog-source"><option value="">Both sources</option><option value="arxiv">arXiv</option><option value="hexagon">Hexagon</option></select></label><label><span class="sr">Result</span><select id="catalog-status"><option value="checked">Checked papers</option><option value="">All discovered papers</option><option value="builds">Builds</option><option value="sorry">Builds with gaps</option><option value="fails">Does not build</option><option value="timeout">Timed out</option><option value="error">Check incomplete</option><option value="queued">Waiting to check</option><option value="source-only">Lean source files</option><option value="unlocated">Code not found</option></select></label><label><span class="sr">Sort</span><select id="catalog-sort"><option value="checks">Latest checks</option><option value="papers">Newest papers</option></select></label></div></div>
+<div class="catalog-filters mono"><label><span class="sr">Source</span><select id="catalog-source"><option value="">Both sources</option><option value="arxiv">arXiv</option><option value="hexagon">Hexagon</option></select></label><label><span class="sr">Result</span><select id="catalog-status"><option value="checked">Checked papers</option><option value="">All discovered papers</option><option value="builds">Builds</option><option value="sorry">Builds with gaps</option><option value="fails">Does not build</option><option value="timeout">Timed out</option><option value="error">Check incomplete</option><option value="queued">Waiting to check</option><option value="unmatched">No matching check</option><option value="source-only">Lean source files</option><option value="unlocated">Code not found</option></select></label><label><span class="sr">Sort</span><select id="catalog-sort"><option value="checks">Latest checks</option><option value="papers">Newest papers</option></select></label></div></div>
 <div class="catalog-heading mono"><span id="catalog-count" aria-live="polite">{len(checked):,} papers</span><a href="index.html">Check a paper →</a></div>
 <div id="catalog-list">{''.join(row["html"] for row in checked[:20])}</div><p id="catalog-empty" hidden>No matching papers. <a href="index.html" id="check-search-link">Look up a paper by its link.</a></p><button class="btn ghost" id="catalog-more"{" hidden" if len(checked) <= 20 else ""}>Show more</button><noscript><p><a href="lean/catalogue.json">Full paper catalogue JSON</a></p></noscript><p class="catalog-end mono"><a href="lean.html">Browse by repository</a> · <a href="feed.xml">RSS feed</a></p></div>"""
     return page("Recent checks · Paperlane", body, "", built, "Recent Lean build checks from arXiv and Hexagon.", base, "catalogue", "checks", "checks.html")
@@ -987,7 +994,7 @@ def public_check_index(entries, results, requested):
         for g in p["signals"]["github"]:
             repo = g["repo"]
             r = leancheck.linked_result(g, results)
-            projects.append({"name": repo, "status": r["status"] if r else "queued", "report": f"lean/{repo}.html" if r else f"https://github.com/{repo}", "badge": f"lean/{repo}.svg" if r else None,
+            projects.append({"name": repo, "status": project_status(repo, r, results), "report": f"lean/{repo}.html" if r else f"https://github.com/{repo}", "badge": f"lean/{repo}.svg" if r else None,
                              "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None,
                              "custom_build": r.get("custom_build") if r else None, "project_path": r.get("path") if r else None,
                              "build_targets": r.get("build_targets") if r else None, "build_errors": r.get("build_errors") if r else None})
@@ -1015,7 +1022,7 @@ def catalogue_paper_md(p, day, results, base):
     for g in p["signals"]["github"]:
         result = leancheck.linked_result(g, results)
         repo = g["repo"]
-        links.append(f'- [{repo}]({base}/lean/{repo}.html): {leancheck.label(result)}' if result else f'- [{repo}](https://github.com/{repo}): awaiting check')
+        links.append(f'- [{repo}]({base}/lean/{repo}.html): {leancheck.label(result)}' if result else f'- [{repo}](https://github.com/{repo}): {simple_status(project_status(repo, result, results))}')
     if p.get("source_artifact"):
         artifact = p["source_artifact"]
         result = artifact.get("result")

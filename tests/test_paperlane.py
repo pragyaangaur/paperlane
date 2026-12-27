@@ -247,6 +247,7 @@ class LeanCheckTest(unittest.TestCase):
         self.assertIn("Waiting to check", render.paper_project_cards(paper, {}))
         html = render.paper_project_cards(paper, {"x/y": build_result("builds")})
         self.assertIn("No matching check", html)
+        self.assertIn("No matching check", render.catalogue_links(paper, {"x/y": build_result("builds")}))
         self.assertNotIn("Copy badge", html)
 
     def test_theorem_report(self):
