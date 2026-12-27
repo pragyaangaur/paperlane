@@ -412504,14 +412504,14 @@
  },
  "nikat/minimal-universal-computing-system": {
   "repo": "nikat/minimal-universal-computing-system",
-  "path": "lean",
+  "path": "",
   "commit": "6a5f167a2f5d374fc306d2b3170f85f07acadb56",
-  "toolchain": null,
-  "status": "error",
-  "depends_on_sorry": null,
-  "sorries": 0,
-  "seconds": 0,
-  "detail": "no lean-toolchain in lean",
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "status": "sorry",
+  "depends_on_sorry": false,
+  "sorries": 3,
+  "seconds": 28,
+  "detail": "",
   "minutes": 90,
   "assumptions": [],
   "axiom_files": [],
@@ -412520,21 +412520,1156 @@
   "reason": null,
   "lean_errors": 0,
   "mathlib": null,
-  "source": "default branch",
-  "requested_commit": null,
-  "theorems": null,
-  "axioms": null,
+  "source": "pinned revision",
+  "requested_commit": "6a5f167a2f5d374fc306d2b3170f85f07acadb56",
+  "theorems": 894,
+  "axioms": [],
   "axiom_note": "",
-  "declarations": null,
-  "theorem_report": null,
+  "declarations": {
+   "theorems": 182,
+   "definitions": 165,
+   "types": 20,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 182,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "Tag10.alphabet_size",
+     "statement": "List.length Tag10.alphabet = 10 \u2227 List.Nodup Tag10.alphabet \u2227 \u2200 (c : Ten.Letter), c \u2208 Tag10.alphabet",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.simulation",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (x : Tag10.File (Fin r)) (o : Fin r),\n  P.Standard \u2192\n    (\u2200 (y : Nat), Tag10.Returns (Tag10.encode P x o) y \u2194 P.Output o P.start x y) \u2227\n      (Tag10.Diverges (Tag10.encode P x o) \u2194 \u00ac\u2203 y, P.Output o P.start x y)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "std",
+       "type": "P.Standard",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Ash.cat",
+     "statement": "\u2200 {w : Ten.Word} {n m : Nat} {r : Ten.Word}, Tag10.Ash n w \u2192 Tag10.Ash m r \u2192 Tag10.Ash (n + m) (w ++ r)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Ash n w",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "Tag10.Ash m r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Ash.clean",
+     "statement": "\u2200 {n : Nat} {w : Ten.Word}, Tag10.Ash n w \u2192 Tag10.clean w \u2227 \u00acTen.Letter.A \u2208 w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Ash n w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Ash.finish",
+     "statement": "\u2200 {w : Ten.Word}, Tag10.Ash 7 w \u2192 Tag10.exitBit false w = false \u2192 Tag10.Walk Tag10.quietWord w [Ten.Letter.e]",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Ash 7 w",
+       "type_truncated": false
+      },
+      {
+       "name": "even",
+       "type": "Tag10.exitBit false w = false",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Ash.gone",
+     "statement": "\u2200 {n : Nat} {w : Ten.Word},\n  Tag10.Ash n w \u2192 \u2200 (u : Bool), n % 2 = 1 \u2192 Tag10.exitBit u w = true \u2192 Tag10.Triple u true false w true false false []",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Ash n w",
+       "type_truncated": false
+      },
+      {
+       "name": "odd",
+       "type": "n % 2 = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "Tag10.exitBit u w = true",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Ash.one",
+     "statement": "\u2200 {n : Nat} {w : Ten.Word}, Tag10.Ash n w \u2192 \u2200 (u : Bool), Ten.F u w = List.replicate n Ten.Letter.e",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Ash n w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Chain.clean",
+     "statement": "\u2200 {t : Int} {i : Nat} {w : Ten.Word} {g : Tag10.Mask} {j : Nat}, Tag10.Chain g t i j w \u2192 Tag10.clean w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Chain g t i j w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Chain.front",
+     "statement": "\u2200 {t : Int} {i : Nat} {w : Ten.Word} {g : Tag10.Mask} {j : Nat},\n  Tag10.Chain g t i j w \u2192 i + 1 < j \u2192 \u2200 (r : Ten.Word), Tag10.Front (w ++ r)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Chain g t i j w",
+       "type_truncated": false
+      },
+      {
+       "name": "lt",
+       "type": "i + 1 < j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Chain.live",
+     "statement": "\u2200 {g : Tag10.Mask} {t : Int} {i j : Nat} {w : Ten.Word},\n  Tag10.Chain g t i j w \u2192\n    \u2200 (p k : Bool),\n      Ten.kill p k = false \u2192\n        \u2203 v, Tag10.Chain g (t + 1) i j v \u2227 Tag10.Triple (Tag10.lane g t p i) p k w (Tag10.lane g t p j) p k v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Chain g t i j w",
+       "type_truncated": false
+      },
+      {
+       "name": "ok",
+       "type": "Ten.kill p k = false",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Chain.par",
+     "statement": "\u2200 {g : Tag10.Mask} {t : Int} {i j : Nat} {w : Ten.Word},\n  Tag10.Chain g t i j w \u2192 \u2200 (p : Bool), Tag10.exitBit (Tag10.lane g t p i) w = Tag10.lane g t p j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Chain g t i j w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Chain.sep",
+     "statement": "\u2200 {t : Int} {i : Nat} {w : Ten.Word} {g : Tag10.Mask} {j : Nat},\n  Tag10.Chain g t i j w \u2192\n    i < j \u2192\n      \u2200 (u : Bool) (n : Nat) (r : Ten.Word),\n        Tag10.scan n (Tag10.cut u (w ++ r)) = (if n = 0 then [] else [n]) ++ Tag10.scan 0 r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Chain g t i j w",
+       "type_truncated": false
+      },
+      {
+       "name": "lt",
+       "type": "i < j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Chain.wipe",
+     "statement": "\u2200 {g : Tag10.Mask} {t : Int} {i j : Nat} {w : Ten.Word},\n  Tag10.Chain g t i j w \u2192\n    \u2203 v,\n      Tag10.Ash (j - i) v \u2227\n        Tag10.Triple (Tag10.lane g t true i) true false w (Tag10.lane g t true j) true false v \u2227\n          \u2200 (l : Bool), Tag10.exitBit (Tag10.lane g (t + 1) l i) v = Tag10.lane g (t + 1) l j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Chain g t i j w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Chain.wrap",
+     "statement": "\u2200 {m : Tag10.Mask} {L t : Int} {i j : Nat} {w : Ten.Word},\n  Tag10.Chain m t i j w \u2192 (\u2200 (t : Int), m (t + L) = m t) \u2192 t = L \u2192 Tag10.Chain m 0 i j w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "c",
+       "type": "Tag10.Chain m t i j w",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 (t : Int), m (t + L) = m t",
+       "type_truncated": false
+      },
+      {
+       "name": "eq",
+       "type": "t = L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Enum.complete",
+     "statement": "\u2200 {\u03b1 : Type} (self : Tag10.Enum \u03b1) (i : \u03b1), i \u2208 self.items",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Enum.unique",
+     "statement": "\u2200 {\u03b1 : Type} (self : Tag10.Enum \u03b1), self.items.Nodup",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Executes.thenDo",
+     "statement": "\u2200 {A : Type} [inst : DecidableEq A] {gs hs : Tag10.Code A} {x y z : Tag10.File A},\n  Tag10.Executes gs x y \u2192 Tag10.Executes hs y z \u2192 Tag10.Executes (gs ++ hs) x z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a",
+       "type": "Tag10.Executes gs x y",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "Tag10.Executes hs y z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Fits.clean",
+     "statement": "\u2200 {\u03b1 : Type} {B : Tag10.Board \u03b1} {t : Int} {i : Nat} {w : Ten.Word} {xs : List \u03b1} {x : Tag10.File \u03b1},\n  Tag10.Fits B t x i xs w \u2192 Tag10.clean w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Fits B t x i xs w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Fits.front",
+     "statement": "\u2200 {\u03b1 : Type} {B : Tag10.Board \u03b1} {t : Int} {w : Ten.Word} {xs : List \u03b1} {x : Tag10.File \u03b1} {a1 : \u03b1},\n  Tag10.Fits B t x 0 (a1 :: xs) w \u2192 1 < B.gap a1 \u2192 Tag10.Front w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Fits B t x 0 (a1 :: xs) w",
+       "type_truncated": false
+      },
+      {
+       "name": "lt",
+       "type": "1 < B.gap a1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Fits.live",
+     "statement": "\u2200 {\u03b1 : Type} {B : Tag10.Board \u03b1} {t : Int} {i : Nat} {w : Ten.Word} {xs : List \u03b1} {x : Tag10.File \u03b1},\n  Tag10.Fits B t x i xs w \u2192\n    \u2200 (p k : Bool) (zv : Tag10.File \u03b1),\n      xs.Nodup \u2192\n        Ten.kill p k = false \u2192\n          (\u2200 (j : \u03b1), j \u2208 xs \u2192 zv j = Tag10.adjust (x j) (Tag10.sign B t p j)) \u2192\n            (\u2200 (j : \u03b1), j \u2208 xs \u2192 Tag10.under (x j) (Tag10.sign B t p j) = true \u2192 p = false \u2227 k = false) \u2192\n              (\u2200 (j : \u03b1),\n                  j \u2208 xs \u2192\n                    \u2200 (l : \u03b1),\n                      l \u2208 xs \u2192\n                        Tag10.under (x j) (Tag10.sign B t p j) = true \u2192\n                          Tag10.under (x l) (Tag10.sign B t p l) = true \u2192 j = l) \u2192\n                \u2203 v,\n                  Tag10.Fits B (t + 1) zv i xs v \u2227\n                    Tag10.Triple (Tag10.lane B.g t p i) p k w (Tag10.lane B.g t p B.len) p\n                      (k ^^ xs.any fun j => Tag10.under (x j) (Tag10.sign B t p j)) v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Fits B t x i xs w",
+       "type_truncated": false
+      },
+      {
+       "name": "nd",
+       "type": "xs.Nodup",
+       "type_truncated": false
+      },
+      {
+       "name": "ok",
+       "type": "Ten.kill p k = false",
+       "type_truncated": false
+      },
+      {
+       "name": "upd",
+       "type": "\u2200 (j : \u03b1), j \u2208 xs \u2192 zv j = Tag10.adjust (x j) (Tag10.sign B t p j)",
+       "type_truncated": false
+      },
+      {
+       "name": "safe",
+       "type": "\u2200 (j : \u03b1), j \u2208 xs \u2192 Tag10.under (x j) (Tag10.sign B t p j) = true \u2192 p = false \u2227 k = false",
+       "type_truncated": false
+      },
+      {
+       "name": "uniq",
+       "type": "\u2200 (j : \u03b1),\n  j \u2208 xs \u2192\n    \u2200 (l : \u03b1),\n      l \u2208 xs \u2192 Tag10.under (x j) (Tag10.sign B t p j) = true \u2192 Tag10.under (x l) (Tag10.sign B t p l) = true \u2192 j = l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Fits.sep",
+     "statement": "\u2200 {\u03b1 : Type} {B : Tag10.Board \u03b1} {t : Int} {i : Nat} {w : Ten.Word} {xs : List \u03b1} {x : Tag10.File \u03b1},\n  Tag10.Fits B t x i xs w \u2192 \u2200 (n : Nat), \u2203 s, Tag10.scan n w = (if n = 0 then [] else [n]) ++ s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Fits B t x i xs w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Fits.wipe",
+     "statement": "\u2200 {\u03b1 : Type} {B : Tag10.Board \u03b1} {t : Int} {i : Nat} {w : Ten.Word} {xs : List \u03b1} {x : Tag10.File \u03b1},\n  Tag10.Fits B t x i xs w \u2192\n    (\u2200 (j : \u03b1), j \u2208 xs \u2192 Tag10.sign B t true j = false) \u2192\n      \u2203 v,\n        Tag10.Ash (B.len - i) v \u2227\n          Tag10.Triple (Tag10.lane B.g t true i) true false w (Tag10.lane B.g t true B.len) true false v \u2227\n            \u2200 (p : Bool), Tag10.exitBit (Tag10.lane B.g (t + 1) p i) v = Tag10.lane B.g (t + 1) p B.len",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Fits B t x i xs w",
+       "type_truncated": false
+      },
+      {
+       "name": "up",
+       "type": "\u2200 (j : \u03b1), j \u2208 xs \u2192 Tag10.sign B t true j = false",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Front.start",
+     "statement": "\u2200 {w : Ten.Word}, Tag10.Front w \u2192 \u2200 (u : Bool), Tag10.Start (Tag10.cut u w)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "Tag10.Front w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Goes.trans",
+     "statement": "\u2200 {w v r : Ten.Word}, Tag10.Goes w v \u2192 Tag10.Goes v r \u2192 Tag10.Goes w r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Goes w v",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "Tag10.Goes v r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Goes.walk",
+     "statement": "\u2200 {w v : Ten.Word}, Tag10.Goes w v \u2192 Tag10.Walk Tag10.quietWord w v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Goes w v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.Travel.join",
+     "statement": "\u2200 {q r m : Nat} {P : Tag10.Machine q r m} {o : Fin r} {x y z : Tag10.File (Tag10.History.Port q r m)},\n  Tag10.History.Travel P o x y \u2192 Tag10.History.Travel P o y z \u2192 Tag10.History.Travel P o x z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a",
+       "type": "Tag10.History.Travel P o x y",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "Tag10.History.Travel P o y z",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Tag10.History.atFile P o x w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.add_step",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (s : Fin q) (j : Fin m) (x : Tag10.File (Fin r)) (h w : Nat),\n  Tag10.History.Does P (Tag10.History.State.chain s j.castSucc) x h w (Tag10.History.State.chain s j.succ) x (h + 1) w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.advance",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (o : Fin r) {s t : Tag10.History.State q m} {x y : Tag10.File (Fin r)}\n  {h w a b : Nat},\n  Tag10.History.Does P s x h w t y a b \u2192\n    t \u2260 Tag10.History.State.base P.halt \u2192\n      Tag10.History.Travel P o (Tag10.History.config s x h w) (Tag10.History.config t y a b)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "step",
+       "type": "Tag10.History.Does P s x h w\u271d t y a b",
+       "type_truncated": false
+      },
+      {
+       "name": "live",
+       "type": "t \u2260 Tag10.History.State.base P.halt",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Tag10.History.atFile P o (Tag10.History.config s x h w\u271d) w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.back_step",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (s : Fin q) (x : Tag10.File (Fin r)) (h w : Nat),\n  Tag10.History.Does P (Tag10.History.State.chain s (Fin.last m)) x (h + 1) (w + 1) (Tag10.History.State.chain s 0) x\n    (h + 1) w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.climb",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (o : Fin r) (s : Fin q) (x : Tag10.File (Fin r)) (w : Nat) (i : Fin m)\n  (h : Nat),\n  \u2203 a,\n    Tag10.History.Travel P o (Tag10.History.config (Tag10.History.State.chain s i.castSucc) x h w)\n      (Tag10.History.config (Tag10.History.State.chain s (Fin.last m)) x (a + 1) w)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.drain_all",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (o : Fin r) (i : Fin m) (x : Tag10.File (Fin r)) (h w : Nat),\n  Tag10.History.Travel P o (Tag10.History.config (Tag10.History.State.drain i) x h w)\n    (Tag10.History.config (Tag10.History.State.chain (P.dst i) i.castSucc) x 0 (h + w))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Tag10.History.atFile P o (Tag10.History.config (Tag10.History.State.drain i) x h w\u271d) w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.enter_step",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (i : Fin m) (x : Tag10.File (Fin r)) (w : Nat),\n  Tag10.History.Does P (Tag10.History.State.drain i) x 0 w (Tag10.History.State.chain (P.dst i) i.castSucc) x 0 w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.leave_step",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (s : Fin q) (x : Tag10.File (Fin r)) (h : Nat),\n  Tag10.History.Does P (Tag10.History.State.chain s (Fin.last m)) x h 0 (Tag10.History.State.base s) x h 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.one_edge",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (o : Fin r),\n  P.Standard \u2192\n    \u2200 {s : Fin q} {x : Tag10.File (Fin r)} {i : Fin m},\n      s \u2260 P.halt \u2192\n        P.enabled s x i \u2192\n          \u2200 (h : Nat),\n            \u2203 a,\n              Tag10.History.Travel P o (Tag10.History.checkpoint m s x h)\n                (Tag10.History.checkpoint m (P.dst i) (P.update i x) a)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "std",
+       "type": "P.Standard",
+       "type_truncated": false
+      },
+      {
+       "name": "ne",
+       "type": "s \u2260 P.halt",
+       "type_truncated": false
+      },
+      {
+       "name": "en",
+       "type": "P.enabled s x i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.refill",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (o : Fin r) (s : Fin q) (x : Tag10.File (Fin r)) (w : Nat) (i : Fin m),\n  \u2203 a,\n    Tag10.History.Travel P o (Tag10.History.config (Tag10.History.State.chain s i.castSucc) x 0 w)\n      (Tag10.History.config (Tag10.History.State.chain s (Fin.last m)) x a 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.reports",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (o : Fin r),\n  P.Standard \u2192\n    \u2200 {s : Fin q} {x : Tag10.File (Fin r)} {y : Nat},\n      P.Output o s x y \u2192\n        \u2200 (h : Nat) (w : Ten.Word), Tag10.History.atFile P o (Tag10.History.checkpoint m s x h) w \u2192 Tag10.Reports w y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "std",
+       "type": "P.Standard",
+       "type_truncated": false
+      },
+      {
+       "name": "run",
+       "type": "P.Output o s x y",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Tag10.History.atFile P o (Tag10.History.checkpoint m s x h) w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.safe",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (o : Fin r),\n  P.Standard \u2192\n    \u2200 (n : Nat) {s : Fin q} {x : Tag10.File (Fin r)},\n      (\u00ac\u2203 y, P.Output o s x y) \u2192\n        \u2200 (h : Nat) {w : Ten.Word}, Tag10.History.atFile P o (Tag10.History.checkpoint m s x h) w \u2192 Tag10.SafeFor n w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "std",
+       "type": "P.Standard",
+       "type_truncated": false
+      },
+      {
+       "name": "none",
+       "type": "\u00ac\u2203 y, P.Output o s x y",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "Tag10.History.atFile P o (Tag10.History.checkpoint m s x h) w",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "j \u2264 n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.send_step",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (i : Fin m) (x : Tag10.File (Fin r)) (h w : Nat),\n  Tag10.History.Does P (Tag10.History.State.drain i) x (h + 1) w (Tag10.History.State.drain i) x h (w + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.History.take_step",
+     "statement": "\u2200 {q r m : Nat} (P : Tag10.Machine q r m) (s : Fin q) (i : Fin m) (x : Tag10.File (Fin r)) (h : Nat),\n  (\u2200 (j : Fin m), P.enabled s x j \u2194 j = i) \u2192\n    (\u2200 (d : Fin r), P.write i d = Tag10.Change.down \u2192 x d > 0) \u2192\n      Tag10.History.Does P (Tag10.History.State.base s) x h 0 (Tag10.History.State.drain i) (P.update i x) h 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "en",
+       "type": "\u2200 (j : Fin m), P.enabled s x j \u2194 j = i",
+       "type_truncated": false
+      },
+      {
+       "name": "ok",
+       "type": "\u2200 (d : Fin r), P.write i d = Tag10.Change.down \u2192 x d > 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Move.extend",
+     "statement": "\u2200 {w w' : Ten.Word},\n  Tag10.Move Tag10.quietWord w w' \u2192 Tag10.quietWord w \u2192 \u2200 {n : Nat}, Tag10.SafeFor n w' \u2192 Tag10.SafeFor (n + 1) w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Move Tag10.quietWord w w'",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "Tag10.quietWord w",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "Tag10.SafeFor n w'",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "j \u2264 n + 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Move.join",
+     "statement": "\u2200 {ok : Ten.Word \u2192 Prop} {u w x : Ten.Word}, Tag10.Move ok u w \u2192 ok w \u2192 Tag10.Move ok w x \u2192 Tag10.Move ok u x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Tag10.Move ok u w",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "ok w",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "Tag10.Move ok w x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Plan.Dinj",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (P : Tag10.Plan \u03b1) {i j : \u03b1}, P.D i = P.D j \u2192 i = j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "P.D i = P.D j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Plan.Dpos",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (P : Tag10.Plan \u03b1) (i : \u03b1), 0 < P.D i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Plan.Dsmall",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (P : Tag10.Plan \u03b1) (i : \u03b1), 4 * P.D i \u2264 P.width",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Plan.Runs.thenRun",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {P : Tag10.Plan \u03b1} {s t u : Int} {x xv z1 : Tag10.File \u03b1},\n  P.Runs s t x xv \u2192 P.Runs t u xv z1 \u2192 P.Runs s u x z1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a",
+       "type": "P.Runs s t x xv",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "P.Runs t u xv z1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "P.Here s false x w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Plan.active",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (P : Tag10.Plan \u03b1) (s : Int) (x : Tag10.File \u03b1) (g : Tag10.Gate \u03b1),\n  P.loc s = \u2191(P.D g.test) \u2192 0 < x P.mark \u2192 g.valid x \u2192 P.action s = some g \u2192 P.SlotRun s x (g.update x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "sel",
+       "type": "P.loc s = \u2191(P.D g.test)",
+       "type_truncated": false
+      },
+      {
+       "name": "ok",
+       "type": "0 < x P.mark",
+       "type_truncated": false
+      },
+      {
+       "name": "v",
+       "type": "g.valid x",
+       "type_truncated": false
+      },
+      {
+       "name": "on",
+       "type": "P.action s = some g",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "P.Here (8 * s) false (P.levels s x) w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Plan.apart",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (P : Tag10.Plan \u03b1) (i j : \u03b1), i = j \u2228 4 * P.D i \u2264 P.D j \u2228 4 * P.D j \u2264 P.D i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Plan.at_mark",
+     "statement": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (P : Tag10.Plan \u03b1), P.loc 1 = \u2191(P.D P.mark)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Plan.at_one",
+     "statement": "\u2200 {\u03b1 : Type} [DecidableEq \u03b1] (P : Tag10.Plan \u03b1), P.loc 1 = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Tag10.Plan.at_zero",
+     "statement": "\u2200 {\u03b1 : Type} [DecidableEq \u03b1] (P : Tag10.Plan \u03b1), P.loc 0 = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
   "paper_mappings": null,
-  "lean_files": null,
-  "lean_lines": null,
-  "build_seconds": null,
+  "lean_files": 23,
+  "lean_lines": 2908,
+  "build_seconds": 12,
   "challenge_sorries": 0,
-  "checked_at": "2026-12-27T00:33:29Z",
-  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52027340376",
-  "tries": 2
+  "checked_at": "2026-12-27T01:36:17Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52038593888"
  },
  "nitromannitol/ARW-Critical": {
   "repo": "nitromannitol/ARW-Critical",
