@@ -624,6 +624,8 @@ def custom_build_recipe(repo, commit, project):
         return None
     if not isinstance(modules, list) or not 1 <= len(modules) <= MAX_MODULES or not all(isinstance(m, str) and MODULE_RE.fullmatch(m) for m in modules):
         return None
+    if recipe.get("source_root", "") not in ("", "lean"):
+        return None
     root, pattern = recipe.get("output_root"), recipe.get("objects")
     if not isinstance(root, str) or not root or not PATH_RE.fullmatch(root) or any(p in (".", "..") for p in root.split("/")):
         return None
@@ -1285,7 +1287,11 @@ def custom_verification(proj, result, recipe, log, build_minutes, finish):
             obj = root / source.removesuffix(".lean")
             obj.parent.mkdir(parents=True, exist_ok=True)
             prefix = ["env", "LEAN_PATH=" + str(root.resolve())] if standalone else ["lake", "env"]
-            code = run_step([*prefix, "lean", "-j1", "-o", str(obj.resolve()) + ".olean", source])
+            source_root = recipe.get("source_root")
+            flags = ["-R", source_root] if source_root else []
+            if source_root:
+                source = source_root + "/" + source
+            code = run_step([*prefix, "lean", "-j1", *flags, "-o", str(obj.resolve()) + ".olean", source])
             if code is None:
                 return complete("incomplete", "Module compilation timed out", "timeout")
             if code != 0:
