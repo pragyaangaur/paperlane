@@ -1,0 +1,1065 @@
+{
+ "iwiwi/algorithm-proofs": {
+  "repo": "iwiwi/algorithm-proofs",
+  "path": "14-Counting-inversions-by-packed-Walsh-transforms/lean",
+  "commit": "fd359033b662b4830ad236258ac5db29879245ea",
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 252,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "06-Optimal-Shellsort-gap-sequences-for-48-to-74-keys/verification",
+   "08-Fully-dynamic-longest-increasing-subsequences-with-near-square-root-update-time/verification",
+   "09-Faster-range-mode-queries-in-linear-space/verification"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+  "source": "pinned revision",
+  "requested_commit": "fd359033b662b4830ad236258ac5db29879245ea",
+  "theorems": 4922,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 2108,
+   "definitions": 1065,
+   "types": 110,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 2108,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "Inv.RAM.division_free_inversion_bound",
+     "statement": "\u2203 p c,\n  p.plain \u2227\n    \u2200 (xs : List \u2115),\n      have n := xs.length;\n      have K := n.log2 + 1;\n      have H := K.log2 + 1;\n      have J := min (512 * (H.log2.sqrt + 1)) (2097152 * (H.log2.log2 + 1).pow 2);\n      have w := 128 * (K + 1);\n      have s := 48 * Nat.pow 2 K;\n      (\u2200 y \u2208 xs, y < Nat.pow 2 (16 * (K + 1))) \u2192\n        s \u2264 96 * (n + 1) \u2227\n          32 * s \u2264 Nat.pow 2 w \u2227\n            \u2203 out t,\n              Inv.RAM.Run w s p (Inv.RAM.init n) (Inv.RAM.start xs) out t \u2227\n                out 1 0 = Inv.inversions xs \u2227 t.pow 4 * H \u2264 c * ((n + 1).pow 4 * K.pow 2 * Nat.pow 2 J)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Inv.RAM.every_fixed_loss",
+     "statement": "\u2203 p,\n  p.addShift \u2227\n    \u2200 (q D : \u2115),\n      \u2203 n\u2080,\n        \u2200 (xs : List \u2115),\n          have n := xs.length;\n          have K := n.log2 + 1;\n          have H := K.log2 + 1;\n          have Q := q + 1;\n          n\u2080 \u2264 n \u2192\n            (\u2200 y \u2208 xs, y < Nat.pow 2 (16 * (K + 1))) \u2192\n              \u2203 out t,\n                Inv.RAM.Run (128 * (K + 1)) (64 * Nat.pow 2 K) p (Inv.RAM.init n) (Inv.RAM.start xs) out t \u2227\n                  out 1 0 = Inv.inversions xs \u2227 D * t.pow (4 * Q) * H.pow Q \u2264 (n + 1).pow (4 * Q) * K.pow (2 * Q) * H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Inv.RAM.exact_inversion_bound",
+     "statement": "\u2203 p,\n  \u2200 (xs : List \u2115),\n    xs.Perm (List.range xs.length) \u2192\n      have n := xs.length;\n      have K := n.log2 + 1;\n      have H := K.log2 + 1;\n      have J := min (512 * (H.log2.sqrt + 1)) (2097152 * (H.log2.log2 + 1).pow 2);\n      have w := 16 * (K + 1);\n      have s := 16 * Nat.pow 2 K;\n      s \u2264 32 * (n + 1) \u2227\n        32 * s \u2264 Nat.pow 2 w \u2227\n          \u2203 out t,\n            Inv.RAM.Run w s p (Inv.RAM.init n) (Inv.RAM.start xs) out t \u2227\n              out 1 0 = Inv.inversions xs \u2227 t.pow 4 * H \u2264 (n + 1).pow 4 * K.pow 2 * Nat.pow 2 J",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Inv.RAM.exact_word_inversion_bound",
+     "statement": "\u2203 p,\n  \u2200 (xs : List \u2115),\n    have n := xs.length;\n    have K := n.log2 + 1;\n    have H := K.log2 + 1;\n    have J := min (512 * (H.log2.sqrt + 1)) (2097152 * (H.log2.log2 + 1).pow 2);\n    have w := 16 * (K + 1);\n    have s := 16 * Nat.pow 2 K;\n    (\u2200 y \u2208 xs, y < Nat.pow 2 w) \u2192\n      s \u2264 32 * (n + 1) \u2227\n        32 * s \u2264 Nat.pow 2 w \u2227\n          \u2203 out t,\n            Inv.RAM.Run w s p (Inv.RAM.init n) (Inv.RAM.start xs) out t \u2227\n              out 1 0 = Inv.inversions xs \u2227 t.pow 4 * H \u2264 (n + 1).pow 4 * K.pow 2 * Nat.pow 2 J",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Inv.RAM.exact_word_inversion_vector",
+     "statement": "\u2203 p,\n  \u2200 (xs : List \u2115),\n    have n := xs.length;\n    have K := n.log2 + 1;\n    have H := K.log2 + 1;\n    have J := min (512 * (H.log2.sqrt + 1)) (2097152 * (H.log2.log2 + 1).pow 2);\n    have w := 16 * (K + 1);\n    have s := 16 * Nat.pow 2 K;\n    (\u2200 y \u2208 xs, y < Nat.pow 2 w) \u2192\n      s \u2264 32 * (n + 1) \u2227\n        32 * s \u2264 Nat.pow 2 w \u2227\n          \u2203 out t,\n            Inv.RAM.Run w s p (Inv.RAM.init n) (Inv.RAM.start xs) out t \u2227\n              out 1 0 = Inv.inversions xs \u2227\n                (\u2200 i < n, out 9 i = Inv.inversionsEndingAt xs i) \u2227 t.pow 4 * H \u2264 (n + 1).pow 4 * K.pow 2 * Nat.pow 2 J",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Inv.RAM.multiplication_free_inversion_bound",
+     "statement": "\u2203 p c,\n  p.addShift \u2227\n    \u2200 (xs : List \u2115),\n      have n := xs.length;\n      have K := n.log2 + 1;\n      have H := K.log2 + 1;\n      have J := min (512 * (H.log2.sqrt + 1)) (2097152 * (H.log2.log2 + 1).pow 2);\n      have w := 128 * (K + 1);\n      have s := 64 * Nat.pow 2 K;\n      (\u2200 y \u2208 xs, y < Nat.pow 2 (16 * (K + 1))) \u2192\n        s \u2264 128 * (n + 1) \u2227\n          32 * s \u2264 Nat.pow 2 w \u2227\n            \u2203 out t,\n              Inv.RAM.Run w s p (Inv.RAM.init n) (Inv.RAM.start xs) out t \u2227\n                out 1 0 = Inv.inversions xs \u2227 t.pow 4 * H \u2264 c * ((n + 1).pow 4 * K.pow 2 * Nat.pow 2 J)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Inv.RAM.multiplication_free_inversion_vector",
+     "statement": "\u2203 p c,\n  p.addShift \u2227\n    \u2200 (xs : List \u2115),\n      have n := xs.length;\n      have K := n.log2 + 1;\n      have H := K.log2 + 1;\n      have J := min (512 * (H.log2.sqrt + 1)) (2097152 * (H.log2.log2 + 1).pow 2);\n      have w := 128 * (K + 1);\n      have s := 64 * Nat.pow 2 K;\n      (\u2200 y \u2208 xs, y < Nat.pow 2 (16 * (K + 1))) \u2192\n        s \u2264 128 * (n + 1) \u2227\n          32 * s \u2264 Nat.pow 2 w \u2227\n            \u2203 out t,\n              Inv.RAM.Run w s p (Inv.RAM.init n) (Inv.RAM.start xs) out t \u2227\n                out 1 0 = Inv.inversions xs \u2227\n                  (\u2200 i < n, out 9 i = Inv.inversionsEndingAt xs i) \u2227\n                    t.pow 4 * H \u2264 c * ((n + 1).pow 4 * K.pow 2 * Nat.pow 2 J)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Inv.RAM.offline_rectangle_bound",
+     "statement": "\u2203 p c,\n  p.addShift \u2227\n    \u2200 (ps : List Inv.Point) (qs : List Inv.Rectangle),\n      have n := ps.length + qs.length;\n      have K := n.log2 + 1;\n      have H := K.log2 + 1;\n      have J := min (512 * (H.log2.sqrt + 1)) (2097152 * (H.log2.log2 + 1).pow 2);\n      have w := 128 * (K + 1);\n      have s := 256 * (n + 1);\n      have U := Nat.pow 2 (16 * (K + 1));\n      (\u2200 p \u2208 ps, p.1 < U \u2227 p.2 < U) \u2192\n        (\u2200 q \u2208 qs, (q.1.1 < U \u2227 q.1.2 < U) \u2227 (q.2.1 < U \u2227 q.2.2 < U) \u2227 q.1.1 \u2264 q.2.1 \u2227 q.1.2 \u2264 q.2.2) \u2192\n          32 * s \u2264 Nat.pow 2 w \u2227\n            \u2203 out t,\n              Inv.RAM.Run w s p (Inv.RAM.init n) (Inv.RAM.planeStart ps qs) out t \u2227\n                (\u2200 (i : \u2115) (h : i < qs.length), out 5 i = Inv.inRectangle ps qs[i]) \u2227\n                  t.pow 4 * H \u2264 c * ((n + 1).pow 4 * K.pow 2 * Nat.pow 2 J)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Aligned.combine_cost",
+     "statement": "\u2200 {F I J D V : Type} [inst : Field F] [inst_1 : Fintype J] [inst_2 : DecidableEq J] [inst_3 : Fintype D]\n  [inst_4 : DecidableEq D] [inst_5 : Fintype V] [inst_6 : Fintype I] [inst_7 : DecidableEq I] {S : V \u2192 Fast.Rot D}\n  {a : Fast.Mat F V V} (g : Fast.Aligned S a) (b : J \u2192 F),\n  Fast.Cost (g.combine b) (Fintype.card (V \u00d7 Fast.Grid I J D) * (Fintype.card (J \u00d7 V) + 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Aligned.cost",
+     "statement": "\u2200 {F I J D V : Type} [inst : Field F] [inst_1 : Fintype J] [inst_2 : DecidableEq J] [inst_3 : Fintype D]\n  [inst_4 : DecidableEq D] [inst_5 : Fintype V] [inst_6 : Fintype I] [inst_7 : DecidableEq I] {S : V \u2192 Fast.Rot D}\n  {a : Fast.Mat F V V} [Nonempty J] {c : \u2115},\n  Fast.Rate (Fast.axisH F I) c \u2192\n    \u2200 (b : J \u2192 F) (g : Fast.Aligned S a),\n      Fast.Cost (Fast.pencil S a b)\n        (Fintype.card (V \u00d7 Fast.Grid I J D) * (2 * (Fintype.card (Option D) * c) + Fintype.card (J \u00d7 V) + 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Fast.Pencil.1939393597._hygCtx._hyg.44",
+       "type": "Nonempty J",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "Fast.Rate (Fast.axisH F I) c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Aligned.entry",
+     "statement": "\u2200 {F I J D : Type} [inst : Field F] [inst_1 : Fintype D] [inst_2 : DecidableEq D] [inst_3 : Fintype J]\n  [inst_4 : DecidableEq J] [inst_5 : Fintype I] [inst_6 : DecidableEq I] {V : Type} {S : V \u2192 Fast.Rot D}\n  {a : Fast.Mat F V V} (g : Fast.Aligned S a) (j : J) {w v : V},\n  a w v \u2260 0 \u2192\n    \u2200 (x : Fast.Grid I J D \u2192 F),\n      (Fast.block F I (S v) (S w) j).act x =\n        (g.dst I J w).act fun i => (g.src I J v).act x ((Fast.shuttle (g.rr v) (g.rr w) j I) i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "a w v \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Aligned.good",
+     "statement": "\u2200 {F D : Type} [inst : Field F] [inst_1 : Fintype D] [inst_2 : DecidableEq D] {V : Type} {S : V \u2192 Fast.Rot D}\n  {a : Fast.Mat F V V} (self : Fast.Aligned S a) (w v : V),\n  a w v \u2260 0 \u2192\n    self.align v = self.align w \u2227\n      Fast.Avoid (Fast.Ortho.trans (S v) (self.align v)) self.mask \u2227\n        Fast.Avoid (Fast.Ortho.trans (S w) (self.align w)) fun i => !self.mask i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a w v \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Aligned.port_good",
+     "statement": "\u2200 {F I J D : Type} [inst : Field F] [inst_1 : Fintype D] [inst_2 : DecidableEq D] [inst_3 : Fintype J]\n  [inst_4 : DecidableEq J] [inst_5 : Fintype I] [inst_6 : DecidableEq I] {s : Fast.Rot D} {B : Fast.Mask D},\n  Fast.Avoid s B \u2192 Fast.Aligned.port s B F I J = Fast.fullEnd s B F I J",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Fast.Avoid s B",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Aligned.port_rate",
+     "statement": "\u2200 {F I J D : Type} [inst : Field F] [inst_1 : Fintype D] [inst_2 : DecidableEq D] [inst_3 : Fintype J]\n  [inst_4 : DecidableEq J] [inst_5 : Fintype I] [inst_6 : DecidableEq I] [Nonempty J] {c : \u2115},\n  Fast.Rate (Fast.axisH F I) c \u2192\n    \u2200 (s : Fast.Rot D) (B : Fast.Mask D), Fast.Rate (Fast.Aligned.port s B F I J) (Fintype.card (Option D) * c)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Fast.Transfer.1057963908._hygCtx._hyg.39",
+       "type": "Nonempty J",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Fast.Rate (Fast.axisH F I) c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Aligned.routing",
+     "statement": "\u2200 {F I J D V : Type} [inst : Field F] [inst_1 : Fintype J] [inst_2 : DecidableEq J] [inst_3 : Fintype D]\n  [inst_4 : DecidableEq D] [inst_5 : Fintype V] [inst_6 : Fintype I] [inst_7 : DecidableEq I] {S : V \u2192 Fast.Rot D}\n  {a : Fast.Mat F V V} (g : Fast.Aligned S a) (b : J \u2192 F) (x : V \u00d7 Fast.Grid I J D \u2192 F) (t : V \u00d7 Fast.Grid I J D),\n  Fast.rowMap (g.dst I J) (g.combine b (Fast.rowMap (g.src I J) x)) t = Fast.pencil S a b x t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Accurate.error",
+     "statement": "\u2200 {a : Inv.Scale} {d e r : \u2115}, Fast.Arith.Accurate a d e r \u2192 (Fast.Arith.F a - d * r) * 2 ^ (e + 1) \u2264 Fast.Arith.F a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Fast.Arith.Accurate a d e r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Accurate.under",
+     "statement": "\u2200 {a : Inv.Scale} {d e r : \u2115}, Fast.Arith.Accurate a d e r \u2192 d * r \u2264 Fast.Arith.F a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Fast.Arith.Accurate a d e r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Agrees.table",
+     "statement": "\u2200 {a : Inv.Scale} {i x : \u2115} {m v : Inv.RAM.Heap} {b : Inv.RAM.Bank},\n  Fast.Arith.Agrees a m v \u2192 b \u2260 10 \u2192 Fast.Arith.B a \u2264 i \u2192 Fast.Arith.Agrees a m (Inv.RAM.wr v b i x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Fast.Arith.Agrees a m v",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "b\u271d \u2260 10",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "Fast.Arith.B a \u2264 i\u271d",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i < a.s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.BF",
+     "statement": "\u2200 (a : Inv.Scale), 2 * Fast.Arith.B a \u2264 Fast.Arith.F a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.B_eq",
+     "statement": "\u2200 (a : Inv.Scale), Fast.Arith.B a = a.s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Expansion.run",
+     "statement": "\u2200 (opE : Inv.RAM.Op \u2192 Inv.RAM.E \u2192 Inv.RAM.E \u2192 Inv.RAM.E) {w s W S : \u2115} (R : Inv.RAM.Heap \u2192 Inv.RAM.Heap \u2192 Prop),\n  (\u2200 {i : \u2115} (b : Inv.RAM.Bank), i < s \u2192 i + Fast.Arith.reserve b < S) \u2192\n    (\u2200 {i : \u2115} {r : Inv.RAM.Tape} {v : Inv.RAM.Heap} {e : Inv.RAM.E} (b : Inv.RAM.Bank),\n        i < s \u2192 Inv.RAM.Eval W S r v e i \u2192 Inv.RAM.Eval W S r v (Fast.Arith.address b e) (i + Fast.Arith.reserve b)) \u2192\n      (\u2200 {m v : Inv.RAM.Heap} {i : \u2115},\n          R m v \u2192\n            i < s \u2192\n              \u2200 (b : Inv.RAM.Bank) (x : \u2115), R (Inv.RAM.wr m b i x) (Inv.RAM.wr v b (i + Fast.Arith.reserve b) x)) \u2192\n        (\u2200 {m v : Inv.RAM.Heap} {r : Inv.RAM.Tape} {e : Inv.RAM.E} {x : \u2115},\n            R m v \u2192 Inv.RAM.Eval w s r m e x \u2192 Inv.RAM.Eval W S r v (Fast.Arith.Expansion.expr opE e) x) \u2192\n          \u2200 {m u v : Inv.RAM.Heap} {r : Inv.RAM.Tape} {p : Inv.RAM.Code} {k t : \u2115},\n            Inv.RAM.Run w s p r m u t \u2192\n              Fast.Arith.Expansion.weight opE p < k \u2192\n                R m v \u2192 \u2203 z, Inv.RAM.Run W S (Fast.Arith.Expansion.lower opE p) r v z (k * t) \u2227 R u z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "translated_cell",
+       "type": "\u2200 {i : \u2115} (b : Inv.RAM.Bank), i < s \u2192 i + Fast.Arith.reserve b < S",
+       "type_truncated": false
+      },
+      {
+       "name": "translated_address",
+       "type": "\u2200 {i : \u2115} {r : Inv.RAM.Tape} {v : Inv.RAM.Heap} {e : Inv.RAM.E} (b : Inv.RAM.Bank),\n  i < s \u2192 Inv.RAM.Eval W S r v e i \u2192 Inv.RAM.Eval W S r v (Fast.Arith.address b e) (i + Fast.Arith.reserve b)",
+       "type_truncated": false
+      },
+      {
+       "name": "wrote",
+       "type": "\u2200 {m v : Inv.RAM.Heap} {i : \u2115},\n  R m v \u2192 i < s \u2192 \u2200 (b : Inv.RAM.Bank) (x : \u2115), R (Inv.RAM.wr m b i x) (Inv.RAM.wr v b (i + Fast.Arith.reserve b) x)",
+       "type_truncated": false
+      },
+      {
+       "name": "expr_eval",
+       "type": "\u2200 {m v : Inv.RAM.Heap} {r : Inv.RAM.Tape} {e : Inv.RAM.E} {x : \u2115},\n  R m v \u2192 Inv.RAM.Eval w s r m e x \u2192 Inv.RAM.Eval W S r v (Fast.Arith.Expansion.expr opE e) x",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "Inv.RAM.Run w s p r m u t",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "Fast.Arith.Expansion.weight opE p < k",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "R m v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Expansion.total_scale",
+     "statement": "\u2200 (k n : \u2115) (f : Inv.RAM.Tape), (Inv.total n fun j => k * f j) = k * Inv.total n f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Fsmall",
+     "statement": "\u2200 (a : Inv.Scale), 4096 * a.N \u2264 Fast.Arith.F a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Image.key",
+     "statement": "\u2200 {m v : Inv.RAM.Heap} {l : \u2115}, Fast.Arith.Image l m v \u2192 \u2200 (k : \u2115), Fast.Arith.Image l m (Inv.RAM.wr v 10 0 k)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Fast.Arith.Image l m v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i < l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Normal.interval",
+     "statement": "\u2200 {a : Inv.Scale} {d : \u2115},\n  Fast.Arith.Normal a d \u2192 Fast.Arith.B a \u2264 Fast.Arith.top a d \u2227 Fast.Arith.top a d < 2 * Fast.Arith.B a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Fast.Arith.Normal a d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Normal.pos",
+     "statement": "\u2200 {a : Inv.Scale} {d : \u2115}, Fast.Arith.Normal a d \u2192 0 < d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Fast.Arith.Normal a d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Partial.data",
+     "statement": "\u2200 {a : Inv.Scale} {m : Inv.RAM.Heap} {i : \u2115} {v : Inv.RAM.Heap}, Fast.Arith.Partial a m i v \u2192 Fast.Arith.Agrees a m v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Fast.Arith.Partial a m i\u271d v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i < a.s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Partial.guesses",
+     "statement": "\u2200 {a : Inv.Scale} {m : Inv.RAM.Heap} {i : \u2115} {v : Inv.RAM.Heap},\n  Fast.Arith.Partial a m i v \u2192 \u2200 j \u2264 i, v 29 (Fast.Arith.B a + j) = Fast.Arith.guess a j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Fast.Arith.Partial a m i v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "j \u2264 i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Partial.key",
+     "statement": "\u2200 {a : Inv.Scale} {m : Inv.RAM.Heap} {i : \u2115} {v : Inv.RAM.Heap}, Fast.Arith.Partial a m i v \u2192 v 10 0 = a.K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Fast.Arith.Partial a m i v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Partial.lengths",
+     "statement": "\u2200 {a : Inv.Scale} {m : Inv.RAM.Heap} {i : \u2115} {v : Inv.RAM.Heap},\n  Fast.Arith.Partial a m i v \u2192 \u2200 j \u2264 i, v 28 (Fast.Arith.B a + j) = Fast.Arith.lengthOf j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Fast.Arith.Partial a m i v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "j \u2264 i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Partial.next",
+     "statement": "\u2200 {a : Inv.Scale} {i : \u2115} {m v : Inv.RAM.Heap},\n  Fast.Arith.Partial a m i v \u2192\n    Fast.Arith.Partial a m (i + 1)\n      (Inv.RAM.wr (Inv.RAM.wr v 28 (Fast.Arith.B a + (i + 1)) (Fast.Arith.lengthOf (i + 1))) 29\n        (Fast.Arith.B a + (i + 1)) (Fast.Arith.guess a (i + 1)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Fast.Arith.Partial a m i v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Sim.data",
+     "statement": "\u2200 {a : Inv.Scale} {m v : Inv.RAM.Heap}, Fast.Arith.Sim a m v \u2192 Fast.Arith.Agrees a m v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Fast.Arith.Sim a m v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i < a.s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Sim.tables",
+     "statement": "\u2200 {a : Inv.Scale} {m v : Inv.RAM.Heap}, Fast.Arith.Sim a m v \u2192 Fast.Arith.Tables a v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Fast.Arith.Sim a m v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Sim.wrote",
+     "statement": "\u2200 {a : Inv.Scale} {m v : Inv.RAM.Heap} {i : \u2115},\n  Fast.Arith.Sim a m v \u2192\n    i < a.s \u2192\n      \u2200 (b : Inv.RAM.Bank) (x : \u2115), Fast.Arith.Sim a (Inv.RAM.wr m b i x) (Inv.RAM.wr v b (i + Fast.Arith.reserve b) x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Fast.Arith.Sim a m v",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "i < a.s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Tables.key",
+     "statement": "\u2200 {a : Inv.Scale} {v : Inv.RAM.Heap}, Fast.Arith.Tables a v \u2192 v 10 0 = a.K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Fast.Arith.Tables a v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Tables.lengths",
+     "statement": "\u2200 {a : Inv.Scale} {v : Inv.RAM.Heap},\n  Fast.Arith.Tables a v \u2192 \u2200 i \u2264 Fast.Arith.B a, v 28 (Fast.Arith.B a + i) = Fast.Arith.lengthOf i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Fast.Arith.Tables a v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i \u2264 Fast.Arith.B a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.Tables.reciprocals",
+     "statement": "\u2200 {a : Inv.Scale} {v : Inv.RAM.Heap},\n  Fast.Arith.Tables a v \u2192 \u2200 i \u2264 Fast.Arith.B a, v 29 (Fast.Arith.B a + i) = Fast.Arith.guess a i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Fast.Arith.Tables a v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i \u2264 Fast.Arith.B a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.address_plain",
+     "statement": "\u2200 {x : Inv.RAM.E} (b : Inv.RAM.Bank), x.plain \u2192 (Fast.Arith.address b x).plain",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "x.plain",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.advance_run",
+     "statement": "\u2200 {a : Inv.Scale} {i : \u2115} {m v : Inv.RAM.Heap} (r : Inv.RAM.Tape),\n  Fast.Arith.Partial a m i v \u2192\n    i < Fast.Arith.B a \u2192\n      \u2203 z,\n        Inv.RAM.Run (Fast.Arith.wide a) (Fast.Arith.cells a) Fast.Arith.advance (Inv.RAM.put r 8 i) v z 200 \u2227\n          Fast.Arith.Partial a m (i + 1) z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Fast.Arith.Partial a m i v",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "i < Fast.Arith.B a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.approx_eval",
+     "statement": "\u2200 {a : Inv.Scale} {d : \u2115} {r : Inv.RAM.Tape} {m : Inv.RAM.Heap} {e : Inv.RAM.E},\n  Fast.Arith.Tables a m \u2192\n    Fast.Arith.Check a r m e d \u2192\n      Fast.Arith.Normal a d \u2192 \u2200 (i : \u2115), Fast.Arith.Check a r m (Fast.Arith.approxE e i) (Fast.Arith.approx a d i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Fast.Arith.Tables a m",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "Fast.Arith.Check a r m e d",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Fast.Arith.Normal a d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.approx_le",
+     "statement": "\u2200 {a : Inv.Scale} {d : \u2115}, Fast.Arith.Normal a d \u2192 \u2200 (i : \u2115), Fast.Arith.approx a d i \u2264 Fast.Arith.F a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Fast.Arith.Normal a d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.approx_plain",
+     "statement": "\u2200 {x : Inv.RAM.E}, x.plain \u2192 \u2200 (i : \u2115), (Fast.Arith.approxE x i).plain",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "x.plain",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.bf",
+     "statement": "\u2200 (a : Inv.Scale), Fast.Arith.B a \u2264 Fast.Arith.F a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.bits_eval",
+     "statement": "\u2200 {a : Inv.Scale} {r : Inv.RAM.Tape} {m : Inv.RAM.Heap},\n  m 10 0 = a.K \u2192 Fast.Arith.Check a r m Fast.Arith.bitsE (Fast.Arith.bits a)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "m 10 0 = a.K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.bp",
+     "statement": "\u2200 (a : Inv.Scale), 0 < Fast.Arith.B a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.cells_eq",
+     "statement": "\u2200 (a : Inv.Scale), Fast.Arith.cells a = 48 * 2 ^ a.K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.cells_fit",
+     "statement": "\u2200 (a : Inv.Scale), 32 * Fast.Arith.cells a \u2264 2 ^ Fast.Arith.wide a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.coarse",
+     "statement": "\u2200 {a : Inv.Scale} {d : \u2115},\n  Fast.Arith.Normal a d \u2192\n    have q := Fast.Arith.guess a (Fast.Arith.top a d - Fast.Arith.B a + 1);\n    Fast.Arith.top a d * q \u2264 Fast.Arith.B a * Fast.Arith.B a \u2227\n      Fast.Arith.B a * Fast.Arith.B a \u2264 Fast.Arith.top a d * q + 3 * Fast.Arith.B a \u2227\n        (Fast.Arith.top a d + 1) * q \u2264 Fast.Arith.B a * Fast.Arith.B a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Fast.Arith.Normal a d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.compile_plain",
+     "statement": "\u2200 (p : Inv.RAM.Code), (Fast.Arith.compile p).plain",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Fast.Arith.compile_run",
+     "statement": "\u2200 {a : Inv.Scale} {p : Inv.RAM.Code} {xs : List \u2115} {w : Inv.RAM.Heap} {t : \u2115},\n  a = Inv.scale xs.length \u2192\n    Inv.RAM.Run a.w a.s p (Inv.RAM.init xs.length) (Inv.RAM.start xs) w t \u2192\n      \u2203 v,\n        Inv.RAM.Run (Fast.Arith.wide a) (Fast.Arith.cells a) (Fast.Arith.compile p) (Inv.RAM.init xs.length)\n            (Inv.RAM.start xs) v (3500 * a.N + (Fast.Arith.weight p + 1) * t + 1) \u2227\n          v 1 0 = w 1 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "a = Inv.scale xs.length",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "Inv.RAM.Run a.w a.s p (Inv.RAM.init xs.length) (Inv.RAM.start xs) w t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 227,
+  "lean_lines": 23419,
+  "build_seconds": 164,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T20:45:22Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52168191288"
+ }
+}
