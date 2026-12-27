@@ -517,7 +517,14 @@
       }
       if (known && !terminal) {
         html += '<h2>' + (active || requested ? "Last known result" : "Latest result") + '</h2>' + (known.projects.length ? renderProjects(known.projects) : '<p>We have not found a public Lean project yet.</p>');
-        if (!active && !requested) html += '<p class="faint">A green badge means the project built successfully.</p>';
+        if (!active && !requested) {
+          var statuses = known.statuses || [];
+          if (statuses.includes("unlocated") || statuses.includes("unmatched")) {
+            html += '<p><a href="' + esc(known.page) + '#code">Suggest a repository or project folder →</a></p>';
+          } else if (statuses.includes("builds")) {
+            html += '<p class="faint">A green badge means the project built successfully.</p>';
+          }
+        }
       } else if (!current && !requested) {
         html += '<h2>No published check yet</h2><p>We have not checked this paper yet.</p>' + (!api ? '<p class="faint">One-off checks are temporarily unavailable.</p>' : "");
       }
@@ -747,6 +754,9 @@
     checkForms();
     paperCheckPage();
     reportFeedback();
+    $$("[data-code-suggestion]").forEach(function (link) {
+      link.addEventListener("click", function () { track("paper-code-suggestion-open"); });
+    });
     cataloguePage();
     externalize();
     lazyMath($("main"));

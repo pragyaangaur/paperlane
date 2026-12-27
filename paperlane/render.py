@@ -925,7 +925,7 @@ def paper_project_cards(p, results, prefix=""):
         date = f'<span class="mono faint">Checked {esc(result["checked_at"][:10])}</span>' if result else ""
         detail = f'<p class="result-error">{esc(leancheck.label(result))}. {esc(result.get("detail") or "")}</p>' if result and status in ("fails", "error", "timeout") else ""
         if status == "unmatched":
-            detail = '<p class="result-note">The repository has a report, but we could not match its revision or project folder to this paper.</p>'
+            detail = '<p class="result-note">We could not match a check to this paper’s revision and project folder.</p>'
         if result and result_status(result) == "Partial check passed":
             detail = f'<p class="progress-return">{esc(result.get("detail") or "")}</p>'
         if result:
@@ -1096,13 +1096,27 @@ def public_check_index(entries, results, requested):
         papers[ident] = {"title": p["title"], "version": p.get("version", 1), "page": f"p/{catalogue_slug(p)}.html", "url": p["links"]["abs"], "projects": projects, "statuses": catalogue_status(p, results)}
     return {"papers": papers, **paper_requests.public_data(requested)}
 
+def paper_check_note(p, ref, statuses):
+    if "unlocated" in statuses or "unmatched" in statuses:
+        question = "Know where the Lean code is?" if "unlocated" in statuses else "Know which revision and folder to check?"
+        body = (f"Paper: {p['links']['abs']}\nVersion: {ref}\n\n"
+                "Public repository link:\nCommit or tag, if known:\nLean project folder, if nested:\n"
+                "Where the paper and code are linked (e.g. README):\n")
+        url = REPO + "/issues/new?" + urllib.parse.urlencode({"title": f"Lean code for {ref}", "body": body})
+        return (f'<p id="code" class="result-note">{question} '
+                f'<a href="{esc(url)}" data-code-suggestion>Suggest it in a public GitHub issue ↗</a></p>')
+    if "builds" in statuses:
+        return '<p class="faint result-note">A green badge means the Lean project built successfully. Open the report for proof gaps, assumptions and the exact code checked.</p>'
+    return ""
+
+
 def catalogue_paper_html(p, day, results, base, built):
     source = "Hexagon" if p["source"] == "hexagon" else "arXiv"
     ref = f'{p["source"]}:{p["id"]}v{p.get("version", 1)}'
     correction = correction_url(ref, f"{base}/p/{catalogue_slug(p)}.html")
     check = "../check.html?paper=" + urllib.parse.quote(ref, safe="")
     body = f"""<div class="wrap prose paper-report"><header class="issue-head"><p class="kicker mono">{source} · {esc(p['id'])}v{p.get('version', 1)}</p><h1>{tex_text(p['title'])}</h1><p class="authors">{esc(authors_text(p.get('authors', []), 12))}</p><p class="mono"><a href="{esc(p['links']['abs'])}">Read paper ↗</a> · <button type="button" class="link mono" data-share="paper">share</button> · <a href="{esc(correction)}">Report a correction ↗</a></p></header>
-<section class="simple-result"><div class="result-heading"><h2>Lean check</h2></div>{catalogue_links(p, results, '../', detailed=False)}<a class="btn ghost" href="{check}" data-run-paper-check="{esc(ref)}">Run a fresh check</a><p class="faint result-note">A green badge means the Lean project ran successfully. Open the report for proof gaps, assumptions and the exact code checked.</p></section>
+<section class="simple-result"><div class="result-heading"><h2>Lean check</h2></div>{catalogue_links(p, results, '../', detailed=False)}<a class="btn ghost" href="{check}" data-run-paper-check="{esc(ref)}">Run a fresh check</a>{paper_check_note(p, ref, catalogue_status(p, results))}</section>
 <details class="technical-panel"><summary>More about the formalization</summary>{catalogue_links(p, results, '../')}{single_mapping_html(p)}<p><a href="{catalogue_slug(p)}.md">Paper and check details as Markdown</a> · <a href="../lean/v1/{p["source"]}/{anchor(p)}.json">Paper JSON</a></p></details></div>"""
     # The landing page describes an external paper. Keep the source as the
     # article identifier so search engines do not mistake us for its publisher.

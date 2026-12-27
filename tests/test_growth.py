@@ -142,6 +142,23 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(deposits, {"123456"})
         self.assertIn("person", profiles)
 
+    def test_missing_code_prompt_links_only_public_paper_metadata(self):
+        from paperlane import render
+        from urllib.parse import parse_qs, urlsplit
+        import html, re
+        paper = dict(links={"abs": "https://hexagonmath.org/abs/2612.01000v2"})
+        for status in ("unmatched", "unlocated"):
+            note = render.paper_check_note(paper, "hexagon:2612.01000v2", [status])
+            self.assertIn("public GitHub issue", note)
+            query = parse_qs(urlsplit(html.unescape(re.search('href="([^"]+)"', note)[1])).query)
+            self.assertIn("hexagon:2612.01000v2", query["title"][0])
+            self.assertIn(paper["links"]["abs"], query["body"][0])
+            self.assertIn("project folder", query["body"][0])
+            self.assertNotIn("green badge", note)
+        for status in ("queued", "source-only", "error", "fails", "timeout", "sorry"):
+            self.assertEqual(render.paper_check_note(paper, "hexagon:2612.01000v2", [status]), "")
+        self.assertIn("green badge", render.paper_check_note(paper, "hexagon:2612.01000v2", ["builds"]))
+
     def test_scholarly_metadata_does_not_end_script(self):
         from paperlane import render
         import re, json
