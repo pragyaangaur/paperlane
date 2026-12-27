@@ -19,7 +19,8 @@ case "$kind" in
 esac
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-for attempt in {1..5}; do
+max_attempts=12
+for ((attempt=1; attempt<=max_attempts; attempt++)); do
   git fetch origin main
   git reset --hard origin/main
   "$@"
@@ -31,7 +32,14 @@ for attempt in {1..5}; do
   if git push origin HEAD:main; then
     exit 0
   fi
-  echo 'Another publisher advanced main; replaying observations on its latest data.'
-  sleep "$((attempt * 2))"
+  if ((attempt == max_attempts)); then
+    echo "Could not publish $kind after $attempt attempts." >&2
+    exit 1
+  fi
+  # Concurrent jobs can finish together. Stagger retries so they don't
+  # repeatedly fetch the same revision and race the same push.
+  delay=$((2 + RANDOM % (attempt * 3)))
+  echo "Push failed. Replaying $kind on the latest main in ${delay}s."
+  sleep "$delay"
 done
 exit 1
