@@ -1216,6 +1216,23 @@ def declaration_summary(mappings):
     return f"{found} of {len(rows)} mapped {noun} found in the compiled report."
 
 
+def comparison_panel(comparisons):
+    """Group changed outcomes without treating inconclusive checks as regressions."""
+    if not comparisons:
+        return ""
+    flagged = sum(c["possible_regression"] for c in comparisons.values())
+    rows = []
+    for repo, item in sorted(comparisons.items(), key=lambda pair: (not pair[1]["possible_regression"], pair[0].lower())):
+        label = "Possible regression" if item["possible_regression"] else "Inconclusive"
+        rows.append(f'<li><a href="lean/{esc(repo)}.html">{esc(repo)}</a>'
+                    f'<br>{label} · {esc(item["explanation"])} Last clean on {esc(item["checked_at"][:10])}.</li>')
+    return (f'<details class="technical-panel comparisons" id="comparisons"><summary>'
+            f'Changes since a clean build · {flagged} possible {"regression" if flagged == 1 else "regressions"}'
+            f' · {len(rows) - flagged} inconclusive</summary>'
+            '<p>We flag failures or proof gaps on a different commit in the same project directory. '
+            'Open a report to compare the evidence.</p><ul>' + "".join(rows) + '</ul></details>')
+
+
 def public_overview(out, entries, results, history, archives, base, built):
     """Generate exact paper lookups, a compact author index and reproducible counts."""
     from collections import Counter
@@ -1324,7 +1341,7 @@ def public_overview(out, entries, results, history, archives, base, built):
 <section class="source-bars">{bars}</section>
 <p>Checks include failures, timeouts and incomplete attempts. A clean build means the project compiled without detected proof gaps. It does not verify the entire paper. {counts['gaps']:,} papers have at least one build with gaps.</p>
 <h2>Awaiting a first check</h2>
-<dl class="status-counts"><div><dt>Project located and eligible for checking</dt><dd>{counts['candidate_records']:,}</dd></div>
+<dl class="status-counts"><div><dt>Candidate project located</dt><dd>{counts['candidate_records']:,}</dd></div>
 <div><dt>Link or source needs review</dt><dd>{counts['review_records']:,}</dd></div>
 <div><dt>Code still to locate</dt><dd>{counts['unlocated']:,}</dd></div></dl>
 <h2>Coverage over time</h2>
@@ -1334,6 +1351,7 @@ def public_overview(out, entries, results, history, archives, base, built):
 <div class="check-trend mono">{columns}</div>
 <h2>{len(seen):,} linked repositories</h2><dl class="status-counts">{rows}</dl>
 <p>A repository shared by several papers counts once here. The chart includes historical repository checks, including projects no longer linked. We track {stats['archive_versions']:,} source archive versions separately.</p>
+{comparison_panel(comparisons)}
 <h2>Download the research dataset</h2>
 <p>One row per paper and matched repository. Includes toolchains, proof gaps and links to build receipts. Source archives are separate.</p>
 <p><a download href="lean/v1/builds.csv">CSV</a> · <a download href="lean/v1/builds.json">JSON</a> · <a download href="lean/v1/builds.jsonl">JSON Lines</a></p>

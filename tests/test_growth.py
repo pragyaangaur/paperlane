@@ -118,6 +118,13 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(json.loads(raw)["builds"], rows)
             self.assertEqual(next(csv.DictReader((root / "builds.csv").read_text().splitlines()))["toolchain"], "' =danger")
 
+    def test_comparison_panel_prioritizes_actual_flags(self):
+        comparison = dict(possible_regression=False, explanation="Timeout", checked_at="2026-12-19")
+        html = render.comparison_panel({"a/b":comparison, "c/d":dict(comparison, possible_regression=True)})
+        self.assertIn("1 possible regression · 1 inconclusive", html)
+        self.assertLess(html.index("lean/c/d.html"), html.index("lean/a/b.html"))
+        self.assertEqual(render.comparison_panel({}), "")
+
     def test_unresolved_revisions_are_not_queued(self):
         from paperlane import coverage, render
         link = dict(repo="a/b", lean=True, revision_unresolved=True)
