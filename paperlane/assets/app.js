@@ -605,7 +605,44 @@
     if (q.value || source.value || status.value !== "checked" || sort.value !== "checks") update();
   }
 
+  function theoremBrowser() {
+    var tools = $(".theorem-tools");
+    if (!tools) return;
+    var search = $('input[type="search"]', tools), gaps = $('input[type="checkbox"]', tools);
+    var rows = $$("details", tools.parentElement).map(function (row) {
+      return { row: row, text: row.textContent.toLowerCase(), gap: !!$(".proof-gap", row) };
+    });
+    function filter() {
+      var term = search.value.trim().toLowerCase(), count = 0;
+      rows.forEach(function (item) {
+        item.row.hidden = (gaps.checked && !item.gap) || !item.text.includes(term);
+        if (!item.row.hidden) count++;
+      });
+      $("output", tools).textContent = count + " of " + rows.length + " shown";
+    }
+    function reveal() {
+      if (!location.hash.startsWith("#theorem-")) return;
+      var id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+      var target = document.getElementById(id);
+      if (!target || !tools.parentElement.contains(target)) return;
+      if (target.hidden) { search.value = ""; gaps.checked = false; filter(); }
+      for (var el = target; el; el = el.parentElement) {
+        if (el.tagName === "DETAILS") el.open = true;
+      }
+      target.scrollIntoView({ block: "start" });
+    }
+    gaps.parentElement.hidden = !rows.some(function (item) { return item.gap; });
+    tools.hidden = false;
+    search.addEventListener("input", filter);
+    gaps.addEventListener("change", filter);
+    window.addEventListener("hashchange", reveal);
+    filter();
+    reveal();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    theoremBrowser();
     theme();
     shares();
     copyButtons();

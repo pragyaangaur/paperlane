@@ -261,6 +261,8 @@ def theorem_report_html(r):
         scope = ("<p>Lean inspected these modules separately because the combined check failed. "
                  "Counts include each module’s own declarations. The same name can occur in different modules.</p>"
                  + "<p>" + ", ".join(f"<code>{esc(m)}</code>" for m in modules) + "</p>")
+    if r.get("status") == "sorry" and not any("sorryAx" in row["axioms"] for row in report["rows"]):
+        scope += "<p>The build reported proof gaps. None of the statements shown below lists sorryAx. Other declarations may still depend on it.</p>"
     names = [row["name"] for row in report["rows"]]
     for theorem in report["rows"]:
         axioms = theorem["axioms"]
@@ -281,13 +283,17 @@ def theorem_report_html(r):
         name = theorem["name"]
         label = f'{theorem["module"]} · {name}' if modules else name
         anchor = f'{theorem["module"]}:{name}' if names.count(name) > 1 else name
-        rows.append(f'<details id="theorem-{esc(anchor)}"><summary class="mono">{esc(label)}</summary>'
+        gap = '<span class="proof-gap">Uses sorryAx</span>' if "sorryAx" in axioms else ""
+        rows.append(f'<details id="theorem-{esc(anchor)}"><summary class="mono">{esc(label)}{gap}</summary>'
                     f'<pre class="mono">{statement}</pre>{expanded_html}<p>Axiom dependencies: {deps}</p>{hypothesis_html}</details>')
     return (f'<h2>Theorem details</h2>{scope}<p>Showing {len(rows)} of {report["total"]} source-authored theorems '
             + ('with author-mapped declarations first. ' if report.get("selection") == "author-prioritised" else 'in alphabetical order. ')
             + 'These Lean statements and their individual axiom dependencies were read '
             'from the compiled environment, including any dependency on <code>sorryAx</code>.</p>'
-            + "".join(rows))
+            + ('<div class="theorem-list"><div class="theorem-tools" hidden>'
+               '<input type="search" aria-label="Search shown theorems" placeholder="Find a theorem, statement or axiom">'
+               '<label><input type="checkbox"> Uses sorryAx</label>'
+               '<output aria-live="polite"></output></div>' + "".join(rows) + '</div>' if rows else ""))
 
 
 def mapping_provenance(r, m):
@@ -808,7 +814,8 @@ def paper_project_cards(p, results, prefix=""):
         result = leancheck.linked_result(g, results)
         report = f"{prefix}lean/{repo}.html" if result else f"https://github.com/{repo}"
         svg = f"{prefix}lean/{repo}.svg" if result else None
-        items.append((repo, f"https://github.com/{repo}", result, report, svg, "queued"))
+        fallback = "unmatched" if not result and repo in results else "queued"
+        items.append((repo, f"https://github.com/{repo}", result, report, svg, fallback))
     if p.get("source_artifact"):
         artifact = p["source_artifact"]
         result = artifact.get("result")
@@ -828,6 +835,8 @@ def paper_project_cards(p, results, prefix=""):
             actions += citation_link(record[0], result, prefix)
         date = f'<span class="mono faint">Checked {esc(result["checked_at"][:10])}</span>' if result else ""
         detail = f'<p class="result-error">{esc(leancheck.label(result))}. {esc(result.get("detail") or "")}</p>' if result and status in ("fails", "error", "timeout") else ""
+        if status == "unmatched":
+            detail = '<p class="result-note">The repository has a report, but we could not match its revision or project folder to this paper.</p>'
         if result and result_status(result) == "Partial check passed":
             detail = f'<p class="progress-return">{esc(result.get("detail") or "")}</p>'
         if result:
@@ -869,7 +878,7 @@ def catalogue_links(p, results, prefix="", detailed=True):
 
 def simple_status(status):
     return {"builds": "Builds", "sorry": "Builds with gaps", "fails": "Does not build",
-            "timeout": "Timed out", "error": "Check incomplete", "queued": "Waiting to check",
+            "timeout": "Timed out", "error": "Check incomplete", "queued": "Waiting to check", "unmatched": "No matching check",
             "source-only": "Lean files found", "unlocated": "Lean code not found"}.get(status, "Not checked yet")
 
 

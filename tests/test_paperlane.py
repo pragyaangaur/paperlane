@@ -242,6 +242,13 @@ class LeanCheckTest(unittest.TestCase):
             self.assertIsNone(leancheck.theorem_report_from(log))
             self.assertIsNone(leancheck.declarations_from(log))
 
+    def test_paper_card_distinguishes_unmatched_revision_from_waiting(self):
+        paper = {"signals": {"github": [{"repo": "x/y", "linked_revision": "b" * 40}]}}
+        self.assertIn("Waiting to check", render.paper_project_cards(paper, {}))
+        html = render.paper_project_cards(paper, {"x/y": build_result("builds")})
+        self.assertIn("No matching check", html)
+        self.assertNotIn("Copy badge", html)
+
     def test_theorem_report(self):
         text = ('PAPERLANE_THEOREM_TOTAL 2\n'
                 'PAPERLANE_THEOREM_ROW {"name":"Demo.a","statement":"True","axioms":[]}\n'
@@ -253,7 +260,11 @@ class LeanCheckTest(unittest.TestCase):
         self.assertFalse(leancheck.parse_theorem_report(text.split("PAPERLANE_THEOREM_DONE")[0])["complete"])
         result = leancheck.clean(dict(build_result("builds"), theorem_report=report))
         self.assertEqual(result["theorem_report"], report)
-        self.assertIn("sorryAx", render.theorem_report_html(result))
+        rendered = render.theorem_report_html(result)
+        self.assertIn('id="theorem-Demo.b"', rendered)
+        self.assertIn('class="theorem-tools" hidden', rendered)
+        self.assertEqual(rendered.count('class="proof-gap"'), 1)
+        self.assertIn("Axiom dependencies: custom, sorryAx", rendered)
         self.assertIsNone(leancheck.parse_theorem_report("no report"))
         alias = leancheck.clean_theorem_report({"total": 1, "complete": True, "rows": [
             {"name": "Demo.main", "statement": "Demo.Statement", "expanded_statement": "∀ (P : Prop), P → P", "axioms": []}]})
