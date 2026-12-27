@@ -67,3 +67,19 @@ class ProjectTests(unittest.TestCase):
             for path in ("../unsafe", "unrelated", "/absolute"):
                 with self.assertRaises(ValueError):
                     projects.validate(dict(self.spec, path=path))
+
+
+class FeedbackTests(unittest.TestCase):
+    def test_feedback_controls_hidden_without_analytics_and_public_fallback(self):
+        html = render.report_feedback("https://example.org/?a=1&b=2", "fails")
+        self.assertIn("data-vote hidden", html)
+        self.assertIn("data-reasons hidden", html)
+        self.assertIn("Share build instructions on GitHub", html)
+        self.assertIn("a=1&amp;b=2", html)
+
+    def test_diagnosis_is_specific_to_observed_failure(self):
+        self.assertEqual(render.next_step(dict(status="builds")), "")
+        self.assertIn("time limit", render.next_step(dict(status="timeout")))
+        self.assertIn("local path", render.next_step(dict(status="fails", reason="dependencies")))
+        self.assertIn("missing", render.next_step(dict(status="fails", build_errors=["error: no such file or directory"])))
+        self.assertIn("named target", render.next_step(dict(status="error", detail="lake build did not compile any project Lean modules")))

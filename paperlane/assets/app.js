@@ -14,9 +14,10 @@
     });
   }
 
-  function copy(text, button) {
+  function copy(text, button, metric) {
     var label = button.textContent;
     var done = function (ok) {
+      if (ok && metric) track(metric);
       button.textContent = ok ? "copied" : "copy failed";
       setTimeout(function () { button.textContent = label; }, 1400);
     };
@@ -36,7 +37,8 @@
   // No cookies and no personal data; events record which features people use.
   function track(name) {
     try {
-      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "event/" + name, title: name, event: true });
+      if (!window.goatcounter || typeof window.goatcounter.count !== "function") return false;
+      return window.goatcounter.count({ path: "event/" + name, title: name, event: true }) !== false;
     } catch (e) {}
   }
 
@@ -134,8 +136,7 @@
       b.addEventListener("click", function () {
         var src = $(b.dataset.copyFrom);
         if (!src) return;
-        track(b.dataset.track || "copy-curious-prompt");
-        copy(src.textContent, b);
+        copy(src.textContent, b, b.dataset.track || "copy-curious-prompt");
       });
     });
   }
@@ -146,8 +147,7 @@
       button.addEventListener("click", function () {
         var image = new URL(button.dataset.copyBadge, location.href).href;
         var report = new URL(button.dataset.report, location.href).href;
-        track("copy-badge-md");
-        copy("[![Paperlane Lean](" + image + ")](" + report + ")", button);
+        copy("[![Paperlane Lean](" + image + ")](" + report + ")", button, "copy-badge-md");
       });
     });
   }
@@ -441,7 +441,7 @@
         button.addEventListener("click", function () {
           var image = new URL(button.dataset.badge, location.href).href;
           var report = new URL(button.dataset.report, location.href).href;
-          copy("[![Paperlane Lean](" + image + ")](" + report + ")", button);
+          copy("[![Paperlane Lean](" + image + ")](" + report + ")", button, "copy-badge-md");
         });
       });
     }
@@ -539,12 +539,45 @@
     update();
   }
 
+  function reportFeedback() {
+    var panel = $("[data-feedback]");
+    if (!panel) return;
+    var vote = $("[data-vote]", panel), reasons = $("[data-reasons]", panel);
+    var notice = $("[role=status]", panel);
+    function enable() {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") vote.hidden = false;
+    }
+    enable();
+    var analytics = $("script[data-goatcounter]");
+    if (analytics && vote.hidden) analytics.addEventListener("load", enable, {once:true});
+    panel.addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-answer]");
+      if (!button || button.parentElement.hidden) return;
+      var answer = button.dataset.answer;
+      var ok = track("report-" + panel.dataset.feedback + "-" + answer);
+      button.parentElement.hidden = true;
+      if (!ok) {
+        notice.textContent = "Feedback is unavailable. You can still use GitHub below.";
+      } else if (answer === "no") {
+        reasons.hidden = false;
+        $("button", reasons).focus();
+      } else {
+        notice.textContent = "Thanks for the feedback.";
+      }
+    });
+    $("[data-feedback-link]", panel).addEventListener("click", function () { track("report-correction-open"); });
+    var details = $(".simple-report .technical-panel");
+    if (details) details.addEventListener("toggle", function () {
+      if (details.open) track("report-details-open");
+    });
+  }
+
   function cataloguePage() {
     var list = $("#catalog-list");
     if (!list) return;
     var q = $("#catalog-q"), source = $("#catalog-source"), status = $("#catalog-status"), sort = $("#catalog-sort");
     var count = $("#catalog-count"), more = $("#catalog-more"), empty = $("#catalog-empty");
-    var promise, generation = 0, limit = 20, observer;
+    var promise, generation = 0, limit = 20, observer, searchTimer, typed = false;
     var params = new URLSearchParams(location.search);
     q.value = params.get("q") || params.get("id") || "";
     source.value = params.get("source") || "";
@@ -591,6 +624,12 @@
         count.textContent = matches.length.toLocaleString() + (matches.length === 1 ? " paper" : " papers");
         more.hidden = matches.length <= limit;
         empty.hidden = matches.length !== 0;
+        if (typed && raw) {
+          searchTimer = setTimeout(function () {
+            if (ticket === generation) track(matches.length ? "catalogue-found" : "catalogue-empty");
+          }, 1100);
+        }
+        typed = false;
         externalize(list);
         observer = lazyMath(list);
       }).catch(function () {
@@ -598,7 +637,7 @@
       });
     }
     function filter() { limit = 20; update(); }
-    q.addEventListener("input", function () { if (automaticStatus) status.value = q.value.trim() ? "" : "checked"; filter(); });
+    q.addEventListener("input", function () { clearTimeout(searchTimer); typed = true; if (automaticStatus) status.value = q.value.trim() ? "" : "checked"; filter(); });
     source.addEventListener("change", filter);
     status.addEventListener("change", function () { automaticStatus = false; filter(); });
     sort.addEventListener("change", filter);
@@ -706,6 +745,7 @@
     recoverPaperLink();
     checkForms();
     paperCheckPage();
+    reportFeedback();
     cataloguePage();
     externalize();
     lazyMath($("main"));

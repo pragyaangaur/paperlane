@@ -399,6 +399,49 @@ def build_errors_html(result):
     return '<details class="check-errors"><summary>Build error details</summary><ul>' + "".join(f'<li><code>{esc(error)}</code></li>' for error in errors) + '</ul></details>'
 
 
+def next_step(result):
+    """Explain the next useful check without inferring that a theorem is false."""
+    detail = result.get("detail", "")
+    errors = result.get("build_errors") or []
+    status = result["status"]
+    if status == "builds":
+        return ""
+    if status == "timeout":
+        text = "The runner reached its time limit. Check the last completed target in the build log before trying a longer run."
+    elif status == "sorry":
+        text = "Review the theorem dependencies below to see which results may rely on unfinished proofs."
+    elif "machine stopped" in detail:
+        text = "The runner stopped before it returned evidence. Check the workflow log for a setup failure or a resource limit."
+    elif "no lakefile" in detail or "no lean-toolchain" in detail:
+        text = "Check that the linked directory contains the intended toolchain and Lake configuration. Some projects use a separate verification script."
+    elif "compile any project" in detail or "no Lean source" in detail:
+        text = "The default check found no compiled proof modules. If the project uses a named target or generates its sources, share the documented command below."
+    elif any("no such file or directory" in line.lower() for line in errors):
+        text = "A required file was missing. Check the selected directory and whether the checkout needs generated files or submodules."
+    elif result.get("reason") == "dependencies":
+        text = "Check whether the pinned dependencies are available from a fresh checkout. A local path can work on the author’s machine while being absent on the runner."
+    elif result.get("reason") == "lean":
+        text = "Start with the first compiler error below and confirm the Lean and Mathlib versions match the intended release."
+    else:
+        return ""
+    return f'<p class="result-note">{esc(text)}</p>'
+
+
+def report_feedback(correction, status):
+    prompt = "Share build instructions" if status in ("fails", "error", "timeout") else "Suggest a correction"
+    return f"""<aside class="report-feedback" data-feedback="{esc(status)}" aria-label="Report feedback">
+<div data-vote hidden>Was this report useful?
+<button type="button" data-answer="yes">Yes</button>
+<button type="button" data-answer="no">No</button></div>
+<div data-reasons hidden>What could we improve?
+<button type="button" data-answer="unclear">Explanation</button>
+<button type="button" data-answer="wrong-project">Project match</button>
+<button type="button" data-answer="setup">Build steps</button>
+<button type="button" data-answer="scope">Proof coverage</button></div>
+<span role="status" aria-live="polite"></span>
+<a href="{esc(correction)}" data-feedback-link>{prompt} on GitHub ↗</a></aside>"""
+
+
 def correction_url(subject, report, record=None):
     body = f"Report: {report}\n"
     if record:
@@ -515,8 +558,10 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None, report=Non
 {f'<p class="result-error">{esc(error_detail)}</p>' if error_detail and r["status"] not in ("builds", "sorry") and not partial_passed else ""}
 {warning}{custom_note}
 {build_errors_html(r)}
+{next_step(r) if not custom_note else ""}
 {f'<p class="result-error">{esc(scope)}</p>' if scope else ""}
-<div class="badge-actions"><img src="{prefix}lean/{esc(report)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy README badge</button>{citation_link(record_path, r, prefix)}<button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{revision}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""} · <a href="{esc(correction)}">Report a correction ↗</a></p><pre id="snip-md" hidden>{esc(md)}</pre></section>
+<div class="badge-actions"><img src="{prefix}lean/{esc(report)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy README badge</button>{citation_link(record_path, r, prefix)}<button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{revision}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""}</p><pre id="snip-md" hidden>{esc(md)}</pre></section>
+{report_feedback(correction, r["status"])}
 <h2>Paper{'' if len(papers) == 1 else 's'}</h2><ul class="lean-papers">{''.join(items) or '<li>Repository listed without an associated paper.</li>'}</ul>
 <details class="technical-panel"><summary>Full check details</summary>
 {"".join(mapping_scope_html(r, p) for p, _ in papers)}<dl class="facts">{facts}</dl>
@@ -1088,6 +1133,8 @@ def catalogue_about(base, built):
 <p>Mathematicians publish hundreds of papers every day. Some share their proofs in Lean, a tool that lets a computer check mathematical reasoning. Finding the code and getting it to run takes time, even when the authors have done the work.</p>
 <p>Paperlane does that work every day. We go through arXiv and Hexagon papers, look for the Lean code on GitHub or in the paper's source files, and build it on a fresh machine. If the code runs, we give it a badge. If it doesn't, we share what went wrong.</p>
 <h2 id="tags">What the result means</h2><p>A green badge means the project compiled. Checks that cannot confirm compilation of proof modules, including projects requiring a custom build, are marked incomplete. A detailed report also lists unfinished proofs and assumptions when available. Comparing a Lean statement with the claims made in the paper still takes mathematical judgment.</p>
+<h2 id="feedback">Report feedback</h2>
+<p>When analytics is available, you can rate a public build report and choose what needs improvement. GoatCounter counts these actions by outcome. The feedback buttons send no free text. To share details, review the suggested GitHub issue before posting. Issues are public, so leave out credentials and private links.</p>
 <h2 id="submit">Have a paper?</h2><p><a href="index.html">Enter its link</a> and follow the check as we find the code, run Lean and prepare your result. No account needed. Bookmark the result to return for up to a day after it finishes. You can also <a href="{REPO}/issues/new?title=Lean%20project%20submission">suggest a paper for the public catalogue or report a correction on GitHub</a>.</p>
 <details class="technical-panel" id="data"><summary>Data, technical details and integrations</summary><p>We record the exact source revision, Lean version, build status, theorem details, axioms and permanent receipts. The data is available under CC BY 4.0 and the code is open source.</p><p><a href="lean/catalogue.json">Paper catalogue JSON</a> · <a href="lean/papers.json">arXiv results</a> · <a href="lean/hexagon-papers.json">Hexagon results</a> · <a href="lean/source-builds.json">Source builds</a> · <a href="feed.xml">Lean RSS</a> · <a href="llms.txt">Agent guide</a></p><p>{ARXIV_THANKS} Hexagon metadata comes from its public API. <a href="{REPO}">Source code on GitHub</a>.</p></details></div>"""
     return page("About · Paperlane", body, "", built, "How Paperlane checks Lean code from new maths papers.", base, "about", "about", "about.html")
