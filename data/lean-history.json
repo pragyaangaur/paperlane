@@ -199745,6 +199745,1132 @@
    }
   }
  ],
+ "SamPetkov/multirisk-dag-lean": [
+  {
+   "checked_at": "2026-12-27T21:24:23Z",
+   "commit": "057c9e5bc11d43a2172bc567cdeacb096b2f16a1",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 662,
+   "declarations": {
+    "theorems": 252,
+    "definitions": 72,
+    "types": 9,
+    "axioms": 0
+   },
+   "build_seconds": 48,
+   "lean_files": 2,
+   "lean_lines": 9680,
+   "toolchain": "leanprover/lean4:v4.27.0",
+   "mathlib": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "SamPetkov/multirisk-dag-lean",
+    "path": "",
+    "commit": "057c9e5bc11d43a2172bc567cdeacb096b2f16a1",
+    "toolchain": "leanprover/lean4:v4.27.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 142,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+    "source": "pinned revision",
+    "requested_commit": "057c9e5bc11d43a2172bc567cdeacb096b2f16a1",
+    "theorems": 662,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 252,
+     "definitions": 72,
+     "types": 9,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 252,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl",
+       "statement": "(∀ {Ω α : Type} [inst : MeasurableSpace Ω] {m n : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m)\n    (P : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace Ω) (Z : Ω → Fin (n + 1) → α),\n    SolveAll.GraphStructuredMultipleRiskControl.IsExchangeable P Z →\n      ∀ (S V : α → Fin m → ℝ) (lamMin lamMax Vmax β : Fin m → ℝ),\n        (∀ (i : Fin (n + 1)) (j : Fin m), Measurable fun ω => S (Z ω i) j) →\n          (∀ (i : Fin (n + 1)) (j : Fin m), Measurable fun ω => V (Z ω i) j) →\n            (∀ (j : Fin m), lamMin j ≤ lamMax j) →\n              (∀ (ω : Ω) (i : Fin (n + 1)) (j : Fin m), S (Z ω i) j ≤ lamMax j) →\n                (∀ (ω : Ω) (i : Fin (n + 1)) (j : Fin m), 0 ≤ V (Z ω i) j) →\n                  (∀ (ω : Ω) (i : Fin (n + 1)) (j : Fin m), V (Z ω i) j ≤ Vmax j) →\n                    (∀ (j : Fin m), 0 ≤ β j) →\n                      ∀ (j : Fin m),\n                        (P.E fun ω =>\n                            SolveAll.GraphStructuredMultipleRiskControl.lossAND G (fun r => S (Z ω r))\n                              (fun r => V (Z ω r)) (Fin.last n)\n                              (SolveAll.GraphStructuredMultipleRiskControl.onePassAlg G Finset.univ (↑n + 1)\n                                (fun r => S (Z ω r.castSucc)) (fun r => V (Z ω r.castSucc)) lamMin lamMax Vmax β)\n                              j) ≤\n                          β j) ∧\n  (∀ {Ω α : Type} [inst : MeasurableSpace Ω] {m n : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m)\n      (P : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace Ω) (Z : Ω → Fin (n + 1) → α),\n      SolveAll.GraphStructuredMultipleRiskControl.IsExchangeable P Z →\n        ∀ (S V : α → Fin m → ℝ) (lamMin lamMax Vmin Vmax β : Fin m → ℝ) (R : ℝ),\n          (∀ (i : Fin (n + 1)) (j : Fin m), Measurable fun ω => S (Z ω i) j) →\n            (∀ (i : Fin (n + 1)) (j : Fin m), Measurable fun ω => V (Z ω i) j) →\n              (∀ (j : Fin m), lamMin j ≤ lamMax j) →\n                (∀ (ω : Ω) (i : Fin (n + 1)) (j : Fin m), lamMin j < S (Z ω i) j) →\n                  (∀ (ω : Ω) (i : Fin (n + 1)) (j : Fin m), S (Z ω i) j ≤ lamMax j) →\n                    (∀ (j : Fin m), 0 < Vmin j) →\n                      (∀ (ω : Ω) (i : Fin (n + 1)) (j : Fin m), Vmin j ≤ V (Z ω i) j) →\n                        (∀ (ω : Ω) (i : Fin (n + 1)) (j : Fin m), V (Z ω i) j ≤ Vmax j) →\n                          (∀ (j : Fin m), 0 ≤ β j) →\n                            (∀ (ω : Ω) (j : Fin m), Function.Injective fun i => S (Z ω i) j) →\n                              (∀ (j : Fin m), β j / Vmin j + ∑ u ∈ G.anc j, β u / Vmin u < 1) →\n                                (∀ (u : Fin m), Vmax u / Vmin u ≤ R) →\n                                  0 ≤ R →\n                                    ∀ (j : Fin m),\n                                      β j - 2 * Vmax j * (1 + R * ↑(G.ancLayerWidth j)) ^ G.depth j / (↑n + 1) ≤\n                                        P.E fun ω =>\n                                          SolveAll.GraphStructuredMultipleRiskControl.lossAND G (fun r => S (Z ω r))\n                                            (fun r => V (Z ω r)) (Fin.last n)\n                                            (SolveAll.GraphStructuredMultipleRiskControl.onePassAlg G Finset.univ\n                                              (↑n + 1) (fun r => S (Z ω r.castSucc)) (fun r => V (Z ω r.castSucc))\n                                              lamMin lamMax Vmax β)\n                                            j) ∧\n    (∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m)\n        (Φ : SolveAll.GraphStructuredMultipleRiskControl.RecMonotoneGate G),\n        (∀ (n : ℕ) (S V : Fin (n + 1) → Fin m → ℝ) (lamMin lamMax Vmax β : Fin m → ℝ),\n            (∀ (j : Fin m), lamMin j ≤ lamMax j) →\n              (∀ (i : Fin (n + 1)) (j : Fin m), S i j ≤ lamMax j) →\n                (∀ (i : Fin (n + 1)) (j : Fin m), 0 ≤ V i j) →\n                  (∀ (i : Fin (n + 1)) (j : Fin m), V i j ≤ Vmax j) →\n                    (∀ (j : Fin m), 0 ≤ β j) →\n               ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": true,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.BimonotoneActivation.bimono",
+       "statement": "∀ {m : ℕ} {G : SolveAll.GraphStructuredMultipleRiskControl.DAG m} {ι : Type u_1}\n  (self : SolveAll.GraphStructuredMultipleRiskControl.BimonotoneActivation G ι) (j : Fin m) (i : ι)\n  (lamP₁ lamP₂ lamM₁ lamM₂ : Fin m → ℝ),\n  (∀ u ∈ G.anc j, lamP₁ u ≤ lamP₂ u ∧ lamM₂ u ≤ lamM₁ u) → self.act j i lamP₁ lamM₁ → self.act j i lamP₂ lamM₂",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ u ∈ G.anc j, lamP₁ u ≤ lamP₂ u ∧ lamM₂ u ≤ lamM₁ u",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "self.act j i lamP₁ lamM₁",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.BimonotoneActivation.local_anc",
+       "statement": "∀ {m : ℕ} {G : SolveAll.GraphStructuredMultipleRiskControl.DAG m} {ι : Type u_1}\n  (self : SolveAll.GraphStructuredMultipleRiskControl.BimonotoneActivation G ι) (j : Fin m) (i : ι)\n  (lamP₁ lamP₂ lamM₁ lamM₂ : Fin m → ℝ),\n  (∀ u ∈ G.anc j, lamP₁ u = lamP₂ u ∧ lamM₁ u = lamM₂ u) → (self.act j i lamP₁ lamM₁ ↔ self.act j i lamP₂ lamM₂)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ u ∈ G.anc j, lamP₁ u = lamP₂ u ∧ lamM₁ u = lamM₂ u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.ancLayerWidth_le_globalWidth",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) (j : Fin m), G.ancLayerWidth j ≤ G.globalWidth",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.anc_eq",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) (j : Fin m), G.anc j = G.pa j ∪ (G.pa j).biUnion G.anc",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.anc_layer_card_le",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) (j : Fin m) {r : ℕ},\n  r < G.depth j → {u ∈ G.anc j | G.depth u = r}.card ≤ G.ancLayerWidth j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "r < G.depth j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.anc_layer_width_mono",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) {j u : Fin m},\n  u ∈ G.anc j → G.ancLayerWidth u ≤ G.ancLayerWidth j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "u ∈ G.anc j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.anc_lt",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) {j u : Fin m}, u ∈ G.anc j → u < j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "u ∈ G.anc j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.anc_trans",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) {j u w : Fin m},\n  w ∈ G.anc u → u ∈ G.anc j → w ∈ G.anc j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "w ∈ G.anc u",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "u ∈ G.anc j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.depth_eq_zero_iff",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) (j : Fin m), G.depth j = 0 ↔ G.pa j = ∅",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.depth_ge_succ_of_pa",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) {j u : Fin m}, u ∈ G.pa j → G.depth u + 1 ≤ G.depth j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "u ∈ G.pa j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.depth_le_graphDepth",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) (j : Fin m), G.depth j ≤ G.graphDepth",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.depth_le_val",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) (j : Fin m), G.depth j ≤ ↑j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.depth_lt_of_anc",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) {j u : Fin m}, u ∈ G.anc j → G.depth u + 1 ≤ G.depth j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "u ∈ G.anc j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.exists_ch_height_eq",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) {u : Fin m},\n  0 < G.height u → ∃ v ∈ G.ch u, G.height u = G.height v + 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "0 < G.height u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.exists_depth_ge_height_add_depth",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) (u : Fin m), ∃ t, G.height u + G.depth u ≤ G.depth t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.exists_height_ge_depth_add_height",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) (j : Fin m), ∃ s, G.depth j + G.height j ≤ G.height s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.exists_pa_depth_eq",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) {j : Fin m},\n  0 < G.depth j → ∃ u ∈ G.pa j, G.depth j = G.depth u + 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "0 < G.depth j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.graphDepth_le_pred",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m), 0 < m → G.graphDepth ≤ m - 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hm",
+         "type": "0 < m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.height_ge_succ_of_pa",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) {j u : Fin m},\n  u ∈ G.pa j → G.height j + 1 ≤ G.height u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "u ∈ G.pa j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.height_gt_of_anc",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) {j u : Fin m},\n  u ∈ G.anc j → G.height j + 1 ≤ G.height u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "u ∈ G.anc j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.height_le_graphDepth",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) (j : Fin m), G.height j ≤ G.graphDepth",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.max_height_eq_max_depth",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m), G.graphDepth = Finset.univ.sup G.depth",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.mem_ch_iff",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) (u v : Fin m), v ∈ G.ch u ↔ u ∈ G.pa v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.pa_subset_anc",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m) (j : Fin m), G.pa j ⊆ G.anc j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a ∈ G.pa j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.tableSize_mono_le",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m), ∑ j, (G.height j + 1) ≤ m * (G.graphDepth + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.tableSize_signed_le",
+       "statement": "∀ {m : ℕ} (G : SolveAll.GraphStructuredMultipleRiskControl.DAG m),\n  ∑ j, (2 * G.height j + 1) ≤ m * (2 * G.graphDepth + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.DAG.topo",
+       "statement": "∀ {m : ℕ} (self : SolveAll.GraphStructuredMultipleRiskControl.DAG m) (j u : Fin m), u ∈ self.pa j → u < j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "u ∈ self.pa j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable.add",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {f g : Ω → ℝ},\n  SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f →\n    SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable g →\n      SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable fun ω => f ω + g ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable.const",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (c : ℝ),\n  SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable fun x => c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable.expReal_comp",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {f : Ω → ℝ},\n  SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f →\n    SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable fun ω =>\n      SolveAll.GraphStructuredMultipleRiskControl.expReal (f ω)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable.finset_prod",
+       "statement": "∀ {Ω : Type u_1} {ι : Type u_2} [inst : MeasurableSpace Ω] (s : Finset ι) {f : ι → Ω → ℝ},\n  (∀ i ∈ s, SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable (f i)) →\n    SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable fun ω => ∏ i ∈ s, f i ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "∀ i ∈ s, SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable (f i)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable.finset_sum",
+       "statement": "∀ {Ω : Type u_1} {ι : Type u_2} [inst : MeasurableSpace Ω] (s : Finset ι) {f : ι → Ω → ℝ},\n  (∀ i ∈ s, SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable (f i)) →\n    SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable fun ω => ∑ i ∈ s, f i ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "∀ i ∈ s, SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable (f i)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable.indSet",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {A : Set Ω},\n  MeasurableSet A →\n    SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable\n      (SolveAll.GraphStructuredMultipleRiskControl.indSet A)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "MeasurableSet A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable.indicator",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {A : Set Ω} [inst_1 : DecidablePred fun x => x ∈ A],\n  MeasurableSet A → SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable fun ω => if ω ∈ A then 1 else 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "MeasurableSet A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable.ite",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : Ω → Prop} [inst_1 : DecidablePred P] {f g : Ω → ℝ},\n  MeasurableSet {ω | P ω} →\n    SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f →\n      SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable g →\n        SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable fun ω => if P ω then f ω else g ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hP",
+         "type": "MeasurableSet {ω | P ω}",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable.mul",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {f g : Ω → ℝ},\n  SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f →\n    SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable g →\n      SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable fun ω => f ω * g ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable.neg",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {f : Ω → ℝ},\n  SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f →\n    SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable fun ω => -f ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable.smul",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (c : ℝ) {f : Ω → ℝ},\n  SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f →\n    SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable fun ω => c * f ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable.sub",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {f g : Ω → ℝ},\n  SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f →\n    SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable g →\n      SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable fun ω => f ω - g ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsIID.marginal",
+       "statement": "∀ {Ω : Type u_1} {α : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace α]\n  {P : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace Ω}\n  {P₀ : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace α} {n : ℕ} {Z : Ω → Fin n → α},\n  SolveAll.GraphStructuredMultipleRiskControl.IsIID P P₀ Z →\n    ∀ (r : Fin n) (g : α → ℝ),\n      SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable g → (P.E fun ω => g (Z ω r)) = P₀.E g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsIID P P₀ Z",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsIID.meas",
+       "statement": "∀ {Ω : Type u_1} {α : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace α]\n  {P : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace Ω}\n  {P₀ : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace α} {n : ℕ} {Z : Ω → Fin n → α},\n  SolveAll.GraphStructuredMultipleRiskControl.IsIID P P₀ Z → ∀ (r : Fin n), Measurable fun ω => Z ω r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsIID P P₀ Z",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasurableSet t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.IsIID.prod_indep",
+       "statement": "∀ {Ω : Type u_1} {α : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace α]\n  {P : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace Ω}\n  {P₀ : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace α} {n : ℕ} {Z : Ω → Fin n → α},\n  SolveAll.GraphStructuredMultipleRiskControl.IsIID P P₀ Z →\n    ∀ (g : Fin n → α → ℝ),\n      (∀ (r : Fin n), SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable (g r)) →\n        (P.E fun ω => ∏ r, g r (Z ω r)) = ∏ r, P₀.E (g r)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsIID P P₀ Z",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (r : Fin n), SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable (g r)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.MonotoneActivation.local_anc",
+       "statement": "∀ {m : ℕ} {G : SolveAll.GraphStructuredMultipleRiskControl.DAG m} {ι : Type u_1}\n  (self : SolveAll.GraphStructuredMultipleRiskControl.MonotoneActivation G ι) (j : Fin m) (i : ι)\n  (lam₁ lam₂ : Fin m → ℝ), (∀ u ∈ G.anc j, lam₁ u = lam₂ u) → (self.act j i lam₁ ↔ self.act j i lam₂)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ u ∈ G.anc j, lam₁ u = lam₂ u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.MonotoneActivation.mono",
+       "statement": "∀ {m : ℕ} {G : SolveAll.GraphStructuredMultipleRiskControl.DAG m} {ι : Type u_1}\n  (self : SolveAll.GraphStructuredMultipleRiskControl.MonotoneActivation G ι) (j : Fin m) (i : ι)\n  (lam₁ lam₂ : Fin m → ℝ), (∀ u ∈ G.anc j, lam₁ u ≤ lam₂ u) → self.act j i lam₁ → self.act j i lam₂",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ u ∈ G.anc j, lam₁ u ≤ lam₂ u",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "self.act j i lam₁",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.ProbSpace.E_add",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (self : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace Ω)\n  {f g : Ω → ℝ},\n  SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f →\n    SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable g →\n      (self.E fun ω => f ω + g ω) = self.E f + self.E g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.ProbSpace.E_anti_converge",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (P : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace Ω)\n  {f : ℕ → Ω → ℝ} {g : Ω → ℝ} {B : ℝ},\n  (∀ (k : ℕ), Measurable (f k)) →\n    Measurable g →\n      (∀ (k : ℕ) (ω : Ω), |f k ω| ≤ B) →\n        (∀ (k : ℕ) (ω : Ω), f (k + 1) ω ≤ f k ω) →\n          (∀ (ω : Ω), Filter.Tendsto (fun k => f k ω) Filter.atTop (nhds (g ω))) →\n            Filter.Tendsto (fun k => P.E (f k)) Filter.atTop (nhds (P.E g))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "∀ (k : ℕ), Measurable (f k)",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "Measurable g",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "∀ (k : ℕ) (ω : Ω), |f k ω| ≤ B",
+         "type_truncated": false
+        },
+        {
+         "name": "hanti",
+         "type": "∀ (k : ℕ) (ω : Ω), f (k + 1) ω ≤ f k ω",
+         "type_truncated": false
+        },
+        {
+         "name": "hlim",
+         "type": "∀ (ω : Ω), Filter.Tendsto (fun k => f k ω) Filter.atTop (nhds (g ω))",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (P.E g)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.ProbSpace.E_const",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (self : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace Ω) (c : ℝ),\n  (self.E fun x => c) = c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.ProbSpace.E_eq_zero_of_prob_ne_zero",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (P : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace Ω) {f : Ω → ℝ}\n  {B : ℝ},\n  SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f →\n    (∀ (ω : Ω), 0 ≤ f ω) → (∀ (ω : Ω), f ω ≤ B) → P.prob {ω | f ω ≠ 0} = 0 → P.E f = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable f",
+         "type_truncated": false
+        },
+        {
+         "name": "hf0",
+         "type": "∀ (ω : Ω), 0 ≤ f ω",
+         "type_truncated": false
+        },
+        {
+         "name": "hfB",
+         "type": "∀ (ω : Ω), f ω ≤ B",
+         "type_truncated": false
+        },
+        {
+         "name": "hprob",
+         "type": "P.prob {ω | f ω ≠ 0} = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SolveAll.GraphStructuredMultipleRiskControl.ProbSpace.E_finset_sum",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (P : SolveAll.GraphStructuredMultipleRiskControl.ProbSpace Ω) {ι : Type u_2}\n  (s : Finset ι) {f : ι → Ω → ℝ},\n  (∀ i ∈ s, SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable (f i)) →\n    (P.E fun ω => ∑ i ∈ s, f i ω) = ∑ i ∈ s, P.E (f i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "∀ i ∈ s, SolveAll.GraphStructuredMultipleRiskControl.IsBoundedMeasurable (f i)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 2,
+    "lean_lines": 9680,
+    "build_seconds": 48,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T21:24:23Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52173039286"
+   }
+  }
+ ],
  "SamPetkov/quantum-game-68": [
   {
    "checked_at": "2026-12-27T20:55:39Z",
