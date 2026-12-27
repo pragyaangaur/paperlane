@@ -850,16 +850,28 @@ def canonicalize(days, results):
     """Use the same repository spelling in both namespaces and in existing reports."""
     canonical = {repo.lower(): repo for repo in results}
     excluded = {}
+    explicit = {}
     for day in days:
         for p in day["papers"]:
-            ident = (p.get("source", day.get("source", "arxiv")), p["id"], p.get("version", 1))
+            ident = (p.get("source", "hexagon" if day.get("source") == "hexagon" else "arxiv"), p["id"], p.get("version", 1))
             excluded.setdefault(ident, set()).update((p.get("signals") or {}).get("excluded_github", []))
+            for link in (p.get("signals") or {}).get("github", []):
+                sha = link.get("linked_revision")
+                if link.get("lean") and sha and COMMIT_RE.fullmatch(sha):
+                    key = (ident, link["repo"].lower())
+                    explicit.setdefault(key, {})[sha, linked_project(link)] = link
     for day in days:
         for p in day["papers"]:
-            ident = (p.get("source", day.get("source", "arxiv")), p["id"], p.get("version", 1))
+            ident = (p.get("source", "hexagon" if day.get("source") == "hexagon" else "arxiv"), p["id"], p.get("version", 1))
             sig = p.get("signals") or {}
             checks = {}
             for g in sig.get("github", []):
+                # A raw announcement and a later discovery can describe the
+                # same paper version. Prefer a unique resolved pin to a bare URL.
+                pins = explicit.get((ident, g["repo"].lower()), {})
+                if (len(pins) == 1 and not any(g.get(k) for k in ("linked_revision", "project_hint", "revision_unresolved"))
+                        and not signals.github_link_details(g.get("discovery_url") or "").get("project_hint")):
+                    g = next(iter(pins.values()))
                 if signals.unrelated(p, g["repo"], "hexagon" if ident[0] == "hexagon" else "arxiv"):
                     continue
                 if g["repo"].lower() in excluded.get(ident, set()) and g.get("discovery") == "paper source or PDF":

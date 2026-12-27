@@ -157,3 +157,14 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(leancheck.clean(result)["status"], "error")
         result["custom_build"]["verified_modules"] = recipe["modules"]
         self.assertEqual(leancheck.clean(result)["status"], "builds")
+
+    def test_resolved_pin_wins_over_same_revision_bare_link(self):
+        def paper(version, **details):
+            return dict(id="2612.00001", version=version,
+                        signals={"github":[dict(repo="a/b", lean=True, **details)]})
+        sha = "d"*40
+        papers = [paper(2), paper(2, linked_revision=sha, lean_paths=["sub/lean-toolchain"]), paper(1)]
+        days = [{"source":"rss","papers":papers[:1]}, {"source":"arxiv","papers":papers[1:]}]
+        leancheck.canonicalize(days, {})
+        self.assertEqual(leancheck.plan(days, {}), [dict(repo="a/b", path="sub", revision=sha)])
+        self.assertNotIn("linked_revision", papers[2]["signals"]["github"][0])
