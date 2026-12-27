@@ -302,15 +302,15 @@ REASONS = {
     "lean": "Lean reported errors in the project's own files",
     "other": "lake build failed for another reason",
 }
-LEAN_ERROR_RE = re.compile(r"\.lean:\d+:\d+: error")
+LEAN_ERROR_RE = re.compile(r"(?m)(?:^error: [^\n]+?\.lean:\d+:\d+:|\.lean:\d+:\d+: error\b)")
 
 
 def failure_reason(text):
     """(reason, number of Lean errors) for a failed lake build, from its output."""
     errors = len(LEAN_ERROR_RE.findall(text))
-    if re.search(r"(?i)no configuration file|lakefile\.(lean|toml).{0,40}(not found|does not exist)|could not find .{0,20}lakefile|no such file or directory[^\n]*\n\s*file: [^\n]+\.lean", text):
+    if re.search(r"(?i)no configuration file|lakefile\.(lean|toml).{0,40}(not found|does not exist)|could not find .{0,20}lakefile|no such file or directory[^\n]*(?:\n\s*| )file: [^\n]+\.lean", text):
         return "setup", errors
-    if re.search(r"(?i)error:.{0,200}(failed to clone|failed to fetch|could not resolve|git exited|cloning|unknown package|manifest|dependency|revision)", text):
+    if re.search(r"(?i)error:.{0,200}(failed to clone|failed to fetch|could not resolve|git exited|cloning|unknown package|package directory not found|manifest|dependency|revision)", text):
         return "dependencies", errors
     if errors:
         return "lean", errors

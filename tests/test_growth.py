@@ -178,3 +178,8 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(stats(files), dict(listed=1,checked=0,clean=0))
         paper["signals"]["github"] = [dict(repo="x/y", lean=True)]
         self.assertEqual(stats(files), dict(listed=1,checked=1,clean=1))
+
+    def test_lake_error_prefix_and_dependency_diagnostics(self):
+        self.assertEqual(leancheck.failure_reason("error: Solution.lean:1:0: cannot import module"), ("lean", 1))
+        self.assertEqual(leancheck.failure_reason("error: mathlib: package directory not found: xyz"), ("dependencies", 0))
+        self.assertEqual(leancheck.failure_reason("error: no such file or directory (error code: 2) file: A.lean"), ("setup", 0))

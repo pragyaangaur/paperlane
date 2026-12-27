@@ -35,9 +35,10 @@ def stats(files):
     days = [files[k] for k in sorted(files, reverse=True) if k.startswith("days/")]
     if files.get("registered.json", {}).get("papers"):
         days.append(files["registered.json"])
+    extra = discovery.days(files.get("discovery.json", {})) + paper_requests.days(files.get("paper-requests.json", {}))
+    days += [day for day in extra if day["source"] == "arxiv"]
     days += hexagon.days(files.get("hexagon.json", {}))
-    days += discovery.days(files.get("discovery.json", {}))
-    days += paper_requests.days(files.get("paper-requests.json", {}))
+    days += [day for day in extra if day["source"] == "hexagon"]
     leancheck.canonicalize(days, results)
     counts = Counter()
     for p, _ in render.catalogue_papers(days):

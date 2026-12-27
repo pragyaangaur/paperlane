@@ -441,6 +441,11 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None):
         requirement = r["custom_build_requirement"]
         reference = f'https://github.com/{repo}/blob/{r["commit"]}/{urllib.parse.quote(requirement["reference"], safe="/#-")}'
         custom_note = f'<p><a href="{esc(reference)}">Author’s rebuild instructions ↗</a></p>'
+    elif r["status"] in ("error", "fails"):
+        hint = leancheck.documented_project(repo, r.get("commit")).get("build_note")
+        if hint and hint["path"] == r.get("path"):
+            reference = f'https://github.com/{repo}/blob/{r["commit"]}/README.md'
+            custom_note = f'<p>{esc(hint["description"])} <a href="{esc(reference)}">Project instructions ↗</a></p>'
     if r.get("build_targets"):
         rows.append(("build command", f'<code>{esc(shlex.join(["lake", "build", *r["build_targets"]]))}</code>'))
     if r.get("reviewed_at"):
