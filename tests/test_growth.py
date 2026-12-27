@@ -188,6 +188,10 @@ class EvidenceTests(unittest.TestCase):
         paths = [f"{name}/{file}" for name in ("foo", "bar") for file in ("lean-toolchain", "lakefile.toml")]
         link = dict(repo="a/b", lean=True, lean_paths=paths)
         self.assertIsNone(leancheck.linked_project(link))
+        results = {"a/b": dict(status="builds", path="bar", commit="c"*40)}
+        self.assertIsNone(leancheck.linked_result(link, results))
+        self.assertIsNone(leancheck.linked_result(dict(link, project_hint="foo"), results))
+        self.assertEqual(leancheck.linked_result(dict(link, project_hint="bar"), results), results["a/b"])
         self.assertEqual(leancheck.linked_project(dict(link, project_hint="bar")), "bar")
         self.assertEqual(leancheck.linked_project(dict(link, lean_paths=paths+["lean-toolchain","lakefile.toml"])), "")
         link["discovery_url"] = "https://github.com/a/b/tree/" + "c"*40 + "/bar"

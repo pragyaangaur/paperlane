@@ -853,10 +853,11 @@ def linked_result(check, results):
         return None
     if revision and result.get("commit") != revision and not (result["status"] == "error" and result.get("requested_commit") == revision):
         return None
-    if detail.get("project_hint"):
-        path = project_dir(detail.get("lean_paths") or [], detail["project_hint"])
-        if path is None or path != (result.get("path") or ""):
-            return None
+    # Apply the planner's ambiguity rule to historical observations too.
+    # A successful sibling build cannot establish which paper it checked.
+    path = linked_project(detail)
+    if path is None or (detail.get("project_hint") and path != (result.get("path") or "")):
+        return None
     return result
 
 
