@@ -574624,6 +574624,1055 @@
   "checked_at": "2026-12-11T10:44:45Z",
   "run": "https://github.com/pragyaangaur/Paperlane/actions/runs/48739368262"
  },
+ "shiwei-math/total-boolean-uniform-direct-sum-disproof": {
+  "repo": "shiwei-math/total-boolean-uniform-direct-sum-disproof",
+  "path": "lean",
+  "commit": "52fb007e9ce9b620f0c2ca123ea2d7cab210dda5",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 111,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 146,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 70,
+   "definitions": 36,
+   "types": 2,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 70,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "TotalBooleanDirectSum.Grid.positive",
+     "statement": "\u2200 {Z : Type u_1} [inst : Fintype Z] {m : \u2115} (self : TotalBooleanDirectSum.Grid Z m), 0 < m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.Grid.total",
+     "statement": "\u2200 {Z : Type u_1} [inst : Fintype Z] {m : \u2115} (self : TotalBooleanDirectSum.Grid Z m), Finset.univ.sum self.ticks = m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.Law.nonneg",
+     "statement": "\u2200 {W : Type u_1} [inst : Fintype W] (self : TotalBooleanDirectSum.Law W) (w : W), 0 \u2264 self.mass w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.Law.total",
+     "statement": "\u2200 {W : Type u_1} [inst : Fintype W] (self : TotalBooleanDirectSum.Law W), Finset.univ.sum self.mass = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.accepting_rectangle",
+     "statement": "\u2200 {X : Type u_6} {Y : Type u_7} {V : Type u_8} [inst : AddCommGroup V] [_root_.Module (ZMod 2) V] (w : X \u2192 Y \u2192 V),\n  TotalBooleanDirectSum.fourSeparated w \u2192\n    \u2200 (u : X \u2192 V) (v : Y \u2192 V) (A : Finset X) (B : Finset Y),\n      (\u2200 x \u2208 A, \u2200 y \u2208 B, u x + v y = w x y) \u2192 A.card \u2264 1 \u2228 B.card \u2264 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "TotalBooleanDirectSum.fourSeparated w",
+       "type_truncated": false
+      },
+      {
+       "name": "accepts",
+       "type": "\u2200 x \u2208 A, \u2200 y \u2208 B, u x + v y = w x y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.adapted_conservation",
+     "statement": "\u2200 {W : Type u_1} {T : Type u_2} {H : Type u_3} [inst : Fintype W] [inst_1 : Fintype T] (P : TotalBooleanDirectSum.Law W)\n  (history : T \u2192 W \u2192 H) (request : T \u2192 H \u2192 Prop) (C : T \u2192 W \u2192 Prop) (p : \u211d),\n  (\u2200 (t : T), TotalBooleanDirectSum.prob P (C t) = p) \u2192\n    (\u2200 (t : T) (E : H \u2192 Prop), TotalBooleanDirectSum.independentEvents P (fun w => E (history t w)) (C t)) \u2192\n      have D := fun t w => request t (history t w);\n      p * TotalBooleanDirectSum.mean P (TotalBooleanDirectSum.visits D) =\n          TotalBooleanDirectSum.mean P (TotalBooleanDirectSum.audited D C) \u2227\n        p * TotalBooleanDirectSum.mean P (TotalBooleanDirectSum.unaudited D C) =\n          (1 - p) * TotalBooleanDirectSum.mean P (TotalBooleanDirectSum.audited D C)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "coin",
+       "type": "\u2200 (t : T), TotalBooleanDirectSum.prob P (C t) = p",
+       "type_truncated": false
+      },
+      {
+       "name": "fresh",
+       "type": "\u2200 (t : T) (E : H \u2192 Prop), TotalBooleanDirectSum.independentEvents P (fun w => E (history t w)) (C t)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.audit_conservation",
+     "statement": "\u2200 {W : Type u_1} {T : Type u_2} [inst : Fintype W] [inst_1 : Fintype T] (P : TotalBooleanDirectSum.Law W)\n  (D C : T \u2192 W \u2192 Prop) (p : \u211d),\n  (\u2200 (t : T), TotalBooleanDirectSum.prob P (C t) = p) \u2192\n    (\u2200 (t : T), TotalBooleanDirectSum.independentEvents P (D t) (C t)) \u2192\n      p * TotalBooleanDirectSum.mean P (TotalBooleanDirectSum.visits D) =\n        TotalBooleanDirectSum.mean P (TotalBooleanDirectSum.audited D C)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "coin",
+       "type": "\u2200 (t : T), TotalBooleanDirectSum.prob P (C t) = p",
+       "type_truncated": false
+      },
+      {
+       "name": "fresh",
+       "type": "\u2200 (t : T), TotalBooleanDirectSum.independentEvents P (D t) (C t)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.bilinear_complete",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J], TotalBooleanDirectSum.detectionCount 0 = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.bilinear_expansion",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] (M : I \u2192 TotalBooleanDirectSum.Mask J)\n  (r : TotalBooleanDirectSum.Mask I) (s : TotalBooleanDirectSum.Mask J),\n  TotalBooleanDirectSum.bilinear M r s = \u2211 i, \u2211 j, r i * M i j * s j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.bilinear_pivot",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] (M : I \u2192 TotalBooleanDirectSum.Mask J) (i : I) (j : J),\n  M i j \u2260 0 \u2192\n    Fintype.card (TotalBooleanDirectSum.Mask I) * Fintype.card (TotalBooleanDirectSum.Mask J) \u2264\n      4 * TotalBooleanDirectSum.detectionCount M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hij",
+       "type": "M i j \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.bilinear_sharp",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] (u : TotalBooleanDirectSum.Mask I) (v : TotalBooleanDirectSum.Mask J) (i : I) (j : J),\n  u i = 1 \u2192\n    v j = 1 \u2192\n      (4 * TotalBooleanDirectSum.detectionCount fun a b => u a * v b) =\n        Fintype.card (TotalBooleanDirectSum.Mask I) * Fintype.card (TotalBooleanDirectSum.Mask J)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hi",
+       "type": "u i = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hj",
+       "type": "v j = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.bilinear_sound",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] (M : I \u2192 TotalBooleanDirectSum.Mask J),\n  M \u2260 0 \u2192\n    Fintype.card (TotalBooleanDirectSum.Mask I) * Fintype.card (TotalBooleanDirectSum.Mask J) \u2264\n      4 * TotalBooleanDirectSum.detectionCount M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hne",
+       "type": "M \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.binary_double",
+     "statement": "\u2200 {V : Type u_8} [inst : AddCommGroup V] [_root_.Module (ZMod 2) V] (v : V), v + v = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.bit_complement",
+     "statement": "\u2200 (x : ZMod 2), TotalBooleanDirectSum.bitCount x + TotalBooleanDirectSum.bitCount (x + 1) = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.candidate_count",
+     "statement": "\u2200 {Z : Type u_1} [inst : Fintype Z] {m : \u2115} (Q : TotalBooleanDirectSum.Grid Z m) (a : \u2115),\n  \u2211 x, TotalBooleanDirectSum.flag (TotalBooleanDirectSum.candidate Q a x) \u2264 2 ^ a * \u2191m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.card_positive",
+     "statement": "\u2200 (G : Type u_4) [inst : Fintype G] [AddGroup G], 0 < \u2191(Fintype.card G)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.clip_mass",
+     "statement": "\u2200 {G : Type u_3} [inst : Fintype G] [AddGroup G] (P : TotalBooleanDirectSum.Law G),\n  \u2211 z, min (P.mass z) (1 / \u2191(Fintype.card G)) = 1 - TotalBooleanDirectSum.tvUniform P",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.clip_point",
+     "statement": "\u2200 (x y g : \u211d), 0 \u2264 x \u2192 0 \u2264 y \u2192 0 < g \u2192 min x (1 / g) + min y (1 / g) - 1 / g \u2264 g * (x * y)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "0 \u2264 x",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "0 \u2264 y",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "0 < g",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.detection_sum",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] (M : I \u2192 TotalBooleanDirectSum.Mask J),\n  TotalBooleanDirectSum.detectionCount M =\n    \u2211 s, \u2211 r, TotalBooleanDirectSum.bitCount (TotalBooleanDirectSum.bilinear M r s)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.dot_half",
+     "statement": "\u2200 {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (u : TotalBooleanDirectSum.Mask I) (i : I),\n  u i = 1 \u2192\n    (2 * \u2211 r, if TotalBooleanDirectSum.dotBit r u = 1 then 1 else 0) = Fintype.card (TotalBooleanDirectSum.Mask I)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hi",
+       "type": "u i = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.earlier_equal",
+     "statement": "\u2200 {k n : \u2115} (X Y : TotalBooleanDirectSum.PointerTree k n) (h : (TotalBooleanDirectSum.differingLevels X Y).Nonempty),\n  TotalBooleanDirectSum.prefixEqual X Y \u2191(TotalBooleanDirectSum.firstLevel X Y h)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "(TotalBooleanDirectSum.differingLevels X Y).Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191l < \u2191(TotalBooleanDirectSum.firstLevel X Y h)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.expected_candidates",
+     "statement": "\u2200 {Z : Type u_1} [inst : Fintype Z] {m : \u2115} {W : Type u_2} {I : Type u_3} [inst_1 : Fintype W] [inst_2 : Fintype I]\n  [Nonempty Z] (P : TotalBooleanDirectSum.Law W) (Q : TotalBooleanDirectSum.Grid Z m)\n  (draw : I \u2192 W \u2192 TotalBooleanDirectSum.Ticket Z m) (A a : \u2115),\n  Fintype.card I = A * Fintype.card Z \u2192\n    (\u2200 (i : I), TotalBooleanDirectSum.uniformDraw P (draw i)) \u2192\n      TotalBooleanDirectSum.mean P\n          (TotalBooleanDirectSum.visits fun i w => TotalBooleanDirectSum.candidate Q a (draw i w)) \u2264\n        \u2191A * 2 ^ a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.TotalBooleanDirectSum.SamplerAndBudgets.855622017._hygCtx._hyg.23",
+       "type": "Nonempty Z",
+       "type_truncated": false
+      },
+      {
+       "name": "size",
+       "type": "Fintype.card I = A * Fintype.card Z",
+       "type_truncated": false
+      },
+      {
+       "name": "uniform",
+       "type": "\u2200 (i : I), TotalBooleanDirectSum.uniformDraw P (draw i)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.first_differs",
+     "statement": "\u2200 {k n : \u2115} (X Y : TotalBooleanDirectSum.PointerTree k n) (h : (TotalBooleanDirectSum.differingLevels X Y).Nonempty),\n  TotalBooleanDirectSum.levelDiff X Y (TotalBooleanDirectSum.firstLevel X Y h)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "(TotalBooleanDirectSum.differingLevels X Y).Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.first_factor",
+     "statement": "\u2200 {Z : Type u_1} [inst : Fintype Z] {m : \u2115} (P : TotalBooleanDirectSum.Grid Z m) (n : \u2115) (f : Z \u2192 \u211d),\n  TotalBooleanDirectSum.firstSum P n f =\n    (TotalBooleanDirectSum.firstSum P n fun x => 1) * TotalBooleanDirectSum.mean (TotalBooleanDirectSum.gridLaw P) f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.first_hit_marginal",
+     "statement": "\u2200 {Z : Type u_1} [inst : Fintype Z] {m : \u2115} [Nonempty Z] (P : TotalBooleanDirectSum.Grid Z m) (n : \u2115) (z : Z),\n  (\u2211 t, TotalBooleanDirectSum.flag (TotalBooleanDirectSum.firstHit P (n + 1) t = some z)) /\n      \u2211 t, TotalBooleanDirectSum.flag (TotalBooleanDirectSum.firstHit P (n + 1) t \u2260 none) =\n    (TotalBooleanDirectSum.gridLaw P).mass z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.TotalBooleanDirectSum.SamplerAndBudgets.2803722929._hygCtx._hyg.7",
+       "type": "Nonempty Z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.first_le_of_diff",
+     "statement": "\u2200 {k n : \u2115} (X Y : TotalBooleanDirectSum.PointerTree k n) (h : (TotalBooleanDirectSum.differingLevels X Y).Nonempty)\n  (l : Fin n), TotalBooleanDirectSum.levelDiff X Y l \u2192 TotalBooleanDirectSum.firstLevel X Y h \u2264 l",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "(TotalBooleanDirectSum.differingLevels X Y).Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "TotalBooleanDirectSum.levelDiff X Y l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.first_recurrence",
+     "statement": "\u2200 {Z : Type u_1} [inst : Fintype Z] {m : \u2115} (P : TotalBooleanDirectSum.Grid Z m) (n : \u2115) (f : Z \u2192 \u211d),\n  TotalBooleanDirectSum.firstSum P (n + 1) f =\n    \u2191(Fintype.card (TotalBooleanDirectSum.Tape Z m n)) * \u2211 z, \u2191(P.ticks z) * f z +\n      (\u2191(Fintype.card (TotalBooleanDirectSum.Ticket Z m)) - \u2191m) * TotalBooleanDirectSum.firstSum P n f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.five_k_budget",
+     "statement": "\u2200 (r : \u2115),\n  4 \u2264 r \u2192\n    have t := 2 ^ r;\n    have k := t ^ 4;\n    12 * r * t ^ 2 + 8 + 2 * k + 6 * r + 2 * t + 260 * (r + 2) + 2 \u2264 5 * k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "4 \u2264 r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.flag_and",
+     "statement": "\u2200 (a b : Prop), TotalBooleanDirectSum.flag (a \u2227 b) = TotalBooleanDirectSum.flag a * TotalBooleanDirectSum.flag b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.grid_sum",
+     "statement": "\u2200 {Z : Type u_1} [inst : Fintype Z] (m : \u2115) (b : Z \u2192 \u2115) (f : Z \u2192 \u211d),\n  (\u2211 x, if \u2191x.2 < b x.1 then f x.1 else 0) = \u2211 z, \u2191(min m (b z)) * f z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.grid_weight",
+     "statement": "\u2200 {Z : Type u_1} [inst : Fintype Z] {m : \u2115} (P : TotalBooleanDirectSum.Grid Z m) (f : Z \u2192 \u211d),\n  (\u2211 x, if \u2191x.2 < P.ticks x.1 then f x.1 else 0) = \u2211 z, \u2191(P.ticks z) * f z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.hit_positive",
+     "statement": "\u2200 {Z : Type u_1} [inst : Fintype Z] {m : \u2115} [Nonempty Z] (P : TotalBooleanDirectSum.Grid Z m) (n : \u2115),\n  0 < TotalBooleanDirectSum.firstSum P (n + 1) fun x => 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.TotalBooleanDirectSum.SamplerAndBudgets.3954266588._hygCtx._hyg.7",
+       "type": "Nonempty Z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.interruption_diff",
+     "statement": "\u2200 {k n : \u2115} (X Y : TotalBooleanDirectSum.PointerTree k n) (p : TotalBooleanDirectSum.Vertex k n) (l : Fin n),\n  TotalBooleanDirectSum.interrupted X Y p l \u2192 TotalBooleanDirectSum.levelDiff X Y l",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hi",
+       "type": "TotalBooleanDirectSum.interrupted X Y p l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.interruption_lower",
+     "statement": "\u2200 {k n : \u2115} (X Y : TotalBooleanDirectSum.PointerTree k n) (h : (TotalBooleanDirectSum.differingLevels X Y).Nonempty)\n  (p : TotalBooleanDirectSum.Vertex k n) (l : Fin n),\n  TotalBooleanDirectSum.interrupted X Y p l \u2192 TotalBooleanDirectSum.firstLevel X Y h \u2264 l",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "(TotalBooleanDirectSum.differingLevels X Y).Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "TotalBooleanDirectSum.interrupted X Y p l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.later_wrong_turn",
+     "statement": "\u2200 {k n : \u2115} (X Y : TotalBooleanDirectSum.PointerTree k n) (h : (TotalBooleanDirectSum.differingLevels X Y).Nonempty),\n  TotalBooleanDirectSum.validAt X Y (TotalBooleanDirectSum.firstLevel X Y h) \u2192\n    \u2200 (p : TotalBooleanDirectSum.Vertex k n) (l : Fin n),\n      TotalBooleanDirectSum.interrupted X Y p l \u2192\n        TotalBooleanDirectSum.firstLevel X Y h < l \u2192\n          have j := TotalBooleanDirectSum.firstLevel X Y h;\n          p j \u2260 X j (TotalBooleanDirectSum.cut p \u22ef) + Y j (TotalBooleanDirectSum.cut p \u22ef)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "(TotalBooleanDirectSum.differingLevels X Y).Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "TotalBooleanDirectSum.validAt X Y (TotalBooleanDirectSum.firstLevel X Y h)",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "TotalBooleanDirectSum.interrupted X Y p l",
+       "type_truncated": false
+      },
+      {
+       "name": "lt",
+       "type": "TotalBooleanDirectSum.firstLevel X Y h < l",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "p (TotalBooleanDirectSum.firstLevel X Y h) =\n  X (TotalBooleanDirectSum.firstLevel X Y h) (TotalBooleanDirectSum.cut p \u22ef) +\n    Y (TotalBooleanDirectSum.firstLevel X Y h) (TotalBooleanDirectSum.cut p \u22ef)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.likelihood_half",
+     "statement": "\u2200 {G : Type u_3} [inst : Fintype G] [inst_1 : AddGroup G] (P Q : TotalBooleanDirectSum.Law G) (e : G),\n  max (TotalBooleanDirectSum.tvUniform P) (TotalBooleanDirectSum.tvUniform Q) < 1 / 4 \u2192\n    1 / 2 < min 1 (TotalBooleanDirectSum.likelihood P Q e)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "max (TotalBooleanDirectSum.tvUniform P) (TotalBooleanDirectSum.tvUniform Q) < 1 / 4",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.likelihood_lower",
+     "statement": "\u2200 {G : Type u_3} [inst : Fintype G] [inst_1 : AddGroup G] (P Q : TotalBooleanDirectSum.Law G) (e : G),\n  1 - TotalBooleanDirectSum.tvUniform P - TotalBooleanDirectSum.tvUniform Q \u2264 TotalBooleanDirectSum.likelihood P Q e",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.likelihood_ratio",
+     "statement": "\u2200 {G : Type u_3} [inst : Fintype G] [inst_1 : AddGroup G] (P Q : TotalBooleanDirectSum.Law G) (e : G),\n  (TotalBooleanDirectSum.mean P fun z => TotalBooleanDirectSum.prob Q fun y => y = z + e) / (1 / \u2191(Fintype.card G)) =\n    TotalBooleanDirectSum.likelihood P Q e",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.list_truncation",
+     "statement": "\u2200 {W : Type u_1} [inst : Fintype W] (P : TotalBooleanDirectSum.Law W) (L R : W \u2192 \u2115) (C : \u211d),\n  0 \u2264 C \u2192\n    (TotalBooleanDirectSum.mean P fun w => \u2191(L w) + \u2191(R w)) \u2264 8 * C \u2192\n      (TotalBooleanDirectSum.prob P fun w => 8000 * (C + 1) < \u2191(L w) \u2228 8000 * (C + 1) < \u2191(R w)) < 1 / 1000",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "0 \u2264 C",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "(TotalBooleanDirectSum.mean P fun w => \u2191(L w) + \u2191(R w)) \u2264 8 * C",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.markov_event",
+     "statement": "\u2200 {W : Type u_1} [inst : Fintype W] (P : TotalBooleanDirectSum.Law W) (A : W \u2192 Prop) (f : W \u2192 \u211d) (c : \u211d),\n  0 < c \u2192\n    (\u2200 (w : W), 0 \u2264 f w) \u2192\n      (\u2200 (w : W), A w \u2192 c \u2264 f w) \u2192 TotalBooleanDirectSum.prob P A \u2264 TotalBooleanDirectSum.mean P f / c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "0 < c",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "\u2200 (w : W), 0 \u2264 f w",
+       "type_truncated": false
+      },
+      {
+       "name": "hit",
+       "type": "\u2200 (w : W), A w \u2192 c \u2264 f w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.mean_add",
+     "statement": "\u2200 {W : Type u_1} [inst : Fintype W] (P : TotalBooleanDirectSum.Law W) (f g : W \u2192 \u211d),\n  (TotalBooleanDirectSum.mean P fun w => f w + g w) = TotalBooleanDirectSum.mean P f + TotalBooleanDirectSum.mean P g",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.mean_const",
+     "statement": "\u2200 {W : Type u_1} [inst : Fintype W] (P : TotalBooleanDirectSum.Law W) (b : \u211d),\n  (TotalBooleanDirectSum.mean P fun x => b) = b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.mean_mono",
+     "statement": "\u2200 {W : Type u_1} [inst : Fintype W] (P : TotalBooleanDirectSum.Law W) {f g : W \u2192 \u211d},\n  (\u2200 (w : W), f w \u2264 g w) \u2192 TotalBooleanDirectSum.mean P f \u2264 TotalBooleanDirectSum.mean P g",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (w : W), f w \u2264 g w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.mean_scale",
+     "statement": "\u2200 {W : Type u_1} [inst : Fintype W] (P : TotalBooleanDirectSum.Law W) (a : \u211d) (f : W \u2192 \u211d),\n  (TotalBooleanDirectSum.mean P fun w => a * f w) = a * TotalBooleanDirectSum.mean P f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.mean_sum",
+     "statement": "\u2200 {W : Type u_1} {T : Type u_2} [inst : Fintype W] [inst_1 : Fintype T] (P : TotalBooleanDirectSum.Law W)\n  (f : T \u2192 W \u2192 \u211d), (TotalBooleanDirectSum.mean P fun w => \u2211 t, f t w) = \u2211 t, TotalBooleanDirectSum.mean P (f t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.mem_differing",
+     "statement": "\u2200 {k n : \u2115} (X Y : TotalBooleanDirectSum.PointerTree k n) (l : Fin n),\n  l \u2208 TotalBooleanDirectSum.differingLevels X Y \u2194 TotalBooleanDirectSum.levelDiff X Y l",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.miss_count",
+     "statement": "\u2200 {Z : Type u_1} [inst : Fintype Z] {m : \u2115} (P : TotalBooleanDirectSum.Grid Z m) (n : \u2115),\n  \u2211 t, TotalBooleanDirectSum.flag (TotalBooleanDirectSum.firstHit P n t = none) =\n    (\u2191(Fintype.card (TotalBooleanDirectSum.Ticket Z m)) - \u2191m) ^ n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.no_interruption",
+     "statement": "\u2200 {k n : \u2115} (X Y : TotalBooleanDirectSum.PointerTree k n),\n  \u00ac(TotalBooleanDirectSum.differingLevels X Y).Nonempty \u2192\n    \u2200 (p : TotalBooleanDirectSum.Vertex k n) (l : Fin n), \u00acTotalBooleanDirectSum.interrupted X Y p l",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "he",
+       "type": "\u00ac(TotalBooleanDirectSum.differingLevels X Y).Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "TotalBooleanDirectSum.interrupted X Y p l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.nonzero_bit",
+     "statement": "\u2200 (x : ZMod 2), x \u2260 0 \u2192 x = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TotalBooleanDirectSum.one_stage_bound",
+     "statement": "\u2200 {Z : Type u_1} [inst : Fintype Z] {m : \u2115} {W : Type u_2} {I : Type u_3} {U : Type u_5} [inst_1 : Fintype W]\n  [inst_2 : Fintype I] [inst_3 : Fintype U] [Nonempty Z] (P : TotalBooleanDirectSum.Law W)\n  (R : TotalBooleanDirectSum.Law U) (Q : TotalBooleanDirectSum.Grid Z m)\n  (draw : I \u2192 W \u2192 TotalBooleanDirectSum.Ticket Z m) (chosen : W \u2192 Option I) (A a c : \u2115),\n  Fintype.card I = A * Fintype.card Z \u2192\n    (\u2200 (i : I), TotalBooleanDirectSum.uniformDraw P (draw i)) \u2192\n      \u2200 (tag : I \u2192 U \u2192 Fin (2 ^ (a + c))),\n        (\u2200 (i j : I), i \u2260 j \u2192 TotalBooleanDirectSum.uniformDraw R fun u => (tag i u, tag j u)) \u2192\n          (TotalBooleanDirectSum.mean P fun w =>\n              TotalBooleanDirectSum.prob R (TotalBooleanDirectSum.stageCollision Q a draw chosen tag w)) \u2264\n            \u2191A / 2 ^ c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.TotalBooleanDirectSum.SamplerAndBudgets.894707968._hygCtx._hyg.23",
+       "type": "Nonempty Z",
+       "type_truncated": false
+      },
+      {
+       "name": "size",
+       "type": "Fintype.card I = A * Fintype.card Z",
+       "type_truncated": false
+      },
+      {
+       "name": "uniform",
+       "type": "\u2200 (i : I), TotalBooleanDirectSum.uniformDraw P (draw i)",
+       "type_truncated": false
+      },
+      {
+       "name": "pair",
+       "type": "\u2200 (i j : I), i \u2260 j \u2192 TotalBooleanDirectSum.uniformDraw R fun u => (tag i u, tag j u)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 6,
+  "lean_lines": 1023,
+  "build_seconds": 7,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T04:21:37Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52054674016"
+ },
  "shkoller/NoswirlEulerBlowupLean": {
   "repo": "shkoller/NoswirlEulerBlowupLean",
   "path": "",
