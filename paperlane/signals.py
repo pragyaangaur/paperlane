@@ -170,6 +170,8 @@ def lean_check(repo, cache, token=None, revision=None, hint=None):
             tree = json.load(r)
         paths = [t["path"] for t in tree.get("tree", []) if t.get("type") == "blob"]
         hits = sorted(p for p in paths if p.rsplit("/", 1)[-1] in LEAN_FILES and not any(part in (".lake", "node_modules", "vendor", ".git") for part in p.split("/")[:-1]))
+        if tree.get("truncated") or len(hits) > 200:
+            result["incomplete_tree"] = True
         result["lean_paths"] = hits
         result["lean"] = bool(hits) or (None if tree.get("truncated") else False)
     except urllib.error.HTTPError as e:

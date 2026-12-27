@@ -981,6 +981,37 @@ def heads(repos, token=None):
     return out
 
 
+def refresh_layouts(jobs, results, heads_by_repo, token=None):
+    """Re-resolve moved Lake roots on changed branches and setup retries."""
+    cache = {}
+    for job in jobs:
+        repo = job["repo"]
+        old = results.get(repo, {})
+        if job.get("revision") or (old.get("requested_commit") and repo not in heads_by_repo):
+            continue
+        sha = heads_by_repo.get(repo)
+        missing = old.get("status") == "error" and old.get("detail", "").startswith("no lean-toolchain")
+        if not missing and (not sha or sha == old.get("commit")):
+            continue
+        tree = signals.lean_check(repo, cache, token, sha)
+        if not tree.get("lean") or tree.get("incomplete_tree"):
+            continue
+        paths = tree["lean_paths"]
+        roots = {p.rpartition("/")[0] for p in paths if p.endswith("lean-toolchain")
+                 and any(p.removesuffix("lean-toolchain") + f in paths for f in ("lakefile.toml", "lakefile.lean"))}
+        if job["path"] in roots or len(roots) != 1:
+            continue
+        root = roots.pop()
+        if not PATH_RE.fullmatch(root) or len(root) > 200 or set(root.split("/")) & {".", ".."} or example_directory(root):
+            continue
+        # Avoid jumping between different projects in a multi-paper tree.
+        if root and job["path"] and not (root.endswith("/" + job["path"]) or job["path"].endswith("/" + root)):
+            continue
+        job["path"] = root
+        if sha:
+            job["revision"] = sha
+
+
 def plan_updates(results, head, when=None, skip=(), limit=UPDATES_PER_RUN):
     """Checked projects whose default branch has moved on since their last build, longest unchecked first.
 

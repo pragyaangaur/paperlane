@@ -158,7 +158,10 @@ def cmd_lean_plan(args):
             # Reserve work for updated repositories and both source backlogs.
             jobs = []
             if args.updates:
-                candidates = leancheck.head_candidates(results)
+                # A paper-specific commit must not be replaced by unrelated branch HEAD.
+                pinned = {g["repo"] for day in days + hex_days for p in day["papers"]
+                          for g in (p.get("signals") or {}).get("github", []) if g.get("linked_revision")}
+                candidates = leancheck.head_candidates(results, skip=pinned)
                 head = leancheck.heads(candidates, os.environ.get("GITHUB_TOKEN"))
                 jobs += leancheck.plan_updates(results, head)
                 jobs += leancheck.plan_evidence(results, skip={j["repo"] for j in jobs})
@@ -167,6 +170,8 @@ def cmd_lean_plan(args):
             jobs += leancheck.plan_hexagon(days, results, skip={j["repo"] for j in jobs}, limit=arxiv_limit)
             jobs += leancheck.plan_hexagon(hex_days, results, skip={j["repo"] for j in jobs}, limit=leancheck.MAX_PER_RUN - len(jobs))
             jobs += leancheck.plan_hexagon(days, results, skip={j["repo"] for j in jobs}, limit=leancheck.MAX_PER_RUN - len(jobs))
+            if args.updates:
+                leancheck.refresh_layouts(jobs, results, head, os.environ.get("GITHUB_TOKEN"))
     print(f"{len(jobs)} Lean projects to build: " + ", ".join(j["repo"] for j in jobs))
     set_output("matrix", json.dumps({"include": jobs}))
     set_output("count", len(jobs))
