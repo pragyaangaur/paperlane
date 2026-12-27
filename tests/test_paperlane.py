@@ -36,6 +36,15 @@ class RssTest(unittest.TestCase):
 
 
 class SignalTest(unittest.TestCase):
+    def test_exact_author_link_only_applies_to_the_named_revision(self):
+        paper = {"id": "2612.00001", "version": 2, "source": "hexagon"}
+        url = "https://github.com/a/b/tree/" + "b" * 40 + "/lean"
+        def links(p):
+            return signals.compute(p, {}, check_github=False, extra={"hexagon:2612.00001v2": [url]})["code_links"]
+        self.assertEqual(links(paper), [url])
+        self.assertFalse(links(dict(paper, version=1)))
+        self.assertFalse(links(dict(paper, source="arxiv")))
+
     def test_links_trimmed(self):
         text = "Code at https://github.com/foo/bar). See (github.com/a/b.git), and http://example.org/x."
         self.assertEqual(signals.find_links(text), ["https://github.com/foo/bar", "https://github.com/a/b.git", "https://example.org/x"])

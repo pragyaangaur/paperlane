@@ -554,8 +554,11 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
                                 paper_license=p.get("license"), authorship_mode=p.get("authorship_mode"),
                                 human_understanding=p.get("human_understanding"))
             e = papers.setdefault(p["id"], metadata)
-            e["title"], e["version"] = p["title"], p.get("version")
+            if (p.get("version") or 1) >= (e.get("version") or 1):
+                e.update(metadata, listed=e["listed"], repos=e["repos"], version=p.get("version"))
             for repo in repos:
+                if (e["repos"].get(repo, {}).get("linked_version") or 0) > (p.get("version") or 1):
+                    continue
                 r = results[repo]
                 lic = (licences or {}).get(repo)
                 e["repos"][repo] = {"repo": repo, "url": f"https://github.com/{repo}", "page": f"{base}/lean/{repo}.html",
@@ -994,7 +997,9 @@ def public_check_index(entries, results, requested):
         for g in p["signals"]["github"]:
             repo = g["repo"]
             r = leancheck.linked_result(g, results)
-            projects.append({"name": repo, "status": project_status(repo, r, results), "report": f"lean/{repo}.html" if r else f"https://github.com/{repo}", "badge": f"lean/{repo}.svg" if r else None,
+            mappings = leancheck.paper_mapping(r, p["source"], p["id"], p.get("version")) if r else []
+            scope = next((m["scope"] for m in mappings if m["current_version"] and m.get("scope")), None)
+            projects.append({"name": repo, "status": project_status(repo, r, results), "scope": scope, "report": f"lean/{repo}.html" if r else f"https://github.com/{repo}", "badge": f"lean/{repo}.svg" if r else None,
                              "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None,
                              "custom_build": r.get("custom_build") if r else None, "project_path": r.get("path") if r else None,
                              "build_targets": r.get("build_targets") if r else None, "build_errors": r.get("build_errors") if r else None})

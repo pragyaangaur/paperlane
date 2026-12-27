@@ -202,7 +202,9 @@ def compute(paper, cache, check_github=True, token=None, extra=None):
         if isinstance(f, dict) and isinstance(f.get("url"), str) and f["url"].startswith("https://") and f["url"] not in links:
             links.append(f["url"])
     source_key = paper.get("id", "") if paper.get("source", "arxiv") == "arxiv" else f'hexagon:{paper.get("id", "")}'
-    for u in (extra if extra is not None else author_links()).get(source_key, []):
+    documented = extra if extra is not None else author_links()
+    version_key = f'{source_key}v{paper.get("version", 1)}'
+    for u in [*documented.get(version_key, []), *documented.get(source_key, [])]:
         if u not in links:
             links.append(u)
     code = [u for u in links if host(u) in CODE_HOSTS]

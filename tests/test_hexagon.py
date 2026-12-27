@@ -74,6 +74,16 @@ class HexagonTest(unittest.TestCase):
         self.assertEqual(leancheck.plan_evidence({"x/y": old}), [{"repo": "x/y", "path": "lean"}])
         self.assertEqual(leancheck.plan_evidence({"x/y": dict(old, theorem_report=None, external_inputs=None)}), [])
 
+    def test_hexagon_url_follows_highest_matched_version(self):
+        paper = hexagon.normalise(work(pid="2610.00001"))
+        paper["signals"] = {"github": [{"repo": "x/y", "lean": True}]}
+        revised = dict(paper, version=2, links={"abs": "https://hexagonmath.org/abs/2610.00001v2"})
+        for pair in ([paper, revised], [revised, paper]):
+            days = [{"date": "2026-12-27", "papers": pair}]
+            entry = render.lean_by_source({"x/y": build_result("builds")}, days, "https://example.org", "", source="hexagon")["papers"]["2610.00001"]
+            self.assertEqual(entry["url"], revised["links"]["abs"])
+            self.assertEqual(entry["repos"][0]["linked_version"], 2)
+
     def test_render_source_namespaces_and_shared_repo(self):
         data = hexagon.merge({}, [work(pid="2610.00001")], NOW, check_github=False)
         hp = data["papers"][0]

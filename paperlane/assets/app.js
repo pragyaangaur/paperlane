@@ -490,6 +490,7 @@
         var issue = project.status === "fails" && project.label && project.label.startsWith("does not build: ") ? project.label.slice(16) : project.detail;
         if (project.status === "sorry" && project.label) issue = project.label;
         var detail = issue && project.status !== "builds" ? '<p class="' + (partial ? 'progress-return' : 'result-error') + '">' + esc(issue.charAt(0).toUpperCase() + issue.slice(1)) + '</p>' : "";
+        if (project.scope) detail += '<p class="result-note">' + esc(project.scope) + '</p>';
         if (custom) detail += '<p class="progress-return">' + (custom.verified_modules || []).length + ' of ' + esc(custom.expected_modules) + ' documented modules independently replayed.</p>';
         if (project.build_errors && project.build_errors.length) detail += '<details class="check-errors"><summary>Build error details</summary><ul>' + project.build_errors.map(function(error) { return '<li><code>' + esc(error) + '</code></li>'; }).join("") + '</ul></details>';
         var commit = project.commit ? '<span class="mono faint">Commit ' + esc(project.commit.slice(0,8)) + '</span>' : "";
