@@ -1297,6 +1297,14 @@ def public_overview(out, entries, results, history, archives, base, built):
                  review=counts["review_records"], comparisons=comparisons, current_papers_by_first_check=cumulative, papers=len(entries), checked=counts["checked"], with_gaps=counts["gaps"],
                  unlocated=counts["unlocated"], sources=sources, repositories=len(seen), repository_statuses=statuses,
                  archive_versions=sum(bool(rows) for rows in archives.values()), repository_checks_by_day=trend)
+    past = leancheck.load("data/coverage-history.json")
+    history_rows = {d: past[d] for d in dates[:-1] if d in past}
+    history_rows[dates[-1]] = dict(listed=len(entries), checked=counts["checked"], clean=counts["clean"],
+                                   revision=os.environ.get("PAPERLANE_DATA_REVISION"))
+    stats["coverage_by_day"] = history_rows
+    table = "".join(f'<tr><th scope="row">{day[5:]}{" · now" if day == dates[-1] else ""}</th>'
+                    f'<td>{row["listed"]:,}</td><td>{row["checked"]:,}</td><td>{row["clean"]:,}</td></tr>'
+                    for day, row in reversed(history_rows.items()))
     (dataset / "stats.json").write_text(json.dumps(stats, indent=2) + "\n")
     archive_links = "".join(f'<a download href="lean/v1/snapshots/{esc(f.name)}">{esc(f.stem)} (ZIP)</a>'
                             for f in sorted((dataset / "snapshots").glob("*.zip"), reverse=True))
@@ -1315,7 +1323,8 @@ def public_overview(out, entries, results, history, archives, base, built):
 <div><dt>Link or source needs review</dt><dd>{counts['review_records']:,}</dd></div>
 <div><dt>Code still to locate</dt><dd>{counts['unlocated']:,}</dd></div></dl>
 <h2>Coverage over time</h2>
-<p>Of today’s catalogue, {cumulative[dates[0]]:,} papers have project evidence dated on or before {dates[0]}. By {dates[-1]} that number reached {cumulative[dates[-1]]:,}. This uses the earliest known check for each linked project. A paper may have been linked later.</p>
+<p>Each row counts paper records in that day’s catalogue, using the current matching rules. Earlier rows use the last stored revision of each UTC day. The latest row updates with this site.</p>
+<table class="coverage-history"><thead><tr><th scope="col">UTC</th><th scope="col">Discovered</th><th scope="col">Checked</th><th scope="col">Clean</th></tr></thead><tbody>{table}</tbody></table>
 <h2>Daily repository checks</h2><p class="mono">{dates[0]} to {dates[-1]} · UTC · includes rechecks</p>
 <div class="check-trend mono">{columns}</div>
 <h2>{len(seen):,} linked repositories</h2><dl class="status-counts">{rows}</dl>

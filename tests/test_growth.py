@@ -168,3 +168,13 @@ class EvidenceTests(unittest.TestCase):
         leancheck.canonicalize(days, {})
         self.assertEqual(leancheck.plan(days, {}), [dict(repo="a/b", path="sub", revision=sha)])
         self.assertNotIn("linked_revision", papers[2]["signals"]["github"][0])
+
+    def test_historical_counts_only_use_links_in_the_snapshot(self):
+        from scripts.coverage_history import stats
+        paper = dict(id="2612.00005", version=1, title="Test", authors=[],
+                     signals=dict(mentions_lean=True, github=[]))
+        files = {"days/2026-12-27.json": dict(date="2026-12-27", papers=[paper]),
+                 "lean.json":{"x/y":dict(status="builds", repo="x/y")}}
+        self.assertEqual(stats(files), dict(listed=1,checked=0,clean=0))
+        paper["signals"]["github"] = [dict(repo="x/y", lean=True)]
+        self.assertEqual(stats(files), dict(listed=1,checked=1,clean=1))
