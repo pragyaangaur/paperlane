@@ -198,6 +198,16 @@ class EvidenceTests(unittest.TestCase):
         jobs = leancheck.plan([{"papers":[{"signals":{"github":[link]}}]}], {})
         self.assertEqual(jobs, [dict(repo="a/b", path="bar", revision="c"*40)])
 
+    def test_resolution_reconciles_only_identical_unresolved_release_links(self):
+        url = "https://github.com/a/b/tree/v1/paper"
+        unpinned = dict(repo="a/b", lean=True, discovery_url=url, revision_unresolved=True)
+        pinned = dict(repo="a/b", lean=True, discovery_url=url, linked_revision="f"*40, project_hint="paper")
+        other = dict(unpinned, discovery_url=url.replace("/v1/", "/v2/"))
+        papers = [dict(id="2601.12345", version=1, signals={"github":[g]}) for g in (unpinned, pinned, other)]
+        leancheck.canonicalize([dict(papers=papers)], {})
+        self.assertEqual(papers[0]["signals"]["github"][0], pinned)
+        self.assertEqual(papers[2]["signals"]["github"][0], other)
+
     def test_skip_repeating_empty_build_until_something_changes(self):
         days = [dict(papers=[dict(signals={"github":[dict(repo="x/y", lean=True)]})])]
         results = {"x/y":dict(status="error", commit="a"*40, path="", tries=1,

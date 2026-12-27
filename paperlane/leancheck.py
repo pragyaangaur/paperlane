@@ -884,9 +884,15 @@ def canonicalize(days, results):
                 # A raw announcement and a later discovery can describe the
                 # same paper version. Prefer a unique resolved pin to a bare URL.
                 pins = explicit.get((ident, g["repo"].lower()), {})
-                if (len(pins) == 1 and not any(g.get(k) for k in ("linked_revision", "project_hint", "revision_unresolved"))
-                        and not signals.github_link_details(g.get("discovery_url") or "").get("project_hint")):
-                    g = next(iter(pins.values()))
+                if len(pins) == 1:
+                    resolved = next(iter(pins.values()))
+                    url = g.get("discovery_url") or ""
+                    bare = (not any(g.get(k) for k in ("linked_revision", "project_hint", "revision_unresolved"))
+                            and not signals.github_link_details(url).get("project_hint"))
+                    # Ingestion may predate resolution of this exact release URL.
+                    same_tag = (g.get("revision_unresolved") and url and url == resolved.get("discovery_url"))
+                    if bare or same_tag:
+                        g = resolved
                 if signals.unrelated(p, g["repo"], "hexagon" if ident[0] == "hexagon" else "arxiv"):
                     continue
                 if g["repo"].lower() in excluded.get(ident, set()) and g.get("discovery") == "paper source or PDF":
