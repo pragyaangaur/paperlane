@@ -9,6 +9,7 @@ fi
 kind=$1
 shift
 case "$kind" in
+  scoped) paths=(data/scoped); message='Record a pinned paper project' ;;
   lean) paths=(data/lean.json data/lean-history.json); message='Add Lean build results' ;;
   long) paths=(data/lean.json data/lean-history.json); message='Add long Lean build results' ;;
   source) paths=(data/source-builds.json); message='Add arXiv source build observations' ;;

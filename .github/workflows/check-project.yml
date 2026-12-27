@@ -83,9 +83,16 @@ jobs:
         run: |
           planned=$(jq -cn --argjson project "$PROJECT" '{include:[$project]}')
           kind=lean
-          extra=
-          if [[ "$MINUTES" == 300 ]]; then kind=long; extra=--keep-missing; fi
-          bash scripts/publish-build-data.sh "$kind" python -m paperlane lean-record $extra --folder results --expect "$planned" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          extra=()
+          if [[ "$MINUTES" == 300 ]]; then kind=long; extra=(--keep-missing); fi
+          scope=$(jq -r '.scope // empty' <<< "$PROJECT")
+          if [[ -n "$scope" ]]; then
+            [[ "$scope" =~ ^[a-f0-9]{64}$ ]] || exit 1
+            mkdir -p data/scoped
+            kind=scoped
+            extra=(--lean "data/scoped/$scope.json" --history "data/scoped/$scope-history.json")
+          fi
+          bash scripts/publish-build-data.sh "$kind" python -m paperlane lean-record "${extra[@]}" --folder results --expect "$planned" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
       # The parent workflow still triggers a final deployment as a fallback.
       - name: Refresh Pages without waiting for slower projects
         continue-on-error: true
