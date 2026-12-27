@@ -504937,27 +504937,473 @@
   "path": "threshold/lean",
   "commit": "41cb2492d3efe89b827e530d0b1b00c488a018e9",
   "toolchain": "leanprover/lean4:v4.31.0",
-  "status": "fails",
+  "status": "builds",
+  "depends_on_sorry": false,
   "sorries": 0,
-  "seconds": 1,
-  "detail": "no lakefile in thresholdlean",
+  "seconds": 34,
+  "detail": "",
   "minutes": 90,
   "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
   "reports": [],
-  "reason": "setup",
+  "reason": null,
   "lean_errors": 0,
   "mathlib": null,
-  "source": "default branch",
-  "theorems": null,
-  "axioms": null,
+  "source": "pinned revision",
+  "requested_commit": "41cb2492d3efe89b827e530d0b1b00c488a018e9",
+  "theorems": 102,
+  "axioms": [],
   "axiom_note": "",
-  "declarations": null,
+  "declarations": {
+   "theorems": 19,
+   "definitions": 13,
+   "types": 0,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 19,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "CrapoRotaMoment.cyclic_marked_counts",
+     "statement": "\u2200 {H : Nat} {label : Nat \u2192 Nat},\n  CrapoRotaMoment.RotationLabels H label \u2192\n    \u2200 (classes : List Nat),\n      (\u2200 (i : Nat), i \u2208 List.range H \u2192 List.count (label i) classes = 1) \u2192\n        (\u2200 (c : Nat), c \u2208 classes \u2192 \u2203 j, j < H \u2227 label j = c) \u2192\n          \u2200 (mark : Nat \u2192 Bool),\n            have t := CrapoRotaMoment.fiber (List.range H) label (label 0);\n            H = classes.length * t \u2227\n              (List.filter (fun i => mark (label i)) (List.range H)).length = (List.filter mark classes).length * t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hrot",
+       "type": "CrapoRotaMoment.RotationLabels H label",
+       "type_truncated": false
+      },
+      {
+       "name": "once",
+       "type": "\u2200 (i : Nat), i \u2208 List.range H \u2192 List.count (label i) classes = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "represented",
+       "type": "\u2200 (c : Nat), c \u2208 classes \u2192 \u2203 j, j < H \u2227 label j = c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.diff_lt",
+     "statement": "\u2200 {p x v : Nat}, x < p \u2192 v < p \u2192 CrapoRotaMoment.diff p x v < p",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x < p",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "v < p",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.fixed_output_shift_involution",
+     "statement": "\u2200 {p x v : Nat}, x < p \u2192 v < p \u2192 CrapoRotaMoment.diff p x (CrapoRotaMoment.diff p x v) = v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x < p",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "v < p",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.integrate_last_coordinate",
+     "statement": "\u2200 (p : Nat) (ws : List Nat),\n  (CrapoRotaMoment.sumOver (List.range p) fun v => CrapoRotaMoment.deficit p (CrapoRotaMoment.subsetSum p (v :: ws))) =\n    CrapoRotaMoment.deficit p (CrapoRotaMoment.subsetSum p ws) ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.interchange",
+     "statement": "\u2200 (xs ys : List Nat) (f : Nat \u2192 Nat \u2192 Nat),\n  (CrapoRotaMoment.sumOver xs fun x => CrapoRotaMoment.sumOver ys (f x)) =\n    CrapoRotaMoment.sumOver ys fun y => CrapoRotaMoment.sumOver xs fun x => f x y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.labels_of_cyclic_word",
+     "statement": "\u2200 {H : Nat},\n  0 < H \u2192\n    \u2200 (word label : Nat \u2192 Nat),\n      (\u2200 (i : Nat),\n          i < H \u2192\n            \u2200 (j : Nat),\n              j < H \u2192\n                (label i = label j \u2194\n                  \u2200 (x : Nat), x < H \u2192 word (CrapoRotaMoment.diff H x i) = word (CrapoRotaMoment.diff H x j))) \u2192\n        CrapoRotaMoment.RotationLabels H label",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hH",
+       "type": "0 < H",
+       "type_truncated": false
+      },
+      {
+       "name": "entries",
+       "type": "\u2200 (i : Nat),\n  i < H \u2192\n    \u2200 (j : Nat),\n      j < H \u2192\n        (label i = label j \u2194 \u2200 (x : Nat), x < H \u2192 word (CrapoRotaMoment.diff H x i) = word (CrapoRotaMoment.diff H x j))",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i < H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "j < H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.omitted_after_adjoining",
+     "statement": "\u2200 {p v x : Nat},\n  v < p \u2192\n    \u2200 (ws : List Nat),\n      CrapoRotaMoment.absent (CrapoRotaMoment.subsetSum p (v :: ws)) x =\n        CrapoRotaMoment.absent (CrapoRotaMoment.subsetSum p ws) x *\n          CrapoRotaMoment.absent (CrapoRotaMoment.subsetSum p ws) (CrapoRotaMoment.diff p x v)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "v < p",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.plus_cancel",
+     "statement": "\u2200 {p x y : Nat}, x < p \u2192 y < p \u2192 CrapoRotaMoment.diff p (CrapoRotaMoment.plus p x y) y = x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x < p",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "y < p",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.plus_lt",
+     "statement": "\u2200 {p x y : Nat}, x < p \u2192 y < p \u2192 CrapoRotaMoment.plus p x y < p",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x < p",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "y < p",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.range_spike",
+     "statement": "\u2200 (p y k : Nat), y < p \u2192 (CrapoRotaMoment.sumOver (List.range p) fun x => if x = y then k else 0) = k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hy",
+       "type": "y < p",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.scaled_root_weight",
+     "statement": "\u2200 {H : Nat} {label : Nat \u2192 Nat},\n  CrapoRotaMoment.RotationLabels H label \u2192\n    \u2200 (classes : List Nat),\n      (\u2200 (i : Nat), i \u2208 List.range H \u2192 List.count (label i) classes = 1) \u2192\n        (\u2200 (c : Nat), c \u2208 classes \u2192 \u2203 j, j < H \u2227 label j = c) \u2192\n          \u2200 (mark : Nat \u2192 Bool) (u scale weight : Nat),\n            (List.filter (fun i => mark (label i)) (List.range H)).length * u = scale \u2192\n              (List.filter mark classes).length * (H * u) * weight = classes.length * scale * weight",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hrot",
+       "type": "CrapoRotaMoment.RotationLabels H label",
+       "type_truncated": false
+      },
+      {
+       "name": "once",
+       "type": "\u2200 (i : Nat), i \u2208 List.range H \u2192 List.count (label i) classes = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "represented",
+       "type": "\u2200 (c : Nat), c \u2208 classes \u2192 \u2203 j, j < H \u2227 label j = c",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "(List.filter (fun i => mark (label i)) (List.range H)).length * u = scale",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.stabilizer_counts_every_fiber",
+     "statement": "\u2200 {H : Nat} {label : Nat \u2192 Nat},\n  CrapoRotaMoment.RotationLabels H label \u2192\n    \u2200 {j : Nat},\n      j < H \u2192\n        CrapoRotaMoment.fiber (List.range H) label (label j) = CrapoRotaMoment.fiber (List.range H) label (label 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hrot",
+       "type": "CrapoRotaMoment.RotationLabels H label",
+       "type_truncated": false
+      },
+      {
+       "name": "hj",
+       "type": "j < H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.subset_sum_reflection",
+     "statement": "\u2200 {p : Nat},\n  0 < p \u2192\n    \u2200 (ws : List Nat) {x : Nat},\n      x < p \u2192\n        CrapoRotaMoment.subsetSum p ws (CrapoRotaMoment.diff p (CrapoRotaMoment.total p ws) x) =\n          CrapoRotaMoment.subsetSum p ws x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "0 < p",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x < p",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.sum_congr",
+     "statement": "\u2200 (xs : List Nat) {f g : Nat \u2192 Nat},\n  (\u2200 (x : Nat), x \u2208 xs \u2192 f x = g x) \u2192 CrapoRotaMoment.sumOver xs f = CrapoRotaMoment.sumOver xs g",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (x : Nat), x \u2208 xs \u2192 f x = g x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.sum_over_shifts",
+     "statement": "\u2200 (p x : Nat),\n  x < p \u2192\n    \u2200 (f : Nat \u2192 Nat),\n      (CrapoRotaMoment.sumOver (List.range p) fun v => f (CrapoRotaMoment.diff p x v)) =\n        CrapoRotaMoment.sumOver (List.range p) f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x < p",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.sum_right_mul",
+     "statement": "\u2200 (xs : List Nat) (f : Nat \u2192 Nat) (k : Nat),\n  (CrapoRotaMoment.sumOver xs fun x => f x * k) = CrapoRotaMoment.sumOver xs f * k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "CrapoRotaMoment.total_lt",
+     "statement": "\u2200 {p : Nat}, 0 < p \u2192 \u2200 (ws : List Nat), CrapoRotaMoment.total p ws < p",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "0 < p",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThresholdCheck.chamber_evaluations",
+     "statement": "ThresholdCheck.horner ThresholdInputs.coeff9 (-1) = 144130531453121108 \u2227\n  -ThresholdCheck.horner ThresholdInputs.coeff10 (-1) = 4728660917276019846718 \u2227\n    ThresholdCheck.horner ThresholdInputs.coeff9 1 = 0 \u2227 ThresholdCheck.horner ThresholdInputs.coeff10 1 = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThresholdCheck.seven_field_values",
+     "statement": "ThresholdInputs.observations.length = 7 \u2227\n  (ThresholdInputs.observations.all fun x =>\n      match x with\n      | (p, a, b) =>\n        ThresholdCheck.horner ThresholdInputs.coeff9 p == a && ThresholdCheck.horner ThresholdInputs.coeff10 p == b) =\n    true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": true
+  },
+  "paper_mappings": null,
   "lean_files": 3,
   "lean_lines": 369,
-  "build_seconds": null,
+  "build_seconds": 18,
+  "custom_build": {
+   "scope": "full",
+   "outcome": "passed",
+   "description": "The documented finite-field and shard checks plus replay of all three Lean modules. The eleven-input geometric computation is outside the Lean check.",
+   "reference": "README.md",
+   "commands": [
+    [
+     "python3",
+     "-B",
+     "check.py"
+    ]
+   ],
+   "verified_modules": [
+    "CrapoRotaMoment",
+    "ThresholdInputs",
+    "Check"
+   ],
+   "expected_modules": 3
+  },
   "challenge_sorries": 0,
-  "checked_at": "2026-12-15T12:09:32Z",
-  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/49507409586"
+  "checked_at": "2026-12-27T02:26:21Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52043844828"
  },
  "vexpaer/justsomepaper": {
   "repo": "vexpaer/justsomepaper",
