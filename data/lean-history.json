@@ -6091,6 +6091,364 @@
    }
   }
  ],
+ "Aargau/three-site-tensor-pricing": [
+  {
+   "checked_at": "2026-12-27T04:00:35Z",
+   "commit": "5c4c39ec6ed2c071b4ab2a1008ccb9c2f2ca2362",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 31,
+   "declarations": {
+    "theorems": 9,
+    "definitions": 10,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 4,
+   "lean_files": 5,
+   "lean_lines": 326,
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "Aargau/three-site-tensor-pricing",
+    "path": "",
+    "commit": "5c4c39ec6ed2c071b4ab2a1008ccb9c2f2ca2362",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 80,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 31,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 9,
+     "definitions": 10,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 9,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "Padding.common_value",
+       "statement": "Padding.normSq 26 30 + 1 = 656118227110",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Padding.height_match",
+       "statement": "∀ {m M : ℕ} (q : ℕ),\n  m ≤ M → ∃ a b c d, Padding.normSq q m + 1 + (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) = Padding.normSq q M + 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "m ≤ M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Padding.loss_bound",
+       "statement": "∀ {P : ℝ}, P ≤ 3 / 2 * Real.log (28 + 27 / 256 + 1 / 2 ^ 32) → 4626 / 100000 < 3 / 2 * Real.log 29 - P",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hP",
+         "type": "P ≤ 3 / 2 * Real.log (28 + 27 / 256 + 1 / 2 ^ 32)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Rare.count_of_moment",
+       "statement": "∀ {d τ : ℝ} {g b : ℕ → ℝ},\n  0 < d →\n    1 / d < τ →\n      (∀ᶠ (n : ℕ) in Filter.atTop, g n + b n = d ^ n) →\n        (∀ (s : ℝ),\n            0 < s → ∀ᶠ (n : ℕ) in Filter.atTop, b n ≤ d ^ n * (Real.exp (-(s * τ)) * (1 + (Real.exp s - 1) / d)) ^ n) →\n          ∃ c, 0 < c ∧ Rare.CountBound d c g b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "0 < d",
+         "type_truncated": false
+        },
+        {
+         "name": "hτ",
+         "type": "1 / d < τ",
+         "type_truncated": false
+        },
+        {
+         "name": "hsum",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop, g n + b n = d ^ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hmoment",
+         "type": "∀ (s : ℝ), 0 < s → ∀ᶠ (n : ℕ) in Filter.atTop, b n ≤ d ^ n * (Real.exp (-(s * τ)) * (1 + (Real.exp s - 1) / d)) ^ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Rare.price_lower",
+       "statement": "∀ {d w τ t c P : ℝ} {g b : ℕ → ℝ},\n  0 < d →\n    0 < w →\n      0 < c →\n        3 * (1 + τ) * t < w * c →\n          Rare.CountBound d c g b → Rare.FoldBound w τ t P g b → w * Real.log d - (1 + 3 * τ) * t ≤ P",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "0 < d",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "0 < w",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        },
+        {
+         "name": "hsmall",
+         "type": "3 * (1 + τ) * t < w * c",
+         "type_truncated": false
+        },
+        {
+         "name": "hcount",
+         "type": "Rare.CountBound d c g b",
+         "type_truncated": false
+        },
+        {
+         "name": "hfold",
+         "type": "Rare.FoldBound w τ t P g b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Rare.slope_upper",
+       "statement": "∀ {d w a D : ℝ} {P : ℝ → ℝ},\n  1 < d →\n    0 < w →\n      Filter.Tendsto (fun r => (w * Real.log d - P r) / r) (nhdsWithin 0 (Set.Ioi 0)) (nhds D) →\n        (∀ (τ : ℝ),\n            1 / d < τ →\n              τ < 1 →\n                ∃ c g b,\n                  0 < c ∧\n                    Rare.CountBound d c g b ∧\n                      ∀ᶠ (r : ℝ) in nhdsWithin 0 (Set.Ioi 0), Rare.FoldBound w τ (r * a) (P r) g b) →\n          D ≤ (1 + 3 / d) * a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "1 < d",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "0 < w",
+         "type_truncated": false
+        },
+        {
+         "name": "hslope",
+         "type": "Filter.Tendsto (fun r => (w * Real.log d - P r) / r) (nhdsWithin 0 (Set.Ioi 0)) (nhds D)",
+         "type_truncated": false
+        },
+        {
+         "name": "hfamily",
+         "type": "∀ (τ : ℝ),\n  1 / d < τ →\n    τ < 1 →\n      ∃ c g b,\n        0 < c ∧ Rare.CountBound d c g b ∧ ∀ᶠ (r : ℝ) in nhdsWithin 0 (Set.Ioi 0), Rare.FoldBound w τ (r * a) (P r) g b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Strip.finite_chain",
+       "statement": "∀ {P : Strip.Region → ℝ} {cost : Strip.Point → Strip.Point → ℝ} {u : ℝ},\n  Strip.Joining P cost →\n    (∀ (n : ℕ), cost (n, 0) (n, 1) = u) →\n      (∀ (n : ℕ), P (Strip.tile n) = P (Strip.tile 0)) →\n        ∀ (n : ℕ), P (Strip.strip (n + 1)) + ↑n * u ≤ (↑n + 1) * P (Strip.tile 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "join",
+         "type": "Strip.Joining P cost",
+         "type_truncated": false
+        },
+        {
+         "name": "side",
+         "type": "∀ (n : ℕ), cost (n, 0) (n, 1) = u",
+         "type_truncated": false
+        },
+        {
+         "name": "translate",
+         "type": "∀ (n : ℕ), P (Strip.tile n) = P (Strip.tile 0)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Strip.sharp_triangles",
+       "statement": "∀ {P : Strip.Region → ℝ} {cost : Strip.Point → Strip.Point → ℝ} {u v z : ℝ},\n  Strip.Joining P cost →\n    (∀ (n : ℕ), cost (n, 0) (n, 1) = u) →\n      (∀ (n : ℕ), P (Strip.tile n) = P (Strip.tile 0)) →\n        (∀ (n : ℕ), (↑n + 1) * v ≤ P (Strip.strip (n + 1))) →\n          cost (0, 1) (1, 0) = z →\n            P Strip.lower ≤ (u + v + z) / 2 →\n              P Strip.upper ≤ (u + v + z) / 2 → P Strip.lower = (u + v + z) / 2 ∧ P Strip.upper = (u + v + z) / 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "join",
+         "type": "Strip.Joining P cost",
+         "type_truncated": false
+        },
+        {
+         "name": "side",
+         "type": "∀ (n : ℕ), cost (n, 0) (n, 1) = u",
+         "type_truncated": false
+        },
+        {
+         "name": "translate",
+         "type": "∀ (n : ℕ), P (Strip.tile n) = P (Strip.tile 0)",
+         "type_truncated": false
+        },
+        {
+         "name": "ends",
+         "type": "∀ (n : ℕ), (↑n + 1) * v ≤ P (Strip.strip (n + 1))",
+         "type_truncated": false
+        },
+        {
+         "name": "diagonal",
+         "type": "cost (0, 1) (1, 0) = z",
+         "type_truncated": false
+        },
+        {
+         "name": "h₁",
+         "type": "P Strip.lower ≤ (u + v + z) / 2",
+         "type_truncated": false
+        },
+        {
+         "name": "h₂",
+         "type": "P Strip.upper ≤ (u + v + z) / 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Strip.tile_lower",
+       "statement": "∀ {P : Strip.Region → ℝ} {cost : Strip.Point → Strip.Point → ℝ} {u v : ℝ},\n  Strip.Joining P cost →\n    (∀ (n : ℕ), cost (n, 0) (n, 1) = u) →\n      (∀ (n : ℕ), P (Strip.tile n) = P (Strip.tile 0)) →\n        (∀ (n : ℕ), (↑n + 1) * v ≤ P (Strip.strip (n + 1))) → u + v ≤ P (Strip.tile 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "join",
+         "type": "Strip.Joining P cost",
+         "type_truncated": false
+        },
+        {
+         "name": "side",
+         "type": "∀ (n : ℕ), cost (n, 0) (n, 1) = u",
+         "type_truncated": false
+        },
+        {
+         "name": "translate",
+         "type": "∀ (n : ℕ), P (Strip.tile n) = P (Strip.tile 0)",
+         "type_truncated": false
+        },
+        {
+         "name": "ends",
+         "type": "∀ (n : ℕ), (↑n + 1) * v ≤ P (Strip.strip (n + 1))",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": true
+    },
+    "paper_mappings": null,
+    "lean_files": 5,
+    "lean_lines": 326,
+    "build_seconds": 4,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T04:00:35Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52053603505"
+   }
+  }
+ ],
  "AkramjitS/HN_Filtration_of_Learning_Dynamics": [
   {
    "checked_at": "2026-12-15T12:09:32Z",
