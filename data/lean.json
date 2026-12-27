@@ -195779,13 +195779,1323 @@
   "commit": "f1aef20709e9ed69baf92a1e595b263f032b4886",
   "toolchain": "leanprover/lean4:v4.29.0",
   "status": "builds",
+  "depends_on_sorry": false,
   "sorries": 0,
-  "seconds": 257,
+  "seconds": 381,
   "detail": "",
   "minutes": 90,
   "assumptions": [],
-  "checked_at": "2026-11-17T11:58:57Z",
-  "run": "https://github.com/pragyaangaur/Paperlane/actions/runs/44066953118"
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "formalizations/VERIFICATION.md"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "8a178386ffc0f5fef0b77738bb5449d50efeea95",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 2142,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 1290,
+   "definitions": 331,
+   "types": 17,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 1290,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "ADMM.ADMM_averagedFeasibilityIdentity",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (k : \u2115) (hk : 0 < k),\n  ADMM.residual S \u2191(ADMM.averagePoint S R k hk).x \u2191(ADMM.averagePoint S R k hk).y +\n      (1 / (S.rho * \u2191k)) \u2022 (S.lambda0 - (R.state k).lambda) =\n    0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.ADMM_feasibilityResidualBound",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (k : \u2115) (hk : 0 < k),\n  \u2016ADMM.residual S \u2191(ADMM.averagePoint S R k hk).x \u2191(ADMM.averagePoint S R k hk).y\u2016 \u2264\n    1 / \u2191k * (2 / S.rho * \u2016S.lambda0 - S.lambdaStar\u2016 + \u2016S.B (\u2191S.y0 - \u2191S.yStar)\u2016)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.ADMM_multiplierDisplacementBound",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (k : \u2115),\n  0 < k \u2192 \u2016(R.state k).lambda - S.lambda0\u2016 \u2264 2 * \u2016S.lambda0 - S.lambdaStar\u2016 + S.rho * \u2016S.B (\u2191S.y0 - \u2191S.yStar)\u2016",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.ADMM_objectiveResidualBound",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (k : \u2115) (hk : 0 < k),\n  S.f \u2191(ADMM.averagePoint S R k hk).x + S.g \u2191(ADMM.averagePoint S R k hk).y - S.f \u2191S.xStar - S.g \u2191S.yStar \u2264\n    1 / (2 * \u2191k) * (1 / S.rho * \u2016S.lambda0\u2016 ^ 2 + S.rho * \u2016S.B (\u2191S.y0 - \u2191S.yStar)\u2016 ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.ADMM_oneStepGapBound",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (n : \u2115) (z : ADMM.Point S),\n  ADMM.gap S (R.iterate n).toPoint z \u2264\n    1 / (2 * S.rho) * (\u2016(R.state n).lambda - z.lambda\u2016 ^ 2 - \u2016(R.iterate n).lambda - z.lambda\u2016 ^ 2) +\n      S.rho / 2 *\n        (\u2016ADMM.residual S \u2191z.x \u2191(R.state n).y\u2016 ^ 2 - \u2016ADMM.residual S \u2191z.x \u2191(R.iterate n).y\u2016 ^ 2 -\n          \u2016S.A \u2191(R.iterate n).x + S.B \u2191(R.state n).y - S.b\u2016 ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.ADMM_subproblem_optimality",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (n : \u2115) (x : { x // x \u2208 S.X })\n  (y : { y // y \u2208 S.Y }),\n  S.f \u2191(R.iterate n).x - S.f \u2191x +\n        inner \u211d ((R.state n).lambda + S.rho \u2022 (S.A \u2191(R.iterate n).x + S.B \u2191(R.state n).y - S.b))\n          (S.A (\u2191(R.iterate n).x - \u2191x)) \u2264\n      0 \u2227\n    S.g \u2191(R.iterate n).y - S.g \u2191y +\n        inner \u211d ((R.state n).lambda + S.rho \u2022 ADMM.residual S \u2191(R.iterate n).x \u2191(R.iterate n).y)\n          (S.B (\u2191(R.iterate n).y - \u2191y)) \u2264\n      0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.ADMM_telescopedGapBound",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (k : \u2115),\n  0 < k \u2192\n    \u2200 (z : ADMM.Point S),\n      ADMM.residual S \u2191z.x \u2191z.y = 0 \u2192\n        \u2211 i, ADMM.gap S (R.iterate \u2191i).toPoint z \u2264\n          1 / (2 * S.rho) * (\u2016S.lambda0 - z.lambda\u2016 ^ 2 - \u2016(R.state k).lambda - z.lambda\u2016 ^ 2) +\n            S.rho / 2 * (\u2016S.B (\u2191S.y0 - \u2191z.y)\u2016 ^ 2 - \u2016S.B (\u2191(R.state k).y - \u2191z.y)\u2016 ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      },
+      {
+       "name": "hz_feasible",
+       "type": "ADMM.residual S \u2191z.x \u2191z.y = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.GeneratedSequence.initial_state",
+     "statement": "\u2200 {p q m : \u2115} {S : ADMM.Setup p q m} (self : ADMM.GeneratedSequence S), self.state 0 = ADMM.initialState S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.GeneratedSequence.lambda_update",
+     "statement": "\u2200 {p q m : \u2115} {S : ADMM.Setup p q m} (self : ADMM.GeneratedSequence S) (n : \u2115),\n  (self.iterate n).lambda = ADMM.multiplierUpdate S (self.state n).lambda \u2191(self.iterate n).x \u2191(self.iterate n).y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.GeneratedSequence.state_succ",
+     "statement": "\u2200 {p q m : \u2115} {S : ADMM.Setup p q m} (self : ADMM.GeneratedSequence S) (n : \u2115),\n  self.state (n + 1) = (self.iterate n).toState",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.GeneratedSequence.x_minimizes",
+     "statement": "\u2200 {p q m : \u2115} {S : ADMM.Setup p q m} (self : ADMM.GeneratedSequence S) (n : \u2115),\n  IsMinOn (ADMM.xSubproblemObjective S (\u2191(self.state n).y) (self.state n).lambda) S.X \u2191(self.iterate n).x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a \u2208 S.X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.GeneratedSequence.y_minimizes",
+     "statement": "\u2200 {p q m : \u2115} {S : ADMM.Setup p q m} (self : ADMM.GeneratedSequence S) (n : \u2115),\n  IsMinOn (ADMM.ySubproblemObjective S (\u2191(self.iterate n).x) (self.state n).lambda) S.Y \u2191(self.iterate n).y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a \u2208 S.Y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.Setup.closed_X",
+     "statement": "\u2200 {p q m : \u2115} (self : ADMM.Setup p q m), IsClosed self.X",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.Setup.closed_Y",
+     "statement": "\u2200 {p q m : \u2115} (self : ADMM.Setup p q m), IsClosed self.Y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.Setup.convexOn_f",
+     "statement": "\u2200 {p q m : \u2115} (self : ADMM.Setup p q m), ConvexOn \u211d self.X self.f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.Setup.convexOn_g",
+     "statement": "\u2200 {p q m : \u2115} (self : ADMM.Setup p q m), ConvexOn \u211d self.Y self.g",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.Setup.convex_X",
+     "statement": "\u2200 {p q m : \u2115} (self : ADMM.Setup p q m), Convex \u211d self.X",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 self.X",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "y \u2208 self.X",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 b",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a + b = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.Setup.convex_Y",
+     "statement": "\u2200 {p q m : \u2115} (self : ADMM.Setup p q m), Convex \u211d self.Y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 self.Y",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "y \u2208 self.Y",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 b",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a + b = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.Setup.rho_pos",
+     "statement": "\u2200 {p q m : \u2115} (self : ADMM.Setup p q m), 0 < self.rho",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.Setup.star_feasible",
+     "statement": "\u2200 {p q m : \u2115} (self : ADMM.Setup p q m), self.A \u2191self.xStar + self.B \u2191self.yStar = self.b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.Setup.star_lagrange_multiplier",
+     "statement": "\u2200 {p q m : \u2115} (self : ADMM.Setup p q m),\n  \u2200 x \u2208 self.X,\n    \u2200 y \u2208 self.Y,\n      self.f \u2191self.xStar + self.g \u2191self.yStar +\n          inner \u211d self.lambdaStar (self.A \u2191self.xStar + self.B \u2191self.yStar - self.b) \u2264\n        self.f x + self.g y + inner \u211d self.lambdaStar (self.A x + self.B y - self.b)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 self.X",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "y \u2208 self.Y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.Setup.star_primal_optimal",
+     "statement": "\u2200 {p q m : \u2115} (self : ADMM.Setup p q m),\n  \u2200 x \u2208 self.X,\n    \u2200 y \u2208 self.Y, self.A x + self.B y = self.b \u2192 self.f \u2191self.xStar + self.g \u2191self.yStar \u2264 self.f x + self.g y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 self.X",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "y \u2208 self.Y",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.A x + self.B y = self.b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.averageX_mem",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (k : \u2115), 0 < k \u2192 ADMM.averageX S R k \u2208 S.X",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.averageY_mem",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (k : \u2115), 0 < k \u2192 ADMM.averageY S R k \u2208 S.Y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.generated_initial_state",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S), R.state 0 = ADMM.initialState S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.generated_state_succ",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (n : \u2115), R.state (n + 1) = (R.iterate n).toState",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.iterate_multiplier_update",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (n : \u2115),\n  (R.iterate n).lambda = (R.state n).lambda + S.rho \u2022 ADMM.residual S \u2191(R.iterate n).x \u2191(R.iterate n).y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.iterate_x_update",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (n : \u2115),\n  IsMinOn (ADMM.xSubproblemObjective S (\u2191(R.state n).y) (R.state n).lambda) S.X \u2191(R.iterate n).x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a \u2208 S.X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ADMM.iterate_y_update",
+     "statement": "\u2200 {p q m : \u2115} (S : ADMM.Setup p q m) (R : ADMM.GeneratedSequence S) (n : \u2115),\n  IsMinOn (ADMM.ySubproblemObjective S (\u2191(R.iterate n).x) (R.state n).lambda) S.Y \u2191(R.iterate n).y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a \u2208 S.Y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "AEStronglyMeasurable.of_integrable_sq_of_nonneg",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure \u03a9} {Z : \u03a9 \u2192 \u211d},\n  MeasureTheory.Integrable (fun \u03c9 => Z \u03c9 ^ 2) \u03bc \u2192 (\u2200\u1d50 (\u03c9 : \u03a9) \u2202\u03bc, 0 \u2264 Z \u03c9) \u2192 MeasureTheory.AEStronglyMeasurable Z \u03bc",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hZ2",
+       "type": "MeasureTheory.Integrable (fun \u03c9 => Z \u03c9 ^ 2) \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hZ_nonneg",
+       "type": "\u2200\u1d50 (\u03c9 : \u03a9) \u2202\u03bc, 0 \u2264 Z \u03c9",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "AffineSubspace.vaddConst_contLinear_eq_subtypeL",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {A : AffineSubspace \u211d E} (a : \u21a5A)\n  (L : \u21a5A.direction \u2192\u1d2c[\u211d] E), (\u2200 (du : \u21a5A.direction), L du = \u2191du + \u2191a) \u2192 L.contLinear = A.direction.subtypeL",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL_apply",
+       "type": "\u2200 (du : \u21a5A.direction), L du = \u2191du + \u2191a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Convex.carrier_smooth_quadratic_upper_bound",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (X : Set E) (f : { x // x \u2208 X } \u2192 \u211d)\n  (F : E \u2192 \u211d) (grad : { x // x \u2208 X } \u2192 E) (L : \u211d),\n  Convex \u211d X \u2192\n    (\u2200 (z : E) (hz : z \u2208 X), F z = f \u27e8z, hz\u27e9) \u2192\n      ContDiffOn \u211d 1 F X \u2192\n        (\u2200 (z : { x // x \u2208 X }) (d : E), (fderivWithin \u211d F X \u2191z) d = inner \u211d (grad z) d) \u2192\n          (\u2200 (x y : { x // x \u2208 X }), \u2016grad y - grad x\u2016 \u2264 L * \u2016\u2191y - \u2191x\u2016) \u2192\n            \u2200 (x y : { x // x \u2208 X }), f y \u2264 f x + inner \u211d (grad x) (\u2191y - \u2191x) + L / 2 * \u2016\u2191y - \u2191x\u2016 ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hX",
+       "type": "Convex \u211d X",
+       "type_truncated": false
+      },
+      {
+       "name": "hF_eval",
+       "type": "\u2200 (z : E) (hz : z \u2208 X), F z = f \u27e8z, hz\u27e9",
+       "type_truncated": false
+      },
+      {
+       "name": "hF_contDiff",
+       "type": "ContDiffOn \u211d 1 F X",
+       "type_truncated": false
+      },
+      {
+       "name": "hgrad",
+       "type": "\u2200 (z : { x // x \u2208 X }) (d : E), (fderivWithin \u211d F X \u2191z) d = inner \u211d (grad z) d",
+       "type_truncated": false
+      },
+      {
+       "name": "hgrad_lipschitz",
+       "type": "\u2200 (x y : { x // x \u2208 X }), \u2016grad y - grad x\u2016 \u2264 L * \u2016\u2191y - \u2191x\u2016",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Convex.carrier_smooth_quadratic_upper_bound_of_hasGradientWithinAt_lipschitz",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : CompleteSpace E] {X : Set E}\n  (f : { x // x \u2208 X } \u2192 \u211d) (F : E \u2192 \u211d) (grad : { x // x \u2208 X } \u2192 E) (L : \u211d),\n  Convex \u211d X \u2192\n    (\u2200 (z : E) (hz : z \u2208 X), F z = f \u27e8z, hz\u27e9) \u2192\n      (\u2200 (z : { x // x \u2208 X }), HasGradientWithinAt F (grad z) X \u2191z) \u2192\n        (\u2200 (x y : { x // x \u2208 X }), \u2016grad y - grad x\u2016 \u2264 L * \u2016\u2191y - \u2191x\u2016) \u2192\n          \u2200 (x y : { x // x \u2208 X }), f x - f y - inner \u211d (grad y) (\u2191x - \u2191y) \u2264 L / 2 * \u2016\u2191x - \u2191y\u2016 ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.SOptLib.Glue.Calculus.3233688573._hygCtx._hyg.12",
+       "type": "CompleteSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "hX",
+       "type": "Convex \u211d X",
+       "type_truncated": false
+      },
+      {
+       "name": "hF_eval",
+       "type": "\u2200 (z : E) (hz : z \u2208 X), F z = f \u27e8z, hz\u27e9",
+       "type_truncated": false
+      },
+      {
+       "name": "hgrad",
+       "type": "\u2200 (z : { x // x \u2208 X }), HasGradientWithinAt F (grad z) X \u2191z",
+       "type_truncated": false
+      },
+      {
+       "name": "hgrad_lipschitz",
+       "type": "\u2200 (x y : { x // x \u2208 X }), \u2016grad y - grad x\u2016 \u2264 L * \u2016\u2191y - \u2191x\u2016",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Convex.first_order_condition_of_isMinOn_hasFDerivWithinAt",
+     "statement": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : NormedSpace \u211d H] {T : Set H} {\u03a6 : H \u2192 \u211d} {z y : H}\n  {F' : H \u2192L[\u211d] \u211d}, Convex \u211d T \u2192 z \u2208 T \u2192 y \u2208 T \u2192 (\u2200 u \u2208 T, \u03a6 z \u2264 \u03a6 u) \u2192 HasFDerivWithinAt \u03a6 F' T z \u2192 0 \u2264 F' (y - z)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hTconv",
+       "type": "Convex \u211d T",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "z \u2208 T",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "y \u2208 T",
+       "type_truncated": false
+      },
+      {
+       "name": "hmin",
+       "type": "\u2200 u \u2208 T, \u03a6 z \u2264 \u03a6 u",
+       "type_truncated": false
+      },
+      {
+       "name": "hderiv",
+       "type": "HasFDerivWithinAt \u03a6 F' T z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Convex.first_order_condition_sum_add_of_isMinOn",
+     "statement": "\u2200 {\u03b9 : Type u_1} {E : Type u_2} [inst : Fintype \u03b9] [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace \u211d E]\n  [inst_3 : CompleteSpace E] {X : Set E} {x y : E} {phi : E \u2192 \u211d} {psi : \u03b9 \u2192 E \u2192 \u211d} {gradPhi : E} {gradPsi : \u03b9 \u2192 E},\n  Convex \u211d X \u2192\n    x \u2208 X \u2192\n      y \u2208 X \u2192\n        (\u2200 u \u2208 X, (\u2191(Fintype.card \u03b9))\u207b\u00b9 * \u2211 i, psi i x + phi x \u2264 (\u2191(Fintype.card \u03b9))\u207b\u00b9 * \u2211 i, psi i u + phi u) \u2192\n          HasGradientWithinAt phi gradPhi X x \u2192\n            (\u2200 (i : \u03b9), HasGradientWithinAt (psi i) (gradPsi i) X x) \u2192\n              0 \u2264 inner \u211d gradPhi (y - x) + (\u2191(Fintype.card \u03b9))\u207b\u00b9 * \u2211 i, inner \u211d (gradPsi i) (y - x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.SOptLib.Layer0.ConvexFOC.2864671454._hygCtx._hyg.16",
+       "type": "CompleteSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "hX",
+       "type": "Convex \u211d X",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2208 X",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "y \u2208 X",
+       "type_truncated": false
+      },
+      {
+       "name": "hmin",
+       "type": "\u2200 u \u2208 X, (\u2191(Fintype.card \u03b9))\u207b\u00b9 * \u2211 i, psi i x + phi x \u2264 (\u2191(Fintype.card \u03b9))\u207b\u00b9 * \u2211 i, psi i u + phi u",
+       "type_truncated": false
+      },
+      {
+       "name": "hphi",
+       "type": "HasGradientWithinAt phi gradPhi X x",
+       "type_truncated": false
+      },
+      {
+       "name": "hpsi",
+       "type": "\u2200 (i : \u03b9), HasGradientWithinAt (psi i) (gradPsi i) X x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Convex.normalized_weighted_sum_mem",
+     "statement": "\u2200 {\u03b9 : Type u_1} {E : Type u_2} [inst : AddCommGroup E] [inst_1 : _root_.Module \u211d E] {X : Set E},\n  Convex \u211d X \u2192\n    \u2200 (s : Finset \u03b9) (w : \u03b9 \u2192 \u211d) (x : \u03b9 \u2192 E),\n      0 < s.sum w \u2192 (\u2200 i \u2208 s, 0 \u2264 w i) \u2192 (\u2200 i \u2208 s, x i \u2208 X) \u2192 (s.sum w)\u207b\u00b9 \u2022 \u2211 i \u2208 s, w i \u2022 x i \u2208 X",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hX",
+       "type": "Convex \u211d X",
+       "type_truncated": false
+      },
+      {
+       "name": "hW_pos",
+       "type": "0 < s.sum w",
+       "type_truncated": false
+      },
+      {
+       "name": "hw_nonneg",
+       "type": "\u2200 i \u2208 s, 0 \u2264 w i",
+       "type_truncated": false
+      },
+      {
+       "name": "hx_mem",
+       "type": "\u2200 i \u2208 s, x i \u2208 X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ConvexOn.expectation_inner_sub_le_expectation_sub_of_hasGradientWithinAt",
+     "statement": "\u2200 {\u03a9 : Type u_1} {E : Type u_2} [inst : MeasurableSpace \u03a9] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace \u211d E] [inst_3 : CompleteSpace E] (\u03bc : MeasureTheory.Measure \u03a9)\n  [MeasureTheory.IsProbabilityMeasure \u03bc] {C : Set E} {f : E \u2192 \u211d} {grad x : E} {Y : \u03a9 \u2192 E},\n  ConvexOn \u211d C f \u2192\n    x \u2208 C \u2192\n      (\u2200\u1d50 (\u03c9 : \u03a9) \u2202\u03bc, Y \u03c9 \u2208 C) \u2192\n        HasGradientWithinAt f grad C x \u2192\n          MeasureTheory.Integrable (fun \u03c9 => inner \u211d (Y \u03c9 - x) grad) \u03bc \u2192\n            MeasureTheory.Integrable (fun \u03c9 => f (Y \u03c9)) \u03bc \u2192\n              \u222b (\u03c9 : \u03a9), inner \u211d (Y \u03c9 - x) grad \u2202\u03bc \u2264 \u222b (\u03c9 : \u03a9), f (Y \u03c9) \u2202\u03bc - f x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.SOptLib.Glue.Analysis.2071512204._hygCtx._hyg.16",
+       "type": "CompleteSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.SOptLib.Glue.Analysis.2071512204._hygCtx._hyg.21",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "ConvexOn \u211d C f",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2208 C",
+       "type_truncated": false
+      },
+      {
+       "name": "hY",
+       "type": "\u2200\u1d50 (\u03c9 : \u03a9) \u2202\u03bc, Y \u03c9 \u2208 C",
+       "type_truncated": false
+      },
+      {
+       "name": "hgrad",
+       "type": "HasGradientWithinAt f grad C x",
+       "type_truncated": false
+      },
+      {
+       "name": "hinner_int",
+       "type": "MeasureTheory.Integrable (fun \u03c9 => inner \u211d (Y \u03c9 - x) grad) \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hfY_int",
+       "type": "MeasureTheory.Integrable (fun \u03c9 => f (Y \u03c9)) \u03bc",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ConvexOn.firstOrderLinearModel_le_of_hasGradientWithinAt",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : CompleteSpace E] {X : Set E}\n  {f : E \u2192 \u211d} {g z x : E},\n  Convex \u211d X \u2192 ConvexOn \u211d X f \u2192 z \u2208 X \u2192 x \u2208 X \u2192 HasGradientWithinAt f g X z \u2192 f z + inner \u211d g (x - z) \u2264 f x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.SOptLib.Glue.Calculus.1298551152._hygCtx._hyg.12",
+       "type": "CompleteSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "hX",
+       "type": "Convex \u211d X",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "ConvexOn \u211d X f",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "z \u2208 X",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2208 X",
+       "type_truncated": false
+      },
+      {
+       "name": "hgrad",
+       "type": "HasGradientWithinAt f g X z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ConvexOn.first_order_linear_model_le_of_hasGradientWithinAt",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : CompleteSpace E] {X : Set E}\n  {f : E \u2192 \u211d} {g z x : E}, ConvexOn \u211d X f \u2192 z \u2208 X \u2192 x \u2208 X \u2192 HasGradientWithinAt f g X z \u2192 f z + inner \u211d g (x - z) \u2264 f x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.SOptLib.Glue.Calculus.3228365440._hygCtx._hyg.12",
+       "type": "CompleteSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "ConvexOn \u211d X f",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "z \u2208 X",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2208 X",
+       "type_truncated": false
+      },
+      {
+       "name": "hgrad",
+       "type": "HasGradientWithinAt f g X z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ConvexOn.of_first_order_lower_support",
+     "statement": "\u2200 {E : Type u_1} [inst : AddCommGroup E] [inst_1 : _root_.Module \u211d E] {X : Set E} {phi : E \u2192 \u211d}\n  {support : E \u2192 E \u2192\u2097[\u211d] \u211d},\n  Convex \u211d X \u2192 (\u2200 (x z : E), x \u2208 X \u2192 z \u2208 X \u2192 phi z + (support z) (x - z) \u2264 phi x) \u2192 ConvexOn \u211d X phi",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hX",
+       "type": "Convex \u211d X",
+       "type_truncated": false
+      },
+      {
+       "name": "hsupport",
+       "type": "\u2200 (x z : E), x \u2208 X \u2192 z \u2208 X \u2192 phi z + (support z) (x - z) \u2264 phi x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ConvexOn.sublevel_nullMeasurableSet_volume",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [FiniteDimensional \u211d E]\n  [inst_3 : MeasurableSpace E] [BorelSpace E] {\u03bc : MeasureTheory.Measure E} [\u03bc.IsAddHaarMeasure] {X : Set E}\n  {f : E \u2192 \u211d}, ConvexOn \u211d X f \u2192 \u2200 (r : \u211d), MeasureTheory.NullMeasurableSet {x | x \u2208 X \u2227 f x \u2264 r} \u03bc",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.SOptLib.Glue.Analysis.3002156816._hygCtx._hyg.12",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.SOptLib.Glue.Analysis.3002156816._hygCtx._hyg.21",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.SOptLib.Glue.Analysis.3002156816._hygCtx._hyg.26",
+       "type": "\u03bc.IsAddHaarMeasure",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "ConvexOn \u211d X f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DifferentiableOn.of_contDiffOn_one_intrinsicInterior",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] (X : Set E) (vInt : E \u2192 \u211d),\n  ContDiffOn \u211d 1 vInt (intrinsicInterior \u211d X) \u2192 DifferentiableOn \u211d vInt (intrinsicInterior \u211d X)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hvInt",
+       "type": "ContDiffOn \u211d 1 vInt (intrinsicInterior \u211d X)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 intrinsicInterior \u211d X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Finset.norm_sq_sum_smul_orthonormalBasis",
+     "statement": "\u2200 {\u03b9 : Type u_1} {E : Type u_2} [inst : Fintype \u03b9] [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace \u211d E]\n  (b : OrthonormalBasis \u03b9 \u211d E) (x : \u03b9 \u2192 \u211d), \u2016\u2211 i, x i \u2022 b i\u2016 ^ 2 = \u2211 i, x i ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Finset.sum_div_sum_eq_one",
+     "statement": "\u2200 {\u03b9 : Type u_1} (s : Finset \u03b9) (w : \u03b9 \u2192 \u211d) (W : \u211d), W = \u2211 i \u2208 s, w i \u2192 W \u2260 0 \u2192 \u2211 i \u2208 s, w i / W = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hW",
+       "type": "W = \u2211 i \u2208 s, w i",
+       "type_truncated": false
+      },
+      {
+       "name": "hW_ne",
+       "type": "W \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Finset.sum_pos_of_nonempty",
+     "statement": "\u2200 {\u03b9 : Type u_1} {\u03b1 : Type u_2} [inst : AddCommMonoid \u03b1] [inst_1 : Preorder \u03b1] [IsOrderedCancelAddMonoid \u03b1]\n  [AddLeftStrictMono \u03b1] (s : Finset \u03b9) (w : \u03b9 \u2192 \u03b1), (\u2200 i \u2208 s, 0 < w i) \u2192 s.Nonempty \u2192 0 < \u2211 i \u2208 s, w i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.SOptLib.Glue.Algebra.4161499828._hygCtx._hyg.10",
+       "type": "IsOrderedCancelAddMonoid \u03b1",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.SOptLib.Glue.Algebra.4161499828._hygCtx._hyg.13",
+       "type": "AddLeftStrictMono \u03b1",
+       "type_truncated": false
+      },
+      {
+       "name": "hw_pos",
+       "type": "\u2200 i \u2208 s, 0 < w i",
+       "type_truncated": false
+      },
+      {
+       "name": "hs_nonempty",
+       "type": "s.Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Finset.sum_smul_integral_map_eq_integral_sum_smul_of_ae",
+     "statement": "\u2200 {\u03a9 : Type u_1} {Pref : Type u_2} {\u03b9 : Type u_3} {E : Type u_4} [inst : MeasurableSpace \u03a9]\n  [inst_1 : MeasurableSpace Pref] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace \u211d E]\n  (P : MeasureTheory.Measure \u03a9) (prefixMap : \u03a9 \u2192 Pref) (s : Finset \u03b9) (w : \u03b9 \u2192 \u211d) (Fpref : \u03b9 \u2192 Pref \u2192 E)\n  (Fstream : \u03b9 \u2192 \u03a9 \u2192 E),\n  AEMeasurable prefixMap P \u2192\n    (\u2200 i \u2208 s, MeasureTheory.Integrable (Fpref i) (MeasureTheory.Measure.map prefixMap P)) \u2192\n      (\u2200 i \u2208 s, (fun \u03c9 => Fpref i (prefixMap \u03c9)) =\u1d50[P] Fstream i) \u2192\n        \u2211 i \u2208 s, w i \u2022 \u222b (pref : Pref), Fpref i pref \u2202MeasureTheory.Measure.map prefixMap P =\n          \u222b (\u03c9 : \u03a9), \u2211 i \u2208 s, w i \u2022 Fstream i \u03c9 \u2202P",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hprefix",
+       "type": "AEMeasurable prefixMap P",
+       "type_truncated": false
+      },
+      {
+       "name": "hFpref_int",
+       "type": "\u2200 i \u2208 s, MeasureTheory.Integrable (Fpref i) (MeasureTheory.Measure.map prefixMap P)",
+       "type_truncated": false
+      },
+      {
+       "name": "hcompat",
+       "type": "\u2200 i \u2208 s, (fun \u03c9 => Fpref i (prefixMap \u03c9)) =\u1d50[P] Fstream i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Finset.sum_subset_mul_nonneg_right_le",
+     "statement": "\u2200 {\u03b9 : Type u_1} {R : Type u_2} [inst : CommSemiring R] [inst_1 : PartialOrder R] [IsOrderedRing R]\n  (active full : Finset \u03b9) (a : \u03b9 \u2192 R) (M : R),\n  active \u2286 full \u2192 (\u2200 j \u2208 full, j \u2209 active \u2192 0 \u2264 a j) \u2192 0 \u2264 M \u2192 \u2211 j \u2208 active, a j * M \u2264 (\u2211 j \u2208 full, a j) * M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.SOptLib.Glue.Algebra.2181441432._hygCtx._hyg.10",
+       "type": "IsOrderedRing R",
+       "type_truncated": false
+      },
+      {
+       "name": "hsubset",
+       "type": "active \u2286 full",
+       "type_truncated": false
+      },
+      {
+       "name": "ha_nonneg",
+       "type": "\u2200 j \u2208 full, j \u2209 active \u2192 0 \u2264 a j",
+       "type_truncated": false
+      },
+      {
+       "name": "hM_nonneg",
+       "type": "0 \u2264 M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Finset.sum_sum_add_const",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} {R : Type u_3} [inst : CommSemiring R] (outer : Finset I) (inner : I \u2192 Finset J)\n  (A : I \u2192 J \u2192 R) (c : R),\n  \u2211 i \u2208 outer, \u2211 j \u2208 inner i, (A i j + c) = \u2211 i \u2208 outer, \u2211 j \u2208 inner i, A i j + c * \u2211 i \u2208 outer, \u2191(inner i).card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Finset.weighted_inner_sum_eq_zero_of_weighted_sum_eq_zero",
+     "statement": "\u2200 {\u03b9 : Type u_1} {E : Type u_2} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (s : Finset \u03b9)\n  (q : \u03b9 \u2192 \u211d) (R : \u03b9 \u2192 E) (u : E), \u2211 i \u2208 s, q i \u2022 R i = 0 \u2192 \u2211 i \u2208 s, q i * inner \u211d (R i) u = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hR",
+       "type": "\u2211 i \u2208 s, q i \u2022 R i = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Finset.weighted_variance_le_second_moment",
+     "statement": "\u2200 {\u03b9 : Type u_1} {E : Type u_2} [inst : SeminormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (s : Finset \u03b9)\n  (q : \u03b9 \u2192 \u211d) (a : \u03b9 \u2192 E) (\u03bc : E),\n  s.sum q = 1 \u2192 \u2211 i \u2208 s, q i \u2022 a i = \u03bc \u2192 \u2211 i \u2208 s, q i * \u2016a i - \u03bc\u2016 ^ 2 \u2264 \u2211 i \u2208 s, q i * \u2016a i\u2016 ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hqsum",
+       "type": "s.sum q = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hmean",
+       "type": "\u2211 i \u2208 s, q i \u2022 a i = \u03bc",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 17,
+  "lean_lines": 61766,
+  "build_seconds": 261,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T06:07:58Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52065871601"
  },
  "VC2015/rectangle-clt-singular": {
   "repo": "VC2015/rectangle-clt-singular",
