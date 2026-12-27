@@ -196836,6 +196836,686 @@
   "checked_at": "2026-12-16T08:16:33Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/49736088741"
  },
+ "Volland/lambda-hoare": {
+  "repo": "Volland/lambda-hoare",
+  "path": "",
+  "commit": "454b3d94a0fc6ff3e1ec1ba2f1056bbc7f36ee97",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 115,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [
+   "tests/Axioms.lean",
+   "rust/tests/Axioms.lean"
+  ],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": null,
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 187,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 70,
+   "definitions": 391,
+   "types": 24,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 70,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "LambdaHoare.Conc.reach_of_step",
+     "statement": "\u2200 {F : LHL.ProcTable} {r : LHL.Conc.Rt} {\u03c3 : LHL.State} {res : LHL.Conc.StepRes} {o : Except LHL.Fault LHL.State},\n  LHL.Conc.CStep F r \u03c3 res \u2192 LambdaHoare.Conc.ReachRes F res o \u2192 LHL.Conc.Reach F r \u03c3 o",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "LHL.Conc.CStep F r \u03c3 res",
+       "type_truncated": false
+      },
+      {
+       "name": "rest",
+       "type": "LambdaHoare.Conc.ReachRes F res o",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.and_false_iff",
+     "statement": "\u2200 (c : Prop) [inst : Decidable c] (b : Bool), (if c then b else false) = false \u2194 \u00acc \u2228 b = false",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.and_true_iff",
+     "statement": "\u2200 (c : Prop) [inst : Decidable c] (b : Bool), (if c then b else false) = true \u2194 c \u2227 b = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.aread",
+     "statement": "\u2200 {\u03c3 : LHL.State} {ga : LHL.GAVar} {idx : LHL.Expr},\n  LHL.evalExpr (LHL.Expr.aread ga idx) \u03c3 =\n    (LHL.evalExpr idx \u03c3).bind fun i =>\n      if 0 \u2264 i \u2227 i.toNat < (\u03c3.glob.arrs ga).length then Except.ok ((\u03c3.glob.arrs ga)[i.toNat]?.getD 0)\n      else Except.error LHL.Fault.readOutOfBounds",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.args_cons",
+     "statement": "\u2200 {\u03c3 : LHL.State} {e : LHL.Expr} {es : List LHL.Expr},\n  LHL.evalArgs (e :: es) \u03c3 = (LHL.evalExpr e \u03c3).bind fun v => (LHL.evalArgs es \u03c3).bind fun vs => Except.ok (v :: vs)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.args_nil",
+     "statement": "\u2200 {\u03c3 : LHL.State}, LHL.evalArgs [] \u03c3 = Except.ok []",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.arr_def",
+     "statement": "\u2200 {\u03c3 : LHL.State} (ga : LHL.GAVar), \u03c3.arr ga = \u03c3.glob.arrs ga",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.assignParams_cons",
+     "statement": "\u2200 (x : LHL.Var) (xs : List LHL.Var) (vs : List Int),\n  LHL.assignParams (x :: xs) vs = LHL.upd (LHL.assignParams xs vs.tail) x (vs.headD 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.assignParams_nil",
+     "statement": "\u2200 (vs : List Int), LHL.assignParams [] vs = fun x => 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.band",
+     "statement": "\u2200 {\u03c3 : LHL.State} {b\u2081 b\u2082 : LHL.BExpr},\n  LHL.evalBExpr (b\u2081 &&? b\u2082) \u03c3 =\n    (LHL.evalBExpr b\u2081 \u03c3).bind fun bv => if bv = true then LHL.evalBExpr b\u2082 \u03c3 else Except.ok false",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.bind_error",
+     "statement": "\u2200 {\u03b5 \u03b1 \u03b2 : Type} (k : \u03b5) (f : \u03b1 \u2192 Except \u03b5 \u03b2), (Except.error k).bind f = Except.error k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.bind_ok",
+     "statement": "\u2200 {\u03b5 \u03b1 \u03b2 : Type} (a : \u03b1) (f : \u03b1 \u2192 Except \u03b5 \u03b2), (Except.ok a).bind f = f a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.bnot",
+     "statement": "\u2200 {\u03c3 : LHL.State} {b : LHL.BExpr}, LHL.evalBExpr (!?b) \u03c3 = (LHL.evalBExpr b \u03c3).bind fun bv => Except.ok !bv",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.bor",
+     "statement": "\u2200 {\u03c3 : LHL.State} {b\u2081 b\u2082 : LHL.BExpr},\n  LHL.evalBExpr (b\u2081 ||? b\u2082) \u03c3 =\n    (LHL.evalBExpr b\u2081 \u03c3).bind fun bv => if bv = true then Except.ok true else LHL.evalBExpr b\u2082 \u03c3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.calleeEntry_def",
+     "statement": "\u2200 (\u03b3 : LHL.GlobalState) (proc : LHL.Proc) (vs : List Int),\n  LHL.calleeEntry \u03b3 proc vs = { glob := \u03b3, loc := LHL.assignParams proc.params vs }",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.exists_ite_ok",
+     "statement": "\u2200 {\u03b5 \u03b1 : Type} (c : Prop) [inst : Decidable c] (a : Except \u03b5 \u03b1) (d : \u03b1),\n  (\u2203 v, (if c then a else Except.ok d) = Except.ok v) \u2194 c \u2192 \u2203 v, a = Except.ok v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.ff",
+     "statement": "\u2200 {\u03c3 : LHL.State}, LHL.evalBExpr LHL.BExpr.ff \u03c3 = Except.ok false",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.glob_arr_def",
+     "statement": "\u2200 (\u03b3 : LHL.GlobalState) (ga : LHL.GAVar), \u03b3.arr ga = \u03b3.arrs ga",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.glob_gv_def",
+     "statement": "\u2200 (\u03b3 : LHL.GlobalState) (gx : LHL.GVar), \u03b3.gv gx = \u03b3.vars gx",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.gv_def",
+     "statement": "\u2200 {\u03c3 : LHL.State} (gx : LHL.GVar), \u03c3.gv gx = \u03c3.glob.vars gx",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.gvar",
+     "statement": "\u2200 {\u03c3 : LHL.State} {gx : LHL.GVar}, LHL.evalExpr (LHL.Expr.gvar gx) \u03c3 = Except.ok (\u03c3.glob.vars gx)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.intBinop",
+     "statement": "\u2200 {\u03c3 : LHL.State} {op : LHL.IntBinOp} {e\u2081 e\u2082 : LHL.Expr},\n  LHL.evalExpr (LHL.Expr.intBinop op e\u2081 e\u2082) \u03c3 =\n    (LHL.evalExpr e\u2081 \u03c3).bind fun v\u2081 => (LHL.evalExpr e\u2082 \u03c3).bind fun v\u2082 => op.apply v\u2081 v\u2082",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.intCmp",
+     "statement": "\u2200 {\u03c3 : LHL.State} {op : LHL.IntCmpOp} {e\u2081 e\u2082 : LHL.Expr},\n  LHL.evalBExpr (LHL.BExpr.intCmp op e\u2081 e\u2082) \u03c3 =\n    (LHL.evalExpr e\u2081 \u03c3).bind fun v\u2081 => (LHL.evalExpr e\u2082 \u03c3).bind fun v\u2082 => Except.ok (op.apply v\u2081 v\u2082)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.intUnop",
+     "statement": "\u2200 {\u03c3 : LHL.State} {op : LHL.IntUnOp} {e : LHL.Expr},\n  LHL.evalExpr (LHL.Expr.intUnop op e) \u03c3 = (LHL.evalExpr e \u03c3).bind fun v => Except.ok (op.apply v)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.ite_bind",
+     "statement": "\u2200 {\u03b5 \u03b1 \u03b2 : Type} (c : Prop) [inst : Decidable c] (a b : Except \u03b5 \u03b1) (f : \u03b1 \u2192 Except \u03b5 \u03b2),\n  (if c then a else b).bind f = if c then a.bind f else b.bind f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.ite_error_left_eq_ok",
+     "statement": "\u2200 {\u03b5 \u03b1 : Type} (c : Prop) [inst : Decidable c] (r : Except \u03b5 \u03b1) (k : \u03b5) (v : \u03b1),\n  (if c then Except.error k else r) = Except.ok v \u2194 \u00acc \u2227 r = Except.ok v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.ite_error_right_eq_ok",
+     "statement": "\u2200 {\u03b5 \u03b1 : Type} (c : Prop) [inst : Decidable c] (r : Except \u03b5 \u03b1) (k : \u03b5) (v : \u03b1),\n  (if c then r else Except.error k) = Except.ok v \u2194 c \u2227 r = Except.ok v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.ite_ok",
+     "statement": "\u2200 {\u03b5 \u03b1 : Type} (c : Prop) [inst : Decidable c] (a b : \u03b1),\n  (if c then Except.ok a else Except.ok b) = Except.ok (if c then a else b)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.lit",
+     "statement": "\u2200 {\u03c3 : LHL.State} {n : Int}, LHL.evalExpr (LHL.Expr.lit n) \u03c3 = Except.ok n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.lv_def",
+     "statement": "\u2200 {\u03c3 : LHL.State} (x : LHL.Var), \u03c3.lv x = \u03c3.loc x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.lvar",
+     "statement": "\u2200 {\u03c3 : LHL.State} {x : LHL.Var}, LHL.evalExpr (LHL.Expr.lvar x) \u03c3 = Except.ok (\u03c3.loc x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.onOk_ok",
+     "statement": "\u2200 {M : LHL.Assn} {Q : LHL.Exit \u2192 Prop} {s : LHL.State}, LambdaHoare.Opsem.onOk M Q (LHL.Exit.ok s) = M s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.onOk_ret",
+     "statement": "\u2200 {M : LHL.Assn} {Q : LHL.Exit \u2192 Prop} {mv : Option Int} {s : LHL.State},\n  LambdaHoare.Opsem.onOk M Q (LHL.Exit.ret mv s) = Q (LHL.Exit.ret mv s)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.or_false_iff",
+     "statement": "\u2200 (c : Prop) [inst : Decidable c] (b : Bool), (if c then true else b) = false \u2194 \u00acc \u2227 b = false",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.or_true_iff",
+     "statement": "\u2200 (c : Prop) [inst : Decidable c] (b : Bool), (if c then true else b) = true \u2194 c \u2228 b = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.retVal_ok",
+     "statement": "\u2200 (s : LHL.State), (LHL.Exit.ok s).retVal = none",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.retVal_ret",
+     "statement": "\u2200 (mv : Option Int) (s : LHL.State), (LHL.Exit.ret mv s).retVal = mv",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.returning_none",
+     "statement": "\u2200 {pre : LHL.InitialState \u2192 Prop} {i : LHL.InitialState} {s : LHL.State}\n  {post : LHL.InitialState \u2192 Int \u2192 LHL.GlobalState \u2192 Prop},\n  (LHL.Contract.returning pre post).post i (LHL.Exit.ret none s) = False",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.returning_ok",
+     "statement": "\u2200 {pre : LHL.InitialState \u2192 Prop} {i : LHL.InitialState} {s : LHL.State}\n  {post : LHL.InitialState \u2192 Int \u2192 LHL.GlobalState \u2192 Prop},\n  (LHL.Contract.returning pre post).post i (LHL.Exit.ok s) = False",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.returning_pre",
+     "statement": "\u2200 {pre : LHL.InitialState \u2192 Prop} {post : LHL.InitialState \u2192 Int \u2192 LHL.GlobalState \u2192 Prop},\n  (LHL.Contract.returning pre post).pre = pre",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.returning_some",
+     "statement": "\u2200 {pre : LHL.InitialState \u2192 Prop} {i : LHL.InitialState} {s : LHL.State} {v : Int}\n  {post : LHL.InitialState \u2192 Int \u2192 LHL.GlobalState \u2192 Prop},\n  (LHL.Contract.returning pre post).post i (LHL.Exit.ret (some v) s) = post i v s.glob",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.state_ok",
+     "statement": "\u2200 (s : LHL.State), (LHL.Exit.ok s).state = s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.state_ret",
+     "statement": "\u2200 (mv : Option Int) (s : LHL.State), (LHL.Exit.ret mv s).state = s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.tt",
+     "statement": "\u2200 {\u03c3 : LHL.State}, LHL.evalBExpr LHL.BExpr.tt \u03c3 = Except.ok true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.updArr_def",
+     "statement": "\u2200 {\u03c3 : LHL.State} (ga : LHL.GAVar) (a : List Int),\n  \u03c3.updArr ga a = { glob := { vars := \u03c3.glob.vars, arrs := LHL.upd \u03c3.glob.arrs ga a }, loc := \u03c3.loc }",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.updGVar_def",
+     "statement": "\u2200 {\u03c3 : LHL.State} (gx : LHL.GVar) (v : Int),\n  \u03c3.updGVar gx v = { glob := { vars := LHL.upd \u03c3.glob.vars gx v, arrs := \u03c3.glob.arrs }, loc := \u03c3.loc }",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.updLocal_def",
+     "statement": "\u2200 {\u03c3 : LHL.State} (x : LHL.Var) (v : Int), \u03c3.updLocal x v = { glob := \u03c3.glob, loc := LHL.upd \u03c3.loc x v }",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.void_none",
+     "statement": "\u2200 {pre : LHL.InitialState \u2192 Prop} {i : LHL.InitialState} {s : LHL.State}\n  {post : LHL.InitialState \u2192 LHL.GlobalState \u2192 Prop},\n  (LHL.Contract.void pre post).post i (LHL.Exit.ret none s) = post i s.glob",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.void_ok",
+     "statement": "\u2200 {pre : LHL.InitialState \u2192 Prop} {i : LHL.InitialState} {s : LHL.State}\n  {post : LHL.InitialState \u2192 LHL.GlobalState \u2192 Prop},\n  (LHL.Contract.void pre post).post i (LHL.Exit.ok s) = post i s.glob",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LambdaHoare.Opsem.Eval.void_pre",
+     "statement": "\u2200 {pre : LHL.InitialState \u2192 Prop} {post : LHL.InitialState \u2192 LHL.GlobalState \u2192 Prop},\n  (LHL.Contract.void pre post).pre = pre",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 259,
+  "lean_lines": 37724,
+  "build_seconds": 99,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T06:05:47Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52065871601"
+ },
  "VorotnikovIgor/paz-linear": {
   "repo": "VorotnikovIgor/paz-linear",
   "path": "",
