@@ -1,0 +1,952 @@
+{
+ "jvvk/mathematics": [
+  {
+   "checked_at": "2026-12-27T20:21:50Z",
+   "commit": "ceff2b64923631113e721fbdd28282701cb9e842",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 71,
+   "declarations": {
+    "theorems": 23,
+    "definitions": 4,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 17,
+   "lean_files": 22,
+   "lean_lines": 11123,
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "jvvk/mathematics",
+    "path": "restricted-overpartitions/lean",
+    "commit": "ceff2b64923631113e721fbdd28282701cb9e842",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 168,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "source": "pinned revision",
+    "requested_commit": "ceff2b64923631113e721fbdd28282701cb9e842",
+    "theorems": 71,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 23,
+     "definitions": 4,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 23,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "Overpartitions.L_antitone",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) {m n : ℕ},\n  m ≤ n → Overpartitions.L e n ≤ Overpartitions.L e m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hmn",
+         "type": "m ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ Overpartitions.L e n",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ∈ {t | IsClosed t ∧ ↑(Submodule.span ℤ_[p] (Overpartitions.gens e m)).toAddSubmonoid ⊆ t}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.L_mul_y_pow",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) {y : PowerSeries ℤ_[p]},\n  (∀ (r : ℕ), 1 ≤ r → ∀ (i : Fin d), y * e r i = e (r + 1) i) →\n    ∀ (t j : ℕ) {x : PowerSeries ℤ_[p]},\n      x ∈ Overpartitions.L e j → ↑p ^ ((t + 1) / 2) • (y ^ t * x) ∈ Overpartitions.L e j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hshift",
+         "type": "∀ (r : ℕ), 1 ≤ r → ∀ (i : Fin d), y * e r i = e (r + 1) i",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x ∈ Overpartitions.L e j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ∈ {t | IsClosed t ∧ ↑(Submodule.span ℤ_[p] (Overpartitions.gens e j)).toAddSubmonoid ⊆ t}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.L_poly_mul",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) {y : PowerSeries ℤ_[p]},\n  (∀ (r : ℕ), 1 ≤ r → ∀ (i : Fin d), y * e r i = e (r + 1) i) →\n    ∀ (T : ℕ) (c : ℕ → ℤ_[p]) (D ext j : ℕ),\n      (∀ t < T, ∃ v, ‖c t‖ ≤ ↑p ^ (-↑v) ∧ (t + 1) / 2 + ext ≤ v + D) →\n        ∀ {x : PowerSeries ℤ_[p]},\n          x ∈ Overpartitions.L e j →\n            ↑p ^ D • ((∑ t ∈ Finset.range T, PowerSeries.C (c t) * y ^ t) * x) ∈ Overpartitions.L e (j + ext)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hshift",
+         "type": "∀ (r : ℕ), 1 ≤ r → ∀ (i : Fin d), y * e r i = e (r + 1) i",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "∀ t < T, ∃ v, ‖c t‖ ≤ ↑p ^ (-↑v) ∧ (t + 1) / 2 + ext ≤ v + D",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x ∈ Overpartitions.L e j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ∈ {t | IsClosed t ∧ ↑(Submodule.span ℤ_[p] (Overpartitions.gens e (j + ext))).toAddSubmonoid ⊆ t}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.L_pow_smul",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) (m j : ℕ) {x : PowerSeries ℤ_[p]},\n  x ∈ Overpartitions.L e j → ↑p ^ m • x ∈ Overpartitions.L e (j + m)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x ∈ Overpartitions.L e j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ∈ {t | IsClosed t ∧ ↑(Submodule.span ℤ_[p] (Overpartitions.gens e (j + m))).toAddSubmonoid ⊆ t}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.L_smul_of_norm",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) {c : ℤ_[p]} {m j : ℕ},\n  ‖c‖ ≤ ↑p ^ (-↑m) → ∀ {x : PowerSeries ℤ_[p]}, x ∈ Overpartitions.L e j → c • x ∈ Overpartitions.L e (j + m)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "‖c‖ ≤ ↑p ^ (-↑m)",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x ∈ Overpartitions.L e j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ∈ {t | IsClosed t ∧ ↑(Submodule.span ℤ_[p] (Overpartitions.gens e (j + m))).toAddSubmonoid ⊆ t}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.U2_L_succ",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) (A : Fin d → Fin d → ℤ_[p]),\n  (∀ (r : ℕ), 2 ≤ r → ∀ (i : Fin d), (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1) →\n    (∀ (i : Fin d), (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l ∈ Overpartitions.L e 1) →\n      (∀ (i m : Fin d), ‖∑ l, A i l * A l m‖ ≤ ↑p ^ (-↑1)) →\n        ∀ (j : ℕ),\n          ∀ x ∈ Overpartitions.L e j, (Overpartitions.U p) ((Overpartitions.U p) x) ∈ Overpartitions.L e (j + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hblocks",
+         "type": "∀ (r : ℕ), 2 ≤ r → ∀ (i : Fin d), (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hbase1",
+         "type": "∀ (i : Fin d), (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hA2",
+         "type": "∀ (i m : Fin d), ‖∑ l, A i l * A l m‖ ≤ ↑p ^ (-↑1)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ Overpartitions.L e j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ∈ {t | IsClosed t ∧ ↑(Submodule.span ℤ_[p] (Overpartitions.gens e (j + 1))).toAddSubmonoid ⊆ t}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.U_L_le",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) (A : Fin d → Fin d → ℤ_[p]),\n  (∀ (r : ℕ), 2 ≤ r → ∀ (i : Fin d), (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1) →\n    (∀ (i : Fin d), (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l ∈ Overpartitions.L e 1) →\n      ∀ (j : ℕ), ∀ x ∈ Overpartitions.L e j, (Overpartitions.U p) x ∈ Overpartitions.L e j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hblocks",
+         "type": "∀ (r : ℕ), 2 ≤ r → ∀ (i : Fin d), (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hbase1",
+         "type": "∀ (i : Fin d), (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ Overpartitions.L e j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ∈ {t | IsClosed t ∧ ↑(Submodule.span ℤ_[p] (Overpartitions.gens e j)).toAddSubmonoid ⊆ t}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.U_L_succ",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) (A : Fin d → Fin d → ℤ_[p]),\n  (∀ (r : ℕ), 2 ≤ r → ∀ (i : Fin d), (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1) →\n    (∀ (i : Fin d), (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l ∈ Overpartitions.L e 1) →\n      (∀ (i l : Fin d), ‖A i l‖ ≤ ↑p ^ (-↑1)) →\n        ∀ (j : ℕ), ∀ x ∈ Overpartitions.L e j, (Overpartitions.U p) x ∈ Overpartitions.L e (j + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hblocks",
+         "type": "∀ (r : ℕ), 2 ≤ r → ∀ (i : Fin d), (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hbase1",
+         "type": "∀ (i : Fin d), (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "∀ (i l : Fin d), ‖A i l‖ ≤ ↑p ^ (-↑1)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ Overpartitions.L e j",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ∈ {t | IsClosed t ∧ ↑(Submodule.span ℤ_[p] (Overpartitions.gens e (j + 1))).toAddSubmonoid ⊆ t}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.U_block_mem",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) {y : PowerSeries ℤ_[p]}\n  (Ssym : ℕ → PowerSeries ℤ_[p]) (c : ℕ → ℕ → ℤ_[p]) (A : Fin d → Fin d → ℤ_[p]) (T a : ℕ),\n  5 ≤ p →\n    1 ≤ a →\n      (∀ (r : ℕ), 1 ≤ r → ∀ (i : Fin d), y * e r i = e (r + 1) i) →\n        (∀ (r : ℕ),\n            p < r →\n              ∀ (i : Fin d),\n                (Overpartitions.U p) (e r i) =\n                  ∑ k ∈ Finset.range p, (-1) ^ k • (Ssym (k + 1) * (Overpartitions.U p) (e (r - (k + 1)) i))) →\n          (∀ (k : ℕ), 1 ≤ k → k ≤ p → Ssym k = ∑ t ∈ Finset.range T, PowerSeries.C (c k t) * y ^ t) →\n            (∀ (k t : ℕ), 1 ≤ k → k ≤ p → 1 ≤ t → ‖c k t‖ ≤ ↑p ^ (-↑(a * (t - 1)))) →\n              (∀ (k : ℕ), 1 ≤ k → k < p → ‖c k 1‖ ≤ ↑p ^ (-↑1)) →\n                (∀ (i : Fin d), (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l ∈ Overpartitions.L e 1) →\n                  (∀ (r : ℕ),\n                      2 ≤ r →\n                        r ≤ p →\n                          ∀ (i : Fin d),\n                            (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1) →\n                    ∀ (r : ℕ),\n                      2 ≤ r →\n                        ∀ (i : Fin d), (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "h5",
+         "type": "5 ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "1 ≤ a",
+         "type_truncated": false
+        },
+        {
+         "name": "hshift",
+         "type": "∀ (r : ℕ), 1 ≤ r → ∀ (i : Fin d), y * e r i = e (r + 1) i",
+         "type_truncated": false
+        },
+        {
+         "name": "hrec",
+         "type": "∀ (r : ℕ),\n  p < r →\n    ∀ (i : Fin d),\n      (Overpartitions.U p) (e r i) =\n        ∑ k ∈ Finset.range p, (-1) ^ k • (Ssym (k + 1) * (Overpartitions.U p) (e (r - (k + 1)) i))",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "∀ (k : ℕ), 1 ≤ k → k ≤ p → Ssym k = ∑ t ∈ Finset.range T, PowerSeries.C (c k t) * y ^ t",
+         "type_truncated": false
+        },
+        {
+         "name": "hcv",
+         "type": "∀ (k t : ℕ), 1 ≤ k → k ≤ p → 1 ≤ t → ‖c k t‖ ≤ ↑p ^ (-↑(a * (t - 1)))",
+         "type_truncated": false
+        },
+        {
+         "name": "hc1",
+         "type": "∀ (k : ℕ), 1 ≤ k → k < p → ‖c k 1‖ ≤ ↑p ^ (-↑1)",
+         "type_truncated": false
+        },
+        {
+         "name": "hbase1",
+         "type": "∀ (i : Fin d), (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hbase",
+         "type": "∀ (r : ℕ), 2 ≤ r → r ≤ p → ∀ (i : Fin d), (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "2 ≤ r",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ∈ {t | IsClosed t ∧ ↑(Submodule.span ℤ_[p] (Overpartitions.gens e 1)).toAddSubmonoid ⊆ t}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.U_e1_mem",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) (A : Fin d → Fin d → ℤ_[p]) (i : Fin d),\n  (Overpartitions.U p) (e 1 i) = (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l + ∑ l, A i l • e 1 l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.coeff_U",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (h n : ℕ) (x : PowerSeries ℤ_[p]),\n  (PowerSeries.coeff n) ((Overpartitions.U h) x) = (PowerSeries.coeff (h * n)) x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.coeff_U_iterate",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (h k m : ℕ) (x : PowerSeries ℤ_[p]),\n  (PowerSeries.coeff m) ((⇑(Overpartitions.U h))^[k] x) = (PowerSeries.coeff (h ^ k * m)) x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.coeff_iterate_U4",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (P : ℕ → ℤ) (k m : ℕ),\n  1 ≤ m →\n    (PowerSeries.coeff m)\n        ((⇑(Overpartitions.U p))^[k] ((Overpartitions.U 4) (PowerSeries.X * PowerSeries.mk fun n => ↑(P n)))) =\n      ↑(P (4 * p ^ k * m - 1))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "1 ≤ m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.congruence_gain_half",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) {y : PowerSeries ℤ_[p]}\n  (Ssym : ℕ → PowerSeries ℤ_[p]) (c : ℕ → ℕ → ℤ_[p]) (A : Fin d → Fin d → ℤ_[p]) (T a : ℕ) (P : ℕ → ℤ),\n  5 ≤ p →\n    1 ≤ a →\n      (∀ (r : ℕ), 1 ≤ r → ∀ (i : Fin d), y * e r i = e (r + 1) i) →\n        (∀ (r : ℕ),\n            p < r →\n              ∀ (i : Fin d),\n                (Overpartitions.U p) (e r i) =\n                  ∑ k ∈ Finset.range p, (-1) ^ k • (Ssym (k + 1) * (Overpartitions.U p) (e (r - (k + 1)) i))) →\n          (∀ (k : ℕ), 1 ≤ k → k ≤ p → Ssym k = ∑ t ∈ Finset.range T, PowerSeries.C (c k t) * y ^ t) →\n            (∀ (k t : ℕ), 1 ≤ k → k ≤ p → 1 ≤ t → ‖c k t‖ ≤ ↑p ^ (-↑(a * (t - 1)))) →\n              (∀ (k : ℕ), 1 ≤ k → k < p → ‖c k 1‖ ≤ ↑p ^ (-↑1)) →\n                (∀ (i : Fin d), (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l ∈ Overpartitions.L e 1) →\n                  (∀ (r : ℕ),\n                      2 ≤ r →\n                        r ≤ p →\n                          ∀ (i : Fin d),\n                            (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1) →\n                    (∀ (i m : Fin d), ‖∑ l, A i l * A l m‖ ≤ ↑p ^ (-↑1)) →\n                      (Overpartitions.U p) ((Overpartitions.U 4) (PowerSeries.X * PowerSeries.mk fun n => ↑(P n))) ∈\n                          Overpartitions.L e 1 →\n                        (Overpartitions.U p)\n                              ((Overpartitions.U p)\n                                ((Overpartitions.U 4) (PowerSeries.X * PowerSeries.mk fun n => ↑(P n)))) ∈\n                            Overpartitions.L e 2 →\n                          ∀ (k : ℕ), 1 ≤ k → ∀ (m : ℕ), 1 ≤ m → ↑p ^ (1 + k / 2) ∣ P (4 * p ^ k * m - 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "h5",
+         "type": "5 ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "1 ≤ a",
+         "type_truncated": false
+        },
+        {
+         "name": "hshift",
+         "type": "∀ (r : ℕ), 1 ≤ r → ∀ (i : Fin d), y * e r i = e (r + 1) i",
+         "type_truncated": false
+        },
+        {
+         "name": "hrec",
+         "type": "∀ (r : ℕ),\n  p < r →\n    ∀ (i : Fin d),\n      (Overpartitions.U p) (e r i) =\n        ∑ k ∈ Finset.range p, (-1) ^ k • (Ssym (k + 1) * (Overpartitions.U p) (e (r - (k + 1)) i))",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "∀ (k : ℕ), 1 ≤ k → k ≤ p → Ssym k = ∑ t ∈ Finset.range T, PowerSeries.C (c k t) * y ^ t",
+         "type_truncated": false
+        },
+        {
+         "name": "hcv",
+         "type": "∀ (k t : ℕ), 1 ≤ k → k ≤ p → 1 ≤ t → ‖c k t‖ ≤ ↑p ^ (-↑(a * (t - 1)))",
+         "type_truncated": false
+        },
+        {
+         "name": "hc1",
+         "type": "∀ (k : ℕ), 1 ≤ k → k < p → ‖c k 1‖ ≤ ↑p ^ (-↑1)",
+         "type_truncated": false
+        },
+        {
+         "name": "hbase1",
+         "type": "∀ (i : Fin d), (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hbase",
+         "type": "∀ (r : ℕ), 2 ≤ r → r ≤ p → ∀ (i : Fin d), (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hA2",
+         "type": "∀ (i m : Fin d), ‖∑ l, A i l * A l m‖ ≤ ↑p ^ (-↑1)",
+         "type_truncated": false
+        },
+        {
+         "name": "hstart1",
+         "type": "(Overpartitions.U p) ((Overpartitions.U 4) (PowerSeries.X * PowerSeries.mk fun n => ↑(P n))) ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hstart2",
+         "type": "(Overpartitions.U p) ((Overpartitions.U p) ((Overpartitions.U 4) (PowerSeries.X * PowerSeries.mk fun n => ↑(P n)))) ∈\n  Overpartitions.L e 2",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "1 ≤ k",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "1 ≤ m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.congruence_gain_one",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) {y : PowerSeries ℤ_[p]}\n  (Ssym : ℕ → PowerSeries ℤ_[p]) (c : ℕ → ℕ → ℤ_[p]) (A : Fin d → Fin d → ℤ_[p]) (T a : ℕ) (P : ℕ → ℤ),\n  5 ≤ p →\n    1 ≤ a →\n      (∀ (r : ℕ), 1 ≤ r → ∀ (i : Fin d), y * e r i = e (r + 1) i) →\n        (∀ (r : ℕ),\n            p < r →\n              ∀ (i : Fin d),\n                (Overpartitions.U p) (e r i) =\n                  ∑ k ∈ Finset.range p, (-1) ^ k • (Ssym (k + 1) * (Overpartitions.U p) (e (r - (k + 1)) i))) →\n          (∀ (k : ℕ), 1 ≤ k → k ≤ p → Ssym k = ∑ t ∈ Finset.range T, PowerSeries.C (c k t) * y ^ t) →\n            (∀ (k t : ℕ), 1 ≤ k → k ≤ p → 1 ≤ t → ‖c k t‖ ≤ ↑p ^ (-↑(a * (t - 1)))) →\n              (∀ (k : ℕ), 1 ≤ k → k < p → ‖c k 1‖ ≤ ↑p ^ (-↑1)) →\n                (∀ (i : Fin d), (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l ∈ Overpartitions.L e 1) →\n                  (∀ (r : ℕ),\n                      2 ≤ r →\n                        r ≤ p →\n                          ∀ (i : Fin d),\n                            (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1) →\n                    (∀ (i l : Fin d), ‖A i l‖ ≤ ↑p ^ (-↑1)) →\n                      (Overpartitions.U p) ((Overpartitions.U 4) (PowerSeries.X * PowerSeries.mk fun n => ↑(P n))) ∈\n                          Overpartitions.L e 1 →\n                        ∀ (k : ℕ), 1 ≤ k → ∀ (m : ℕ), 1 ≤ m → ↑p ^ k ∣ P (4 * p ^ k * m - 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "h5",
+         "type": "5 ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "1 ≤ a",
+         "type_truncated": false
+        },
+        {
+         "name": "hshift",
+         "type": "∀ (r : ℕ), 1 ≤ r → ∀ (i : Fin d), y * e r i = e (r + 1) i",
+         "type_truncated": false
+        },
+        {
+         "name": "hrec",
+         "type": "∀ (r : ℕ),\n  p < r →\n    ∀ (i : Fin d),\n      (Overpartitions.U p) (e r i) =\n        ∑ k ∈ Finset.range p, (-1) ^ k • (Ssym (k + 1) * (Overpartitions.U p) (e (r - (k + 1)) i))",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "∀ (k : ℕ), 1 ≤ k → k ≤ p → Ssym k = ∑ t ∈ Finset.range T, PowerSeries.C (c k t) * y ^ t",
+         "type_truncated": false
+        },
+        {
+         "name": "hcv",
+         "type": "∀ (k t : ℕ), 1 ≤ k → k ≤ p → 1 ≤ t → ‖c k t‖ ≤ ↑p ^ (-↑(a * (t - 1)))",
+         "type_truncated": false
+        },
+        {
+         "name": "hc1",
+         "type": "∀ (k : ℕ), 1 ≤ k → k < p → ‖c k 1‖ ≤ ↑p ^ (-↑1)",
+         "type_truncated": false
+        },
+        {
+         "name": "hbase1",
+         "type": "∀ (i : Fin d), (Overpartitions.U p) (e 1 i) - ∑ l, A i l • e 1 l ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hbase",
+         "type": "∀ (r : ℕ), 2 ≤ r → r ≤ p → ∀ (i : Fin d), (Overpartitions.U p) (↑p ^ Overpartitions.w r • e r i) ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "∀ (i l : Fin d), ‖A i l‖ ≤ ↑p ^ (-↑1)",
+         "type_truncated": false
+        },
+        {
+         "name": "hstart",
+         "type": "(Overpartitions.U p) ((Overpartitions.U 4) (PowerSeries.X * PowerSeries.mk fun n => ↑(P n))) ∈ Overpartitions.L e 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "1 ≤ k",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "1 ≤ m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.continuous_U",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (h : ℕ), Continuous ⇑(Overpartitions.U h)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.dvd_of_mem_L",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) {j : ℕ} {x : PowerSeries ℤ_[p]},\n  x ∈ Overpartitions.L e j → ∀ {m : ℕ} {z : ℤ}, (PowerSeries.coeff m) x = ↑z → ↑p ^ j ∣ z",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x ∈ Overpartitions.L e j",
+         "type_truncated": false
+        },
+        {
+         "name": "hz",
+         "type": "(PowerSeries.coeff m) x = ↑z",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.e1_mem",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) (l : Fin d),\n  e 1 l ∈ Overpartitions.L e 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ∈ {t | IsClosed t ∧ ↑(Submodule.span ℤ_[p] (Overpartitions.gens e 0)).toAddSubmonoid ⊆ t}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.gen_mem_L",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) {j r : ℕ},\n  1 ≤ r → ∀ (i : Fin d), ↑p ^ (j + Overpartitions.w r) • e r i ∈ Overpartitions.L e j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "1 ≤ r",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t ∈ {t | IsClosed t ∧ ↑(Submodule.span ℤ_[p] (Overpartitions.gens e j)).toAddSubmonoid ⊆ t}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.isClosed_L",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) (j : ℕ),\n  IsClosed ↑(Overpartitions.L e j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.map_L_le",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) {j : ℕ}\n  {T : Submodule ℤ_[p] (PowerSeries ℤ_[p])} (f : PowerSeries ℤ_[p] →ₗ[ℤ_[p]] PowerSeries ℤ_[p]),\n  Continuous ⇑f → IsClosed ↑T → (∀ x ∈ Overpartitions.gens e j, f x ∈ T) → ∀ x ∈ Overpartitions.L e j, f x ∈ T",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "Continuous ⇑f",
+         "type_truncated": false
+        },
+        {
+         "name": "hT",
+         "type": "IsClosed ↑T",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ x ∈ Overpartitions.gens e j, f x ∈ T",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ Overpartitions.L e j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.norm_coeff_le_of_mem_L",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) {j : ℕ} {x : PowerSeries ℤ_[p]},\n  x ∈ Overpartitions.L e j → ∀ (n : ℕ), ‖(PowerSeries.coeff n) x‖ ≤ ↑p ^ (-↑j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x ∈ Overpartitions.L e j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Overpartitions.y_pow_mul",
+       "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {d : ℕ} (e : ℕ → Fin d → PowerSeries ℤ_[p]) {y : PowerSeries ℤ_[p]},\n  (∀ (r : ℕ), 1 ≤ r → ∀ (i : Fin d), y * e r i = e (r + 1) i) →\n    ∀ (t r : ℕ), 1 ≤ r → ∀ (i : Fin d), y ^ t * e r i = e (r + t) i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Fact (Nat.Prime p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hshift",
+         "type": "∀ (r : ℕ), 1 ≤ r → ∀ (i : Fin d), y * e r i = e (r + 1) i",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "1 ≤ r",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": true
+    },
+    "paper_mappings": null,
+    "lean_files": 22,
+    "lean_lines": 11123,
+    "build_seconds": 17,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-27T20:21:50Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52165541130"
+   }
+  }
+ ]
+}
