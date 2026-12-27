@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from paperlane import leancheck
+from paperlane import leancheck, render
 
 
 class LayoutTests(unittest.TestCase):
@@ -207,6 +207,15 @@ class EvidenceTests(unittest.TestCase):
         leancheck.canonicalize([dict(papers=papers)], {})
         self.assertEqual(papers[0]["signals"]["github"][0], pinned)
         self.assertEqual(papers[2]["signals"]["github"][0], other)
+
+    def test_earlier_bare_link_cannot_leak_into_source_export_or_report(self):
+        old = dict(repo="a/b", lean=True)
+        new = dict(old, linked_revision="c"*40)
+        results = {"a/b": dict(status="builds", path="", commit="d"*40)}
+        days = [dict(date=f"2026-12-0{n}", papers=[dict(id="2612.12345", version=n,
+                     title="Example", signals={"github":[g]})]) for n, g in enumerate((old, new), 1)]
+        self.assertEqual(render.matched_papers(results, days), {"a/b":[]})
+        self.assertEqual(render.lean_by_arxiv(results, days, "https://example.org", "")["papers"], {})
 
     def test_skip_repeating_empty_build_until_something_changes(self):
         days = [dict(papers=[dict(signals={"github":[dict(repo="x/y", lean=True)]})])]

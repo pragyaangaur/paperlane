@@ -170,18 +170,14 @@ def authors_text(authors, limit=6):
 LEAN_ORDER = {s: i for i, s in enumerate(leancheck.STATUSES)}
 
 
-def lean_papers(repo, days):
-    """Every listed paper that links this repository, newest first, one entry per arXiv id."""
-    seen, out = set(), []
-    for d in days:
-        for p in d["papers"]:
-            key = (p.get("source", "arxiv"), p["id"])
-            if key in seen:
-                continue
-            if any(g["repo"] == repo for g in (p.get("signals") or {}).get("github", [])):
-                seen.add(key)
-                out.append((p, d))
-    return out
+def matched_papers(results, days):
+    """Only expose repository results associated with the current catalogue links."""
+    matches = {repo: [] for repo in results}
+    for paper, day in catalogue_papers(days):
+        for link in paper["signals"]["github"]:
+            if leancheck.linked_result(link, results):
+                matches[link["repo"]].append((paper, day))
+    return matches
 
 
 def axioms_html(r):
@@ -563,9 +559,11 @@ def lean_by_source(results, days, base, built, licences=None, history=None, sour
     links to its page on Paperlane, so a site that shows the status can link back to the evidence.
     """
     papers = {}
+    # An older, unpinned listing must not override a newer, unmatched release.
+    current = {(p["id"], repo) for repo, rows in matched_papers(results, days).items() for p, _ in rows}
     for d in sorted(days, key=lambda d: d["date"]):
         for p in d["papers"]:
-            repos = [g["repo"] for g in (p.get("signals") or {}).get("github", []) if g.get("lean") and leancheck.linked_result(g, results)]
+            repos = [g["repo"] for g in (p.get("signals") or {}).get("github", []) if g.get("lean") and (p["id"], g["repo"]) in current and leancheck.linked_result(g, results)]
             if not repos:
                 continue
             metadata = {source: p["id"], "title": p["title"], "listed": d["date"],
@@ -725,7 +723,7 @@ def lean_site(out, results, days, kept, base, built, licences=None, history=None
     """lean.html, plus a page and badge for every checked repository and both source indexes."""
     licences, history = licences or {}, history or {}
     (out / "lean").mkdir(exist_ok=True)
-    papers_of = {repo: lean_papers(repo, days + list(hex_days)) for repo in results}
+    papers_of = matched_papers(results, days + list(hex_days))
     paths = []
     for repo, r in results.items():
         folder = out / "lean" / repo.split("/")[0]
