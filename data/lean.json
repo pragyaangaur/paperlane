@@ -322475,6 +322475,1174 @@
   "checked_at": "2026-12-25T05:47:19Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/51711897828"
  },
+ "bartcortooms/heat-smoothing-lean": {
+  "repo": "bartcortooms/heat-smoothing-lean",
+  "path": "",
+  "commit": "11a05610c152ec9edacb6fc72aed143363af889b",
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 122,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 597,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 335,
+   "definitions": 104,
+   "types": 7,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 335,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "HeatSmoothing.GeneratorBound",
+     "statement": "\u2200 (n d : \u2115) (p : \u211d) (f : (Fin n \u2192 Bool) \u2192 \u211d),\n  2 \u2264 p \u2192\n    1 \u2264 d \u2192\n      have \u03bc := MeasureTheory.Measure.uniformOfFinset Finset.univ;\n      have \u03c7 := fun S x => \u220f i \u2208 S, if x i = true then -1 else 1;\n      have fHat := fun S => \u222b (x : Fin n \u2192 Bool), f x * \u03c7 S x \u2202\u03bc;\n      have D := fun x => \u2211 S, \u2191S.card * fHat S * \u03c7 S x;\n      have c := (p - 1) * \u2191d / (256 * p ^ 2 * (\u2191(Nat.log 2 d) + 1) ^ 2);\n      (\u2200 (S : Finset (Fin n)), S.card < d \u2192 fHat S = 0) \u2192\n        ENNReal.ofReal c * MeasureTheory.eLpNorm f (ENNReal.ofReal p) \u03bc \u2264 MeasureTheory.eLpNorm D (ENNReal.ofReal p) \u03bc",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "2 \u2264 p",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "1 \u2264 d",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (S : Finset (Fin n)),\n  S.card < d \u2192\n    (fun S =>\n          \u222b (x : Fin n \u2192 Bool),\n            f x *\n              (fun S x => \u220f i \u2208 S, if x i = true then -1 else 1) S x \u2202MeasureTheory.Measure.uniformOfFinset Finset.univ)\n        S =\n      0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatSmoothing.HilbertGeneratorBound",
+     "statement": "\u2200 (H : Type u_1) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u211d H] (n d : \u2115) (p : \u211d)\n  (f : (Fin n \u2192 Bool) \u2192 H),\n  2 \u2264 p \u2192\n    1 \u2264 d \u2192\n      have \u03bc := MeasureTheory.Measure.uniformOfFinset Finset.univ;\n      have \u03c7 := fun S x => \u220f i \u2208 S, if x i = true then -1 else 1;\n      have fHat := fun S => (\u2191(Fintype.card (Fin n \u2192 Bool)))\u207b\u00b9 \u2022 \u2211 x, \u03c7 S x \u2022 f x;\n      have D := fun x => \u2211 S, (\u2191S.card * \u03c7 S x) \u2022 fHat S;\n      have c := (p - 1) * \u2191d / (256 * p ^ 2 * (\u2191(Nat.log 2 d) + 1) ^ 2);\n      (\u2200 (S : Finset (Fin n)), S.card < d \u2192 fHat S = 0) \u2192\n        ENNReal.ofReal c * MeasureTheory.eLpNorm f (ENNReal.ofReal p) \u03bc \u2264 MeasureTheory.eLpNorm D (ENNReal.ofReal p) \u03bc",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "2 \u2264 p",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "1 \u2264 d",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (S : Finset (Fin n)),\n  S.card < d \u2192\n    (fun S => (\u2191(Fintype.card (Fin n \u2192 Bool)))\u207b\u00b9 \u2022 \u2211 x, (fun S x => \u220f i \u2208 S, if x i = true then -1 else 1) S x \u2022 f x)\n        S =\n      0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatSmoothing.HilbertHeatBound",
+     "statement": "\u2200 (H : Type u_1) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u211d H] (n d : \u2115) (p t : \u211d)\n  (f : (Fin n \u2192 Bool) \u2192 H),\n  2 \u2264 p \u2192\n    1 \u2264 d \u2192\n      0 \u2264 t \u2192\n        have \u03bc := MeasureTheory.Measure.uniformOfFinset Finset.univ;\n        have \u03c7 := fun S x => \u220f i \u2208 S, if x i = true then -1 else 1;\n        have fHat := fun S => (\u2191(Fintype.card (Fin n \u2192 Bool)))\u207b\u00b9 \u2022 \u2211 x, \u03c7 S x \u2022 f x;\n        have heatAt := fun x => \u2211 S, (Real.exp (-t * \u2191S.card) * \u03c7 S x) \u2022 fHat S;\n        (\u2200 (S : Finset (Fin n)), S.card < d \u2192 fHat S = 0) \u2192\n          MeasureTheory.eLpNorm heatAt (ENNReal.ofReal p) \u03bc \u2264\n            ENNReal.ofReal (Real.exp (-((p - 1) / (256 * p ^ 2)) * \u2191d * t / (1 + \u2191(Nat.log 2 d)) ^ 2)) *\n              MeasureTheory.eLpNorm f (ENNReal.ofReal p) \u03bc",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "2 \u2264 p",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "1 \u2264 d",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (S : Finset (Fin n)),\n  S.card < d \u2192\n    (fun S => (\u2191(Fintype.card (Fin n \u2192 Bool)))\u207b\u00b9 \u2022 \u2211 x, (fun S x => \u220f i \u2208 S, if x i = true then -1 else 1) S x \u2022 f x)\n        S =\n      0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatSmoothing.MathlibHeatBound",
+     "statement": "\u2200 (n d : \u2115) (p t : \u211d) (f : (Fin n \u2192 Bool) \u2192 \u211d),\n  2 \u2264 p \u2192\n    1 \u2264 d \u2192\n      0 \u2264 t \u2192\n        have \u03bc := MeasureTheory.Measure.uniformOfFinset Finset.univ;\n        have \u03c7 := fun S x => \u220f i \u2208 S, if x i = true then -1 else 1;\n        have fHat := fun S => \u222b (x : Fin n \u2192 Bool), f x * \u03c7 S x \u2202\u03bc;\n        have heatAt := fun x => \u2211 S, Real.exp (-t * \u2191S.card) * fHat S * \u03c7 S x;\n        (\u2200 (S : Finset (Fin n)), S.card < d \u2192 fHat S = 0) \u2192\n          MeasureTheory.eLpNorm heatAt (ENNReal.ofReal p) \u03bc \u2264\n            ENNReal.ofReal (Real.exp (-((p - 1) / (256 * p ^ 2)) * \u2191d * t / (1 + \u2191(Nat.log 2 d)) ^ 2)) *\n              MeasureTheory.eLpNorm f (ENNReal.ofReal p) \u03bc",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "2 \u2264 p",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "1 \u2264 d",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (S : Finset (Fin n)),\n  S.card < d \u2192\n    (fun S =>\n          \u222b (x : Fin n \u2192 Bool),\n            f x *\n              (fun S x => \u220f i \u2208 S, if x i = true then -1 else 1) S x \u2202MeasureTheory.Measure.uniformOfFinset Finset.univ)\n        S =\n      0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatSmoothing.PairingBound",
+     "statement": "\u2200 (n d : \u2115) (p : \u211d) (f : (Fin n \u2192 Bool) \u2192 \u211d),\n  2 \u2264 p \u2192\n    1 \u2264 d \u2192\n      have \u03bc := MeasureTheory.Measure.uniformOfFinset Finset.univ;\n      have \u03c7 := fun S x => \u220f i \u2208 S, if x i = true then -1 else 1;\n      have fHat := fun S => \u222b (x : Fin n \u2192 Bool), f x * \u03c7 S x \u2202\u03bc;\n      have D := fun x => \u2211 S, \u2191S.card * fHat S * \u03c7 S x;\n      have c := (p - 1) * \u2191d / (256 * p ^ 2 * (\u2191(Nat.log 2 d) + 1) ^ 2);\n      (\u2200 (S : Finset (Fin n)), S.card < d \u2192 fHat S = 0) \u2192\n        c * \u222b (x : Fin n \u2192 Bool), |f x| ^ p \u2202\u03bc \u2264 \u222b (x : Fin n \u2192 Bool), |f x| ^ (p - 2) * f x * D x \u2202\u03bc",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "2 \u2264 p",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "1 \u2264 d",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (S : Finset (Fin n)),\n  S.card < d \u2192\n    (fun S =>\n          \u222b (x : Fin n \u2192 Bool),\n            f x *\n              (fun S x => \u220f i \u2208 S, if x i = true then -1 else 1) S x \u2202MeasureTheory.Measure.uniformOfFinset Finset.univ)\n        S =\n      0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Affine.atSmall",
+     "statement": "\u2200 {n d : \u2115} (a b : \u2115 \u2192 \u211d),\n  (\u2200 (z : \u211d), HeatCube.Affine.eval n a z = HeatCube.Affine.eval n b (1 / 4 + 3 / 4 * z)) \u2192\n    (\u2200 i < d, b i = 0) \u2192 HeatCube.Affine.mass n a (1 / 9) \u2264 Real.exp (-\u2191d / 3) * HeatCube.Affine.mass n a 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (z : \u211d), HeatCube.Affine.eval n a z = HeatCube.Affine.eval n b (1 / 4 + 3 / 4 * z)",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "\u2200 i < d, b i = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Affine.binom",
+     "statement": "\u2200 {n j : \u2115}, j \u2264 n \u2192 \u2200 (x y : \u211d), \u2211 i \u2208 Finset.range (n + 1), \u2191(j.choose i) * y ^ (j - i) * x ^ i = (y + x) ^ j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hj",
+       "type": "j \u2264 n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Affine.interpolate",
+     "statement": "\u2200 {n d : \u2115} (a : \u2115 \u2192 \u211d),\n  HeatCube.Affine.mass n a (1 / 9) \u2264 Real.exp (-\u2191d / 3) * HeatCube.Affine.mass n a 1 \u2192\n    \u2200 {w : \u211d}, 0 \u2264 w \u2192 w \u2264 1 \u2192 HeatCube.Affine.mass n a w \u2264 Real.exp (-(\u2191d / 9 * (1 - w))) * HeatCube.Affine.mass n a 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "HeatCube.Affine.mass n a (1 / 9) \u2264 Real.exp (-\u2191d / 3) * HeatCube.Affine.mass n a 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "0 \u2264 w",
+       "type_truncated": false
+      },
+      {
+       "name": "hw'",
+       "type": "w \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Affine.shifted",
+     "statement": "\u2200 {n J : \u2115} {B : \u211d} {\u03bd : \u2115 \u2192 \u2115 \u2192 \u211d} {d : \u2115} {b : \u2115 \u2192 \u211d},\n  HeatThinning.Data n 0 J B \u03bd \u2192\n    (\u2200 (z : \u211d), HeatCube.Affine.eval n (\u03bd 0) z = HeatCube.Affine.eval n b (1 / 4 + 3 / 4 * z)) \u2192\n      (\u2200 i < d, b i = 0) \u2192 |\u03bd J 0| \u2264 Real.exp ((B * (\u2191J + 1) - \u2191d / 9 / (\u2191J + 1)) / 2 ^ J)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "HeatThinning.Data n 0 J B \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "\u2200 (z : \u211d), HeatCube.Affine.eval n (\u03bd 0) z = HeatCube.Affine.eval n b (1 / 4 + 3 / 4 * z)",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "\u2200 i < d, b i = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Affine.translate",
+     "statement": "\u2200 {n : \u2115} (a b : \u2115 \u2192 \u211d) {y r w : \u211d},\n  0 \u2264 w \u2192\n    (\u2200 (z : \u211d), HeatCube.Affine.eval n a z = HeatCube.Affine.eval n b (y + r * z)) \u2192\n      HeatCube.Affine.mass n a w \u2264 HeatCube.Affine.mass n b (|y| + |r| * w)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "0 \u2264 w",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 (z : \u211d), HeatCube.Affine.eval n a z = HeatCube.Affine.eval n b (y + r * z)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.K_bilin",
+     "statement": "\u2200 {n : \u2115} (r : \u211d) (f g : HeatCube.Point n \u2192 \u211d),\n  (HeatCube.mean fun x => HeatCube.mean fun y => HeatCube.K r x y * (f x * g y)) =\n    \u2211 S, r ^ S.card * HeatCube.coeff f S * HeatCube.coeff g S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.K_dirichlet",
+     "statement": "\u2200 {n : \u2115} (r : \u211d) (f g : HeatCube.Point n \u2192 \u211d),\n  \u2211 S, (1 - r ^ S.card) * (HeatCube.coeff f S * HeatCube.coeff g S) =\n    1 / 2 * HeatCube.mean fun x => HeatCube.mean fun y => HeatCube.K r x y * ((f x - f y) * (g x - g y))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.K_eq_prod",
+     "statement": "\u2200 {n : \u2115} (r : \u211d) (x y : HeatCube.Point n), HeatCube.K r x y = \u220f i, (1 + r * (HeatCube.sgn (x i) * HeatCube.sgn (y i)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.K_left",
+     "statement": "\u2200 {n : \u2115} (r : \u211d) (F : HeatCube.Point n \u2192 \u211d),\n  (HeatCube.mean fun x => HeatCube.mean fun y => HeatCube.K r x y * F x) = HeatCube.mean F",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.K_nonneg",
+     "statement": "\u2200 {n : \u2115} {r : \u211d}, 0 \u2264 r \u2192 r \u2264 1 \u2192 \u2200 (x y : HeatCube.Point n), 0 \u2264 HeatCube.K r x y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h0",
+       "type": "0 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "r \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.K_right",
+     "statement": "\u2200 {n : \u2115} (r : \u211d) (F : HeatCube.Point n \u2192 \u211d),\n  (HeatCube.mean fun x => HeatCube.mean fun y => HeatCube.K r x y * F y) = HeatCube.mean F",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.K_symm",
+     "statement": "\u2200 {n : \u2115} (r : \u211d) (x y : HeatCube.Point n), HeatCube.K r x y = HeatCube.K r y x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.bandBand",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} {C : HeatCube.Replicas.Coordinates \u03a9 n m p} {f : HeatCube.Replicas.ArrayFn \u03a9 n},\n  f \u2208 C.H \u2192 \u2200 (S T : Finset (Fin m)), (C.band S) ((C.band T) f) = if S = T then (C.band T) f else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "f \u2208 C.H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.bandEq",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (C : HeatCube.Replicas.Coordinates \u03a9 n m p) (S : Finset (Fin m))\n  (f : HeatCube.Replicas.ArrayFn \u03a9 n), (C.band S) f = (C.keep S) f - \u2211 T \u2208 S.powerset.erase S, (C.band T) f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.bandStable",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} {C : HeatCube.Replicas.Coordinates \u03a9 n m p} {f : HeatCube.Replicas.ArrayFn \u03a9 n}\n  {V : HeatCube.Replicas.Obs \u03a9 n}, (\u2200 (S : Finset (Fin m)), (C.keep S) f \u2208 V) \u2192 \u2200 (S : Finset (Fin m)), (C.band S) f \u2208 V",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "\u2200 (S : Finset (Fin m)), (C.keep S) f \u2208 V",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.bandSum",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (C : HeatCube.Replicas.Coordinates \u03a9 n m p) (S : Finset (Fin m))\n  (f : HeatCube.Replicas.ArrayFn \u03a9 n), \u2211 T \u2208 S.powerset, (C.band T) f = (C.keep S) f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.depends",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Coordinates \u03a9 n m p),\n  \u2200 f \u2208 self.H,\n    \u2200 (S : Finset (Fin m)) (a : \u03a9) (x y : HeatCube.Point n),\n      (\u2200 (i : Fin n), self.block i \u2208 S \u2192 x i = y i) \u2192 (self.keep S) f a x = (self.keep S) f a y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (i : Fin n), self.block i \u2208 S \u2192 x i = y i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.dual",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Coordinates \u03a9 n m p),\n  \u2200 g \u2208 self.H, (fun a x => HeatCube.signedPower (2 - 2 / p) (g a x)) \u2208 self.Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "g \u2208 self.H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.flowEq",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (C : HeatCube.Replicas.Coordinates \u03a9 n m p) (t : \u211d)\n  (f : HeatCube.Replicas.ArrayFn \u03a9 n), C.flow t f = C.lift.flow t f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.fresh",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Coordinates \u03a9 n m p) (f g : HeatCube.Replicas.ArrayFn \u03a9 n),\n  f \u2208 self.P \u2227 g \u2208 self.Q \u2228 f \u2208 self.H \u2227 g \u2208 self.H \u2192\n    \u2200 (x y : HeatCube.Point n) (i : Fin n),\n      x i \u2260 y i \u2192\n        (self.law.avg fun a => f a x * g a y) =\n          self.law.avg fun a => (self.keep (Finset.univ.erase (self.block i))) f a x * g a y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.P \u2227 g \u2208 self.Q \u2228 f \u2208 self.H \u2227 g \u2208 self.H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x i \u2260 y i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.fubini",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Coordinates \u03a9 n m p),\n  \u2200 f \u2208 self.H, \u2200 (S T : Finset (Fin m)), (self.keep S) ((self.keep T) f) = (self.keep (S \u2229 T)) f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.full",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Coordinates \u03a9 n m p),\n  \u2200 f \u2208 self.H, (self.keep Finset.univ) f = f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.genEq",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} {C : HeatCube.Replicas.Coordinates \u03a9 n m p} {f : HeatCube.Replicas.ArrayFn \u03a9 n},\n  f \u2208 C.H \u2192 C.gen f = C.lift.gen f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "f \u2208 C.H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.half",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Coordinates \u03a9 n m p),\n  \u2200 f \u2208 self.P, (fun a x => HeatCube.signedPower (p / 2) (f a x)) \u2208 self.H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.P",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.hh",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Coordinates \u03a9 n m p),\n  \u2200 f \u2208 self.H, \u2200 g \u2208 self.H, \u2200 (x y : HeatCube.Point n), (fun a => f a x * g a y) \u2208 self.law.dom",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "g \u2208 self.H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.incl",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Coordinates \u03a9 n m p), self.P \u2264 self.H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 self.P",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.keepBand",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} {C : HeatCube.Replicas.Coordinates \u03a9 n m p} {f : HeatCube.Replicas.ArrayFn \u03a9 n},\n  f \u2208 C.H \u2192 \u2200 (S T : Finset (Fin m)), (C.keep S) ((C.band T) f) = if T \u2286 S then (C.band T) f else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "f \u2208 C.H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.pq",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Coordinates \u03a9 n m p),\n  \u2200 f \u2208 self.P, \u2200 g \u2208 self.Q, \u2200 (x y : HeatCube.Point n), (fun a => f a x * g a y) \u2208 self.law.dom",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.P",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "g \u2208 self.Q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.proper",
+     "statement": "\u2200 {m : \u2115} {S T : Finset (Fin m)}, T \u2208 S.powerset.erase S \u2192 T \u2282 S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "T \u2208 S.powerset.erase S",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.stable",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Coordinates \u03a9 n m p),\n  \u2200 f \u2208 self.H, \u2200 (S : Finset (Fin m)), (self.keep S) f \u2208 self.H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.stableP",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Coordinates \u03a9 n m p),\n  \u2200 f \u2208 self.P, \u2200 (S : Finset (Fin m)), (self.keep S) f \u2208 self.P",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.P",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.sumKeep",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (C : HeatCube.Replicas.Coordinates \u03a9 n m p) (S : Finset (Fin m))\n  (f : HeatCube.Replicas.ArrayFn \u03a9 n), (C.keep S) f = \u2211 T, if T \u2286 S then (C.band T) f else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.survive",
+     "statement": "\u2200 {m : \u2115} (r : \u211d) (T : Finset (Fin m)), (\u2211 S, if T \u2286 S then HeatCube.w\u03b4 r S else 0) = r ^ T.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.tailBand",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} {C : HeatCube.Replicas.Coordinates \u03a9 n m p} {f : HeatCube.Replicas.ArrayFn \u03a9 n}\n  {d : \u2115}, C.tail d f \u2192 \u2200 (S : Finset (Fin m)), S.card < d \u2192 (C.band S) f = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ht",
+       "type": "C.tail d f",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "S.card < d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.two",
+     "statement": "\u2200 {\u03a9 : Type u_1} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Coordinates \u03a9 n m p) (i : Fin m),\n  {j | self.block j = i}.card = 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Coordinates.unique",
+     "statement": "\u2200 {m : \u2115} {V : Type u_2} [inst : AddCommGroup V] {F G : Finset (Fin m) \u2192 V},\n  (\u2200 (S : Finset (Fin m)), \u2211 T \u2208 S.powerset, F T = \u2211 T \u2208 S.powerset, G T) \u2192 \u2200 (S : Finset (Fin m)), F S = G S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (S : Finset (Fin m)), \u2211 T \u2208 S.powerset, F T = \u2211 T \u2208 S.powerset, G T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Independent.center",
+     "statement": "\u2200 {\u03a9 : Type u_2} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Independent \u03a9 n m p) (f g : HeatCube.Replicas.ArrayFn \u03a9 n),\n  f \u2208 self.P \u2227 g \u2208 self.Q \u2228 f \u2208 self.H \u2227 g \u2208 self.H \u2192\n    \u2200 (S : Finset (Fin m)) (x y : HeatCube.Point n) (i : Fin n),\n      self.block i \u2208 S \u2192 x i \u2260 y i \u2192 (self.law.avg fun a => (self.proj S) f a x * g a y) = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.P \u2227 g \u2208 self.Q \u2228 f \u2208 self.H \u2227 g \u2208 self.H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.block i \u2208 S",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x i \u2260 y i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Independent.decompose",
+     "statement": "\u2200 {\u03a9 : Type u_2} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Independent \u03a9 n m p),\n  \u2200 f \u2208 self.H, \u2211 S, (self.proj S) f = f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Independent.depends",
+     "statement": "\u2200 {\u03a9 : Type u_2} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Independent \u03a9 n m p),\n  \u2200 f \u2208 self.H,\n    \u2200 (S : Finset (Fin m)) (a : \u03a9) (x y : HeatCube.Point n),\n      (\u2200 (i : Fin n), self.block i \u2208 S \u2192 x i = y i) \u2192 (self.proj S) f a x = (self.proj S) f a y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (i : Fin n), self.block i \u2208 S \u2192 x i = y i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Independent.dual",
+     "statement": "\u2200 {\u03a9 : Type u_2} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Independent \u03a9 n m p),\n  \u2200 g \u2208 self.H, (fun a x => HeatCube.signedPower (2 - 2 / p) (g a x)) \u2208 self.Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "g \u2208 self.H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Independent.half",
+     "statement": "\u2200 {\u03a9 : Type u_2} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Independent \u03a9 n m p),\n  \u2200 f \u2208 self.P, (fun a x => HeatCube.signedPower (p / 2) (f a x)) \u2208 self.H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.P",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Independent.hh",
+     "statement": "\u2200 {\u03a9 : Type u_2} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Independent \u03a9 n m p),\n  \u2200 f \u2208 self.H, \u2200 g \u2208 self.H, \u2200 (x y : HeatCube.Point n), (fun a => f a x * g a y) \u2208 self.law.dom",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "g \u2208 self.H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Independent.incl",
+     "statement": "\u2200 {\u03a9 : Type u_2} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Independent \u03a9 n m p), self.P \u2264 self.H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 self.P",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Independent.pq",
+     "statement": "\u2200 {\u03a9 : Type u_2} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Independent \u03a9 n m p),\n  \u2200 f \u2208 self.P, \u2200 g \u2208 self.Q, \u2200 (x y : HeatCube.Point n), (fun a => f a x * g a y) \u2208 self.law.dom",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.P",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "g \u2208 self.Q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HeatCube.Replicas.Independent.project",
+     "statement": "\u2200 {\u03a9 : Type u_2} {n m : \u2115} {p : \u211d} (self : HeatCube.Replicas.Independent \u03a9 n m p),\n  \u2200 f \u2208 self.H, \u2200 (S T : Finset (Fin m)), (self.proj S) ((self.proj T) f) = if S = T then (self.proj T) f else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "f \u2208 self.H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 60,
+  "lean_lines": 7173,
+  "build_seconds": 34,
+  "challenge_sorries": 5,
+  "checked_at": "2026-12-27T21:44:10Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52174897494"
+ },
  "batchatco/bernoulli-zero-runs": {
   "repo": "batchatco/bernoulli-zero-runs",
   "path": "",
