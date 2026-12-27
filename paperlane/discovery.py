@@ -202,7 +202,13 @@ def readme_body(text):
     kept = []
     skip_level = None
     fence = None
-    for line in text.splitlines():
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        # Recognise underlined Markdown headings without rewriting fenced examples.
+        if not fence and index + 1 < len(lines) and re.fullmatch(r" {0,3}[A-Za-z][^\n]*", line):
+            underline = re.fullmatch(r" {0,3}(={3,}|-{3,})\s*", lines[index + 1])
+            if underline:
+                line = ("# " if underline[1][0] == "=" else "## ") + line.strip()
         if fence:
             if re.fullmatch(r" {0,3}" + fence[0] + "{" + str(len(fence)) + r",}\s*", line):
                 fence = None
@@ -229,7 +235,7 @@ def matches_paper(p, text):
     pid = re.escape(p["id"])
     domain = r"arxiv\.org" if p.get("source", "arxiv") == "arxiv" else r"hexagonmath\.org"
     source = "arxiv" if p.get("source", "arxiv") == "arxiv" else "hexagon"
-    qualified = rf"(?:{domain}/(?:abs|pdf)/|\b{source}\s*:?\s*){pid}(?:v\d+)?(?![\d.])"
+    qualified = rf"(?:{domain}/(?:abs|pdf)/|\b{source}\s*:?\s*){pid}(?:v\d+)?(?![\w]|\.\d)"
     title = comparable(p["title"])
     return bool(re.search(qualified, text, re.I)) or (len(title.split()) >= 5 and title in comparable(text))
 
@@ -268,9 +274,9 @@ def github_matches(p, token=None, get=github_json):
 def referenced_papers(text, source):
     """Extract explicit source-qualified paper IDs from a public repository README."""
     if source == "arxiv":
-        pattern = r"(?:arxiv\.org/(?:abs|pdf)/|\barxiv\s*:\s*)([0-9]{4}\.[0-9]{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7})(?:v[1-9]\d*)?(?![\d.])"
+        pattern = r"(?:arxiv\.org/(?:abs|pdf)/|\barxiv\s*:\s*)([0-9]{4}\.[0-9]{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7})(?:v[1-9]\d*)?(?![\w]|\.\d)"
     else:
-        pattern = r"(?:hexagonmath\.org/(?:abs|pdf)/|\bhexagon\s*:\s*)([0-9]{4}\.[0-9]{5})(?:v[1-9]\d*)?(?![\d.])"
+        pattern = r"(?:hexagonmath\.org/(?:abs|pdf)/|\bhexagon\s*:\s*)([0-9]{4}\.[0-9]{5})(?:v[1-9]\d*)?(?![\w]|\.\d)"
     return list(dict.fromkeys(re.findall(pattern, text, re.I)))[:10]
 
 

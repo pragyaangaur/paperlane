@@ -243,6 +243,18 @@ https://github.com/author/appendix-code
         with patch("paperlane.discovery.time.sleep"):
             self.assertEqual(discovery.github_matches(paper, get=get), [])
 
+    def test_pdf_and_sentence_end_identifiers_outside_underlined_references(self):
+        doc = ("https://arxiv.org/pdf/2601.12345v3.pdf and hexagon:2612.11111.\n"
+               "References\n----------\narXiv:2501.99999\n"
+               "Build\n=====\narXiv:2501.1234.\n")
+        body = discovery.readme_body(doc)
+        self.assertEqual(discovery.referenced_papers(body, "arxiv"), ["2601.12345", "2501.1234"])
+        self.assertEqual(discovery.referenced_papers(body, "hexagon"), ["2612.11111"])
+        p = {"id": "2601.12345", "title": "Example"}
+        self.assertTrue(discovery.matches_paper(p, body))
+        for suffix in ("6", ".2", "xyz"):
+            self.assertFalse(discovery.matches_paper(p, "arXiv:2601.12345" + suffix))
+
     def test_readme_match_and_source_namespaces(self):
         p = {'source': 'hexagon', 'id': '2612.12345', 'title': 'A long enough title to match'}
         self.assertFalse(discovery.matches_paper(p, 'arXiv:2612.12345'))
