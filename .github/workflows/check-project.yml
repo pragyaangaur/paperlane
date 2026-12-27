@@ -1,0 +1,96 @@
+name: Check one Lean project
+on:
+  workflow_call:
+    inputs:
+      project:
+        type: string
+        required: true
+      slot:
+        type: number
+        required: true
+      minutes:
+        type: number
+        required: true
+
+permissions: {}
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    permissions: {}
+    continue-on-error: true
+    timeout-minutes: ${{ inputs.minutes == 300 && 355 || 150 }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # Mathlib's compiled files take several gigabytes.
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build ${{ fromJSON(inputs.project).repo }}
+        env:
+          REPO: ${{ fromJSON(inputs.project).repo }}
+          PROJECT: ${{ fromJSON(inputs.project).path }}
+          REVISION: ${{ fromJSON(inputs.project).revision }}
+        run: python -m paperlane lean-run --repo "$REPO" --path "$PROJECT" --out result --minutes "${{ inputs.minutes }}" ${REVISION:+--revision "$REVISION"}
+
+      - name: Keep the end of the log
+        if: always()
+        run: tail -c 200000 result/build.log > result/build-tail.log || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lean-${{ inputs.slot }}
+          path: |
+            result/result.json
+            result/build-tail.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+  publish:
+    needs: compile
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: lean-${{ inputs.slot }}
+          path: results
+      - name: Validate this project's result and publish against current main
+        env:
+          PROJECT: ${{ inputs.project }}
+          MINUTES: ${{ inputs.minutes }}
+        run: |
+          planned=$(jq -cn --argjson project "$PROJECT" '{include:[$project]}')
+          kind=lean
+          extra=
+          if [[ "$MINUTES" == 300 ]]; then kind=long; extra=--keep-missing; fi
+          bash scripts/publish-build-data.sh "$kind" python -m paperlane lean-record $extra --folder results --expect "$planned" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      # The parent workflow still triggers a final deployment as a fallback.
+      - name: Refresh Pages without waiting for slower projects
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main -f incremental=true

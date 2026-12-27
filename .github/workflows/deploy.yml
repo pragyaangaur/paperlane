@@ -14,6 +14,11 @@ on:
     branches: [main]
     paths: ["scripts/legacy_bundle.py", "paperlane/**", "data/**", ".github/workflows/deploy.yml"]
   workflow_dispatch:
+    inputs:
+      incremental:
+        type: boolean
+        default: false
+        description: Skip deployment if this revision is already live
 
 permissions:
   contents: read
@@ -56,7 +61,7 @@ jobs:
           head=$(git rev-parse HEAD)
           live=$(curl -sf --max-time 30 "$SITE/commit.txt" || true)
           echo "main is $head, live site is ${live:-unknown}"
-          if [ "$live" = "$head" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+          if [ "$live" = "$head" ] && [ "${{ github.event_name != 'workflow_dispatch' || inputs.incremental }}" = true ]; then
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           else
             echo "deploy=true" >> "$GITHUB_OUTPUT"
