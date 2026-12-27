@@ -532025,6 +532025,921 @@
   "checked_at": "2026-12-10T07:43:59Z",
   "run": "https://github.com/pragyaangaur/Paperlane/actions/runs/48497116184"
  },
+ "michaelhaislip/online-scheduling": {
+  "repo": "michaelhaislip/online-scheduling",
+  "path": "formal",
+  "commit": "35382e888e4a9617c6da425492f8417f206d2f1f",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 96,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [
+   "verification/axioms.txt"
+  ],
+  "external_inputs": null,
+  "reports": [
+   "verification"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source": "pinned revision",
+  "requested_commit": "35382e888e4a9617c6da425492f8417f206d2f1f",
+  "theorems": 239,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 112,
+   "definitions": 77,
+   "types": 7,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 112,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "OnlineScheduling.Covers.nonempty",
+     "statement": "\u2200 {n : \u2115} {U : OnlineScheduling.Model},\n  (OnlineScheduling.Covers fun {n} => U) \u2192 \u2200 (I : OnlineScheduling.Input n), (U I).Nonempty",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hu",
+       "type": "OnlineScheduling.Covers fun {n} => U",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Covers.plans",
+     "statement": "\u2200 {U : OnlineScheduling.Model},\n  (OnlineScheduling.Covers fun {n} => U) \u2192 \u2200 (F : OnlineScheduling.Family), F.planA \u2208 U F.A \u2227 F.planB \u2208 U F.B",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hu",
+       "type": "OnlineScheduling.Covers fun {n} => U",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.atMostOne",
+     "statement": "\u2200 {q : \u2115} (s : Fin q \u2192 \u2115) (p t : \u2115), (\u2200 (i j : Fin q), i < j \u2192 s i + p \u2264 s j) \u2192 \u2211 i, OnlineScheduling.busy (s i) p t \u2264 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "sep",
+       "type": "\u2200 (i j : Fin q), i < j \u2192 s i + p \u2264 s j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.common",
+     "statement": "\u2200 (F : OnlineScheduling.Family) (g : OnlineScheduling.Rule F.D), (g.act F.A \u22ef).r \u2191F.T = (g.act F.B \u22ef).r \u2191F.T",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.costA",
+     "statement": "\u2200 (F : OnlineScheduling.Family), OnlineScheduling.Input.total F.planA = \u2191F.D ^ 2 * \u2191F.k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.costB",
+     "statement": "\u2200 (F : OnlineScheduling.Family), OnlineScheduling.Input.total F.planB = OnlineScheduling.Family.serialCost \u2191F.D \u2191F.k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.hk",
+     "statement": "\u2200 (self : OnlineScheduling.Family), 0 < self.k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.initial",
+     "statement": "\u2200 (F : OnlineScheduling.Family) (a : Bool) (S : (F.input a).Trajectory), \u2211 i, S.r 0 i = \u2191F.D * \u2191F.k + \u2191F.T * \u2191F.k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.loadA",
+     "statement": "\u2200 (F : OnlineScheduling.Family) (t : \u2115), \u2211 i, OnlineScheduling.busy (F.startA (F.idx.symm i)) (F.A.p i) t \u2264 \u2191(F.A.c t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.loadB",
+     "statement": "\u2200 (F : OnlineScheduling.Family) (t : \u2115), \u2211 i, OnlineScheduling.busy (F.startB (F.idx.symm i)) (F.B.p i) t \u2264 \u2191(F.B.c t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.lowerA",
+     "statement": "\u2200 (F : OnlineScheduling.Family) (S : F.A.Trajectory),\n  (\u2191F.D * \u2191F.k - F.mass (S.r \u2191F.T)) ^ 2 \u2264 2 * \u2191F.D * OnlineScheduling.Input.total S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.lowerB",
+     "statement": "\u2200 (F : OnlineScheduling.Family) (S : F.B.Trajectory), F.mass (S.r \u2191F.T) ^ 2 \u2264 2 * OnlineScheduling.Input.total S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.massBounds",
+     "statement": "\u2200 (F : OnlineScheduling.Family) (a : Bool) (S : (F.input a).Trajectory),\n  0 \u2264 F.mass (S.r \u2191F.T) \u2227 F.mass (S.r \u2191F.T) \u2264 \u2191F.D * \u2191F.k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.number",
+     "statement": "\u2200 (F : OnlineScheduling.Family), F.N = F.D * F.k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.optA",
+     "statement": "\u2200 (F : OnlineScheduling.Family), F.A.opt \u2264 \u2191F.D ^ 2 * \u2191F.k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.optB",
+     "statement": "\u2200 (F : OnlineScheduling.Family), F.B.opt \u2264 OnlineScheduling.Family.serialCost \u2191F.D \u2191F.k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.shortWork",
+     "statement": "\u2200 (F : OnlineScheduling.Family) (a : Bool) (S : (F.input a).Trajectory),\n  \u2191F.D * \u2191F.k - F.mass (S.r \u2191F.T) = \u2211 t, \u2211 j, (1 - S.r (\u2191F.T) (F.idx (Sum.inr (t, j))))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.splitSum",
+     "statement": "\u2200 (F : OnlineScheduling.Family) (f : OnlineScheduling.Jobs F.N \u2192 \u211d),\n  \u2211 i, f i = \u2211 i, f (F.idx (Sum.inl i)) + \u2211 t, \u2211 j, f (F.idx (Sum.inr (t, j)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Family.triangular",
+     "statement": "\u2200 (n : \u2115), \u2211 i, (\u2191\u2191i + 1) = \u2191n * (\u2191n + 1) / 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.Comparison.deadline",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (self : I.Comparison) (t : \u2115) (i : OnlineScheduling.Jobs n),\n  self.r t i \u2264 max (self.C i - \u2191t) 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.Comparison.feasible",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (self : I.Comparison) (t : \u2115),\n  OnlineScheduling.Slot (self.r t) (self.r (t + 1)) (I.c t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.Comparison.init",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (self : I.Comparison), self.r 0 = OnlineScheduling.realState I.p",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.Comparison.left",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (self : I.Comparison) (t : \u2115) (i : OnlineScheduling.Jobs n), 0 \u2264 self.r t i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.Comparison.nn",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (self : I.Comparison) (i : OnlineScheduling.Jobs n), 0 \u2264 self.C i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.Trajectory.capacity",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (self : I.Trajectory) (t : \u2115) (u v : \u211d),\n  \u2191t \u2264 u \u2192 u \u2264 v \u2192 v \u2264 \u2191t + 1 \u2192 \u2211 i, (self.r u i - self.r v i) \u2264 \u2191(I.c t) * (v - u)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191t \u2264 u",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "u \u2264 v",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "v \u2264 \u2191t + 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.Trajectory.dec",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (self : I.Trajectory) (u v : \u211d),\n  0 \u2264 u \u2192 u \u2264 v \u2192 \u2200 (i : OnlineScheduling.Jobs n), self.r v i \u2264 self.r u i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 u",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "u \u2264 v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.Trajectory.finished",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (self : I.Trajectory) (u : \u211d),\n  0 \u2264 u \u2192 \u2200 (i : OnlineScheduling.Jobs n), self.r u i = 0 \u2194 self.C i \u2264 u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.Trajectory.nn",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (self : I.Trajectory) (i : OnlineScheduling.Jobs n), 0 \u2264 self.C i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.Trajectory.nonneg",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (self : I.Trajectory) (u : \u211d),\n  0 \u2264 u \u2192 \u2200 (i : OnlineScheduling.Jobs n), 0 \u2264 self.r u i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.Trajectory.speed",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (self : I.Trajectory) (u v : \u211d),\n  0 \u2264 u \u2192 u \u2264 v \u2192 \u2200 (i : OnlineScheduling.Jobs n), self.r u i - self.r v i \u2264 v - u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 u",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "u \u2264 v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.Trajectory.start",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (self : I.Trajectory), self.r 0 = OnlineScheduling.realState I.p",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.active",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (i : OnlineScheduling.Jobs n) (t : \u2115), 0 < I.R t i \u2194 t < I.finish i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.caps",
+     "statement": "\u2200 {n : \u2115} (self : OnlineScheduling.Input n) (t : \u2115), 1 \u2264 self.c t \u2227 self.c t \u2264 self.m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.competitive",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (offline : Set I.Trajectory),\n  offline.Nonempty \u2192 0 < I.D \u2192 I.cost \u2264 \u2191I.D * sInf ((fun S => \u2211 i, S.C i) '' offline)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hne",
+       "type": "offline.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "pos",
+       "type": "0 < I.D",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.continuousStrong",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (S : I.Trajectory), I.cost \u2264 \u2211 i, \u2191(I.p i) * S.C i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.count_le",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (t : \u2115),\n  I.count t \u2264 OnlineScheduling.excess (OnlineScheduling.realState (I.R t)) 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.counting",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n), I.cost = \u2211 t \u2208 Finset.range I.W, I.count t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.decreases",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (t : \u2115) (i : OnlineScheduling.Jobs n), I.R (t + 1) i \u2264 I.R t i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.doneBy",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (i : OnlineScheduling.Jobs n), I.R I.W i = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.endpoint",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (t : \u2115) (i : OnlineScheduling.Jobs n), I.piece t (\u2191t + 1) i = \u2191(I.R (t + 1) i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.factor",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (S : I.Comparison), I.cost \u2264 \u2191I.D * \u2211 i, S.C i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.finishes",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (i : OnlineScheduling.Jobs n), \u2203 t, I.R t i = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.interval",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (S : I.Trajectory) (a b k : \u2115),\n  a \u2264 b \u2192 (\u2200 (t : \u2115), a \u2264 t \u2192 t < b \u2192 I.c t \u2264 k) \u2192 \u2211 i, (S.r (\u2191a) i - S.r (\u2191b) i) \u2264 \u2191k * (\u2191b - \u2191a)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ab",
+       "type": "a \u2264 b",
+       "type_truncated": false
+      },
+      {
+       "name": "cap",
+       "type": "\u2200 (t : \u2115), a \u2264 t \u2192 t < b \u2192 I.c t \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.legal",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (t : \u2115), OnlineScheduling.Picks (I.R t) (I.c t) (I.crew t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.localPath",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (t : \u2115) (u : \u211d),\n  \u2191t \u2264 u \u2192 u \u2264 \u2191t + 1 \u2192 \u2200 (i : OnlineScheduling.Jobs n), I.path u i = I.piece t u i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "lo",
+       "type": "\u2191t \u2264 u",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "u \u2264 \u2191t + 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.offlineBound",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n), 0 < I.D \u2192 \u2211 i, I.witness.C i \u2264 \u2191I.D * sInf (Set.range fun S => \u2211 i, S.C i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "pos",
+       "type": "0 < I.D",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.online",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (c' : \u2115 \u2192 \u2115) (t : \u2115),\n  (\u2200 u < t, I.c u = c' u) \u2192 I.R t = OnlineScheduling.run I.p c' t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "same",
+       "type": "\u2200 u < t, I.c u = c' u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.opt_le",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (S : I.Trajectory), I.opt \u2264 OnlineScheduling.Input.total S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.remaining",
+     "statement": "\u2200 {n : \u2115} (I : OnlineScheduling.Input n) (t : \u2115), OnlineScheduling.level (I.R t) 0 \u2264 I.W - t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "OnlineScheduling.Input.serial",
+     "statement": "\u2200 {n : \u2115} {I : OnlineScheduling.Input n} (S : I.Trajectory) (a : \u2115),\n  (\u2200 t \u2265 a, I.c t = 1) \u2192 \u2200 (v : \u211d), \u2191a \u2264 v \u2192 \u2211 i, (S.r (\u2191a) i - S.r v i) \u2264 v - \u2191a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "cap",
+       "type": "\u2200 t \u2265 a, I.c t = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "av",
+       "type": "\u2191a \u2264 v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 13,
+  "lean_lines": 1724,
+  "build_seconds": 15,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-27T04:28:11Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52055476535"
+ },
  "michielkosters/lean": {
   "repo": "michielkosters/lean",
   "path": "f_dp_universal_optimality/lean",
