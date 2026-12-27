@@ -51,3 +51,23 @@ class OverviewTests(unittest.TestCase):
                 info = json.loads((dataset / (key.replace(":", "/") + ".json")).read_text())
                 self.assertEqual(info["key"], key)
                 self.assertIn("/lean/records/", info["projects"][0]["record_url"])
+
+
+class SimilarityTests(unittest.TestCase):
+    def test_review_ranking_does_not_publish_or_confuse_numbers(self):
+        from paperlane import similarity
+        import copy
+        papers = {
+            "arxiv:1": dict(title="Earlier work", status=["builds"], repos=[{"repo": "x/erdos-216"}, {"repo": "x/erdos-2160"}]),
+            "hexagon:2": dict(title="Erdős problem 216 in Lean 4", status=["unlocated"], repos=[])}
+        before = copy.deepcopy(papers)
+        lead, = similarity.review(papers)
+        self.assertEqual([c["repo"] for c in lead["candidates"]], ["x/erdos-216"])
+        self.assertEqual(papers, before)
+        self.assertEqual(similarity.terms("Lužar–Soták in Lean 4"), {"luzar", "sotak"})
+
+    def test_review_filters_private_repositories(self):
+        from paperlane import similarity
+        papers = {"arxiv:1": dict(title="Some graph coloring bounds in Lean", status=["unlocated"], repos=[])}
+        with patch.object(similarity, "github", return_value={"items": [{"full_name":"x/graph-coloring-bounds","private":True}]}), patch.object(similarity.time,"sleep"):
+            self.assertFalse(list(similarity.review(papers, 1)))

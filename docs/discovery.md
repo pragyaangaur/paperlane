@@ -42,3 +42,9 @@ When a paper links a tagged GitHub tree or release, discovery resolves the cited
 A bare Lake command can exit successfully without building a library when no default target is configured. The checker tries the project's declared Lean libraries explicitly in that case, within the original build time limit. It reads the Lake configuration to locate configured build output and removes prior compiler products inside the checkout. Projects requiring different commands can have a reviewed recipe in `data/lean-documentation.json` for the exact repository commit and project path. Custom checks run those commands in the same isolated runners, require the declared module objects, and independently replay them with `leanchecker`. A recipe with partial scope produces a grey partial-check badge and describes its scope even when every named target passes.
 
 When authors document a custom build that the current runner cannot reproduce, a revision-specific note records the instructions and marks the check incomplete. This keeps unsupported build systems separate from compiler errors in the actual verification commands.
+
+## Reviewing possible matches
+
+After building the site, run `python -m paperlane.similarity` to rank unlocated titles against repository names in the local catalogue. Add `--searches 10` to also query public Lean repositories through an authenticated GitHub CLI. The optional search compares descriptions and the beginning of each README after removing reference sections. Only unresolved papers with Lean in the title use the external search budget.
+
+The output is JSON Lines for private review. Coverage measures the share of weighted title terms found, with less weight given to common words. It is not a probability. Shared terminology is common in mathematics. Confirm the exact paper, author, relevant source revision and Lake project before adding any link. The tool cannot publish observations or queue builds.
