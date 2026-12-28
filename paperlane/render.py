@@ -1274,12 +1274,14 @@ def write_build_dataset(out, entries, results, licences, base):
     manifest = {"schema": 1, "file": "builds.jsonl", "sha256": hashlib.sha256(data).hexdigest(),
                 "rows": len(rows), "repositories": len({row["repo"] for row in rows}), "bytes": len(data),
                 "base_url": base, "revision": os.environ.get("PAPERLANE_DATA_REVISION") or None}
+    manifest["bundle"] = "builds.zip"
     manifest["downloads"] = coverage.snapshots(dataset, rows, manifest["revision"])
     snapshots = Path("data/snapshots")
     if snapshots.is_dir():
         shutil.copytree(snapshots, dataset / "snapshots", dirs_exist_ok=True)
         manifest["archives"] = [f"snapshots/{f.name}" for f in sorted(snapshots.glob("*.zip"), reverse=True)]
     (dataset / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    coverage.write_bundle(dataset)
 
 
 def declaration_summary(mappings):
@@ -1436,7 +1438,7 @@ def public_overview(out, entries, results, history, archives, base, built):
 {comparison_panel(comparisons)}
 <h2>Download the research dataset</h2>
 <p>One row per paper and matched repository. Includes toolchains, proof gaps and links to build receipts. Source archives are separate.</p>
-<p><a download href="lean/v1/builds.csv">CSV</a> · <a download href="lean/v1/builds.json">JSON</a> · <a download href="lean/v1/builds.jsonl">JSON Lines</a></p>
+<p><a download href="lean/v1/builds.zip">All formats and checksums (ZIP)</a> · <a download href="lean/v1/builds.csv">CSV</a> · <a download href="lean/v1/builds.json">JSON</a> · <a download href="lean/v1/builds.jsonl">JSON Lines</a></p>
 {f'<p>Fixed snapshots · {archive_links}</p>' if archive_links else ""}
 <p><a href="lean/v1/stats.json">Statistics JSON</a> · <a href="lean/v1/manifest.json">Dataset manifest</a> · <a href="authors.html">Find an author</a></p></div>"""
     (out / "stats.html").write_text(page("Build coverage · Paperlane", body, "", built, base=base, path="stats.html", active="stats"))

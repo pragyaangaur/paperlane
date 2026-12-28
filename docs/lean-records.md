@@ -111,6 +111,8 @@ A paper with at least one matching repository or source archive receipt is check
 
 Repository reports compare an unsuccessful observation with the last recorded clean build. Only a changed commit with a known matching directory and new failures or proof gaps triggers a possible regression. Timeouts, incomplete observations and missing historical directory data remain inconclusive. A comparison link identifies a range of changes, without attributing the cause to a particular commit.
 
+Use the [current dataset ZIP](https://pragyaangaur.dev/paperlane/lean/v1/builds.zip) when comparing formats or verifying checksums. It contains CSV, JSON, JSON Lines and the matching manifest from one deployment. Verify against the manifest inside the ZIP. Separate requests during publication can see different revisions. Save the bundle with its revision for reproducibility. The URL follows the latest deployment.
+
 The [CSV](https://pragyaangaur.dev/paperlane/lean/v1/builds.csv), [JSON](https://pragyaangaur.dev/paperlane/lean/v1/builds.json) and JSON Lines formats share one row per matched paper and repository. Source archive records are separate. The CSV quotes formula-like text with a leading apostrophe. Read IDs as strings to preserve trailing zeros. Use JSON for native types and exact values. Missing measurements must not be interpreted as zero. A count of warnings is not a count of missing mathematical proofs.
 
 The v1 manifest includes the source revision and download digests. Fixed ZIP snapshots include both formats and a checksum manifest. Cite the full revision and the receipt links. Paperlane's own data is CC BY 4.0. Original works and repository content retain their respective rights.

@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import re
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from . import leancheck
 
@@ -70,3 +71,9 @@ def snapshots(dataset, rows, revision):
         (dataset / filename).write_bytes(data)
         entries[filename] = dict(sha256=hashlib.sha256(data).hexdigest(), bytes=len(data))
     return entries
+
+def write_bundle(dataset):
+    """Package one immutable set of bytes per response, even during a rollout."""
+    with ZipFile(dataset / "builds.zip", "w") as bundle:
+        for name in ("manifest.json", "builds.jsonl", "builds.json", "builds.csv"):
+            bundle.writestr(ZipInfo(name), (dataset / name).read_bytes(), compress_type=ZIP_DEFLATED)

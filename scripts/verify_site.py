@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import sys
+from zipfile import ZipFile
 
 
 def verify_site(site):
@@ -36,6 +37,14 @@ def verify_site(site):
         raise ValueError("Build rows differ between manifest, JSON and JSONL")
     if sum(1 for _ in csv.DictReader(io.StringIO(table.decode()))) != len(rows):
         raise ValueError("Wrong number of CSV rows")
+
+    with ZipFile(api / "builds.zip") as bundle:
+        names = ["manifest.json", "builds.jsonl", "builds.json", "builds.csv"]
+        if sorted(bundle.namelist()) != sorted(names):
+            raise ValueError("Unexpected dataset bundle contents")
+        for name in names:
+            if bundle.read(name) != (api / name).read_bytes():
+                raise ValueError(f"Stale dataset bundle member: {name}")
 
     receipts = {}
     for row in rows:
