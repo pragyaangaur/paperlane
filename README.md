@@ -8,7 +8,7 @@ Paperlane looks for Lean code behind mathematics papers on arXiv and Hexagon and
 
 Paste an arXiv or Hexagon paper link into the homepage to run a one-off check. No account is needed. A fresh check starts automatically and its result stays at your request link for 24 hours. One-off checks do not enter the public catalogue. The daily service independently finds and checks Lean projects.
 
-One-off requests use a bounded anonymous queue. A small connected request service passes the paper to the same isolated GitHub Actions build jobs; there is no GitHub token in the browser.
+The anonymous queue runs up to 12 active checks, with up to three active links per IP. Simultaneous checks of the same source, identifier and version share one job. Each request has its own temporary link and view key. Anyone with the complete link can see that result. Paper identifiers and logs may appear in public GitHub Actions. The browser never receives a GitHub token. Aggregate slot usage is available from the request service at `GET /api/capacity`.
 
 ## What a check records
 

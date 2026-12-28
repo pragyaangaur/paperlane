@@ -56,7 +56,16 @@ async function cleanup(db, now) {
   await db.prepare("DELETE FROM requests WHERE expires_at <= ?").bind(now).run();
 }
 
-async function submit(request, env, now) {
+// Count active links across both original and joined tickets, including
+// yesterday's pseudonym. Both inserts enforce this in the write statement.
+const visitorCount = `(SELECT COUNT(*) FROM (
+  SELECT actor FROM requests WHERE state IN ('queued','checking')
+  UNION ALL
+  SELECT v.actor FROM request_viewers v JOIN requests r ON r.id=v.request_id
+  WHERE r.state IN ('queued','checking')
+) WHERE actor IN (?,?,?))`;
+
+async function submit(request, env, now, ctx) {
   if (!origins.has(request.headers.get("Origin"))) return response(request, {message: "Open Paperlane to request a check."}, 403);
   let ref;
   try { ref = paperRef((await body(request, 512)).paper); } catch { return response(request, {message: "Enter a valid paper link."}, 400); }
@@ -72,20 +81,28 @@ async function submit(request, env, now) {
   const viewKey = crypto.randomUUID() + crypto.randomUUID();
   const viewHash = await digest(viewKey, env.PAPERLANE_WORKER_SECRET);
   await cleanup(env.DB, now);
-  // A single atomic insert enforces both limits under concurrent submissions.
-  // Completed checks release capacity while their private links remain available.
   const accepted = await env.DB.prepare(`INSERT INTO requests (id,paper_ref,actor,created_at,updated_at,expires_at,viewer_hash)
     SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM requests WHERE state IN ('queued','checking')) < ?
-    AND (? IS NULL OR (SELECT COUNT(*) FROM requests WHERE actor IN (?,?,?) AND state IN ('queued','checking')) < ?)
-    RETURNING id,state`).bind(id,ref,actor,now,now,now + 2*day,viewHash,maxActive,actor,...actors,maxPerActor).first();
-  if (!accepted) {
-    const counts = await env.DB.prepare(`SELECT COUNT(*) AS total, COUNT(CASE WHEN actor IN (?,?,?) THEN 1 END) AS visitor
+    AND NOT EXISTS (SELECT 1 FROM requests WHERE paper_ref=? AND state IN ('queued','checking'))
+    AND (? IS NULL OR ${visitorCount} < ?) RETURNING id`)
+    .bind(id,ref,actor,now,now,now + 2*day,viewHash,maxActive,ref,actor,...actors,maxPerActor).first();
+  if (accepted) {
+    if (env.PAPERLANE_ACTIONS_TOKEN) ctx.waitUntil(wakeWorker(env));
+  } else {
+    // Only share work still in flight for the exact source, ID and version.
+    const joined = await env.DB.prepare(`INSERT INTO request_viewers (id,request_id,viewer_hash,actor,created_at)
+      SELECT ?,r.id,?,?,? FROM requests r WHERE r.paper_ref=? AND r.state IN ('queued','checking')
+      AND (SELECT COUNT(*) FROM request_viewers WHERE request_id=r.id) < 127
+      AND (? IS NULL OR ${visitorCount} < ?) ORDER BY r.created_at DESC LIMIT 1 RETURNING id`)
+      .bind(id,viewHash,actor,now,ref,actor,...actors,maxPerActor).first();
+    if (joined) return response(request, {id, view_key: viewKey, state: "queued", paper_ref: ref}, 202);
+    const counts = await env.DB.prepare(`SELECT COUNT(*) AS total, ${visitorCount} AS visitor
       FROM requests WHERE state IN ('queued','checking')`).bind(...actors).first();
     const message = counts.total >= maxActive
       ? "All check slots are busy right now. Please try again in a few minutes."
       : counts.visitor >= maxPerActor
         ? "You have three checks waiting or running. Try again when one finishes."
-        : "A check slot just opened. Please try again.";
+        : "Please try this paper again in a few minutes.";
     return response(request, {message}, 429);
   }
   return response(request, {id, view_key: viewKey, state: "queued", paper_ref: ref}, 202);
@@ -187,7 +204,12 @@ async function refreshProgress(env, ctx, row, now) {
 
 async function status(request, env, ctx, id, now) {
   if (!ticketId.test(id)) return response(request, {message: "Check request not found."}, 404);
-  const read = () => env.DB.prepare("SELECT id,paper_ref,paper_title,state,result,created_at,viewer_hash,run_id,run_attempt,claim,attempts,progress FROM requests WHERE id=? AND expires_at>?").bind(id,now).first();
+  const read = () => env.DB.prepare(`SELECT r.id,r.paper_ref,r.paper_title,r.state,r.result,
+    COALESCE(v.created_at,r.created_at) AS created_at, COALESCE(v.viewer_hash,r.viewer_hash) AS viewer_hash,
+    r.run_id,r.run_attempt,r.claim,r.attempts,r.progress FROM requests r
+    LEFT JOIN request_viewers v ON v.id=? AND v.request_id=r.id
+    WHERE r.id=COALESCE((SELECT request_id FROM request_viewers WHERE id=?),?) AND r.expires_at>?`)
+    .bind(id,id,id,now).first();
   let row = await read();
   if (!row) return response(request, {message: "This check has expired or could not be found."}, 404);
   if (row.viewer_hash) {
@@ -196,7 +218,7 @@ async function status(request, env, ctx, id, now) {
   }
   if (await refreshProgress(env,ctx,row,now)) row = await read() || row;
   const progress = row.progress ? JSON.parse(row.progress) : null;
-  return response(request, {id: row.id, paper_ref: row.paper_ref, title: row.paper_title, state: row.state, created_at: row.created_at,
+  return response(request, {id, paper_ref: row.paper_ref, title: row.paper_title, state: row.state, created_at: row.created_at,
     attempt: row.attempts, progress, result: row.result ? JSON.parse(row.result) : null});
 }
 
@@ -250,9 +272,11 @@ export default {
     const now = Math.floor(Date.now()/1000);
     try {
       if (path === "/api/check" && request.method === "POST") {
-        const accepted = await submit(request,env,now);
-        if (accepted.status === 202 && env.PAPERLANE_ACTIONS_TOKEN) ctx.waitUntil(wakeWorker(env));
-        return accepted;
+        return await submit(request,env,now,ctx);
+      }
+      if (path === "/api/capacity" && request.method === "GET") {
+        const {active} = await env.DB.prepare("SELECT COUNT(*) AS active FROM requests WHERE state IN ('queued','checking') AND expires_at>?").bind(now).first();
+        return response(request,{active,limit:maxActive});
       }
       if (path.startsWith("/api/check/") && request.method === "GET") return await status(request,env,ctx,path.slice(11),now);
       if (path.startsWith("/api/worker/") && request.method === "POST") {

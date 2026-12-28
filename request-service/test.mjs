@@ -10,6 +10,7 @@ function fixture(options={}) {
   sqlite.exec(readFileSync(new URL('./drizzle/0001_view_key.sql', import.meta.url), 'utf8'));
   sqlite.exec(readFileSync(new URL('./drizzle/0002_progress.sql', import.meta.url), 'utf8'));
   sqlite.exec(readFileSync(new URL('./drizzle/0003_paper_title.sql', import.meta.url), 'utf8'));
+  sqlite.exec(readFileSync(new URL('./drizzle/0004_viewers.sql', import.meta.url), 'utf8'));
   const DB = {prepare(sql) { return {bind(...args) { const statement=sqlite.prepare(sql); return {first:async()=>statement.get(...args),run:async()=>statement.run(...args)}; }}; }};
   const secret='test-secret';
   const env={DB,PAPERLANE_WORKER_SECRET:secret,...options.env};
@@ -70,7 +71,7 @@ test('global capacity releases as checks finish and visitor limit survives midni
   const now=t.mock.method(Date,'now',()=>Date.UTC(2026,11,24,23,59));
   for(let i=1;i<=12;i++) {
     const ip='192.0.2.'+Math.ceil(i/3);
-    assert.equal((await call('/api/check','POST',{paper:'arxiv:2612.02508'},false,'https://pragyaangaur.dev','',ip)).status,202);
+    assert.equal((await call('/api/check','POST',{paper:'arxiv:2612.'+String(10000+i)},false,'https://pragyaangaur.dev','',ip)).status,202);
     if(i===3) {
       now.mock.mockImplementation(()=>Date.UTC(2026,11,25,0,1));
       const rejected=await call('/api/check','POST',{paper:'arxiv:2612.02508'});
@@ -94,6 +95,7 @@ test('an accepted request wakes only the configured Paperlane workflow', async()
     const {call}=fixture({env:{PAPERLANE_ACTIONS_TOKEN:'test-action-token'},ctx:{waitUntil(value){pending=value;}}});
     assert.equal((await call('/api/check','POST',{paper:'hexagon:2612.07136v1'})).status,202);
     await pending;
+    assert.equal((await call('/api/check','POST',{paper:'hexagon:2612.07136v1'})).status,202);
     assert.equal(calls.length,1);
     assert.equal(calls[0].url,'https://api.github.com/repos/pragyaangaur/paperlane/actions/workflows/one-off-requests.yml/dispatches');
     assert.deepEqual(JSON.parse(calls[0].options.body),{ref:'main'});
@@ -192,4 +194,43 @@ test('paper titles arrive during discovery and interrupted runs retry only once'
   assert.match(final.data.result.message,/interrupted twice/);
   assert.equal(dispatches,2);
   assert.equal((await call('/api/worker/claim','POST',undefined,true)).data.request,null);
+});
+
+test('a burst shares one job, separate keys and expiry', async()=>{
+
+  const {call,sqlite}=fixture();
+  const submit=(i,paper='arxiv:2612.10001v1')=>call('/api/check','POST',{paper},false,'https://pragyaangaur.dev','','192.0.2.'+i);
+  const tickets=await Promise.all(Array.from({length:100},(_,i)=>submit(i)));
+  assert.ok(tickets.every(t=>t.status===202));
+  assert.equal(new Set(tickets.map(t=>t.data.id)).size,100);
+  assert.deepEqual((await call('/api/capacity')).data,{active:1,limit:12});
+  const job=(await call('/api/worker/claim','POST',undefined,true)).data.request;
+  const root=tickets.find(t=>t.data.id===job.id).data;
+  const other=tickets.find(t=>t.data.id!==job.id).data;
+  const get=(t,key=t.view_key)=>call('/api/check/'+t.id,'GET',undefined,false,'https://pragyaangaur.dev',key);
+  assert.equal((await get(other,root.view_key)).status,404);
+  assert.equal((await get(root,other.view_key)).status,404);
+  assert.equal((await get(other)).data.id,other.id);
+  assert.equal((await get(other)).data.state,'checking');
+  for(const ref of ['arxiv:2612.10001','arxiv:2612.10001v2','hexagon:2612.10001v1']) assert.equal((await submit(110+ref.length,ref)).status,202);
+  assert.equal((await call('/api/capacity')).data.active,4);
+  await call('/api/worker/finish','POST',{id:job.id,claim:job.claim,result:{state:'no-code'}},true);
+  assert.equal((await get(other)).data.state,'no-code');
+  assert.equal((await submit(1)).status,202);
+  assert.equal((await call('/api/capacity')).data.active,4);
+  sqlite.prepare('UPDATE requests SET expires_at=1 WHERE id=?').run(root.id);
+  await submit(2);
+  assert.equal((await get(other)).status,404);
+  assert.equal(sqlite.prepare('SELECT count(*) AS n FROM request_viewers WHERE request_id=?').get(root.id).n,0);
+});
+
+test('distinct simultaneous jobs stay within capacity, including joins at capacity',async()=>{
+  const {call}=fixture();
+  const submit=(n,ip=n)=>call('/api/check','POST',{paper:'arxiv:2612.'+(20000+n)},false,'https://pragyaangaur.dev','','192.0.2.'+ip);
+  const replies=await Promise.all(Array.from({length:100},(_,i)=>submit(i)));
+  assert.equal(replies.filter(r=>r.status===202).length,12);
+  assert.equal(replies.filter(r=>r.status===429).length,88);
+  const index=replies.findIndex(r=>r.status===202);
+  for(let i=0;i<3;i++) assert.equal((await submit(index,200)).status,202);
+  assert.equal((await submit(index,200)).status,429);
 });
