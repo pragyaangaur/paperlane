@@ -881506,6 +881506,978 @@
   "checked_at": "2026-12-26T03:00:58Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/51879871382"
  },
+ "spitters/refinement-wp": {
+  "repo": "spitters/refinement-wp",
+  "path": "",
+  "commit": "d296f2395d3f1b547816bb5a8aac77acc0ea6c5e",
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 19,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": null,
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 330,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 226,
+   "definitions": 110,
+   "types": 19,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 226,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "RefinementWP.AbstractWP.bind",
+     "statement": "\u2200 {m : Type v \u2192 Type u} [inst : Monad m] {Pred : Type w} {EPosts : Type w'} [inst_1 : Std.WP.Assertion Pred]\n  [inst_2 : Std.WP.Assertion EPosts] [inst_3 : Std.WP.WPMonad m Pred EPosts] [RefinementWP.WPMonadExact m]\n  {\u03b1 \u03b2 : Type v} (x : m \u03b1) (f : \u03b1 \u2192 m \u03b2) {px : (\u03b1 \u2192 Pred) \u2192 EPosts \u2192 Pred} {pf : \u03b1 \u2192 (\u03b2 \u2192 Pred) \u2192 EPosts \u2192 Pred}\n  [hx : RefinementWP.AbstractWP x px] [hf : \u2200 (v : \u03b1), RefinementWP.AbstractWP (f v) (pf v)],\n  RefinementWP.AbstractWP (x >>= f) fun Q E => px (fun v => pf v Q E) E",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.RefinementWP.Tactic.3640351540._hygCtx._hyg.21",
+       "type": "RefinementWP.WPMonadExact m",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "RefinementWP.AbstractWP x px",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "\u2200 (v : \u03b1), RefinementWP.AbstractWP (f v) (pf v)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.AbstractWP.optD",
+     "statement": "\u2200 {A B : Type} (f : A \u2192 Option (B \u00d7 A)),\n  RefinementWP.AbstractWP (RefinementWP.optD f) fun Qa x a =>\n    match f a with\n    | some p => Qa p.fst p.snd\n    | none => False",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.AbstractWP.pure",
+     "statement": "\u2200 {m : Type v \u2192 Type u} [inst : Monad m] {Pred : Type w} {EPosts : Type w'} [inst_1 : Std.WP.Assertion Pred]\n  [inst_2 : Std.WP.Assertion EPosts] [inst_3 : Std.WP.WPMonad m Pred EPosts] [RefinementWP.WPMonadExact m] {\u03b1 : Type v}\n  (x : \u03b1), RefinementWP.AbstractWP (pure x) fun Q x_1 => Q x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.RefinementWP.Tactic.3537041524._hygCtx._hyg.21",
+       "type": "RefinementWP.WPMonadExact m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.AbstractWP.self",
+     "statement": "\u2200 {AProg : Type u} {AVal : Type v} {APred : Type w} {AE : Type w'} [inst : Std.WP.Assertion APred]\n  [inst_1 : Std.WP.Assertion AE] [inst_2 : Std.WP.WP AProg AVal APred AE] (a : AProg),\n  RefinementWP.AbstractWP a (Std.WP.wp a)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.AbstractWP.wp_eq",
+     "statement": "\u2200 {AProg : Type u} {AVal : Type v} {APred : Type w} {AE : Type w'} {inst : Std.WP.Assertion APred}\n  {inst_1 : Std.WP.Assertion AE} {inst_2 : Std.WP.WP AProg AVal APred AE} {a : AProg}\n  {pre : outParam ((AVal \u2192 APred) \u2192 AE \u2192 APred)} [self : RefinementWP.AbstractWP a pre] (Qa : AVal \u2192 APred) (Ea : AE),\n  Std.WP.wp a Qa Ea = pre Qa Ea",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "RefinementWP.AbstractWP a pre",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.CompileCall.refines",
+     "statement": "\u2200 {mc ma : Type v \u2192 Type u} {inst : Monad mc} {inst_1 : Monad ma} {CPred APred : Type w} {CE AE : Type w'}\n  {inst_2 : Std.WP.Assertion CPred} {inst_3 : Std.WP.Assertion APred} {inst_4 : Std.WP.Assertion CE}\n  {inst_5 : Std.WP.Assertion AE} {inst_6 : Std.WP.WPMonad mc CPred CE} {inst_7 : Std.WP.WPMonad ma APred AE}\n  {\u03b1' : Type v} {\u03b1 : outParam (Type v)} {a : ma \u03b1'} {c : outParam (mc \u03b1)} {\u03b3 : RefinementWP.Concretization CPred APred}\n  {eps : AE \u2192 CE} {pre : outParam Prop} {R : outParam (\u03b1 \u2192 \u03b1' \u2192 CPred)}\n  [self : RefinementWP.CompileCall a c \u03b3 eps pre R], pre \u2192 RefinementWP.Refines Order.top \u03b3 eps c a R",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "RefinementWP.CompileCall a c \u03b3 eps pre R",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "pre",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.CompileExamples.addX_compile",
+     "statement": "\u2200 (n : Nat),\n  RefinementWP.CompileCall (RefinementWP.StepExamples.addFst n) (RefinementWP.StepExamples.addX n)\n    (RefinementWP.Concretization.ofStateRel RefinementWP.TacticExamples.RegsRel) (fun x => Order.bot) True\n    fun x x_1 x_2 => True",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.CompileExamples.compile_dbl_get",
+     "statement": "\u2203 c,\n  RefinementWP.Refines Order.top RefinementWP.Concretization.id (fun x => Order.bot) c\n    (do\n      RefinementWP.CompileExamples.dblS\n      let v \u2190 RefinementWP.CompileExamples.getS\n      pure (v + 1))\n    fun v b x => v = b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.CompileExamples.compile_dbl_get_explicit",
+     "statement": "RefinementWP.Refines Order.top RefinementWP.Concretization.id (fun x => Order.bot)\n  (do\n    RefinementWP.CompileExamples.dblC\n    let v \u2190 get\n    pure (v + 1))\n  (do\n    RefinementWP.CompileExamples.dblS\n    let v \u2190 RefinementWP.CompileExamples.getS\n    pure (v + 1))\n  fun v b x => v = b",
+     "expanded_statement": "\u2200 (x : Nat),\n  Order.PartialOrder.rel (Order.top x)\n    (RefinementWP.wrp RefinementWP.Concretization.id (fun x => Order.bot)\n      (do\n        RefinementWP.CompileExamples.dblC\n        let v \u2190 get\n        pure (v + 1))\n      (do\n        RefinementWP.CompileExamples.dblS\n        let v \u2190 RefinementWP.CompileExamples.getS\n        pure (v + 1))\n      (fun v b x => v = b) x)",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Order.top x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.CompileExamples.compile_swap_add",
+     "statement": "\u2203 c,\n  RefinementWP.Refines Order.top (RefinementWP.Concretization.ofStateRel RefinementWP.TacticExamples.RegsRel)\n    (fun x => Order.bot) c\n    (do\n      RefinementWP.optD fun a => some ((), a.snd, a.fst)\n      let v \u2190 RefinementWP.StepExamples.readFst\n      RefinementWP.StepExamples.addFst v)\n    fun x x_1 x_2 => True",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.CompileExamples.compile_swap_add_explicit",
+     "statement": "RefinementWP.Refines Order.top (RefinementWP.Concretization.ofStateRel RefinementWP.TacticExamples.RegsRel)\n  (fun x => Order.bot)\n  (do\n    RefinementWP.TacticExamples.swap\n    let v \u2190 RefinementWP.StepExamples.readX\n    RefinementWP.StepExamples.addX v)\n  (do\n    RefinementWP.optD fun a => some ((), a.snd, a.fst)\n    let v \u2190 RefinementWP.StepExamples.readFst\n    RefinementWP.StepExamples.addFst v)\n  fun x x_1 x_2 => True",
+     "expanded_statement": "\u2200 (x : RefinementWP.TacticExamples.Regs),\n  Order.PartialOrder.rel (Order.top x)\n    (RefinementWP.wrp (RefinementWP.Concretization.ofStateRel RefinementWP.TacticExamples.RegsRel) (fun x => Order.bot)\n      (do\n        RefinementWP.TacticExamples.swap\n        let v \u2190 RefinementWP.StepExamples.readX\n        RefinementWP.StepExamples.addX v)\n      (do\n        RefinementWP.optD fun a => some ((), a.snd, a.fst)\n        let v \u2190 RefinementWP.StepExamples.readFst\n        RefinementWP.StepExamples.addFst v)\n      (fun x x_1 x_2 => True) x)",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Order.top x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.CompileExamples.dblC_compile",
+     "statement": "RefinementWP.CompileCall RefinementWP.CompileExamples.dblS RefinementWP.CompileExamples.dblC\n  RefinementWP.Concretization.id (fun x => Order.bot) True fun x x_1 x_2 => True",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.CompileExamples.get_compile",
+     "statement": "RefinementWP.CompileCall RefinementWP.CompileExamples.getS get RefinementWP.Concretization.id (fun x => Order.bot) True\n  fun v b x => v = b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.CompileExamples.readX_compile",
+     "statement": "RefinementWP.CompileCall RefinementWP.StepExamples.readFst RefinementWP.StepExamples.readX\n  (RefinementWP.Concretization.ofStateRel RefinementWP.TacticExamples.RegsRel) (fun x => Order.bot) True fun v b x =>\n  v = b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.CompileExamples.swap_compile",
+     "statement": "RefinementWP.CompileCall (RefinementWP.optD fun a => some ((), a.snd, a.fst)) RefinementWP.TacticExamples.swap\n  (RefinementWP.Concretization.ofStateRel RefinementWP.TacticExamples.RegsRel) (fun x => Order.bot) True\n  fun x x_1 x_2 => True",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.IsAbstraction.comp",
+     "statement": "\u2200 {CPred BPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion BPred]\n  [inst_2 : Std.WP.Assertion APred] {\u03b3\u2082 : RefinementWP.Concretization CPred BPred}\n  {\u03b3\u2081 : RefinementWP.Concretization BPred APred} {\u03b1\u2082 : CPred \u2192 BPred} {\u03b1\u2081 : BPred \u2192 APred},\n  \u03b3\u2082.IsAbstraction \u03b1\u2082 \u2192 \u03b3\u2081.IsAbstraction \u03b1\u2081 \u2192 (\u03b3\u2082.comp \u03b3\u2081).IsAbstraction fun c => \u03b1\u2081 (\u03b1\u2082 c)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u2082",
+       "type": "\u03b3\u2082.IsAbstraction \u03b1\u2082",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u2081",
+       "type": "\u03b3\u2081.IsAbstraction \u03b1\u2081",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.IsAbstraction.infPreserving",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred]\n  {\u03b3 : RefinementWP.Concretization CPred APred} {\u03b1 : CPred \u2192 APred}, \u03b3.IsAbstraction \u03b1 \u2192 \u03b3.InfPreserving",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u03b3.IsAbstraction \u03b1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.IsAbstraction.le_pred",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred]\n  {\u03b3 : RefinementWP.Concretization CPred APred} {\u03b1 : CPred \u2192 APred},\n  \u03b3.IsAbstraction \u03b1 \u2192 \u2200 (c : CPred), Order.PartialOrder.rel c (\u03b3.pred (\u03b1 c))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u03b3.IsAbstraction \u03b1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.IsAbstraction.unique",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred]\n  {\u03b3 : RefinementWP.Concretization CPred APred} {\u03b1\u2081 \u03b1\u2082 : CPred \u2192 APred},\n  \u03b3.IsAbstraction \u03b1\u2081 \u2192 \u03b3.IsAbstraction \u03b1\u2082 \u2192 \u03b1\u2081 = \u03b1\u2082",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u2081",
+       "type": "\u03b3.IsAbstraction \u03b1\u2081",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u2082",
+       "type": "\u03b3.IsAbstraction \u03b1\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.IsRightAdjoint.comp",
+     "statement": "\u2200 {CPred BPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion BPred]\n  [inst_2 : Std.WP.Assertion APred] {\u03b3\u2082 : RefinementWP.Concretization CPred BPred}\n  {\u03b3\u2081 : RefinementWP.Concretization BPred APred} {\u03b2\u2082 : CPred \u2192 BPred} {\u03b2\u2081 : BPred \u2192 APred},\n  \u03b3\u2082.IsRightAdjoint \u03b2\u2082 \u2192 \u03b3\u2081.IsRightAdjoint \u03b2\u2081 \u2192 (\u03b3\u2082.comp \u03b3\u2081).IsRightAdjoint fun c => \u03b2\u2081 (\u03b2\u2082 c)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u2082",
+       "type": "\u03b3\u2082.IsRightAdjoint \u03b2\u2082",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u2081",
+       "type": "\u03b3\u2081.IsRightAdjoint \u03b2\u2081",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.IsRightAdjoint.pred_le",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred]\n  {\u03b3 : RefinementWP.Concretization CPred APred} {\u03b2 : CPred \u2192 APred},\n  \u03b3.IsRightAdjoint \u03b2 \u2192 \u2200 (c : CPred), Order.PartialOrder.rel (\u03b3.pred (\u03b2 c)) c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u03b3.IsRightAdjoint \u03b2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.IsRightAdjoint.supPreserving",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred]\n  {\u03b3 : RefinementWP.Concretization CPred APred} {\u03b2 : CPred \u2192 APred}, \u03b3.IsRightAdjoint \u03b2 \u2192 \u03b3.SupPreserving",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u03b3.IsRightAdjoint \u03b2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.IsRightAdjoint.unique",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred]\n  {\u03b3 : RefinementWP.Concretization CPred APred} {\u03b2\u2081 \u03b2\u2082 : CPred \u2192 APred},\n  \u03b3.IsRightAdjoint \u03b2\u2081 \u2192 \u03b3.IsRightAdjoint \u03b2\u2082 \u2192 \u03b2\u2081 = \u03b2\u2082",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u2081",
+       "type": "\u03b3.IsRightAdjoint \u03b2\u2081",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u2082",
+       "type": "\u03b3.IsRightAdjoint \u03b2\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.IsSupPreserving.comp",
+     "statement": "\u2200 {CPred BPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion BPred]\n  [inst_2 : Std.WP.Assertion APred] (\u03b3\u2082 : RefinementWP.Concretization CPred BPred)\n  (\u03b3\u2081 : RefinementWP.Concretization BPred APred) [h\u2082 : \u03b3\u2082.IsSupPreserving] [h\u2081 : \u03b3\u2081.IsSupPreserving],\n  (\u03b3\u2082.comp \u03b3\u2081).IsSupPreserving",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u2082",
+       "type": "\u03b3\u2082.IsSupPreserving",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u2081",
+       "type": "\u03b3\u2081.IsSupPreserving",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.IsSupPreserving.id",
+     "statement": "\u2200 {APred : Type w} [inst : Std.WP.Assertion APred], RefinementWP.Concretization.id.IsSupPreserving",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.IsSupPreserving.sup",
+     "statement": "\u2200 {CPred APred : Type w} {inst : Std.WP.Assertion CPred} {inst_1 : Std.WP.Assertion APred}\n  {\u03b3 : RefinementWP.Concretization CPred APred} [self : \u03b3.IsSupPreserving], \u03b3.SupPreserving",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "\u03b3.IsSupPreserving",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.abstraction_isAbstraction",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred]\n  {\u03b3 : RefinementWP.Concretization CPred APred}, \u03b3.InfPreserving \u2192 \u03b3.IsAbstraction \u03b3.abstraction",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u03b3.InfPreserving",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.comp_post_relComp",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred] {BPred : Type w}\n  [inst_2 : Std.WP.Assertion BPred] [Order.Heyting CPred] {\u03b3\u2082 : RefinementWP.Concretization CPred BPred}\n  {\u03b3\u2081 : RefinementWP.Concretization BPred APred} {CVal BVal AVal : Type v},\n  \u03b3\u2082.SupPreserving \u2192\n    \u03b3\u2082.MeetPreserving \u2192\n      \u2200 (Q\u2082 : CVal \u2192 BVal \u2192 CPred) (Q\u2081 : BVal \u2192 AVal \u2192 BPred) (Qa : AVal \u2192 APred),\n        (\u03b3\u2082.comp \u03b3\u2081).post (\u03b3\u2082.relComp Q\u2082 Q\u2081) Qa = \u03b3\u2082.post Q\u2082 (\u03b3\u2081.post Q\u2081 Qa)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.RefinementWP.Compose.2111063337._hygCtx._hyg.14",
+       "type": "Order.Heyting CPred",
+       "type_truncated": false
+      },
+      {
+       "name": "hsup",
+       "type": "\u03b3\u2082.SupPreserving",
+       "type_truncated": false
+      },
+      {
+       "name": "hmeet",
+       "type": "\u03b3\u2082.MeetPreserving",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.conjoint_supPreserving",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred] [Order.Heyting CPred]\n  {\u03b3 : RefinementWP.Concretization CPred APred} {CVal AVal : Type v} (R : CVal \u2192 AVal \u2192 CPred),\n  \u03b3.SupPreserving \u2192 (\u03b3.conjoint R).SupPreserving",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.RefinementWP.Compose.3537947857._hygCtx._hyg.10",
+       "type": "Order.Heyting CPred",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b3",
+       "type": "\u03b3.SupPreserving",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.frame_elim",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred] [Order.Heyting CPred]\n  (\u03b3 : RefinementWP.Concretization CPred APred), \u03b3.frame.Elim",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.RefinementWP.WRP.4113755389._hygCtx._hyg.10",
+       "type": "Order.Heyting CPred",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Order.PartialOrder.rel p (\u03b3.frame.wand q r)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.frame_intro",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred]\n  (\u03b3 : RefinementWP.Concretization CPred APred), \u03b3.frame.Intro",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Order.PartialOrder.rel (\u03b3.frame.sep p q) r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.frame_isSep",
+     "statement": "\u2200 {\u03a9 A : Type w} [inst : Std.WP.Assertion \u03a9] [inst_1 : Std.WP.Assertion A] [Order.Heyting \u03a9]\n  (\u03b3 : RefinementWP.Concretization \u03a9 A), \u03b3.frame.IsSep",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.RefinementWP.Except.1393451327._hygCtx._hyg.10",
+       "type": "Order.Heyting \u03a9",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.id_isAbstraction",
+     "statement": "\u2200 {APred : Type w} [inst : Std.WP.Assertion APred], RefinementWP.Concretization.id.IsAbstraction fun c => c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.id_isRightAdjoint",
+     "statement": "\u2200 {APred : Type w} [inst : Std.WP.Assertion APred], RefinementWP.Concretization.id.IsRightAdjoint fun c => c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.id_post_eqRel",
+     "statement": "\u2200 {APred : Type w} [inst : Std.WP.Assertion APred] {Val : Type v} (Q : Val \u2192 APred),\n  RefinementWP.Concretization.id.post RefinementWP.eqRel Q = Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.id_relComp_eqRel",
+     "statement": "\u2200 {CPred : Type w} [inst : Std.WP.Assertion CPred] {CVal AVal : Type v} (Q : CVal \u2192 AVal \u2192 CPred),\n  RefinementWP.Concretization.id.relComp RefinementWP.eqRel Q = Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.id_relComp_ofProp_graph",
+     "statement": "\u2200 {CPred : Type w} [inst : Std.WP.Assertion CPred] {CVal BVal AVal : Type v} (f : CVal \u2192 BVal)\n  (R\u2081 : BVal \u2192 AVal \u2192 Prop),\n  (RefinementWP.Concretization.id.relComp (fun c b => Order.CompleteLattice.ofProp (f c = b)) fun b a =>\n      Order.CompleteLattice.ofProp (R\u2081 b a)) =\n    fun c a => Order.CompleteLattice.ofProp (R\u2081 (f c) a)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.id_supPreserving",
+     "statement": "\u2200 {CPred : Type w} [inst : Std.WP.Assertion CPred], RefinementWP.Concretization.id.SupPreserving",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.infPreserving_iff_exists_abstraction",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred]\n  {\u03b3 : RefinementWP.Concretization CPred APred}, \u03b3.InfPreserving \u2194 \u2203 \u03b1, \u03b3.IsAbstraction \u03b1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.instIsSupPreservingForallPropOfStateRel",
+     "statement": "\u2200 {\u03c3 A : Type} (SR : \u03c3 \u2192 A \u2192 Prop), (RefinementWP.Concretization.ofStateRel SR).IsSupPreserving",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.ofStateRelAll_isAbstraction",
+     "statement": "\u2200 {\u03c3 A : Type} (SR : \u03c3 \u2192 A \u2192 Prop),\n  (RefinementWP.Concretization.ofStateRelAll SR).IsAbstraction fun p a => \u2203 s, SR s a \u2227 p s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.ofStateRel_isRightAdjoint",
+     "statement": "\u2200 {\u03c3 A : Type} (SR : \u03c3 \u2192 A \u2192 Prop),\n  (RefinementWP.Concretization.ofStateRel SR).IsRightAdjoint fun p a => \u2200 (s : \u03c3), SR s a \u2192 p s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.ofStateRel_meetPreserving",
+     "statement": "\u2200 {\u03c3 A : Type} (SR : \u03c3 \u2192 A \u2192 Prop),\n  (\u2200 (s : \u03c3) (a a' : A), SR s a \u2192 SR s a' \u2192 a = a') \u2192 (RefinementWP.Concretization.ofStateRel SR).MeetPreserving",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hfun",
+       "type": "\u2200 (s : \u03c3) (a a' : A), SR s a \u2192 SR s a' \u2192 a = a'",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Order.meet ((RefinementWP.Concretization.ofStateRel SR).pred p) ((RefinementWP.Concretization.ofStateRel SR).pred q) x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.ofStateRel_supPreserving",
+     "statement": "\u2200 {\u03c3 A : Type} (SR : \u03c3 \u2192 A \u2192 Prop), (RefinementWP.Concretization.ofStateRel SR).SupPreserving",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(RefinementWP.Concretization.ofStateRel SR).pred (Order.iSup f) x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.pastes",
+     "statement": "\u2200 {\u03a9 B A : Type w} [inst : Std.WP.Assertion \u03a9] [inst_1 : Std.WP.Assertion B] [inst_2 : Std.WP.Assertion A]\n  [Order.Heyting \u03a9] [Order.Heyting B] {\u03b3\u2082 : RefinementWP.Concretization \u03a9 B} (\u03b3\u2081 : RefinementWP.Concretization B A),\n  \u03b3\u2082.SupPreserving \u2192 \u03b3\u2082.frame.Pastes \u03b3\u2081.frame",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.RefinementWP.Except.1379294818._hygCtx._hyg.14",
+       "type": "Order.Heyting \u03a9",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.RefinementWP.Except.1379294818._hygCtx._hyg.17",
+       "type": "Order.Heyting B",
+       "type_truncated": false
+      },
+      {
+       "name": "hsup",
+       "type": "\u03b3\u2082.SupPreserving",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.post_apply",
+     "statement": "\u2200 {\u03c3 APred' : Type} [inst : Std.WP.Assertion APred'] (\u03b3 : RefinementWP.Concretization (\u03c3 \u2192 Prop) APred')\n  {CVal AVal : Type} (Q : CVal \u2192 AVal \u2192 \u03c3 \u2192 Prop) (Qa : AVal \u2192 APred') (cv : CVal) (s : \u03c3),\n  \u03b3.post Q Qa cv s \u2194 \u2203 av, Q cv av s \u2227 \u03b3.pred (Qa av) s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.post_comp_le",
+     "statement": "\u2200 {CPred BPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion BPred]\n  [inst_2 : Std.WP.Assertion APred] [Order.Heyting CPred] {\u03b3\u2082 : RefinementWP.Concretization CPred BPred}\n  {\u03b3\u2081 : RefinementWP.Concretization BPred APred} {CVal BVal AVal : Type v},\n  \u03b3\u2082.SupPreserving \u2192\n    \u2200 (Q\u2082 : CVal \u2192 BVal \u2192 CPred) (Q\u2081 : BVal \u2192 AVal \u2192 BPred) (Qa : AVal \u2192 APred),\n      Order.PartialOrder.rel (\u03b3\u2082.post Q\u2082 (\u03b3\u2081.post Q\u2081 Qa)) ((\u03b3\u2082.comp \u03b3\u2081).post (\u03b3\u2082.relComp Q\u2082 Q\u2081) Qa)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.RefinementWP.Compose.3457703512._hygCtx._hyg.14",
+       "type": "Order.Heyting CPred",
+       "type_truncated": false
+      },
+      {
+       "name": "hsup",
+       "type": "\u03b3\u2082.SupPreserving",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.post_eq_exists",
+     "statement": "\u2200 {APred : Type} [inst : Std.WP.Assertion APred] {CVal AVal \u03c3 : Type} (\u03b3 : RefinementWP.Concretization (\u03c3 \u2192 Prop) APred)\n  (Q : CVal \u2192 AVal \u2192 \u03c3 \u2192 Prop) (Qa : AVal \u2192 APred), \u03b3.post Q Qa = fun cv s => \u2203 av, Q cv av s \u2227 \u03b3.pred (Qa av) s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.post_mono",
+     "statement": "\u2200 {CPred APred : Type w} [inst : Std.WP.Assertion CPred] [inst_1 : Std.WP.Assertion APred]\n  (\u03b3 : RefinementWP.Concretization CPred APred) {CVal AVal : Type v} (R : CVal \u2192 AVal \u2192 CPred) {Q Q' : AVal \u2192 APred},\n  Order.PartialOrder.rel Q Q' \u2192 Order.PartialOrder.rel (\u03b3.post R Q) (\u03b3.post R Q')",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Order.PartialOrder.rel Q Q'",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "RefinementWP.Concretization.post_prop_eq_exists",
+     "statement": "\u2200 {APred : Type} [inst : Std.WP.Assertion APred] {CVal AVal : Type} (\u03b3 : RefinementWP.Concretization Prop APred)\n  (Q : CVal \u2192 AVal \u2192 Prop) (Qa : AVal \u2192 APred), \u03b3.post Q Qa = fun cv => \u2203 av, Q cv av \u2227 \u03b3.pred (Qa av)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 19,
+  "lean_lines": 4463,
+  "build_seconds": 3,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-28T01:23:18Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52193986833"
+ },
  "ssenge/LAIF": {
   "repo": "ssenge/LAIF",
   "path": "laif/adaptive-depolarizing-channel-certification/lean",
