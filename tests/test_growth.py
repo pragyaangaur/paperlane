@@ -434,6 +434,15 @@ class InspectionScriptTests(unittest.TestCase):
 
 
 class PublicEvidenceTests(unittest.TestCase):
+    def test_receipt_reports_sorry_and_inspection_scope(self):
+        html = render.axioms_html(dict(theorems=2, axioms=[], depends_on_sorry=True,
+                                       axiom_note="Project totals only. <test>"))
+        self.assertIn("sorryAx", html)
+        self.assertIn("Project totals only. &lt;test&gt;", html)
+        self.assertNotIn("only the standard three", html)
+        self.assertIn("not checked", render.axioms_html(dict(axioms=None)))
+        self.assertIn("sorryAx", render.axioms_html(dict(axioms=["Extra"], depends_on_sorry=True)))
+
     def test_misdirected_citation_is_rejected(self):
         import hashlib
         import json

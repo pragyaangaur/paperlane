@@ -239,11 +239,22 @@ def axioms_html(r):
         why = r.get("axiom_note") or "this result is from before the axiom check was added"
         return f'not checked <span class="mono faint">({esc(why)})</span>'
     thms = r.get("theorems")
-    of = f" across {thms:,} theorem declarations inspected" if thms is not None else ""
-    if not axs:
-        return f"only the standard three (propext, Classical.choice, Quot.sound){esc(of)}"
-    names = ", ".join(f'<code>{esc(a)}</code>' for a in axs)
-    return f"{len(axs)} beyond the standard three{esc(of)}: {names}"
+    parts = []
+    if thms is not None:
+        parts.append(f"{thms:,} theorem declarations inspected.")
+    if r.get("depends_on_sorry"):
+        parts.append("A theorem depends on <code>sorryAx</code>.")
+    if axs:
+        names = ", ".join(f'<code>{esc(a)}</code>' for a in axs)
+        if len(axs) == leancheck.MAX_AXIOMS:
+            parts.append(f"Showing the first {len(axs)} additional axioms including {names}.")
+        else:
+            parts.append(f"Additional axioms include {names}.")
+    else:
+        parts.append("No other axioms recorded beyond propext, Classical.choice and Quot.sound.")
+    if r.get("axiom_note"):
+        parts.append(f'<span class="faint">{esc(r["axiom_note"])}</span>')
+    return " ".join(parts)
 
 
 def duration(sec):
@@ -632,7 +643,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None, report=Non
         rows.append(("challenge", f'{n} sorry warning{"s" if n != 1 else ""} in a statements-only file (the Palomar challenge named in <span class="mono">comparator.json</span>, or a file called Challenge or Statements), which states theorems with <code>sorry</code> on purpose. They are not counted, because other modules hold the proofs.'))
     if r["status"] in ("builds", "sorry"):
         rows.append(("axioms", axioms_html(r)))
-    if r.get("depends_on_sorry"):
+    if r.get("depends_on_sorry") and r.get("axioms") is None:
         rows.append(("sorry dependency", "A theorem in the inspected proof modules depends on <code>sorryAx</code>."))
     if r.get("reports"):
         ref = r.get("commit") or "HEAD"
