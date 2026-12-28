@@ -325411,6 +325411,351 @@
    }
   }
  ],
+ "ZackaryLoevseth/q548-chordal-edge-disks-lean": [
+  {
+   "checked_at": "2026-12-28T01:34:06Z",
+   "commit": "0ad749101e040ce655ae8b2a62aef1b2aa5ec68a",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 20,
+   "declarations": {
+    "theorems": 11,
+    "definitions": 5,
+    "types": 1,
+    "axioms": 0
+   },
+   "build_seconds": 3,
+   "lean_files": 2,
+   "lean_lines": 434,
+   "toolchain": "leanprover/lean4:v4.37.0-rc1",
+   "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "ZackaryLoevseth/q548-chordal-edge-disks-lean",
+    "path": "",
+    "commit": "0ad749101e040ce655ae8b2a62aef1b2aa5ec68a",
+    "toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 95,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "source": "pinned revision",
+    "requested_commit": "0ad749101e040ce655ae8b2a62aef1b2aa5ec68a",
+    "theorems": 20,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 11,
+     "definitions": 5,
+     "types": 1,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 11,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "Q548.bag_demand_hit",
+       "statement": "∀ {V : Type u_1} {B : Type u_2} (G : SimpleGraph V),\n  G.Connected →\n    ∀ (T : V → Set B),\n      (∀ (x z : V), x = z ∨ G.Adj x z ↔ (T x ∩ T z).Nonempty) →\n        ∀ (k : ℕ) (x u v : V), x ∈ Q548.Disk G (k + 1) u v ↔ (T x ∩ Q548.demand T (Q548.Disk G k u v)).Nonempty",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hG",
+         "type": "G.Connected",
+         "type_truncated": false
+        },
+        {
+         "name": "hRep",
+         "type": "∀ (x z : V), x = z ∨ G.Adj x z ↔ (T x ∩ T z).Nonempty",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q548.ball_closed_neighborhood",
+       "statement": "∀ {V : Type u_1} (G : SimpleGraph V),\n  G.Connected → ∀ (k : ℕ) (x u : V), G.dist x u ≤ k + 1 ↔ ∃ z, (x = z ∨ G.Adj x z) ∧ G.dist z u ≤ k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hG",
+         "type": "G.Connected",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q548.disjoint_demands_inner_anticomplete",
+       "statement": "∀ {V : Type u_1} {B : Type u_2} (G : SimpleGraph V) (T : V → Set B),\n  (∀ (x z : V), x = z ∨ G.Adj x z ↔ (T x ∩ T z).Nonempty) →\n    ∀ (I J : Set V), Disjoint (Q548.demand T I) (Q548.demand T J) → ∀ x ∈ I, ∀ z ∈ J, x ≠ z ∧ ¬G.Adj x z",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hRep",
+         "type": "∀ (x z : V), x = z ∨ G.Adj x z ↔ (T x ∩ T z).Nonempty",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Disjoint (Q548.demand T I) (Q548.demand T J)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ I",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "z ∈ J",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q548.edge_disk_closed_neighborhood",
+       "statement": "∀ {V : Type u_1} (G : SimpleGraph V),\n  G.Connected → ∀ (k : ℕ) (x u v : V), x ∈ Q548.Disk G (k + 1) u v ↔ ∃ z, (x = z ∨ G.Adj x z) ∧ z ∈ Q548.Disk G k u v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hG",
+         "type": "G.Connected",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q548.edge_disk_intersect_iff",
+       "statement": "∀ {V : Type u_1} (G : SimpleGraph V),\n  G.Connected →\n    ∀ (k : ℕ) (u v s t : V),\n      (Q548.Disk G k u v ∩ Q548.Disk G k s t).Nonempty ↔\n        G.dist u s ≤ 2 * k ∨ G.dist u t ≤ 2 * k ∨ G.dist v s ≤ 2 * k ∨ G.dist v t ≤ 2 * k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hG",
+         "type": "G.Connected",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q548.greedy_separation",
+       "statement": "∀ (d a e b : Q548.Interval),\n  d.r ≤ e.r → Q548.Hit a d → (Q548.Hit b d → b.r ≤ a.r) → ¬Q548.Hit a e → Q548.Hit b d → ¬Q548.Hit b e",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hEarly",
+         "type": "d.r ≤ e.r",
+         "type_truncated": false
+        },
+        {
+         "name": "hHit",
+         "type": "Q548.Hit a d",
+         "type_truncated": false
+        },
+        {
+         "name": "hBest",
+         "type": "Q548.Hit b d → b.r ≤ a.r",
+         "type_truncated": false
+        },
+        {
+         "name": "hMiss",
+         "type": "¬Q548.Hit a e",
+         "type_truncated": false
+        },
+        {
+         "name": "hBD",
+         "type": "Q548.Hit b d",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Q548.Hit b e",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q548.interval_cover_packing",
+       "statement": "∀ {D : Type u_1} {A : Type u_2} [DecidableEq D] [DecidableEq A] (d : D → Q548.Interval) (a : A → Q548.Interval)\n  (ds : Finset D) (avs : Finset A),\n  (∀ x ∈ ds, ∃ y ∈ avs, Q548.Hit (a y) (d x)) →\n    ∃ C P,\n      C ⊆ avs ∧\n        P ⊆ ds ∧\n          C.card = P.card ∧\n            (∀ x ∈ ds, ∃ y ∈ C, Q548.Hit (a y) (d x)) ∧\n              (∀ x ∈ P, ∀ z ∈ P, x ≠ z → ∀ y ∈ avs, ¬(Q548.Hit (a y) (d x) ∧ Q548.Hit (a y) (d z))) ∧\n                ∀ y ∈ C, ∃ x ∈ P, Q548.Hit (a y) (d x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hEx",
+         "type": "∀ x ∈ ds, ∃ y ∈ avs, Q548.Hit (a y) (d x)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q548.interval_optima_agree",
+       "statement": "∀ {D : Type u_1} {A : Type u_2} [DecidableEq D] [DecidableEq A] (d : D → Q548.Interval) (a : A → Q548.Interval)\n  (ds : Finset D) (avs : Finset A),\n  (∀ x ∈ ds, ∃ y ∈ avs, Q548.Hit (a y) (d x)) →\n    ∃ C P,\n      C ⊆ avs ∧\n        P ⊆ ds ∧\n          C.card = P.card ∧\n            (∀ x ∈ ds, ∃ y ∈ C, Q548.Hit (a y) (d x)) ∧\n              (∀ x ∈ P, ∀ z ∈ P, x ≠ z → ∀ y ∈ avs, ¬(Q548.Hit (a y) (d x) ∧ Q548.Hit (a y) (d z))) ∧\n                (∀ C' ⊆ avs, (∀ x ∈ ds, ∃ y ∈ C', Q548.Hit (a y) (d x)) → C.card ≤ C'.card) ∧\n                  ∀ P' ⊆ ds,\n                    (∀ x ∈ P', ∀ z ∈ P', x ≠ z → ∀ y ∈ avs, ¬(Q548.Hit (a y) (d x) ∧ Q548.Hit (a y) (d z))) →\n                      P'.card ≤ P.card",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hEx",
+         "type": "∀ x ∈ ds, ∃ y ∈ avs, Q548.Hit (a y) (d x)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q548.midpoint_iff",
+       "statement": "∀ {V : Type u_1} (G : SimpleGraph V),\n  G.Connected → ∀ (k : ℕ) (u v : V), (∃ x, G.dist x u ≤ k ∧ G.dist x v ≤ k) ↔ G.dist u v ≤ 2 * k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hG",
+         "type": "G.Connected",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q548.packing_le_cover",
+       "statement": "∀ {D : Type u_1} {A : Type u_2} [DecidableEq D] [DecidableEq A] (d : D → Q548.Interval) (a : A → Q548.Interval)\n  (P : Finset D) (C avs : Finset A),\n  C ⊆ avs →\n    (∀ x ∈ P, ∃ y ∈ C, Q548.Hit (a y) (d x)) →\n      (∀ x ∈ P, ∀ z ∈ P, x ≠ z → ∀ y ∈ avs, ¬(Q548.Hit (a y) (d x) ∧ Q548.Hit (a y) (d z))) → P.card ≤ C.card",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hC",
+         "type": "C ⊆ avs",
+         "type_truncated": false
+        },
+        {
+         "name": "hcov",
+         "type": "∀ x ∈ P, ∃ y ∈ C, Q548.Hit (a y) (d x)",
+         "type_truncated": false
+        },
+        {
+         "name": "hpack",
+         "type": "∀ x ∈ P, ∀ z ∈ P, x ≠ z → ∀ y ∈ avs, ¬(Q548.Hit (a y) (d x) ∧ Q548.Hit (a y) (d z))",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q548.Interval.proper",
+       "statement": "∀ (self : Q548.Interval), self.l ≤ self.r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": true
+    },
+    "paper_mappings": null,
+    "lean_files": 2,
+    "lean_lines": 434,
+    "build_seconds": 3,
+    "challenge_sorries": 10,
+    "checked_at": "2026-12-28T01:34:06Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52193986833"
+   }
+  }
+ ],
  "ZackaryLoevseth/q582-dissociation-nesting-lean": [
   {
    "checked_at": "2026-12-28T01:31:25Z",
