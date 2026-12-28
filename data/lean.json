@@ -1092444,6 +1092444,1333 @@
   "checked_at": "2026-12-28T16:13:57Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52324201159"
  },
+ "takkyu2/mott-cycles-3d-lean": {
+  "repo": "takkyu2/mott-cycles-3d-lean",
+  "path": "",
+  "commit": "6fdd5b723a6f2a2f15a1ea8d6d18314da8f6f30f",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 371,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [
+   "Axioms.lean"
+  ],
+  "external_inputs": null,
+  "reports": [
+   "docs/Verification.md",
+   "docs/verification"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 5081,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 3071,
+   "definitions": 970,
+   "types": 111,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 3071,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "Mott.canonical_ensemble",
+     "statement": "\u2200 (L : \u2115),\n  3 \u2264 L \u2192\n    \u2200 (r \u03b2 : \u211d),\n      0 \u2264 r \u2192\n        0 \u2264 \u03b2 \u2192\n          Fintype.card (Mott.Site L) = L ^ 3 \u2227\n            Fintype.card (Mott.Edge L) = 6 * L ^ 3 \u2227\n              (\u2200 (x y : Mott.Site L), Mott.separation x y = 1 \u2194 \u2203! e, Mott.src e = x \u2227 Mott.dst e = y) \u2227\n                (\u2200 (x : Mott.Site L), \u2203 u, Mott.number u x = L ^ 3) \u2227\n                  0 < Mott.Z L r \u03b2 \u2227\n                    (\u2211 \u03c3, Mott.insertedTrace (Mott.labelledThermal L r \u03b2) \u03c3) / \u2191(L ^ 3).factorial = Mott.Z L r \u03b2 \u2227\n                      (\u2200 (\u03c3 : Mott.Wiring (L ^ 3)), 0 < Mott.prob L r \u03b2 \u03c3) \u2227\n                        \u2211 \u03c3, Mott.prob L r \u03b2 \u03c3 = 1 \u2227\n                          (\u2200 (\u03c3 : Mott.Wiring (L ^ 3)),\n                              Mott.pair \u03c3 =\n                                (\u2211 C \u2208 Finset.image (Mott.orbit \u03c3) Finset.univ, \u2191C.card * (\u2191C.card - 1)) /\n                                  (\u2191(L ^ 3) * (\u2191(L ^ 3) - 1))) \u2227\n                            Mott.P\u2082 L r \u03b2 \u2208 Set.Icc 0 1 \u2227\n                              (\u2200 (x y : Mott.Site L),\n                                  (\u2211 \u03c3, Mott.insertedTrace (Mott.labelledThermal L r \u03b2 * Mott.move (L ^ 3) y x) \u03c3) /\n                                      (\u2191(L ^ 3).factorial * Mott.Z L r \u03b2) =\n                                    Mott.G r \u03b2 x y) \u2227\n                                Mott.average (Mott.prob L r \u03b2) Mott.tag = 1 + (\u2191(L ^ 3) - 1) * Mott.P\u2082 L r \u03b2 \u2227\n                                  Mott.average (Mott.prob L r \u03b2) Mott.largest ^ 2 \u2264 Mott.P\u2082 L r \u03b2 + 1 / \u2191(L ^ 3)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "3 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 \u2264 \u03b2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.canonical_projection",
+     "statement": "\u2200 (m : \u2115) (w r : \u211d),\n  512 \u2264 w \u2192\n    0 \u2264 r \u2192\n      r \u2264 Mott.rateRadius w \u2192\n        \u2203 C,\n          0 < C \u2227\n            \u2200\u1da0 (L : \u2115) in Filter.atTop,\n              \u2200 (K n : \u2115),\n                2 \u2264 K \u2192\n                  have B := Mott.cubicRates L r;\n                  have D := Mott.boardSum K n m (L ^ 3) B 0 w Mott.glue;\n                  1 \u2264 D \u2227\n                    \u2203 h,\n                      |h| \u2264 1 / 8 \u2227\n                        Mott.boardSum K n m (L ^ 3) B h w Mott.glue = D \u2227\n                          (\u2200 (p : \u2115), Mott.boardSum K n m p B h w Mott.glue \u2264 C * D) \u2227\n                            Mott.allBoard K n m B h w \u2264 C * \u221a\u2191(L ^ 3) * D",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "512 \u2264 w",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hr'",
+       "type": "r \u2264 Mott.rateRadius w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.charge_decay",
+     "statement": "\u2200 (s : \u211d),\n  0 < s \u2192\n    \u2203 r\u2080,\n      0 < r\u2080 \u2227\n        \u2200 (r : \u211d),\n          0 < r \u2192\n            r \u2264 r\u2080 \u2192\n              have \u03b2 := Mott.beta s r;\n              0 < \u03b2 \u2227\n                \u2203 C c,\n                  0 < C \u2227\n                    0 < c \u2227\n                      \u2200 (L : \u2115),\n                        3 \u2264 L \u2192\n                          0 < Mott.Z L r \u03b2 \u2227\n                            (\u2200 (x y : Mott.Site L), |Mott.G r \u03b2 x y| \u2264 C * Real.exp (-c * \u2191(Mott.separation x y))) \u2227\n                              \u2200 (i : Mott.Axis),\n                                0 \u2264 Mott.stiffness L r \u03b2 i \u2227\n                                  Mott.stiffness L r \u03b2 i \u2264 C * Real.exp (-c * \u2191L) \u2227\n                                    Mott.stiffness L r \u03b2 i = \u2191L ^ 2 * deriv (deriv (Mott.freeEnergy L r \u03b2 i)) 0 / \u2191L ^ 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.equilibrium_response",
+     "statement": "\u2200 (L : \u2115),\n  3 \u2264 L \u2192\n    \u2200 (r \u03b2 : \u211d),\n      0 \u2264 r \u2192\n        0 < \u03b2 \u2192\n          \u2200 (i : Mott.Axis),\n            (\u2200 (n : \u2115) (h : Mott.History L n),\n                Mott.mass r \u03b2 h \u2260 0 \u2192\n                  Mott.displacement h.2.2 i = \u2191L * Mott.winding h.2.2 i \u2227\n                    L * (Mott.winding h.2.2 i).natAbs \u2264 Mott.hops h.2.2) \u2227\n              (\u2200 (\u03c6 : \u211d),\n                  (Mott.twistedH L r i \u03c6).IsHermitian \u2227\n                    0 < (Mott.twistedZ L r \u03b2 i \u03c6).re \u2227\n                      \u2191(Mott.twistedZ L r \u03b2 i \u03c6).re = Mott.twistedZ L r \u03b2 i \u03c6 \u2227\n                        HasSum (fun n => \u2211 h, \u2191(Mott.mass r \u03b2 h) * Mott.phase \u03c6 (Mott.winding h.2.2 i))\n                          (Mott.twistedZ L r \u03b2 i \u03c6 / \u2191(Mott.Z L r \u03b2))) \u2227\n                (Summable fun n => \u2211 h, Mott.mass r \u03b2 h * \u2191(Mott.winding h.2.2 i) ^ 2) \u2227\n                  HasDerivAt (Mott.freeEnergy L r \u03b2 i) 0 0 \u2227\n                    HasDerivAt (deriv (Mott.freeEnergy L r \u03b2 i)) (Mott.W\u2082 L r \u03b2 i / \u03b2) 0 \u2227\n                      0 \u2264 Mott.stiffness L r \u03b2 i \u2227\n                        Mott.stiffness L r \u03b2 i = \u2191L ^ 2 * deriv (deriv (Mott.freeEnergy L r \u03b2 i)) 0 / \u2191L ^ 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "3 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 < \u03b2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.joint_exits",
+     "statement": "\u2200 {\u03b9 \u03b1 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] [Finite \u03b1] (p : \u03b9 \u2192 Bool \u2192 \u211d),\n  (\u2200 (i : \u03b9) (b : Bool), 0 < p i b) \u2192\n    (\u2200 (i : \u03b9), p i false + p i true = 1) \u2192\n      \u2200 (f : (\u03b9 \u2192 Bool) \u2192 Equiv.Perm \u03b1) (a b : \u03b9 \u2192 \u03b1),\n        (\u2200 (i : \u03b9) (x y : \u03b9 \u2192 Bool),\n            (\u2200 (k : \u03b9), k \u2260 i \u2192 x k = y k) \u2192\n              x i \u2260 y i \u2192\n                (f y) (a i) = (f x) (b i) \u2227\n                  (f y) (b i) = (f x) (a i) \u2227 \u2200 (z : \u03b1), z \u2260 a i \u2192 z \u2260 b i \u2192 (f y) z = (f x) z) \u2192\n          \u2200 (P : Finset \u03b1) (B : \u03b1 \u2192 \u03b1 \u2192 Prop),\n            (Mott.switchProb p fun x => \u2200 j \u2208 P, Mott.hitsExit (f x) P j (B j)) ^ 4 \u2264\n              \u220f j \u2208 P, Mott.switchProb p fun x => Mott.hitsExit (f x) P j (B j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Mott.Exit.236027422._hygCtx._hyg.27",
+       "type": "Finite \u03b1",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (i : \u03b9) (b : Bool), 0 < p i b",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "\u2200 (i : \u03b9), p i false + p i true = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "\u2200 (i : \u03b9) (x y : \u03b9 \u2192 Bool),\n  (\u2200 (k : \u03b9), k \u2260 i \u2192 x k = y k) \u2192\n    x i \u2260 y i \u2192 (f y) (a i) = (f x) (b i) \u2227 (f y) (b i) = (f x) (a i) \u2227 \u2200 (z : \u03b1), z \u2260 a i \u2192 z \u2260 b i \u2192 (f y) z = (f x) z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.joint_histories",
+     "statement": "\u2200 (L : \u2115) (r \u03b2 : \u211d),\n  0 \u2264 r \u2192\n    0 \u2264 \u03b2 \u2192\n      (\u2200 (n : \u2115) (h : Mott.History L n), 0 \u2264 Mott.mass r \u03b2 h) \u2227\n        HasSum (fun n => \u2211 h, Mott.mass r \u03b2 h) 1 \u2227\n          (\u2200 (\u03c3 : Mott.Wiring (L ^ 3)), HasSum (fun n => \u2211 x, \u2211 w, Mott.mass r \u03b2 (\u03c3, x, w)) (Mott.prob L r \u03b2 \u03c3)) \u2227\n            (\u2200 (a b : Mott.Site L), HasSum (fun n => \u2211 h, Mott.openMass r \u03b2 a b h) (Mott.G r \u03b2 a b)) \u2227\n              (\u2200 (a b : Mott.Site L) (n : \u2115) (h : Mott.History L n),\n                  0 \u2264 Mott.openMass r \u03b2 a b h \u2227 (Mott.openMass r \u03b2 a b h \u2260 0 \u2192 Mott.separation a b \u2264 Mott.hops h.2.2)) \u2227\n                (\u2200 (a b : Mott.Site L), 0 \u2264 Mott.G r \u03b2 a b) \u2227\n                  \u2211 a, Mott.G r \u03b2 a a = \u2191(L ^ 3) \u2227\n                    \u2200 (\u03c3 : Mott.Wiring (L ^ 3)),\n                      Mott.insertedTrace (Mott.labelledThermal L 0 \u03b2) \u03c3 =\n                        \u2211 x, if x = x \u2218 \u21d1\u03c3 then Real.exp (-\u03b2 * Mott.potential (Mott.occupation x)) else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "0 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 \u2264 \u03b2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.largest_pair",
+     "statement": "\u2200 (N : \u2115),\n  2 \u2264 N \u2192\n    \u2200 (p : Mott.Wiring N \u2192 \u211d),\n      (\u2200 (\u03c3 : Mott.Wiring N), 0 \u2264 p \u03c3) \u2192\n        \u2211 \u03c3, p \u03c3 = 1 \u2192 Mott.average p Mott.largest ^ 2 \u2264 Mott.average p Mott.pair + 1 / \u2191N",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hN",
+       "type": "2 \u2264 N",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200 (\u03c3 : Mott.Wiring N), 0 \u2264 p \u03c3",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2211 \u03c3, p \u03c3 = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.mesh_observables",
+     "statement": "\u2200 (L : \u2115),\n  3 \u2264 L \u2192\n    \u2200 (K : \u2115),\n      L ^ 3 \u2264 K \u2192\n        \u2200 (m : \u2115) (r h w : \u211d),\n          0 \u2264 r \u2192\n            0 < w \u2192\n              have \u03b2 := \u2191(m + 1) * w;\n              have D := fun n => Mott.boardSum K n m (L ^ 3) (Mott.cubicRates L r) h w Mott.glue;\n              Filter.Tendsto D Filter.atTop (nhds (Mott.Z L r \u03b2)) \u2227\n                (\u2200 (x y : Mott.Site L),\n                    Filter.Tendsto\n                      (fun n => Mott.boardSum K n m (L ^ 3) (Mott.cubicRates L r) h w (Mott.openJoin y x) / D n)\n                      Filter.atTop (nhds (Mott.G r \u03b2 x y))) \u2227\n                  \u2200 (i : Mott.Axis) (a : \u211d),\n                    \u2203 R,\n                      Filter.Tendsto\n                          (fun n => Mott.boardSum K n m (L ^ 3) (Mott.tiltedRates L r i a) h w Mott.glue / D n)\n                          Filter.atTop (nhds R) \u2227\n                        HasSum (fun n => \u2211 z, Mott.mass r \u03b2 z * Real.exp (a * \u2191(Mott.displacement z.2.2 i))) R",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "3 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "L ^ 3 \u2264 K",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "0 < w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.one_body_bound",
+     "statement": "\u2203 s\u2080,\n  0 < s\u2080 \u2227\n    \u2200 (s : \u211d),\n      s\u2080 \u2264 s \u2192\n        \u2203 r\u2080,\n          0 < r\u2080 \u2227\n            \u2200 (r : \u211d),\n              0 < r \u2192\n                r \u2264 r\u2080 \u2192\n                  have \u03b2 := Mott.beta s r;\n                  Mott.AtParameters s r \u2227\n                    (\u2203 B, 0 < B \u2227 \u2200 (L : \u2115), 3 \u2264 L \u2192 \u2016Mott.densityOperator L r \u03b2\u2016 \u2264 B) \u2227\n                      Filter.Tendsto (fun L => \u2016Mott.densityOperator L r \u03b2\u2016 / \u2191L ^ 3) Filter.atTop (nhds 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.particle_basis",
+     "statement": "\u2200 (N : \u2115) (S : Type) [inst : Fintype S] [inst_1 : DecidableEq S],\n  Function.Surjective Mott.occupation \u2227\n    (\u2200 (u : Mott.Occ S N), (Mott.labels u).card * Mott.seamFactor u = N.factorial) \u2227\n      (\u2200 (x y : Mott.Config S N),\n          Fintype.card (Mott.Seam x y) =\n            if Mott.occupation x = Mott.occupation y then Mott.seamFactor (Mott.occupation x) else 0) \u2227\n        (Mott.inclusion S N).transpose * Mott.inclusion S N = 1 \u2227\n          (\u2200 (a b : S), Mott.move N a b * Mott.inclusion S N = Mott.inclusion S N * Mott.boson N a b) \u2227\n            (\u2200 (a : S), Mott.boson N a a = Matrix.diagonal fun u => \u2191(Mott.number u a)) \u2227\n              (\u2211 \u03c3, Mott.insertedTrace 1 \u03c3) / \u2191N.factorial = \u2191(Fintype.card (Mott.Occ S N))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.separation3D",
+     "statement": "\u2203 s\u2080,\n  0 < s\u2080 \u2227\n    \u2200 (s : \u211d),\n      s\u2080 \u2264 s \u2192\n        \u2203 r\u2080,\n          0 < r\u2080 \u2227\n            \u2200 (r : \u211d),\n              0 < r \u2192\n                r \u2264 r\u2080 \u2192\n                  have \u03b2 := Mott.beta s r;\n                  0 < \u03b2 \u2227\n                    (\u2203 C c,\n                        0 < C \u2227\n                          0 < c \u2227\n                            \u2200 (L : \u2115),\n                              3 \u2264 L \u2192\n                                0 < Mott.Z L r \u03b2 \u2227\n                                  (\u2200 (x y : Mott.Site L),\n                                      |Mott.G r \u03b2 x y| \u2264 C * Real.exp (-c * \u2191(Mott.separation x y))) \u2227\n                                    \u2200 (i : Mott.Axis),\n                                      0 \u2264 Mott.stiffness L r \u03b2 i \u2227\n                                        Mott.stiffness L r \u03b2 i \u2264 C * Real.exp (-c * \u2191L) \u2227\n                                          Mott.stiffness L r \u03b2 i =\n                                            \u2191L ^ 2 * deriv (deriv (Mott.freeEnergy L r \u03b2 i)) 0 / \u2191L ^ 3) \u2227\n                      0 < Filter.liminf (fun L => Mott.P\u2082 L r \u03b2) Filter.atTop",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.spacetime_activity",
+     "statement": "\u2200 (L : \u2115),\n  3 \u2264 L \u2192\n    \u2200 (K n m : \u2115) [inst : NeZero K] (w h r : \u211d),\n      512 \u2264 w \u2192\n        |h| \u2264 3 / 8 \u2192\n          0 \u2264 r \u2192\n            r \u2264 Mott.rateRadius w \u2192\n              \u2200 (A : Finset (Mott.Cell (Mott.Site L) m)),\n                0 < Mott.rateRadius w \u2227\n                  \u2200 (i : Mott.Axis) (a : \u211d),\n                    |a| \u2264 3 \u2192\n                      have W := Mott.activity K n (Mott.tiltedRates L r i a) h w;\n                      have C := Real.exp (-(w / 32) * \u2191A.card);\n                      (0 \u2264 W Mott.glue A \u2227 W Mott.glue A \u2264 C) \u2227\n                        \u2200 (x y : Mott.Site L), 0 \u2264 W (Mott.openJoin x y) A \u2227 W (Mott.openJoin x y) A \u2264 C",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "3 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Solution.2069294721._hygCtx._hyg.19",
+       "type": "NeZero K",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "512 \u2264 w",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "|h| \u2264 3 / 8",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hr'",
+       "type": "r \u2264 Mott.rateRadius w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.tag_pair",
+     "statement": "\u2200 (N : \u2115),\n  2 \u2264 N \u2192 \u2200 (p : Mott.Wiring N \u2192 \u211d), \u2211 \u03c3, p \u03c3 = 1 \u2192 Mott.average p Mott.tag = 1 + (\u2191N - 1) * Mott.average p Mott.pair",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hN",
+       "type": "2 \u2264 N",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2211 \u03c3, p \u03c3 = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Accuracy.ban",
+     "statement": "\u2200 {s r q : \u211d} {V d b : \u2115}, Mott.Accuracy s r q V d b \u2192 Mott.banCost s r V d \u2264 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Mott.Accuracy s r q V d b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Accuracy.collide",
+     "statement": "\u2200 {s r q : \u211d} {V d b : \u2115}, Mott.Accuracy s r q V d b \u2192 Mott.collisionCost s r q V \u2264 1 / 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Mott.Accuracy s r q V d b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Accuracy.dilute",
+     "statement": "\u2200 {s r q : \u211d} {V d b : \u2115}, Mott.Accuracy s r q V d b \u2192 Mott.loadCap V * r ^ 2 \u2264 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Mott.Accuracy s r q V d b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Accuracy.small",
+     "statement": "\u2200 {s r q : \u211d} {V d b : \u2115}, Mott.Accuracy s r q V d b \u2192 r \u2264 Mott.strength",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Mott.Accuracy s r q V d b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Accuracy.stray",
+     "statement": "\u2200 {s r q : \u211d} {V d b : \u2115}, Mott.Accuracy s r q V d b \u2192 Mott.strayCost s r q V d b \u2264 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Mott.Accuracy s r q V d b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Anonymous.mark",
+     "statement": "\u2200 {S : Type} {p : \u2115} {A q : Mott.LabelKernel S p},\n  Mott.Anonymous A \u2192 Mott.Anonymous q \u2192 Mott.Anonymous (Mott.Steps.mark A q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "Mott.Anonymous A",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "Mott.Anonymous q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Anonymous.mul",
+     "statement": "\u2200 {S : Type} [inst : Fintype S] {p : \u2115} {K J : Mott.LabelKernel S p},\n  Mott.Anonymous K \u2192 Mott.Anonymous J \u2192 Mott.Anonymous (K * J)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Mott.Anonymous K",
+       "type_truncated": false
+      },
+      {
+       "name": "hj",
+       "type": "Mott.Anonymous J",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Anonymous.pow",
+     "statement": "\u2200 {S : Type} [inst : Fintype S] [inst_1 : DecidableEq S] {p : \u2115} {K : Mott.LabelKernel S p},\n  Mott.Anonymous K \u2192 \u2200 (m : \u2115), Mott.Anonymous (K ^ m)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "Mott.Anonymous K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Apart.eq_of_at",
+     "statement": "\u2200 {\u03b9 : Type} [DecidableEq \u03b9] {x y : Mott.Toss \u03b9} {i : \u03b9}, Mott.Apart {i} x y \u2192 x i = y i \u2192 x = y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Apart {i} x y",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "x i = y i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Apart.symm",
+     "statement": "\u2200 {\u03b9 : Type} {S : Finset \u03b9} {x y : Mott.Toss \u03b9}, Mott.Apart S x y \u2192 Mott.Apart S y x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Apart S x y",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i \u2209 S",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arc.back",
+     "statement": "\u2200 {\u03b1 : Type} {f : Equiv.Perm \u03b1} {P : Finset \u03b1} {i x : \u03b1}, Mott.Arc f P i (f x) \u2192 f x \u2209 P \u2192 Mott.Arc f P i x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arc f P i (f x)",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "f x \u2209 P",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arc.length",
+     "statement": "\u2200 {\u03b1 : Type} {f : Equiv.Perm \u03b1} {P : Finset \u03b1} {i x : \u03b1},\n  Mott.Arc f P i x \u2192 \u2203 n, (f ^ n) i = x \u2227 \u2200 m < n, (f ^ (m + 1)) i \u2209 P",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arc f P i x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arc.live",
+     "statement": "\u2200 {\u03b1 : Type} {f : Equiv.Perm \u03b1} {P : Finset \u03b1} {i x : \u03b1}, Mott.Arc f P i x \u2192 Mott.Live f P x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arc f P i x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arc.mem",
+     "statement": "\u2200 {\u03b1 : Type} {f : Equiv.Perm \u03b1} {P : Finset \u03b1} {i x : \u03b1}, Mott.Arc f P i x \u2192 i \u2208 P",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arc f P i x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arc.prefix",
+     "statement": "\u2200 {\u03b1 : Type} {f g : Equiv.Perm \u03b1} {P : Finset \u03b1} {i x a b : \u03b1},\n  Mott.Arc f P i x \u2192\n    Mott.FlipAt f g a b \u2192 Mott.Arc g P i x \u2228 Mott.Arc f P i a \u2227 Mott.Arc g P i a \u2228 Mott.Arc f P i b \u2227 Mott.Arc g P i b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arc f P i x",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "Mott.FlipAt f g a b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arc.reverse",
+     "statement": "\u2200 {\u03b1 : Type} {f : Equiv.Perm \u03b1} {P : Finset \u03b1} {i j x : \u03b1},\n  Mott.Arc f P i x \u2192 Mott.Arc (Equiv.symm f) P j (f x) \u2192 Mott.Arc (Equiv.symm f) P j (f i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arc f P i x",
+       "type_truncated": false
+      },
+      {
+       "name": "h'",
+       "type": "Mott.Arc (Equiv.symm f) P j (f x)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arc.same",
+     "statement": "\u2200 {\u03b1 : Type} {f : Equiv.Perm \u03b1} {P : Finset \u03b1} {i x : \u03b1}, Mott.Arc f P i x \u2192 f.SameCycle i x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arc f P i x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arc.sent_eq",
+     "statement": "\u2200 {\u03b1 : Type} {f : Equiv.Perm \u03b1} {P : Finset \u03b1} {i x : \u03b1},\n  Mott.Arc f P i x \u2192 \u2200 (T : Finset \u03b1), Mott.sent f P T x = Mott.flag (i \u2208 T)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arc f P i x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arc.stop",
+     "statement": "\u2200 {\u03b1 : Type} {f : Equiv.Perm \u03b1} {P : Finset \u03b1} {i x : \u03b1}, Mott.Arc f P i x \u2192 x \u2208 P \u2192 i = x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arc f P i x",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2208 P",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arc.transfer",
+     "statement": "\u2200 {\u03b1 : Type} {f g : Equiv.Perm \u03b1} {P : Finset \u03b1} {i x : \u03b1},\n  Mott.Arc f P i x \u2192 (\u2200 (y : \u03b1), Mott.Arc f P i y \u2192 f y = g y) \u2192 Mott.Arc g P i x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arc f P i x",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "\u2200 (y : \u03b1), Mott.Arc f P i y \u2192 f y = g y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arc.unique",
+     "statement": "\u2200 {\u03b1 : Type} {f : Equiv.Perm \u03b1} {P : Finset \u03b1} {i j x : \u03b1}, Mott.Arc f P i x \u2192 Mott.Arc f P j x \u2192 i = j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arc f P i x",
+       "type_truncated": false
+      },
+      {
+       "name": "h'",
+       "type": "Mott.Arc f P j x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arrival.flip",
+     "statement": "\u2200 {\u03b1 : Type} {f : Equiv.Perm \u03b1} {P : Finset \u03b1} {i j : \u03b1}, Mott.Arrival f P i j \u2192 Mott.Arrival (Equiv.symm f) P j i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arrival f P i j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arrival.same",
+     "statement": "\u2200 {\u03b1 : Type} {f : Equiv.Perm \u03b1} {P : Finset \u03b1} {i j : \u03b1}, Mott.Arrival f P i j \u2192 f.SameCycle i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arrival f P i j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arrival.transfer",
+     "statement": "\u2200 {\u03b1 : Type} {f g : Equiv.Perm \u03b1} {P : Finset \u03b1} {i j : \u03b1},\n  Mott.Arrival f P i j \u2192 (\u2200 (y : \u03b1), Mott.Arc f P i y \u2192 f y = g y) \u2192 Mott.Arrival g P i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arrival f P i j",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "\u2200 (y : \u03b1), Mott.Arc f P i y \u2192 f y = g y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Arrival.unique",
+     "statement": "\u2200 {\u03b1 : Type} {f : Equiv.Perm \u03b1} {P : Finset \u03b1} {i j x : \u03b1}, Mott.Arrival f P i j \u2192 Mott.Arrival f P i x \u2192 j = x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Arrival f P i j",
+       "type_truncated": false
+      },
+      {
+       "name": "h'",
+       "type": "Mott.Arrival f P i x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Atlas.Avoid.event",
+     "statement": "\u2200 {\u03b9 : Type} [inst : DecidableEq \u03b9] {p N M H : \u2115} {T P : Finset (Mott.Port p N M)} {F : Mott.Atlas \u03b9 p N M H}\n  {A : Mott.BoxGrid.Point \u2192 Prop} {\u2113 : Mott.Atlas.Layout H} {\u03b5 : \u211d} [inst_1 : Fintype \u03b9],\n  F.Avoid \u2113 A \u03b5 P \u2192\n    0 \u2264 \u03b5 \u2192 F.Trial \u2113 A T \u2192 ((Mott.fair \u03b9).law.event fun c => \u2200 z \u2208 T, \u00acMott.Live (F.machine.run c) P z) \u2264 \u03b5 ^ T.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "F.Avoid \u2113 A \u03b5 P",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "0 \u2264 \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "F.Trial \u2113 A T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Atlas.Avoid.single",
+     "statement": "\u2200 {\u03b9 : Type} [inst : DecidableEq \u03b9] {p N M H : \u2115} {z : Mott.Port p N M} {P : Finset (Mott.Port p N M)}\n  {F : Mott.Atlas \u03b9 p N M H} {A : Mott.BoxGrid.Point \u2192 Prop} {\u2113 : Mott.Atlas.Layout H} {\u03b5 : \u211d} [inst_1 : Fintype \u03b9],\n  F.Avoid \u2113 A \u03b5 P \u2192\n    0 < \u03b5 \u2192\n      8 \u2264 \u2113.\u03c3 ^ 2 \u2192 F.Listed z \u2192 A (F.box z) \u2192 ((Mott.fair \u03b9).law.event fun c => \u00acMott.Live (F.machine.run c) P z) \u2264 \u03b5",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "F.Avoid \u2113 A \u03b5 P",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "8 \u2264 \u2113.\u03c3 ^ 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "F.Listed z",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "A (F.box z)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Atlas.Bands.height",
+     "statement": "\u2200 {H : \u2115} {\u2113 : Mott.Atlas.Layout H} {k m : \u2115}, Mott.Atlas.Bands \u2113 k m \u2192 k \u2264 \u2113.n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Mott.Atlas.Bands \u2113 k m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Atlas.Bands.pad",
+     "statement": "\u2200 {H : \u2115} {\u2113 : Mott.Atlas.Layout H} {k m : \u2115}, Mott.Atlas.Bands \u2113 k m \u2192 33 * \u2113.B \u2264 H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Mott.Atlas.Bands \u2113 k m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Atlas.Bands.rate",
+     "statement": "\u2200 {H : \u2115} {\u2113 : Mott.Atlas.Layout H} {k m : \u2115}, Mott.Atlas.Bands \u2113 k m \u2192 4 ^ k * \u2191m \u2264 (\u2113.\u03c3 ^ k) ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Mott.Atlas.Bands \u2113 k m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Atlas.Bands.size",
+     "statement": "\u2200 {H : \u2115} {\u2113 : Mott.Atlas.Layout H} {k m : \u2115}, Mott.Atlas.Bands \u2113 k m \u2192 m \u2264 \u2113.capacity",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Mott.Atlas.Bands \u2113 k m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Atlas.Bands.width",
+     "statement": "\u2200 {H : \u2115} {\u2113 : Mott.Atlas.Layout H} {k m : \u2115}, Mott.Atlas.Bands \u2113 k m \u2192 1024 \u2264 \u2113.b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Mott.Atlas.Bands \u2113 k m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Atlas.Base.costs",
+     "statement": "\u2200 {n L g u z H N M : \u2115} {\u2113 : Mott.Atlas.Layout H} {D \u03b5 r : \u211d} {C S d : \u2115},\n  Mott.Atlas.Base \u2113 g M C S \u03b5 \u2192\n    \u2200 (he : n \u2264 d),\n      Mott.Atlas.Climb (\u2113.resize he) g u z L \u2192\n        Mott.Atlas.ClimbExtra \u2113 N M z D \u03b5 r \u2192 Mott.Atlas.Costs (\u2113.resize he) M C S \u03b5",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Atlas.Base \u2113 g M C S \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "n \u2264 d",
+       "type_truncated": false
+      },
+      {
+       "name": "h'",
+       "type": "Mott.Atlas.Climb (\u2113.resize he) g u z L",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "Mott.Atlas.ClimbExtra \u2113 N M z D \u03b5 r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Atlas.Base.crowded",
+     "statement": "\u2200 {H : \u2115} {\u2113 : Mott.Atlas.Layout H} {g M C S : \u2115} {\u03b5 : \u211d},\n  Mott.Atlas.Base \u2113 g M C S \u03b5 \u2192 \u2191(Mott.Atlas.options M H \u2113.B \u2113.K) * \u03b5 ^ \u2113.K \u2264 \u03b5 ^ 32768",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Mott.Atlas.Base \u2113 g M C S \u03b5",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Atlas.Base.duration",
+     "statement": "\u2200 {H : \u2115} {\u2113 : Mott.Atlas.Layout H} {g M C S : \u2115} {\u03b5 : \u211d}, Mott.Atlas.Base \u2113 g M C S \u03b5 \u2192 0 < S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Mott.Atlas.Base \u2113 g M C S \u03b5",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Atlas.Base.extent",
+     "statement": "\u2200 {m b g H N M : \u2115} {\u2113 : Mott.Atlas.Layout H} {q \u03b5 r : \u211d} {R C S d k\u2080 j V Q : \u2115} {\u03b8 : \u211d},\n  Mott.Atlas.Base \u2113 g M C S \u03b5 \u2192\n    \u2200 {s w : \u211d},\n      Mott.Timing s r q V Q b d m w \u2192\n        Mott.Atlas.Sheet \u2113 N M R b k\u2080 j C S \u03b8 \u03b5 \u2192\n          Mott.Outlook \u2113 M R b k\u2080 j V \u03b8 q \u03b5 \u2192\n            (M + 1) * (N + 1) = Q * b \u2192\n              \u2200\u1da0 (L : \u2115) in Filter.atTop,\n                Nonempty\n                  (Mott.Extent H N M R b k\u2080 j C S Q V L \u03b8 \u03b5 q r (Mott.Atlas.coverCost \u2113.b)\n                    (Mott.penaltySize m (Mott.beta s r)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Atlas.Base \u2113 g M C S \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "T",
+       "type": "Mott.Timing s r q V Q b d m w",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "Mott.Atlas.Sheet \u2113 N M R b k\u2080 j C S \u03b8 \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "ho",
+       "type": "Mott.Outlook \u2113 M R b k\u2080 j V \u03b8 q \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "(M + 1) * (N + 1) = Q * b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Mott.Atlas.Base.extra",
+     "statement": "\u2200 {g H M : \u2115} {\u2113 : Mott.Atlas.Layout H} {D \u03b5 r : \u211d} {C S : \u2115},\n  Mott.Atlas.Base \u2113 g M C S \u03b5 \u2192\n    \u2200 (N : \u2115), 0 < D \u2192 0 < r \u2192 r \u2264 1 \u2192 \u2200\u1da0 (u : \u2115) in Filter.atTop, Mott.Atlas.ClimbExtra \u2113 N M (\u2113.b ^ u) D \u03b5 r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Mott.Atlas.Base \u2113 g M C S \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "0 < D",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "hr'",
+       "type": "r \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 378,
+  "lean_lines": 37423,
+  "build_seconds": 287,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-28T22:46:30Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52400009070"
+ },
  "takkyu2/mott-winding-lean": {
   "repo": "takkyu2/mott-winding-lean",
   "path": "",
