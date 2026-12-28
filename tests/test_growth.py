@@ -386,6 +386,45 @@ class InspectionScriptTests(unittest.TestCase):
         self.assertNotIn('`Paper.Chapter2999', script)
         self.assertIn("PAPERLANE_ROW_UNAVAILABLE", script)
 
+    def test_older_lean_totals_need_a_successful_fresh_run(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            log = root / "build.log"
+            def run(command, cwd, timeout, log):
+                script = (cwd / command[-1]).read_text()
+                if "collectAxioms" in script:
+                    log.write_text("error: unknown identifier 'collectAxioms'\nPAPERLANE_THEOREMS 42\n")
+                    return 1
+                self.assertNotIn("PAPERLANE_THEOREM_TOTAL", script)
+                log.write_text("PAPERLANE_THEOREMS 3\nPAPERLANE_AXIOM sorryAx\n")
+                return exit_code
+            for exit_code in (0, 1):
+                with patch.object(leancheck, "sh", side_effect=run) as shell:
+                    count, _, note = leancheck.check_axioms(root, log, modules=["Proof"])
+                    self.assertEqual(shell.call_count, 2)
+                    self.assertLessEqual(shell.call_args_list[1].kwargs["timeout"], shell.call_args_list[0].kwargs["timeout"])
+                    self.assertEqual(count, None if exit_code else 3)
+                    self.assertEqual(leancheck.sorry_dependency_from(log), None if exit_code else True)
+                    self.assertIsNone(leancheck.theorem_report_from(log))
+                    self.assertIn("totals", note)
+
+    def test_large_projects_never_silently_drop_modules(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp, patch.object(leancheck, "MAX_MODULES", 1):
+            root = Path(tmp)
+            lib = root / ".lake/build/lib/lean"
+            lib.mkdir(parents=True)
+            for name in ("A", "B"):
+                (lib / (name + ".olean")).touch()
+            with patch.object(leancheck, "sh") as shell:
+                count, axs, note = leancheck.check_axioms(root, root / "build.log")
+                shell.assert_not_called()
+                self.assertEqual((count, axs), (None, None))
+                self.assertIn("2 modules", note)
+
     def test_omitted_row_keeps_report_incomplete(self):
         text = "PAPERLANE_THEOREM_TOTAL 2\nPAPERLANE_ROW_UNAVAILABLE\n"
         text += 'PAPERLANE_THEOREM_ROW {"name":"one","statement":"True","axioms":[]}\nPAPERLANE_THEOREM_DONE\n'

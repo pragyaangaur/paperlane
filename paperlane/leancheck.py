@@ -208,10 +208,10 @@ def project_modules(proj, lib_root=None):
                 mods.add(name)
         if mods:
             break
-    return sorted(mods)[:MAX_MODULES]
+    return sorted(mods)
 
 
-def axiom_script(modules, preferred=()):
+def axiom_script(modules, preferred=(), *, summary_only=False):
     """A Lean file that imports the project and prints every axiom its theorems rest on.
 
     It walks the constants used by each theorem declared in the project's own modules, with
@@ -226,7 +226,7 @@ def axiom_script(modules, preferred=()):
         mods = "([" + ", ".join(f"`{m}" for m in modules) + "] : List Name)"
     names = ", ".join(json.dumps(n, ensure_ascii=False) for n in preferred)
     selection = "author-prioritised" if preferred else "alphabetical"
-    return f"""import Lean
+    summary = f"""import Lean
 {imports}
 set_option maxRecDepth 4096 in
 open Lean Elab Command in
@@ -285,7 +285,10 @@ open Lean Elab Command in
   IO.println s!"PAPERLANE_DECLS {{dThm}} {{dDef}} {{dType}} {{dAx}}"
   for a in axs.toList do
     IO.println s!"PAPERLANE_AXIOM {{a}}"
-  -- The project-wide summary is complete above. Report each selected theorem separately.
+"""
+    if summary_only:
+        return summary
+    return summary + f"""  -- Report each selected theorem separately.
   let sorted := authored.qsort (fun a b => a.toString < b.toString)
   let preferred : Array String := #[{names}]
   let ordered := sorted.filter (fun n => preferred.contains n.toString) ++ sorted.filter (fun n => !preferred.contains n.toString)
@@ -428,8 +431,13 @@ def check_axioms(proj, log, preferred=(), modules=None, lean_path=None, *, stand
         command += ["env", "LEAN_PATH=" + lean_path]
     deadline = time.monotonic() + AXIOM_MINUTES * 60
 
-    def inspect(group):
-        script.write_text(axiom_script(group, preferred))
+    if len(mods) > MAX_MODULES:
+        # A truncated import list would silently omit dependencies.
+        out.write_text("")
+        return None, None, f"Inspection skipped. {len(mods)} modules exceed the limit of {MAX_MODULES}."
+
+    def inspect(group, *, summary_only=False):
+        script.write_text(axiom_script(group, preferred, summary_only=summary_only))
         out.write_text("")
         remaining = deadline - time.monotonic()
         if remaining <= 0:
@@ -441,6 +449,15 @@ def check_axioms(proj, log, preferred=(), modules=None, lean_path=None, *, stand
         return code, text
 
     code, text = inspect(mods)
+    # Lean 4.8 lacks the per-declaration helper. The independent dependency
+    # walk still works. Only accept a successful rerun within the same budget.
+    if code and "unknown identifier 'collectAxioms'" in text:
+        code, text = inspect(mods, summary_only=True)
+        summary = parse_axioms(text)
+        if code == 0 and summary[0] is not None:
+            return (*summary, "Project totals only. This Lean version lacks collectAxioms.")
+        out.write_text("")
+        return None, None, "the project totals check could not finish"
     summary = parse_axioms(text)
     if summary[0] is not None and (code == 0 or (code is None and "PAPERLANE_THEOREM_TOTAL " in text)):
         # Lean emits the project-wide dependencies before pretty-printing individual rows.

@@ -10,9 +10,11 @@ The URL at `checks/<digest>.html` uses the SHA-256 of the original JSON receipt.
 
 The theorem report reads up to 50 source-authored theorem types and their transitive axiom dependencies from Lean's compiled environment. When the declared type is a reducible proposition alias, the report also gives its unfolded type. It includes `sorryAx` and all standard axioms actually used. Author-mapped declarations and named Comparator challenge results take priority; the remaining selection is alphabetical. A report can be partial; its `total` and `complete` fields describe the coverage.
 
+If Lean lacks `collectAxioms`, Paperlane retries the project-wide dependency walk within the same time limit. A successful retry reports project totals and leaves individual theorem rows unavailable. For projects with more than 3,000 eligible modules, Paperlane skips inspection and records the reason in `axiom_note`. Missing counts are unknown. They do not mean zero theorems or zero dependencies.
+
 ## Standalone modules
 
-Some projects compile several independent solutions that reuse declaration names. When a joint inspection fails, Paperlane tries each module separately for projects with 2 to 12 compiled modules, sharing the original 20-minute inspection budget. Every module must finish before Paperlane publishes a combined summary. Each inspection counts only declarations owned by its target module. The overall axiom list combines dependencies across the targets.
+Some projects compile several independent solutions that reuse declaration names. When a joint inspection fails, Paperlane tries each module separately for projects with 2 to 32 compiled modules, sharing the original 20-minute inspection budget. Every module must finish before Paperlane publishes a combined summary. Each inspection counts only declarations owned by its target module. The overall axiom list combines dependencies across the targets.
 
 For this fallback, `theorem_report.separate_modules` lists the modules and each row carries a `module` field. Use the pair `(module, name)` to distinguish declarations. A name-only paper mapping remains unresolved when more than one module declares it or the separate report is truncated.
 
