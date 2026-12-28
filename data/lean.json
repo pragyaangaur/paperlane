@@ -242467,6 +242467,985 @@
   "checked_at": "2026-12-15T12:09:32Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/49507409586"
  },
+ "SteamPunkPhysics/Matrix-Efficiency-Zero-Mul-Engines": {
+  "repo": "SteamPunkPhysics/Matrix-Efficiency-Zero-Mul-Engines",
+  "path": "",
+  "commit": "37d46abc17cd4510c234d2b305bb609df26b227a",
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 122,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 1223,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 160,
+   "definitions": 130,
+   "types": 7,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 160,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "PaperProofs.HyperplaneIncidence.affineLine_five_point_mode_denoises_exact",
+     "statement": "\u2200 {R : Type u_1} [inst : AddCommGroup R] [inst_1 : DecidableEq R] {d m : \u2115}\n  (p : Fin m \u2192 PaperProofs.HyperplaneIncidence.Vec5 d),\n  m < d \u2192\n    \u2200 (u_base : R) (g : Fin m \u2192 ZMod 5 \u2192 R) (E : PaperProofs.HyperplaneIncidence.Vec5 d \u2192 R),\n      have w := fun y => u_base + \u2211 s, g s (PaperProofs.HyperplaneIncidence.dot5 (p s) y);\n      \u2203 h \u2208 PaperProofs.HyperplaneIncidence.canonDirs d,\n        (\u2200 (s : Fin m), PaperProofs.HyperplaneIncidence.dot5 (p s) h = 0) \u2227\n          \u2200 (x : PaperProofs.HyperplaneIncidence.Vec5 d),\n            {t | E (x + t \u2022 h) \u2260 0}.card \u2264 2 \u2192\n              PaperProofs.HyperplaneIncidence.IsStrictModeOn Finset.univ (fun t => w (x + t \u2022 h) + E (x + t \u2022 h))\n                  (w x) \u2227\n                \u2200 (m_line : R),\n                  PaperProofs.HyperplaneIncidence.IsStrictModeOn Finset.univ (fun t => w (x + t \u2022 h) + E (x + t \u2022 h))\n                      m_line \u2192\n                    m_line = w x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hmd",
+       "type": "m < d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.blind_operator_direction_and_profile_identification_exact",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : Invertible 5] [inst_2 : DecidableEq R] {d : \u2115}\n  {S : Finset (PaperProofs.HyperplaneIncidence.Vec5 d)},\n  S \u2286 PaperProofs.HyperplaneIncidence.canonDirs d \u2192\n    S.card < d \u2192\n      \u2200 (u_base : R) (c : PaperProofs.HyperplaneIncidence.Vec5 d \u2192 ZMod 5 \u2192 R),\n        (\u2200 (p : PaperProofs.HyperplaneIncidence.Vec5 d), c p 0 = 0) \u2192\n          (\u2200 p \u2208 PaperProofs.HyperplaneIncidence.canonDirs d, p \u2208 S \u2194 \u2203 t, c p t \u2260 0) \u2192\n            \u2200 (E : PaperProofs.HyperplaneIncidence.Vec5 d \u2192 R),\n              4 * {x | E x \u2260 0}.card < 5 ^ (d - S.card) \u2192\n                (\u2200 h \u2208 PaperProofs.HyperplaneIncidence.canonDirs d,\n                    (\u2200 p \u2208 S, PaperProofs.HyperplaneIncidence.dot5 p h = 0) \u2192\n                      \u2200 (x : PaperProofs.HyperplaneIncidence.Vec5 d), {t | E (x + t \u2022 h) \u2260 0}.card \u2264 2) \u2192\n                  have w := fun x => u_base + \u2211 p \u2208 S, c p (PaperProofs.HyperplaneIncidence.dot5 p x);\n                  have obs := fun x => w x + E x;\n                  (PaperProofs.HyperplaneIncidence.blindKernelDir obs \u2208 PaperProofs.HyperplaneIncidence.canonDirs d \u2227\n                      \u2200 p \u2208 S,\n                        PaperProofs.HyperplaneIncidence.dot5 p (PaperProofs.HyperplaneIncidence.blindKernelDir obs) =\n                          0) \u2227\n                    (\u2200 (x : PaperProofs.HyperplaneIncidence.Vec5 d),\n                        PaperProofs.HyperplaneIncidence.blindDenoise obs x = w x) \u2227\n                      (PaperProofs.HyperplaneIncidence.blindActiveSupport obs = S \u2227\n                          \u2200 q \u2208 PaperProofs.HyperplaneIncidence.canonDirs d,\n                            \u2200 (t : ZMod 5), PaperProofs.HyperplaneIncidence.blindTapProfile obs q t = c q t) \u2227\n                        (PaperProofs.HyperplaneIncidence.blindBaseline obs = u_base \u2227\n                            (\u2200 (x : PaperProofs.HyperplaneIncidence.Vec5 d),\n                                PaperProofs.HyperplaneIncidence.blindOutlierField obs x = E x) \u2227\n                              \u2200 (x : PaperProofs.HyperplaneIncidence.Vec5 d),\n                                obs x =\n                                  PaperProofs.HyperplaneIncidence.blindBaseline obs +\n                                      \u2211 q \u2208 PaperProofs.HyperplaneIncidence.blindActiveSupport obs,\n                                        PaperProofs.HyperplaneIncidence.blindTapProfile obs q\n                                          (PaperProofs.HyperplaneIncidence.dot5 q x) +\n                                    PaperProofs.HyperplaneIncidence.blindOutlierField obs x) \u2227\n                          \u2200 (u' : R) (S' : Finset (PaperProofs.HyperplaneIncidence.Vec5 d))\n                            (c' : PaperProofs.HyperplaneIncidence.Vec5 d \u2192 ZMod 5 \u2192 R),\n                            S' \u2286 PaperProofs.HyperplaneIncidence.canonDirs d \u2192\n                              (\u2200 (p : PaperProofs.HyperplaneIncidence.Vec5 d), c' p 0 = 0) \u2192\n                                (\u2200 p \u2208 PaperProofs.HyperplaneIncidence.canonDirs d, p \u2208 S' \u2194 \u2203 t, c' p t \u2260 0) \u2192\n                                  (\u2200 (x : PaperProofs.HyperplaneIncidence.Vec5 d),\n                                      u' + \u2211 p \u2208 S', c' p (PaperProofs.HyperplaneIncidence.dot5 p x) = w x) \u2192\n                                    u' = u_base \u2227\n                                      S' = S \u2227\n                                        \u2200 q \u2208 PaperProofs.HyperplaneIncidence.canonDirs d,\n                                          \u2200 (t : ZMod 5), c' q t = c q t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hS",
+       "type": "S \u2286 PaperProofs.HyperplaneIncidence.canonDirs d",
+       "type_truncated": false
+      },
+      {
+       "name": "hmd",
+       "type": "S.card < d",
+       "type_truncated": false
+      },
+      {
+       "name": "hc0",
+       "type": "\u2200 (p : PaperProofs.HyperplaneIncidence.Vec5 d), c p 0 = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hact",
+       "type": "\u2200 p \u2208 PaperProofs.HyperplaneIncidence.canonDirs d, p \u2208 S \u2194 \u2203 t, c p t \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hbudget",
+       "type": "4 * {x | E x \u2260 0}.card < 5 ^ (d - S.card)",
+       "type_truncated": false
+      },
+      {
+       "name": "hline",
+       "type": "\u2200 h \u2208 PaperProofs.HyperplaneIncidence.canonDirs d,\n  (\u2200 p \u2208 S, PaperProofs.HyperplaneIncidence.dot5 p h = 0) \u2192\n    \u2200 (x : PaperProofs.HyperplaneIncidence.Vec5 d), {t | E (x + t \u2022 h) \u2260 0}.card \u2264 2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.invertible5_incidence_reconstruction_exact",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : Invertible 5] {d : \u2115},\n  1 \u2264 d \u2192\n    \u2200 (f : PaperProofs.HyperplaneIncidence.Vec5 d \u2192 R) (y : PaperProofs.HyperplaneIncidence.Vec5 d),\n      \u215f5 ^ (d - 1) *\n            (PaperProofs.HyperplaneIncidence.pooled f y -\n              \u2191(PaperProofs.HyperplaneIncidence.mu5 d) * PaperProofs.HyperplaneIncidence.totalSum f) =\n          f y \u2227\n        f y =\n          -\u215f5 ^ (d - 1) * \u2191(PaperProofs.HyperplaneIncidence.mu5 d) * PaperProofs.HyperplaneIncidence.totalSum f +\n            \u2211 p \u2208 PaperProofs.HyperplaneIncidence.canonDirs d,\n              \u215f5 ^ (d - 1) * PaperProofs.HyperplaneIncidence.sliceSum f p (PaperProofs.HyperplaneIncidence.dot5 p y)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "1 \u2264 d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.slice_mode_diff_recovers_tap_exact",
+     "statement": "\u2200 {R : Type u_1} [inst : AddCommGroup R] [inst_1 : DecidableEq R] {d m : \u2115}\n  {p : Fin (m + 1) \u2192 PaperProofs.HyperplaneIncidence.Vec5 d},\n  LinearIndependent (ZMod 5) p \u2192\n    \u2200 (u_base : R) (c : ZMod 5 \u2192 R) (g : Fin m \u2192 ZMod 5 \u2192 R) (E : PaperProofs.HyperplaneIncidence.Vec5 d \u2192 R)\n      (m_star : R) (r : \u2115) (t : ZMod 5),\n      (\u2200 (v : R),\n          v \u2260 m_star \u2192\n            {u | \u2211 j, g j (u j) = v}.card * 5 ^ (d - (m + 1)) + 2 * r <\n              {u | \u2211 j, g j (u j) = m_star}.card * 5 ^ (d - (m + 1))) \u2192\n        {x \u2208 PaperProofs.HyperplaneIncidence.hyperplaneSlice (p 0) t | E x \u2260 0}.card \u2264 r \u2192\n          {x \u2208 PaperProofs.HyperplaneIncidence.hyperplaneSlice (p 0) 0 | E x \u2260 0}.card \u2264 r \u2192\n            have \u03b7 := fun x => \u2211 j, g j (PaperProofs.HyperplaneIncidence.dot5 (p j.succ) x);\n            have rowVal := fun x => u_base + c (PaperProofs.HyperplaneIncidence.dot5 (p 0) x) + \u03b7 x + E x;\n            PaperProofs.HyperplaneIncidence.IsStrictModeOn (PaperProofs.HyperplaneIncidence.hyperplaneSlice (p 0) t)\n                rowVal (u_base + c t + m_star) \u2227\n              PaperProofs.HyperplaneIncidence.IsStrictModeOn (PaperProofs.HyperplaneIncidence.hyperplaneSlice (p 0) 0)\n                  rowVal (u_base + c 0 + m_star) \u2227\n                \u2200 (mode_t mode_0 : R),\n                  PaperProofs.HyperplaneIncidence.IsStrictModeOn\n                      (PaperProofs.HyperplaneIncidence.hyperplaneSlice (p 0) t) rowVal mode_t \u2192\n                    PaperProofs.HyperplaneIncidence.IsStrictModeOn\n                        (PaperProofs.HyperplaneIncidence.hyperplaneSlice (p 0) 0) rowVal mode_0 \u2192\n                      mode_t - mode_0 = c t - c 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "LinearIndependent (ZMod 5) p",
+       "type_truncated": false
+      },
+      {
+       "name": "hmargin",
+       "type": "\u2200 (v : R),\n  v \u2260 m_star \u2192\n    {u | \u2211 j, g j (u j) = v}.card * 5 ^ (d - (m + 1)) + 2 * r < {u | \u2211 j, g j (u j) = m_star}.card * 5 ^ (d - (m + 1))",
+       "type_truncated": false
+      },
+      {
+       "name": "hsupp_t",
+       "type": "{x \u2208 PaperProofs.HyperplaneIncidence.hyperplaneSlice (p 0) t | E x \u2260 0}.card \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hsupp_0",
+       "type": "{x \u2208 PaperProofs.HyperplaneIncidence.hyperplaneSlice (p 0) 0 | E x \u2260 0}.card \u2264 r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.SharedTernaryHorner.counted_generalBlock_sharedTernaryHorner_subcubic_and_nafSparse_exact",
+     "statement": "(\u2200 (N F b : \u2115),\n    1 \u2264 N \u2192\n      1 \u2264 b \u2192\n        \u2200 (W : Matrix (Fin N) (Fin N) \u2124),\n          (\u2200 (i k : Fin N), (W i k).natAbs < 2 ^ F) \u2192\n            have B := (N + b - 1) / b;\n            \u2203 C,\n              (\u2200 {R : Type} [inst : CommRing R] (X : Matrix (Fin N) (Fin N) R) (i j : Fin N),\n                  C.eval (fun kj => X kj.1 kj.2) (i, j) = (W.map Int.cast * X) i j) \u2227\n                C.adds = ((3 ^ b - 1) / 2 - b) * B * N + N * N * ((B - 1) * (F + 1) + 2 * F) \u2227\n                  C.negs = (3 ^ b - 1) / 2 * B * N \u2227\n                    b * (C.adds + C.negs) \u2264 (F + 1) * N ^ 3 + (3 ^ b * (N + b) + 2 * b * F * N) * N) \u2227\n  (\u2200 (F M : \u2115),\n      1 \u2264 M \u2192\n        \u2203 N\u2080,\n          \u2200 N \u2265 N\u2080,\n            \u2200 (W : Matrix (Fin N) (Fin N) \u2124),\n              (\u2200 (i k : Fin N), (W i k).natAbs < 2 ^ F) \u2192\n                \u2203 C,\n                  (\u2200 {R : Type} [inst : CommRing R] (X : Matrix (Fin N) (Fin N) R) (i j : Fin N),\n                      C.eval (fun kj => X kj.1 kj.2) (i, j) = (W.map Int.cast * X) i j) \u2227\n                    M * (C.adds + C.negs) < N ^ 3) \u2227\n    \u2200 (m K n F : \u2115) (W : Matrix (Fin m) (Fin K) \u2124),\n      (\u2200 (i : Fin m) (k : Fin K), (W i k).natAbs < 2 ^ F) \u2192\n        \u2203 C,\n          (\u2200 {R : Type} [inst : CommRing R] (X : Matrix (Fin K) (Fin n) R) (i : Fin m) (j : Fin n),\n              C.eval (fun kj => X kj.1 kj.2) (i, j) = (W.map Int.cast * X) i j) \u2227\n            C.adds =\n                n *\n                  (\u2211 i,\n                      \u2211 k,\n                        List.countP (fun t => t != PaperProofs.SharedTernaryHorner.Trit.zero)\n                          (PaperProofs.SharedTernaryHorner.nafRecode F (W i k)) +\n                    2 * F * m) \u2227\n              C.negs = 0 \u2227\n                (2 \u2264 F \u2192\n                  (\u2200 (i : Fin m) (k : Fin K), (W i k).natAbs = 2 ^ F - 1) \u2192\n                    \u2211 i,\n                          \u2211 k,\n                            List.countP (fun t => t != PaperProofs.SharedTernaryHorner.Trit.zero)\n                              (PaperProofs.SharedTernaryHorner.nafRecode F (W i k)) =\n                        2 * m * K \u2227\n                      C.adds = (2 * K + 2 * F) * m * n \u2227\n                        (1 \u2264 m \u2192 1 \u2264 n \u2192 3 \u2264 F \u2192 2 * F + 2 \u2264 K * (F - 2) \u2192 C.adds + C.negs < (F * K - 1) * m * n))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.SharedTernaryHorner.counted_hornerT5_addCircuit_dominates_unshared_and_schoolbook",
+     "statement": "\u2200 (m B n fuel : \u2115),\n  1 \u2264 B \u2192\n    \u2200 (W : Matrix (Fin m) (Fin (5 * B)) \u2124),\n      (\u2200 (i : Fin m) (k : Fin (5 * B)), (W i k).natAbs < 2 ^ fuel) \u2192\n        \u2203 C,\n          (\u2200 {R : Type} [inst : AddCommGroup R] (X : Matrix (Fin (5 * B)) (Fin n) R) (i : Fin m) (j : Fin n),\n              C.eval (fun kj => X kj.1 kj.2) (i, j) =\n                PaperProofs.SharedTernaryHorner.hornerT5MatMul (PaperProofs.SharedTernaryHorner.compileT5Plan fuel W) X\n                  i j) \u2227\n            (\u2200 {R : Type} [inst : CommRing R] (X : Matrix (Fin (5 * B)) (Fin n) R) (i : Fin m) (j : Fin n),\n                C.eval (fun kj => X kj.1 kj.2) (i, j) = (W.map Int.cast * X) i j) \u2227\n              C.adds = 116 * B * n + m * n * ((B - 1) * (fuel + 1) + 2 * fuel) \u2227\n                C.negs = 121 * B * n \u2227\n                  (1 \u2264 n \u2192 30 \u2264 m * (fuel + 1) \u2192 C.adds < m * n * ((5 * B - 1) * (fuel + 1) + 2 * fuel)) \u2227\n                    (1 \u2264 n \u2192 60 \u2264 m * (fuel + 1) \u2192 C.adds + C.negs < m * n * ((5 * B - 1) * (fuel + 1) + 2 * fuel)) \u2227\n                      (m = 5 * B \u2192 n = 5 * B \u2192 fuel = 7 \u2192 16 \u2264 B \u2192 C.adds < 2 * (5 * B) ^ 3 - (5 * B) ^ 2) \u2227\n                        (m = 5 * B \u2192 n = 5 * B \u2192 fuel = 7 \u2192 28 \u2264 B \u2192 C.adds + C.negs < 2 * (5 * B) ^ 3 - (5 * B) ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hB",
+       "type": "1 \u2264 B",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "\u2200 (i : Fin m) (k : Fin (5 * B)), (W i k).natAbs < 2 ^ fuel",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.SharedTernaryHorner.nafRecode_existsUnique_and_hamming_le",
+     "statement": "(\u2200 (fuel : \u2115) (n : \u2124),\n    n.natAbs < 2 ^ fuel \u2192\n      (\u2203! ts,\n          ts.length = fuel + 1 \u2227\n            PaperProofs.SharedTernaryHorner.IsNonAdjacent ts \u2227 PaperProofs.SharedTernaryHorner.nafEval ts = n) \u2227\n        List.countP (fun t => t != PaperProofs.SharedTernaryHorner.Trit.zero)\n            (PaperProofs.SharedTernaryHorner.nafRecode fuel n) \u2264\n          (fuel + 2) / 2) \u2227\n  (Function.Injective fun t => PaperProofs.SharedTernaryHorner.t5Code t.1 t.2.1 t.2.2.1 t.2.2.2.1 t.2.2.2.2) \u2227\n    \u2200 (t0 t1 t2 t3 t4 : PaperProofs.SharedTernaryHorner.Trit),\n      0 \u2264 PaperProofs.SharedTernaryHorner.t5Code t0 t1 t2 t3 t4 + 121 \u2227\n        (PaperProofs.SharedTernaryHorner.t5Code t0 t1 t2 t3 t4 + 121).toNat < 243 \u2227 243 < 2 ^ 8",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.SharedTernaryHorner.signedTernaryTable_addCircuit_minAdds_exact",
+     "statement": "\u2200 (b : \u2115),\n  1 \u2264 b \u2192\n    (\u2203 C,\n        (\u2200 {R : Type} [inst : AddCommGroup R] (v : Fin b \u2192 R) (\u03c4 : Fin b \u2192 PaperProofs.SharedTernaryHorner.Trit),\n            C.eval v \u03c4 = \u2211 r, (\u03c4 r).applyAdd (v r)) \u2227\n          C.adds = (3 ^ b - 1) / 2 - b \u2227 C.negs = (3 ^ b - 1) / 2) \u2227\n      \u2200 {W : Type} (C : PaperProofs.HyperplaneIncidence.AddCircuit (Fin b) W)\n        (sel : (Fin b \u2192 PaperProofs.SharedTernaryHorner.Trit) \u2192 W),\n        (\u2200 (v : Fin b \u2192 \u2124) (\u03c4 : Fin b \u2192 PaperProofs.SharedTernaryHorner.Trit),\n            C.eval v (sel \u03c4) = \u2211 r, (\u03c4 r).applyAdd (v r)) \u2192\n          (3 ^ b - 1) / 2 - b \u2264 C.adds",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hb",
+       "type": "1 \u2264 b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.Sub225Complexity.counted_hybrid_incidence_ringCircuit_sub225_exact",
+     "statement": "\u2200 (k e : \u2115),\n  (\u2200 (s : \u2115)\n      (p_tap :\n        PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin k \u2192 \u21a5(PaperProofs.HyperplaneIncidence.canonDirs (s + 1)))\n      (t_tap : PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin k \u2192 { t // t \u2260 0 })\n      (col_res : PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin e \u2192 PaperProofs.HyperplaneIncidence.Vec5 (s + 1)),\n      \u2203 C,\n        (\u2200 {R : Type} [inst : CommRing R] (u v : PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 R)\n            (w_tap : PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin k \u2192 R)\n            (w_res : PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin e \u2192 R)\n            (B : Matrix (PaperProofs.HyperplaneIncidence.Vec5 (s + 1)) (PaperProofs.HyperplaneIncidence.Vec5 (s + 1)) R)\n            (i j : PaperProofs.HyperplaneIncidence.Vec5 (s + 1)),\n            C.eval\n                (Sum.elim u\n                  (Sum.elim v\n                    (Sum.elim (fun ir => w_tap ir.1 ir.2)\n                      (Sum.elim (fun iq => w_res iq.1 iq.2) fun xj => B xj.1 xj.2))))\n                (i, j) =\n              (PaperProofs.Sub225Complexity.hybridIncidenceMatrix u v p_tap t_tap w_tap col_res w_res * B) i j) \u2227\n          C.negs = 0 \u2227\n            C.muls = PaperProofs.Sub225Complexity.hybridMuls (s + 1) k e \u2227\n              C.totalOps \u2264 PaperProofs.Sub225Complexity.hybridPrunedTotalOps (s + 1) k e \u2227\n                C.totalOps \u2264 PaperProofs.Sub225Complexity.hybridTotalOps (s + 1) k e \u2227\n                  (s = 5 \u2192 k + e \u2264 2 \u2192 (2 * C.muls) ^ 4 < PaperProofs.Sub225Complexity.orderN 6 ^ 9)) \u2227\n    \u2203 s\u2080,\n      \u2200 s \u2265 s\u2080,\n        \u2200\n          (p_tap :\n            PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin k \u2192 \u21a5(PaperProofs.HyperplaneIncidence.canonDirs (s + 1)))\n          (t_tap : PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin k \u2192 { t // t \u2260 0 })\n          (col_res :\n            PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin e \u2192 PaperProofs.HyperplaneIncidence.Vec5 (s + 1)),\n          \u2203 C,\n            (\u2200 {R : Type} [inst : CommRing R] (u v : PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 R)\n                (w_tap : PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin k \u2192 R)\n                (w_res : PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin e \u2192 R)\n                (B :\n                  Matrix (PaperProofs.HyperplaneIncidence.Vec5 (s + 1)) (PaperProofs.HyperplaneIncidence.Vec5 (s + 1))\n                    R)\n                (i j : PaperProofs.HyperplaneIncidence.Vec5 (s + 1)),\n                C.eval\n                    (Sum.elim u\n                      (Sum.elim v\n                        (Sum.elim (fun ir => w_tap ir.1 ir.2)\n                          (Sum.elim (fun iq => w_res iq.1 iq.2) fun xj => B xj.1 xj.2))))\n                    (i, j) =\n                  (PaperProofs.Sub225Complexity.hybridIncidenceMatrix u v p_tap t_tap w_tap col_res w_res * B) i j) \u2227\n              (2 * C.totalOps) ^ 4 < PaperProofs.Sub225Complexity.orderN (s + 1) ^ 9",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.Sub225Complexity.counted_projectivePrefix_radix5_addCircuit_exact",
+     "statement": "\u2200 (s : \u2115),\n  \u2203 C,\n    (\u2200 {R : Type} [inst : AddCommGroup R] (f : PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 R),\n        C.eval f (Sum.inl ()) = PaperProofs.HyperplaneIncidence.totalSum f \u2227\n          \u2200 (p : \u21a5(PaperProofs.HyperplaneIncidence.canonDirs (s + 1))) (t : { t // t \u2260 0 }),\n            C.eval f (Sum.inr (p, t)) = PaperProofs.HyperplaneIncidence.sliceSum f \u2191p \u2191t) \u2227\n      C.negs = 0 \u2227\n        C.adds = PaperProofs.Sub225Complexity.projectivePrefixForward s \u2227\n          4 * C.adds + 25 * 5 ^ (s + 1) = 20 * (s + 1) * 5 ^ (s + 1) + 41 \u2227\n            (2 \u2264 s \u2192 C.adds < PaperProofs.Sub225Complexity.prunedRadixAddsPerVec (s + 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.Sub225Complexity.counted_pureFourTap_ringCircuit_crossings_exact",
+     "statement": "(\u2200 (s : \u2115)\n    (p_tap :\n      PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin 4 \u2192 \u21a5(PaperProofs.HyperplaneIncidence.canonDirs (s + 1)))\n    (t_tap : PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin 4 \u2192 { t // t \u2260 0 }),\n    \u2203 C,\n      (\u2200 {R : Type} [inst : CommRing R] (w_tap : PaperProofs.HyperplaneIncidence.Vec5 (s + 1) \u2192 Fin 4 \u2192 R)\n          (B : Matrix (PaperProofs.HyperplaneIncidence.Vec5 (s + 1)) (PaperProofs.HyperplaneIncidence.Vec5 (s + 1)) R)\n          (i j : PaperProofs.HyperplaneIncidence.Vec5 (s + 1)),\n          C.eval (Sum.elim (fun ir => w_tap ir.1 ir.2) fun xj => B xj.1 xj.2) (i, j) =\n            (PaperProofs.Sub225Complexity.pureFourTapMatrix p_tap t_tap w_tap * B) i j) \u2227\n        C.negs = 0 \u2227\n          C.muls = 4 * (5 ^ (s + 1)) ^ 2 \u2227 C.totalOps = PaperProofs.Sub225Complexity.projectivePrefixFourTapOps s) \u2227\n  (2 * (4 * (5 ^ 6) ^ 2)) ^ 4 < (5 ^ 6) ^ 9 \u2227\n    PaperProofs.Sub225Complexity.projectivePrefixFourTapOps 5 = 7507484375 \u2227\n      (5 ^ 9) ^ 9 \u2264 PaperProofs.Sub225Complexity.projectivePrefixFourTapOps 8 ^ 4 \u2227\n        PaperProofs.Sub225Complexity.projectivePrefixFourTapOps 9 ^ 4 < (5 ^ 10) ^ 9 \u2227\n          (5 ^ 11) ^ 9 \u2264 (2 * PaperProofs.Sub225Complexity.projectivePrefixFourTapOps 10) ^ 4 \u2227\n            (2 * PaperProofs.Sub225Complexity.projectivePrefixFourTapOps 11) ^ 4 < (5 ^ 12) ^ 9",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.CartesianGridBoundary.eval_permanent_indetMatrix",
+     "statement": "\u2200 {R : Type u_1} [inst : CommSemiring R] (n : \u2115) (x : Fin (n * n) \u2192 R),\n  (MvPolynomial.eval x) (PaperProofs.CartesianGridBoundary.indetMatrix n R).permanent =\n    (Matrix.of fun i j => x (finProdFinEquiv (i, j))).permanent",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.CartesianGridBoundary.finite_branch_cartesian_grid_forces_permanent",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] [IsDomain R] {n B : \u2115} (S : Fin (n * n) \u2192 Set R),\n  (\u2200 (k : Fin (n * n)), (S k).Infinite) \u2192\n    \u2200 (P : Fin B \u2192 MvPolynomial (Fin (n * n)) R),\n      (\u2200 (x : Fin (n * n) \u2192 R),\n          (\u2200 (k : Fin (n * n)), x k \u2208 S k) \u2192\n            \u2203 b, (MvPolynomial.eval x) (P b) = (Matrix.of fun i j => x (finProdFinEquiv (i, j))).permanent) \u2192\n        \u2203 b, P b = (PaperProofs.CartesianGridBoundary.indetMatrix n R).permanent",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.PaperProofs.CartesianGridBoundary.101988195._hygCtx._hyg.6",
+       "type": "IsDomain R",
+       "type_truncated": false
+      },
+      {
+       "name": "hS",
+       "type": "\u2200 (k : Fin (n * n)), (S k).Infinite",
+       "type_truncated": false
+      },
+      {
+       "name": "hcover",
+       "type": "\u2200 (x : Fin (n * n) \u2192 R),\n  (\u2200 (k : Fin (n * n)), x k \u2208 S k) \u2192\n    \u2203 b, (MvPolynomial.eval x) (P b) = (Matrix.of fun i j => x (finProdFinEquiv (i, j))).permanent",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.CartesianGridBoundary.finite_branch_cartesian_grid_forces_poly",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] [IsDomain R] {m B : \u2115} (S : Fin m \u2192 Set R),\n  (\u2200 (i : Fin m), (S i).Infinite) \u2192\n    \u2200 (P : Fin B \u2192 MvPolynomial (Fin m) R) (Q : MvPolynomial (Fin m) R),\n      (\u2200 (x : Fin m \u2192 R), (\u2200 (i : Fin m), x i \u2208 S i) \u2192 \u2203 b, (MvPolynomial.eval x) (P b) = (MvPolynomial.eval x) Q) \u2192\n        \u2203 b, P b = Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.PaperProofs.CartesianGridBoundary.4122642893._hygCtx._hyg.6",
+       "type": "IsDomain R",
+       "type_truncated": false
+      },
+      {
+       "name": "hS",
+       "type": "\u2200 (i : Fin m), (S i).Infinite",
+       "type_truncated": false
+      },
+      {
+       "name": "hcover",
+       "type": "\u2200 (x : Fin m \u2192 R), (\u2200 (i : Fin m), x i \u2208 S i) \u2192 \u2203 b, (MvPolynomial.eval x) (P b) = (MvPolynomial.eval x) Q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.CartesianGridBoundary.finite_branch_rational_cartesian_grid_forces_permanent",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] [IsDomain R] {n B : \u2115} (S : Fin (n * n) \u2192 Set R),\n  (\u2200 (k : Fin (n * n)), (S k).Infinite) \u2192\n    \u2200 (p q : Fin B \u2192 MvPolynomial (Fin (n * n)) R),\n      (\u2200 (x : Fin (n * n) \u2192 R),\n          (\u2200 (k : Fin (n * n)), x k \u2208 S k) \u2192\n            \u2203 b,\n              (MvPolynomial.eval x) (q b) \u2260 0 \u2227\n                (MvPolynomial.eval x) (p b) =\n                  (MvPolynomial.eval x) (q b) * (Matrix.of fun i j => x (finProdFinEquiv (i, j))).permanent) \u2192\n        \u2203 b, q b \u2260 0 \u2227 p b = q b * (PaperProofs.CartesianGridBoundary.indetMatrix n R).permanent",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.PaperProofs.CartesianGridBoundary.1371697489._hygCtx._hyg.6",
+       "type": "IsDomain R",
+       "type_truncated": false
+      },
+      {
+       "name": "hS",
+       "type": "\u2200 (k : Fin (n * n)), (S k).Infinite",
+       "type_truncated": false
+      },
+      {
+       "name": "hcover",
+       "type": "\u2200 (x : Fin (n * n) \u2192 R),\n  (\u2200 (k : Fin (n * n)), x k \u2208 S k) \u2192\n    \u2203 b,\n      (MvPolynomial.eval x) (q b) \u2260 0 \u2227\n        (MvPolynomial.eval x) (p b) =\n          (MvPolynomial.eval x) (q b) * (Matrix.of fun i j => x (finProdFinEquiv (i, j))).permanent",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.CartesianGridBoundary.finite_branch_rational_cartesian_grid_forces_poly",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] [IsDomain R] {m B : \u2115} (S : Fin m \u2192 Set R),\n  (\u2200 (i : Fin m), (S i).Infinite) \u2192\n    \u2200 (p q : Fin B \u2192 MvPolynomial (Fin m) R) (Q : MvPolynomial (Fin m) R),\n      (\u2200 (x : Fin m \u2192 R),\n          (\u2200 (i : Fin m), x i \u2208 S i) \u2192\n            \u2203 b,\n              (MvPolynomial.eval x) (q b) \u2260 0 \u2227\n                (MvPolynomial.eval x) (p b) = (MvPolynomial.eval x) (q b) * (MvPolynomial.eval x) Q) \u2192\n        \u2203 b, q b \u2260 0 \u2227 p b = q b * Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.PaperProofs.CartesianGridBoundary.4133854014._hygCtx._hyg.6",
+       "type": "IsDomain R",
+       "type_truncated": false
+      },
+      {
+       "name": "hS",
+       "type": "\u2200 (i : Fin m), (S i).Infinite",
+       "type_truncated": false
+      },
+      {
+       "name": "hcover",
+       "type": "\u2200 (x : Fin m \u2192 R),\n  (\u2200 (i : Fin m), x i \u2208 S i) \u2192\n    \u2203 b,\n      (MvPolynomial.eval x) (q b) \u2260 0 \u2227\n        (MvPolynomial.eval x) (p b) = (MvPolynomial.eval x) (q b) * (MvPolynomial.eval x) Q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.CartesianGridBoundary.mvPoly_eq_of_infinite_cartesian_grid",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] [IsDomain R] {m : \u2115} (S : Fin m \u2192 Set R),\n  (\u2200 (i : Fin m), (S i).Infinite) \u2192\n    \u2200 (P Q : MvPolynomial (Fin m) R),\n      (\u2200 (x : Fin m \u2192 R), (\u2200 (i : Fin m), x i \u2208 S i) \u2192 (MvPolynomial.eval x) P = (MvPolynomial.eval x) Q) \u2192 P = Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.PaperProofs.CartesianGridBoundary.1629865358._hygCtx._hyg.6",
+       "type": "IsDomain R",
+       "type_truncated": false
+      },
+      {
+       "name": "hS",
+       "type": "\u2200 (i : Fin m), (S i).Infinite",
+       "type_truncated": false
+      },
+      {
+       "name": "heq",
+       "type": "\u2200 (x : Fin m \u2192 R), (\u2200 (i : Fin m), x i \u2208 S i) \u2192 (MvPolynomial.eval x) P = (MvPolynomial.eval x) Q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.CartesianGridBoundary.mvPoly_eq_zero_of_eval_zero_on_infinite_grid",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] [IsDomain R] {m : \u2115} (S : Fin m \u2192 Set R),\n  (\u2200 (i : Fin m), (S i).Infinite) \u2192\n    \u2200 (F : MvPolynomial (Fin m) R),\n      (\u2200 (x : Fin m \u2192 R), (\u2200 (i : Fin m), x i \u2208 S i) \u2192 (MvPolynomial.eval x) F = 0) \u2192 F = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.PaperProofs.CartesianGridBoundary.1025329671._hygCtx._hyg.6",
+       "type": "IsDomain R",
+       "type_truncated": false
+      },
+      {
+       "name": "hS",
+       "type": "\u2200 (i : Fin m), (S i).Infinite",
+       "type_truncated": false
+      },
+      {
+       "name": "hzero",
+       "type": "\u2200 (x : Fin m \u2192 R), (\u2200 (i : Fin m), x i \u2208 S i) \u2192 (MvPolynomial.eval x) F = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.adds_comp",
+     "statement": "\u2200 {W\u2081 W\u2082 W\u2083 : Type} (c\u2081 : PaperProofs.HyperplaneIncidence.AddCircuit W\u2081 W\u2082)\n  (c\u2082 : PaperProofs.HyperplaneIncidence.AddCircuit W\u2082 W\u2083), (c\u2081.comp c\u2082).adds = c\u2081.adds + c\u2082.adds",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.adds_copyAndFinSumCircuit",
+     "statement": "\u2200 (k : \u2115) {W_in C_out S_out : Type} [inst : Fintype C_out] [inst_1 : Fintype S_out] (copySrc : C_out \u2192 W_in)\n  (sumSrc : S_out \u2192 Fin (k + 1) \u2192 W_in),\n  (PaperProofs.HyperplaneIncidence.AddCircuit.copyAndFinSumCircuit k copySrc sumSrc).adds = k * Fintype.card S_out",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.adds_copyAndGeneralFinSumCircuit",
+     "statement": "\u2200 (m : \u2115) {W_in C_out S_out : Type} [inst : Fintype C_out] [inst_1 : Fintype S_out] (copySrc : C_out \u2192 W_in)\n  (sumSrc : S_out \u2192 Fin m \u2192 W_in),\n  (PaperProofs.HyperplaneIncidence.AddCircuit.copyAndGeneralFinSumCircuit m copySrc sumSrc).adds =\n    (m - 1) * Fintype.card S_out",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.adds_copyLayer",
+     "statement": "\u2200 {W\u2081 W\u2082 : Type} [inst : Fintype W\u2082] (src : W\u2082 \u2192 W\u2081),\n  (PaperProofs.HyperplaneIncidence.AddCircuit.copyLayer src).adds = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.adds_mapOuter",
+     "statement": "\u2200 (O : Type) [inst : Fintype O] {W\u2081 W\u2082 : Type} (c : PaperProofs.HyperplaneIncidence.AddCircuit W\u2081 W\u2082),\n  (PaperProofs.HyperplaneIncidence.AddCircuit.mapOuter O c).adds = Fintype.card O * c.adds",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.eval_comp",
+     "statement": "\u2200 {R : Type u_1} [inst : AddCommGroup R] {W\u2081 W\u2082 W\u2083 : Type} (c\u2081 : PaperProofs.HyperplaneIncidence.AddCircuit W\u2081 W\u2082)\n  (c\u2082 : PaperProofs.HyperplaneIncidence.AddCircuit W\u2082 W\u2083) (env : W\u2081 \u2192 R), (c\u2081.comp c\u2082).eval env = c\u2082.eval (c\u2081.eval env)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.eval_copyAndFinSumCircuit",
+     "statement": "\u2200 {R : Type u_1} [inst : AddCommGroup R] (k : \u2115) {W_in C_out S_out : Type} [inst_1 : Fintype C_out]\n  [inst_2 : Fintype S_out] (copySrc : C_out \u2192 W_in) (sumSrc : S_out \u2192 Fin (k + 1) \u2192 W_in) (env : W_in \u2192 R),\n  (\u2200 (c : C_out),\n      (PaperProofs.HyperplaneIncidence.AddCircuit.copyAndFinSumCircuit k copySrc sumSrc).eval env (Sum.inl c) =\n        env (copySrc c)) \u2227\n    \u2200 (s : S_out),\n      (PaperProofs.HyperplaneIncidence.AddCircuit.copyAndFinSumCircuit k copySrc sumSrc).eval env (Sum.inr s) =\n        \u2211 r, env (sumSrc s r)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.eval_copyAndGeneralFinSumCircuit",
+     "statement": "\u2200 {R : Type u_1} [inst : AddCommGroup R] (m : \u2115) {W_in C_out S_out : Type} [inst_1 : Fintype C_out]\n  [inst_2 : Fintype S_out] (copySrc : C_out \u2192 W_in) (sumSrc : S_out \u2192 Fin m \u2192 W_in) (env : W_in \u2192 R),\n  (\u2200 (c : C_out),\n      (PaperProofs.HyperplaneIncidence.AddCircuit.copyAndGeneralFinSumCircuit m copySrc sumSrc).eval env (Sum.inl c) =\n        env (copySrc c)) \u2227\n    \u2200 (s : S_out),\n      (PaperProofs.HyperplaneIncidence.AddCircuit.copyAndGeneralFinSumCircuit m copySrc sumSrc).eval env (Sum.inr s) =\n        \u2211 r, env (sumSrc s r)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.eval_copyLayer",
+     "statement": "\u2200 {R : Type u_1} [inst : AddCommGroup R] {W\u2081 W\u2082 : Type} [inst_1 : Fintype W\u2082] (src : W\u2082 \u2192 W\u2081) (env : W\u2081 \u2192 R),\n  (PaperProofs.HyperplaneIncidence.AddCircuit.copyLayer src).eval env = fun w\u2082 => env (src w\u2082)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.eval_mapOuter",
+     "statement": "\u2200 {R : Type u_1} [inst : AddCommGroup R] (O : Type) [inst_1 : Fintype O] {W\u2081 W\u2082 : Type}\n  (c : PaperProofs.HyperplaneIncidence.AddCircuit W\u2081 W\u2082) (env : O \u00d7 W\u2081 \u2192 R) (ow : O \u00d7 W\u2082),\n  (PaperProofs.HyperplaneIncidence.AddCircuit.mapOuter O c).eval env ow = c.eval (fun w\u2081 => env (ow.1, w\u2081)) ow.2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.negs_comp",
+     "statement": "\u2200 {W\u2081 W\u2082 W\u2083 : Type} (c\u2081 : PaperProofs.HyperplaneIncidence.AddCircuit W\u2081 W\u2082)\n  (c\u2082 : PaperProofs.HyperplaneIncidence.AddCircuit W\u2082 W\u2083), (c\u2081.comp c\u2082).negs = c\u2081.negs + c\u2082.negs",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.negs_copyAndFinSumCircuit",
+     "statement": "\u2200 (k : \u2115) {W_in C_out S_out : Type} [inst : Fintype C_out] [inst_1 : Fintype S_out] (copySrc : C_out \u2192 W_in)\n  (sumSrc : S_out \u2192 Fin (k + 1) \u2192 W_in),\n  (PaperProofs.HyperplaneIncidence.AddCircuit.copyAndFinSumCircuit k copySrc sumSrc).negs = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.negs_copyAndGeneralFinSumCircuit",
+     "statement": "\u2200 (m : \u2115) {W_in C_out S_out : Type} [inst : Fintype C_out] [inst_1 : Fintype S_out] (copySrc : C_out \u2192 W_in)\n  (sumSrc : S_out \u2192 Fin m \u2192 W_in),\n  (PaperProofs.HyperplaneIncidence.AddCircuit.copyAndGeneralFinSumCircuit m copySrc sumSrc).negs = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.negs_copyLayer",
+     "statement": "\u2200 {W\u2081 W\u2082 : Type} [inst : Fintype W\u2082] (src : W\u2082 \u2192 W\u2081),\n  (PaperProofs.HyperplaneIncidence.AddCircuit.copyLayer src).negs = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddCircuit.negs_mapOuter",
+     "statement": "\u2200 (O : Type) [inst : Fintype O] {W\u2081 W\u2082 : Type} (c : PaperProofs.HyperplaneIncidence.AddCircuit W\u2081 W\u2082),\n  (PaperProofs.HyperplaneIncidence.AddCircuit.mapOuter O c).negs = Fintype.card O * c.negs",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddOp.eval_mapWire",
+     "statement": "\u2200 {R : Type u_1} [inst : AddCommGroup R] {W\u2081 W\u2082 : Type} (f : W\u2081 \u2192 W\u2082) (op : PaperProofs.HyperplaneIncidence.AddOp W\u2081)\n  (env : W\u2082 \u2192 R),\n  PaperProofs.HyperplaneIncidence.AddOp.eval env (PaperProofs.HyperplaneIncidence.AddOp.mapWire f op) =\n    PaperProofs.HyperplaneIncidence.AddOp.eval (fun w => env (f w)) op",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddOp.isAdd_mapWire",
+     "statement": "\u2200 {W\u2081 W\u2082 : Type} (f : W\u2081 \u2192 W\u2082) (op : PaperProofs.HyperplaneIncidence.AddOp W\u2081),\n  (PaperProofs.HyperplaneIncidence.AddOp.mapWire f op).isAdd = op.isAdd",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.AddOp.isNeg_mapWire",
+     "statement": "\u2200 {W\u2081 W\u2082 : Type} (f : W\u2081 \u2192 W\u2082) (op : PaperProofs.HyperplaneIncidence.AddOp W\u2081),\n  (PaperProofs.HyperplaneIncidence.AddOp.mapWire f op).isNeg = op.isNeg",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.IsStrictModeOn.unique",
+     "statement": "\u2200 {\u03b1 : Type u_1} {R : Type u_2} [inst : DecidableEq R] {S : Finset \u03b1} {f : \u03b1 \u2192 R} {m\u2081 m\u2082 : R},\n  PaperProofs.HyperplaneIncidence.IsStrictModeOn S f m\u2081 \u2192\n    PaperProofs.HyperplaneIncidence.IsStrictModeOn S f m\u2082 \u2192 m\u2081 = m\u2082",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u2081",
+       "type": "PaperProofs.HyperplaneIncidence.IsStrictModeOn S f m\u2081",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u2082",
+       "type": "PaperProofs.HyperplaneIncidence.IsStrictModeOn S f m\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.RingCircuit.adds_comp",
+     "statement": "\u2200 {W\u2081 W\u2082 W\u2083 : Type} (c\u2081 : PaperProofs.HyperplaneIncidence.RingCircuit W\u2081 W\u2082)\n  (c\u2082 : PaperProofs.HyperplaneIncidence.RingCircuit W\u2082 W\u2083), (c\u2081.comp c\u2082).adds = c\u2081.adds + c\u2082.adds",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.RingCircuit.adds_ofAddCircuit",
+     "statement": "\u2200 {W\u2081 W\u2082 : Type} (c : PaperProofs.HyperplaneIncidence.AddCircuit W\u2081 W\u2082),\n  (PaperProofs.HyperplaneIncidence.RingCircuit.ofAddCircuit c).adds = c.adds",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.RingCircuit.eval_comp",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] {W\u2081 W\u2082 W\u2083 : Type} (c\u2081 : PaperProofs.HyperplaneIncidence.RingCircuit W\u2081 W\u2082)\n  (c\u2082 : PaperProofs.HyperplaneIncidence.RingCircuit W\u2082 W\u2083) (env : W\u2081 \u2192 R), (c\u2081.comp c\u2082).eval env = c\u2082.eval (c\u2081.eval env)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.RingCircuit.eval_ofAddCircuit",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] {W\u2081 W\u2082 : Type} (c : PaperProofs.HyperplaneIncidence.AddCircuit W\u2081 W\u2082)\n  (env : W\u2081 \u2192 R), (PaperProofs.HyperplaneIncidence.RingCircuit.ofAddCircuit c).eval env = c.eval env",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.RingCircuit.muls_comp",
+     "statement": "\u2200 {W\u2081 W\u2082 W\u2083 : Type} (c\u2081 : PaperProofs.HyperplaneIncidence.RingCircuit W\u2081 W\u2082)\n  (c\u2082 : PaperProofs.HyperplaneIncidence.RingCircuit W\u2082 W\u2083), (c\u2081.comp c\u2082).muls = c\u2081.muls + c\u2082.muls",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.RingCircuit.muls_ofAddCircuit",
+     "statement": "\u2200 {W\u2081 W\u2082 : Type} (c : PaperProofs.HyperplaneIncidence.AddCircuit W\u2081 W\u2082),\n  (PaperProofs.HyperplaneIncidence.RingCircuit.ofAddCircuit c).muls = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.RingCircuit.negs_comp",
+     "statement": "\u2200 {W\u2081 W\u2082 W\u2083 : Type} (c\u2081 : PaperProofs.HyperplaneIncidence.RingCircuit W\u2081 W\u2082)\n  (c\u2082 : PaperProofs.HyperplaneIncidence.RingCircuit W\u2082 W\u2083), (c\u2081.comp c\u2082).negs = c\u2081.negs + c\u2082.negs",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.RingCircuit.negs_ofAddCircuit",
+     "statement": "\u2200 {W\u2081 W\u2082 : Type} (c : PaperProofs.HyperplaneIncidence.AddCircuit W\u2081 W\u2082),\n  (PaperProofs.HyperplaneIncidence.RingCircuit.ofAddCircuit c).negs = c.negs",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.RingOp.eval_ofAddOp",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] {W : Type} (op : PaperProofs.HyperplaneIncidence.AddOp W) (env : W \u2192 R),\n  PaperProofs.HyperplaneIncidence.RingOp.eval env (PaperProofs.HyperplaneIncidence.RingOp.ofAddOp op) =\n    PaperProofs.HyperplaneIncidence.AddOp.eval env op",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.RingOp.isAdd_ofAddOp",
+     "statement": "\u2200 {W : Type} (op : PaperProofs.HyperplaneIncidence.AddOp W),\n  (PaperProofs.HyperplaneIncidence.RingOp.ofAddOp op).isAdd = op.isAdd",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.RingOp.isMul_ofAddOp",
+     "statement": "\u2200 {W : Type} (op : PaperProofs.HyperplaneIncidence.AddOp W),\n  (PaperProofs.HyperplaneIncidence.RingOp.ofAddOp op).isMul = false",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.RingOp.isNeg_ofAddOp",
+     "statement": "\u2200 {W : Type} (op : PaperProofs.HyperplaneIncidence.AddOp W),\n  (PaperProofs.HyperplaneIncidence.RingOp.ofAddOp op).isNeg = op.isNeg",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PaperProofs.HyperplaneIncidence.boyerMoore_recovers_strict_majority",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : DecidableEq \u03b1] (default x : \u03b1) (l : List \u03b1),\n  2 * List.count x l > l.length \u2192 PaperProofs.HyperplaneIncidence.boyerMooreCandidate default l = x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hmaj",
+       "type": "2 * List.count x l > l.length",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 7,
+  "lean_lines": 9222,
+  "build_seconds": 33,
+  "challenge_sorries": 11,
+  "checked_at": "2026-12-28T04:50:32Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52216473497"
+ },
  "Sulayman22S/gap-is-one": {
   "repo": "Sulayman22S/gap-is-one",
   "path": "",
