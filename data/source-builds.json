@@ -21430,5 +21430,1584 @@
    "source_url": "https://arxiv.org/src/2609.26806v3",
    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52156513242"
   }
+ ],
+ "2608.29750v2": [
+  {
+   "path": "anc/SMatrixLean",
+   "toolchain": "leanprover/lean4:v4.19.0",
+   "status": "builds",
+   "depends_on_sorry": false,
+   "sorries": 0,
+   "seconds": 343,
+   "detail": "",
+   "minutes": 90,
+   "assumptions": [],
+   "axiom_files": [],
+   "external_inputs": null,
+   "reports": [],
+   "reason": null,
+   "lean_errors": 0,
+   "mathlib": null,
+   "source": "arXiv source archive",
+   "theorems": 461,
+   "axioms": [
+    "Lean.ofReduceBool"
+   ],
+   "axiom_note": "",
+   "declarations": {
+    "theorems": 264,
+    "definitions": 107,
+    "types": 3,
+    "axioms": 0
+   },
+   "theorem_report": {
+    "total": 264,
+    "selection": "alphabetical",
+    "rows": [
+     {
+      "name": "SMatrix.BBT_fixed_rounding_expansion",
+      "statement": "∀ {n : ℕ} (B : SMatrix.RMatrix n) (i j : Fin n),\n  (B * Matrix.transpose B) i j =\n    ↑(SMatrix.roundedInner B i j) + ∑ k, SMatrix.error B i k * SMatrix.roundedReal B j k +\n      ∑ k, B i k * SMatrix.error B j k",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.BH_cauchy_sq",
+      "statement": "∀ {n : ℕ} (B H : SMatrix.RMatrix n) (i j : Fin n), |(B * H) i j| ^ 2 ≤ (∑ k, B i k ^ 2) * SMatrix.columnHsq H j",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.BH_symmetric",
+      "statement": "∀ {n : ℕ} {B : SMatrix.RMatrix n} (fd : SMatrix.FrankelUrschelData n B) (i j : Fin n), (B * fd.H) i j = (B * fd.H) j i",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.B_error_sum_le_positive_mass",
+      "statement": "∀ {n : ℕ} (B : SMatrix.RMatrix n),\n  SMatrix.EntrywiseNonnegative B →\n    SMatrix.EntrywiseLEOne B →\n      ∀ (i j : Fin n), ∑ k, B i k * SMatrix.error B j k ≤ (SMatrix.sigma B j + SMatrix.epsilon B j) / 2",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hB0",
+        "type": "SMatrix.EntrywiseNonnegative B",
+        "type_truncated": false
+       },
+       {
+        "name": "hB1",
+        "type": "SMatrix.EntrywiseLEOne B",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteChecker.certify_every_cell_sound",
+      "statement": "∀ (n t : ℕ) (signAware : Bool) (margin : SMatrix.FiniteChecker.Q),\n  SMatrix.FiniteChecker.certify n t signAware = some margin →\n    ∀ k < SMatrix.FiniteChecker.grid,\n      ∃ dh before after,\n        SMatrix.FiniteChecker.fixedWeightDelta? (SMatrix.FiniteChecker.constants n t) = some dh ∧\n          SMatrix.FiniteChecker.checkCell n t signAware (SMatrix.FiniteChecker.constants n t) dh k before = some after",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "SMatrix.FiniteChecker.certify n t signAware = some margin",
+        "type_truncated": false
+       },
+       {
+        "name": "hk",
+        "type": "k < SMatrix.FiniteChecker.grid",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteChecker.certify_some_sound",
+      "statement": "∀ (n t : ℕ) (signAware : Bool) (margin : SMatrix.FiniteChecker.Q),\n  SMatrix.FiniteChecker.certify n t signAware = some margin →\n    let c := SMatrix.FiniteChecker.constants n t;\n    SMatrix.FiniteChecker.preRoundingCheck n t c = true ∧\n      ∃ dh st,\n        SMatrix.FiniteChecker.fixedWeightDelta? c = some dh ∧\n          SMatrix.FiniteChecker.intersectionCheck n c dh = true ∧\n            SMatrix.FiniteChecker.checkCells n t signAware c dh SMatrix.FiniteChecker.grid\n                  { worst := none, feasible := 0 } =\n                some st ∧\n              st.feasible ≠ 0 ∧ st.worst = some margin",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "SMatrix.FiniteChecker.certify n t signAware = some margin",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteChecker.checkCell_base_sound",
+      "statement": "∀ (n t : ℕ) (signAware : Bool) (c : SMatrix.FiniteChecker.Constants) (dh : SMatrix.FiniteChecker.Q) (k : ℕ)\n  (st st' : SMatrix.FiniteChecker.CellState),\n  SMatrix.FiniteChecker.checkCell n t signAware c dh k st = some st' →\n    let u1 := SMatrix.FiniteChecker.cellU1 c k;\n    let rootArg := 1 - 4 * u1;\n    let rootLow := SMatrix.FiniteChecker.sqrtLower rootArg;\n    let dl := SMatrix.FiniteChecker.cellDelta c k;\n    4 * u1 < 1 ∧ 0 ≤ rootArg ∧ 0 ≤ rootLow ∧ rootLow ^ 2 ≤ rootArg ∧ 0 ≤ dl ∧ dl * (1 - dl) ≥ u1",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "SMatrix.FiniteChecker.checkCell n t signAware c dh k st = some st'",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteChecker.checkCell_branch_sound",
+      "statement": "∀ (n t : ℕ) (signAware : Bool) (c : SMatrix.FiniteChecker.Constants) (dh : SMatrix.FiniteChecker.Q) (k : ℕ)\n  (st st' : SMatrix.FiniteChecker.CellState),\n  SMatrix.FiniteChecker.checkCell n t signAware c dh k st = some st' →\n    let rbar := SMatrix.FiniteChecker.cellRemaining c k;\n    rbar < 0 ∨\n      let sr := SMatrix.FiniteChecker.cellSqrt c k;\n      let ell := SMatrix.FiniteChecker.cellEll signAware c dh k;\n      let b := SMatrix.FiniteChecker.cellDiagBound c k;\n      0 ≤ sr ∧ rbar ≤ sr ^ 2 ∧ ∃ qmin, SMatrix.FiniteChecker.boxQmin? n t ell b = some qmin ∧ 0 < qmin - rbar",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "SMatrix.FiniteChecker.checkCell n t signAware c dh k st = some st'",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteChecker.checkCells_contains_cell",
+      "statement": "∀ (n t : ℕ) (signAware : Bool) (c : SMatrix.FiniteChecker.Constants) (dh : SMatrix.FiniteChecker.Q) (count k : ℕ)\n  (st out : SMatrix.FiniteChecker.CellState),\n  SMatrix.FiniteChecker.checkCells n t signAware c dh count st = some out →\n    k < count → ∃ before after, SMatrix.FiniteChecker.checkCell n t signAware c dh k before = some after",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "SMatrix.FiniteChecker.checkCells n t signAware c dh count st = some out",
+        "type_truncated": false
+       },
+       {
+        "name": "hk",
+        "type": "k < count",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteChecker.checkedOrder_every_cell",
+      "statement": "∀ {n : ℕ},\n  SMatrix.FiniteChecker.CheckedOrder n →\n    ∀ k < SMatrix.FiniteChecker.grid,\n      ∃ dh before after,\n        SMatrix.FiniteChecker.fixedWeightDelta?\n              (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) =\n            some dh ∧\n          SMatrix.FiniteChecker.checkCell n (SMatrix.FiniteChecker.parameterT n) (decide (n % 4 = 2))\n              (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) dh k before =\n            some after",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hc",
+        "type": "SMatrix.FiniteChecker.CheckedOrder n",
+        "type_truncated": false
+       },
+       {
+        "name": "hk",
+        "type": "k < SMatrix.FiniteChecker.grid",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteChecker.delta_bound_of_postcheck",
+      "statement": "∀ (sigma u u1 dl : ℝ),\n  0 ≤ sigma → sigma ≤ 1 / 2 → sigma * (1 - sigma) ≤ u → u ≤ u1 → 0 ≤ dl → dl ≤ 1 / 2 → u1 ≤ dl * (1 - dl) → sigma ≤ dl",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hsigma0",
+        "type": "0 ≤ sigma",
+        "type_truncated": false
+       },
+       {
+        "name": "hsigmaHalf",
+        "type": "sigma ≤ 1 / 2",
+        "type_truncated": false
+       },
+       {
+        "name": "hu",
+        "type": "sigma * (1 - sigma) ≤ u",
+        "type_truncated": false
+       },
+       {
+        "name": "hu1",
+        "type": "u ≤ u1",
+        "type_truncated": false
+       },
+       {
+        "name": "hdl0",
+        "type": "0 ≤ dl",
+        "type_truncated": false
+       },
+       {
+        "name": "hdlHalf",
+        "type": "dl ≤ 1 / 2",
+        "type_truncated": false
+       },
+       {
+        "name": "hpost",
+        "type": "u1 ≤ dl * (1 - dl)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteChecker.finiteChecker_checked_orders",
+      "statement": "SMatrix.FiniteChecker.finiteChecker = true →\n  ∀ (n : ℕ), Even n → 4 ≤ n → n ≤ 64 → n ≠ 6 → SMatrix.FiniteChecker.CheckedOrder n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "SMatrix.FiniteChecker.finiteChecker = true",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.SMatrix.FiniteBounds._hyg.670",
+        "type": "Even n",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.SMatrix.FiniteBounds._hyg.673",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.SMatrix.FiniteBounds._hyg.679",
+        "type": "n ≤ 64",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.SMatrix.FiniteBounds._hyg.685",
+        "type": "n ≠ 6",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteChecker.finiteChecker_eq_true",
+      "statement": "SMatrix.FiniteChecker.finiteChecker = true",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Lean.ofReduceBool",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteChecker.grid_interval_cover",
+      "statement": "∀ (U x : ℝ),\n  0 < U →\n    0 ≤ x →\n      x ≤ U →\n        ∃ k < SMatrix.FiniteChecker.grid,\n          U * ↑k / ↑SMatrix.FiniteChecker.grid ≤ x ∧ x ≤ U * (↑k + 1) / ↑SMatrix.FiniteChecker.grid",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Lean.ofReduceBool",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hU",
+        "type": "0 < U",
+        "type_truncated": false
+       },
+       {
+        "name": "hx0",
+        "type": "0 ≤ x",
+        "type_truncated": false
+       },
+       {
+        "name": "hxU",
+        "type": "x ≤ U",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteChecker.negative_remaining_infeasible",
+      "statement": "∀ (U u0 u gamma s dl eps hsq : ℝ),\n  u0 ≤ u →\n    0 ≤ gamma →\n      |eps| ≤ dl → u + hsq + gamma * (-s + eps) ^ 2 ≤ U → 0 ≤ hsq → U - u0 - gamma * max 0 (s - dl) ^ 2 < 0 → False",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hu0",
+        "type": "u0 ≤ u",
+        "type_truncated": false
+       },
+       {
+        "name": "hgamma",
+        "type": "0 ≤ gamma",
+        "type_truncated": false
+       },
+       {
+        "name": "heps",
+        "type": "|eps| ≤ dl",
+        "type_truncated": false
+       },
+       {
+        "name": "hbudget",
+        "type": "u + hsq + gamma * (-s + eps) ^ 2 ≤ U",
+        "type_truncated": false
+       },
+       {
+        "name": "hhsq",
+        "type": "0 ≤ hsq",
+        "type_truncated": false
+       },
+       {
+        "name": "hrem",
+        "type": "U - u0 - gamma * max 0 (s - dl) ^ 2 < 0",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteChecker.targetOrders_complete",
+      "statement": "∀ (n : ℕ), Even n → 4 ≤ n → n ≤ 64 → n ≠ 6 → n ∈ SMatrix.FiniteChecker.targetOrders",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "heven",
+        "type": "Even n",
+        "type_truncated": false
+       },
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "hn64",
+        "type": "n ≤ 64",
+        "type_truncated": false
+       },
+       {
+        "name": "hn6",
+        "type": "n ≠ 6",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.bilinear_four_corner_lower",
+      "statement": "∀ (a b c K de df e f : ℝ),\n  0 ≤ de →\n    0 ≤ df →\n      -de ≤ e →\n        e ≤ de →\n          -df ≤ f →\n            f ≤ df →\n              min (min (a * -de * -df + b * -de + c * -df + K) (a * -de * df + b * -de + c * df + K))\n                  (min (a * de * -df + b * de + c * -df + K) (a * de * df + b * de + c * df + K)) ≤\n                a * e * f + b * e + c * f + K",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hde",
+        "type": "0 ≤ de",
+        "type_truncated": false
+       },
+       {
+        "name": "hdf",
+        "type": "0 ≤ df",
+        "type_truncated": false
+       },
+       {
+        "name": "heL",
+        "type": "-de ≤ e",
+        "type_truncated": false
+       },
+       {
+        "name": "heU",
+        "type": "e ≤ de",
+        "type_truncated": false
+       },
+       {
+        "name": "hfL",
+        "type": "-df ≤ f",
+        "type_truncated": false
+       },
+       {
+        "name": "hfU",
+        "type": "f ≤ df",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.cellDelta_le_half",
+      "statement": "∀ (c : SMatrix.FiniteChecker.Constants) (k : ℕ), ↑(SMatrix.FiniteChecker.cellDelta c k) ≤ 1 / 2",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.cellDiagBound_real",
+      "statement": "∀ (n t k : ℕ),\n  4 ≤ n →\n    ↑(SMatrix.FiniteChecker.cellDiagBound (SMatrix.FiniteChecker.constants n t) k) =\n      ↑(SMatrix.FiniteChecker.cellU1 (SMatrix.FiniteChecker.constants n t) k) +\n            |2 * SMatrix.pairSlope n - 1| * ↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k) +\n          SMatrix.aTwo n * ↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k) ^ 2 +\n        ↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k) *\n          ↑(SMatrix.FiniteChecker.cellSqrt (SMatrix.FiniteChecker.constants n t) k)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.cellEll_false_real",
+      "statement": "∀ (n t k : ℕ),\n  4 ≤ n →\n    ¬n % 4 = 2 →\n      ∀ (dh : ℚ),\n        ↑(SMatrix.FiniteChecker.cellEll (decide (n % 4 = 2)) (SMatrix.FiniteChecker.constants n t) dh k) =\n          SMatrix.FiniteMatrix.finiteSign n * (SMatrix.pairCenter n - ↑(n / 4)) -\n            ((1 + SMatrix.pairSlope n) *\n                  (↑dh + ↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k)) +\n                SMatrix.aTwo n * ↑dh * ↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k) +\n              ↑dh * ↑(SMatrix.FiniteChecker.cellSqrt (SMatrix.FiniteChecker.constants n t) k))",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "hmod",
+        "type": "¬n % 4 = 2",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.cellEll_true_real",
+      "statement": "∀ (n t k : ℕ),\n  4 ≤ n →\n    n % 4 = 2 →\n      ∀ (dh : ℚ),\n        ↑(SMatrix.FiniteChecker.cellEll (decide (n % 4 = 2)) (SMatrix.FiniteChecker.constants n t) dh k) =\n          SMatrix.FiniteMatrix.finiteSign n * (SMatrix.pairCenter n - ↑(n / 4)) +\n            min\n              (min\n                (SMatrix.pairSlope n *\n                          (-↑dh + -↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k)) +\n                        SMatrix.aTwo n * -↑dh *\n                          -↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k) -\n                      (↑dh + -↑dh) / 2 -\n                    (↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k) +\n                        -↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k)) /\n                      2 -\n                  ↑dh * ↑(SMatrix.FiniteChecker.cellSqrt (SMatrix.FiniteChecker.constants n t) k))\n                (SMatrix.pairSlope n *\n                          (-↑dh + ↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k)) +\n                        SMatrix.aTwo n * -↑dh *\n                          ↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k) -\n                      (↑dh + -↑dh) / 2 -\n                    (↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k) +\n                        ↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k)) /\n                      2 -\n                  ↑dh * ↑(SMatrix.FiniteChecker.cellSqrt (SMatrix.FiniteChecker.constants n t) k)))\n              (min\n                (SMatrix.pairSlope n *\n                          (↑dh + -↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k)) +\n                        SMatrix.aTwo n * ↑dh *\n                          -↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k) -\n                      (↑dh + ↑dh) / 2 -\n                    (↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k) +\n                        -↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k)) /\n                      2 -\n                  ↑dh * ↑(SMatrix.FiniteChecker.cellSqrt (SMatrix.FiniteChecker.constants n t) k))\n                (SMatrix.pairSlope n *\n                          (↑dh + ↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k)) +\n                        SMatrix.aTwo n * ↑dh *\n                          ↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k) -\n                      (↑dh + ↑dh) / 2 -\n                    (↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k) +\n                        ↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k)) /\n                      2 -\n                  ↑dh * ↑(SMatrix.FiniteChecker.cellSqrt (SMatrix.FiniteChecker.constants n t) k)))",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "hmod",
+        "type": "n % 4 = 2",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.cellRemaining_real",
+      "statement": "∀ (n t k : ℕ),\n  4 ≤ n →\n    ↑(SMatrix.FiniteChecker.cellRemaining (SMatrix.FiniteChecker.constants n t) k) =\n      SMatrix.LargeEven.defectTotalBound n / ↑n -\n          ↑(SMatrix.FiniteChecker.cellU0 (SMatrix.FiniteChecker.constants n t) k) -\n        SMatrix.gamma n *\n          max 0 (SMatrix.shift n - ↑(SMatrix.FiniteChecker.cellDelta (SMatrix.FiniteChecker.constants n t) k)) ^ 2",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.cellU0_real",
+      "statement": "∀ (n t k : ℕ),\n  4 ≤ n →\n    ↑(SMatrix.FiniteChecker.cellU0 (SMatrix.FiniteChecker.constants n t) k) =\n      SMatrix.LargeEven.defectTotalBound n / ↑n * ↑k / ↑SMatrix.FiniteChecker.grid",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.cellU1_real",
+      "statement": "∀ (n t k : ℕ),\n  4 ≤ n →\n    ↑(SMatrix.FiniteChecker.cellU1 (SMatrix.FiniteChecker.constants n t) k) =\n      SMatrix.LargeEven.defectTotalBound n / ↑n * (↑k + 1) / ↑SMatrix.FiniteChecker.grid",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.checkedOrder_header",
+      "statement": "∀ {n : ℕ},\n  SMatrix.FiniteChecker.CheckedOrder n →\n    ∃ dh,\n      SMatrix.FiniteChecker.preRoundingCheck n (SMatrix.FiniteChecker.parameterT n)\n            (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) =\n          true ∧\n        SMatrix.FiniteChecker.fixedWeightDelta?\n              (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) =\n            some dh ∧\n          SMatrix.FiniteChecker.intersectionCheck n\n              (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) dh =\n            true",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hc",
+        "type": "SMatrix.FiniteChecker.CheckedOrder n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.constants_a2_real",
+      "statement": "∀ (n t : ℕ), 2 ≤ n → ↑(SMatrix.FiniteChecker.constants n t).a2 = SMatrix.aTwo n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "2 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.constants_gamma_real",
+      "statement": "∀ (n t : ℕ), 2 ≤ n → ↑(SMatrix.FiniteChecker.constants n t).gamma = SMatrix.gamma n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "2 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.constants_p_real",
+      "statement": "∀ (n t : ℕ), 2 ≤ n → ↑(SMatrix.FiniteChecker.constants n t).p = SMatrix.pairSlope n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "2 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.constants_pairCenter_real",
+      "statement": "∀ (n t : ℕ), 4 ≤ n → ↑(SMatrix.FiniteChecker.constants n t).pairCenter = SMatrix.pairCenter n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.constants_shift_real",
+      "statement": "∀ (n t : ℕ), 2 ≤ n → ↑(SMatrix.FiniteChecker.constants n t).shift = SMatrix.shift n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "2 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.constants_signalCenter_real",
+      "statement": "∀ (n t : ℕ),\n  4 ≤ n →\n    ↑(SMatrix.FiniteChecker.constants n t).signalCenter =\n      SMatrix.FiniteMatrix.finiteSign n * (SMatrix.pairCenter n - ↑(n / 4))",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.constants_tau_real",
+      "statement": "∀ (n t : ℕ), 4 ≤ n → ↑(SMatrix.FiniteChecker.constants n t).tau = SMatrix.tau n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.constants_uHigh_real",
+      "statement": "∀ (n t : ℕ), 4 ≤ n → ↑(SMatrix.FiniteChecker.constants n t).uHigh = SMatrix.LargeEven.defectTotalBound n / ↑(n - t)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.constants_uLow_real",
+      "statement": "∀ (n t : ℕ), 4 ≤ n → ↑(SMatrix.FiniteChecker.constants n t).uLow = SMatrix.LargeEven.defectTotalBound n / ↑n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finiteSign_abs",
+      "statement": "∀ (n : ℕ), |SMatrix.FiniteMatrix.finiteSign n| = 1",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finiteSign_of_not_two_mod_four",
+      "statement": "∀ {n : ℕ}, Even n → ¬n % 4 = 2 → SMatrix.FiniteMatrix.finiteSign n = -1",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "heven",
+        "type": "Even n",
+        "type_truncated": false
+       },
+       {
+        "name": "hnot",
+        "type": "¬n % 4 = 2",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finiteSign_of_two_mod_four",
+      "statement": "∀ {n : ℕ}, n % 4 = 2 → SMatrix.FiniteMatrix.finiteSign n = 1",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hmod",
+        "type": "n % 4 = 2",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finiteY_sq",
+      "statement": "∀ {n : ℕ} {B : SMatrix.RMatrix n} (fd : SMatrix.FrankelUrschelData n B) (ell : Fin n),\n  ∑ k, SMatrix.FiniteMatrix.finiteY fd ell k ^ 2 = SMatrix.columnHsq fd.H ell",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finiteZ_entry",
+      "statement": "∀ {t n : ℕ} {B : SMatrix.RMatrix n} (fd : SMatrix.FrankelUrschelData n B) (e : Fin (t + 1) ↪ Fin n) (i : Fin (t + 1)),\n  SMatrix.FiniteMatrix.finiteZ B fd e i =\n    SMatrix.FiniteMatrix.finiteSign n * ∑ k, SMatrix.roundedReal B (e i) k * fd.H k (e (Fin.last t))",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finite_BH_le_certificate_root",
+      "statement": "∀ {n : ℕ},\n  4 ≤ n →\n    ∀ {B H : SMatrix.RMatrix n},\n      SMatrix.EntrywiseNonnegative B →\n        SMatrix.EntrywiseLEOne B →\n          ∀ (i j : Fin n) (U sr : ℝ),\n            SMatrix.rowDefectU B H j ≤ U → 0 ≤ U → 0 ≤ sr → ↑n * U ≤ sr ^ 2 → |(B * H) i j| ≤ sr",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "hB0",
+        "type": "SMatrix.EntrywiseNonnegative B",
+        "type_truncated": false
+       },
+       {
+        "name": "hB1",
+        "type": "SMatrix.EntrywiseLEOne B",
+        "type_truncated": false
+       },
+       {
+        "name": "hrow",
+        "type": "SMatrix.rowDefectU B H j ≤ U",
+        "type_truncated": false
+       },
+       {
+        "name": "hU0",
+        "type": "0 ≤ U",
+        "type_truncated": false
+       },
+       {
+        "name": "hsr0",
+        "type": "0 ≤ sr",
+        "type_truncated": false
+       },
+       {
+        "name": "hsq",
+        "type": "↑n * U ≤ sr ^ 2",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finite_G0_le_eighth",
+      "statement": "∀ {n : ℕ}, 4 ≤ n → Even n → SMatrix.gamma n * (1 - SMatrix.shift n) ^ 2 ≤ 1 / 8",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "heven",
+        "type": "Even n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finite_checked_cell_contradiction",
+      "statement": "∀ {n half : ℕ},\n  4 ≤ n →\n    Even n →\n      n = 2 * half →\n        ∀ {B : SMatrix.RMatrix n} (fd : SMatrix.FrankelUrschelData n B),\n          SMatrix.EntrywiseNonnegative B →\n            SMatrix.EntrywiseLEOne B →\n              ∀ (e : Fin (SMatrix.FiniteChecker.parameterT n + 1) ↪ Fin n),\n                (∀ (i : Fin (SMatrix.FiniteChecker.parameterT n + 1)), SMatrix.weight B (e i) = half) →\n                  (∀ (i j : Fin (SMatrix.FiniteChecker.parameterT n + 1)),\n                      i ≠ j → SMatrix.roundedInner B (e i) (e j) = n / 4) →\n                    ∀ (dh : ℚ),\n                      SMatrix.FiniteChecker.fixedWeightDelta?\n                            (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) =\n                          some dh →\n                        (∀ (i : Fin (SMatrix.FiniteChecker.parameterT n)), SMatrix.sigma B (e i.castSucc) ≤ ↑dh) →\n                          ∀ (k : ℕ) (before after : SMatrix.FiniteChecker.CellState),\n                            SMatrix.FiniteChecker.checkCell n (SMatrix.FiniteChecker.parameterT n) (decide (n % 4 = 2))\n                                  (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) dh k before =\n                                some after →\n                              ↑(SMatrix.FiniteChecker.cellU0\n                                      (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) k) ≤\n                                  SMatrix.rowU B (e (Fin.last (SMatrix.FiniteChecker.parameterT n))) →\n                                SMatrix.rowU B (e (Fin.last (SMatrix.FiniteChecker.parameterT n))) ≤\n                                    ↑(SMatrix.FiniteChecker.cellU1\n                                        (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) k) →\n                                  SMatrix.rowDefectU B fd.H (e (Fin.last (SMatrix.FiniteChecker.parameterT n))) ≤\n                                      SMatrix.LargeEven.defectTotalBound n / ↑n →\n                                    False",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "heven",
+        "type": "Even n",
+        "type_truncated": false
+       },
+       {
+        "name": "hnHalf",
+        "type": "n = 2 * half",
+        "type_truncated": false
+       },
+       {
+        "name": "hB0",
+        "type": "SMatrix.EntrywiseNonnegative B",
+        "type_truncated": false
+       },
+       {
+        "name": "hB1",
+        "type": "SMatrix.EntrywiseLEOne B",
+        "type_truncated": false
+       },
+       {
+        "name": "hweight",
+        "type": "∀ (i : Fin (SMatrix.FiniteChecker.parameterT n + 1)), SMatrix.weight B (e i) = half",
+        "type_truncated": false
+       },
+       {
+        "name": "hinter",
+        "type": "∀ (i j : Fin (SMatrix.FiniteChecker.parameterT n + 1)), i ≠ j → SMatrix.roundedInner B (e i) (e j) = n / 4",
+        "type_truncated": false
+       },
+       {
+        "name": "hdh",
+        "type": "SMatrix.FiniteChecker.fixedWeightDelta? (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) =\n  some dh",
+        "type_truncated": false
+       },
+       {
+        "name": "hsigmaOrd",
+        "type": "∀ (i : Fin (SMatrix.FiniteChecker.parameterT n)), SMatrix.sigma B (e i.castSucc) ≤ ↑dh",
+        "type_truncated": false
+       },
+       {
+        "name": "hcell",
+        "type": "SMatrix.FiniteChecker.checkCell n (SMatrix.FiniteChecker.parameterT n) (decide (n % 4 = 2))\n    (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) dh k before =\n  some after",
+        "type_truncated": false
+       },
+       {
+        "name": "hu0cell",
+        "type": "↑(SMatrix.FiniteChecker.cellU0 (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) k) ≤\n  SMatrix.rowU B (e (Fin.last (SMatrix.FiniteChecker.parameterT n)))",
+        "type_truncated": false
+       },
+       {
+        "name": "hu1cell",
+        "type": "SMatrix.rowU B (e (Fin.last (SMatrix.FiniteChecker.parameterT n))) ≤\n  ↑(SMatrix.FiniteChecker.cellU1 (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) k)",
+        "type_truncated": false
+       },
+       {
+        "name": "hlastBudget",
+        "type": "SMatrix.rowDefectU B fd.H (e (Fin.last (SMatrix.FiniteChecker.parameterT n))) ≤\n  SMatrix.LargeEven.defectTotalBound n / ↑n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finite_checker_sound",
+      "statement": "SMatrix.FiniteChecker.finiteChecker = true →\n  ∀ (n : ℕ),\n    Even n →\n      4 ≤ n →\n        n ≤ 64 →\n          n ≠ 6 →\n            ∀ (B : SMatrix.RMatrix n),\n              SMatrix.FrankelUrschelData n B → SMatrix.EntrywiseNonnegative B → SMatrix.EntrywiseLEOne B → False",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Lean.ofReduceBool",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hcheck",
+        "type": "SMatrix.FiniteChecker.finiteChecker = true",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.SMatrix.FiniteComplete._hyg.264",
+        "type": "Even n",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.SMatrix.FiniteComplete._hyg.267",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.SMatrix.FiniteComplete._hyg.273",
+        "type": "n ≤ 64",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.SMatrix.FiniteComplete._hyg.279",
+        "type": "n ≠ 6",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.SMatrix.FiniteComplete._hyg.292",
+        "type": "SMatrix.EntrywiseNonnegative B",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.SMatrix.FiniteComplete._hyg.295",
+        "type": "SMatrix.EntrywiseLEOne B",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finite_defectTotalBound_pos",
+      "statement": "∀ {n : ℕ}, 4 ≤ n → Even n → 0 < SMatrix.LargeEven.defectTotalBound n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "heven",
+        "type": "Even n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finite_diag_bound",
+      "statement": "∀ {n half : ℕ},\n  4 ≤ n →\n    n = 2 * half →\n      ∀ {B : SMatrix.RMatrix n} (fd : SMatrix.FrankelUrschelData n B),\n        SMatrix.EntrywiseNonnegative B →\n          SMatrix.EntrywiseLEOne B →\n            ∀ (ell : Fin n),\n              SMatrix.weight B ell = half →\n                ∀ (dl sr u1 : ℝ),\n                  0 ≤ dl →\n                    0 ≤ sr →\n                      SMatrix.rowU B ell ≤ u1 →\n                        SMatrix.sigma B ell ≤ dl →\n                          SMatrix.columnHsq fd.H ell ≤ sr ^ 2 →\n                            |SMatrix.FiniteMatrix.finiteSign n * ∑ k, SMatrix.roundedReal B ell k * fd.H k ell| ≤\n                              u1 + |2 * SMatrix.pairSlope n - 1| * dl + SMatrix.aTwo n * dl ^ 2 + dl * sr",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "hnHalf",
+        "type": "n = 2 * half",
+        "type_truncated": false
+       },
+       {
+        "name": "hB0",
+        "type": "SMatrix.EntrywiseNonnegative B",
+        "type_truncated": false
+       },
+       {
+        "name": "hB1",
+        "type": "SMatrix.EntrywiseLEOne B",
+        "type_truncated": false
+       },
+       {
+        "name": "hell",
+        "type": "SMatrix.weight B ell = half",
+        "type_truncated": false
+       },
+       {
+        "name": "hdl0",
+        "type": "0 ≤ dl",
+        "type_truncated": false
+       },
+       {
+        "name": "hsr0",
+        "type": "0 ≤ sr",
+        "type_truncated": false
+       },
+       {
+        "name": "hu1",
+        "type": "SMatrix.rowU B ell ≤ u1",
+        "type_truncated": false
+       },
+       {
+        "name": "hsl",
+        "type": "SMatrix.sigma B ell ≤ dl",
+        "type_truncated": false
+       },
+       {
+        "name": "hcol",
+        "type": "SMatrix.columnHsq fd.H ell ≤ sr ^ 2",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finite_distinguished_cell",
+      "statement": "∀ {n : ℕ},\n  4 ≤ n →\n    Even n →\n      SMatrix.FiniteChecker.CheckedOrder n →\n        ∀ (u : ℝ),\n          0 ≤ u →\n            u ≤ SMatrix.LargeEven.defectTotalBound n / ↑n →\n              ∃ k dh before after,\n                k < SMatrix.FiniteChecker.grid ∧\n                  SMatrix.FiniteChecker.fixedWeightDelta?\n                        (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) =\n                      some dh ∧\n                    SMatrix.FiniteChecker.checkCell n (SMatrix.FiniteChecker.parameterT n) (decide (n % 4 = 2))\n                          (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) dh k before =\n                        some after ∧\n                      ↑(SMatrix.FiniteChecker.cellU0\n                              (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) k) ≤\n                          u ∧\n                        u ≤\n                          ↑(SMatrix.FiniteChecker.cellU1\n                              (SMatrix.FiniteChecker.constants n (SMatrix.FiniteChecker.parameterT n)) k)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Lean.ofReduceBool",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "heven",
+        "type": "Even n",
+        "type_truncated": false
+       },
+       {
+        "name": "hc",
+        "type": "SMatrix.FiniteChecker.CheckedOrder n",
+        "type_truncated": false
+       },
+       {
+        "name": "hu0",
+        "type": "0 ≤ u",
+        "type_truncated": false
+       },
+       {
+        "name": "huU",
+        "type": "u ≤ SMatrix.LargeEven.defectTotalBound n / ↑n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finite_endpoint",
+      "statement": "∀ {n : ℕ}, 4 ≤ n → SMatrix.gamma n * (1 - SMatrix.shift n) ^ 2 ≤ 1 / 4 + SMatrix.gamma n * (1 / 2 - SMatrix.shift n) ^ 2",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finite_offdiag_coarse_bound",
+      "statement": "∀ {n half : ℕ},\n  4 ≤ n →\n    n = 2 * half →\n      ∀ {B : SMatrix.RMatrix n} (fd : SMatrix.FrankelUrschelData n B),\n        SMatrix.EntrywiseNonnegative B →\n          SMatrix.EntrywiseLEOne B →\n            ∀ (i ell : Fin n),\n              i ≠ ell →\n                SMatrix.weight B i = half →\n                  SMatrix.weight B ell = half →\n                    SMatrix.roundedInner B i ell = n / 4 →\n                      ∀ (dh dl sr : ℝ),\n                        0 ≤ dh →\n                          0 ≤ dl →\n                            0 ≤ sr →\n                              SMatrix.sigma B i ≤ dh →\n                                SMatrix.sigma B ell ≤ dl →\n                                  SMatrix.columnHsq fd.H ell ≤ sr ^ 2 →\n                                    |∑ k, SMatrix.roundedReal B i k * fd.H k ell - (SMatrix.pairCenter n - ↑(n / 4))| ≤\n                                      (1 + SMatrix.pairSlope n) * (dh + dl) + SMatrix.aTwo n * dh * dl + dh * sr",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "hnHalf",
+        "type": "n = 2 * half",
+        "type_truncated": false
+       },
+       {
+        "name": "hB0",
+        "type": "SMatrix.EntrywiseNonnegative B",
+        "type_truncated": false
+       },
+       {
+        "name": "hB1",
+        "type": "SMatrix.EntrywiseLEOne B",
+        "type_truncated": false
+       },
+       {
+        "name": "hie",
+        "type": "i ≠ ell",
+        "type_truncated": false
+       },
+       {
+        "name": "hi",
+        "type": "SMatrix.weight B i = half",
+        "type_truncated": false
+       },
+       {
+        "name": "hell",
+        "type": "SMatrix.weight B ell = half",
+        "type_truncated": false
+       },
+       {
+        "name": "hinter",
+        "type": "SMatrix.roundedInner B i ell = n / 4",
+        "type_truncated": false
+       },
+       {
+        "name": "hdh0",
+        "type": "0 ≤ dh",
+        "type_truncated": false
+       },
+       {
+        "name": "hdl0",
+        "type": "0 ≤ dl",
+        "type_truncated": false
+       },
+       {
+        "name": "hsr0",
+        "type": "0 ≤ sr",
+        "type_truncated": false
+       },
+       {
+        "name": "hsi",
+        "type": "SMatrix.sigma B i ≤ dh",
+        "type_truncated": false
+       },
+       {
+        "name": "hsl",
+        "type": "SMatrix.sigma B ell ≤ dl",
+        "type_truncated": false
+       },
+       {
+        "name": "hcol",
+        "type": "SMatrix.columnHsq fd.H ell ≤ sr ^ 2",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finite_offdiag_signed_bound",
+      "statement": "∀ {n half : ℕ},\n  4 ≤ n →\n    n = 2 * half →\n      ∀ {B : SMatrix.RMatrix n} (fd : SMatrix.FrankelUrschelData n B),\n        SMatrix.EntrywiseNonnegative B →\n          SMatrix.EntrywiseLEOne B →\n            ∀ (i ell : Fin n),\n              i ≠ ell →\n                SMatrix.weight B i = half →\n                  SMatrix.weight B ell = half →\n                    SMatrix.roundedInner B i ell = n / 4 →\n                      ∀ (dh dl sr : ℝ),\n                        0 ≤ dh →\n                          0 ≤ dl →\n                            0 ≤ sr →\n                              SMatrix.sigma B i ≤ dh →\n                                SMatrix.sigma B ell ≤ dl →\n                                  SMatrix.columnHsq fd.H ell ≤ sr ^ 2 →\n                                    SMatrix.pairCenter n - ↑(n / 4) +\n                                        min\n                                          (min\n                                            (SMatrix.pairSlope n * (-dh + -dl) + SMatrix.aTwo n * -dh * -dl -\n                                                  (dh + -dh) / 2 -\n                                                (dl + -dl) / 2 -\n                                              dh * sr)\n                                            (SMatrix.pairSlope n * (-dh + dl) + SMatrix.aTwo n * -dh * dl -\n                                                  (dh + -dh) / 2 -\n                                                (dl + dl) / 2 -\n                                              dh * sr))\n                                          (min\n                                            (SMatrix.pairSlope n * (dh + -dl) + SMatrix.aTwo n * dh * -dl -\n                                                  (dh + dh) / 2 -\n                                                (dl + -dl) / 2 -\n                                              dh * sr)\n                                            (SMatrix.pairSlope n * (dh + dl) + SMatrix.aTwo n * dh * dl -\n                                                  (dh + dh) / 2 -\n                                                (dl + dl) / 2 -\n                                              dh * sr)) ≤\n                                      ∑ k, SMatrix.roundedReal B i k * fd.H k ell",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "hnHalf",
+        "type": "n = 2 * half",
+        "type_truncated": false
+       },
+       {
+        "name": "hB0",
+        "type": "SMatrix.EntrywiseNonnegative B",
+        "type_truncated": false
+       },
+       {
+        "name": "hB1",
+        "type": "SMatrix.EntrywiseLEOne B",
+        "type_truncated": false
+       },
+       {
+        "name": "hie",
+        "type": "i ≠ ell",
+        "type_truncated": false
+       },
+       {
+        "name": "hi",
+        "type": "SMatrix.weight B i = half",
+        "type_truncated": false
+       },
+       {
+        "name": "hell",
+        "type": "SMatrix.weight B ell = half",
+        "type_truncated": false
+       },
+       {
+        "name": "hinter",
+        "type": "SMatrix.roundedInner B i ell = n / 4",
+        "type_truncated": false
+       },
+       {
+        "name": "hdh0",
+        "type": "0 ≤ dh",
+        "type_truncated": false
+       },
+       {
+        "name": "hdl0",
+        "type": "0 ≤ dl",
+        "type_truncated": false
+       },
+       {
+        "name": "hsr0",
+        "type": "0 ≤ sr",
+        "type_truncated": false
+       },
+       {
+        "name": "hsi",
+        "type": "SMatrix.sigma B i ≤ dh",
+        "type_truncated": false
+       },
+       {
+        "name": "hsl",
+        "type": "SMatrix.sigma B ell ≤ dl",
+        "type_truncated": false
+       },
+       {
+        "name": "hcol",
+        "type": "SMatrix.columnHsq fd.H ell ≤ sr ^ 2",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "SMatrix.FiniteMatrix.finite_selected_fixed_weight",
+      "statement": "∀ {n half : ℕ},\n  4 ≤ n →\n    Even n →\n      n ≠ 6 →\n        n = 2 * half →\n          ∀ {B : SMatrix.RMatrix n} (fd : SMatrix.FrankelUrschelData n B),\n            SMatrix.EntrywiseNonnegative B →\n              SMatrix.EntrywiseLEOne B →\n                SMatrix.FiniteChecker.CheckedOrder n →\n                  ∀ (e : Fin (SMatrix.FiniteChecker.parameterT n + 1) ↪ Fin n),\n                    (∀ (i : Fin (SMatrix.FiniteChecker.parameterT n)),\n                        SMatrix.rowDefectU B fd.H (e i.castSucc) ≤\n                          SMatrix.LargeEven.defectTotalBound n / ↑(n - SMatrix.FiniteChecker.parameterT n)) →\n                      SMatrix.rowDefectU B fd.H (e (Fin.last (SMatrix.FiniteChecker.parameterT n))) ≤\n                          SMatrix.LargeEven.defectTotalBound n / ↑n →\n                        ∀ (i : Fin (SMatrix.FiniteChecker.parameterT n + 1)), SMatrix.weight B (e i) = half",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn4",
+        "type": "4 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "heven",
+        "type": "Even n",
+        "type_truncated": false
+       },
+       {
+        "name": "hn6",
+        "type": "n ≠ 6",
+        "type_truncated": false
+       },
+       {
+        "name": "hnHalf",
+        "type": "n = 2 * half",
+        "type_truncated": false
+       },
+       {
+        "name": "hB0",
+        "type": "SMatrix.EntrywiseNonnegative B",
+        "type_truncated": false
+       },
+       {
+        "name": "hB1",
+        "type": "SMatrix.EntrywiseLEOne B",
+        "type_truncated": false
+       },
+       {
+        "name": "hc",
+        "type": "SMatrix.FiniteChecker.CheckedOrder n",
+        "type_truncated": false
+       },
+       {
+        "name": "hordinary",
+        "type": "∀ (i : Fin (SMatrix.FiniteChecker.parameterT n)),\n  SMatrix.rowDefectU B fd.H (e i.castSucc) ≤\n    SMatrix.LargeEven.defectTotalBound n / ↑(n - SMatrix.FiniteChecker.parameterT n)",
+        "type_truncated": false
+       },
+       {
+        "name": "hlast",
+        "type": "SMatrix.rowDefectU B fd.H (e (Fin.last (SMatrix.FiniteChecker.parameterT n))) ≤\n  SMatrix.LargeEven.defectTotalBound n / ↑n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     }
+    ],
+    "expanded_types_collected": true,
+    "complete": false
+   },
+   "paper_mappings": null,
+   "lean_files": 21,
+   "lean_lines": 6051,
+   "build_seconds": 324,
+   "challenge_sorries": 0,
+   "checked_at": "2026-12-28T00:27:10Z",
+   "artifact_id": "2608.29750v2",
+   "archive_sha256": "20abd723999c803d7c76a1cafee87e5216da6faf895d344906b2802e752d0ac5",
+   "source_url": "https://arxiv.org/src/2608.29750v2",
+   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52193986831"
+  }
  ]
 }
