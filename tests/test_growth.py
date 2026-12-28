@@ -281,3 +281,21 @@ class ExampleTests(unittest.TestCase):
         self.assertIn('href="p/test.html"', render.check_examples([row]))
         self.assertNotIn("Builds with gaps", render.check_examples([dict(row, status=["builds"])]))
         self.assertEqual("", render.check_examples([dict(row, example=False), dict(row, status=["sorry", "fails"])]))
+
+
+class ChangeTests(unittest.TestCase):
+    def test_scope_and_missing_counts(self):
+        earlier = dict(repo="a/b", status="sorry", path="", checked_at="2026-12-01", sorries=3,
+                       depends_on_sorry=True, axioms=["Custom.<Assumption>"], theorems=12)
+        current = dict(earlier, status="builds", checked_at="2026-12-02", sorries=0,
+                       depends_on_sorry=False, axioms=[], theorems=15)
+        history = [leancheck.snapshot(earlier), leancheck.snapshot(current)]
+        html = render.changes_html(current, history)
+        for text in ["12 → 15", "True → False", "3 → 0", "Custom.&lt;Assumption&gt;", "2026-12-01"]:
+            self.assertIn(text, html)
+        for change in [dict(path=None), dict(path="lean"), dict(build_targets=["Main"]),
+                       dict(custom_build={"commands": [["bash", "check"]]}), dict(repo="b/c")]:
+            self.assertEqual("", render.changes_html(dict(current, **change), history))
+        self.assertNotIn("12 →", render.changes_html(dict(current, axioms=None), history))
+        self.assertNotIn("3 →", render.changes_html(dict(current, status="fails"), history))
+        self.assertEqual("", render.changes_html(current, [earlier]))

@@ -452,6 +452,74 @@ def correction_url(subject, report, record=None):
     return REPO + "/issues/new?" + urllib.parse.urlencode({"title": f"Correction for {subject}", "body": body})
 
 
+def previous_observation(current, history):
+    """Only compare dated observations of the same recorded build scope."""
+    def scope(r):
+        custom = r.get("custom_build") or {}
+        return (r.get("path"), r.get("build_targets") or [], custom.get("commands"),
+                custom.get("scope"), r.get("custom_build_requirement"))
+
+    if not isinstance(current.get("path"), str):
+        return None
+    for item in sorted(history or [], key=lambda h: h.get("checked_at", ""), reverse=True):
+        prior = item.get("evidence")
+        if (not prior or prior.get("repo") != current["repo"] or scope(prior) != scope(current)
+                or not prior.get("checked_at") or prior["checked_at"] >= current["checked_at"]
+                or prior.get("axiom_note") == "no compiled modules were found"):
+            continue
+        return prior
+    return None
+
+
+def changes_html(current, history):
+    prior = previous_observation(current, history)
+    if prior is None:
+        return ""
+    receipt, _ = leancheck.evidence_record(current["repo"], prior)
+    changes = []
+
+    def change(label, old, new):
+        if old is not None and new is not None and old != new:
+            changes.append(f'<li>{label} · {esc(str(old))} → {esc(str(new))}</li>')
+
+    change("Result", result_status(prior), result_status(current))
+    change("Commit", (prior.get("commit") or "")[:10] or None, (current.get("commit") or "")[:10] or None)
+    change("Lean", prior.get("toolchain"), current.get("toolchain"))
+    change("Mathlib", (prior.get("mathlib") or "")[:10] or None, (current.get("mathlib") or "")[:10] or None)
+    if all(r["status"] in ("builds", "sorry") for r in (prior, current)):
+        change("Sorry warnings", prior.get("sorries"), current.get("sorries"))
+        if all(isinstance(r.get("axioms"), list) for r in (prior, current)):
+            change("Theorem declarations inspected", prior.get("theorems"), current.get("theorems"))
+            change("Dependency on sorryAx", prior.get("depends_on_sorry"), current.get("depends_on_sorry"))
+            for label, a, b in [("Extra axioms now observed", current, prior), ("Extra axioms no longer observed", prior, current)]:
+                names = sorted(set(a["axioms"]) - set(b["axioms"]))
+                if names:
+                    changes.append(f'<li>{label} · {esc(", ".join(names))}</li>')
+    summary = '<ul>' + "".join(changes) + '</ul>' if changes else '<p>No changes in the fields recorded by both checks.</p>'
+    return (f'<details class="technical-panel check-delta"><summary>Changes since the previous comparable check</summary>'
+            f'<p>Compared with <a href="../../{esc(receipt)}">the check on {esc(prior["checked_at"][:10])}</a> '
+            'in the same project directory with matching targets. Only fields available in both checks are compared. '
+            'The number of inspected declarations can change with inspection coverage.</p>' + summary + '</details>')
+
+
+def checklist_html(r):
+    steps = [
+        'Link the paper version to a release or commit. Include the Lean directory if it is inside a larger repository.',
+        'Pin Lean in <code>lean-toolchain</code> and record dependencies in <code>lake-manifest.json</code>.',
+        'Try a clean checkout. Document any generated files and the exact command that compiles the proof modules.',
+    ]
+    if r.get("status") == "sorry":
+        steps.append('Trace <code>sorry</code> warnings and <code>sorryAx</code> dependencies to the results you claim.')
+    if r.get("axioms"):
+        steps.append('Explain the extra axioms under Full check details and which statements depend on them.')
+    if r.get("paper_mappings"):
+        steps.append('Check the paper version, theorem numbers and declaration names in the recorded mapping.')
+    else:
+        steps.append(f'Connect numbered results to Lean declarations with <a href="{REPO}/blob/main/docs/lean-records.md#author-supplied-mappings">paperlane.json</a>.')
+    return ('<details class="technical-panel"><summary>Reproducibility checklist for authors</summary><ol>'
+            + "".join(f"<li>{item}</li>" for item in steps) + '</ol></details>')
+
+
 def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None, report=None):
     repo = r["repo"]
     report = report or repo
@@ -566,6 +634,8 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None, report=Non
 {f'<p class="result-error">{esc(scope)}</p>' if scope else ""}
 <div class="badge-actions"><img src="{prefix}lean/{esc(report)}.svg" alt="{esc(badge.LEFT)}: {esc(badge.value(r))}"><button type="button" class="btn ghost" data-copy-from="#snip-md" data-track="copy-badge-md">Copy README badge</button>{citation_link(record_path, r, prefix)}<button type="button" class="link mono" data-share="lean">Share</button></div><p class="faint mono">Checked {esc(r["checked_at"][:10])}{revision}{f' · <a href="{esc(r["run"])}" target="_blank" rel="noopener">Build log ↗</a>' if r.get("run") else ""}</p><pre id="snip-md" hidden>{esc(md)}</pre></section>
 {report_feedback(correction, r["status"])}
+{changes_html(r, hist)}
+{checklist_html(r)}
 <h2>Paper{'' if len(papers) == 1 else 's'}</h2><ul class="lean-papers">{''.join(items) or '<li>Repository listed without an associated paper.</li>'}</ul>
 <details class="technical-panel"><summary>Full check details</summary>
 {"".join(mapping_scope_html(r, p) for p, _ in papers)}<dl class="facts">{facts}</dl>
