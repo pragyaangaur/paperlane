@@ -241,9 +241,9 @@ def history_html(hist, repo=None, prefix="../../"):
                     f'<td class="mono">{esc((h.get("commit") or "")[:8])}</td><td>{esc(status)}</td>'
                     f'<td class="fig">{h.get("sorries") or 0}</td><td class="fig">{d.get("theorems", "")}</td>'
                     f'<td class="fig">{lines}</td></tr>')
-    return ('<h2>History</h2><p>Every check of this project, newest first. A new commit on the default branch is built again within a few days.</p>'
-            '<table class="lean-history"><thead><tr><th>checked</th><th>commit</th><th>result</th><th>sorry</th><th>theorems</th><th>lines</th></tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody></table>')
+    return ('<h2>History</h2><p>Up to 30 recent checks of this project, newest first.</p>'
+            '<div class="history-scroll" role="region" tabindex="0" aria-label="Recent project checks"><table class="lean-history"><thead><tr><th>checked</th><th>commit</th><th>result</th><th>sorry</th><th>theorems</th><th>lines</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
 def licence_html(lic):
@@ -1510,6 +1510,7 @@ def public_overview(out, entries, results, history, archives, base, built):
 <p>We catalogue papers that mention Lean or have evidence of a Lean project. These counts cover our catalogue, not the full archives. Each source ID counts once, even when several versions exist.</p>
 <section class="source-bars">{bars}</section>
 <p>Checks include failures, timeouts and incomplete attempts. A clean build means the project compiled without detected proof gaps. It does not verify the entire paper. {counts['gaps']:,} papers have at least one build with gaps.</p>
+<p><a href="reproducibility.html">What happened when we rebuilt the code? Read the December study →</a></p>
 <h2>Awaiting a first check</h2>
 <dl class="status-counts"><div><dt>Candidate project located</dt><dd>{counts['candidate_records']:,}</dd></div>
 <div><dt>Link or source needs review</dt><dd>{counts['review_records']:,}</dd></div>
@@ -1583,7 +1584,11 @@ def build(days, out, base, built_dt=None, goatcounter=None, lean=None, licences=
     (out / "lean" / "catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, indent=1) + "\n")
     write_build_dataset(out, entries, lean, licences, base)
     public_overview(out, entries, lean, history or {}, source_builds, base, built)
-    paths += ["stats.html", "authors.html"]
+    from . import reproduction
+    study = reproduction.article(reproduction.load())
+    (out / "reproducibility.html").write_text(page("Can we rebuild the Lean code behind a paper? · Paperlane",
+        study, "", built, "A dated analysis of Lean checks across arXiv and Hexagon.", base, path="reproducibility.html"))
+    paths += ["stats.html", "authors.html", "reproducibility.html"]
     # Keep a small ingestion freshness endpoint for the scheduled deploy check.
     (out / "latest.json").write_text(json.dumps({"date": days[0]["date"] if days else None, "catalogue": f"{base}/lean/catalogue.json"}) + "\n")
     (out / "llms.txt").write_text(f"# Paperlane\n\nIndependent Lean build checks for arXiv and Hexagon papers. A passing build records compilation at a specific commit.\n\n- [Compact repository builds, v1]({base}/lean/v1/manifest.json)\n- [All tracked papers]({base}/lean/catalogue.json)\n- [arXiv checks]({base}/lean/papers.json)\n- [Hexagon checks]({base}/lean/hexagon-papers.json)\n- [Source archive checks]({base}/lean/source-builds.json)\n- [Latest checks RSS]({base}/feed.xml)\n- [Method and submission]({base}/about.html)\n")

@@ -6,6 +6,8 @@ Paperlane looks for Lean code behind mathematics papers on arXiv and Hexagon and
 
 [Check a paper](https://pragyaangaur.dev/paperlane/) · [Recent checks](https://pragyaangaur.dev/paperlane/checks.html) · [How it works](https://pragyaangaur.dev/paperlane/about.html)
 
+[Can we rebuild the Lean code behind a paper?](https://pragyaangaur.dev/paperlane/reproducibility.html) · [Reproduce the December analysis](docs/reproduction.md)
+
 Paste an arXiv or Hexagon link to see the published result for that version. Choose **Run a fresh check** to repeat it. If no result is available, submitting the form starts a check automatically. No account is needed. A completed result stays at your request link for 24 hours. One-off checks do not enter the public catalogue. The daily service independently finds and checks Lean projects.
 
 The anonymous queue runs up to 12 active checks, with up to three active links per IP. Simultaneous checks of the same source, identifier and version share one job. Each request has its own temporary link and view key. Anyone with the complete link can see that result. Paper identifiers and logs may appear in public GitHub Actions. The browser never receives a GitHub token. Aggregate slot usage is available from the request service at `GET /api/capacity`.

@@ -299,3 +299,18 @@ class ChangeTests(unittest.TestCase):
         self.assertNotIn("12 →", render.changes_html(dict(current, axioms=None), history))
         self.assertNotIn("3 →", render.changes_html(dict(current, status="fails"), history))
         self.assertEqual("", render.changes_html(current, [earlier]))
+
+
+class StudyTests(unittest.TestCase):
+    def test_fixed_denominators_and_consistency(self):
+        from paperlane import reproduction
+        data = reproduction.load()
+        self.assertEqual(sum(data["outcomes"].values()), data["receipts"])
+        self.assertEqual(data["receipts"], 1167)
+        self.assertEqual(data["outcomes"]["builds"], 1007)
+        self.assertEqual(sum(s["checked"] for s in data["sources"].values()), 1583)
+        self.assertEqual(sum(data["failures"].values()), data["outcomes"]["fails"])
+        self.assertEqual(sum(data["incomplete"].values()), data["outcomes"]["error"])
+        self.assertIn("86.3%", reproduction.article(data))
+        with self.assertRaises(ValueError):
+            reproduction.summarize([dict(record_url="a", status="builds"), dict(record_url="a", status="sorry")], {})
