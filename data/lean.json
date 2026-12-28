@@ -315605,7 +315605,7 @@
   "status": "builds",
   "depends_on_sorry": false,
   "sorries": 0,
-  "seconds": 120,
+  "seconds": 94,
   "detail": "",
   "minutes": 90,
   "assumptions": [],
@@ -315620,19 +315620,75 @@
   "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "source": "pinned revision",
   "requested_commit": "461bd54153d5838fd112808280c6120b403ae44e",
-  "theorems": 639,
+  "theorems": 650,
   "axioms": [],
   "axiom_note": "",
   "declarations": {
-   "theorems": 187,
+   "theorems": 196,
    "definitions": 54,
    "types": 0,
    "axioms": 0
   },
   "theorem_report": {
-   "total": 187,
+   "total": 196,
    "selection": "author-prioritised",
    "rows": [
+    {
+     "name": "DS.Theorem_1",
+     "statement": "\u2200 (k : \u2115),\n  (\u2200 L \u2208 Finset.Icc (k + 1) (DS.lam (k + 1)), 0 < DS.A (k + 1) L) \u2227\n    (\u2200 (n : \u2115), 1 \u2264 n \u2192 DS.a n k = \u2211 L \u2208 Finset.Icc (k + 1) (DS.lam (k + 1)), DS.A (k + 1) L * (n - 1).choose (L - 1)) \u2227\n      \u2203 P, P.natDegree = DS.lam (k + 1) - 1 \u2227 \u2200 (n : \u2115), 1 \u2264 n \u2192 Polynomial.eval (\u2191n) P = \u2191(DS.a n k)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DS.Theorem_2a",
+     "statement": "\u2200 (K : Type u_1) [inst : Field K] [CharZero K],\n  AlgebraicIndependent (Polynomial (Polynomial K)) fun b => (DS.dx K)^[b.1] ((DS.dq K)^[b.2] (DS.F K))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DS.Statements.1417925560._hygCtx._hyg.6",
+       "type": "CharZero K",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(MvPolynomial.aeval fun b => (DS.dx K)^[b.1] ((DS.dq K)^[b.2] (DS.F K))) a\u2081 =\n  (MvPolynomial.aeval fun b => (DS.dx K)^[b.1] ((DS.dq K)^[b.2] (DS.F K))) a\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DS.Theorem_3",
+     "statement": "\u2203 c C,\n  0 < c \u2227\n    c < C \u2227 \u2200 (n : \u2115), 2 \u2264 n \u2192 (c * \u2191n / Real.log \u2191n) ^ n \u2264 \u2191(DS.aTot n) \u2227 \u2191(DS.aTot n) \u2264 (C * \u2191n / Real.log \u2191n) ^ n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
     {
      "name": "DS.A_eq_zero",
      "statement": "\u2200 {r L : \u2115}, L < r \u2228 DS.lam r < L \u2192 DS.A r L = 0",
@@ -316743,56 +316799,6 @@
       }
      ],
      "hypotheses_truncated": false
-    },
-    {
-     "name": "DS.Low.mem_live_ins",
-     "statement": "\u2200 {\u03b1 \u03b2 : Type} {i : \u2115} {L : List \u03b1} {C : DS.Low.Seq \u03b2} {x : \u03b1 \u2295 \u2115 \u00d7 \u03b2},\n  x \u2208 DS.Low.live (DS.Low.ins i L C) \u2192 (\u2203 a \u2208 L, x = Sum.inl a) \u2228 \u2203 b \u2208 DS.Low.live C, x = Sum.inr (i, b)",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "h",
-       "type": "x \u2208 DS.Low.live (DS.Low.ins i L C)",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "DS.Low.nl_append",
-     "statement": "\u2200 {\u03b1 : Type} (S S' : DS.Low.Seq \u03b1), DS.Low.nl (S ++ S') = DS.Low.nl S + DS.Low.nl S'",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "DS.Low.nl_build",
-     "statement": "\u2200 {\u03b1 \u03b2 : Type} (C : DS.Low.Seq \u03b2) (i : \u2115) (T : DS.Low.Seq \u03b1), DS.Low.nl (DS.Low.build C i T) = DS.Low.nl T * DS.Low.nl C",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [],
-     "hypotheses_truncated": false
     }
    ],
    "expanded_types_collected": true,
@@ -316833,10 +316839,10 @@
   ],
   "lean_files": 16,
   "lean_lines": 4487,
-  "build_seconds": 32,
+  "build_seconds": 23,
   "challenge_sorries": 0,
-  "checked_at": "2026-12-28T12:54:14Z",
-  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52298498532"
+  "checked_at": "2026-12-28T13:16:13Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52302162027"
  },
  "ZackaryLoevseth/jacobi-storage-lean": {
   "repo": "ZackaryLoevseth/jacobi-storage-lean",
