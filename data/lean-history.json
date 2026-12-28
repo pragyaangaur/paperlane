@@ -968035,6 +968035,989 @@
    }
   }
  ],
+ "mathdiscoveries/three-gates-for-real-three-qubit-conversion": [
+  {
+   "checked_at": "2026-12-28T13:41:47Z",
+   "commit": "41a1af4b5c87246fcbf71d9447836539dd1131a4",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 646,
+   "declarations": {
+    "theorems": 448,
+    "definitions": 167,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 119,
+   "lean_files": 43,
+   "lean_lines": 5862,
+   "toolchain": "leanprover/lean4:v4.35.0",
+   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "mathdiscoveries/three-gates-for-real-three-qubit-conversion",
+    "path": "",
+    "commit": "41a1af4b5c87246fcbf71d9447836539dd1131a4",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 201,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 646,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 448,
+     "definitions": 167,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 448,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.affine_traces",
+       "statement": "∀ (H G : ThreeGatesForRealThreeQubitConversion.Mat4),\n  ThreeGatesForRealThreeQubitConversion.oriented H →\n    ThreeGatesForRealThreeQubitConversion.oriented G →\n      ∃ a b c d e f,\n        ∀ (u v : ℝ),\n          ThreeGatesForRealThreeQubitConversion.traces H G u v =\n            (a + b * Real.cos (v + u) + c * Real.sin (v + u), d + e * Real.cos (v - u) + f * Real.sin (v - u))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hH",
+         "type": "ThreeGatesForRealThreeQubitConversion.oriented H",
+         "type_truncated": false
+        },
+        {
+         "name": "hG",
+         "type": "ThreeGatesForRealThreeQubitConversion.oriented G",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.distance_three_region",
+       "statement": "∑ b, ThreeGatesForRealThreeQubitConversion.ket000Real b ^ 2 = 1 ∧\n  ∑ b, ThreeGatesForRealThreeQubitConversion.wStateReal b ^ 2 = 1 ∧\n    ∀ (x y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n      ThreeGatesForRealThreeQubitConversion.separation (↑x) ThreeGatesForRealThreeQubitConversion.ket000Real +\n            ThreeGatesForRealThreeQubitConversion.separation (↑y) ThreeGatesForRealThreeQubitConversion.wStateReal <\n          1 / 3 →\n        ThreeGatesForRealThreeQubitConversion.costIs (↑x) (↑y) 3",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.distance_two_region",
+       "statement": "∑ b, ThreeGatesForRealThreeQubitConversion.sampleX b ^ 2 = 1 ∧\n  ∑ b, ThreeGatesForRealThreeQubitConversion.sampleY b ^ 2 = 1 ∧\n    ∃ ε,\n      0 < ε ∧\n        ∀ (x y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n          ThreeGatesForRealThreeQubitConversion.separation (↑x) ThreeGatesForRealThreeQubitConversion.sampleX +\n                ThreeGatesForRealThreeQubitConversion.separation (↑y) ThreeGatesForRealThreeQubitConversion.sampleY <\n              ε →\n            ThreeGatesForRealThreeQubitConversion.costIs (↑x) (↑y) 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.finite_root_test",
+       "statement": "∀ (B : ThreeGatesForRealThreeQubitConversion.Branches) (x y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n  (∀ (b : ThreeGatesForRealThreeQubitConversion.Bits), IsAlgebraic ℚ (↑x b)) →\n    (∀ (b : ThreeGatesForRealThreeQubitConversion.Bits), IsAlgebraic ℚ (↑y b)) →\n      (∀ branch ∈ B,\n          ∀ a ∈ branch,\n            ∀ (n : ℕ), IsAlgebraic ℚ ((ThreeGatesForRealThreeQubitConversion.specializeAt (↑x) (↑y) a.1).coeff n)) ∧\n        (∃ S, ThreeGatesForRealThreeQubitConversion.samples B (↑x) (↑y) S ∧ ∀ s ∈ S, IsAlgebraic ℚ s) ∧\n          ∀ (S : Finset ℝ),\n            ThreeGatesForRealThreeQubitConversion.samples B (↑x) (↑y) S →\n              ((∃ t, ThreeGatesForRealThreeQubitConversion.passes B (↑x) (↑y) t) ↔\n                ∃ t ∈ S, ThreeGatesForRealThreeQubitConversion.passes B (↑x) (↑y) t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx",
+         "type": "∀ (b : ThreeGatesForRealThreeQubitConversion.Bits), IsAlgebraic ℚ (↑x b)",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "∀ (b : ThreeGatesForRealThreeQubitConversion.Bits), IsAlgebraic ℚ (↑y b)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.first_success",
+       "statement": "∀ (x y : ThreeGatesForRealThreeQubitConversion.RealUnit3) (n : ℕ),\n  ThreeGatesForRealThreeQubitConversion.costIs (↑x) (↑y) n ↔\n    n ≤ 3 ∧\n      (n = 3 ∨ ThreeGatesForRealThreeQubitConversion.accepts (↑x) (↑y) n) ∧\n        ∀ k < n, ¬ThreeGatesForRealThreeQubitConversion.accepts (↑x) (↑y) k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.one_criterion",
+       "statement": "∀ (l : ThreeGatesForRealThreeQubitConversion.Line3) (x y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n  (ThreeGatesForRealThreeQubitConversion.ryConverts [l 2] ↑x ↑y ↔\n      ThreeGatesForRealThreeQubitConversion.oneTest l ↑x ↑y) ∧\n    (ThreeGatesForRealThreeQubitConversion.radius l ↑x = ThreeGatesForRealThreeQubitConversion.radius l ↑y →\n      ThreeGatesForRealThreeQubitConversion.radius l ↑x < 1 →\n        (∃ H G,\n            ThreeGatesForRealThreeQubitConversion.frame l (↑x) H ∧\n              ThreeGatesForRealThreeQubitConversion.frame l (↑y) G) ∧\n          ∀ (H G : ThreeGatesForRealThreeQubitConversion.Mat4),\n            ThreeGatesForRealThreeQubitConversion.frame l (↑x) H →\n              ThreeGatesForRealThreeQubitConversion.frame l (↑y) G →\n                (ThreeGatesForRealThreeQubitConversion.ryConverts [l 2] ↑x ↑y ↔\n                  ThreeGatesForRealThreeQubitConversion.traceTest (ThreeGatesForRealThreeQubitConversion.radius l ↑x) H\n                    G))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.ordered_conversion",
+       "statement": "∀ (l : ThreeGatesForRealThreeQubitConversion.Line3) (x y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n  (ThreeGatesForRealThreeQubitConversion.radius l ↑y ≤ ThreeGatesForRealThreeQubitConversion.radius l ↑x →\n      ThreeGatesForRealThreeQubitConversion.ryConverts [l 0, l 2, l 2] ↑x ↑y) ∧\n    (ThreeGatesForRealThreeQubitConversion.radius l ↑x ≤ ThreeGatesForRealThreeQubitConversion.radius l ↑y →\n        ThreeGatesForRealThreeQubitConversion.ryConverts [l 2, l 2, l 0] ↑x ↑y) ∧\n      (ThreeGatesForRealThreeQubitConversion.radius l ↑x = ThreeGatesForRealThreeQubitConversion.radius l ↑y →\n        ThreeGatesForRealThreeQubitConversion.ryConverts [l 2, l 2] ↑x ↑y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.preparation_words",
+       "statement": "have U :=\n  {p |\n    ∀ (y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n      ThreeGatesForRealThreeQubitConversion.ryConverts [p.1, p.2.1, p.2.2]\n        ThreeGatesForRealThreeQubitConversion.ket000Real ↑y};\nhave triangles := {p | p.1 ≠ p.2.1 ∧ p.1 ≠ p.2.2 ∧ p.2.1 ≠ p.2.2};\n(∀ (p : ThreeGatesForRealThreeQubitConversion.Triple), p ∈ U ↔ p.1 ≠ p.2.1) ∧\n  Fintype.card ThreeGatesForRealThreeQubitConversion.Triple = 27 ∧ U.ncard = 18 ∧ triangles ⊆ U ∧ triangles.ncard = 6",
+       "expanded_statement": "(∀ (p : ThreeGatesForRealThreeQubitConversion.Triple),\n    p ∈\n        {p |\n          ∀ (y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n            ThreeGatesForRealThreeQubitConversion.ryConverts [p.1, p.2.1, p.2.2]\n              ThreeGatesForRealThreeQubitConversion.ket000Real ↑y} ↔\n      p.1 ≠ p.2.1) ∧\n  Fintype.card ThreeGatesForRealThreeQubitConversion.Triple = 27 ∧\n    {p |\n            ∀ (y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n              ThreeGatesForRealThreeQubitConversion.ryConverts [p.1, p.2.1, p.2.2]\n                ThreeGatesForRealThreeQubitConversion.ket000Real ↑y}.ncard =\n        18 ∧\n      {p | p.1 ≠ p.2.1 ∧ p.1 ≠ p.2.2 ∧ p.2.1 ≠ p.2.2} ⊆\n          {p |\n            ∀ (y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n              ThreeGatesForRealThreeQubitConversion.ryConverts [p.1, p.2.1, p.2.2]\n                ThreeGatesForRealThreeQubitConversion.ket000Real ↑y} ∧\n        {p | p.1 ≠ p.2.1 ∧ p.1 ≠ p.2.2 ∧ p.2.1 ≠ p.2.2}.ncard = 6",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.real_line_conversion",
+       "statement": "(∀ (l : ThreeGatesForRealThreeQubitConversion.Line3) (x y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n    ∃ w, w.length ≤ 3 ∧ (∀ e ∈ w, e ∈ l.edges) ∧ ThreeGatesForRealThreeQubitConversion.ryConverts w ↑x ↑y) ∧\n  ∀ (w : List ThreeGatesForRealThreeQubitConversion.Edge3),\n    w.length ≤ 2 →\n      ¬ThreeGatesForRealThreeQubitConversion.ryConverts w ThreeGatesForRealThreeQubitConversion.ket000Real\n          ThreeGatesForRealThreeQubitConversion.wStateReal",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.scalar_reduction",
+       "statement": "∀ (l : ThreeGatesForRealThreeQubitConversion.Line3),\n  ∃ B₀ B₁ B₂ B₃,\n    ∀ (x y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n      (ThreeGatesForRealThreeQubitConversion.zeroTest ↑x ↑y ↔\n          ThreeGatesForRealThreeQubitConversion.passes B₀ (↑x) (↑y) 0) ∧\n        (ThreeGatesForRealThreeQubitConversion.oneTest l ↑x ↑y ↔\n            ThreeGatesForRealThreeQubitConversion.passes B₁ (↑x) (↑y) 0) ∧\n          (ThreeGatesForRealThreeQubitConversion.radius l ↑x = ThreeGatesForRealThreeQubitConversion.radius l ↑y ↔\n              ThreeGatesForRealThreeQubitConversion.passes B₂ (↑x) (↑y) 0) ∧\n            ((∀ (k : ThreeGatesForRealThreeQubitConversion.Line3),\n                ThreeGatesForRealThreeQubitConversion.radius k ↑x ≠ ThreeGatesForRealThreeQubitConversion.radius k ↑y) →\n              (ThreeGatesForRealThreeQubitConversion.distinctTest l ↑x ↑y ↔\n                ∃ t, ThreeGatesForRealThreeQubitConversion.passes B₃ (↑x) (↑y) t))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.spectral_criteria",
+       "statement": "∀ (l : ThreeGatesForRealThreeQubitConversion.Line3) (x y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n  (ThreeGatesForRealThreeQubitConversion.ryConverts [l 0, l 2, l 2] ↑x ↑y ↔\n      ThreeGatesForRealThreeQubitConversion.radius l ↑y ^ 2 ≤\n        ThreeGatesForRealThreeQubitConversion.spectralLimit l ↑x) ∧\n    (ThreeGatesForRealThreeQubitConversion.ryConverts [l 2, l 2, l 0] ↑x ↑y ↔\n      ThreeGatesForRealThreeQubitConversion.radius l ↑x ^ 2 ≤ ThreeGatesForRealThreeQubitConversion.spectralLimit l ↑y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.two_criteria",
+       "statement": "∀ (l : ThreeGatesForRealThreeQubitConversion.Line3) (x y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n  (ThreeGatesForRealThreeQubitConversion.ryConverts [l 2, l 2] ↑x ↑y ↔\n      ThreeGatesForRealThreeQubitConversion.radius l ↑x = ThreeGatesForRealThreeQubitConversion.radius l ↑y) ∧\n    (ThreeGatesForRealThreeQubitConversion.ryConverts [l 0, l 2] ↑x ↑y ↔\n      ThreeGatesForRealThreeQubitConversion.distinctTest l ↑x ↑y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.zero_criterion",
+       "statement": "∀ (x y : ThreeGatesForRealThreeQubitConversion.RealUnit3),\n  ThreeGatesForRealThreeQubitConversion.ryConverts [] ↑x ↑y ↔ ThreeGatesForRealThreeQubitConversion.zeroTest ↑x ↑y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.DD",
+       "statement": "ThreeGatesForRealThreeQubitConversion.D * ThreeGatesForRealThreeQubitConversion.D = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.DT",
+       "statement": "Matrix.transpose ThreeGatesForRealThreeQubitConversion.D = ThreeGatesForRealThreeQubitConversion.D",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.D_orth",
+       "statement": "ThreeGatesForRealThreeQubitConversion.orth ThreeGatesForRealThreeQubitConversion.D",
+       "expanded_statement": "Matrix.transpose ThreeGatesForRealThreeQubitConversion.D * ThreeGatesForRealThreeQubitConversion.D = 1",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.Ddet",
+       "statement": "Matrix.det ThreeGatesForRealThreeQubitConversion.D = -1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.J_act",
+       "statement": "∀ (i j : Fin 3) (t : ℝ) (x : ThreeGatesForRealThreeQubitConversion.Tensor3),\n  ThreeGatesForRealThreeQubitConversion.onBit i ThreeGatesForRealThreeQubitConversion.J\n      (ThreeGatesForRealThreeQubitConversion.act j t x) =\n    ThreeGatesForRealThreeQubitConversion.act j t\n      (ThreeGatesForRealThreeQubitConversion.onBit i ThreeGatesForRealThreeQubitConversion.J x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.J_layer",
+       "statement": "∀ (i : Fin 3) (t : Fin 3 → ℝ) (x : ThreeGatesForRealThreeQubitConversion.Tensor3),\n  ThreeGatesForRealThreeQubitConversion.onBit i ThreeGatesForRealThreeQubitConversion.J\n      (ThreeGatesForRealThreeQubitConversion.layer t x) =\n    ThreeGatesForRealThreeQubitConversion.layer t\n      (ThreeGatesForRealThreeQubitConversion.onBit i ThreeGatesForRealThreeQubitConversion.J x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.KP",
+       "statement": "∀ (s t : ℝ),\n  ThreeGatesForRealThreeQubitConversion.conj4\n      (ThreeGatesForRealThreeQubitConversion.K s t * ThreeGatesForRealThreeQubitConversion.D)\n      ThreeGatesForRealThreeQubitConversion.P =\n    ThreeGatesForRealThreeQubitConversion.form (-1) 0 (Real.cos (2 * t)) (Real.sin (2 * t))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.KQ",
+       "statement": "∀ (s t : ℝ),\n  ThreeGatesForRealThreeQubitConversion.conj4\n      (ThreeGatesForRealThreeQubitConversion.K s t * ThreeGatesForRealThreeQubitConversion.D)\n      ThreeGatesForRealThreeQubitConversion.Q =\n    ThreeGatesForRealThreeQubitConversion.form 1 (Real.cos (2 * s)) 0 (Real.sin (2 * s))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.K_T",
+       "statement": "∀ (s t : ℝ),\n  Matrix.transpose (ThreeGatesForRealThreeQubitConversion.K s t) = ThreeGatesForRealThreeQubitConversion.K (-s) (-t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.K_add",
+       "statement": "∀ (a b c d : ℝ),\n  ThreeGatesForRealThreeQubitConversion.K a b * ThreeGatesForRealThreeQubitConversion.K c d =\n    ThreeGatesForRealThreeQubitConversion.K (a + c) (b + d)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.K_comm_P",
+       "statement": "∀ (s t : ℝ),\n  ThreeGatesForRealThreeQubitConversion.K s t * ThreeGatesForRealThreeQubitConversion.P =\n    ThreeGatesForRealThreeQubitConversion.P * ThreeGatesForRealThreeQubitConversion.K s t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.K_comm_Q",
+       "statement": "∀ (s t : ℝ),\n  ThreeGatesForRealThreeQubitConversion.K s t * ThreeGatesForRealThreeQubitConversion.Q =\n    ThreeGatesForRealThreeQubitConversion.Q * ThreeGatesForRealThreeQubitConversion.K s t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.K_oriented",
+       "statement": "∀ (s t : ℝ), ThreeGatesForRealThreeQubitConversion.oriented (ThreeGatesForRealThreeQubitConversion.K s t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.K_orth",
+       "statement": "∀ (s t : ℝ), ThreeGatesForRealThreeQubitConversion.orth (ThreeGatesForRealThreeQubitConversion.K s t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.K_zero",
+       "statement": "ThreeGatesForRealThreeQubitConversion.K 0 0 = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.KfixP",
+       "statement": "∀ (s t : ℝ),\n  ThreeGatesForRealThreeQubitConversion.conj4 (ThreeGatesForRealThreeQubitConversion.K s t)\n      ThreeGatesForRealThreeQubitConversion.P =\n    ThreeGatesForRealThreeQubitConversion.P",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.KfixQ",
+       "statement": "∀ (s t : ℝ),\n  ThreeGatesForRealThreeQubitConversion.conj4 (ThreeGatesForRealThreeQubitConversion.K s t)\n      ThreeGatesForRealThreeQubitConversion.Q =\n    ThreeGatesForRealThreeQubitConversion.Q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.P_props",
+       "statement": "ThreeGatesForRealThreeQubitConversion.orth ThreeGatesForRealThreeQubitConversion.P ∧\n  ThreeGatesForRealThreeQubitConversion.skew ThreeGatesForRealThreeQubitConversion.P",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.Pcoords",
+       "statement": "∀ {H : ThreeGatesForRealThreeQubitConversion.Mat4},\n  ThreeGatesForRealThreeQubitConversion.oriented H →\n    ∃ x y z,\n      x ^ 2 + y ^ 2 + z ^ 2 = 1 ∧\n        ThreeGatesForRealThreeQubitConversion.conj4 (Matrix.transpose H) ThreeGatesForRealThreeQubitConversion.P =\n          ThreeGatesForRealThreeQubitConversion.form 1 x y z",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ThreeGatesForRealThreeQubitConversion.oriented H",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.Obs.combine",
+       "statement": "∀ {σ β γ δ : Type} {f : (σ → ℝ) → β} {g : (σ → ℝ) → γ},\n  ThreeGatesForRealThreeQubitConversion.QE.Obs f →\n    ThreeGatesForRealThreeQubitConversion.QE.Obs g →\n      ∀ (F : β → γ → δ), ThreeGatesForRealThreeQubitConversion.QE.Obs fun x => F (f x) (g x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Obs f",
+         "type_truncated": false
+        },
+        {
+         "name": "k",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Obs g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.Obs.map",
+       "statement": "∀ {σ β γ : Type} {f : (σ → ℝ) → β},\n  ThreeGatesForRealThreeQubitConversion.QE.Obs f →\n    ∀ (g : β → γ), ThreeGatesForRealThreeQubitConversion.QE.Obs fun x => g (f x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Obs f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.Obs.of_eq",
+       "statement": "∀ {σ β : Type} {f g : (σ → ℝ) → β},\n  ThreeGatesForRealThreeQubitConversion.QE.Obs f →\n    (∀ (x : σ → ℝ), f x = g x) → ThreeGatesForRealThreeQubitConversion.QE.Obs g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Obs f",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "∀ (x : σ → ℝ), f x = g x",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.Obs.pair",
+       "statement": "∀ {σ β γ : Type} {f : (σ → ℝ) → β} {g : (σ → ℝ) → γ},\n  ThreeGatesForRealThreeQubitConversion.QE.Obs f →\n    ThreeGatesForRealThreeQubitConversion.QE.Obs g → ThreeGatesForRealThreeQubitConversion.QE.Obs fun x => (f x, g x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Obs f",
+         "type_truncated": false
+        },
+        {
+         "name": "k",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Obs g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.Obs.project",
+       "statement": "∀ {σ : Type} {F : (Option σ → ℝ) → Prop},\n  ThreeGatesForRealThreeQubitConversion.QE.Obs F →\n    ThreeGatesForRealThreeQubitConversion.QE.Obs fun x => ∃ t, F (ThreeGatesForRealThreeQubitConversion.QE.extend x t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Obs F",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.Obs.split",
+       "statement": "∀ {σ β : Type} {f g k : (σ → ℝ) → β} (p : ThreeGatesForRealThreeQubitConversion.QE.MP σ),\n  ThreeGatesForRealThreeQubitConversion.QE.Obs f →\n    ThreeGatesForRealThreeQubitConversion.QE.Obs g →\n      (∀ (x : σ → ℝ), (ThreeGatesForRealThreeQubitConversion.QE.ev x) p = 0 → f x = k x) →\n        (∀ (x : σ → ℝ), (ThreeGatesForRealThreeQubitConversion.QE.ev x) p ≠ 0 → g x = k x) →\n          ThreeGatesForRealThreeQubitConversion.QE.Obs k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Obs f",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Obs g",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ (x : σ → ℝ), (ThreeGatesForRealThreeQubitConversion.QE.ev x) p = 0 → f x = k x",
+         "type_truncated": false
+        },
+        {
+         "name": "j",
+         "type": "∀ (x : σ → ℝ), (ThreeGatesForRealThreeQubitConversion.QE.ev x) p ≠ 0 → g x = k x",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.Poly.add",
+       "statement": "∀ {σ : Type} {f g : (σ → ℝ) → ℝ},\n  ThreeGatesForRealThreeQubitConversion.QE.Poly f →\n    ThreeGatesForRealThreeQubitConversion.QE.Poly g → ThreeGatesForRealThreeQubitConversion.QE.Poly fun x => f x + g x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Poly f",
+         "type_truncated": false
+        },
+        {
+         "name": "k",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Poly g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.Poly.eq",
+       "statement": "∀ {σ : Type} {f g : (σ → ℝ) → ℝ},\n  ThreeGatesForRealThreeQubitConversion.QE.Poly f →\n    ThreeGatesForRealThreeQubitConversion.QE.Poly g → ThreeGatesForRealThreeQubitConversion.QE.Obs fun x => f x = g x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Poly f",
+         "type_truncated": false
+        },
+        {
+         "name": "k",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Poly g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.Poly.lift",
+       "statement": "∀ {σ : Type} {f : (σ → ℝ) → ℝ},\n  ThreeGatesForRealThreeQubitConversion.QE.Poly f →\n    ThreeGatesForRealThreeQubitConversion.QE.Poly fun x => f (ThreeGatesForRealThreeQubitConversion.QE.rest x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Poly f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.Poly.mul",
+       "statement": "∀ {σ : Type} {f g : (σ → ℝ) → ℝ},\n  ThreeGatesForRealThreeQubitConversion.QE.Poly f →\n    ThreeGatesForRealThreeQubitConversion.QE.Poly g → ThreeGatesForRealThreeQubitConversion.QE.Poly fun x => f x * g x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Poly f",
+         "type_truncated": false
+        },
+        {
+         "name": "k",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Poly g",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.Poly.neg",
+       "statement": "∀ {σ : Type} {f : (σ → ℝ) → ℝ},\n  ThreeGatesForRealThreeQubitConversion.QE.Poly f → ThreeGatesForRealThreeQubitConversion.QE.Poly fun x => -f x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Poly f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.atom",
+       "statement": "∀ {σ : Type} (p : ThreeGatesForRealThreeQubitConversion.QE.MP σ),\n  ThreeGatesForRealThreeQubitConversion.QE.Obs fun x =>\n    ThreeGatesForRealThreeQubitConversion.QE.sg ((ThreeGatesForRealThreeQubitConversion.QE.ev x) p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.atomList_iff",
+       "statement": "∀ (p : ThreeGatesForRealThreeQubitConversion.TestPoly) (s : SignType)\n  (z : ThreeGatesForRealThreeQubitConversion.QE.Vars → ℝ),\n  (∀ a ∈ ThreeGatesForRealThreeQubitConversion.QE.atomList p s, ThreeGatesForRealThreeQubitConversion.QE.ok z a) ↔\n    ThreeGatesForRealThreeQubitConversion.QE.sg ((ThreeGatesForRealThreeQubitConversion.QE.ev z) p) = ↑s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.bot_sign",
+       "statement": "∀ (p : Polynomial ℝ),\n  ∀ᶠ (x : ℝ) in Filter.atBot,\n    ThreeGatesForRealThreeQubitConversion.QE.val p x = ThreeGatesForRealThreeQubitConversion.QE.botVal p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.constObs",
+       "statement": "∀ {σ β : Type} (c : β), ThreeGatesForRealThreeQubitConversion.QE.Obs fun x => c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.coordPoly",
+       "statement": "∀ {σ : Type} (i : σ), ThreeGatesForRealThreeQubitConversion.QE.Poly fun x => x i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.cz_stable",
+       "statement": "∀ (F : ThreeGatesForRealThreeQubitConversion.Tensor3 → ThreeGatesForRealThreeQubitConversion.Tensor3 → Prop),\n  ThreeGatesForRealThreeQubitConversion.QE.Stable F →\n    ∀ (e : ThreeGatesForRealThreeQubitConversion.Edge3),\n      ThreeGatesForRealThreeQubitConversion.QE.Stable fun x y => F (ThreeGatesForRealThreeQubitConversion.cz e x) y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.Stable F",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.PolyState x",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "ThreeGatesForRealThreeQubitConversion.QE.PolyState y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ThreeGatesForRealThreeQubitConversion.QE.drop_lt",
+       "statement": "∀ {σ : Type} (p q : ThreeGatesForRealThreeQubitConversion.QE.Param σ),\n  0 < Polynomial.natDegree p →\n    Polynomial.natDegree p ≤ Polynomial.natDegree q →\n      (ThreeGatesForRealThreeQubitConversion.QE.dropTerm p q).natDegree < Polynomial.natDegree q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < Polynomial.natDegree p",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Polynomial.natDegree p ≤ Polynomial.natDegree q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 43,
+    "lean_lines": 5862,
+    "build_seconds": 119,
+    "challenge_sorries": 13,
+    "checked_at": "2026-12-28T13:41:47Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52295647754"
+   }
+  }
+ ],
  "mathdiscoveries/three-vector-rademacher-complexity-bound": [
   {
    "checked_at": "2026-12-27T03:57:17Z",
