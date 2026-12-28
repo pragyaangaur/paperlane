@@ -1062724,6 +1062724,1339 @@
    }
   }
  ],
+ "takkyu2/bm-thermal-limits-lean": [
+  {
+   "checked_at": "2026-12-28T03:17:20Z",
+   "commit": "3b3e8a7eb8819a5e2a339124e8c08c386966d19a",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 2445,
+   "declarations": {
+    "theorems": 1336,
+    "definitions": 421,
+    "types": 13,
+    "axioms": 0
+   },
+   "build_seconds": 286,
+   "lean_files": 153,
+   "lean_lines": 15654,
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "takkyu2/bm-thermal-limits-lean",
+    "path": "",
+    "commit": "3b3e8a7eb8819a5e2a339124e8c08c386966d19a",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 374,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [
+     "Axioms.lean"
+    ],
+    "external_inputs": null,
+    "reports": [
+     "docs/Verification.md",
+     "docs/verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 2445,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 1336,
+     "definitions": 421,
+     "types": 13,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 1336,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "Thermal.M_amplitude",
+       "statement": "(∀ (z : ℝ), |z| = 1 / 2 → Summable (Thermal.barnesTerm z)) ∧\n  Filter.Tendsto Thermal.flatAmplitude Filter.atTop\n    (nhds (Thermal.barnesAtOnePlus (-1 / 2) * Thermal.barnesAtOnePlus (1 / 2)))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.M_cooling",
+       "statement": "∀ {μ : ℝ},\n  Thermal.InWindow μ →\n    ∃ ν,\n      Filter.Tendsto (fun p => Thermal.opticalM μ p.1 p.2) Filter.atTop (nhds ν) ∧\n        ∀ (u : ℝ → Thermal.Spectrum), Thermal.ThermalSelection μ u → Filter.Tendsto u Filter.atTop (nhds ν)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hμ",
+         "type": "Thermal.InWindow μ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.M_counterexample",
+       "statement": "∃ A ν g,\n  have σ := Real.pi / 2 * A ^ 4;\n  A = Thermal.barnesAtOnePlus (-1 / 2) * Thermal.barnesAtOnePlus (1 / 2) ∧\n    0 < A ∧\n      Filter.Tendsto Thermal.flatAmplitude Filter.atTop (nhds A) ∧\n        0 < σ ∧\n          Thermal.LowDensity ν g ∧\n            g 0 = σ ∧\n              Thermal.Drude ν = 0 ∧\n                (∀ x ∈ Set.Ioo 0 1, Thermal.Boundary ν x (g x)) ∧\n                  Thermal.BandDC ν σ ∧\n                    Thermal.PointDC ν σ ∧\n                      ∀ (μ : ℝ),\n                        Thermal.InWindow μ →\n                          Filter.Tendsto (fun p => Thermal.opticalM μ p.1 p.2) Filter.atTop (nhds ν) ∧\n                            (∃ u, Thermal.ThermalSelection μ u) ∧\n                              (∃ C,\n                                  C.Countable ∧\n                                    C ⊆ Set.Ioi 0 ∧\n                                      Thermal.DenseLines C 1 ∧\n                                        ∀ (β : ℝ),\n                                          0 < β →\n                                            ∀ (ρ : Thermal.Spectrum),\n                                              Thermal.Bulk (Thermal.opticalM μ β) ρ →\n                                                Thermal.Hot C ρ ∧ ∀ (v : ℝ), ¬Thermal.PointDC ρ v) ∧\n                                (∀ (v : ℝ), ¬Thermal.PointIII μ v ∧ ¬Thermal.FullIII μ v) ∧\n                                  ∀ (u : ℝ → Thermal.Spectrum),\n                                    Thermal.ThermalSelection μ u →\n                                      Filter.Tendsto u Filter.atTop (nhds ν) ∧\n                                        (∀ Ω ∈ Set.Ioo 0 1,\n                                            Filter.Tendsto (fun β => Thermal.band (u β) Ω) Filter.atTop\n                                              (nhds (Thermal.band ν Ω))) ∧\n                                          (∀ (v : ℝ), Thermal.BandFirst u v ↔ v = 0) ∧\n                                            ∀ (v : ℝ), Thermal.CoolingFirst u v ↔ v = σ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.M_edges",
+       "statement": "(Function.Bijective fun z => Thermal.physical z.1 z.2) ∧\n  (∀ (a : Bool) (s : Thermal.Spin),\n      Thermal.charge a s = Thermal.occ (Thermal.physical a s).1 + Thermal.rightN a s ∧\n        Thermal.orderX a s 0 =\n          (Thermal.rightN a s - Thermal.occ (Thermal.physical a s).1) * Thermal.sg (s 1) * Thermal.sg (s 2) *\n            Thermal.sg (s 3)) ∧\n    ∀ (s : Thermal.Spin) (c : Thermal.Color),\n      Thermal.physical false (Thermal.changeSpin s c) =\n          ((Thermal.physical false s).2.1, (Thermal.physical false s).1, if c = 1 then !s 1 else s 1,\n            if c = 2 then !s 2 else s 2, if c = 3 then !s 3 else s 3) ∧\n        Thermal.rightN false s = (1 + ∏ d, Thermal.sg (s d)) / 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.M_fragment",
+       "statement": "∀ {L : ℕ} (a : Thermal.Cuts L) (V : Thermal.Row L → ℝ) {β : ℝ},\n  0 < β →\n    have H := Thermal.energy V - Thermal.quantum a;\n    have ν := (Thermal.table H (Thermal.ringP a)).light β;\n    Thermal.comm (Thermal.ringP a) (Thermal.comm H (Thermal.ringP a)) = Thermal.quantum a ∧\n      ∫ (x : ℝ), (x ^ 2)⁻¹ ∂↑ν ≤ Real.pi * β * ↑L ^ 2 ∧ Thermal.mass ν Set.univ ≤ 2 * Real.pi * ↑L",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hb",
+         "type": "0 < β",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.M_polarization",
+       "statement": "∀ (μ : ℝ) {β : ℝ},\n  0 < β →\n    ∀ (n : ℕ) (s : Set ℝ),\n      Thermal.mass (Thermal.opticalM μ β n) s = Thermal.polarizationSum β (Thermal.torusM μ (n + 3)) s / ↑(n + 3) ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hb",
+         "type": "0 < β",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.M_thermal",
+       "statement": "∀ {μ : ℝ},\n  Thermal.InWindow μ →\n    (∃ u, Thermal.ThermalSelection μ u) ∧\n      ∃ C,\n        C.Countable ∧\n          C ⊆ Set.Ioi 0 ∧\n            ∀ (β : ℝ), 0 < β → ∀ (ν : Thermal.Spectrum), Thermal.Bulk (Thermal.opticalM μ β) ν → Thermal.Hot C ν",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hμ",
+         "type": "Thermal.InWindow μ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.M_twist",
+       "statement": "∀ (μ β : ℝ) {L : ℕ} [inst : NeZero L] (θ : Thermal.Fields L),\n  Thermal.staticFree μ β θ = Thermal.staticFree μ β 0 ∧\n    Thermal.stiffness μ β θ = 0 ∧\n      ∀ (a : Thermal.Cuts L),\n        Matrix.IsHermitian (Thermal.ringH μ a) ∧\n          (∀ (ξ : Fin L → ℝ),\n              Thermal.Z β (Thermal.modes (Thermal.twist μ a ξ)).1 = Thermal.Z β (Thermal.modes (Thermal.ringH μ a)).1) ∧\n            ∀ (x y : Thermal.Row L),\n              Thermal.twistSlope μ a x y 0 = -(Complex.I • Thermal.comm (Thermal.ringH μ a) (Thermal.ringP a)) x y ∧\n                HasDerivAt (Thermal.twistSlope μ a x y)\n                  (Thermal.comm (Thermal.ringP a) (Thermal.comm (Thermal.ringH μ a) (Thermal.ringP a)) x y) 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.726779522._hygCtx._hyg.11",
+         "type": "NeZero L",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.M_volume",
+       "statement": "∀ (μ : ℝ) {β : ℝ},\n  0 < β →\n    ∀ (n : ℕ) (s : Set ℝ),\n      Thermal.mass (Thermal.opticalM μ β n) s = (Thermal.rowM μ (n + 3)).opt β (s.indicator 1) / ↑(n + 3)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hb",
+         "type": "0 < β",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.bright",
+       "statement": "∀ (β a b : ℝ) (j : ℂ), 0 < β → a < b → (0 < Thermal.strength β a b j ↔ j ≠ 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hβ",
+         "type": "0 < β",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "a < b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.contact_rule",
+       "statement": "∀ {ι S : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {m : ℕ} {P : Thermal.Probe S ι} (W : Thermal.Words S ι m P)\n  (β : ℝ),\n  P.J 1 = Complex.I • Thermal.comm (Thermal.energy P.E) W.X ∧\n    Thermal.raw β P.E (P.J 1) 1 =\n      Real.pi / 2 * ∑ j, Real.exp (-β * P.E j) * (Thermal.comm W.X (Thermal.comm (Thermal.energy P.E) W.X) j j).re",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.optical_bulk",
+       "statement": "∀ {A Q : Type} [inst : Fintype Q] [inst_1 : DecidableEq Q] [Nonempty Q] [inst_3 : Fintype A] [Nonempty A] {r : ℕ}\n  (M : Thermal.Plane A Q r) (β : ℝ), 0 < β → ∃ ν, Thermal.Bulk (Thermal.boxes M β) ν",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.169843499._hygCtx._hyg.10",
+         "type": "Nonempty Q",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Solution.169843499._hygCtx._hyg.16",
+         "type": "Nonempty A",
+         "type_truncated": false
+        },
+        {
+         "name": "hβ",
+         "type": "0 < β",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.packed_line",
+       "statement": "∀ {ι κ S T A I V : Type} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq ι] [inst_3 : DecidableEq κ]\n  [Nonempty ι] [Nonempty κ] [inst_6 : Fintype T] [inst_7 : Fintype V] [inst_8 : Fintype S] [Nonempty S]\n  [inst_10 : DecidableEq S] [inst_11 : Fintype A] [Nonempty A] [DecidableEq A] [inst_14 : DecidableEq V] {r : ℕ}\n  [inst_15 : Fintype I] (M : Thermal.LocalBox A S ι r) (B : Thermal.Probe T κ) (e : I → T ↪ S) (p : I → V ↪ S)\n  (w : V → A),\n  (∀ (i j : I), i ≠ j → ∀ (t u : T), (e i) t ≠ (e j) u) →\n    (∀ (τ : S → A) (i : I), τ ∘ ⇑(p i) = w → Thermal.Splits (M.block τ) B (e i)) →\n      ∀ (β : ℝ),\n        0 < β →\n          ∀ (x : ℝ),\n            ↑(Fintype.card I) * B.opt β 1 (Thermal.point x) / (↑(Fintype.card S) * Thermal.cost A V r β) ≤\n              M.avg β (Thermal.point x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.3929765274._hygCtx._hyg.21",
+         "type": "Nonempty ι",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Solution.3929765274._hygCtx._hyg.24",
+         "type": "Nonempty κ",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Solution.3929765274._hygCtx._hyg.36",
+         "type": "Nonempty S",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Solution.3929765274._hygCtx._hyg.45",
+         "type": "Nonempty A",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (i j : I), i ≠ j → ∀ (t u : T), (e i) t ≠ (e j) u",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "∀ (τ : S → A) (i : I), τ ∘ ⇑(p i) = w → Thermal.Splits (M.block τ) B (e i)",
+         "type_truncated": false
+        },
+        {
+         "name": "hβ",
+         "type": "0 < β",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.theorem_islands",
+       "statement": "∀ {A Q : Type} [inst : Fintype Q] [inst_1 : DecidableEq Q] [Nonempty Q] [inst_3 : Fintype A] [Nonempty A] {r : ℕ}\n  (M : Thermal.Plane A Q r),\n  Thermal.Islands M →\n    ∀ (β : ℝ),\n      0 < β →\n        (∃ ν, Thermal.Bulk (Thermal.boxes M β) ν) ∧\n          ∀ (μ : Thermal.Spectrum), Thermal.Bulk (Thermal.boxes M β) μ → Thermal.IslandResult M β μ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.838310098._hygCtx._hyg.10",
+         "type": "Nonempty Q",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.Solution.838310098._hygCtx._hyg.16",
+         "type": "Nonempty A",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Thermal.Islands M",
+         "type_truncated": false
+        },
+        {
+         "name": "hβ",
+         "type": "0 < β",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.thermal_patch",
+       "statement": "∀ {ι S A T : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [Nonempty ι] {r : ℕ} [inst_3 : Fintype S]\n  [inst_4 : Fintype A] [inst_5 : DecidableEq S] [inst_6 : Fintype T] [inst_7 : DecidableEq T] [inst_8 : DecidableEq A]\n  (M : Thermal.LocalBox A S ι r) (β : ℝ),\n  0 < β →\n    ∀ (e : T ↪ S) (w : T → A) (g : (S → A) → ℝ),\n      (∀ (τ : S → A), 0 ≤ g τ) →\n        (∀ (τ : S → A), g (Function.extend (⇑e) w τ) = g τ) →\n          ∑ τ, M.part β τ * g τ ≤ Thermal.cost A T r β * ∑ τ, M.part β τ * g τ * if τ ∘ ⇑e = w then 1 else 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.372828860._hygCtx._hyg.12",
+         "type": "Nonempty ι",
+         "type_truncated": false
+        },
+        {
+         "name": "hβ",
+         "type": "0 < β",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "∀ (τ : S → A), 0 ≤ g τ",
+         "type_truncated": false
+        },
+        {
+         "name": "ho",
+         "type": "∀ (τ : S → A), g (Function.extend (⇑e) w τ) = g τ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.Accumulating.no_point",
+       "statement": "∀ {μ : Thermal.Spectrum}, Thermal.Accumulating μ → ∀ (v : ℝ), ¬Thermal.PointDC μ v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Thermal.Accumulating μ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Thermal.PointDC μ v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.BandFirst.unique",
+       "statement": "∀ {u : ℝ → Thermal.Spectrum} {x y : ℝ}, Thermal.BandFirst u x → Thermal.BandFirst u y → x = y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Thermal.BandFirst u x",
+         "type_truncated": false
+        },
+        {
+         "name": "h'",
+         "type": "Thermal.BandFirst u y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.Bulk.dominated",
+       "statement": "∀ {X : ℕ → Thermal.Spectrum} {B : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure B] {r : ℕ → ℝ}\n  {ν : Thermal.Spectrum},\n  Thermal.Bulk X ν →\n    (∀ (n : ℕ) (s : Set ℝ), Thermal.mass (X n) s ≤ B.real s + r n) → Filter.Tendsto r Filter.atTop (nhds 0) → ↑ν ≤ B",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Thermal.HotTight.2880941022._hygCtx._hyg.11",
+         "type": "MeasureTheory.IsFiniteMeasure B",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "Thermal.Bulk X ν",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ (n : ℕ) (s : Set ℝ), Thermal.mass (X n) s ≤ B.real s + r n",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "Filter.Tendsto r Filter.atTop (nhds 0)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.Bulk.lower_closed",
+       "statement": "∀ {μ : ℕ → Thermal.Spectrum} {ν : Thermal.Spectrum},\n  Thermal.Bulk μ ν →\n    ∀ {s : Set ℝ}, IsClosed s → ∀ {b : ℝ}, (∀ᶠ (n : ℕ) in Filter.atTop, b ≤ Thermal.mass (μ n) s) → b ≤ Thermal.mass ν s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Thermal.Bulk μ ν",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "IsClosed s",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop, b ≤ Thermal.mass (μ n) s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.Bulk.upper_open",
+       "statement": "∀ {X : ℕ → Thermal.Spectrum} {ν : Thermal.Spectrum},\n  Thermal.Bulk X ν →\n    ∀ {s : Set ℝ}, IsOpen s → ∀ {b : ℝ}, (∀ᶠ (n : ℕ) in Filter.atTop, Thermal.mass (X n) s ≤ b) → Thermal.mass ν s ≤ b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hv",
+         "type": "Thermal.Bulk X ν",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "IsOpen s",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop, Thermal.mass (X n) s ≤ b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.Bulk.zero_open",
+       "statement": "∀ {μ : ℕ → Thermal.Spectrum} {ν : Thermal.Spectrum},\n  Thermal.Bulk μ ν →\n    ∀ {s : Set ℝ}, IsOpen s → (∀ᶠ (n : ℕ) in Filter.atTop, Thermal.mass (μ n) s = 0) → Thermal.mass ν s = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Thermal.Bulk μ ν",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "IsOpen s",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop, Thermal.mass (μ n) s = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.aa",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ (i j : κ), Thermal.anti (d i) (d j) = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.absorb",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ (i : κ), d i * Matrix.conjTranspose (d i) * d i = d i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.absorb_vac",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d →\n    ∀ {i : κ} {l : List κ}, i ∈ l → l.Nodup → Thermal.emptyOp (d i) * Thermal.vacOn d l = Thermal.vacOn d l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "i ∈ l",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "l.Nodup",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.ac",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ (i j : κ), Thermal.anti (d i) (Matrix.conjTranspose (d j)) = if i = j then 1 else 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.away",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ {i : κ} {l : List κ}, i ∉ l → d i * Thermal.vacOn d l = Thermal.vacOn d l * d i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "i ∉ l",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.build",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ {i : κ} {l : List κ}, i ∉ l → Thermal.vacOn d (i :: l) = Thermal.vacOn d l * Thermal.emptyOp (d i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "i ∉ l",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.ca",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ (i j : κ), Thermal.anti (Matrix.conjTranspose (d i)) (d j) = if i = j then 1 else 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.cc",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ (i j : κ), Thermal.anti (Matrix.conjTranspose (d i)) (Matrix.conjTranspose (d j)) = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.create",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq ι] [inst_3 : DecidableEq κ]\n  {d : κ → Thermal.Op ι},\n  Thermal.CAR d →\n    Fintype.card ι = 2 ^ Fintype.card κ →\n      ∀ {i : κ} {S : Finset κ},\n        i ∉ S → Thermal.sector d (insert i S) = Matrix.conjTranspose (d i) * Thermal.sector d S * d i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "Fintype.card ι = 2 ^ Fintype.card κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "i ∉ S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.cross",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ {i j : κ}, i ≠ j → Thermal.anti (d i) (Matrix.conjTranspose (d j)) = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "i ≠ j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.diag",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ (i : κ), Thermal.emptyOp (d i) + Thermal.numOp (d i) = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.drop",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ {i : κ} {l : List κ}, i ∈ l → l.Nodup → d i * Thermal.vacOn d l = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "i ∈ l",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "l.Nodup",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.dualF_car",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ℕ} {d : Fin n → Thermal.Op ι},\n  Thermal.CAR d → Thermal.CAR (Thermal.dualF d)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.fix",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ [inst_3 : Fintype κ] {B : Thermal.Op ι}, (∀ (j : κ), d j * B = 0) → Thermal.vac d * B = B",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ (j : κ), d j * B = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.fix_on",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ {B : Thermal.Op ι}, (∀ (j : κ), d j * B = 0) → ∀ {l : List κ}, l.Nodup → Thermal.vacOn d l * B = B",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ (j : κ), d j * B = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hl",
+         "type": "l.Nodup",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.flip_car",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ (S : Finset κ), Thermal.CAR (Thermal.flipped d S)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.flip_transpose",
+       "statement": "∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ℕ} {d : Fin n → Thermal.Op ι},\n  Thermal.CAR d →\n    Fintype.card ι = 2 ^ Fintype.card (Fin n) →\n      ∀ {K : Thermal.Op ι},\n        Matrix.conjTranspose K * K = 1 →\n          (∀ (i : Fin n), ∃ z, Matrix.conjTranspose (d i) * K = z • (K * (Matrix.conjTranspose (d i)).transpose)) →\n            K * (Thermal.vac d).transpose * Matrix.conjTranspose K = Thermal.vac (Thermal.dualF d)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "Fintype.card ι = 2 ^ Fintype.card (Fin n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "Matrix.conjTranspose K * K = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ (i : Fin n), ∃ z, Matrix.conjTranspose (d i) * K = z • (K * (Matrix.conjTranspose (d i)).transpose)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.full",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] [inst_3 : Fintype κ]\n  {d : κ → Thermal.Op ι}, Thermal.CAR d → ∀ (i : κ), Thermal.emptyOp (d i) * Thermal.vac d = Thermal.vac d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.idem",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ (i : κ), Thermal.emptyOp (d i) * Thermal.emptyOp (d i) = Thermal.emptyOp (d i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.inv_vac",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d →\n    ∀ [inst_3 : Fintype κ] {B : Thermal.Op ι},\n      (∀ (j : κ), ∃ k z, d j * B = z • (B * d k)) → Thermal.vac d * (B * Thermal.vac d) = B * Thermal.vac d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ (j : κ), ∃ k z, d j * B = z • (B * d k)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.kill",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] [inst_3 : Fintype κ]\n  {d : κ → Thermal.Op ι}, Thermal.CAR d → ∀ (i : κ), d i * Thermal.vac d = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.line",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] [inst_3 : Fintype κ]\n  {d : κ → Thermal.Op ι}, Thermal.CAR d → Fintype.card ι = 2 ^ Fintype.card κ → Thermal.Line (Thermal.vac d)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "Fintype.card ι = 2 ^ Fintype.card κ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.move",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ {i j : κ}, i ≠ j → d i * Thermal.emptyOp (d j) = Thermal.emptyOp (d j) * d i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "i ≠ j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.move_adj",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d →\n    ∀ {i j : κ},\n      i ≠ j → Matrix.conjTranspose (d i) * Thermal.emptyOp (d j) = Thermal.emptyOp (d j) * Matrix.conjTranspose (d i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "i ≠ j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.nil",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ (i : κ), d i * d i = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.nil_adj",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] {d : κ → Thermal.Op ι},\n  Thermal.CAR d → ∀ (i : κ), Matrix.conjTranspose (d i) * Matrix.conjTranspose (d i) = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.on_sector",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] [inst_3 : Fintype κ]\n  {d : κ → Thermal.Op ι},\n  Thermal.CAR d →\n    ∀ (S : Finset κ) (i : κ), Thermal.numOp (d i) * Thermal.sector d S = if i ∈ S then Thermal.sector d S else 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.orthogonal",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] [inst_3 : Fintype κ]\n  {d : κ → Thermal.Op ι}, Thermal.CAR d → ∀ {S T : Finset κ}, S ≠ T → Thermal.sector d S * Thermal.sector d T = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "S ≠ T",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Thermal.CAR.resolve",
+       "statement": "∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : DecidableEq κ] [inst_3 : Fintype κ]\n  {d : κ → Thermal.Op ι}, Thermal.CAR d → Fintype.card ι = 2 ^ Fintype.card κ → ∑ S, Thermal.sector d S = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "c",
+         "type": "Thermal.CAR d",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "Fintype.card ι = 2 ^ Fintype.card κ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 153,
+    "lean_lines": 15654,
+    "build_seconds": 286,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-28T03:17:20Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52213295317"
+   }
+  }
+ ],
  "takkyu2/coulomb-bec-lean": [
   {
    "checked_at": "2026-12-27T02:08:47Z",
