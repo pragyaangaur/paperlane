@@ -894321,6 +894321,1179 @@
     "checked_at": "2026-12-26T03:00:58Z",
     "run": "https://github.com/pragyaangaur/paperlane/actions/runs/51879871382"
    }
+  },
+  {
+   "checked_at": "2026-12-28T11:57:37Z",
+   "commit": "dd4e446447857e248fa538044cde8ada3266b1cf",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 666,
+   "declarations": {
+    "theorems": 134,
+    "definitions": 81,
+    "types": 1,
+    "axioms": 0
+   },
+   "build_seconds": 43,
+   "lean_files": 11,
+   "lean_lines": 6600,
+   "toolchain": "leanprover/lean4:v4.35.0",
+   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "mathdiscoveries/arxiv-1712-08910-walrasian-dynamics-in-multi-uni-synthesis",
+    "path": "",
+    "commit": "dd4e446447857e248fa538044cde8ada3266b1cf",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 125,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 666,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 134,
+     "definitions": 81,
+     "types": 1,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 134,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "WalrasianAllOrNothing.buyer_runs_le",
+       "statement": "∀ {n L : ℕ} (M : WalrasianAllOrNothing.Market n),\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n),\n      WalrasianAllOrNothing.IsImprovePath M states movers →\n        ∀ (i : Fin n),\n          WalrasianAllOrNothing.incRunCount states movers i ≤ WalrasianAllOrNothing.tierProd M (M.value i) ∧\n            WalrasianAllOrNothing.decRunCount states movers i ≤ WalrasianAllOrNothing.tierProd M (M.value i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "hpath",
+         "type": "WalrasianAllOrNothing.IsImprovePath M states movers",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper",
+       "statement": "∀ (n d : ℕ),\n  1 ≤ d →\n    d ≤ n →\n      WalrasianAllOrNothing.IsAttainableDownCount n d (WalrasianAllOrNothing.maxDownwardCrossings n d) ∧\n        (∀ (c : ℕ),\n            WalrasianAllOrNothing.IsAttainableDownCount n d c → c ≤ WalrasianAllOrNothing.maxDownwardCrossings n d) ∧\n          ↑(1 + WalrasianAllOrNothing.maxDownwardCrossings n d) ≤ (1 + ↑n / ↑d) ^ d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "1 ≤ d",
+         "type_truncated": false
+        },
+        {
+         "name": "hdn",
+         "type": "d ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower",
+       "statement": "∀ (n d : ℕ),\n  8 ≤ n →\n    1 ≤ d →\n      d ≤ n →\n        have r := min d (n / 4);\n        have k := n / (4 * r);\n        (∃ M L states movers,\n            WalrasianAllOrNothing.ValidMarket M ∧\n              WalrasianAllOrNothing.IsUnitTickIntMarket M ∧\n                (WalrasianAllOrNothing.valueSet M).card = d ∧\n                  WalrasianAllOrNothing.IsImprovePath M states movers ∧\n                    WalrasianAllOrNothing.UsesTwoIntBids states ∧\n                      WalrasianAllOrNothing.NoTiesOnPath M states ∧\n                        (1 + k) ^ r ≤ 1 + WalrasianAllOrNothing.totalDownCrossings M states) ∧\n          (1 + k) ^ r ≤ 1 + WalrasianAllOrNothing.maxDownwardCrossings n d ∧\n            ↑d / 64 * Real.log (1 + ↑n / ↑d) ≤ Real.log (1 + ↑(WalrasianAllOrNothing.maxDownwardCrossings n d)) ∧\n              Real.log (1 + ↑(WalrasianAllOrNothing.maxDownwardCrossings n d)) ≤ ↑d * Real.log (1 + ↑n / ↑d) ∧\n                (8 * d ≤ n →\n                  (↑n / (8 * ↑d)) ^ d ≤ 1 + ↑(WalrasianAllOrNothing.maxDownwardCrossings n d) ∧\n                    1 + ↑(WalrasianAllOrNothing.maxDownwardCrossings n d) ≤ (2 * ↑n / ↑d) ^ d)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "8 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "1 ≤ d",
+         "type_truncated": false
+        },
+        {
+         "name": "hdn",
+         "type": "d ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.path_length_le_and_nash_termination",
+       "statement": "∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n),\n  WalrasianAllOrNothing.ValidMarket M →\n    1 ≤ WalrasianAllOrNothing.maxGridIndex M ∧\n      2 ≤ WalrasianAllOrNothing.totalProd M ∧\n        (∀ (L : ℕ) (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n),\n            WalrasianAllOrNothing.IsImprovePath M states movers →\n              L ≤ 2 * WalrasianAllOrNothing.maxGridIndex M * (WalrasianAllOrNothing.totalProd M - 1)) ∧\n          ∀ (s₀ : Fin n → ℝ),\n            WalrasianAllOrNothing.NonnegBids s₀ →\n              ∃ L states movers,\n                WalrasianAllOrNothing.IsImprovePath M states movers ∧\n                  states 0 = s₀ ∧\n                    L ≤ 2 * WalrasianAllOrNothing.maxGridIndex M * (WalrasianAllOrNothing.totalProd M - 1) ∧\n                      WalrasianAllOrNothing.IsPureNashEquilibrium M (states (Fin.last L))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.simultaneous_sharpness_construction",
+       "statement": "∀ (d' : ℕ) (counts : Fin d' → ℕ),\n  (∀ (j : Fin d'), 1 ≤ counts j) →\n    ∀ (b : ℕ),\n      1 ≤ b →\n        ∀ (capTie : Bool),\n          have n₁ := b + 3 + ∑ j, counts j;\n          have n := n₁ + ∑ j, counts j;\n          ∃ M t L states movers,\n            WalrasianAllOrNothing.ValidMarket M ∧\n              WalrasianAllOrNothing.IsUnitTickIntMarket M ∧\n                M.capTie = capTie ∧\n                  StrictMono t ∧\n                    WalrasianAllOrNothing.valueSet M = Finset.image t Finset.univ ∧\n                      WalrasianAllOrNothing.valueMult M (t 0) = n₁ ∧\n                        (∀ (j : Fin d'), WalrasianAllOrNothing.valueMult M (t j.succ) = counts j) ∧\n                          WalrasianAllOrNothing.IsImprovePath M states movers ∧\n                            WalrasianAllOrNothing.UsesTwoIntBids states ∧\n                              WalrasianAllOrNothing.NoTiesOnPath M states ∧\n                                (∀ v ∈ WalrasianAllOrNothing.valueSet M,\n                                    WalrasianAllOrNothing.upCrossings M states v + 1 =\n                                        WalrasianAllOrNothing.tierProd M v ∧\n                                      WalrasianAllOrNothing.downCrossings M states v =\n                                        WalrasianAllOrNothing.tierProd M v) ∧\n                                  WalrasianAllOrNothing.totalDownCrossings M states + 1 =\n                                      WalrasianAllOrNothing.totalProd M ∧\n                                    WalrasianAllOrNothing.totalUpCrossings M states + n + 1 =\n                                        WalrasianAllOrNothing.totalProd M ∧\n                                      (∀ (i : Fin n),\n                                          t 0 < M.value i →\n                                            WalrasianAllOrNothing.decRunCount states movers i =\n                                              WalrasianAllOrNothing.tierProd M (M.value i)) ∧\n                                        b ≤\n                                          {i |\n                                              M.value i = t 0 ∧\n                                                WalrasianAllOrNothing.decRunCount states movers i =\n                                                  WalrasianAllOrNothing.tierProd M (t 0)}.card",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hcounts",
+         "type": "∀ (j : Fin d'), 1 ≤ counts j",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "1 ≤ b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.strictImprove_is_strictBestResponse",
+       "statement": "∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n),\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ (s s' : Fin n → ℝ) (i : Fin n),\n      WalrasianAllOrNothing.IsStrictImproveStep M s s' i →\n        WalrasianAllOrNothing.IsStrictBestResponseStep M s s' i ∧\n          (WalrasianAllOrNothing.aonAlloc M s i = 0 ∧\n              0 < WalrasianAllOrNothing.aonAlloc M s' i ∧\n                s i ≤ WalrasianAllOrNothing.aonPrice M s ∧\n                  WalrasianAllOrNothing.aonPrice M s ≤ WalrasianAllOrNothing.aonPrice M s' ∧\n                    WalrasianAllOrNothing.aonPrice M s' ≤ s' i ∧\n                      s i < s' i ∧ WalrasianAllOrNothing.aonPrice M s' < M.value i ∨\n            0 < WalrasianAllOrNothing.aonAlloc M s i ∧\n              WalrasianAllOrNothing.aonAlloc M s' i = 0 ∧\n                s' i ≤ WalrasianAllOrNothing.aonPrice M s' ∧\n                  WalrasianAllOrNothing.aonPrice M s' ≤ WalrasianAllOrNothing.aonPrice M s ∧\n                    WalrasianAllOrNothing.aonPrice M s ≤ s i ∧\n                      s' i < s i ∧ M.value i < WalrasianAllOrNothing.aonPrice M s)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "hstep",
+         "type": "WalrasianAllOrNothing.IsStrictImproveStep M s s' i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.threshold_crossings_le",
+       "statement": "∀ {n L : ℕ} (M : WalrasianAllOrNothing.Market n),\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n),\n      WalrasianAllOrNothing.IsImprovePath M states movers →\n        ∀ (a : ℝ),\n          WalrasianAllOrNothing.upCrossings M states a + 1 ≤ WalrasianAllOrNothing.tierProd M a ∧\n            WalrasianAllOrNothing.downCrossings M states a ≤ WalrasianAllOrNothing.tierProd M a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "hpath",
+         "type": "WalrasianAllOrNothing.IsImprovePath M states movers",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.total_crossings_le",
+       "statement": "∀ {n L : ℕ} (M : WalrasianAllOrNothing.Market n),\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n),\n      WalrasianAllOrNothing.IsImprovePath M states movers →\n        WalrasianAllOrNothing.totalDownCrossings M states + 1 ≤ WalrasianAllOrNothing.totalProd M ∧\n          WalrasianAllOrNothing.totalUpCrossings M states + n + 1 ≤ WalrasianAllOrNothing.totalProd M",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "hpath",
+         "type": "WalrasianAllOrNothing.IsImprovePath M states movers",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.activateList_cons",
+       "statement": "∀ {n : ℕ} (x : Fin n) (rest : List (Fin n)),\n  WalrasianAllOrNothing.activateList (x :: rest) = (x, true) :: WalrasianAllOrNothing.activateList rest",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.activateList_nil",
+       "statement": "∀ {n : ℕ}, WalrasianAllOrNothing.activateList [] = []",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.activeBid_nonneg",
+       "statement": "∀ {n : ℕ} (w : Fin n → ℕ) (on : Fin n → Bool), WalrasianAllOrNothing.NonnegBids (WalrasianAllOrNothing.activeBid w on)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.activeWeight_balMask",
+       "statement": "∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ) (side : ℕ → Bool),\n  WalrasianAllOrNothing.activeWeight (WalrasianAllOrNothing.buyerWeight d' counts b)\n      (WalrasianAllOrNothing.balMask d' counts b side) =\n    WalrasianAllOrNothing.balWeight d' counts b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.activeWeight_initMask",
+       "statement": "∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ),\n  WalrasianAllOrNothing.activeWeight (WalrasianAllOrNothing.buyerWeight d' counts b)\n      (WalrasianAllOrNothing.initMask d' counts b) =\n    WalrasianAllOrNothing.balWeight d' counts b + (WalrasianAllOrNothing.tierValNat d' counts b d' + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.activeWeight_le_total",
+       "statement": "∀ {n : ℕ} (w : Fin n → ℕ) (on : Fin n → Bool),\n  WalrasianAllOrNothing.activeWeight w on ≤ WalrasianAllOrNothing.totalWeight w",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.aonAlloc_affordable",
+       "statement": "∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ (s : Fin n → ℝ) (i : Fin n),\n      ↑(WalrasianAllOrNothing.aonAlloc M s i) * WalrasianAllOrNothing.aonPrice M s ≤ M.budget i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.aonAlloc_eq_demand_of_gt",
+       "statement": "∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ (s : Fin n → ℝ) (i : Fin n),\n      WalrasianAllOrNothing.aonPrice M s < s i →\n        WalrasianAllOrNothing.aonAlloc M s i = WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.aonPrice M s)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "WalrasianAllOrNothing.aonPrice M s < s i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.aonAlloc_eq_demand_of_pos",
+       "statement": "∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ (s : Fin n → ℝ) (i : Fin n),\n      0 < WalrasianAllOrNothing.aonAlloc M s i →\n        WalrasianAllOrNothing.aonAlloc M s i = WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.aonPrice M s)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "hpos",
+         "type": "0 < WalrasianAllOrNothing.aonAlloc M s i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.aonAlloc_eq_zero_of_lt",
+       "statement": "∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ (s : Fin n → ℝ) (i : Fin n), s i < WalrasianAllOrNothing.aonPrice M s → WalrasianAllOrNothing.aonAlloc M s i = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "s i < WalrasianAllOrNothing.aonPrice M s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.aonAlloc_sum_le",
+       "statement": "∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M → ∀ (s : Fin n → ℝ), ∑ i, WalrasianAllOrNothing.aonAlloc M s i ≤ M.supply",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.aonAlloc_zero_or_demand",
+       "statement": "∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ (s : Fin n → ℝ) (i : Fin n),\n      WalrasianAllOrNothing.aonAlloc M s i = 0 ∨\n        WalrasianAllOrNothing.aonAlloc M s i = WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.aonPrice M s)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.aonPrice_le_bid_of_pos",
+       "statement": "∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ (s : Fin n → ℝ) (i : Fin n), 0 < WalrasianAllOrNothing.aonAlloc M s i → WalrasianAllOrNothing.aonPrice M s ≤ s i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "hpos",
+         "type": "0 < WalrasianAllOrNothing.aonAlloc M s i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.aonPrice_le_of_winner",
+       "statement": "∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ {s₁ s₂ : Fin n → ℝ} {i : Fin n},\n      (∀ (j : Fin n), j ≠ i → s₂ j = s₁ j) →\n        0 < WalrasianAllOrNothing.aonAlloc M s₁ i →\n          WalrasianAllOrNothing.aonPrice M s₂ ≤ WalrasianAllOrNothing.aonPrice M s₁",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "hother",
+         "type": "∀ (j : Fin n), j ≠ i → s₂ j = s₁ j",
+         "type_truncated": false
+        },
+        {
+         "name": "hwin",
+         "type": "0 < WalrasianAllOrNothing.aonAlloc M s₁ i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.aonPrice_pos",
+       "statement": "∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M → ∀ (s : Fin n → ℝ), 0 < WalrasianAllOrNothing.aonPrice M s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.attainable_le_amgm",
+       "statement": "∀ {n d c : ℕ}, 1 ≤ d → WalrasianAllOrNothing.IsAttainableDownCount n d c → ↑(1 + c) ≤ (1 + ↑n / ↑d) ^ d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "1 ≤ d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "WalrasianAllOrNothing.IsAttainableDownCount n d c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.attainable_zero",
+       "statement": "∀ (n d : ℕ), 1 ≤ d → d ≤ n → WalrasianAllOrNothing.IsAttainableDownCount n d 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "1 ≤ d",
+         "type_truncated": false
+        },
+        {
+         "name": "hdn",
+         "type": "d ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.bidCode_le_two",
+       "statement": "∀ (p b : ℝ), WalrasianAllOrNothing.bidCode p b ≤ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.bidCode_mono",
+       "statement": "∀ (p : ℝ) {b₁ b₂ : ℝ}, b₁ ≤ b₂ → WalrasianAllOrNothing.bidCode p b₁ ≤ WalrasianAllOrNothing.bidCode p b₂",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "b₁ ≤ b₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.bidCode_strict_of_straddle",
+       "statement": "∀ {p b₁ b₂ : ℝ}, b₁ ≤ p → p ≤ b₂ → b₁ < b₂ → WalrasianAllOrNothing.bidCode p b₁ < WalrasianAllOrNothing.bidCode p b₂",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h1",
+         "type": "b₁ ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "h2",
+         "type": "p ≤ b₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hlt",
+         "type": "b₁ < b₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.bid_ge_of_no_inc_between",
+       "statement": "∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n} {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},\n  WalrasianAllOrNothing.IsImprovePath M states movers →\n    ∀ (i : Fin n) {r₁ r₂ : Fin (L + 1)},\n      r₁ ≤ r₂ →\n        (∀ (t : Fin L), ↑r₁ ≤ ↑t → ↑t < ↑r₂ → movers t = i → states t.succ i ≤ states t.castSucc i) →\n          states r₂ i ≤ states r₁ i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hpath",
+         "type": "WalrasianAllOrNothing.IsImprovePath M states movers",
+         "type_truncated": false
+        },
+        {
+         "name": "hle",
+         "type": "r₁ ≤ r₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hnoinc",
+         "type": "∀ (t : Fin L), ↑r₁ ≤ ↑t → ↑t < ↑r₂ → movers t = i → states t.succ i ≤ states t.castSucc i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.bid_le_of_no_dec_between",
+       "statement": "∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n} {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},\n  WalrasianAllOrNothing.IsImprovePath M states movers →\n    ∀ (i : Fin n) {r₁ r₂ : Fin (L + 1)},\n      r₁ ≤ r₂ →\n        (∀ (t : Fin L), ↑r₁ ≤ ↑t → ↑t < ↑r₂ → movers t = i → states t.castSucc i ≤ states t.succ i) →\n          states r₁ i ≤ states r₂ i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hpath",
+         "type": "WalrasianAllOrNothing.IsImprovePath M states movers",
+         "type_truncated": false
+        },
+        {
+         "name": "hle",
+         "type": "r₁ ≤ r₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hnodec",
+         "type": "∀ (t : Fin L), ↑r₁ ≤ ↑t → ↑t < ↑r₂ → movers t = i → states t.castSucc i ≤ states t.succ i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.buyerWeight_pos",
+       "statement": "∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ) (i : Fin (WalrasianAllOrNothing.totBuyers d' counts b)),\n  1 ≤ WalrasianAllOrNothing.buyerWeight d' counts b i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.buyer_decMoves_le",
+       "statement": "∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},\n      WalrasianAllOrNothing.IsImprovePath M states movers →\n        ∀ (i : Fin n),\n          have aboveIdx :=\n            {k ∈ Finset.Icc 1 (WalrasianAllOrNothing.maxGridIndex M) | M.value i < WalrasianAllOrNothing.gridPrice M k};\n          {t | movers t = i ∧ states t.succ i < states t.castSucc i}.card ≤\n            2 * aboveIdx.card * WalrasianAllOrNothing.decRunCount states movers i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "hpath",
+         "type": "WalrasianAllOrNothing.IsImprovePath M states movers",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.buyer_incMoves_le",
+       "statement": "∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},\n      WalrasianAllOrNothing.IsImprovePath M states movers →\n        ∀ (i : Fin n),\n          have belowIdx :=\n            {k ∈ Finset.Icc 1 (WalrasianAllOrNothing.maxGridIndex M) | WalrasianAllOrNothing.gridPrice M k < M.value i};\n          {t | movers t = i ∧ states t.castSucc i < states t.succ i}.card ≤\n            2 * belowIdx.card * WalrasianAllOrNothing.incRunCount states movers i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "hpath",
+         "type": "WalrasianAllOrNothing.IsImprovePath M states movers",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.buyer_upCrossings_le",
+       "statement": "∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},\n      WalrasianAllOrNothing.IsImprovePath M states movers →\n        ∀ (a : ℝ) (i : Fin n),\n          {t |\n                movers t = i ∧\n                  WalrasianAllOrNothing.aonPrice M (states t.castSucc) ≤ a ∧\n                    a < WalrasianAllOrNothing.aonPrice M (states t.succ)}.card ≤\n            1 + WalrasianAllOrNothing.upCrossings M states (M.value i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "hpath",
+         "type": "WalrasianAllOrNothing.IsImprovePath M states movers",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.cPref_eq_sum_lt",
+       "statement": "∀ (d' : ℕ) (counts : Fin d' → ℕ), ∀ j ≤ d', WalrasianAllOrNothing.cPref d' counts j = ∑ r with ↑r < j, counts r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hj",
+         "type": "j ≤ d'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.cPref_mono",
+       "statement": "∀ (d' : ℕ) (counts : Fin d' → ℕ) {j₁ j₂ : ℕ},\n  j₁ ≤ j₂ → WalrasianAllOrNothing.cPref d' counts j₁ ≤ WalrasianAllOrNothing.cPref d' counts j₂",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "j₁ ≤ j₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.card_le_succ_of_between",
+       "statement": "∀ {L : ℕ} {S T : Finset (Fin L)}, (∀ x ∈ S, ∀ y ∈ S, x < y → ∃ u ∈ T, x < u ∧ u < y) → S.card ≤ 1 + T.card",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hbet",
+         "type": "∀ x ∈ S, ∀ y ∈ S, x < y → ∃ u ∈ T, x < u ∧ u < y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.deactivateList_cons",
+       "statement": "∀ {n : ℕ} (x : Fin n) (rest : List (Fin n)),\n  WalrasianAllOrNothing.deactivateList (x :: rest) = (x, false) :: WalrasianAllOrNothing.deactivateList rest",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.deactivateList_nil",
+       "statement": "∀ {n : ℕ}, WalrasianAllOrNothing.deactivateList [] = []",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.demand_antitone",
+       "statement": "∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ (i : Fin n) {p q : ℝ}, 0 < p → p ≤ q → WalrasianAllOrNothing.demand M i q ≤ WalrasianAllOrNothing.demand M i p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hpq",
+         "type": "p ≤ q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.demand_le_raw",
+       "statement": "∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n) (i : Fin n) (p : ℝ),\n  WalrasianAllOrNothing.demand M i p ≤ WalrasianAllOrNothing.rawDemand (M.budget i) p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.demand_le_supply",
+       "statement": "∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n) (i : Fin n) (p : ℝ), WalrasianAllOrNothing.demand M i p ≤ M.supply",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.downCrossings_le_succ_upCrossings",
+       "statement": "∀ {n L : ℕ} (M : WalrasianAllOrNothing.Market n) (states : Fin (L + 1) → Fin n → ℝ) (a : ℝ),\n  WalrasianAllOrNothing.downCrossings M states a ≤ 1 + WalrasianAllOrNothing.upCrossings M states a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.exists_bid_drop_between",
+       "statement": "∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n} {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},\n  WalrasianAllOrNothing.IsImprovePath M states movers →\n    ∀ (i : Fin n) {r₁ r₂ : Fin (L + 1)},\n      r₁ ≤ r₂ →\n        states r₂ i < states r₁ i → ∃ t, ↑r₁ ≤ ↑t ∧ ↑t < ↑r₂ ∧ movers t = i ∧ states t.succ i < states t.castSucc i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hpath",
+         "type": "WalrasianAllOrNothing.IsImprovePath M states movers",
+         "type_truncated": false
+        },
+        {
+         "name": "hle",
+         "type": "r₁ ≤ r₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hdrop",
+         "type": "states r₂ i < states r₁ i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.exists_ef_index",
+       "statement": "∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∀ (s : Fin n → ℝ), ∃ k, 1 ≤ k ∧ WalrasianAllOrNothing.IsEnvyFreePrice M s (WalrasianAllOrNothing.gridPrice M k)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.exists_imm_prev_move",
+       "statement": "∀ {n L : ℕ} (movers : Fin L → Fin n) (i : Fin n) {t : Fin L},\n  (∃ t' < t, movers t' = i) → ∃ t' < t, movers t' = i ∧ ∀ (t'' : Fin L), t' < t'' → t'' < t → movers t'' ≠ i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hex",
+         "type": "∃ t' < t, movers t' = i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.exists_maxGridIndex_mem",
+       "statement": "∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},\n  WalrasianAllOrNothing.ValidMarket M →\n    ∃ k, 1 ≤ k ∧ ∑ i, WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.gridPrice M k) ≤ M.supply",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "WalrasianAllOrNothing.ValidMarket M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.exists_split_offsets",
+       "statement": "∀ {n d : ℕ} (val₀ : Fin n → ℕ),\n  (Finset.image val₀ Finset.univ).card ≤ d →\n    d ≤ n → ∃ off, (∀ (i : Fin n), off i < n) ∧ (Finset.image (fun i => (n + 1) * val₀ i + off i) Finset.univ).card = d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "(Finset.image val₀ Finset.univ).card ≤ d",
+         "type_truncated": false
+        },
+        {
+         "name": "hdn",
+         "type": "d ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.exists_upCrossing_between",
+       "statement": "∀ {L : ℕ} (f : Fin (L + 1) → ℝ) (a : ℝ) {r₁ r₂ : Fin (L + 1)},\n  r₁ ≤ r₂ → f r₁ ≤ a → a < f r₂ → ∃ t, ↑r₁ ≤ ↑t ∧ ↑t < ↑r₂ ∧ f t.castSucc ≤ a ∧ a < f t.succ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hle",
+         "type": "r₁ ≤ r₂",
+         "type_truncated": false
+        },
+        {
+         "name": "h₁",
+         "type": "f r₁ ≤ a",
+         "type_truncated": false
+        },
+        {
+         "name": "h₂",
+         "type": "a < f r₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "WalrasianAllOrNothing.flipDecs_activateList",
+       "statement": "∀ {n : ℕ} (xs : List (Fin n)) (i : Fin n), WalrasianAllOrNothing.flipDecs i (WalrasianAllOrNothing.activateList xs) = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 11,
+    "lean_lines": 6600,
+    "build_seconds": 43,
+    "challenge_sorries": 8,
+    "checked_at": "2026-12-28T11:57:37Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52289085574"
+   }
   }
  ],
  "mathdiscoveries/arxiv-1901-07502-palindromic-subseq-no-triple": [
