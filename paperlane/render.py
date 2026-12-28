@@ -702,16 +702,21 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None, report=Non
 {theorem_count_html(r)}{note}{assumed}{mapping_html(r, papers)}{theorem_report_html(r)}{history_html(hist, repo, prefix)}
 <p>A passing build means the project compiles at that revision. The formal statements and their relationship to the paper require their own review.</p></details>
 <details class="technical-panel" data-panel="badges"><summary>Badge options</summary><p>The badge updates with the newest check and links to this report.</p><div class="snippet"><div class="md-bar"><span class="mono">HTML</span><button type="button" class="link mono" data-copy-from="#snip-html" data-track="copy-badge-html">copy</button></div><pre id="snip-html">{esc(html_snip)}</pre></div><p><a href="{prefix}lean/{esc(report)}.json">Shields endpoint JSON</a></p></details></div>"""
-    desc = f"{repo} · {result_status(r)} on {r['checked_at'][:10]}. Inspect the Lean toolchain, project scope and dated build evidence."
+    # Pinned project pages can share a repository and even a folder across releases.
+    identity = repo
+    if report != repo:
+        revision_id = r.get("commit") or r.get("requested_commit")
+        identity = f"{repo} / {r['path']}" + (f" @ {revision_id[:12]}" if revision_id else "")
+    desc = f"{identity} · {result_status(r)} on {r['checked_at'][:10]}. Inspect the Lean toolchain, project scope and dated build evidence."
     url = f"{base}/lean/{report}.html"
     record = f"{base}/{record_path}"
-    software = {"@type": "SoftwareSourceCode", "name": repo, "codeRepository": f"https://github.com/{repo}",
+    software = {"@type": "SoftwareSourceCode", "name": identity, "codeRepository": f"https://github.com/{repo}",
                 "programmingLanguage": "Lean"}
     if r.get("commit"):
         software["version"] = r["commit"]
-    metadata = structured_data("WebPage", name=f"Lean build for {repo}", description=desc, url=url,
+    metadata = structured_data("WebPage", name=f"Lean build for {identity}", description=desc, url=url,
                                about=software, citation=record) + alternate(record)
-    return page(f"{repo} · Lean build · Paperlane", body, prefix, built, desc, base, "lean-repo", "", f"lean/{report}.html", metadata)
+    return page(f"{identity} · Lean build · Paperlane", body, prefix, built, desc, base, "lean-repo", "", f"lean/{report}.html", metadata)
 
 
 def lean_index_html(results, papers_of, kept, base, built):
@@ -1280,7 +1285,7 @@ def catalogue_paper_html(p, day, results, base, built):
 <details class="technical-panel" data-panel="formalization"><summary>More about the formalization</summary>{catalogue_links(p, results, '../')}{single_mapping_html(p)}<p><a href="{catalogue_slug(p)}.md">Paper and check details as Markdown</a> · <a href="../lean/v1/{p["source"]}/{anchor(p)}.json">Paper JSON</a></p></details></div>"""
     # The landing page describes an external paper. Keep the source as the
     # article identifier so search engines do not mistake us for its publisher.
-    article = {"url": f"{base}/p/{catalogue_slug(p)}.html", "name": f"Lean check for {p['title']}",
+    article = {"url": f"{base}/p/{catalogue_slug(p)}.html", "name": f"Lean check for {p['title']} ({ref})",
                "about": {"@type": "ScholarlyArticle", "headline": p["title"], "identifier": ref,
                          "url": p["links"]["abs"], "author": [{"@type": "Person", "name": a} for a in p.get("authors", [])]}}
     statuses = catalogue_status(p, results)
@@ -1297,7 +1302,7 @@ def catalogue_paper_html(p, day, results, base, built):
     metadata = structured_data("WebPage", **article) + alternate(json_url) + alternate(f"{base}/p/{catalogue_slug(p)}.md", "text/markdown")
     if not any(state in leancheck.STATUSES for state in statuses):
         metadata += '<meta name="robots" content="noindex,follow">'
-    return page(f"{p['title']} · Lean check · Paperlane", body, "../", built, desc,
+    return page(f"{p['title']} · {ref} · Lean check · Paperlane", body, "../", built, desc,
                 base, "single", "", f"p/{catalogue_slug(p)}.html", metadata)
 
 

@@ -166,6 +166,8 @@ class EvidenceTests(unittest.TestCase):
                      links={"abs":"https://example.org/article"}, authors=["Author"], signals={"github":[]})
         html = render.catalogue_paper_html(paper, {}, {}, "https://example.org", "2026-12-27")
         data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html)[1])
+        self.assertIn("hexagon:2612.01000v2", re.search(r"<title>(.*?)</title>", html)[1])
+        self.assertIn("hexagon:2612.01000v2", data["name"])
         self.assertEqual(data["about"]["headline"], paper["title"])
         self.assertEqual(data["about"]["identifier"], "hexagon:2612.01000v2")
 
@@ -434,6 +436,24 @@ class InspectionScriptTests(unittest.TestCase):
 
 
 class PublicEvidenceTests(unittest.TestCase):
+    def test_duplicate_search_titles_are_compared_as_readable_text(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts.verify_site import verify_search
+        with TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            (site / "lean/v1").mkdir(parents=True)
+            base = "https://example.org/"
+            (site / "lean/v1/manifest.json").write_text('{"base_url": "https://example.org/"}')
+            (site / "check.html").write_text('<meta name="robots" content="noindex">')
+            (site / "sitemap.xml").write_text(f'<urlset><loc>{base}</loc><loc>{base}other.html</loc></urlset>')
+            for path, url, title in [("index.html", base, "A &amp; B"), ("other.html", base+"other.html", "A  &#38; B")]:
+                (site / path).write_text(f'<title>{title}</title><link rel="canonical" href="{url}">'
+                    '<meta name="description" content="Report">'
+                    f'<script type="application/ld+json">{{"url":"{url}"}}</script>')
+            with self.assertRaisesRegex(ValueError, "duplicate page title"):
+                verify_search(site)
+
     def test_receipt_reports_sorry_and_inspection_scope(self):
         html = render.axioms_html(dict(theorems=2, axioms=[], depends_on_sorry=True,
                                        axiom_note="Project totals only. <test>"))

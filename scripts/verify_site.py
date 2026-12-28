@@ -77,11 +77,17 @@ def verify_search(site):
         raise ValueError("Duplicate URLs or missing homepage")
     if 'name="robots" content="noindex' not in (site / "check.html").read_text():
         raise ValueError("Temporary checks must be excluded from indexing")
+    titles = {}
     for url in urls:
         if not url.startswith(base) or "?" in url or "#" in url:
             raise ValueError(f"Unexpected URL in sitemap: {url}")
         page = site / (unquote(url[len(base):]) or "index.html")
         head = page.read_text().split("</head>", 1)[0]
+        title = re.search(r"<title>(.*?)</title>", head, re.S)
+        name = " ".join(html.unescape(title[1]).split()) if title else ""
+        if not name or name in titles:
+            raise ValueError(f"Missing or duplicate page title at {url} (prior page {titles.get(name)})")
+        titles[name] = url
         canonicals = re.findall(r'<link rel="canonical" href="([^"]+)"', head)
         if list(map(html.unescape, canonicals)) != [url] or 'content="noindex' in head:
             raise ValueError(f"Invalid index entry: {url}")
