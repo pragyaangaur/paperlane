@@ -45,6 +45,31 @@ class HexagonTest(unittest.TestCase):
         restricted = work(); restricted["license"] = "All rights reserved"
         self.assertIsNone(hexagon.normalise(restricted)["abstract"])
 
+    def test_tags_keep_separate_trees_and_retry_unresolved_links(self):
+        def tagged(i):
+            return dict(work(pid=f"2612.0000{i}"),
+                        comments=f"https://github.com/Example/Theorem/releases/tag/v{i}")
+        def tree(repo, cache, token, revision, hint):
+            return dict(repo=repo, status="ok", lean=True, lean_paths=[(revision or "HEAD") + "/lakefile.toml"])
+        def refs(path, token):
+            return {"sha": path[-1] * 40}
+        raw = [tagged(1), tagged(2)]
+        with patch("paperlane.signals.lean_check", side_effect=tree) as check:
+            with patch("paperlane.discovery.github_json", side_effect=OSError):
+                failed = hexagon.merge({}, raw, NOW)
+                self.assertTrue(all(p["signals"]["github"][0]["revision_unresolved"] for p in failed["papers"]))
+            with patch("paperlane.discovery.github_json", side_effect=refs):
+                fixed = hexagon.merge(failed, raw, NOW)
+                for paper in fixed["papers"]:
+                    row = paper["signals"]["github"][0]
+                    self.assertNotIn("revision_unresolved", row)
+                    self.assertEqual(row["linked_revision"], paper["id"][-1] * 40)
+                    self.assertEqual(row["lean_paths"], [row["linked_revision"] + "/lakefile.toml"])
+                self.assertEqual(hexagon.merge(fixed, raw, NOW), fixed)
+                self.assertEqual(check.call_count, 4)
+                moved = hexagon.merge(fixed, [dict(tagged(2), identifier=tagged(1)["identifier"])], NOW)
+                self.assertTrue(all(p["signals"]["github"][0]["linked_revision"] == "2"*40 for p in moved["papers"]))
+
     def test_merge_keeps_lean_works_and_canonical_repositories(self):
         result = {"repo": "example/theorem", "status": "ok", "lean": True, "lean_paths": ["lean-toolchain"]}
         with patch("paperlane.signals.lean_check", return_value=result) as check:

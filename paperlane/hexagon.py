@@ -151,6 +151,26 @@ def days(data):
     return [{"date": d, "source": "hexagon", "papers": grouped[d]} for d in sorted(grouped, reverse=True)]
 
 
+def checked_link(repo, url, token):
+    """Inspect the tree cited by the paper, even if the default branch moved."""
+    from .discovery import github_json
+
+    def resolve(ref):
+        if not ref or len(ref) > 150:
+            return None
+        try:
+            info = github_json(f"repos/{repo}/commits/{urllib.parse.quote(ref, safe='')}", token)
+            return info.get("sha") if isinstance(info, dict) else None
+        except (OSError, ValueError, KeyError):
+            return None
+
+    detail = signals.github_link_details(url, resolve)
+    revision = detail.get("linked_revision")
+    hint = detail.get("project_hint")
+    tree = signals.lean_check(repo, {}, token, revision, hint)
+    return {**tree, **detail, "discovery": "explicit paper link"}
+
+
 def merge(old, raw, when, results=None, check_github=True, token=None, pin=False):
     """Keep Lean discovery candidates and targeted works, preserving their evidence links."""
     papers = {p["id"]: p for p in old.get("papers", [])}
@@ -188,24 +208,28 @@ def merge(old, raw, when, results=None, check_github=True, token=None, pin=False
             key = repo.lower()
             actual = canonical.setdefault(key, repo)
             prior = old_checks.get(key)
-            if prior and prior.get("status") == "ok" and prior.get("lean") is not None and old_paper["version"] == paper["version"]:
+            url = repo_links[repo]
+            if (prior and prior.get("status") == "ok" and prior.get("lean") is not None
+                    and old_paper["version"] == paper["version"] and prior.get("discovery_url") == url
+                    and (not check_github or not prior.get("revision_unresolved"))):
                 checks[actual] = {**prior, "repo": actual}
             elif check_github:
                 checks[actual] = None
-                pending.add(actual)
+                pending.add((actual, url))
         staged[paper["id"]] = (paper, found, checks, {repo.lower(): url for repo, url in repo_links.items()})
     observed = {}
     if pending:
         print(f"Hexagon: checking {len(pending)} public GitHub repository trees", flush=True)
-        def check(repo):
-            return signals.lean_check(repo, {}, token)
+        def check(pair):
+            return checked_link(*pair, token)
         with ThreadPoolExecutor(max_workers=GITHUB_CONCURRENCY) as workers:
-            for repo, result in zip(sorted(pending), workers.map(check, sorted(pending))):
-                observed[repo] = result
+            pairs = sorted(pending)
+            for pair, result in zip(pairs, workers.map(check, pairs)):
+                observed[pair] = result
                 if len(observed) % 25 == 0:
                     print(f"Hexagon: checked {len(observed)}/{len(pending)} repositories", flush=True)
     for pid, (paper, found, checks, links) in staged.items():
-        checked = [{**(prior or observed[repo]), **signals.github_link_details(links.get(repo.lower(), "")), "discovery": "explicit paper link"} for repo, prior in checks.items()]
+        checked = [prior or observed[repo, links[repo.lower()]] for repo, prior in checks.items()]
         found.update(github=checked, lean_repo=any(g.get("lean") for g in checked))
         paper["signals"] = found
         papers[pid] = paper
