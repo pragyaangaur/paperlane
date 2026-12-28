@@ -227,7 +227,22 @@ def readme_body(text):
                 } else None
         if skip_level is None:
             kept.append(line)
-    return "\n".join(kept)
+    return without_method_citations("\n".join(kept))
+
+
+# Exclude the immediate citation of a borrowed method. Stop at sentence,
+# paragraph and heading boundaries so a nearby project link remains visible.
+BORROWED_METHOD = re.compile(
+    r"\b(?:follows?|following|uses?|using|adapts?|adapting)\s+(?:the\s+)?"
+    r"[^.!?;:#\[\]()\n]{0,45}?\b(?:method|approach|technique)\s+of\s+"
+    r"[^.!?;:#\[\]()\n]{0,100}?(?:\n(?!\n)[^.!?;:#\[\]()\n]{0,80}?)?"
+    r"[ \t(]*(?:\[[^\]\n]{1,240}\]\(https?://(?:www\.)?(?:arxiv\.org|hexagonmath\.org)/[^)\s]+\)"
+    r"|(?:https?://(?:www\.)?(?:arxiv\.org|hexagonmath\.org)/(?:abs/|pdf/)?|(?:arxiv|hexagon):\s*)"
+    r"\d{4}\.\d{4,5}(?:v\d+)?)", re.I)
+
+
+def without_method_citations(text):
+    return BORROWED_METHOD.sub(" ", text)
 
 
 def matches_paper(p, text):
@@ -262,7 +277,7 @@ def github_matches(p, token=None, get=github_json):
                 content = base64.b64decode(doc.get("content", "")).decode("utf-8", "replace")
             except (OSError, ValueError):
                 continue
-            if matches_paper(p, readme_body(content) + "\n" + str(item.get("description") or "")):
+            if matches_paper(p, readme_body(content) + "\n" + without_method_citations(str(item.get("description") or ""))):
                 found.append(repo)
         if found:
             break

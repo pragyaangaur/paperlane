@@ -250,6 +250,17 @@ https://github.com/author/appendix-code
         with patch("paperlane.discovery.time.sleep"):
             self.assertEqual(discovery.github_matches(paper, get=get), [])
 
+    def test_method_citation_does_not_attach_a_second_paper(self):
+        doc = ("We formalize arXiv:2502.10152. The proof follows the\n"
+               "$N = 8$ method of Kryvonos, Liehr and Taylor "
+               "([arXiv:2609.22077](https://arxiv.org/abs/2609.22077)).\n"
+               "We also formalize the method of Smith (arXiv:2501.00001).")
+        body = discovery.readme_body(doc)
+        self.assertEqual(discovery.referenced_papers(body, "arxiv"), ["2502.10152", "2501.00001"])
+        self.assertFalse(discovery.matches_paper({"id": "2609.22077", "title": "Other"}, body))
+        self.assertNotIn("2612.12345", discovery.readme_body("Using the approach of Smith (hexagon:2612.12345)"))
+        self.assertIn("2612.12345", discovery.readme_body("Using the approach of Smith. Our paper is hexagon:2612.12345"))
+
     def test_pdf_and_sentence_end_identifiers_outside_underlined_references(self):
         doc = ("https://arxiv.org/pdf/2601.12345v3.pdf and hexagon:2612.11111.\n"
                "References\n----------\narXiv:2501.99999\n"
