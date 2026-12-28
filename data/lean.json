@@ -916784,19 +916784,23 @@
  "mvsoliveira/SNpy": {
   "repo": "mvsoliveira/SNpy",
   "path": "selection-paper/lean",
-  "commit": "275c4b33d90dfdc3b91741664859dffbc4e4d253",
+  "commit": "766ee09b7db39078ef8397dd09eb18767256358c",
   "toolchain": "leanprover/lean4:v4.36.0",
   "status": "builds",
+  "depends_on_sorry": false,
   "sorries": 0,
-  "seconds": 108,
+  "seconds": 112,
   "detail": "",
   "minutes": 90,
   "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
   "reports": [],
   "reason": null,
   "lean_errors": 0,
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "source": "default branch",
+  "requested_commit": null,
   "theorems": 61,
   "axioms": [],
   "axiom_note": "",
@@ -916806,12 +916810,840 @@
    "types": 0,
    "axioms": 0
   },
+  "theorem_report": {
+   "total": 35,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "ThreeComparator.Disjoint'.symm",
+     "statement": "\u2200 {n : \u2115} {c d : ThreeComparator.Comparator n}, ThreeComparator.Disjoint' c d \u2192 ThreeComparator.Disjoint' d c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "ThreeComparator.Disjoint' c d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.IsSelector.rigid",
+     "statement": "\u2200 {n : \u2115} {net : ThreeComparator.Network n} {t : \u2115}, ThreeComparator.IsSelector net t \u2192 ThreeComparator.Rigid net t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "ThreeComparator.IsSelector net t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "ThreeComparator.weight x = t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "ThreeComparator.weight y = t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.apply_of_not_touches",
+     "statement": "\u2200 {n : \u2115} {c : ThreeComparator.Comparator n} {k : Fin n},\n  \u00acThreeComparator.Touches c k \u2192 \u2200 (x : Fin n \u2192 Bool), c.apply x k = x k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u00acThreeComparator.Touches c k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.apply_single_one",
+     "statement": "\u2200 {n : \u2115} (c : ThreeComparator.Comparator n),\n  c.1 \u2260 c.2 \u2192\n    \u2200 (s : Fin n \u00d7 \u2115), (c.apply fun i => decide (i = s.1)) = fun i => decide (i = (ThreeComparator.maxStep s c).1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "c.1 \u2260 c.2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.apply_single_zero",
+     "statement": "\u2200 {n : \u2115} (c : ThreeComparator.Comparator n),\n  c.1 \u2260 c.2 \u2192\n    \u2200 (s : Fin n \u00d7 \u2115), (c.apply fun i => decide (i \u2260 s.1)) = fun i => decide (i \u2260 (ThreeComparator.minStep s c).1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "c.1 \u2260 c.2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.eval_append",
+     "statement": "\u2200 {n : \u2115} (a b : ThreeComparator.Network n) (x : Fin n \u2192 Bool),\n  ThreeComparator.eval (a ++ b) x = ThreeComparator.eval b (ThreeComparator.eval a x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.eval_cons",
+     "statement": "\u2200 {n : \u2115} (c : ThreeComparator.Comparator n) (net : ThreeComparator.Network n) (x : Fin n \u2192 Bool),\n  ThreeComparator.eval (c :: net) x = ThreeComparator.eval net (c.apply x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.eval_matching",
+     "statement": "\u2200 {n : \u2115} {M : ThreeComparator.Network n},\n  ThreeComparator.Matching M \u2192\n    \u2200 {h : ThreeComparator.Comparator n},\n      h \u2208 M \u2192\n        h.1 \u2260 h.2 \u2192\n          \u2200 (x : Fin n \u2192 Bool),\n            ThreeComparator.eval M x h.1 = (x h.1 && x h.2) \u2227 ThreeComparator.eval M x h.2 = (x h.1 || x h.2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hM",
+       "type": "ThreeComparator.Matching M",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "h \u2208 M",
+       "type_truncated": false
+      },
+      {
+       "name": "hne",
+       "type": "h.1 \u2260 h.2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.eval_nil",
+     "statement": "\u2200 {n : \u2115} (x : Fin n \u2192 Bool), ThreeComparator.eval [] x = x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.eval_of_not_touches",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n) (k : Fin n),\n  (\u2200 c \u2208 net, \u00acThreeComparator.Touches c k) \u2192 \u2200 (x : Fin n \u2192 Bool), ThreeComparator.eval net x k = x k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 c \u2208 net, \u00acThreeComparator.Touches c k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.eval_single_one",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n),\n  (\u2200 c \u2208 net, c.1 \u2260 c.2) \u2192\n    \u2200 (s : Fin n \u00d7 \u2115),\n      (ThreeComparator.eval net fun i => decide (i = s.1)) = fun i =>\n        decide (i = (List.foldl ThreeComparator.maxStep s net).1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hwf",
+       "type": "\u2200 c \u2208 net, c.1 \u2260 c.2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.eval_single_zero",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n),\n  (\u2200 c \u2208 net, c.1 \u2260 c.2) \u2192\n    \u2200 (s : Fin n \u00d7 \u2115),\n      (ThreeComparator.eval net fun i => decide (i \u2260 s.1)) = fun i =>\n        decide (i \u2260 (List.foldl ThreeComparator.minStep s net).1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hwf",
+       "type": "\u2200 c \u2208 net, c.1 \u2260 c.2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.exists_weight_ones",
+     "statement": "\u2200 {n : \u2115} (S : Finset (Fin n)) (t : \u2115), S.card \u2264 t \u2192 t \u2264 n \u2192 \u2203 x, ThreeComparator.weight x = t \u2227 \u2200 d \u2208 S, x d = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h1",
+       "type": "S.card \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "t \u2264 n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.exists_weight_zeros",
+     "statement": "\u2200 {n : \u2115} (S : Finset (Fin n)) (t : \u2115), S.card + t \u2264 n \u2192 \u2203 x, ThreeComparator.weight x = t \u2227 \u2200 d \u2208 S, x d = false",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "S.card + t \u2264 n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.foldl_maxStep_count_le",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n) (s : Fin n \u00d7 \u2115), s.2 \u2264 (List.foldl ThreeComparator.maxStep s net).2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.foldl_maxStep_of_not_touches",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n) (s : Fin n \u00d7 \u2115),\n  (\u2200 c \u2208 net, \u00acThreeComparator.Touches c s.1) \u2192 List.foldl ThreeComparator.maxStep s net = s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 c \u2208 net, \u00acThreeComparator.Touches c s.1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.foldl_minStep_count_le",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n) (s : Fin n \u00d7 \u2115), s.2 \u2264 (List.foldl ThreeComparator.minStep s net).2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.foldl_minStep_of_not_touches",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n) (s : Fin n \u00d7 \u2115),\n  (\u2200 c \u2208 net, \u00acThreeComparator.Touches c s.1) \u2192 List.foldl ThreeComparator.minStep s net = s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 c \u2208 net, \u00acThreeComparator.Touches c s.1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.matching_or_split",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n),\n  ThreeComparator.Matching net \u2228\n    \u2203 pre c post, net = pre ++ c :: post \u2227 ThreeComparator.Matching pre \u2227 \u2203 h \u2208 pre, \u00acThreeComparator.Disjoint' h c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.matching_split",
+     "statement": "\u2200 {n : \u2115} {M : ThreeComparator.Network n},\n  ThreeComparator.Matching M \u2192\n    \u2200 {h : ThreeComparator.Comparator n},\n      h \u2208 M \u2192\n        \u2203 L1 L2,\n          M = L1 ++ h :: L2 \u2227\n            (\u2200 c \u2208 L1, \u00acThreeComparator.Touches c h.1 \u2227 \u00acThreeComparator.Touches c h.2) \u2227\n              \u2200 c \u2208 L2, \u00acThreeComparator.Touches c h.1 \u2227 \u00acThreeComparator.Touches c h.2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hM",
+       "type": "ThreeComparator.Matching M",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "h \u2208 M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.matching_support",
+     "statement": "\u2200 {n : \u2115} {M : ThreeComparator.Network n},\n  ThreeComparator.Matching M \u2192\n    (\u2200 c \u2208 M, c.1 \u2260 c.2) \u2192\n      \u2200 (q : Fin n),\n        \u2203 D,\n          D.card \u2264 2 \u2227\n            \u2200 (x : Fin n \u2192 Bool),\n              ((\u2200 d \u2208 D, x d = true) \u2192 ThreeComparator.eval M x q = true) \u2227\n                ((\u2200 d \u2208 D, x d = false) \u2192 ThreeComparator.eval M x q = false)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hM",
+       "type": "ThreeComparator.Matching M",
+       "type_truncated": false
+      },
+      {
+       "name": "hwf",
+       "type": "\u2200 c \u2208 M, c.1 \u2260 c.2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.matching_type",
+     "statement": "\u2200 {n : \u2115} {M : ThreeComparator.Network n},\n  ThreeComparator.Matching M \u2192\n    (\u2200 c \u2208 M, c.1 \u2260 c.2) \u2192\n      \u2200 (q : Fin n),\n        (\u2203 a, \u2200 (x : Fin n \u2192 Bool), x a = false \u2192 ThreeComparator.eval M x q = false) \u2228\n          \u2203 a, \u2200 (x : Fin n \u2192 Bool), x a = true \u2192 ThreeComparator.eval M x q = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hM",
+       "type": "ThreeComparator.Matching M",
+       "type_truncated": false
+      },
+      {
+       "name": "hwf",
+       "type": "\u2200 c \u2208 M, c.1 \u2260 c.2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.maxStep_count_le",
+     "statement": "\u2200 {n : \u2115} (s : Fin n \u00d7 \u2115) (c : ThreeComparator.Comparator n), s.2 \u2264 (ThreeComparator.maxStep s c).2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.maxStep_of_not_touches",
+     "statement": "\u2200 {n : \u2115} {c : ThreeComparator.Comparator n} {s : Fin n \u00d7 \u2115},\n  \u00acThreeComparator.Touches c s.1 \u2192 ThreeComparator.maxStep s c = s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u00acThreeComparator.Touches c s.1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.minStep_count_le",
+     "statement": "\u2200 {n : \u2115} (s : Fin n \u00d7 \u2115) (c : ThreeComparator.Comparator n), s.2 \u2264 (ThreeComparator.minStep s c).2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.minStep_of_not_touches",
+     "statement": "\u2200 {n : \u2115} {c : ThreeComparator.Comparator n} {s : Fin n \u00d7 \u2115},\n  \u00acThreeComparator.Touches c s.1 \u2192 ThreeComparator.minStep s c = s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u00acThreeComparator.Touches c s.1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.not_touches_of_maxCount",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n) (s : Fin n \u00d7 \u2115),\n  (List.foldl ThreeComparator.maxStep s net).2 \u2264 s.2 \u2192 \u2200 c \u2208 net, \u00acThreeComparator.Touches c s.1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "(List.foldl ThreeComparator.maxStep s net).2 \u2264 s.2",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "c \u2208 net",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "ThreeComparator.Touches c s.1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.not_touches_of_minCount",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n) (s : Fin n \u00d7 \u2115),\n  (List.foldl ThreeComparator.minStep s net).2 \u2264 s.2 \u2192 \u2200 c \u2208 net, \u00acThreeComparator.Touches c s.1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "(List.foldl ThreeComparator.minStep s net).2 \u2264 s.2",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "c \u2208 net",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "ThreeComparator.Touches c s.1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.three_comparator",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n),\n  (\u2200 c \u2208 net, c.1 \u2260 c.2) \u2192\n    \u2200 (t\u2081 t\u2082 : \u2115),\n      4 \u2264 t\u2081 \u2192\n        t\u2081 \u2264 t\u2082 \u2192\n          t\u2082 + 4 \u2264 n \u2192\n            ThreeComparator.IsSelector net t\u2081 \u2192\n              ThreeComparator.IsSelector net t\u2082 \u2192\n                \u2203 x, 3 \u2264 ThreeComparator.minPath net x \u2228 3 \u2264 ThreeComparator.maxPath net x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hwf",
+       "type": "\u2200 c \u2208 net, c.1 \u2260 c.2",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "4 \u2264 t\u2081",
+       "type_truncated": false
+      },
+      {
+       "name": "h12",
+       "type": "t\u2081 \u2264 t\u2082",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "t\u2082 + 4 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "s1",
+       "type": "ThreeComparator.IsSelector net t\u2081",
+       "type_truncated": false
+      },
+      {
+       "name": "s2",
+       "type": "ThreeComparator.IsSelector net t\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.three_comparator_general",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n),\n  (\u2200 c \u2208 net, c.1 \u2260 c.2) \u2192\n    \u2200 (t\u2081 t\u2082 : \u2115),\n      1 \u2264 t\u2081 \u2192\n        t\u2081 + 4 \u2264 n \u2192\n          4 \u2264 t\u2082 \u2192\n            t\u2082 < n \u2192\n              ThreeComparator.Rigid net t\u2081 \u2192\n                ThreeComparator.Rigid net t\u2082 \u2192\n                  \u2203 x, 3 \u2264 ThreeComparator.minPath net x \u2228 3 \u2264 ThreeComparator.maxPath net x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hwf",
+       "type": "\u2200 c \u2208 net, c.1 \u2260 c.2",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "1 \u2264 t\u2081",
+       "type_truncated": false
+      },
+      {
+       "name": "h1'",
+       "type": "t\u2081 + 4 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "4 \u2264 t\u2082",
+       "type_truncated": false
+      },
+      {
+       "name": "h2'",
+       "type": "t\u2082 < n",
+       "type_truncated": false
+      },
+      {
+       "name": "r1",
+       "type": "ThreeComparator.Rigid net t\u2081",
+       "type_truncated": false
+      },
+      {
+       "name": "r2",
+       "type": "ThreeComparator.Rigid net t\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.three_comparator_of_rigid",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n),\n  (\u2200 c \u2208 net, c.1 \u2260 c.2) \u2192\n    \u2200 (t\u2081 t\u2082 : \u2115),\n      4 \u2264 t\u2081 \u2192\n        t\u2081 \u2264 t\u2082 \u2192\n          t\u2082 + 4 \u2264 n \u2192\n            ThreeComparator.Rigid net t\u2081 \u2192\n              ThreeComparator.Rigid net t\u2082 \u2192 \u2203 x, 3 \u2264 ThreeComparator.minPath net x \u2228 3 \u2264 ThreeComparator.maxPath net x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hwf",
+       "type": "\u2200 c \u2208 net, c.1 \u2260 c.2",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "4 \u2264 t\u2081",
+       "type_truncated": false
+      },
+      {
+       "name": "h12",
+       "type": "t\u2081 \u2264 t\u2082",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "t\u2082 + 4 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "r1",
+       "type": "ThreeComparator.Rigid net t\u2081",
+       "type_truncated": false
+      },
+      {
+       "name": "r2",
+       "type": "ThreeComparator.Rigid net t\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.three_comparator_selectors",
+     "statement": "\u2200 {n : \u2115} (net : ThreeComparator.Network n),\n  (\u2200 c \u2208 net, c.1 \u2260 c.2) \u2192\n    \u2200 (t\u2081 t\u2082 : \u2115),\n      1 \u2264 t\u2081 \u2192\n        t\u2081 + 4 \u2264 n \u2192\n          4 \u2264 t\u2082 \u2192\n            t\u2082 < n \u2192\n              ThreeComparator.IsSelector net t\u2081 \u2192\n                ThreeComparator.IsSelector net t\u2082 \u2192\n                  \u2203 x, 3 \u2264 ThreeComparator.minPath net x \u2228 3 \u2264 ThreeComparator.maxPath net x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hwf",
+       "type": "\u2200 c \u2208 net, c.1 \u2260 c.2",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "1 \u2264 t\u2081",
+       "type_truncated": false
+      },
+      {
+       "name": "h1'",
+       "type": "t\u2081 + 4 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "4 \u2264 t\u2082",
+       "type_truncated": false
+      },
+      {
+       "name": "h2'",
+       "type": "t\u2082 < n",
+       "type_truncated": false
+      },
+      {
+       "name": "s1",
+       "type": "ThreeComparator.IsSelector net t\u2081",
+       "type_truncated": false
+      },
+      {
+       "name": "s2",
+       "type": "ThreeComparator.IsSelector net t\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.tokens_matching",
+     "statement": "\u2200 {n : \u2115} {M : ThreeComparator.Network n},\n  ThreeComparator.Matching M \u2192\n    \u2200 {h : ThreeComparator.Comparator n},\n      h \u2208 M \u2192\n        List.foldl ThreeComparator.minStep (h.1, 0) M = (h.1, 1) \u2227\n          List.foldl ThreeComparator.minStep (h.2, 0) M = (h.1, 1) \u2227\n            List.foldl ThreeComparator.maxStep (h.1, 0) M = (h.2, 1) \u2227\n              List.foldl ThreeComparator.maxStep (h.2, 0) M = (h.2, 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hM",
+       "type": "ThreeComparator.Matching M",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "h \u2208 M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.weight_indicator",
+     "statement": "\u2200 {n : \u2115} (U : Finset (Fin n)), (ThreeComparator.weight fun i => decide (i \u2208 U)) = U.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ThreeComparator.weight_indicator_compl",
+     "statement": "\u2200 {n : \u2115} (U : Finset (Fin n)), (ThreeComparator.weight fun i => decide (i \u2209 U)) = n - U.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": true
+  },
+  "paper_mappings": null,
   "lean_files": 3,
   "lean_lines": 617,
-  "build_seconds": 12,
+  "build_seconds": 13,
   "challenge_sorries": 0,
-  "checked_at": "2026-12-18T14:50:16Z",
-  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/50301932156"
+  "checked_at": "2026-12-28T20:39:00Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52372169217"
  },
  "mysticflounder/distinct-distances-general-position": {
   "repo": "mysticflounder/distinct-distances-general-position",
