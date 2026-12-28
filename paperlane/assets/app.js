@@ -315,6 +315,22 @@
         location.href = "check.html?" + new URLSearchParams({paper: ref.key, run: "1"}).toString();
       });
     });
+    var note = $("#queue-note"), api = document.body.dataset.requestApi;
+    if (note && api) {
+      // Advisory only. Exact matches can still join a busy queue.
+      fetch(api + "/api/capacity", {cache: "no-store"}).then(function (r) {
+        if (!r.ok) throw Error();
+        return r.json();
+      }).then(function (q) {
+        if (q.active < q.limit - 2) return;
+        note.textContent = q.active >= q.limit ? "All slots are busy. Published reports are available below." :
+          q.active + " of " + q.limit + " check slots are busy. New checks may take longer.";
+        note.hidden = false;
+      }).catch(function () {});
+    }
+    $$("[data-example]").forEach(function (link) {
+      link.addEventListener("click", function () { track("open-example-" + link.dataset.example); });
+    });
     $$("[data-run-paper-check]").forEach(function (link) {
       link.addEventListener("click", function (event) {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.defaultPrevented) return;
@@ -322,7 +338,7 @@
         if (!ref) return;
         try { sessionStorage.setItem("paperlane-check-intent", ref.key); } catch (_) { return; }
         var destination = new URL(link.href);
-        destination.searchParams.set("run", "1");
+        destination.searchParams.set("run", "fresh");
         event.preventDefault();
         location.href = destination.href;
       });
@@ -351,7 +367,7 @@
     var progressPollMs = 6000;
     var api = document.body.dataset.requestApi || "", ticket = params.get("ticket"), viewKey = new URLSearchParams(location.hash.slice(1)).get("view") || "", automatic = false, indexData, busy = false;
     try {
-      automatic = params.get("run") === "1" && sessionStorage.getItem("paperlane-check-intent") === ref.key;
+      if (sessionStorage.getItem("paperlane-check-intent") === ref.key) automatic = params.get("run");
       sessionStorage.removeItem("paperlane-check-intent");
     } catch (_) {}
     if (params.has("run")) {
@@ -418,7 +434,8 @@
       var title = result && result.title || value && value.title || known && known.title || (ref.source === "arxiv" ? "arXiv" : "Hexagon") + ": " + ref.ident;
       var html = heading(title, known);
       if (error) {
-        html += '<p class="result-error">' + esc(error) + '</p>' + (timer ? "" : startButton("Try a new check"));
+        html += '<p class="result-error">' + esc(error) + '</p>' + (timer ? "" : startButton("Try a new check")) +
+          ' <a href="checks.html">Browse published checks →</a>';
       } else if (!value || value.state === "queued" || value.state === "checking") {
         html += renderProgress(value, reconnecting);
       } else {
@@ -480,7 +497,7 @@
     function renderProjects(projects) {
       if (!projects || !projects.length) return "";
       return '<ul class="request-projects">' + projects.map(function (project) {
-        var status = friendlyStatus(project.status);
+        var status = project.label === "Custom setup required" ? project.label : friendlyStatus(project.status);
         var custom = project.custom_build, partial = custom && custom.scope === "partial" && custom.outcome === "passed";
         if (partial) status = "Partial check passed";
         var reportURL = project.report || project.code_url;
@@ -489,7 +506,7 @@
         var date = project.checked_at ? '<span class="mono faint">Checked ' + esc(project.checked_at.slice(0, 10)) + '</span>' : "";
         var directory = project.project_path ? '<p class="mono faint checked-directory">' + esc(project.project_path) + '</p>' : "";
         var issue = project.status === "fails" && project.label && project.label.startsWith("does not build: ") ? project.label.slice(16) : project.detail;
-        if (project.status === "sorry" && project.label) issue = project.label;
+        if (project.status === "sorry" && project.label && project.label !== status) issue = project.label;
         var detail = issue && project.status !== "builds" ? '<p class="' + (partial ? 'progress-return' : 'result-error') + '">' + esc(issue.charAt(0).toUpperCase() + issue.slice(1)) + '</p>' : "";
         if (project.scope) detail += '<p class="result-note">' + esc(project.scope) + '</p>';
         if (custom) detail += '<p class="progress-return">' + (custom.verified_modules || []).length + ' of ' + esc(custom.expected_modules) + ' documented modules independently replayed.</p>';
@@ -516,13 +533,13 @@
         html += '<p class="faint">No new check has started yet.</p>';
       }
       if (known && !terminal) {
-        html += '<h2>' + (active || requested ? "Last known result" : "Latest result") + '</h2>' + (known.projects.length ? renderProjects(known.projects) : '<p>We have not found a public Lean project yet.</p>');
+        html += '<h2>' + (active || requested ? "Last known result" : "Published result") + '</h2>' + (known.projects.length ? renderProjects(known.projects) : '<p>We have not found a public Lean project yet.</p>');
         if (!active && !requested) {
           var statuses = known.statuses || [];
           if (statuses.includes("unlocated") || statuses.includes("unmatched")) {
             html += '<p><a href="' + esc(known.page) + '#code">Suggest a repository or project folder →</a></p>';
           } else if (statuses.includes("builds")) {
-            html += '<p class="faint">A green badge means the project built successfully.</p>';
+            html += '<p class="faint">A green badge means the project built successfully. Check the report for which results it covers.</p>';
           }
         }
       } else if (!current && !requested) {
@@ -535,7 +552,22 @@
       if ((terminal || (!active && !requested)) && timer) { clearInterval(timer); timer = null; }
     }
     function update() {
-      fetch("check-index.json", {cache: "no-store"}).then(function (r) { if (!r.ok) throw Error("lookup failed"); return r.json(); }).then(function (data) { indexData = data; if (ticket && api) { pollOneOff(); } else if (automatic && api) { automatic = false; startOneOff(); } else draw(data); }).catch(function () {
+      fetch("check-index.json", {cache: "no-store"}).then(function (r) {
+        if (!r.ok) throw Error("lookup failed");
+        return r.json();
+      }).then(function (data) {
+        indexData = data;
+        if (ticket && api) { pollOneOff(); return; }
+        if (automatic && api) {
+          var fresh = automatic === "fresh", known = lookupKnown(data);
+          automatic = false;
+          if (fresh || !known || !known.projects.some(function (p) { return p.checked_at; })) {
+            startOneOff(); return;
+          }
+          track("published-check-hit");
+        }
+        draw(data);
+      }).catch(function () {
         if (ticket && api) { pollOneOff(); return; }
         if (automatic && api) { automatic = false; startOneOff(); return; }
         lastHTML = null;

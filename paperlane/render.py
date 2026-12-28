@@ -1029,8 +1029,22 @@ def catalogue_cards(entries, results):
         projects = [g["repo"].lower() for g, _ in checked_projects]
         if p.get("source_artifact") and p["source_artifact"].get("result"):
             projects.append(artifacts.paper_id(p))
-        rows.append({"source": source, "id": p["id"], "version": p.get("version", 1), "status": statuses, "search": search.lower(), "html": content, "checked_at": checked_at, "listed": day["date"], "projects": projects})
+        rows.append({"page": f"p/{catalogue_slug(p)}.html", "example": len(labels) == 1 and labels[0] == simple_status(statuses[0]), "source": source, "id": p["id"], "version": p.get("version", 1), "status": statuses, "search": search.lower(), "html": content, "checked_at": checked_at, "listed": day["date"], "projects": projects})
     return sorted(rows, key=lambda row: (row["checked_at"], row["listed"]), reverse=True)
+
+
+def check_examples(checked):
+    """Keep examples stable when possible. Never advertise a superseded verdict."""
+    links = []
+    for state, preferred in [("builds", "hexagon:2612.08245"), ("sorry", "hexagon:2612.06327"),
+                             ("fails", "arxiv:2611.09157")]:
+        options = [row for row in checked if row.get("example") and row["status"] == [state]]
+        if options:
+            row = next((r for r in options if f'{r["source"]}:{r["id"]}' == preferred), options[0])
+            links.append(f'<a class="status-pill {state}" data-example="{state}" href="{esc(row["page"])}">{simple_status(state)} ↗</a>')
+    if not links:
+        return ""
+    return '<nav class="check-examples" aria-label="Published examples"><span>Open an example</span>' + "".join(links) + '</nav>'
 
 
 def home_html(cards, base, built):
@@ -1051,7 +1065,9 @@ def home_html(cards, base, built):
 <h1>Mathematics,<br><em>put to the test.</em></h1>
 <p class="hero-desc">We look for Lean code in maths papers on arXiv and Hexagon and check that it runs.</p>
 {check_form()}
-<p class="form-hint">Free to use. No account needed.</p>
+<p class="form-hint">Free, no account needed. See a published result instantly or start a new check.</p>
+<p id="queue-note" class="form-hint" role="status" hidden></p>
+{check_examples(checked)}
 <p class="daily-note mono"><span class="live-dot"></span> Checking papers every day <span>·</span> <a href="checks.html">{len(checked):,} papers checked</a></p></section>
 <section class="home-recent"><div class="recent-heading"><h2>Recently checked</h2><a class="mono" href="checks.html">See all checks →</a></div>{recent or '<p>Results will appear as checks finish.</p>'}</section></div>"""
     return page("Paperlane · Does the proof run?", body, "", built, "We find Lean code behind maths papers and check that it runs.", base, "home", "home", "")
@@ -1084,7 +1100,7 @@ def public_check_index(entries, results, requested):
             mappings = leancheck.paper_mapping(r, p["source"], p["id"], p.get("version")) if r else []
             scope = next((m["scope"] for m in mappings if m["current_version"] and m.get("scope")), None)
             projects.append({"name": repo, "status": project_status(repo, r, results, g), "scope": scope, "report": f"lean/{report_key(g)}.html" if r else f"https://github.com/{repo}", "badge": f"lean/{report_key(g)}.svg" if r else None,
-                             "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None,
+                             "label": result_status(r) if r else None, "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None,
                              "custom_build": r.get("custom_build") if r else None, "project_path": r.get("path") if r else None,
                              "build_targets": r.get("build_targets") if r else None, "build_errors": r.get("build_errors") if r else None})
         if p.get("source_artifact"):

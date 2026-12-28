@@ -273,3 +273,11 @@ class EvidenceTests(unittest.TestCase):
             dict(repo="ad-he-nx/ordinal-sums-lean", lean=True)]})
         days = leancheck.canonicalize([dict(source="hexagon", papers=[paper])], {})
         self.assertEqual(leancheck.plan(days, {}), [dict(repo="ad-he-nx/ordinal-sums-lean", path="")])
+
+
+class ExampleTests(unittest.TestCase):
+    def test_published_examples_follow_current_verdict(self):
+        row = dict(example=True, source="hexagon", id="2612.06327", page="p/test.html", status=["sorry"])
+        self.assertIn('href="p/test.html"', render.check_examples([row]))
+        self.assertNotIn("Builds with gaps", render.check_examples([dict(row, status=["builds"])]))
+        self.assertEqual("", render.check_examples([dict(row, example=False), dict(row, status=["sorry", "fails"])]))
