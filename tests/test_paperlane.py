@@ -865,7 +865,12 @@ class FinalCheckTest(unittest.TestCase):
         import argparse
         from unittest import mock
         from paperlane import __main__ as cli
-        folder = Path(tempfile.mkdtemp())
+        import io
+        import os
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        folder = Path(temporary.name)
+        self.captured = io.StringIO()
         for d in stored:
             (folder / f"{d}.json").write_text("{}")
         args = argparse.Namespace(data=str(folder), site="https://example.test", final=True)
@@ -878,7 +883,9 @@ class FinalCheckTest(unittest.TestCase):
 
         with mock.patch.object(cli, "live_date", return_value=live or (stored[-1] if stored else None)), \
              mock.patch.object(cli.arxiv, "read_rss", return_value=(weekday_date, feed_items)), \
-             mock.patch.object(cli, "datetime", FakeNow):
+             mock.patch.object(cli, "datetime", FakeNow), \
+             mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(folder / "test-summary.md")}), \
+             mock.patch("sys.stdout", self.captured):
             try:
                 cli.cmd_check(args)
                 return 0
@@ -891,6 +898,8 @@ class FinalCheckTest(unittest.TestCase):
 
     def test_feed_with_papers_but_no_stored_issue_fails(self):
         self.assertEqual(self.run_check(date(2026, 12, 8), ["2026-12-07"], [{"id": "2612.00001"}]), 1)
+
+        self.assertIn("::error title=Paperlane missed an issue::", self.captured.getvalue())
 
     def test_stored_issue_passes(self):
         self.assertEqual(self.run_check(date(2026, 12, 8), ["2026-12-08"], [{"id": "2612.00001"}]), 0)
