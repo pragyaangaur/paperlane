@@ -951467,15 +951467,20 @@
   "commit": "de336a99cda22bff987d8b3dbec5eb4a0cbd324d",
   "toolchain": "leanprover/lean4:v4.33.1",
   "status": "builds",
+  "depends_on_sorry": false,
   "sorries": 0,
-  "seconds": 100,
+  "seconds": 103,
   "detail": "",
   "minutes": 90,
   "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
   "reason": null,
   "lean_errors": 0,
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
   "source": "default branch",
+  "requested_commit": null,
   "theorems": 16,
   "axioms": [],
   "axiom_note": "",
@@ -951485,12 +951490,181 @@
    "types": 0,
    "axioms": 0
   },
+  "theorem_report": {
+   "total": 7,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "DegreeLabeling.admissibleLabeling_nonempty",
+     "statement": "\u2200 {V : Type u} [inst : Fintype V] (G : SimpleGraph V), Nonempty (DegreeLabeling.AdmissibleLabeling G)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DegreeLabeling.edgePotential_swapVertices_sub",
+     "statement": "\u2200 {V : Type u} [inst : Fintype V] (G : SimpleGraph V) (c : Fin (Fintype.card V) \u2192 \u211d) (f : DegreeLabeling.Labeling V)\n  {v w : V},\n  v \u2260 w \u2192\n    DegreeLabeling.edgePotential G c (DegreeLabeling.swapVertices f v w) - DegreeLabeling.edgePotential G c f =\n      (c (f v) - c (f w)) * (DegreeLabeling.neighborSumExcept G c f w v - DegreeLabeling.neighborSumExcept G c f v w)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hvw",
+       "type": "v \u2260 w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DegreeLabeling.exists_degreeOrdered_labeling_powersOfTwo",
+     "statement": "\u2200 {V : Type u} [inst : Fintype V] (G : SimpleGraph V),\n  \u2203 f,\n    DegreeLabeling.RespectsDegreeOrder G f \u2227\n      \u2200 (v w : V),\n        G.degree v = G.degree w \u2192\n          f w < f v \u2192 \u2211 u \u2208 G.neighborFinset v, 2 ^ \u2191(f u) \u2264 \u2211 u \u2208 G.neighborFinset w, 2 ^ \u2191(f u)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DegreeLabeling.exists_degreeOrdered_labeling_strictMonoWeights",
+     "statement": "\u2200 {V : Type u} [inst : Fintype V] (G : SimpleGraph V) (c : Fin (Fintype.card V) \u2192 \u211d),\n  StrictMono c \u2192 DegreeLabeling.HasDegreeOrderedNeighborSumLabeling G c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "StrictMono c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DegreeLabeling.exists_minimal_edgePotential",
+     "statement": "\u2200 {V : Type u} [inst : Fintype V] (G : SimpleGraph V) (c : Fin (Fintype.card V) \u2192 \u211d),\n  Nonempty (DegreeLabeling.AdmissibleLabeling G) \u2192\n    \u2203 f,\n      \u2200 (g : DegreeLabeling.AdmissibleLabeling G),\n        DegreeLabeling.edgePotential G c \u2191f \u2264 DegreeLabeling.edgePotential G c \u2191g",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hF",
+       "type": "Nonempty (DegreeLabeling.AdmissibleLabeling G)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DegreeLabeling.minimizer_respectsEqualDegreeNeighborSums",
+     "statement": "\u2200 {V : Type u} [inst : Fintype V] (G : SimpleGraph V) (c : Fin (Fintype.card V) \u2192 \u211d),\n  StrictMono c \u2192\n    \u2200 (f : DegreeLabeling.AdmissibleLabeling G),\n      (\u2200 (g : DegreeLabeling.AdmissibleLabeling G),\n          DegreeLabeling.edgePotential G c \u2191f \u2264 DegreeLabeling.edgePotential G c \u2191g) \u2192\n        DegreeLabeling.RespectsEqualDegreeNeighborSums G c \u2191f",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "StrictMono c",
+       "type_truncated": false
+      },
+      {
+       "name": "hmin",
+       "type": "\u2200 (g : DegreeLabeling.AdmissibleLabeling G), DegreeLabeling.edgePotential G c \u2191f \u2264 DegreeLabeling.edgePotential G c \u2191g",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "G.degree v = G.degree w",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191f w < \u2191f v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DegreeLabeling.respectsDegreeOrder_swapVertices",
+     "statement": "\u2200 {V : Type u} [inst : Fintype V] (G : SimpleGraph V) (f : DegreeLabeling.Labeling V) {v w : V},\n  DegreeLabeling.RespectsDegreeOrder G f \u2192\n    G.degree v = G.degree w \u2192 DegreeLabeling.RespectsDegreeOrder G (DegreeLabeling.swapVertices f v w)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "DegreeLabeling.RespectsDegreeOrder G f",
+       "type_truncated": false
+      },
+      {
+       "name": "hdeg",
+       "type": "G.degree v\u271d = G.degree w\u271d",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "G.degree v < G.degree w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": true
+  },
+  "paper_mappings": null,
   "lean_files": 8,
   "lean_lines": 747,
   "build_seconds": 8,
   "challenge_sorries": 0,
-  "checked_at": "2026-11-26T09:15:21Z",
-  "run": "https://github.com/pragyaangaur/Paperlane/actions/runs/45782909283"
+  "checked_at": "2026-12-28T03:04:22Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52213295317"
  },
  "umdsid/collatz-paper1-lean": {
   "repo": "umdsid/collatz-paper1-lean",
