@@ -273,6 +273,20 @@ https://github.com/author/appendix-code
         for suffix in ("6", ".2", "xyz"):
             self.assertFalse(discovery.matches_paper(p, "arXiv:2601.12345" + suffix))
 
+    def test_prior_work_column_is_not_an_implementation_claim(self):
+        doc = ("| Problem | Proof | Earlier and related work |\n"
+               "|---|:---:|---:|\n"
+               "| size \\|G\\| | arXiv:2611.11111 | arXiv:2611.22222 |\n"
+               "| B | hexagon:2611.33333 | Previous paper on finite group actions |\n"
+               "\nRelated work | Our project\n--- | ---\n"
+               "arXiv:2611.44444 | arXiv:2611.55555\n"
+               "\nPaper | Reference\n--- | ---\narXiv:2611.66666 | arXiv:2611.77777\n")
+        body = discovery.readme_body(doc)
+        self.assertEqual(discovery.referenced_papers(body, "arxiv"),
+                         ["2611.11111", "2611.55555", "2611.66666", "2611.77777"])
+        self.assertEqual(discovery.referenced_papers(body, "hexagon"), ["2611.33333"])
+        self.assertNotIn("Previous paper", body)
+
     def test_readme_match_and_source_namespaces(self):
         p = {'source': 'hexagon', 'id': '2612.12345', 'title': 'A long enough title to match'}
         self.assertFalse(discovery.matches_paper(p, 'arXiv:2612.12345'))

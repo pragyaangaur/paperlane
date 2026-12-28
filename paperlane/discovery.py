@@ -197,12 +197,21 @@ def comparable(text):
     return " ".join(re.findall(r"[\w]+", text.casefold()))
 
 
+def table_cells(line):
+    """Split Markdown table cells without treating escaped bars as column breaks."""
+    line = line.strip().removeprefix("|")
+    if line.endswith("|") and not line.endswith(r"\|"):
+        line = line[:-1]
+    return re.split(r"(?<!\\)\|", line)
+
+
 def readme_body(text):
     """Ignore reference-only Markdown sections, including their subsections."""
     kept = []
     skip_level = None
     fence = None
     lines = text.splitlines()
+    ignored_columns = set()
     for index, line in enumerate(lines):
         # Recognise underlined Markdown headings without rewriting fenced examples.
         if not fence and index + 1 < len(lines) and re.fullmatch(r" {0,3}[A-Za-z][^\n]*", line):
@@ -225,7 +234,22 @@ def readme_body(text):
                     "further reading", "references and related work", "prior work and antecedents",
                     "prior work and background", "prior work and credits",
                 } else None
+        # Proof catalogues sometimes put the original research and independent
+        # solutions side by side. A reference in a credit column is not a match.
+        if fence or skip_level is not None or "|" not in line:
+            ignored_columns = set()
+        elif index + 1 < len(lines) and "|" in lines[index + 1]:
+            cells = table_cells(line)
+            separator = table_cells(lines[index + 1])
+            if len(cells) == len(separator) > 1 and all(
+                    re.fullmatch(r"\s*:?-+:?\s*", part) for part in separator):
+                ignored_columns = {i for i, cell in enumerate(cells) if comparable(cell) in {
+                    "earlier and related work", "prior work", "related work",
+                    "related works", "earlier work", "prior and related work",
+                }}
         if skip_level is None:
+            if ignored_columns:
+                line = " | ".join(cell for i, cell in enumerate(table_cells(line)) if i not in ignored_columns)
             kept.append(line)
     return without_method_citations("\n".join(kept))
 
