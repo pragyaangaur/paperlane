@@ -392,3 +392,39 @@ class InspectionScriptTests(unittest.TestCase):
         report = leancheck.parse_theorem_report(text)
         self.assertEqual([r["name"] for r in report["rows"]], ["one"])
         self.assertFalse(report["complete"])
+
+
+class PublicEvidenceTests(unittest.TestCase):
+    def test_misdirected_citation_is_rejected(self):
+        import hashlib
+        import json
+        from pathlib import Path
+        import tempfile
+        from scripts.verify_site import verify_papers
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            api = root / "lean/v1"
+            (api / "arxiv").mkdir(parents=True)
+            base = "https://example.org/paperlane/"
+            key = "arxiv:2612.00001"
+            record = b'{"result":{"status":"builds"}}'
+            name = hashlib.sha256(record).hexdigest() + ".json"
+            (root / name).write_bytes(record)
+            (api / "manifest.json").write_text(json.dumps({"base_url": base}))
+            (root / "sitemap.xml").write_text(f'<urlset><url><loc>{base}paper.html</loc></url></urlset>')
+            (root / "paper.html").write_text("Report")
+            (root / "badge.svg").write_text("<svg/>")
+            (root / "paper.md").write_text(f"{base}paper.html {base}{name} https://arxiv.org/abs/2612.00001")
+            (root / "citation.html").write_text(base + name)
+            project = dict(status="builds", record_url=base+name, citation_url=base+"citation.html",
+                           report="paper.html", badge="badge.svg")
+            paper = dict(key=key, id="2612.00001", source="arxiv", page=base+"paper.html", title="Title",
+                         version=1, stage="checked", source_url="https://arxiv.org/abs/2612.00001", projects=[project])
+            (api / "arxiv/2612.00001.json").write_text(json.dumps(paper))
+            (root / "lean/catalogue.json").write_text(json.dumps({"papers": {key: paper}}))
+            (root / "check-index.json").write_text(json.dumps({"papers": {key: dict(paper, page="paper.html")}}))
+            self.assertEqual(verify_papers(root), 1)
+            (root / "citation.html").write_text(base + "other.json")
+            with self.assertRaisesRegex(ValueError, "wrong receipt"):
+                verify_papers(root)

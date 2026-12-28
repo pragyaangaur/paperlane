@@ -96,7 +96,56 @@ def verify_search(site):
     return len(urls)
 
 
+def verify_papers(site):
+    """Check the published lookup, Markdown, badges and receipts as one release."""
+    from urllib.parse import unquote
+    import xml.etree.ElementTree as ET
+
+    api = site / "lean/v1"
+    base = json.loads((api / "manifest.json").read_bytes())["base_url"].rstrip("/") + "/"
+    sitemap = {node.text for node in ET.parse(site / "sitemap.xml").iterfind(".//{*}loc")}
+    catalogue = json.loads((site / "lean/catalogue.json").read_bytes())["papers"]
+    lookup = json.loads((site / "check-index.json").read_bytes())["papers"]
+    if catalogue.keys() != lookup.keys():
+        raise ValueError("Catalogue and check lookup list different papers")
+
+    def file_at(url):
+        path = (site / unquote(url.removeprefix(base))).resolve()
+        if not path.is_relative_to(site.resolve()) or not path.is_file():
+            raise ValueError(f"Missing local evidence file for {url}")
+        return path
+
+    for key, paper in catalogue.items():
+        slug = paper["id"].replace("/", "-")
+        entry = json.loads((api / paper["source"] / f"{slug}.json").read_bytes())
+        page = file_at(entry["page"])
+        md = page.with_suffix(".md").read_text()
+        if (entry["version"] != lookup[key]["version"] or entry["key"] != key or entry["title"] != paper["title"]
+                or entry["page"] != base + lookup[key]["page"] or entry["source_url"] not in md or entry["page"] not in md):
+            raise ValueError(f"Paper identity mismatch for {key}")
+        checked = any(project.get("record_url") for project in entry["projects"])
+        if checked != (entry["stage"] == "checked") or checked != (entry["page"] in sitemap):
+            raise ValueError(f"Paper evidence and indexing disagree for {key}")
+        for project in entry["projects"]:
+            url = project.get("record_url")
+            if not url:
+                continue
+            receipt = file_at(url)
+            raw = receipt.read_bytes()
+            result = json.loads(raw)["result"]
+            if hashlib.sha256(raw).hexdigest() != receipt.stem or result["status"] != project["status"] or url not in md:
+                raise ValueError(f"Receipt mismatch for {key}")
+            if project.get("citation_url") and url not in file_at(project["citation_url"]).read_text():
+                raise ValueError(f"Citation points at the wrong receipt for {key}")
+            if project.get("commit") and (project["commit"] != result["commit"] or project["path"] != result.get("path")):
+                raise ValueError(f"Repository scope mismatch for {key}")
+            file_at(project["report"])
+            file_at(project["badge"])
+    return len(catalogue)
+
+
 if __name__ == "__main__":
+    print("Verified", verify_papers(Path(sys.argv[1])), "paper records")
     print("Verified", verify_search(Path(sys.argv[1])), "canonical sitemap URLs")
     count, records = verify_site(Path(sys.argv[1]))
     print(f"Verified {count} build rows against {records} receipts")
