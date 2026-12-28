@@ -456,9 +456,18 @@ class LeanCheckTest(unittest.TestCase):
     def test_documented_setup_is_revision_specific(self):
         repo = "alejandrozarco/kissing-number-5"
         commit = "022f0441db273266fd15e4ec5d6ee3464c8e3a23"
+        recipe = leancheck.custom_build_recipe(repo, commit, "lean")
+        self.assertEqual(recipe["scope"], "partial")
+        self.assertEqual(recipe["commands"][0], ["./regen.sh"])
+        self.assertEqual(recipe["commands"][-1][-1], "Kissing5.Statement Kissing5.Solution Kissing5.Axioms")
+        self.assertIsNone(leancheck.custom_build_recipe(repo, "b" * 40, "lean"))
+        repo = "alejandrozarco/thomson-n7-log"
+        commit = "cb74f5496d34b3168ef6c047240dab1596259606"
+        self.assertTrue(signals.unrelated({"id": "2609.22077"}, repo))
+        self.assertFalse(signals.unrelated({"id": "2502.10152"}, repo))
         note = leancheck.custom_build_requirement(repo, commit, "lean")
         cleaned = leancheck.clean(dict(build_result("fails"), repo=repo, path="lean", commit=commit))
-        self.assertIn("./regen44.sh", cleaned["detail"])
+        self.assertIn("./regen.sh", cleaned["detail"])
         self.assertEqual(cleaned["detail"], note["description"])
         self.assertIsNone(leancheck.custom_build_requirement(repo, "b" * 40, "lean"))
         result = {"status": "error", "custom_build_requirement": note}
