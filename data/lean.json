@@ -882669,12 +882669,12 @@
  "sashakolpakov/borsuk-parity": {
   "repo": "sashakolpakov/borsuk-parity",
   "path": "",
-  "commit": "3c6dd4a6614b648a68c128bfd41718471d8cee84",
+  "commit": "d91ba7372e1da0aa533fd17c587217c6fa61ad08",
   "toolchain": "leanprover/lean4:v4.35.0",
   "status": "builds",
   "depends_on_sorry": false,
   "sorries": 0,
-  "seconds": 143,
+  "seconds": 344,
   "detail": "",
   "minutes": 90,
   "assumptions": [],
@@ -882686,22 +882686,22 @@
   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "source": "default branch",
   "requested_commit": null,
-  "theorems": 32,
+  "theorems": 2392,
   "axioms": [],
   "axiom_note": "",
   "declarations": {
-   "theorems": 14,
-   "definitions": 7,
-   "types": 0,
+   "theorems": 794,
+   "definitions": 430,
+   "types": 21,
    "axioms": 0
   },
   "theorem_report": {
-   "total": 14,
+   "total": 794,
    "selection": "alphabetical",
    "rows": [
     {
-     "name": "BorsukParity.borsuk_eleven",
-     "statement": "\u2200 {s : Set (BorsukFormal.Space 11)}, Bornology.IsBounded s \u2192 0 < Metric.diam s \u2192 BorsukFormal.StrictPartition s 276",
+     "name": "BorsukParity.Adaptive.Encloses.cell",
+     "statement": "\u2200 {Z : \u211d \u2192 \u211d} {M T a b p q ZLa ZLb ZRa ZRb : \u211d},\n  a \u2264 b \u2192\n    q \u2264 p \u2192\n      T + p \u2264 ZLa \u2192\n        T + q \u2264 ZLb \u2192\n          T \u2264 ZRa + p \u2192\n            T \u2264 ZRb + q \u2192\n              (\u2200 t \u2208 Set.Icc 0 1, (1 - t) * ZLa + t * ZLb \u2264 Z ((1 - t) * a + t * b)) \u2192\n                (\u2200 t \u2208 Set.Icc 0 1, (1 - t) * ZRa + t * ZRb \u2264 Z (2 * M - ((1 - t) * a + t * b))) \u2192\n                  BorsukParity.Adaptive.Encloses Z M T a b p q",
      "expanded_statement": null,
      "expanded_statement_truncated": false,
      "statement_truncated": false,
@@ -882713,21 +882713,61 @@
      "axioms_truncated": false,
      "hypotheses": [
       {
-       "name": "hs",
-       "type": "Bornology.IsBounded s",
+       "name": "hab",
+       "type": "a \u2264 b",
        "type_truncated": false
       },
       {
-       "name": "hpos",
-       "type": "0 < Metric.diam s",
+       "name": "hpq",
+       "type": "q \u2264 p",
+       "type_truncated": false
+      },
+      {
+       "name": "hLa",
+       "type": "T + p \u2264 ZLa",
+       "type_truncated": false
+      },
+      {
+       "name": "hLb",
+       "type": "T + q \u2264 ZLb",
+       "type_truncated": false
+      },
+      {
+       "name": "hRa",
+       "type": "T \u2264 ZRa + p",
+       "type_truncated": false
+      },
+      {
+       "name": "hRb",
+       "type": "T \u2264 ZRb + q",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "\u2200 t \u2208 Set.Icc 0 1, (1 - t) * ZLa + t * ZLb \u2264 Z ((1 - t) * a + t * b)",
+       "type_truncated": false
+      },
+      {
+       "name": "hR",
+       "type": "\u2200 t \u2208 Set.Icc 0 1, (1 - t) * ZRa + t * ZRb \u2264 Z (2 * M - ((1 - t) * a + t * b))",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 Set.Icc a b",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "y \u2208 Set.Icc x b",
        "type_truncated": false
       }
      ],
      "hypotheses_truncated": false
     },
     {
-     "name": "BorsukParity.borsuk_nine",
-     "statement": "\u2200 {s : Set (BorsukFormal.Space 9)}, Bornology.IsBounded s \u2192 0 < Metric.diam s \u2192 BorsukFormal.StrictPartition s 80",
+     "name": "BorsukParity.Adaptive.Encloses.join",
+     "statement": "\u2200 {Z : \u211d \u2192 \u211d} {M T a b c p q r : \u211d},\n  BorsukParity.Adaptive.Encloses Z M T a b p q \u2192\n    BorsukParity.Adaptive.Encloses Z M T b c q r \u2192 q \u2264 p \u2192 r \u2264 q \u2192 BorsukParity.Adaptive.Encloses Z M T a c p r",
      "expanded_statement": null,
      "expanded_statement_truncated": false,
      "statement_truncated": false,
@@ -882739,135 +882779,41 @@
      "axioms_truncated": false,
      "hypotheses": [
       {
-       "name": "hs",
-       "type": "Bornology.IsBounded s",
+       "name": "hl",
+       "type": "BorsukParity.Adaptive.Encloses Z M T a b p q",
        "type_truncated": false
       },
       {
-       "name": "hpos",
-       "type": "0 < Metric.diam s",
+       "name": "hr",
+       "type": "BorsukParity.Adaptive.Encloses Z M T b c q r",
+       "type_truncated": false
+      },
+      {
+       "name": "hpq",
+       "type": "q \u2264 p",
+       "type_truncated": false
+      },
+      {
+       "name": "hqr",
+       "type": "r \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 Set.Icc a c",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "y \u2208 Set.Icc x c",
        "type_truncated": false
       }
      ],
      "hypotheses_truncated": false
     },
     {
-     "name": "BorsukParity.borsuk_parity",
-     "statement": "\u2200 {k : \u2115},\n  6 \u2264 k \u2192\n    \u2200 {s : Set (BorsukFormal.Space (k + 3))},\n      Bornology.IsBounded s \u2192 0 < Metric.diam s \u2192 BorsukFormal.StrictPartition s (2 ^ k + 2 * (k + 1) + 2)",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "hk",
-       "type": "6 \u2264 k",
-       "type_truncated": false
-      },
-      {
-       "name": "hs",
-       "type": "Bornology.IsBounded s",
-       "type_truncated": false
-      },
-      {
-       "name": "hpos",
-       "type": "0 < Metric.diam s",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "BorsukParity.borsuk_ten",
-     "statement": "\u2200 {s : Set (BorsukFormal.Space 10)}, Bornology.IsBounded s \u2192 0 < Metric.diam s \u2192 BorsukFormal.StrictPartition s 146",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "hs",
-       "type": "Bornology.IsBounded s",
-       "type_truncated": false
-      },
-      {
-       "name": "hpos",
-       "type": "0 < Metric.diam s",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "BorsukParity.cap_dot",
-     "statement": "\u2200 {n : \u2115} {i : Fin n} {b : Bool} {x y : Fin n \u2192 \u211d}, BorsukParity.Cap i b x \u2192 BorsukParity.Cap i b y \u2192 0 \u2264 \u2211 j, x j * y j",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "hx",
-       "type": "BorsukParity.Cap i b x",
-       "type_truncated": false
-      },
-      {
-       "name": "hy",
-       "type": "BorsukParity.Cap i b y",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "BorsukParity.close_regions",
-     "statement": "\u2200 {n : \u2115} {\u03b9 : Type} [inst : Fintype \u03b9] {N : \u2115},\n  Fintype.card \u03b9 = N \u2192\n    \u2200 (C : \u03b9 \u2192 Set (BorsukFormal.Space n)),\n      (\u2200 (j : \u03b9), \u2200 x \u2208 C j, \u2200 y \u2208 C j, 0 \u2264 inner \u211d x y) \u2192\n        (\u2200 (x : BorsukFormal.Space n), \u2203 j, x \u2208 C j) \u2192 Nonempty (BorsukFormal.AcuteConeCover (BorsukFormal.Space n) N)",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "card",
-       "type": "Fintype.card \u03b9 = N",
-       "type_truncated": false
-      },
-      {
-       "name": "acute",
-       "type": "\u2200 (j : \u03b9), \u2200 x \u2208 C j, \u2200 y \u2208 C j, 0 \u2264 inner \u211d x y",
-       "type_truncated": false
-      },
-      {
-       "name": "cover",
-       "type": "\u2200 (x : BorsukFormal.Space n), \u2203 j, x \u2208 C j",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "BorsukParity.cover_parity",
-     "statement": "\u2200 {k : \u2115}, 6 \u2264 k \u2192 Nonempty (BorsukFormal.AcuteConeCover (BorsukFormal.Space (k + 1)) (2 ^ k + 2 * (k + 1)))",
+     "name": "BorsukParity.Adaptive.Encloses.triangle",
+     "statement": "\u2200 {Z : \u211d \u2192 \u211d} {M T p q : \u211d},\n  BorsukParity.Adaptive.Encloses Z M T 0 M p q \u2192 0 \u2264 q \u2192 \u2200 (x y : \u211d), 0 \u2264 x \u2192 0 \u2264 y \u2192 x + y \u2264 2 * M \u2192 2 * T \u2264 Z x + Z y",
      "expanded_statement": null,
      "expanded_statement_truncated": false,
      "statement_truncated": false,
@@ -882880,15 +882826,35 @@
      "hypotheses": [
       {
        "name": "h",
-       "type": "6 \u2264 k",
+       "type": "BorsukParity.Adaptive.Encloses Z M T 0 M p q",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "0 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 x",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 y",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x + y \u2264 2 * M",
        "type_truncated": false
       }
      ],
      "hypotheses_truncated": false
     },
     {
-     "name": "BorsukParity.fits_dot",
-     "statement": "\u2200 {n : \u2115} {s : Fin n \u2192 Bool} {x y : Fin n \u2192 \u211d},\n  BorsukParity.Fits s x \u2192\n    BorsukParity.Fits s y \u2192\n      (\u2200 (m : \u211d), 0 \u2264 m \u2192 (\u2200 (i : Fin n), m \u2264 |x i|) \u2192 \u2200 (i : Fin n), 2 * |x i| \u2264 \u2211 j, |x j| - \u2191n / 2 * m) \u2192\n        (\u2200 (m : \u211d), 0 \u2264 m \u2192 (\u2200 (i : Fin n), m \u2264 |y i|) \u2192 \u2200 (i : Fin n), 2 * |y i| \u2264 \u2211 j, |y j| - \u2191n / 2 * m) \u2192\n          0 \u2264 \u2211 j, x j * y j",
+     "name": "BorsukParity.Adaptive.Geometry.hH",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params},\n  BorsukParity.Adaptive.Geometry v \u2192\n    1 / 2 +\n        BorsukParity.SphereLaw.mass \u2191v.d / BorsukParity.SphereLaw.mass (\u2191v.d + 1) * BorsukParity.Adaptive.val v.r / \u221a2 \u2264\n      BorsukParity.Adaptive.val v.H",
      "expanded_statement": null,
      "expanded_statement_truncated": false,
      "statement_truncated": false,
@@ -882900,31 +882866,952 @@
      "axioms_truncated": false,
      "hypotheses": [
       {
-       "name": "hx",
-       "type": "BorsukParity.Fits s x",
-       "type_truncated": false
-      },
-      {
-       "name": "hy",
-       "type": "BorsukParity.Fits s y",
-       "type_truncated": false
-      },
-      {
-       "name": "bx",
-       "type": "\u2200 (m : \u211d), 0 \u2264 m \u2192 (\u2200 (i : Fin n), m \u2264 |x i|) \u2192 \u2200 (i : Fin n), 2 * |x i| \u2264 \u2211 j, |x j| - \u2191n / 2 * m",
-       "type_truncated": false
-      },
-      {
-       "name": "by'",
-       "type": "\u2200 (m : \u211d), 0 \u2264 m \u2192 (\u2200 (i : Fin n), m \u2264 |y i|) \u2192 \u2200 (i : Fin n), 2 * |y i| \u2264 \u2211 j, |y j| - \u2191n / 2 * m",
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
        "type_truncated": false
       }
      ],
      "hypotheses_truncated": false
     },
     {
-     "name": "BorsukParity.label_cover",
-     "statement": "\u2200 {k : \u2115} (x : Fin (k + 1) \u2192 \u211d), \u2203 t, BorsukParity.Fits (BorsukParity.label t) x",
+     "name": "BorsukParity.Adaptive.Geometry.hM",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params},\n  BorsukParity.Adaptive.Geometry v \u2192 1 + 2 * BorsukParity.Adaptive.val v.r \u2264 2 * BorsukParity.Adaptive.val v.M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.haux",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params}, BorsukParity.Adaptive.Geometry v \u2192 0 < BorsukParity.Adaptive.val v.s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.haux'",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params},\n  BorsukParity.Adaptive.Geometry v \u2192 (\u2191v.d - 1) / \u2191v.d \u2264 2 * BorsukParity.Adaptive.val v.s ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.hc'",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params},\n  BorsukParity.Adaptive.Geometry v \u2192 BorsukParity.Adaptive.val v.c \u2264 1 - (1 + 2 * BorsukParity.Adaptive.val v.r) ^ 2 / 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.hd",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params}, BorsukParity.Adaptive.Geometry v \u2192 14 \u2264 v.d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.hl",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params}, BorsukParity.Adaptive.Geometry v \u2192 1 / 3 \u2264 BorsukParity.Adaptive.val v.t ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.hp",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params},\n  BorsukParity.Adaptive.Geometry v \u2192\n    \u2191v.success / 10 ^ 50 \u2264 2 * BorsukParity.Adaptive.val v.T / BorsukParity.SphereLaw.mass \u2191v.d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.hq",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params}, BorsukParity.Adaptive.Geometry v \u2192 0 < BorsukParity.Adaptive.val v.q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.hq'",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params},\n  BorsukParity.Adaptive.Geometry v \u2192\n    BorsukParity.Adaptive.val v.q ^ 2 + (BorsukParity.Adaptive.val v.r + BorsukParity.Adaptive.val v.s) ^ 2 \u2264 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.hquart",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params},\n  BorsukParity.Adaptive.Geometry v \u2192\n    4 * BorsukParity.Adaptive.val v.t ^ 4 + (3 * \u2191(v.d - 1) - 6) * BorsukParity.Adaptive.val v.t ^ 2 \u2264 \u2191(v.d - 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.hr",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params}, BorsukParity.Adaptive.Geometry v \u2192 0 < BorsukParity.Adaptive.val v.r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.hr'",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params}, BorsukParity.Adaptive.Geometry v \u2192 (1 + 2 * BorsukParity.Adaptive.val v.r) ^ 2 < 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.hstar",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params},\n  BorsukParity.Adaptive.Geometry v \u2192\n    BorsukParity.Adaptive.val v.cs \u2264\n      1 - (1 + \u221a(2 + 2 * BorsukParity.Adaptive.val v.t) * BorsukParity.Adaptive.val v.r) ^ 2 / 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.ht",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params}, BorsukParity.Adaptive.Geometry v \u2192 0 < BorsukParity.Adaptive.val v.t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.Geometry.hu",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params}, BorsukParity.Adaptive.Geometry v \u2192 BorsukParity.Adaptive.val v.t ^ 2 \u2264 2 / 5",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.cell",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params} {a b : BorsukParity.Adaptive.Node},\n  v.valid \u2192\n    v.edge a b \u2192\n      BorsukParity.Adaptive.Encloses v.Z (BorsukParity.Adaptive.val v.M) (BorsukParity.Adaptive.val v.T)\n        (BorsukParity.Adaptive.val a.x) (BorsukParity.Adaptive.val b.x) (BorsukParity.Adaptive.val a.w)\n        (BorsukParity.Adaptive.val b.w)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "v.valid",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "v.edge a b",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 Set.Icc (BorsukParity.Adaptive.val a.x) (BorsukParity.Adaptive.val b.x)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "y \u2208 Set.Icc x (BorsukParity.Adaptive.val b.x)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.geometry",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params}, v.valid \u2192 BorsukParity.Adaptive.Geometry v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "v.valid",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.light",
+     "statement": "\u2200 {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : FiniteDimensional \u211d E]\n  [inst_3 : Nontrivial E] [inst_4 : MeasurableSpace E] [inst_5 : BorelSpace E] {a : BorsukParity.TrialData.LightRow},\n  a \u2208 BorsukParity.TrialData.lightRows \u2192\n    Module.finrank \u211d E = a.d \u2192 BorsukParity.BallPatchBound BorsukParity.SphereLaw.uniform a.r a.p",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BorsukParity.CertifiedBounds.3893473872._hygCtx._hyg.12",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.BorsukParity.CertifiedBounds.3893473872._hygCtx._hyg.18",
+       "type": "Nontrivial E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.BorsukParity.CertifiedBounds.3893473872._hygCtx._hyg.24",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "a \u2208 BorsukParity.TrialData.lightRows",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Module.finrank \u211d E = a.d",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "IsCompact X",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Metric.diam X = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(BorsukParity.ballContacts X z a.r).Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.lights",
+     "statement": "\u2200 a \u2208 BorsukParity.TrialData.lightRows, BorsukParity.Adaptive.found a.d (a.radius * 10 ^ 4) a.success true = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a \u2208 BorsukParity.TrialData.lightRows",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.limits",
+     "statement": "\u2200 a \u2208 BorsukParity.TrialData.limitRows, BorsukParity.Adaptive.found a.d 1 (2 * a.success) true = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a \u2208 BorsukParity.TrialData.limitRows",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.lookup",
+     "statement": "\u2200 {d r p : \u2115} {single : Bool},\n  BorsukParity.Adaptive.found d r p single = true \u2192\n    \u2203 v, BorsukParity.Adaptive.Ready v \u2227 v.d = d \u2227 v.radius = r \u2227 v.success = p \u2227 (single = true \u2192 v.M \u2264 v.H)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "BorsukParity.Adaptive.found d r p single = true",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.multiples",
+     "statement": "\u2200 a \u2208 BorsukParity.TrialData.multiRows,\n  BorsukParity.Adaptive.found a.row.d (a.row.radius * 10 ^ 4) a.row.success false = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a \u2208 BorsukParity.TrialData.multiRows",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.paired",
+     "statement": "\u2200 {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : FiniteDimensional \u211d E]\n  [inst_3 : Nontrivial E] [inst_4 : MeasurableSpace E] [inst_5 : BorelSpace E] {a : BorsukParity.TrialData.Row},\n  Module.finrank \u211d E = a.d \u2192\n    BorsukParity.Adaptive.found a.d (a.radius * 10 ^ 4) a.success false = true \u2192\n      BorsukParity.PairedPatchBound BorsukParity.SphereLaw.uniform a.radiusReal a.successReal",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BorsukParity.CertifiedBounds.3192252366._hygCtx._hyg.12",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.BorsukParity.CertifiedBounds.3192252366._hygCtx._hyg.18",
+       "type": "Nontrivial E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.BorsukParity.CertifiedBounds.3192252366._hygCtx._hyg.24",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Module.finrank \u211d E = a.d",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "BorsukParity.Adaptive.found a.d (a.radius * 10 ^ 4) a.success false = true",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Y.Finite",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Metric.diam Y = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2016z\u2016 ^ 2 + a.radiusReal ^ 2 = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(BorsukParity.patchContacts Y z a.radiusReal).Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.paired_probability",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : MeasurableSpace E]\n  [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional \u211d E] [inst_5 : Nontrivial E] {v : BorsukParity.Adaptive.Params}\n  (h : BorsukParity.Adaptive.Geometry v) (hd : Module.finrank \u211d E = v.d),\n  (\u2200 (x y : \u211d),\n      0 \u2264 x \u2192 0 \u2264 y \u2192 x + y \u2264 2 * BorsukParity.Adaptive.val v.M \u2192 2 * BorsukParity.Adaptive.val v.T \u2264 v.Z x + v.Z y) \u2192\n    (\u2200 (p : BorsukParity.Directions E),\n        BorsukParity.HasSupportAveraging (BorsukParity.SphereLaw.fiberLaw p hd \u22ef) (\u2191(v.d - 1))\n          (BorsukParity.Adaptive.val v.t)) \u2192\n      BorsukParity.PairedPatchBound BorsukParity.SphereLaw.uniform (BorsukParity.Adaptive.val v.r)\n        (\u2191v.success / 10 ^ 50)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BorsukParity.AdaptiveProbability.2537200428._hygCtx._hyg.15",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.BorsukParity.AdaptiveProbability.2537200428._hygCtx._hyg.18",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.BorsukParity.AdaptiveProbability.2537200428._hygCtx._hyg.24",
+       "type": "Nontrivial E",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Module.finrank \u211d E = v.d",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2200 (x y : \u211d),\n  0 \u2264 x \u2192 0 \u2264 y \u2192 x + y \u2264 2 * BorsukParity.Adaptive.val v.M \u2192 2 * BorsukParity.Adaptive.val v.T \u2264 v.Z x + v.Z y",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "\u2200 (p : BorsukParity.Directions E),\n  BorsukParity.HasSupportAveraging (BorsukParity.SphereLaw.fiberLaw p hd \u22ef) (\u2191(v.d - 1)) (BorsukParity.Adaptive.val v.t)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Y.Finite",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Metric.diam Y = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2016z\u2016 ^ 2 + BorsukParity.Adaptive.val v.r ^ 2 = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(BorsukParity.patchContacts Y z (BorsukParity.Adaptive.val v.r)).Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.partitions",
+     "statement": "\u2200 a \u2208 BorsukParity.TrialData.rows, a.d < 40 \u2192 BorsukParity.Adaptive.found a.d (a.radius * 10 ^ 4) a.success false = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a \u2208 BorsukParity.TrialData.rows",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a.d < 40",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.ready_of_certified",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params} {a : BorsukParity.Adaptive.Node} {bs : List BorsukParity.Adaptive.Node},\n  v.certified a bs = true \u2192 BorsukParity.Adaptive.Ready v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "v.certified a bs = true",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.scale_pos",
+     "statement": "0 < BorsukParity.Adaptive.scale",
+     "expanded_statement": "(Nat.succ 0).le BorsukParity.Adaptive.scale",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.single",
+     "statement": "\u2200 {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : FiniteDimensional \u211d E]\n  [inst_3 : Nontrivial E] [inst_4 : MeasurableSpace E] [inst_5 : BorelSpace E] {d r p : \u2115},\n  Module.finrank \u211d E = d \u2192\n    BorsukParity.Adaptive.found d r p true = true \u2192\n      BorsukParity.BallPatchBound BorsukParity.SphereLaw.uniform (BorsukParity.Adaptive.val (r * 10 ^ 12))\n        (\u2191p / (2 * 10 ^ 50))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BorsukParity.CertifiedBounds.747321661._hygCtx._hyg.12",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.BorsukParity.CertifiedBounds.747321661._hygCtx._hyg.18",
+       "type": "Nontrivial E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.BorsukParity.CertifiedBounds.747321661._hygCtx._hyg.24",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Module.finrank \u211d E = d",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "BorsukParity.Adaptive.found d r p true = true",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "IsCompact X",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Metric.diam X = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(BorsukParity.ballContacts X z (BorsukParity.Adaptive.val (r * 10 ^ 12))).Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.single_probability",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : MeasurableSpace E]\n  [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional \u211d E] [inst_5 : Nontrivial E] {v : BorsukParity.Adaptive.Params}\n  (h : BorsukParity.Adaptive.Geometry v) (hd : Module.finrank \u211d E = v.d),\n  (\u2200 (x y : \u211d),\n      0 \u2264 x \u2192 0 \u2264 y \u2192 x + y \u2264 2 * BorsukParity.Adaptive.val v.M \u2192 2 * BorsukParity.Adaptive.val v.T \u2264 v.Z x + v.Z y) \u2192\n    (\u2200 (p : BorsukParity.Directions E),\n        BorsukParity.HasSupportAveraging (BorsukParity.SphereLaw.fiberLaw p hd \u22ef) (\u2191(v.d - 1))\n          (BorsukParity.Adaptive.val v.t)) \u2192\n      BorsukParity.Adaptive.val v.M \u2264 BorsukParity.Adaptive.val v.H \u2192\n        BorsukParity.BallPatchBound BorsukParity.SphereLaw.uniform (BorsukParity.Adaptive.val v.r)\n          (\u2191v.success / (2 * 10 ^ 50))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BorsukParity.AdaptiveProbability.215161087._hygCtx._hyg.15",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.BorsukParity.AdaptiveProbability.215161087._hygCtx._hyg.18",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.BorsukParity.AdaptiveProbability.215161087._hygCtx._hyg.24",
+       "type": "Nontrivial E",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "BorsukParity.Adaptive.Geometry v",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Module.finrank \u211d E = v.d",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2200 (x y : \u211d),\n  0 \u2264 x \u2192 0 \u2264 y \u2192 x + y \u2264 2 * BorsukParity.Adaptive.val v.M \u2192 2 * BorsukParity.Adaptive.val v.T \u2264 v.Z x + v.Z y",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "\u2200 (p : BorsukParity.Directions E),\n  BorsukParity.HasSupportAveraging (BorsukParity.SphereLaw.fiberLaw p hd \u22ef) (\u2191(v.d - 1)) (BorsukParity.Adaptive.val v.t)",
+       "type_truncated": false
+      },
+      {
+       "name": "hHM",
+       "type": "BorsukParity.Adaptive.val v.M \u2264 BorsukParity.Adaptive.val v.H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "IsCompact X",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Metric.diam X = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(BorsukParity.ballContacts X z (BorsukParity.Adaptive.val v.r)).Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.tangent_valid",
+     "statement": "\u2200 (d S q b r k : \u2115),\n  2 \u2264 d \u2192\n    0 < S \u2192\n      0 < q \u2192\n        0 < b \u2192\n          r ^ 2 * (q ^ 2 + b ^ 2) \u2264 S ^ 2 * q ^ 2 \u2192\n            \u2200 (x : \u211d),\n              0 \u2264 x \u2192\n                x \u2264 \u2191b / \u2191S \u2192\n                  BorsukParity.Adaptive.tangent d S q b r k x \u2264 BorsukParity.balancedCap (\u2191d) 1 (x / (\u2191q / \u2191S))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "2 \u2264 d",
+       "type_truncated": false
+      },
+      {
+       "name": "hS",
+       "type": "0 < S",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "0 < q",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 < b",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "r ^ 2 * (q ^ 2 + b ^ 2) \u2264 S ^ 2 * q ^ 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "0 \u2264 x",
+       "type_truncated": false
+      },
+      {
+       "name": "hxb",
+       "type": "x \u2264 \u2191b / \u2191S",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.tangent_value",
+     "statement": "\u2200 (d S q b r k x : \u2115),\n  0 < S \u2192\n    0 < q \u2192\n      x \u2264 b \u2192\n        BorsukParity.Adaptive.tangent d S q b r k (\u2191x / \u2191S) =\n          \u2191(r ^ d *\n                ((b - x) * BorsukParity.TrialData.CapArithmetic.Q +\n                  b * BorsukParity.TrialData.CapArithmetic.factor r S k (d - 2))) /\n            \u2191(q * S ^ d * BorsukParity.TrialData.CapArithmetic.Q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hS",
+       "type": "0 < S",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "0 < q",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2264 b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.val_mono",
+     "statement": "\u2200 {x y : \u2115}, x \u2264 y \u2192 BorsukParity.Adaptive.val x \u2264 BorsukParity.Adaptive.val y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "x \u2264 y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Adaptive.val_nonneg",
+     "statement": "\u2200 (x : \u2115), 0 \u2264 BorsukParity.Adaptive.val x",
      "expanded_statement": null,
      "expanded_statement_truncated": false,
      "statement_truncated": false,
@@ -882938,8 +883825,8 @@
      "hypotheses_truncated": false
     },
     {
-     "name": "BorsukParity.middle_gap",
-     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {x y u v z : E} {D a b : \u211d},\n  dist x y = D \u2192\n    dist x u = D \u2192\n      dist x v = D \u2192\n        dist z u \u2264 D \u2192\n          dist z v \u2264 D \u2192\n            0 \u2264 a \u2192\n              0 \u2264 b \u2192\n                x - y = a \u2022 (x - u) + b \u2022 (x - v) \u2192\n                  2 * (a + b - 1) * inner \u211d (x - y) (x - z) \u2264 (a + b) * (D ^ 2 - dist z y ^ 2) \u2227\n                    (a + b - 1) * dist x z ^ 2 \u2264 D ^ 2 - dist z y ^ 2",
+     "name": "BorsukParity.Adaptive.vertex_bound",
+     "statement": "\u2200 {v : BorsukParity.Adaptive.Params} {b r k x root wL wR : \u2115},\n  0 < v.q \u2192\n    2 * v.c * v.A \u2264 v.B ^ 2 \u2192\n      x \u2264 b \u2192\n        root ^ 2 \u2264 v.R * x \u2192\n          v.vertex b r k x root wL wR \u2192\n            BorsukParity.Adaptive.val v.T + BorsukParity.Adaptive.val wL \u2264\n              v.line b r k (BorsukParity.Adaptive.val x) + BorsukParity.Adaptive.val wR",
      "expanded_statement": null,
      "expanded_statement_truncated": false,
      "statement_truncated": false,
@@ -882951,194 +883838,51 @@
      "axioms_truncated": false,
      "hypotheses": [
       {
-       "name": "hy",
-       "type": "dist x y = D",
+       "name": "hq",
+       "type": "0 < v.q",
        "type_truncated": false
       },
       {
-       "name": "hu",
-       "type": "dist x u = D",
-       "type_truncated": false
-      },
-      {
-       "name": "hv",
-       "type": "dist x v = D",
-       "type_truncated": false
-      },
-      {
-       "name": "hzu",
-       "type": "dist z u \u2264 D",
-       "type_truncated": false
-      },
-      {
-       "name": "hzv",
-       "type": "dist z v \u2264 D",
-       "type_truncated": false
-      },
-      {
-       "name": "ha",
-       "type": "0 \u2264 a",
-       "type_truncated": false
-      },
-      {
-       "name": "hb",
-       "type": "0 \u2264 b",
-       "type_truncated": false
-      },
-      {
-       "name": "h",
-       "type": "x - y = a \u2022 (x - u) + b \u2022 (x - v)",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "BorsukParity.middle_unique",
-     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {X : Set E} {x y u v : E} {D a b : \u211d},\n  (\u2200 p \u2208 X, \u2200 q \u2208 X, dist p q \u2264 D) \u2192\n    u \u2208 X \u2192\n      v \u2208 X \u2192\n        dist x y = D \u2192\n          dist x u = D \u2192\n            dist x v = D \u2192 0 \u2264 a \u2192 0 \u2264 b \u2192 1 < a + b \u2192 x - y = a \u2022 (x - u) + b \u2022 (x - v) \u2192 \u2200 z \u2208 X, dist z y = D \u2192 z = x",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "hdiam",
-       "type": "\u2200 p \u2208 X, \u2200 q \u2208 X, dist p q \u2264 D",
-       "type_truncated": false
-      },
-      {
-       "name": "huX",
-       "type": "u \u2208 X",
-       "type_truncated": false
-      },
-      {
-       "name": "hvX",
-       "type": "v \u2208 X",
-       "type_truncated": false
-      },
-      {
-       "name": "hy",
-       "type": "dist x y = D",
-       "type_truncated": false
-      },
-      {
-       "name": "hu",
-       "type": "dist x u = D",
-       "type_truncated": false
-      },
-      {
-       "name": "hv",
-       "type": "dist x v = D",
-       "type_truncated": false
-      },
-      {
-       "name": "ha",
-       "type": "0 \u2264 a",
-       "type_truncated": false
-      },
-      {
-       "name": "hb",
-       "type": "0 \u2264 b",
-       "type_truncated": false
-      },
-      {
-       "name": "ht",
-       "type": "1 < a + b",
-       "type_truncated": false
-      },
-      {
-       "name": "h",
-       "type": "x - y = a \u2022 (x - u) + b \u2022 (x - v)",
-       "type_truncated": false
-      },
-      {
-       "name": "a._@._internal._hyg.0",
-       "type": "z \u2208 X",
-       "type_truncated": false
-      },
-      {
-       "name": "a._@._internal._hyg.0",
-       "type": "dist z y = D",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "BorsukParity.outside",
-     "statement": "\u2200 {n : \u2115},\n  7 \u2264 n \u2192\n    \u2200 (x : Fin n \u2192 \u211d),\n      (\u2200 (i : Fin n) (b : Bool), \u00acBorsukParity.Cap i b x) \u2192\n        \u2200 (m : \u211d), 0 \u2264 m \u2192 (\u2200 (i : Fin n), m \u2264 |x i|) \u2192 \u2200 (i : Fin n), 2 * |x i| \u2264 \u2211 j, |x j| - \u2191n / 2 * m",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "hn",
-       "type": "7 \u2264 n",
-       "type_truncated": false
-      },
-      {
-       "name": "h",
-       "type": "\u2200 (i : Fin n) (b : Bool), \u00acBorsukParity.Cap i b x",
-       "type_truncated": false
-      },
-      {
-       "name": "hm",
-       "type": "0 \u2264 m",
-       "type_truncated": false
-      },
-      {
-       "name": "hmin",
-       "type": "\u2200 (i : Fin n), m \u2264 |x i|",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "BorsukParity.rays_inner",
-     "statement": "\u2200 {n : \u2115} {C : Set (BorsukFormal.Space n)},\n  (\u2200 x \u2208 C, \u2200 y \u2208 C, 0 \u2264 inner \u211d x y) \u2192\n    \u2200 {x y : BorsukFormal.Space n}, x \u2208 BorsukParity.rays C \u2192 y \u2208 BorsukParity.rays C \u2192 0 \u2264 inner \u211d x y",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "hC",
-       "type": "\u2200 x \u2208 C, \u2200 y \u2208 C, 0 \u2264 inner \u211d x y",
+       "name": "hB",
+       "type": "2 * v.c * v.A \u2264 v.B ^ 2",
        "type_truncated": false
       },
       {
        "name": "hx",
-       "type": "x \u2208 BorsukParity.rays C",
+       "type": "x \u2264 b",
        "type_truncated": false
       },
       {
-       "name": "hy",
-       "type": "y \u2208 BorsukParity.rays C",
+       "name": "hr",
+       "type": "root ^ 2 \u2264 v.R * x",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "v.vertex b r k x root wL wR",
        "type_truncated": false
       }
      ],
      "hypotheses_truncated": false
     },
     {
-     "name": "BorsukParity.rays_smul",
-     "statement": "\u2200 {n : \u2115} {C : Set (BorsukFormal.Space n)} {x : BorsukFormal.Space n},\n  x \u2208 BorsukParity.rays C \u2192 \u2200 {t : \u211d}, 0 \u2264 t \u2192 t \u2022 x \u2208 BorsukParity.rays C",
+     "name": "BorsukParity.Adaptive.width_bound",
+     "statement": "\u2200 (n : \u2115),\n  BorsukParity.SphereLaw.mass (\u2191n + 2) / BorsukParity.SphereLaw.mass (\u2191n + 2 + 1) \u2264\n    \u2191(BorsukParity.Adaptive.rho n) / \u2191BorsukParity.Adaptive.scale",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.ContactWitness.height",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {d : \u2115} {A : Set E} {z : E} {r s q : \u211d}\n  [FiniteDimensional \u211d E],\n  BorsukParity.ContactWitness A z r \u2192\n    A.Finite \u2192\n      (\u2200 a \u2208 A, \u2200 b \u2208 A, 0 < inner \u211d a b) \u2192\n        Module.finrank \u211d E = d \u2192\n          0 < d \u2192 0 < r \u2192 0 < s \u2192 (\u2191d - 1) / \u2191d \u2264 2 * s ^ 2 \u2192 q ^ 2 + (r + s) ^ 2 \u2264 1 \u2192 \u2200 x \u2208 (convexHull \u211d) A, q \u2264 \u2016x\u2016",
      "expanded_statement": null,
      "expanded_statement_truncated": false,
      "statement_truncated": false,
@@ -883150,13 +883894,331 @@
      "axioms_truncated": false,
      "hypotheses": [
       {
-       "name": "hx",
-       "type": "x \u2208 BorsukParity.rays C",
+       "name": "inst._@.BorsukParity.PatchHeight.3028019370._hygCtx._hyg.29",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "hwit",
+       "type": "BorsukParity.ContactWitness A z r",
+       "type_truncated": false
+      },
+      {
+       "name": "hA",
+       "type": "A.Finite",
+       "type_truncated": false
+      },
+      {
+       "name": "hpair",
+       "type": "\u2200 a \u2208 A, \u2200 b \u2208 A, 0 < inner \u211d a b",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Module.finrank \u211d E = d",
+       "type_truncated": false
+      },
+      {
+       "name": "hd'",
+       "type": "0 < d",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "hs'",
+       "type": "(\u2191d - 1) / \u2191d \u2264 2 * s ^ 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "q ^ 2 + (r + s) ^ 2 \u2264 1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 (convexHull \u211d) A",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.CoverBelow.neighborhood",
+     "statement": "\u2200 {E : Type u_1} [inst : MetricSpace E] {X H : Set E} {D : \u211d} {s n : \u2115},\n  BorsukParity.CoverBelow H D s n \u2192\n    IsCompact X \u2192 IsClosed H \u2192 H \u2286 X \u2192 \u2203 V, IsOpen V \u2227 H \u2286 V \u2227 BorsukParity.CoverBelow (X \u2229 closure V) D s n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "BorsukParity.CoverBelow H D s n",
+       "type_truncated": false
+      },
+      {
+       "name": "hX",
+       "type": "IsCompact X",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "IsClosed H",
+       "type_truncated": false
+      },
+      {
+       "name": "hsub",
+       "type": "H \u2286 X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.CoverBelow.number_le",
+     "statement": "\u2200 {E : Type u_1} [inst : MetricSpace E] {X : Set E} {D : \u211d} {s n : \u2115},\n  BorsukParity.CoverBelow X D s n \u2192 BorsukParity.coverNumber X D s \u2264 n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "BorsukParity.CoverBelow X D s n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.CoverBelow.pad",
+     "statement": "\u2200 {E : Type u_1} [inst : MetricSpace E] {X : Set E} {D : \u211d} {s n m : \u2115},\n  BorsukParity.CoverBelow X D s n \u2192 0 < D \u2192 n \u2264 m \u2192 BorsukParity.CoverBelow X D s m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "BorsukParity.CoverBelow X D s n",
+       "type_truncated": false
+      },
+      {
+       "name": "hD",
+       "type": "0 < D",
+       "type_truncated": false
+      },
+      {
+       "name": "hle",
+       "type": "n \u2264 m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.CoverBelow.restrict",
+     "statement": "\u2200 {E : Type u_1} [inst : MetricSpace E] {X H : Set E} {D : \u211d} {s n : \u2115},\n  BorsukParity.CoverBelow X D s n \u2192 Bornology.IsBounded X \u2192 H \u2286 X \u2192 BorsukParity.CoverBelow H D s n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "BorsukParity.CoverBelow X D s n",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "Bornology.IsBounded X",
+       "type_truncated": false
+      },
+      {
+       "name": "hsub",
+       "type": "H \u2286 X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Degree.below_le",
+     "statement": "\u2200 {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u211d H] (f : \u2115 \u2192 I \u2192 H)\n  {V : Submodule \u211d H} {n : \u2115}, IsClosed \u2191V \u2192 (\u2200 j < n, \u2200 (i : I), f j i \u2208 V) \u2192 BorsukParity.Degree.below f n \u2264 V",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "IsClosed \u2191V",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "\u2200 j < n, \u2200 (i : I), f j i \u2208 V",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 BorsukParity.Degree.below f n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Degree.below_zero",
+     "statement": "\u2200 {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u211d H] (f : \u2115 \u2192 I \u2192 H),\n  BorsukParity.Degree.below f 0 = \u22a5",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Degree.closed",
+     "statement": "\u2200 {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u211d H] (f : \u2115 \u2192 I \u2192 H) (n : \u2115),\n  IsClosed \u2191(BorsukParity.Degree.below f n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Degree.eigen",
+     "statement": "\u2200 {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u211d H] (f : \u2115 \u2192 I \u2192 H)\n  {K : H \u2192L[\u211d] H} {e : \u2115 \u2192 \u211d},\n  (\u2200 (x y : H), inner \u211d (K x) y = inner \u211d x (K y)) \u2192\n    (\u2200 (j : \u2115) (i : I), K (f j i) - e j \u2022 f j i \u2208 BorsukParity.Degree.below f j) \u2192\n      \u2200 (n : \u2115) {x : H}, x \u2208 BorsukParity.Degree.layer f n \u2192 K x = e n \u2022 x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "\u2200 (x y : H), inner \u211d (K x) y = inner \u211d x (K y)",
        "type_truncated": false
       },
       {
        "name": "ht",
-       "type": "0 \u2264 t",
+       "type": "\u2200 (j : \u2115) (i : I), K (f j i) - e j \u2022 f j i \u2208 BorsukParity.Degree.below f j",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2208 BorsukParity.Degree.layer f n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Degree.expansion",
+     "statement": "\u2200 {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u211d H] (f : \u2115 \u2192 I \u2192 H)\n  [CompleteSpace H] {K : H \u2192L[\u211d] H} {e : \u2115 \u2192 \u211d},\n  (\u2200 (x : H), (\u2200 (j : \u2115) (i : I), inner \u211d x (f j i) = 0) \u2192 x = 0) \u2192\n    (\u2200 (x y : H), inner \u211d (K x) y = inner \u211d x (K y)) \u2192\n      (\u2200 (j : \u2115) (i : I), K (f j i) - e j \u2022 f j i \u2208 BorsukParity.Degree.below f j) \u2192\n        \u2200 (x : H),\n          \u2203 u,\n            (\u2200 (j : \u2115), u j \u2208 BorsukParity.Degree.layer f j) \u2227\n              (\u2200 (j : \u2115), \u2200 y \u2208 BorsukParity.Degree.layer f j, inner \u211d y (u j) = inner \u211d y x) \u2227\n                HasSum (fun j => \u2016u j\u2016 ^ 2) (\u2016x\u2016 ^ 2) \u2227 HasSum (fun j => e j * \u2016u j\u2016 ^ 2) (inner \u211d x (K x))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BorsukParity.DegreeExpansion.509859853._hygCtx._hyg.20",
+       "type": "CompleteSpace H",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u2200 (x : H), (\u2200 (j : \u2115) (i : I), inner \u211d x (f j i) = 0) \u2192 x = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "\u2200 (x y : H), inner \u211d (K x) y = inner \u211d x (K y)",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "\u2200 (j : \u2115) (i : I), K (f j i) - e j \u2022 f j i \u2208 BorsukParity.Degree.below f j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BorsukParity.Degree.gen",
+     "statement": "\u2200 {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u211d H] (f : \u2115 \u2192 I \u2192 H)\n  {j n : \u2115}, j < n \u2192 \u2200 (i : I), f j i \u2208 BorsukParity.Degree.below f n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hj",
+       "type": "j < n",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2208 {t | IsClosed t \u2227 \u2191(Submodule.span \u211d {x | \u2203 j < n, \u2203 i, f j i = x}).toAddSubmonoid \u2286 t}",
        "type_truncated": false
       }
      ],
@@ -883164,15 +884226,15 @@
     }
    ],
    "expanded_types_collected": true,
-   "complete": true
+   "complete": false
   },
   "paper_mappings": null,
-  "lean_files": 7,
-  "lean_lines": 474,
-  "build_seconds": 60,
+  "lean_files": 196,
+  "lean_lines": 32407,
+  "build_seconds": 236,
   "challenge_sorries": 0,
-  "checked_at": "2026-12-26T14:10:32Z",
-  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/51933513933"
+  "checked_at": "2026-12-28T04:46:28Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52216473497"
  },
  "savarin/NLA-MI-02-crossed-heinz-inequality": {
   "repo": "savarin/NLA-MI-02-crossed-heinz-inequality",
