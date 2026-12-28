@@ -31,6 +31,8 @@ def summarize(rows, papers):
                 outcomes=Counter(r["status"] for r in receipts), sources=sources,
                 failures=Counter(r["reason"] or "unspecified" for r in receipts if r["status"] == "fails"),
                 incomplete=Counter(r["label"] for r in receipts if r["status"] == "error"),
+                zero_theorems=sum(r["status"] == "builds" and r.get("theorems") == 0 for r in receipts),
+                unknown_theorems=sum(r["status"] == "builds" and r.get("theorems") is None for r in receipts),
                 custom_passes=sum(r["custom_scope"] == "full" and r["status"] == "builds" for r in receipts))
 
 
@@ -70,6 +72,7 @@ def article(data):
 <h2>What happened on a fresh machine?</h2>
 <p>We used a clean runner, the project's Lean toolchain and its build instructions. Some repositories contain several projects. We counted each distinct build receipt once across {data["repositories"]:,} repositories, even when several papers cited the same code.</p>
 <figure>{bars}<figcaption>Each bar uses all {n:,} repository checks as its denominator.</figcaption></figure>
+<p><strong>Scope review.</strong> Of the {outcomes["builds"]:,} clean labels at capture, {data["zero_theorems"]} recorded zero project theorem declarations and {data["unknown_theorems"]} had no count. The current checker treats an observed zero as incomplete. Requiring a positive inspected count leaves {outcomes["builds"]-data["zero_theorems"]-data["unknown_theorems"]:,} clean observations in this snapshot. The original evidence remains available.</p>
 <p>A build can finish while leaving unfinished proofs. For example, Lean accepts <code>sorry</code> as a placeholder. Even a clean build leaves a separate question for the reader. Do the formal statements capture the claims in the paper?</p>
 <h2>Where builds stopped</h2>
 <p>Among {outcomes["fails"]} failed builds, {fail["setup"]} had a setup problem, {fail["dependencies"]} had dependency problems and {fail["lean"]} reported Lean errors. The other {other} had other or unclassified causes. These categories describe the recorded failure, which may occur before Lean reads a theorem.</p>

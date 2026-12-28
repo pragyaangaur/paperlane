@@ -614,6 +614,20 @@ def documented_project(repo, commit, path=CURATED_DOCUMENTATION):
     return entry if isinstance(entry, dict) and entry.get("commit") == commit else {}
 
 
+NO_THEOREMS = "The build compiled modules, but inspection found no project theorem declarations. Check the proof target and project directory."
+
+
+def proof_directory(repo, commit, default):
+    """Select a reviewed proof folder instead of the template at a pinned revision."""
+    config = documented_project(repo, commit)
+    path = config.get("proof_directory")
+    requirement = config.get("custom_build_requirement") or {}
+    if (requirement.get("path") == default and isinstance(path, str) and PATH_RE.fullmatch(path)
+            and not path.startswith("/") and not set(path.split("/")) & {"", ".", ".."}):
+        return path
+    return default
+
+
 def documented_targets(repo, commit, project):
     """Reviewed default and additional Lake targets scoped to a single checkout."""
     config = documented_project(repo, commit).get("lake_build") or {}
@@ -1364,6 +1378,8 @@ def custom_verification(proj, result, recipe, log, build_minutes, finish):
         return complete("passed", "The documented short verification and independent replay passed. The full proof remains unverified.")
     if result["axiom_note"] == "no compiled modules were found":
         return complete("incomplete", "No compiled proof modules were available for the axiom inspection")
+    if result.get("theorems") == 0:
+        return complete("incomplete", NO_THEOREMS)
     return complete("passed", "", "sorry" if result["sorries"] or result["depends_on_sorry"] else "builds")
 
 
@@ -1513,6 +1529,8 @@ def build_project(src, path, result, log, build_minutes, finish):
     result["declarations"] = declarations_from(log)
     result["theorem_report"] = theorem_report_from(log)
     result["depends_on_sorry"] = sorry_dependency_from(log)
+    if result.get("theorems") == 0:
+        return finish("error", NO_THEOREMS)
     return finish("sorry" if result["sorries"] or result["depends_on_sorry"] else "builds")
 
 
@@ -1548,6 +1566,8 @@ def clean(r, *, source_archive=False):
     if not source_archive and status in ("builds", "sorry") and not COMMIT_RE.fullmatch(commit):
         status = "error"
         detail = "Compilation was reported but the checked-out Git commit could not be identified"
+    if status in ("builds", "sorry") and r.get("theorems") == 0:
+        status, detail = "error", NO_THEOREMS
     if status in ("builds", "sorry") and r.get("axiom_note") == "no compiled modules were found":
         status = "error"
         detail = "The build finished but no compiled proof modules were available for inspection"

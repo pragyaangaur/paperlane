@@ -30,3 +30,7 @@ The ZIP stores the repository export and its manifest. Compare the SHA-256 of th
 - For failures we use the stored reason. Unclassified evidence stays unclassified. Timeouts, infrastructure interruptions, unavailable tooling and partial replay do not establish a compiler failure. Only complete clean results enter the clean category.
 - The table groups by source-qualified identifier, including archives. A record is checked if any status is builds, sorry, fails, timeout or error. One builds result qualifies for the clean column even if another project failed. The source ID can refer to a newer manuscript than the paper version originally linked by the repository.
 - Historical discovery is incomplete. Code availability, discoverability and conventions such as using Lake influence which projects are checked. The formalized statement's fidelity, theorem coverage, novelty and correctness of unformalized claims need separate review. Project code runs during builds. This is a reproducibility observation, not adversarial verification.
+
+## Later scope review
+
+The frozen study reproduces the labels in the original export. A later review found that three of its 1,007 clean observations reported zero inspected project theorems. Another 22 had no theorem count available. Requiring a positive inspected count gives 982 clean observations out of 1,167. This stricter count still cannot establish that a theorem matches the paper. Fresh reports now classify an explicit zero as incomplete and distinguish it from an unavailable inspection.

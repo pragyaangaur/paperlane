@@ -146,6 +146,7 @@ def cmd_lean_plan(args):
             revision = args.revision or candidates.get(repo, {}).get("revision") or prior.get("requested_commit")
             if revision:
                 job["revision"] = revision
+                job["path"] = leancheck.proof_directory(repo, revision, path)
             jobs.append(job)
         if len(jobs) > leancheck.MAX_PER_RUN:
             sys.exit(f"A forced run supports up to {leancheck.MAX_PER_RUN} repositories")

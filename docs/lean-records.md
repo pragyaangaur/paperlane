@@ -134,3 +134,5 @@ In `lean/v1/stats.json`, `projects` and `project_statuses` count linked project 
 A module named Statements can contain actual proofs. For new checks Paperlane only sets aside a conventional statement file when the recognised theorem bodies are explicit placeholders, or a comparator explicitly designates a challenge module. Ambiguous files stay in scope. Older receipts retain the observation made at the time.
 
 A reviewed entry in `data/lean-documentation.json` can name a project directory and explicit Lake targets for one commit. For example the Brownian images checkout puts its manuscript correspondence in the separate Solution library. Paperlane builds both BrownianImages and Solution at that revision. The receipt preserves the target list.
+
+A completed inspection reporting zero project theorems now gives an incomplete check. The default target may only import dependencies or build a starter file. A missing count instead means that inspection data is unavailable. Paperlane can still report compilation in that case. Where the repository documents the intended targets or a populated directory, the revision-specific check records that scope.

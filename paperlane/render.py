@@ -283,7 +283,8 @@ def history_html(hist, repo=None, prefix="../../"):
         status = h.get("status") or ""
         if h.get("reviewed_at"):
             status += " (reviewed " + h["reviewed_at"][:10] + ")"
-        elif status in ("builds", "sorry") and (h.get("evidence") or h).get("axiom_note") == "no compiled modules were found":
+        elif status in ("builds", "sorry") and ((h.get("evidence") or h).get("axiom_note") == "no compiled modules were found"
+                                                  or (h.get("evidence") or h).get("theorems") == 0):
             status = "superseded (check incomplete)"
         rows.append(f'<tr><td class="mono">{date}</td>'
                     f'<td class="mono">{esc((h.get("commit") or "")[:8])}</td><td>{esc(status)}</td>'
@@ -513,7 +514,7 @@ def previous_observation(current, history):
         prior = item.get("evidence")
         if (not prior or prior.get("repo") != current["repo"] or scope(prior) != scope(current)
                 or not prior.get("checked_at") or prior["checked_at"] >= current["checked_at"]
-                or prior.get("axiom_note") == "no compiled modules were found"):
+                or prior.get("axiom_note") == "no compiled modules were found" or prior.get("theorems") == 0):
             continue
         return prior
     return None
@@ -862,6 +863,8 @@ def write_citation(out, record, result, name, report, base, built):
     source = result.get("source_url") if result.get("archive_sha256") else f"https://github.com/{name}/tree/{revision}"
     checked = result["checked_at"]
     status = result_status(result)
+    if result.get("theorems") == 0 and result["status"] in ("builds", "sorry"):
+        status = "Historical build, no project theorems observed"
     citation = f"Paperlane Lean check for {name} at {revision[:12]} ({checked[:10]}). {status}. {base}/{path}"
     rows = [("checked", esc(checked)), ("archive SHA-256" if result.get("archive_sha256") else "commit",
             f'<a href="{esc(source)}"><code>{esc(revision)}</code></a>'),

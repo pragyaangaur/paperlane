@@ -17,7 +17,7 @@ def comparison(result, history):
     for item in sorted(history or [], key=lambda h: h.get("checked_at", ""), reverse=True):
         previous = item.get("evidence") or item
         old = previous.get("commit")
-        if (previous.get("status") != "builds" or not old or not leancheck.COMMIT_RE.fullmatch(old)
+        if (previous.get("status") != "builds" or previous.get("theorems") == 0 or not old or not leancheck.COMMIT_RE.fullmatch(old)
                 or previous.get("checked_at", "") >= result["checked_at"]
                 or previous.get("path", result.get("path")) != result.get("path")):
             continue

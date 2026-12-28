@@ -359,3 +359,19 @@ class ProofModuleTests(unittest.TestCase):
         self.assertEqual(leancheck.documented_targets(repo, sha, ""), ["BrownianImages", "Solution"])
         self.assertEqual(leancheck.documented_targets(repo, sha, "nested"), [])
         self.assertEqual(leancheck.documented_targets(repo, "a"*40, ""), [])
+
+
+class ScopeReviewTests(unittest.TestCase):
+    def test_zero_observed_theorems_is_distinct_from_unknown(self):
+        from tests.test_paperlane import build_result
+        raw = build_result("builds")
+        self.assertEqual(leancheck.clean(dict(raw, theorems=0))["status"], "error")
+        self.assertEqual(leancheck.clean(dict(raw, theorems=None))["status"], "builds")
+
+    def test_template_override_is_revision_specific(self):
+        k = "aguevara22/gluon-knot-lean"
+        sha = leancheck.load(leancheck.CURATED_DOCUMENTATION)[k]["commit"]
+        folder = "CORNER_LAWS_FOCUSED_20260912/lean"
+        self.assertEqual(leancheck.proof_directory(k, sha, folder), "CORNER_LAWS_FOCUSED_20260912/work/lean")
+        self.assertEqual(leancheck.proof_directory(k, "0"*40, folder), folder)
+        self.assertEqual(leancheck.proof_directory(k, sha, "other"), "other")
