@@ -428,3 +428,32 @@ class PublicEvidenceTests(unittest.TestCase):
             (root / "citation.html").write_text(base + "other.json")
             with self.assertRaisesRegex(ValueError, "wrong receipt"):
                 verify_papers(root)
+
+
+class NestedComparatorTests(unittest.TestCase):
+    def test_match_source_folder_and_compiled_solution(self):
+        import json
+        from pathlib import Path
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src = root / "palomar/Entry"
+            src.mkdir(parents=True)
+            (root / "lakefile.toml").write_text('[[lean_lib]]\nname="Pkg"\nsrcDir="palomar"\n')
+            (src / "comparator.json").write_text(json.dumps(dict(challenge_module="Entry.Challenge",
+                solution_module="Entry.Solution", theorem_names=["Entry.answer"])))
+            (src / "Challenge.lean").write_text("theorem answer : True := by sorry\n")
+            (src / "Solution.lean").write_text("theorem answer : True := by trivial\n")
+            self.assertEqual(leancheck.mapped_declarations([], root), ["Entry.answer"])
+            warning = "warning: palomar/Entry/Challenge.lean:1:0: declaration uses `sorry`"
+            self.assertEqual(leancheck.challenge_sorries(root, warning), 1)
+            def inspect(command, cwd, timeout, log):
+                log.write_text("PAPERLANE_THEOREMS 1\n")
+                return 0
+            with patch.object(leancheck, "sh", side_effect=inspect):
+                for modules in [["Entry.Solution", "Entry.Challenge"], ["Entry.Challenge"]]:
+                    leancheck.check_axioms(root, root / "build.log", modules=modules)
+                    script = (root / ".paperlane_axioms.lean").read_text()
+                    self.assertEqual("import Entry.Challenge" in script, "Entry.Solution" not in modules)
+            (src / "Solution.lean").unlink()
+            self.assertEqual(list(leancheck.nested_challenges(root)), [])

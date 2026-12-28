@@ -48,6 +48,47 @@ STATEMENT_NAMES = {"challenge", "statement", "statements", "challengestatement",
 THEOREM_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+)?(?:theorem|lemma)\s", re.M)
 
 
+def nested_challenges(proj):
+    """Match comparator modules to their actual source paths under Lake srcDir."""
+    root = Path(proj)
+    try:
+        config = tomllib.loads((root / "lakefile.toml").read_text())
+    except (OSError, ValueError):
+        return
+    libraries = config.get("lean_lib", [])
+    if not isinstance(libraries, list):
+        return
+    seen = set()
+    for lib in libraries:
+        folder = lib.get("srcDir") if isinstance(lib, dict) else None
+        if not isinstance(folder, str) or not folder or Path(folder).is_absolute() or ".." in Path(folder).parts:
+            continue
+        src = root / folder
+        if src in seen or not src.is_dir() or not src.resolve().is_relative_to(root.resolve()):
+            continue
+        seen.add(src)
+        for file in src.rglob("comparator.json"):
+            if not file.resolve().is_relative_to(src.resolve()) or any(part.startswith(".") for part in file.relative_to(root).parts):
+                continue
+            try:
+                metadata = json.loads(file.read_text())
+            except (OSError, ValueError):
+                continue
+            if not isinstance(metadata, dict):
+                continue
+            mod, names = challenge_module(file.parent)
+            solution = metadata.get("solution_module")
+            if (not mod or not names or not isinstance(solution, str) or not MODULE_RE.fullmatch(solution)
+                    or solution == mod or not MODULE_RE.fullmatch(mod)):
+                continue
+            statement = src / (mod.replace(".", "/") + ".lean")
+            proof = src / (solution.replace(".", "/") + ".lean")
+            if (statement.parent != file.parent or not statement.is_file() or not proof.is_file()
+                    or not all(p.resolve().is_relative_to(src.resolve()) for p in (statement, proof))):
+                continue
+            yield statement.relative_to(root).as_posix(), mod, solution, names
+
+
 def statement_files(proj):
     """Project-relative paths of statements-only files: the Palomar challenge module from
     comparator.json, and conventionally named files whose theorem bodies are all placeholders.
@@ -56,7 +97,7 @@ def statement_files(proj):
     the file has (comparator.json's theorem_names for the Palomar module).
     """
     proj = Path(proj)
-    found = {}
+    found = {path: len(names) for path, _, _, names in nested_challenges(proj)}
     mod, names = challenge_module(proj)
     if mod:
         found[mod.replace(".", "/") + ".lean"] = len(names)
@@ -372,7 +413,12 @@ def check_axioms(proj, log, preferred=(), modules=None, lean_path=None, *, stand
     # A Palomar challenge restates the solution's theorems under the same names, so importing
     # both would clash. Statements-only files are sorry by design, so they are left out of the check.
     skip = {p[:-5].replace("/", ".") for p in statement_files(proj)}
-    mods = [m for m in (project_modules(proj) if modules is None else modules) if m not in skip]
+    compiled = project_modules(proj) if modules is None else modules
+    for path, challenge, solution, _ in nested_challenges(proj):
+        skip.discard(path[:-5].replace("/", "."))
+        if solution in compiled:
+            skip.add(challenge)
+    mods = [m for m in compiled if m not in skip]
     if not mods:
         return None, None, "no compiled modules were found"
     script = proj / ".paperlane_axioms.lean"
@@ -701,6 +747,8 @@ def mapped_declarations(mappings, proj=None):
     names = [result["declaration"] for paper in mappings or [] for result in paper["results"]]
     if proj is not None:
         _, theorem_names = challenge_module(proj)
+        for _, _, _, mapped in nested_challenges(proj):
+            theorem_names.extend(mapped)
         names += [n for n in theorem_names[:MAX_THEOREM_ROWS] if manifest_text(n, 300)]
     return list(dict.fromkeys(names))[:MAX_THEOREM_ROWS]
 
