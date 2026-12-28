@@ -314,3 +314,25 @@ class StudyTests(unittest.TestCase):
         self.assertIn("86.3%", reproduction.article(data))
         with self.assertRaises(ValueError):
             reproduction.summarize([dict(record_url="a", status="builds"), dict(record_url="a", status="sorry")], {})
+
+
+class DiscoveryMetadataTests(unittest.TestCase):
+    def test_search_metadata_handles_untrusted_titles(self):
+        import json
+        title = 'A </script><b>title</b>'
+        markup = render.structured_data("WebPage", name=title)
+        self.assertEqual(markup.count("</script>"), 1)
+        self.assertEqual(json.loads(markup.split(">", 1)[1].split("</script>")[0])["name"], title)
+        self.assertIn('noindex,follow', render.check_html("https://example.org", "2026-12-28"))
+        self.assertIn('application/zip', render.dataset_metadata("https://example.org"))
+
+    def test_source_directory_links_only_checked_records(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rows = [dict(id=str(i), html=f"<p>paper-{i}</p>", source="arxiv", checked_at="2026-12-28") for i in range(76)]
+            rows.append(dict(id="0", source="hexagon", html="pending", checked_at=""))
+            render.check_directory(root, rows, "https://example.org", "2026-12-28")
+            self.assertIn("arxiv-checks-2.html", (root / "arxiv-checks-1.html").read_text())
+            self.assertNotIn("pending", (root / "hexagon-checks-1.html").read_text())

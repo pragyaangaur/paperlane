@@ -64,6 +64,39 @@ def verify_site(site):
     return len(rows), len(receipts)
 
 
+def verify_search(site):
+    """Prevent missing metadata, duplicate canonicals and indexed request URLs."""
+    import html
+    import re
+    import xml.etree.ElementTree as ET
+    from urllib.parse import unquote
+
+    base = json.loads((site / "lean/v1/manifest.json").read_bytes())["base_url"].rstrip("/") + "/"
+    urls = [node.text for node in ET.parse(site / "sitemap.xml").iterfind(".//{*}loc")]
+    if len(set(urls)) != len(urls) or base not in urls:
+        raise ValueError("Duplicate URLs or missing homepage")
+    if 'name="robots" content="noindex' not in (site / "check.html").read_text():
+        raise ValueError("Temporary checks must be excluded from indexing")
+    for url in urls:
+        if not url.startswith(base) or "?" in url or "#" in url:
+            raise ValueError(f"Unexpected URL in sitemap: {url}")
+        page = site / (unquote(url[len(base):]) or "index.html")
+        head = page.read_text().split("</head>", 1)[0]
+        canonicals = re.findall(r'<link rel="canonical" href="([^"]+)"', head)
+        if list(map(html.unescape, canonicals)) != [url] or 'content="noindex' in head:
+            raise ValueError(f"Invalid index entry: {url}")
+        if not re.search(r'<meta name="description" content="[^"]+"', head):
+            raise ValueError(f"Missing description: {url}")
+        schemas = re.findall(r'<script type="application/ld\+json">(.*?)</script>', head, re.S)
+        if not schemas or any(json.loads(item).get("url") != url for item in schemas):
+            raise ValueError(f"Invalid structured data: {url}")
+        for href in re.findall(r'<link rel="alternate" type="(?:application/json|text/markdown|text/plain)" href="([^"]+)"', head):
+            if not href.startswith(base) or not (site / unquote(html.unescape(href[len(base):]))).is_file():
+                raise ValueError(f"Missing alternate for {url}: {href}")
+    return len(urls)
+
+
 if __name__ == "__main__":
+    print("Verified", verify_search(Path(sys.argv[1])), "canonical sitemap URLs")
     count, records = verify_site(Path(sys.argv[1]))
     print(f"Verified {count} build rows against {records} receipts")
