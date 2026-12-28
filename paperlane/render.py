@@ -1420,6 +1420,29 @@ def append_artifact_feed(path, index):
     path.write_text(ET.tostring(root, encoding="unicode", xml_declaration=True) + "\n")
 
 
+def reviewed_citations(out, refs, kept, base, built):
+    """Keep links usable after a prior-work citation is removed from discovery."""
+    for ref in refs:
+        source, pid = paper_requests.parse_ref(ref)
+        slug = catalogue_slug({"source": source, "id": pid})
+        if slug in kept:
+            continue
+        domain = "arxiv.org" if source == "arxiv" else "hexagonmath.org"
+        original = f"https://{domain}/abs/{pid}"
+        check = f"{base}/check.html?paper=" + urllib.parse.quote(ref, safe="")
+        note = ("The repository we previously linked cited this paper as related work. "
+                "We removed the link because its build does not establish a Lean check for this paper.")
+        body = (f'<div class="wrap prose"><p class="kicker mono">{esc(ref)}</p>'
+                f'<h1>Repository link corrected</h1><p>{note}</p>'
+                f'<p><a class="btn ghost" href="{esc(check)}">Check this paper</a></p>'
+                f'<p><a href="{esc(original)}">Read the paper ↗</a></p></div>')
+        path = f"p/{slug}.html"
+        (out / path).write_text(page(f"{ref} · Link corrected · Paperlane", body, "../", built,
+                                    note, base, "single", "", path, '<meta name="robots" content="noindex,follow">'))
+        (out / "p" / f"{slug}.md").write_text(
+            f"# {ref} · Repository link corrected\n\n{note}\n\n[Original paper]({original}) · [Check this paper]({check})\n")
+
+
 def redirect_html(target):
     """Keep old reader links usable through the new catalogue search."""
     script = ('const target=new URL(' + json.dumps(target) + ',location.href);'
@@ -1685,6 +1708,7 @@ def build(days, out, base, built_dt=None, goatcounter=None, lean=None, licences=
     (out / "catalogue-cards.json").write_text(json.dumps(cards, ensure_ascii=False, separators=(",", ":")) + "\n")
     (out / "about.html").write_text(catalogue_about(base, built))
     kept = {catalogue_slug(p) for p, _ in entries}
+    reviewed_citations(out, leancheck.load("data/reviewed-citations.json").get("papers", []), kept, base, built)
     paths = lean_site(out, lean, arxiv_days, kept, base, built, licences, history, hex_days)
     paths += artifact_site(out, source_builds, base, built)
     catalogue = {"schema": 1, "generated": built, "papers": {f'{p["source"]}:{p["id"]}': {"source": p["source"], "id": p["id"], "version": p.get("version"), "title": p["title"], "authors": p.get("authors", []), "url": p["links"]["abs"], "page": f"{base}/p/{catalogue_slug(p)}.html", "repos": [{"repo": g["repo"], "linked_version": g.get("linked_version"), "discovery": g.get("discovery"), "discovery_url": g.get("discovery_url"), "related_paper": g.get("related_paper"), "linked_revision": g.get("linked_revision"), "status": project_status(g["repo"], leancheck.linked_result(g, lean), lean, g), "url": f"https://github.com/{g['repo']}"} for g in p["signals"]["github"]], "status": catalogue_status(p, lean), "source_artifact": p.get("source_artifact"), "listed": day["date"]} for p, day in entries}}

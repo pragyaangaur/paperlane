@@ -436,6 +436,23 @@ class InspectionScriptTests(unittest.TestCase):
 
 
 class PublicEvidenceTests(unittest.TestCase):
+    def test_citation_correction_preserves_links_and_yields_to_real_results(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "p").mkdir()
+            active = out / "p/2601.12345.html"
+            active.write_text("current evidence")
+            render.reviewed_citations(out, ["arxiv:2601.12345", "arxiv:2601.99999"],
+                                      {"2601.12345"}, "https://example.org", "2026-12-28")
+            self.assertEqual(active.read_text(), "current evidence")
+            corrected = (out / "p/2601.99999.html").read_text()
+            self.assertIn('content="noindex,follow"', corrected)
+            self.assertIn('check.html?paper=arxiv%3A2601.99999', corrected)
+            self.assertNotIn('run=1', corrected)
+            self.assertIn('https://arxiv.org/abs/2601.99999', (out / "p/2601.99999.md").read_text())
+
     def test_duplicate_search_titles_are_compared_as_readable_text(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
