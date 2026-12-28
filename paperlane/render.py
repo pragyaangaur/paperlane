@@ -544,7 +544,7 @@ def changes_html(current, history):
                 if names:
                     changes.append(f'<li>{label} · {esc(", ".join(names))}</li>')
     summary = '<ul>' + "".join(changes) + '</ul>' if changes else '<p>No changes in the fields recorded by both checks.</p>'
-    return (f'<details class="technical-panel check-delta"><summary>Changes since the previous comparable check</summary>'
+    return (f'<details class="technical-panel check-delta" data-panel="changes"><summary>Changes since the previous comparable check</summary>'
             f'<p>Compared with <a href="../../{esc(receipt)}">the check on {esc(prior["checked_at"][:10])}</a> '
             'in the same project directory with matching targets. Only fields available in both checks are compared. '
             'The number of inspected declarations can change with inspection coverage.</p>' + summary + '</details>')
@@ -564,7 +564,7 @@ def checklist_html(r):
         steps.append('Check the paper version, theorem numbers and declaration names in the recorded mapping.')
     else:
         steps.append(f'Connect numbered results to Lean declarations with <a href="{REPO}/blob/main/docs/lean-records.md#author-supplied-mappings">paperlane.json</a>.')
-    return ('<details class="technical-panel"><summary>Reproducibility checklist for authors</summary><ol>'
+    return ('<details class="technical-panel" data-panel="checklist"><summary>Reproducibility checklist for authors</summary><ol>'
             + "".join(f"<li>{item}</li>" for item in steps) + '</ol></details>')
 
 
@@ -685,11 +685,11 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None, report=Non
 {changes_html(r, hist)}
 {checklist_html(r)}
 <h2>Paper{'' if len(papers) == 1 else 's'}</h2><ul class="lean-papers">{''.join(items) or '<li>Repository listed without an associated paper.</li>'}</ul>
-<details class="technical-panel"><summary>Full check details</summary>
+<details class="technical-panel" data-panel="details"><summary>Full check details</summary>
 {"".join(mapping_scope_html(r, p) for p, _ in papers)}<dl class="facts">{facts}</dl>
 {theorem_count_html(r)}{note}{assumed}{mapping_html(r, papers)}{theorem_report_html(r)}{history_html(hist, repo, prefix)}
 <p>A passing build means the project compiles at that revision. The formal statements and their relationship to the paper require their own review.</p></details>
-<details class="technical-panel"><summary>Badge options</summary><p>The badge updates with the newest check and links to this report.</p><div class="snippet"><div class="md-bar"><span class="mono">HTML</span><button type="button" class="link mono" data-copy-from="#snip-html" data-track="copy-badge-html">copy</button></div><pre id="snip-html">{esc(html_snip)}</pre></div><p><a href="{prefix}lean/{esc(report)}.json">Shields endpoint JSON</a></p></details></div>"""
+<details class="technical-panel" data-panel="badges"><summary>Badge options</summary><p>The badge updates with the newest check and links to this report.</p><div class="snippet"><div class="md-bar"><span class="mono">HTML</span><button type="button" class="link mono" data-copy-from="#snip-html" data-track="copy-badge-html">copy</button></div><pre id="snip-html">{esc(html_snip)}</pre></div><p><a href="{prefix}lean/{esc(report)}.json">Shields endpoint JSON</a></p></details></div>"""
     desc = f"{repo} · {result_status(r)} on {r['checked_at'][:10]}. Inspect the Lean toolchain, project scope and dated build evidence."
     url = f"{base}/lean/{report}.html"
     record = f"{base}/{record_path}"
@@ -851,7 +851,7 @@ def receipt_urls(base, record, result):
 
 def citation_link(record, result, prefix):
     path = citation_path(record, result)
-    return f'<a class="link mono" href="{prefix}{path}">Cite this check</a>' if path else ""
+    return f'<a class="link mono" data-cite-check href="{prefix}{path}">Cite this check</a>' if path else ""
 
 
 def write_citation(out, record, result, name, report, base, built):
@@ -885,7 +885,11 @@ A build alone cannot establish that the formal statements match the paper.</p>
 <button type="button" class="btn ghost" data-copy-from="#citation" data-track="copy-check-citation">Copy citation</button></div>"""
     target = out / path
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(page(f"{name} · {checked[:10]} · Paperlane", body, "../", built, description=citation, base=base, path=path))
+    description = f"Lean check of {name} at {revision[:12]} on {checked[:10]} · {status}. Dated build evidence and original JSON receipt."
+    metadata = structured_data("WebPage", name=f"Recorded Lean check of {name}", url=f"{base}/{path}",
+                               description=description, citation=f"{base}/{record}", relatedLink=f"{base}/{report}")
+    target.write_text(page(f"{name} · {checked[:10]} · {revision[:12]} · Paperlane", body, "../", built,
+                           description=description, base=base, path=path, metadata=metadata + alternate(f"{base}/{record}")))
 
 
 def write_evidence(out, repo, r, history, base="", built="", report=None):
@@ -1259,7 +1263,7 @@ def catalogue_paper_html(p, day, results, base, built):
     check = "../check.html?paper=" + urllib.parse.quote(ref, safe="")
     body = f"""<div class="wrap prose paper-report"><header class="issue-head"><p class="kicker mono">{source} · {esc(p['id'])}v{p.get('version', 1)}</p><h1>{tex_text(p['title'])}</h1><p class="authors">{esc(authors_text(p.get('authors', []), 12))}</p><p class="mono"><a href="{esc(p['links']['abs'])}">Read paper ↗</a> · <button type="button" class="link mono" data-share="paper">share</button> · <a href="{esc(correction)}">Report a correction ↗</a></p></header>
 <section class="simple-result"><div class="result-heading"><h2>Lean check</h2></div>{catalogue_links(p, results, '../', detailed=False)}<a class="btn ghost" href="{check}" data-run-paper-check="{esc(ref)}">Run a fresh check</a>{paper_check_note(p, ref, catalogue_status(p, results))}</section>
-<details class="technical-panel"><summary>More about the formalization</summary>{catalogue_links(p, results, '../')}{single_mapping_html(p)}<p><a href="{catalogue_slug(p)}.md">Paper and check details as Markdown</a> · <a href="../lean/v1/{p["source"]}/{anchor(p)}.json">Paper JSON</a></p></details></div>"""
+<details class="technical-panel" data-panel="formalization"><summary>More about the formalization</summary>{catalogue_links(p, results, '../')}{single_mapping_html(p)}<p><a href="{catalogue_slug(p)}.md">Paper and check details as Markdown</a> · <a href="../lean/v1/{p["source"]}/{anchor(p)}.json">Paper JSON</a></p></details></div>"""
     # The landing page describes an external paper. Keep the source as the
     # article identifier so search engines do not mistake us for its publisher.
     article = {"url": f"{base}/p/{catalogue_slug(p)}.html", "name": f"Lean check for {p['title']}",
@@ -1364,7 +1368,7 @@ def artifact_site(out, source_builds, base, built):
         history_links = "".join(f'<li>{esc(r["checked_at"])} · {esc(leancheck.label(r))} · <a href="{r["record_url"]}">record</a></li>' for r in reversed(records))
         badge_url = f"{base}/lean/artifacts/{source}/{slug}.svg"
         markdown = f"[![Paperlane Lean: {badge.value(result)}]({badge_url})]({base}/{report})"
-        body = f"""<div class="wrap prose lean-page simple-report"><header class="issue-head"><p class="kicker mono">{label} source files · {esc(versioned_id)}</p><h1>{esc(simple_status(result["status"]))}.</h1><p class="lede small">{esc(status_sentence(result["status"]))}</p></header><section class="simple-result">{f'<p class="result-error">{esc(result["detail"])}</p>' if result.get("detail") else ""}<div class="badge-actions"><img src="{slug}.svg" alt="{esc(badge.value(result))}"><button type="button" class="btn ghost" data-copy-from="#source-snippet">Copy badge</button>{citation_link(path, result, prefix)}<button type="button" class="link mono" data-share="source-build">Share</button></div><pre id="source-snippet" hidden>{esc(markdown)}</pre><p class="faint mono">Checked {esc(result["checked_at"][:10])} · <a href="{esc(result["source_url"])}">Source files ↗</a>{f' · <a href="{esc(result["run"])}">Build log ↗</a>' if result.get("run") else ""}</p></section><details class="technical-panel"><summary>Full check details</summary><dl class="facts">{summary}</dl>{theorem_count_html(result)}{theorem_report_html(result)}<h2>Check history</h2><ul>{history_links}</ul><p>The recorded SHA-256 identifies the exact archive used for the check.</p></details></div>"""
+        body = f"""<div class="wrap prose lean-page simple-report"><header class="issue-head"><p class="kicker mono">{label} source files · {esc(versioned_id)}</p><h1>{esc(simple_status(result["status"]))}.</h1><p class="lede small">{esc(status_sentence(result["status"]))}</p></header><section class="simple-result">{f'<p class="result-error">{esc(result["detail"])}</p>' if result.get("detail") else ""}<div class="badge-actions"><img src="{slug}.svg" alt="{esc(badge.value(result))}"><button type="button" class="btn ghost" data-copy-from="#source-snippet">Copy badge</button>{citation_link(path, result, prefix)}<button type="button" class="link mono" data-share="source-build">Share</button></div><pre id="source-snippet" hidden>{esc(markdown)}</pre><p class="faint mono">Checked {esc(result["checked_at"][:10])} · <a href="{esc(result["source_url"])}">Source files ↗</a>{f' · <a href="{esc(result["run"])}">Build log ↗</a>' if result.get("run") else ""}</p></section><details class="technical-panel" data-panel="details"><summary>Full check details</summary><dl class="facts">{summary}</dl>{theorem_count_html(result)}{theorem_report_html(result)}<h2>Check history</h2><ul>{history_links}</ul><p>The recorded SHA-256 identifies the exact archive used for the check.</p></details></div>"""
 
         page_path.write_text(page(f"{label} source build {versioned_id} · Paperlane", body, prefix, built, description=f"Lean build of {label} {versioned_id} source files · {result_status(result)}. Inspect the archive checksum and build evidence.", base=base, kind="lean-repo", path=report, metadata=structured_data("WebPage", name=f"{label} source build {versioned_id}", url=f"{base}/{report}", citation=records[-1]["record_url"]) + alternate(records[-1]["record_url"])))
         (page_path.parent / f"{slug}.svg").write_text(badge.svg(result))

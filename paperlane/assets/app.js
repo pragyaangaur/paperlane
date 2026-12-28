@@ -483,7 +483,6 @@
     function startOneOff() {
       if (!api || busy) return;
       busy = true; clearInterval(timer); timer = null; ticket = null; lastValue = null; lastHTML = null;
-      track("request-paper-check");
       pane.innerHTML = heading(ref.url, lookupKnown(indexData)) + '<p>Starting your check…</p>';
       fetch(api + "/api/check", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({paper: ref.key})}).then(async function (response) {
         var value = await response.json();
@@ -564,7 +563,6 @@
           if (fresh || !known || !known.projects.some(function (p) { return p.checked_at; })) {
             startOneOff(); return;
           }
-          track("published-check-hit");
         }
         draw(data);
       }).catch(function () {
@@ -606,9 +604,16 @@
       }
     });
     $("[data-feedback-link]", panel).addEventListener("click", function () { track("report-correction-open"); });
-    var details = $(".simple-report .technical-panel");
-    if (details) details.addEventListener("toggle", function () {
-      if (details.open) track("report-details-open");
+  }
+
+  function publicEvidenceEvents() {
+    $$("details[data-panel]").forEach(function (details) {
+      details.addEventListener("toggle", function () {
+        if (details.open) track("report-" + details.dataset.panel + "-open");
+      });
+    });
+    $$("[data-cite-check]").forEach(function (link) {
+      link.addEventListener("click", function () { track("open-check-citation"); });
     });
   }
 
@@ -786,6 +791,7 @@
     checkForms();
     paperCheckPage();
     reportFeedback();
+    publicEvidenceEvents();
     $$("[data-code-suggestion]").forEach(function (link) {
       link.addEventListener("click", function () { track("paper-code-suggestion-open"); });
     });
