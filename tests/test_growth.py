@@ -375,3 +375,20 @@ class ScopeReviewTests(unittest.TestCase):
         self.assertEqual(leancheck.proof_directory(k, sha, folder), "CORNER_LAWS_FOCUSED_20260912/work/lean")
         self.assertEqual(leancheck.proof_directory(k, "0"*40, folder), folder)
         self.assertEqual(leancheck.proof_directory(k, sha, "other"), "other")
+
+
+class InspectionScriptTests(unittest.TestCase):
+    def test_large_module_sets_do_not_generate_deep_lean_lists(self):
+        modules = [f"Paper.Chapter{i}" for i in range(3000)]
+        script = leancheck.axiom_script(modules)
+        self.assertIn('splitOn " "', script)
+        self.assertIn('import Paper.Chapter2999\n', script)
+        self.assertNotIn('`Paper.Chapter2999', script)
+        self.assertIn("PAPERLANE_ROW_UNAVAILABLE", script)
+
+    def test_omitted_row_keeps_report_incomplete(self):
+        text = "PAPERLANE_THEOREM_TOTAL 2\nPAPERLANE_ROW_UNAVAILABLE\n"
+        text += 'PAPERLANE_THEOREM_ROW {"name":"one","statement":"True","axioms":[]}\nPAPERLANE_THEOREM_DONE\n'
+        report = leancheck.parse_theorem_report(text)
+        self.assertEqual([r["name"] for r in report["rows"]], ["one"])
+        self.assertFalse(report["complete"])

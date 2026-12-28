@@ -143,7 +143,7 @@ STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 # sorryAx is counted as sorry warnings, so it is not listed again as an axiom.
 IGNORED_AXIOMS = STANDARD_AXIOMS | {"sorryAx"}
 AXIOM_MINUTES = 20
-MAX_SEPARATE_MODULES = 16
+MAX_SEPARATE_MODULES = 32
 MAX_AXIOMS = 50
 MAX_THEOREM_ROWS = 50
 MAX_STATEMENT = 4000
@@ -177,15 +177,21 @@ def axiom_script(modules, preferred=()):
     one shared visited set, which is what #print axioms does for one theorem at a time.
     """
     imports = "\n".join(f"import {m}" for m in modules)
-    mods = ", ".join(f"`{m}" for m in modules)
+    # Large List Name literals overflow the Lean code generator's recursion
+    # limit. Split validated module identifiers at runtime instead.
+    if len(modules) > 128:
+        mods = f'({json.dumps(" ".join(modules))}.splitOn " ").map String.toName'
+    else:
+        mods = "([" + ", ".join(f"`{m}" for m in modules) + "] : List Name)"
     names = ", ".join(json.dumps(n, ensure_ascii=False) for n in preferred)
     selection = "author-prioritised" if preferred else "alphabetical"
     return f"""import Lean
 {imports}
+set_option maxRecDepth 4096 in
 open Lean Elab Command in
 #eval show CommandElabM Unit from do
   let env ← getEnv
-  let mine : NameSet := ([{mods}] : List Name).foldl (fun s n => s.insert n) {{}}
+  let mine : NameSet := ({mods}).foldl (fun s n => s.insert n) {{}}
   let names := env.header.moduleNames
   let mut stack : Array Name := #[]
   let mut authored : Array Name := #[]
@@ -245,25 +251,29 @@ open Lean Elab Command in
   IO.println "PAPERLANE_THEOREM_SELECTION {selection}"
   IO.println s!"PAPERLANE_THEOREM_TOTAL {{ordered.size}}"
   for n in ordered.extract 0 {MAX_THEOREM_ROWS} do
-    let some ci := env.find? n | continue
-    let dependencies ← collectAxioms n
-    let (statement, expanded) ← liftTermElabM do
-      let fmt ← Meta.ppExpr ci.type
-      let head ← Meta.whnf ci.type
-      let unfolded ← Meta.ppExpr head
-      pure (fmt.pretty, unfolded.pretty)
-    let hypotheses ← liftTermElabM do
-      Meta.forallTelescopeReducing ci.type fun xs _ => do
-        let mut out : Array Json := #[]
-        for x in xs do
-          let localDecl ← x.fvarId!.getDecl
-          if ← Meta.isProp localDecl.type then
-            let ty ← Meta.ppExpr localDecl.type
-            out := out.push (Json.mkObj [("name", toJson localDecl.userName.toString), ("type", toJson ty.pretty)])
-        return out
-    let row := Json.mkObj [("name", toJson n.toString), ("statement", toJson statement),
-      ("expanded_statement", toJson expanded), ("axioms", toJson (dependencies.map Name.toString)), ("hypotheses", toJson hypotheses)]
-    IO.println s!"PAPERLANE_THEOREM_ROW {{row.compress}}"
+    try
+      let some ci := env.find? n | continue
+      let dependencies ← collectAxioms n
+      let (statement, expanded) ← liftTermElabM do
+        let fmt ← Meta.ppExpr ci.type
+        let head ← Meta.whnf ci.type
+        let unfolded ← Meta.ppExpr head
+        pure (fmt.pretty, unfolded.pretty)
+      let hypotheses ← liftTermElabM do
+        Meta.forallTelescopeReducing ci.type fun xs _ => do
+          let mut out : Array Json := #[]
+          for x in xs do
+            let localDecl ← x.fvarId!.getDecl
+            if ← Meta.isProp localDecl.type then
+              let ty ← Meta.ppExpr localDecl.type
+              out := out.push (Json.mkObj [("name", toJson localDecl.userName.toString), ("type", toJson ty.pretty)])
+          return out
+      let row := Json.mkObj [("name", toJson n.toString), ("statement", toJson statement),
+        ("expanded_statement", toJson expanded), ("axioms", toJson (dependencies.map Name.toString)), ("hypotheses", toJson hypotheses)]
+      IO.println s!"PAPERLANE_THEOREM_ROW {{row.compress}}"
+    catch _ =>
+      -- One unprintable statement must not discard the dependency summary.
+      IO.println "PAPERLANE_ROW_UNAVAILABLE"
   IO.println "PAPERLANE_THEOREM_DONE"
 """
 
