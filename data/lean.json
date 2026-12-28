@@ -1010424,15 +1010424,20 @@
   "commit": "cf392ad5009127973069bd63a5f730745f4780d5",
   "toolchain": "leanprover/lean4:v4.36.0",
   "status": "builds",
+  "depends_on_sorry": false,
   "sorries": 0,
-  "seconds": 403,
+  "seconds": 625,
   "detail": "",
   "minutes": 90,
   "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
   "reason": null,
   "lean_errors": 0,
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "source": "default branch",
+  "requested_commit": null,
   "theorems": 5429,
   "axioms": [],
   "axiom_note": "",
@@ -1010442,12 +1010447,1369 @@
    "types": 153,
    "axioms": 0
   },
+  "theorem_report": {
+   "total": 2180,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "TSGA.AxialGasInvariant.localEnergy_azimuthalFrame",
+     "statement": "\u2200 {F : TSGA.GasEnergies},\n  TSGA.AxialGasInvariant F \u2192\n    \u2200 (D : TSGA.Density) (\u03c6 : TSGA.Phase),\n      TSGA.Localization.localEnergy F (D.azimuthalFrame \u03c6) \u03c6 = TSGA.Localization.localEnergy F D \u03c6",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hspin",
+       "type": "TSGA.AxialGasInvariant F",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.AzimuthalWeakRules.phase_product",
+     "statement": "\u2200 {\u03c6 : TSGA.Phase},\n  TSGA.AzimuthalWeakRules \u03c6 \u2192\n    \u2200 (i : Fin 3) (u du : TSGA.Position \u2192 \u2102),\n      TSGA.WeakPartialOn Set.univ i u du \u2192\n        TSGA.WeakPartialOn Set.univ i (fun x => TSGA.phaseFactor (\u03c6.value x) * u x) fun x =>\n          TSGA.phaseFactor (\u03c6.value x) * (du x + Complex.I * (u x * \u2191((\u03c6.grad x).ofLp i)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "TSGA.AzimuthalWeakRules \u03c6",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "TSGA.WeakPartialOn Set.univ i u du",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.BulkRegime.TileInput.bound",
+     "statement": "\u2200 {mode : TSGA.BulkRegime} {p \u03b8 \u03b4 A mass gradient X : \u211d},\n  mode.TileInput p \u03b8 \u03b4 A mass gradient X \u2192\n    3 < p \u2192 2 \u2264 p * \u03b8 \u2192 0 < \u03b4 \u2192 0 \u2264 A \u2192 0 \u2264 mass \u2192 0 \u2264 gradient \u2192 X \u2264 A * (\u03b4 * mass + gradient / \u03b4 ^ mode.exponent p \u03b8)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "mode.TileInput p \u03b8 \u03b4 A mass gradient X",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "3 < p",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b8p",
+       "type": "2 \u2264 p * \u03b8",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b4",
+       "type": "0 < \u03b4",
+       "type_truncated": false
+      },
+      {
+       "name": "hA",
+       "type": "0 \u2264 A",
+       "type_truncated": false
+      },
+      {
+       "name": "hmass",
+       "type": "0 \u2264 mass",
+       "type_truncated": false
+      },
+      {
+       "name": "hgrad",
+       "type": "0 \u2264 gradient",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.BulkRegime.combined_bound",
+     "statement": "\u2200 (mode : TSGA.BulkRegime) {p \u03b8 \u03b5 V r \u03c9 G : \u211d},\n  3 < p \u2192\n    2 \u2264 p * \u03b8 \u2192\n      0 < \u03b5 \u2192\n        0 < V \u2192\n          0 < r \u2192\n            0 \u2264 \u03c9 \u2192\n              V * \u03c9 ^ p \u2264 \u03b5 ^ (-p) * G \u2192\n                V * (r ^ (4 / 3) + r ^ (5 / 3)) * (\u03c9 / r ^ mode.densityPower p \u03b8) ^ mode.holderPower p \u03b8 \u2264\n                  2 * (\u03b5 * V * (r + r ^ 2) + G / \u03b5 ^ mode.exponent p \u03b8)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "3 < p",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b8p",
+       "type": "2 \u2264 p * \u03b8",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "hV",
+       "type": "0 < V",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c9",
+       "type": "0 \u2264 \u03c9",
+       "type_truncated": false
+      },
+      {
+       "name": "hMorrey",
+       "type": "V * \u03c9 ^ p \u2264 \u03b5 ^ (-p) * G",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.BulkRegime.density_power_le",
+     "statement": "\u2200 {r \u03b3 : \u211d}, 0 < r \u2192 \u03b3 \u2208 Set.Icc 1 2 \u2192 r ^ \u03b3 \u2264 r + r ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b3",
+       "type": "\u03b3 \u2208 Set.Icc 1 2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.BulkRegime.largeOscillation_bound",
+     "statement": "\u2200 (mode : TSGA.BulkRegime) {p \u03b8 \u03b5 V r v \u03c9 G \u03ba : \u211d},\n  3 < p \u2192\n    2 \u2264 p * \u03b8 \u2192\n      0 < \u03b5 \u2192\n        0 < V \u2192\n          0 \u2264 v \u2192\n            v \u2264 r \u2192\n              0 \u2264 \u03c9 \u2192\n                0 \u2264 G \u2192\n                  0 < \u03ba \u2192\n                    \u03ba * r ^ mode.densityPower p \u03b8 \u2264 \u03c9 \u2192\n                      V * \u03c9 ^ p \u2264 \u03b5 ^ (-p) * G \u2192\n                        V * (v ^ (4 / 3) + v ^ (5 / 3)) * \u03ba ^ mode.holderPower p \u03b8 \u2264\n                          2 * (\u03b5 * V * (v + v ^ 2) + G / \u03b5 ^ mode.exponent p \u03b8)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "3 < p",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b8p",
+       "type": "2 \u2264 p * \u03b8",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "hV",
+       "type": "0 < V",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "0 \u2264 v",
+       "type_truncated": false
+      },
+      {
+       "name": "hvr",
+       "type": "v \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c9",
+       "type": "0 \u2264 \u03c9",
+       "type_truncated": false
+      },
+      {
+       "name": "hG",
+       "type": "0 \u2264 G",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba",
+       "type": "0 < \u03ba",
+       "type_truncated": false
+      },
+      {
+       "name": "hlarge",
+       "type": "\u03ba * r ^ mode.densityPower p \u03b8 \u2264 \u03c9",
+       "type_truncated": false
+      },
+      {
+       "name": "hMorrey",
+       "type": "V * \u03c9 ^ p \u2264 \u03b5 ^ (-p) * G",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.BulkRegime.nativeReplacement_at_two_div",
+     "statement": "\u2200 {p : \u211d}, 3 < p \u2192 p + max p (3 * (2 / p) * p - 3) - 1 = 2 * p - 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "3 < p",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.BulkRegime.nativeReplacement_eq_polarized",
+     "statement": "\u2200 (p \u03b8 : \u211d), p + max p (3 * \u03b8 * p - 3) - 1 = TSGA.polarizedBulkExponent p \u03b8",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.BulkRegime.oscillation_bound",
+     "statement": "\u2200 (mode : TSGA.BulkRegime) {p \u03b8 m \u03b5 V r \u03c9 G : \u211d},\n  3 < p \u2192\n    2 \u2264 p * \u03b8 \u2192\n      m \u2208 Set.Icc (4 / 3) (5 / 3) \u2192\n        0 < \u03b5 \u2192\n          0 < V \u2192\n            0 < r \u2192\n              0 \u2264 \u03c9 \u2192\n                V * \u03c9 ^ p \u2264 \u03b5 ^ (-p) * G \u2192\n                  V * r ^ m * (\u03c9 / r ^ mode.densityPower p \u03b8) ^ mode.holderPower p \u03b8 \u2264\n                    \u03b5 * V * (r + r ^ 2) + G / \u03b5 ^ mode.exponent p \u03b8",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "3 < p",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b8p",
+       "type": "2 \u2264 p * \u03b8",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "m \u2208 Set.Icc (4 / 3) (5 / 3)",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "hV",
+       "type": "0 < V",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c9",
+       "type": "0 \u2264 \u03c9",
+       "type_truncated": false
+      },
+      {
+       "name": "hMorrey",
+       "type": "V * \u03c9 ^ p \u2264 \u03b5 ^ (-p) * G",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.BulkRegime.replacementExponent_le",
+     "statement": "\u2200 (mode : TSGA.BulkRegime) (p \u03b8 : \u211d), mode.replacementExponent p \u03b8 \u2264 mode.exponent p \u03b8",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.BulkRegime.replacement_cost_le",
+     "statement": "\u2200 (mode : TSGA.BulkRegime) (p \u03b8 : \u211d) {\u03b4 X : \u211d},\n  0 < \u03b4 \u2192 \u03b4 \u2264 1 \u2192 0 \u2264 X \u2192 X / \u03b4 ^ mode.replacementExponent p \u03b8 \u2264 X / \u03b4 ^ mode.exponent p \u03b8",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b4",
+       "type": "0 < \u03b4",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b4\u2081",
+       "type": "\u03b4 \u2264 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hX",
+       "type": "0 \u2264 X",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.BulkRegime.root_le_densityPower",
+     "statement": "\u2200 (mode : TSGA.BulkRegime) {p \u03b8 : \u211d}, 0 < p \u2192 2 \u2264 p * \u03b8 \u2192 1 / p \u2264 mode.densityPower p \u03b8",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "0 < p",
+       "type_truncated": false
+      },
+      {
+       "name": "hp\u03b8",
+       "type": "2 \u2264 p * \u03b8",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Density.azimuthalFrame_power_lower_real",
+     "statement": "\u2200 (D : TSGA.Density) (\u03c6 : TSGA.Phase) (s : \u211d) (a : TSGA.Position \u2192 \u211d),\n  (\u2200 (x : TSGA.Position), TSGA.transverseMagnetization (D.matrix x) = \u2191(a x) * TSGA.phaseFactor (\u03c6.value x)) \u2192\n    \u2200 (x : TSGA.Position), (D.azimuthalFrame \u03c6).power s x 1 0 = \u2191((D.azimuthalFrame \u03c6).power s x 1 0).re",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03bc",
+       "type": "\u2200 (x : TSGA.Position), TSGA.transverseMagnetization (D.matrix x) = \u2191(a x) * TSGA.phaseFactor (\u03c6.value x)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Density.charge_azimuthalFrame",
+     "statement": "\u2200 (D : TSGA.Density) (\u03c6 : TSGA.Phase) (x : TSGA.Position), (D.azimuthalFrame \u03c6).charge x = D.charge x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Density.charge_dilate",
+     "statement": "\u2200 (D : TSGA.Density) (L : \u211d) (x : TSGA.Position), (D.dilate L).charge x = D.charge (L\u207b\u00b9 \u2022 x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Density.charge_nonneg",
+     "statement": "\u2200 (D : TSGA.Density) (x : TSGA.Position), 0 \u2264 D.charge x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Density.charge_particleScale",
+     "statement": "\u2200 {N : \u211d},\n  0 < N \u2192\n    \u2200 (D : TSGA.Density),\n      \u222b (x : TSGA.Position), D.charge x = 1 \u2192 \u222b (x : TSGA.Position), (D.particleScale N).charge x = N",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hN",
+       "type": "0 < N",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "\u222b (x : TSGA.Position), D.charge x = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Density.cutoffSpiral_affinePhase",
+     "statement": "\u2200 (D : TSGA.Density) (\u03c6 : TSGA.Phase) (x : TSGA.Position) (f : TSGA.Position \u2192 \u211d) (h : TSGA.Position),\n  TSGA.SSW.cutoffSpiral f ((TSGA.Localization.rotatedDensity D \u03c6).matrix x) (\u03c6.grad x) h =\n    \u2191(f h) \u2022 TSGA.rotate (\u03c6.value x + inner \u211d (\u03c6.grad x) h) (D.matrix x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Density.positive",
+     "statement": "\u2200 (self : TSGA.Density) (x : TSGA.Position), Matrix.PosSemidef (self.matrix x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Density.power_dilate",
+     "statement": "\u2200 (D : TSGA.Density) (L a : \u211d) (x : TSGA.Position), (D.dilate L).power a x = D.power a (L\u207b\u00b9 \u2022 x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Density.rotate_azimuthalFrame",
+     "statement": "\u2200 (D : TSGA.Density) (\u03c6 : TSGA.Phase) (x : TSGA.Position),\n  TSGA.rotate (\u03c6.value x) ((D.azimuthalFrame \u03c6).matrix x) = D.matrix x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Density.rotate_power_azimuthalFrame",
+     "statement": "\u2200 (D : TSGA.Density) (\u03c6 : TSGA.Phase) (s : \u211d) (x : TSGA.Position),\n  TSGA.rotate (\u03c6.value x) ((D.azimuthalFrame \u03c6).power s x) = D.power s x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Density.sqrt_mul_self",
+     "statement": "\u2200 (D : TSGA.Density) (x : TSGA.Position), D.power (1 / 2) x * D.power (1 / 2) x = D.matrix x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.DensityRegular.aemeasurable_matrix",
+     "statement": "\u2200 {D : TSGA.Density} {p \u03b8 : \u211d} {S T : TSGA.MatrixGradient},\n  TSGA.DensityRegular D p \u03b8 S T \u2192 AEMeasurable D.matrix MeasureTheory.volume",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "TSGA.DensityRegular D p \u03b8 S T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.DensityRegular.charge_L1",
+     "statement": "\u2200 {D : TSGA.Density} {p \u03b8 : \u211d} {S T : TSGA.MatrixGradient},\n  TSGA.DensityRegular D p \u03b8 S T \u2192 MeasureTheory.Integrable D.charge MeasureTheory.volume",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "TSGA.DensityRegular D p \u03b8 S T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.DensityRegular.charge_L2",
+     "statement": "\u2200 {D : TSGA.Density} {p \u03b8 : \u211d} {S T : TSGA.MatrixGradient},\n  TSGA.DensityRegular D p \u03b8 S T \u2192 MeasureTheory.MemLp D.charge 2 MeasureTheory.volume",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "TSGA.DensityRegular D p \u03b8 S T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.DensityRegular.dilate",
+     "statement": "\u2200 {D : TSGA.Density} {p \u03b8 : \u211d} {S T : TSGA.MatrixGradient},\n  TSGA.DensityRegular D p \u03b8 S T \u2192\n    \u2200 {L : \u211d}, 0 < L \u2192 TSGA.DensityRegular (D.dilate L) p \u03b8 (TSGA.dilatedGradient S L) (TSGA.dilatedGradient T L)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "TSGA.DensityRegular D p \u03b8 S T",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.DensityRegular.sqrt_L2",
+     "statement": "\u2200 {D : TSGA.Density} {p \u03b8 : \u211d} {S T : TSGA.MatrixGradient},\n  TSGA.DensityRegular D p \u03b8 S T \u2192 MeasureTheory.MemLp (TSGA.matrixGradNorm S) 2 MeasureTheory.volume",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "TSGA.DensityRegular D p \u03b8 S T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.DensityRegular.sqrt_gradient",
+     "statement": "\u2200 {D : TSGA.Density} {p \u03b8 : \u211d} {S T : TSGA.MatrixGradient},\n  TSGA.DensityRegular D p \u03b8 S T \u2192 TSGA.IsMatrixGradientOn Set.univ (D.power (1 / 2)) S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "TSGA.DensityRegular D p \u03b8 S T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.DensityRegular.theta_Lp",
+     "statement": "\u2200 {D : TSGA.Density} {p \u03b8 : \u211d} {S T : TSGA.MatrixGradient},\n  TSGA.DensityRegular D p \u03b8 S T \u2192 MeasureTheory.MemLp (TSGA.matrixGradNorm T) (ENNReal.ofReal p) MeasureTheory.volume",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "TSGA.DensityRegular D p \u03b8 S T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.DensityRegular.theta_gradient",
+     "statement": "\u2200 {D : TSGA.Density} {p \u03b8 : \u211d} {S T : TSGA.MatrixGradient},\n  TSGA.DensityRegular D p \u03b8 S T \u2192 TSGA.IsMatrixGradientOn Set.univ (D.power \u03b8) T",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "TSGA.DensityRegular D p \u03b8 S T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.ExtendedSharpTSGAEstimate.gradientForm",
+     "statement": "\u2200 {F : TSGA.GasEnergies} {p \u03b8 C : \u211d},\n  TSGA.ExtendedSharpTSGAEstimate F p \u03b8 C \u2192\n    TSGA.AxialGasInvariant F \u2192\n      \u2200 (D : TSGA.Density) (\u03c6 : TSGA.Phase) (S T G : TSGA.MatrixGradient),\n        TSGA.DensityRegular (D.azimuthalFrame \u03c6) p \u03b8 S T \u2192\n          TSGA.IsMatrixGradientOn Set.univ ((D.azimuthalFrame \u03c6).power (1 / p)) G \u2192\n            MeasureTheory.MemLp (TSGA.matrixGradNorm G) (ENNReal.ofReal p) MeasureTheory.volume \u2192\n              TSGA.ManuscriptPhase (D.azimuthalFrame \u03c6) p \u03c6 G \u2192\n                \u2200 {\u03b5 : \u211d},\n                  0 < \u03b5 \u2192\n                    TSGA.GradientFormBound F D \u03c6\n                      (TSGA.withPhaseRemainders (D.azimuthalFrame \u03c6) p \u03c6 G\n                        (TSGA.tsgaError (D.azimuthalFrame \u03c6) \u03c6 S T G p (2 * p - 1) C \u03b5 +\n                          C / \u03b5 ^ (2 * p - 1) * \u222b (x : TSGA.Position), TSGA.matrixGradNorm G x ^ p))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "TSGA.ExtendedSharpTSGAEstimate F p \u03b8 C",
+       "type_truncated": false
+      },
+      {
+       "name": "hspin",
+       "type": "TSGA.AxialGasInvariant F",
+       "type_truncated": false
+      },
+      {
+       "name": "hD",
+       "type": "TSGA.DensityRegular (D.azimuthalFrame \u03c6) p \u03b8 S T",
+       "type_truncated": false
+      },
+      {
+       "name": "hG",
+       "type": "TSGA.IsMatrixGradientOn Set.univ ((D.azimuthalFrame \u03c6).power (1 / p)) G",
+       "type_truncated": false
+      },
+      {
+       "name": "hLp",
+       "type": "MeasureTheory.MemLp (TSGA.matrixGradNorm G) (ENNReal.ofReal p) MeasureTheory.volume",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c6",
+       "type": "TSGA.ManuscriptPhase (D.azimuthalFrame \u03c6) p \u03c6 G",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.ExtendedTSGAEstimate.gradientForm",
+     "statement": "\u2200 {F : TSGA.GasEnergies} {classOf : TSGA.Density \u2192 Prop} {p \u03b8 b C : \u211d},\n  TSGA.ExtendedTSGAEstimate F classOf p \u03b8 b C \u2192\n    TSGA.AxialGasInvariant F \u2192\n      \u2200 (D : TSGA.Density) (\u03c6 : TSGA.Phase) (S T G : TSGA.MatrixGradient),\n        classOf (D.azimuthalFrame \u03c6) \u2192\n          TSGA.DensityRegular (D.azimuthalFrame \u03c6) p \u03b8 S T \u2192\n            TSGA.ManuscriptPhase (D.azimuthalFrame \u03c6) p \u03c6 G \u2192\n              \u2200 {\u03b5 : \u211d},\n                0 < \u03b5 \u2192\n                  TSGA.GradientFormBound F D \u03c6\n                    (TSGA.withPhaseRemainders (D.azimuthalFrame \u03c6) p \u03c6 G\n                      (TSGA.tsgaError (D.azimuthalFrame \u03c6) \u03c6 S T G p b C \u03b5))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "TSGA.ExtendedTSGAEstimate F classOf p \u03b8 b C",
+       "type_truncated": false
+      },
+      {
+       "name": "hspin",
+       "type": "TSGA.AxialGasInvariant F",
+       "type_truncated": false
+      },
+      {
+       "name": "hclass",
+       "type": "classOf (D.azimuthalFrame \u03c6)",
+       "type_truncated": false
+      },
+      {
+       "name": "hD",
+       "type": "TSGA.DensityRegular (D.azimuthalFrame \u03c6) p \u03b8 S T",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c6",
+       "type": "TSGA.ManuscriptPhase (D.azimuthalFrame \u03c6) p \u03c6 G",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.FiniteSpiral.correctedEnergy_concave",
+     "statement": "\u2200 {State : Type u_1} {stateEnergy : State \u2192 \u211d} {spinCurrent : State \u2192 TSGA.FiniteSpiral.Wavevector} {particles : \u211d}\n  {energy : TSGA.FiniteSpiral.Wavevector \u2192 \u211d},\n  TSGA.FiniteSpiral.VariationalFormula stateEnergy spinCurrent particles energy \u2192\n    ConcaveOn \u211d Set.univ fun q => energy q - \u2016q\u2016 ^ 2 / 4 * particles",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hvar",
+       "type": "TSGA.FiniteSpiral.VariationalFormula stateEnergy spinCurrent particles energy",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.FiniteSpiral.diagonalEnergy_le",
+     "statement": "\u2200 {SpiralState : Type u_2} {DiagonalState : Type u_3} {spiral : SpiralState \u2192 \u211d} {diagonal : DiagonalState \u2192 \u211d}\n  {spiralEnergy diagonalEnergy : \u211d},\n  IsGLB (Set.range spiral) spiralEnergy \u2192\n    IsGLB (Set.range diagonal) diagonalEnergy \u2192\n      \u2200 (average : SpiralState \u2192 DiagonalState),\n        (\u2200 (s : SpiralState), diagonal (average s) = spiral s) \u2192 diagonalEnergy \u2264 spiralEnergy",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hspiral",
+       "type": "IsGLB (Set.range spiral) spiralEnergy",
+       "type_truncated": false
+      },
+      {
+       "name": "hdiagonal",
+       "type": "IsGLB (Set.range diagonal) diagonalEnergy",
+       "type_truncated": false
+      },
+      {
+       "name": "haverage",
+       "type": "\u2200 (s : SpiralState), diagonal (average s) = spiral s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.FiniteSpiral.fullyPolarized_energy",
+     "statement": "\u2200 {State : Type u_1} {stateEnergy : State \u2192 \u211d} {momentum spinCurrent : State \u2192 TSGA.FiniteSpiral.Wavevector}\n  {particles c : \u211d} {energy : TSGA.FiniteSpiral.Wavevector \u2192 \u211d},\n  TSGA.FiniteSpiral.VariationalFormula stateEnergy spinCurrent particles energy \u2192\n    (\u2200 (s : State), spinCurrent s = c \u2022 momentum s) \u2192\n      \u2200 (boost : TSGA.FiniteSpiral.Wavevector \u2192 State \u2243 State),\n        (\u2200 (k : TSGA.FiniteSpiral.Wavevector) (s : State),\n            stateEnergy ((boost k) s) = stateEnergy s + 2 * inner \u211d k (momentum s) + \u2016k\u2016 ^ 2 * particles) \u2192\n          (\u2200 (k : TSGA.FiniteSpiral.Wavevector) (s : State), momentum ((boost k) s) = momentum s + particles \u2022 k) \u2192\n            \u2200 (q : TSGA.FiniteSpiral.Wavevector), energy q = energy 0 + \u2016q\u2016 ^ 2 / 4 * (1 - c ^ 2) * particles",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hvar",
+       "type": "TSGA.FiniteSpiral.VariationalFormula stateEnergy spinCurrent particles energy",
+       "type_truncated": false
+      },
+      {
+       "name": "haligned",
+       "type": "\u2200 (s : State), spinCurrent s = c \u2022 momentum s",
+       "type_truncated": false
+      },
+      {
+       "name": "henergy",
+       "type": "\u2200 (k : TSGA.FiniteSpiral.Wavevector) (s : State),\n  stateEnergy ((boost k) s) = stateEnergy s + 2 * inner \u211d k (momentum s) + \u2016k\u2016 ^ 2 * particles",
+       "type_truncated": false
+      },
+      {
+       "name": "hmomentum",
+       "type": "\u2200 (k : TSGA.FiniteSpiral.Wavevector) (s : State), momentum ((boost k) s) = momentum s + particles \u2022 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.FiniteSpiral.planar_energy_le",
+     "statement": "\u2200 {State : Type u_1} {stateEnergy : State \u2192 \u211d} {momentum spinCurrent : State \u2192 TSGA.FiniteSpiral.Wavevector}\n  {particles magnetization : \u211d} {energy : TSGA.FiniteSpiral.Wavevector \u2192 \u211d},\n  TSGA.FiniteSpiral.VariationalFormula stateEnergy spinCurrent particles energy \u2192\n    0 < particles \u2192\n      (\u2200 (s : State), \u2203 t, stateEnergy t = stateEnergy s \u2227 momentum t = 0 \u2227 spinCurrent t = 0) \u2192\n        \u2200 (boost : TSGA.FiniteSpiral.Wavevector \u2192 State \u2192 State),\n          (\u2200 (k : TSGA.FiniteSpiral.Wavevector) (s : State),\n              stateEnergy (boost k s) = stateEnergy s + 2 * inner \u211d k (momentum s) + \u2016k\u2016 ^ 2 * particles) \u2192\n            (\u2200 (k : TSGA.FiniteSpiral.Wavevector) (s : State),\n                spinCurrent (boost k s) = spinCurrent s + magnetization \u2022 k) \u2192\n              \u2200 (q : TSGA.FiniteSpiral.Wavevector),\n                energy q \u2264 energy 0 + \u2016q\u2016 ^ 2 / 4 * (particles - magnetization ^ 2 / particles)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hvar",
+       "type": "TSGA.FiniteSpiral.VariationalFormula stateEnergy spinCurrent particles energy",
+       "type_truncated": false
+      },
+      {
+       "name": "hparticles",
+       "type": "0 < particles",
+       "type_truncated": false
+      },
+      {
+       "name": "hsymmetric",
+       "type": "\u2200 (s : State), \u2203 t, stateEnergy t = stateEnergy s \u2227 momentum t = 0 \u2227 spinCurrent t = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "henergy",
+       "type": "\u2200 (k : TSGA.FiniteSpiral.Wavevector) (s : State),\n  stateEnergy (boost k s) = stateEnergy s + 2 * inner \u211d k (momentum s) + \u2016k\u2016 ^ 2 * particles",
+       "type_truncated": false
+      },
+      {
+       "name": "hcurrent",
+       "type": "\u2200 (k : TSGA.FiniteSpiral.Wavevector) (s : State), spinCurrent (boost k s) = spinCurrent s + magnetization \u2022 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.FiniteSpiral.variationalFormula_of_rotation",
+     "statement": "\u2200 {State : Type u_1} {RotatedState : TSGA.FiniteSpiral.Wavevector \u2192 Type u_2} {stateEnergy : State \u2192 \u211d}\n  {rotatedEnergy : (q : TSGA.FiniteSpiral.Wavevector) \u2192 RotatedState q \u2192 \u211d}\n  {spinCurrent : State \u2192 TSGA.FiniteSpiral.Wavevector} {particles : \u211d} {energy : TSGA.FiniteSpiral.Wavevector \u2192 \u211d},\n  (\u2200 (q : TSGA.FiniteSpiral.Wavevector), IsGLB (Set.range (rotatedEnergy q)) (energy q)) \u2192\n    \u2200 (rotate : (q : TSGA.FiniteSpiral.Wavevector) \u2192 State \u2243 RotatedState q),\n      (\u2200 (q : TSGA.FiniteSpiral.Wavevector) (s : State),\n          rotatedEnergy q ((rotate q) s) = stateEnergy s - inner \u211d q (spinCurrent s) + \u2016q\u2016 ^ 2 / 4 * particles) \u2192\n        TSGA.FiniteSpiral.VariationalFormula stateEnergy spinCurrent particles energy",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hsearch",
+       "type": "\u2200 (q : TSGA.FiniteSpiral.Wavevector), IsGLB (Set.range (rotatedEnergy q)) (energy q)",
+       "type_truncated": false
+      },
+      {
+       "name": "hrotate",
+       "type": "\u2200 (q : TSGA.FiniteSpiral.Wavevector) (s : State),\n  rotatedEnergy q ((rotate q) s) = stateEnergy s - inner \u211d q (spinCurrent s) + \u2016q\u2016 ^ 2 / 4 * particles",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.GasEnergies.zero_mode",
+     "statement": "\u2200 (self : TSGA.GasEnergies) (M : TSGA.SpinMatrix), Matrix.PosSemidef M \u2192 self.ssw M 0 = self.ueg M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Matrix.PosSemidef M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.GradientFormBound.error",
+     "statement": "\u2200 {F : TSGA.GasEnergies} {D : TSGA.Density} {\u03c6 : TSGA.Phase} {rhs : WithTop \u211d},\n  TSGA.GradientFormBound F D \u03c6 rhs \u2192\n    \u2191|F.energy D.matrix - \u222b (x : TSGA.Position), TSGA.Localization.localEnergy F D \u03c6 x| \u2264 rhs",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "TSGA.GradientFormBound F D \u03c6 rhs",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.GradientFormBound.integrable",
+     "statement": "\u2200 {F : TSGA.GasEnergies} {D : TSGA.Density} {\u03c6 : TSGA.Phase} {rhs : WithTop \u211d},\n  TSGA.GradientFormBound F D \u03c6 rhs \u2192 MeasureTheory.Integrable (TSGA.Localization.localEnergy F D \u03c6) MeasureTheory.volume",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "TSGA.GradientFormBound F D \u03c6 rhs",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.GradientFormBound.reference",
+     "statement": "\u2200 {F : TSGA.GasEnergies} {D : TSGA.Density} {\u03c6 : TSGA.Phase} {rhs : WithTop \u211d},\n  TSGA.GradientFormBound F D \u03c6 rhs \u2192\n    \u222b (x : TSGA.Position), TSGA.Localization.localEnergy F (D.azimuthalFrame \u03c6) \u03c6 x =\n      \u222b (x : TSGA.Position), TSGA.Localization.localEnergy F D \u03c6 x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "TSGA.GradientFormBound F D \u03c6 rhs",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Islands.choose_island_radius",
+     "statement": "\u2200 {\u03b5 cap : \u211d},\n  0 < \u03b5 \u2192 \u03b5 \u2264 1 \u2192 0 \u2264 cap \u2192 \u2203 r, 1 \u2264 r \u2227 \u03b5 * r ^ 2 \u2264 1 \u2227 r\u207b\u00b9 ^ 2 + cap / \u03b5 * r ^ 2 \u2264 2 * (\u03b5 + \u221a(cap / \u03b5) + cap / \u03b5)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "he",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "he'",
+       "type": "\u03b5 \u2264 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "0 \u2264 cap",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Islands.choose_island_width",
+     "statement": "\u2200 {\u03b5 r D : \u211d},\n  0 < \u03b5 \u2192\n    \u03b5 \u2264 1 \u2192\n      1 \u2264 r \u2192\n        \u03b5 * r ^ 2 \u2264 1 \u2192\n          1 \u2264 D \u2192\n            have v := \u03b5 / 2;\n            have \u03b4 := r ^ (-(1 / 5)) / D;\n            0 < v \u2227\n              v \u2264 1 / 2 \u2227\n                0 < \u03b4 \u2227\n                  \u03b4 \u2264 r / D \u2227 1 / r * (1 + \u03b4\u207b\u00b9) \u2264 1 + D \u2227 \u03b4 ^ 3 / r + v * r ^ 2 + r ^ (1 / 3) * \u03b4 ^ (5 / 3) + \u03b4 ^ 2 \u2264 4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5'",
+       "type": "\u03b5 \u2264 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "1 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hmax",
+       "type": "\u03b5 * r ^ 2 \u2264 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hD",
+       "type": "1 \u2264 D",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Islands.corrected_mean",
+     "statement": "\u2200 {v m\u2081 m\u2082 : \u211d}, m\u2081 \u2260 0 \u2192 m\u2082 \u2260 0 \u2192 Real.exp (-v) + TSGA.Islands.coveredMean v / m\u2081 * m\u2081 = 1 \u2227 1 / m\u2082 * m\u2082 = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u2081",
+       "type": "m\u2081 \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u2082",
+       "type": "m\u2082 \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Islands.covariance_le_overlap",
+     "statement": "\u2200 {Y : Type u_1} [inst : MeasurableSpace Y] (rate : NNReal) {\u03bd : MeasureTheory.Measure Y}\n  [MeasureTheory.IsProbabilityMeasure \u03bd] {b c : Y \u2192 \u211d},\n  MeasureTheory.Integrable b \u03bd \u2192\n    MeasureTheory.Integrable c \u03bd \u2192\n      MeasureTheory.Integrable (fun y => b y * c y) \u03bd \u2192\n        (\u2200\u1d50 (y : Y) \u2202\u03bd, b y \u2208 Set.Icc 0 1 \u2227 c y \u2208 Set.Icc 0 1) \u2192\n          have cov :=\n            (TSGA.Islands.expect rate \u03bd fun n y => TSGA.Islands.uncovered b n y * TSGA.Islands.uncovered c n y) -\n              TSGA.Islands.expect rate \u03bd (TSGA.Islands.uncovered b) *\n                TSGA.Islands.expect rate \u03bd (TSGA.Islands.uncovered c);\n          0 \u2264 cov \u2227 cov \u2264 \u2191rate * \u222b (y : Y), b y * c y \u2202\u03bd",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.TSGA.PoissonIslands.3765570181._hygCtx._hyg.11",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "MeasureTheory.Integrable b \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "MeasureTheory.Integrable c \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "hbc",
+       "type": "MeasureTheory.Integrable (fun y => b y * c y) \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200\u1d50 (y : Y) \u2202\u03bd, b y \u2208 Set.Icc 0 1 \u2227 c y \u2208 Set.Icc 0 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Islands.coveredMean_half",
+     "statement": "\u2200 {s : \u211d}, 0 < s \u2192 s \u2264 1 \u2192 s / 2 \u2264 TSGA.Islands.coveredMean s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "hs'",
+       "type": "s \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Islands.coveredMean_le",
+     "statement": "\u2200 {s : \u211d}, TSGA.Islands.coveredMean s \u2264 s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Islands.coveredMean_scaled",
+     "statement": "\u2200 {s a : \u211d}, 0 \u2264 a \u2192 a \u2264 1 \u2192 a * TSGA.Islands.coveredMean s \u2264 TSGA.Islands.coveredMean (a * s)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "0 \u2264 a",
+       "type_truncated": false
+      },
+      {
+       "name": "ha'",
+       "type": "a \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "TSGA.Islands.expect_exterior_integral",
+     "statement": "\u2200 {Y : Type u_1} [inst : MeasurableSpace Y] {Z : Type u_2} [inst_1 : MeasurableSpace Z] {\u03bc : MeasureTheory.Measure Z}\n  [MeasureTheory.SFinite \u03bc] (rate : NNReal) {\u03bd : MeasureTheory.Measure Y} [MeasureTheory.IsProbabilityMeasure \u03bd]\n  (b c : Z \u2192 Y \u2192 \u211d) (k h : Z \u2192 \u211d) (v : \u211d),\n  (\u2200\u1d50 (z : Z) \u2202\u03bc,\n      MeasureTheory.Integrable (b z) \u03bd \u2227\n        MeasureTheory.Integrable (c z) \u03bd \u2227\n          MeasureTheory.Integrable (fun y => b z y * c z y) \u03bd \u2227\n            \u2191rate * \u222b (y : Y), b z y \u2202\u03bd = v \u2227\n              \u2191rate * \u222b (y : Y), c z y \u2202\u03bd = v \u2227 \u2191rate * \u222b (y : Y), b z y * c z y \u2202\u03bd = v * h z) \u2192\n    (\u2200 (n : \u2115),\n        MeasureTheory.Integrable\n          (fun p => k p.2 * (TSGA.Islands.uncovered (b p.2) n p.1 * TSGA.Islands.uncovered (c p.2) n p.1))\n          ((MeasureTheory.Measure.pi fun x => \u03bd).prod \u03bc)) \u2192\n      MeasureTheory.Integrable\n          (fun p =>\n            \u222b (y : Fin p.1 \u2192 Y),\n              k p.2 *\n                (TSGA.Islands.uncovered (b p.2) p.1 y *\n                  TSGA.Islands.uncovered (c p.2) p.1 y) \u2202MeasureTheory.Measure.pi fun x => \u03bd)\n          ((ProbabilityTheory.poissonMeasure rate).prod \u03bc) \u2192\n        (TSGA.Islands.expect rate \u03bd fun n y =>\n            \u222b (z : Z), k z * (TSGA.Islands.uncovered (b z) n y * TSGA.Islands.uncovered (c z) n y) \u2202\u03bc) =\n          Real.exp (-(2 * v)) * \u222b (z : Z), Real.exp (v * h z) * k z \u2202\u03bc",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.TSGA.PoissonIslands.1536628176._hygCtx._hyg.12",
+       "type": "MeasureTheory.SFinite \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.TSGA.PoissonIslands.1536628176._hygCtx._hyg.20",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "hmark",
+       "type": "\u2200\u1d50 (z : Z) \u2202\u03bc,\n  MeasureTheory.Integrable (b z) \u03bd \u2227\n    MeasureTheory.Integrable (c z) \u03bd \u2227\n      MeasureTheory.Integrable (fun y => b z y * c z y) \u03bd \u2227\n        \u2191rate * \u222b (y : Y), b z y \u2202\u03bd = v \u2227\n          \u2191rate * \u222b (y : Y), c z y \u2202\u03bd = v \u2227 \u2191rate * \u222b (y : Y), b z y * c z y \u2202\u03bd = v * h z",
+       "type_truncated": false
+      },
+      {
+       "name": "hfinite",
+       "type": "\u2200 (n : \u2115),\n  MeasureTheory.Integrable\n    (fun p => k p.2 * (TSGA.Islands.uncovered (b p.2) n p.1 * TSGA.Islands.uncovered (c p.2) n p.1))\n    ((MeasureTheory.Measure.pi fun x => \u03bd).prod \u03bc)",
+       "type_truncated": false
+      },
+      {
+       "name": "hcount",
+       "type": "MeasureTheory.Integrable\n  (fun p =>\n    \u222b (y : Fin p.1 \u2192 Y),\n      k p.2 *\n        (TSGA.Islands.uncovered (b p.2) p.1 y *\n          TSGA.Islands.uncovered (c p.2) p.1 y) \u2202MeasureTheory.Measure.pi fun x => \u03bd)\n  ((ProbabilityTheory.poissonMeasure rate).prod \u03bc)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
   "lean_files": 308,
   "lean_lines": 47359,
-  "build_seconds": 322,
+  "build_seconds": 537,
   "challenge_sorries": 0,
-  "checked_at": "2026-11-26T09:15:21Z",
-  "run": "https://github.com/pragyaangaur/Paperlane/actions/runs/45782909283"
+  "checked_at": "2026-12-28T04:49:18Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52216473497"
  },
  "y2x0/masked-attention-lean": {
   "repo": "y2x0/masked-attention-lean",
