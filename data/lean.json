@@ -613573,7 +613573,7 @@
   "status": "builds",
   "depends_on_sorry": false,
   "sorries": 0,
-  "seconds": 124,
+  "seconds": 165,
   "detail": "",
   "minutes": 90,
   "assumptions": [],
@@ -613585,19 +613585,128 @@
   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "source": "pinned revision",
   "requested_commit": "44cb4121aca1031932982aed7d6b3426ac37c440",
-  "theorems": 1378,
+  "theorems": 1383,
   "axioms": [],
   "axiom_note": "",
   "declarations": {
-   "theorems": 602,
+   "theorems": 607,
    "definitions": 188,
    "types": 2,
    "axioms": 0
   },
   "theorem_report": {
-   "total": 602,
+   "total": 607,
    "selection": "author-prioritised",
    "rows": [
+    {
+     "name": "ForestCorrelations.association",
+     "statement": "ForestCorrelations.Association",
+     "expanded_statement": "\u2200 {V : Type u} {E : Type v} [Fintype V] [inst : Fintype E] (G : ForestCorrelations.Network V E) (w : E \u2192 \u211d),\n  (\u2200 (e : E), 0 \u2264 w e) \u2192\n    \u2200 (a b c : V),\n      have joint :=\n        ForestCorrelations.prob G w fun F => ForestCorrelations.Conn G F a b \u2227 ForestCorrelations.Conn G F a c;\n      ForestCorrelations.\u03c4 G w a b * ForestCorrelations.\u03c4 G w a c \u2264 joint \u2227\n        ([a, b, c].Nodup \u2192\n            (ForestCorrelations.\u03c4 G w a b * ForestCorrelations.\u03c4 G w a c < joint \u2194\n              ForestCorrelations.Witness G w {a} {b, c} {a})) \u2227\n          ForestCorrelations.\u03c4 G w b a * ForestCorrelations.\u03c4 G w a c \u2264 ForestCorrelations.\u03c4 G w b c",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (e : E), 0 \u2264 w e",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ForestCorrelations.conditional",
+     "statement": "ForestCorrelations.Conditional",
+     "expanded_statement": "\u2200 {V : Type u} {E : Type v} [Fintype V] [inst : Fintype E] (G : ForestCorrelations.Network V E) (w : E \u2192 \u211d),\n  (\u2200 (e : E), 0 \u2264 w e) \u2192\n    \u2200 (a b c d : V),\n      [a, b, c, d].Nodup \u2192\n        have A := fun F =>\n          \u00acForestCorrelations.Conn G F d a \u2227 \u00acForestCorrelations.Conn G F d b \u2227 \u00acForestCorrelations.Conn G F d c;\n        have B := fun F =>\n          \u00acForestCorrelations.Conn G F a c \u2227\n            \u00acForestCorrelations.Conn G F a d \u2227 \u00acForestCorrelations.Conn G F b c \u2227 \u00acForestCorrelations.Conn G F b d;\n        have ab := fun F => ForestCorrelations.Conn G F a b;\n        have ac := fun F => ForestCorrelations.Conn G F a c;\n        have cd := fun F => ForestCorrelations.Conn G F c d;\n        have lhsA := ForestCorrelations.given G w (fun F => ab F \u2227 ac F) A;\n        have rhsA := ForestCorrelations.given G w ab A * ForestCorrelations.given G w ac A;\n        have lhsB := ForestCorrelations.given G w (fun F => ab F \u2227 cd F) B;\n        have rhsB := ForestCorrelations.given G w ab B * ForestCorrelations.given G w cd B;\n        0 < ForestCorrelations.mass G w A \u2227\n          0 < ForestCorrelations.mass G w B \u2227\n            rhsA \u2264 lhsA \u2227\n              (rhsA < lhsA \u2194 ForestCorrelations.Witness G w {a, d} {b, c} {a}) \u2227\n                lhsB \u2264 rhsB \u2227 (lhsB < rhsB \u2194 ForestCorrelations.Witness G w {a, b, c, d} \u2205 {a, b, c, d})",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (e : E), 0 \u2264 w e",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "[a, b, c, d].Nodup",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ForestCorrelations.edgeBound",
+     "statement": "ForestCorrelations.EdgeBound",
+     "expanded_statement": "\u2203 \u03b5,\n  ForestCorrelations.PositiveRoot \u03b5 \u2227\n    (\u2200 (t : \u211d), ForestCorrelations.PositiveRoot t \u2192 t = \u03b5) \u2227\n      10187805362 / 10000000000 < 1 + \u03b5 \u2227\n        1 + \u03b5 < 10187805363 / 10000000000 \u2227\n          1 + \u03b5 < 1018781 / 1000000 \u2227\n            1018781 / 1000000 < 54 / 53 \u2227\n              \u2200 {V : Type u} {E : Type v} [Fintype V] [inst : Fintype E] (G : ForestCorrelations.Network V E)\n                (w : E \u2192 \u211d),\n                (\u2200 (e : E), 0 \u2264 w e) \u2192\n                  \u2200 (e f : E),\n                    e \u2260 f \u2192\n                      (ForestCorrelations.prob G w fun F => e \u2208 F \u2227 f \u2208 F) \u2264\n                        ((1 + \u03b5) * ForestCorrelations.prob G w fun F => e \u2208 F) *\n                          ForestCorrelations.prob G w fun F => f \u2208 F",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ForestCorrelations.excess",
+     "statement": "ForestCorrelations.Excess",
+     "expanded_statement": "\u2200 {V : Type u} {E : Type v} [Fintype V] [inst : Fintype E] (G : ForestCorrelations.Network V E) (w : E \u2192 \u211d),\n  (\u2200 (e : E), 0 \u2264 w e) \u2192\n    \u2200 (a b c : V),\n      [a, b, c].Nodup \u2192\n        have T := {a, b, c};\n        0 \u2264 ForestCorrelations.N G w T a b c \u2227\n          (0 < ForestCorrelations.N G w T a b c \u2194 ForestCorrelations.Witness G w T \u2205 T)",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (e : E), 0 \u2264 w e",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "[a, b, c].Nodup",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ForestCorrelations.terminalBounds",
+     "statement": "ForestCorrelations.TerminalBounds",
+     "expanded_statement": "\u2200 {V : Type u} {E : Type v} [Fintype V] [inst : Fintype E] (G : ForestCorrelations.Network V E) (w : E \u2192 \u211d),\n  (\u2200 (e : E), 0 \u2264 w e) \u2192\n    \u2200 (T : Finset V),\n      (\u2200 a \u2208 T,\n          \u2200 b \u2208 T,\n            \u2200 c \u2208 T,\n              [a, b, c].Nodup \u2192\n                0 \u2264 ForestCorrelations.N G w T a b c \u2227\n                  (0 < ForestCorrelations.N G w T a b c \u2194 ForestCorrelations.Witness G w T \u2205 {a, b, c})) \u2227\n        \u2200 a \u2208 T,\n          \u2200 b \u2208 T,\n            \u2200 c \u2208 T,\n              \u2200 d \u2208 T,\n                [a, b, c, d].Nodup \u2192\n                  0 \u2264 ForestCorrelations.P G w T a b c d \u2227\n                    (0 < ForestCorrelations.P G w T a b c d \u2194 ForestCorrelations.Witness G w T \u2205 {a, b, c, d})",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (e : E), 0 \u2264 w e",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
     {
      "name": "ForestCorrelations.Components.ComponentTouches.of_mem_pieceLabels",
      "statement": "\u2200 {V : Type u} {E : Type v} [inst : Fintype E] {G : ForestCorrelations.Network V E} {w : E \u2192 \u211d} {T : Finset V}\n  {C : ForestCorrelations.Component G (ForestCorrelations.positiveLabels G w T)} {e : E} {a : V},\n  e \u2208 ForestCorrelations.Components.pieceLabels G w T C \u2192\n    a \u2208 T \u2192 G.src e = a \u2228 G.dst e = a \u2192 ForestCorrelations.Components.ComponentTouches G w T C a",
@@ -615013,151 +615122,6 @@
       }
      ],
      "hypotheses_truncated": false
-    },
-    {
-     "name": "ForestCorrelations.Components.restrictWeight_of_mem",
-     "statement": "\u2200 {E : Type v} {w : E \u2192 \u211d} {L : Finset E} {e : E}, e \u2208 L \u2192 ForestCorrelations.Components.restrictWeight w L e = w e",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "he",
-       "type": "e \u2208 L",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "ForestCorrelations.Components.restrictWeight_of_notMem",
-     "statement": "\u2200 {E : Type v} {w : E \u2192 \u211d} {L : Finset E} {e : E}, e \u2209 L \u2192 ForestCorrelations.Components.restrictWeight w L e = 0",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "he",
-       "type": "e \u2209 L",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "ForestCorrelations.Components.sharedEndpointsIn_pieceLabels",
-     "statement": "\u2200 {V : Type u} {E : Type v} [inst : Fintype E] (G : ForestCorrelations.Network V E) (w : E \u2192 \u211d) (T : Finset V)\n  {C D : ForestCorrelations.Component G (ForestCorrelations.positiveLabels G w T)},\n  C \u2260 D \u2192\n    ForestCorrelations.Glue.SharedEndpointsIn G T (ForestCorrelations.Components.pieceLabels G w T C)\n      (ForestCorrelations.Components.pieceLabels G w T D)",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "hCD",
-       "type": "C \u2260 D",
-       "type_truncated": false
-      },
-      {
-       "name": "a._@._internal._hyg.0",
-       "type": "e \u2208 ForestCorrelations.Components.pieceLabels G w T C",
-       "type_truncated": false
-      },
-      {
-       "name": "a._@._internal._hyg.0",
-       "type": "f \u2208 ForestCorrelations.Components.pieceLabels G w T D",
-       "type_truncated": false
-      },
-      {
-       "name": "a._@._internal._hyg.0",
-       "type": "ForestCorrelations.Glue.Endpoint G e x",
-       "type_truncated": false
-      },
-      {
-       "name": "a._@._internal._hyg.0",
-       "type": "ForestCorrelations.Glue.Endpoint G f x",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "ForestCorrelations.Components.sharedEndpointsIn_pieceLabels_componentLabelsUnion",
-     "statement": "\u2200 {V : Type u} {E : Type v} [inst : Fintype E] (G : ForestCorrelations.Network V E) (w : E \u2192 \u211d) (T : Finset V)\n  {C : ForestCorrelations.Component G (ForestCorrelations.positiveLabels G w T)}\n  {s : Finset (ForestCorrelations.Component G (ForestCorrelations.positiveLabels G w T))},\n  C \u2209 s \u2192\n    ForestCorrelations.Glue.SharedEndpointsIn G T (ForestCorrelations.Components.pieceLabels G w T C)\n      (ForestCorrelations.Components.componentLabelsUnion G w T s)",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "hC",
-       "type": "C \u2209 s",
-       "type_truncated": false
-      },
-      {
-       "name": "a._@._internal._hyg.0",
-       "type": "e \u2208 ForestCorrelations.Components.pieceLabels G w T C",
-       "type_truncated": false
-      },
-      {
-       "name": "a._@._internal._hyg.0",
-       "type": "f \u2208 ForestCorrelations.Components.componentLabelsUnion G w T s",
-       "type_truncated": false
-      },
-      {
-       "name": "a._@._internal._hyg.0",
-       "type": "ForestCorrelations.Glue.Endpoint G e x",
-       "type_truncated": false
-      },
-      {
-       "name": "a._@._internal._hyg.0",
-       "type": "ForestCorrelations.Glue.Endpoint G f x",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "ForestCorrelations.Components.sum_pieceWeight_of_binary",
-     "statement": "\u2200 {V : Type u} {E : Type v} [inst : Fintype E] (G : ForestCorrelations.Network V E) (w : E \u2192 \u211d) (T : Finset V)\n  (value : (E \u2192 \u211d) \u2192 \u211d),\n  (\u2200 (L\u2081 L\u2082 : Finset E),\n      Disjoint L\u2081 L\u2082 \u2192\n        ForestCorrelations.Glue.SharedEndpointsIn G T L\u2081 L\u2082 \u2192\n          value (ForestCorrelations.Components.restrictWeight w (L\u2081 \u222a L\u2082)) =\n            value (ForestCorrelations.Components.restrictWeight w L\u2081) +\n              value (ForestCorrelations.Components.restrictWeight w L\u2082)) \u2192\n    \u2200 (s : Finset (ForestCorrelations.Component G (ForestCorrelations.positiveLabels G w T))),\n      value\n          (ForestCorrelations.Components.restrictWeight w\n            (ForestCorrelations.Components.componentLabelsUnion G w T s)) =\n        \u2211 C \u2208 s, value (ForestCorrelations.Components.pieceWeight G w T C)",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "binary",
-       "type": "\u2200 (L\u2081 L\u2082 : Finset E),\n  Disjoint L\u2081 L\u2082 \u2192\n    ForestCorrelations.Glue.SharedEndpointsIn G T L\u2081 L\u2082 \u2192\n      value (ForestCorrelations.Components.restrictWeight w (L\u2081 \u222a L\u2082)) =\n        value (ForestCorrelations.Components.restrictWeight w L\u2081) +\n          value (ForestCorrelations.Components.restrictWeight w L\u2082)",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
     }
    ],
    "expanded_types_collected": true,
@@ -615212,10 +615176,10 @@
   ],
   "lean_files": 86,
   "lean_lines": 17329,
-  "build_seconds": 54,
+  "build_seconds": 70,
   "challenge_sorries": 0,
-  "checked_at": "2026-12-28T12:56:09Z",
-  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52298498532"
+  "checked_at": "2026-12-28T13:16:47Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52302162027"
  },
  "igor-kortchemski/large-fugacity-spanning-forests": {
   "repo": "igor-kortchemski/large-fugacity-spanning-forests",
