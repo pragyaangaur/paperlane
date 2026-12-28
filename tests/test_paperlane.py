@@ -235,6 +235,16 @@ class LeanCheckTest(unittest.TestCase):
             html = render.theorem_report_html({"theorem_report": report})
             self.assertIn("First · same", html)
             self.assertIn("Second · same", html)
+            names = ["First", "Second"] + [f"Standalone{i}" for i in range(14)]
+            with patch.object(leancheck, "sh", side_effect=run) as commands:
+                result = leancheck.check_axioms(root, log, modules=names)
+                self.assertEqual(result, (48, [], "Inspected 16 modules separately"))
+                self.assertEqual(commands.call_count, 17)
+                self.assertEqual(leancheck.theorem_report_from(log)["separate_modules"], names)
+                commands.reset_mock()
+                result = leancheck.check_axioms(root, log, modules=names + ["Extra"])
+                self.assertIsNone(result[0])
+                self.assertEqual(commands.call_count, 1)
             self.assertIn("theorem-Second:same", html)
 
     def test_failed_module_does_not_publish_partial_summary(self):

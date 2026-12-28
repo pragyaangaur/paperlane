@@ -137,7 +137,7 @@ STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 # sorryAx is counted as sorry warnings, so it is not listed again as an axiom.
 IGNORED_AXIOMS = STANDARD_AXIOMS | {"sorryAx"}
 AXIOM_MINUTES = 20
-MAX_SEPARATE_MODULES = 12
+MAX_SEPARATE_MODULES = 16
 MAX_AXIOMS = 50
 MAX_THEOREM_ROWS = 50
 MAX_STATEMENT = 4000
