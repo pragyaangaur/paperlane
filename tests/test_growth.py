@@ -336,3 +336,26 @@ class DiscoveryMetadataTests(unittest.TestCase):
             render.check_directory(root, rows, "https://example.org", "2026-12-28")
             self.assertIn("arxiv-checks-2.html", (root / "arxiv-checks-1.html").read_text())
             self.assertNotIn("pending", (root / "hexagon-checks-1.html").read_text())
+
+
+class ProofModuleTests(unittest.TestCase):
+    def test_named_statements_can_contain_the_actual_proof(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "Statements.lean"
+            file.write_text("theorem t : True := by trivial\n")
+            self.assertEqual(leancheck.statement_files(folder), {})
+            file.write_text("theorem t : True := by sorry\ntheorem u : True := by trivial\n")
+            self.assertEqual(leancheck.statement_files(folder), {})
+            file.write_text("theorem t : True := by sorry\n@[simp] theorem u : True := by\n  sorry\n")
+            self.assertEqual(leancheck.statement_files(folder), {"Statements.lean": 2})
+            file.write_text("theorem t : True := by\n  have u : True := by sorry\n  exact u\n")
+            self.assertEqual(leancheck.statement_files(folder), {})
+
+    def test_documented_targets_are_pinned(self):
+        repo = "sascha2718/lean-brownian-images"
+        sha = leancheck.load(leancheck.CURATED_DOCUMENTATION)[repo]["commit"]
+        self.assertEqual(leancheck.documented_targets(repo, sha, ""), ["BrownianImages", "Solution"])
+        self.assertEqual(leancheck.documented_targets(repo, sha, "nested"), [])
+        self.assertEqual(leancheck.documented_targets(repo, "a"*40, ""), [])

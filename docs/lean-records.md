@@ -128,3 +128,9 @@ Use the report and badge URLs supplied by the paper API. A repository can host s
 The reviewed links in `data/project-links.json` specify a source ID, paper version, citation URL, commit, directory and Lake configuration. The manual **Pinned paper projects** workflow checks up to 12 missing targets per run. Each result and its history are published independently under `data/scoped/`. The renderer checks the project identity and paper version before displaying a badge. A checkout without the requested commit cannot establish a match. A green badge covers the project at that revision. Assessing which statements correspond to the paper requires separate evidence.
 
 In `lean/v1/stats.json`, `projects` and `project_statuses` count linked project reports. The repository totals group by repository name and use its most recent linked check. Downloadable build rows retain the real repository name, project directory, commit and immutable receipt.
+
+## Statement files and additional targets
+
+A module named Statements can contain actual proofs. For new checks Paperlane only sets aside a conventional statement file when the recognised theorem bodies are explicit placeholders, or a comparator explicitly designates a challenge module. Ambiguous files stay in scope. Older receipts retain the observation made at the time.
+
+A reviewed entry in `data/lean-documentation.json` can name a project directory and explicit Lake targets for one commit. For example the Brownian images checkout puts its manuscript correspondence in the separate Solution library. Paperlane builds both BrownianImages and Solution at that revision. The receipt preserves the target list.

@@ -50,7 +50,7 @@ THEOREM_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+)?(?:
 
 def statement_files(proj):
     """Project-relative paths of statements-only files: the Palomar challenge module from
-    comparator.json, and any file named Challenge or Statement(s).lean.
+    comparator.json, and conventionally named files whose theorem bodies are all placeholders.
 
     Returns {path: allowed sorry count}, where the count is the number of theorem statements
     the file has (comparator.json's theorem_names for the Palomar module).
@@ -67,7 +67,13 @@ def statement_files(proj):
                 continue
             key = rel.as_posix()
             if key not in found:
-                found[key] = len(THEOREM_RE.findall(f.read_text(errors="replace")))
+                # A file named Statements.lean may contain the final proofs.
+                # With no explicit comparator, err on the side of inspecting it.
+                text = f.read_text(errors="replace")
+                statements = THEOREM_RE.split(text)[1:]
+                if statements and all(part.count(":=") == 1 and re.search(r":=\s*(?:by\s+)?sorry\s*(?:--[^\n]*)?(?:\n\s*end(?:\s+[\w.]+)?\s*)*\Z", part)
+                                      for part in statements):
+                    found[key] = len(statements)
     except OSError:
         pass
     return found
@@ -606,6 +612,15 @@ def documented_project(repo, commit, path=CURATED_DOCUMENTATION):
         return {}
     entry = load(path).get(repo)
     return entry if isinstance(entry, dict) and entry.get("commit") == commit else {}
+
+
+def documented_targets(repo, commit, project):
+    """Reviewed default and additional Lake targets scoped to a single checkout."""
+    config = documented_project(repo, commit).get("lake_build") or {}
+    targets = config.get("targets")
+    if config.get("path") != project or not isinstance(targets, list) or not 1 <= len(targets) <= 100:
+        return []
+    return targets if all(isinstance(t, str) and MODULE_RE.fullmatch(t) for t in targets) else []
 
 
 def custom_build_recipe(repo, commit, project):
@@ -1467,8 +1482,11 @@ def build_project(src, path, result, log, build_minutes, finish):
         return custom_verification(proj, result, recipe, log, build_minutes, finish)
     mark = log.stat().st_size
     began = time.time()
-    code = sh([*prefix, "lake", "build"], cwd=proj, timeout=build_minutes * 60, log=log)
-    if code == 0 and not project_modules(proj, lib_root):
+    targets = documented_targets(repo, result["commit"], path)
+    if targets:
+        result["build_targets"] = targets
+    code = sh([*prefix, "lake", "build", *targets], cwd=proj, timeout=build_minutes * 60, log=log)
+    if not targets and code == 0 and not project_modules(proj, lib_root):
         targets = lake_libraries(config)
         if targets:
             result["build_targets"] = targets
