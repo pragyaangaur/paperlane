@@ -1089987,6 +1089987,1094 @@
   "checked_at": "2026-12-25T03:19:47Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/51696616047"
  },
+ "takkyu2/heisenberg-dyson-lean": {
+  "repo": "takkyu2/heisenberg-dyson-lean",
+  "path": "",
+  "commit": "98ab3420df6352f972f35083a94c4c1b15754ff0",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 1825,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "docs/Verification.md",
+   "docs/verification"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 16348,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 9072,
+   "definitions": 3222,
+   "types": 154,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 9072,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "Heisenberg.bloch_law",
+     "statement": "Heisenberg.Bloch",
+     "expanded_statement": "\u2203 C > 0,\n  \u2200\u1da0 (s : \u211d) in Filter.atTop,\n    (Summable fun i => Heisenberg.heat ((\u2191i + 1) * s) 0) \u2227\n      (Summable fun i => Heisenberg.gap ((\u2191i + 1) * s)) \u2227\n        |1 / 2 - Heisenberg.m s - Heisenberg.n s| \u2264 C / s ^ (66 / 25) \u2227\n          |1 / 2 - Heisenberg.m s - (Heisenberg.first / s ^ (3 / 2) + Heisenberg.second / s ^ (5 / 2))| \u2264\n            C / s ^ (66 / 25)",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Heisenberg.dyson_stiffness",
+     "statement": "Heisenberg.DysonSeries",
+     "expanded_statement": "Filter.atTop.sets.1\n  {x |\n    (fun s =>\n        \u2200 (\u03b2 t : \u211d),\n          0 < \u03b2 \u2192\n            0 < t \u2192\n              \u03b2 * t = s \u2192\n                0 < Heisenberg.K \u03b2 t \u2227\n                  |Heisenberg.K \u03b2 t / (2 * t) - (1 - 2 * Heisenberg.n s - 2 * Heisenberg.Q * Heisenberg.bond s)| \u2264\n                      1 / s ^ (13 / 5) \u2227\n                    |Heisenberg.K \u03b2 t / (2 * t) - (2 * Heisenberg.m s - 2 * Heisenberg.Q * Heisenberg.bond s)| \u2264\n                        1 / s ^ (13 / 5) \u2227\n                      |2 - Heisenberg.K \u03b2 t / t -\n                              (4 * (1 / 2 - Heisenberg.m s) +\n                                Heisenberg.Q * Heisenberg.\u03b6 (5 / 2) / Heisenberg.volumeFactor / s ^ (5 / 2))| \u2264\n                          1 / s ^ (13 / 5) \u2227\n                        |Heisenberg.K \u03b2 t / (2 * t) -\n                              (1 - 2 * Heisenberg.first / s ^ (3 / 2) + Heisenberg.spin / s ^ (5 / 2))| \u2264\n                          1 / s ^ (13 / 5))\n      x}",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Heisenberg.exchange_clocks",
+     "statement": "Heisenberg.Exchange",
+     "expanded_statement": "\u2200 (L : \u2115) [inst : NeZero L],\n  3 \u2264 L \u2192\n    \u2200 (\u03b2 t : \u211d),\n      0 < \u03b2 \u2192\n        0 < t \u2192\n          Heisenberg.Hz L t 0 = Heisenberg.H L t \u2227\n            Heisenberg.Hy L t 0 = Heisenberg.H L t \u2227\n              (\u2200 (h : \u211d), Heisenberg.exponent L (\u03b2 * t) h = \u2191h \u2022 Heisenberg.Mz L + -\u2191\u03b2 \u2022 Heisenberg.H L t) \u2227\n                HasSum (Heisenberg.prior (\u03b2 * t)) 1 \u2227\n                  HasSum (Heisenberg.law (\u03b2 * t)) 1 \u2227\n                    \u2191(Heisenberg.norm L (\u03b2 * t)) =\n                        \u2191(Heisenberg.vacuum L (\u03b2 * t)) * (NormedSpace.exp (-\u2191\u03b2 \u2022 Heisenberg.H L t)).trace \u2227\n                      (\u2200 (h \u03b8 : \u2102),\n                          HasSum\n                            (fun j =>\n                              \u2191(Heisenberg.vacuum L (\u03b2 * t) * ((\u03b2 * t) ^ j / \u2191j.factorial)) *\n                                \u2211 w,\n                                  \u220f c,\n                                    have u :=\n                                      h * \u2191(Heisenberg.len (Heisenberg.path j w) c) / 2 +\n                                        Complex.I * \u03b8 * \u2191(Heisenberg.wind (Heisenberg.path j w) c);\n                                    Complex.exp u + Complex.exp (-u))\n                            (Heisenberg.Z \u03b2 t (Heisenberg.field L h) (Heisenberg.Hz L t \u03b8))) \u2227\n                        Heisenberg.response (Heisenberg.Hz L) \u03b2 t 0 = Heisenberg.A L \u03b2 t \u2227\n                          Heisenberg.response (Heisenberg.Hy L) \u03b2 t 0 = Heisenberg.A L \u03b2 t \u2227\n                            HasSum\n                              (fun \u03c9 =>\n                                Heisenberg.law (\u03b2 * t) \u03c9 *\n                                  \u2211 c, (\u2191(Heisenberg.wind (Heisenberg.run \u03c9) c) / \u221a(\u03b2 * \u2191L)) ^ 2)\n                              (Heisenberg.A L \u03b2 t)",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Statement.2755381738._hygCtx._hyg.8",
+       "type": "NeZero L",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "3 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < \u03b2",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Heisenberg.spontaneous_order",
+     "statement": "Heisenberg.Order",
+     "expanded_statement": "(\u2200 (s h : \u211d),\n    Filter.Tendsto (fun j => Heisenberg.density (Heisenberg.side j) s h) Filter.atTop\n      (nhds (Heisenberg.pressure s h))) \u2227\n  (\u2200 (s : \u211d), 0 \u2264 s \u2192 HasDerivWithinAt (Heisenberg.phi s) (Heisenberg.m s) (Set.Ioi 0) 0) \u2227\n    (\u2200 (L : \u2115) [inst : NeZero L], (Heisenberg.casimir L).IsHermitian) \u2227\n      \u2200\u1da0 (s : \u211d) in Filter.atTop,\n        0 < Heisenberg.m s \u2227\n          Heisenberg.Concentration s \u2227\n            Heisenberg.LongMass s \u2227\n              \u2200 d > 0,\n                \u2203 C > 0,\n                  \u2203 c > 0,\n                    \u2200\u1da0 (j : \u2115) in Filter.atTop,\n                      Heisenberg.radiusTail (Heisenberg.side j) s d \u2264 C * Real.exp (-c * \u2191(Heisenberg.side j))",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Heisenberg.stationary_clocks",
+     "statement": "Heisenberg.Clocks",
+     "expanded_statement": "Filter.atTop.sets.1\n  {x |\n    (fun s =>\n        \u2203 \u03bc,\n          Heisenberg.ClockLimit s \u03bc \u2227\n            (\u2200 (\u03bd : MeasureTheory.ProbabilityMeasure Heisenberg.\u03a9), Heisenberg.ClockLimit s \u03bd \u2192 \u03bd = \u03bc) \u2227\n              (\u2200 (v : Heisenberg.Vertex), MeasureTheory.MeasurePreserving (Heisenberg.translate v) \u2191\u03bc \u2191\u03bc) \u2227\n                (\u2200 (d : \u2115) [NeZero d] (E : Set Heisenberg.\u03a9),\n                    MeasurableSet E \u2192\n                      (\u2200 (v : Heisenberg.Vertex), Heisenberg.translate (d \u2022 v) \u207b\u00b9' E =\u1d50[\u2191\u03bc] E) \u2192\n                        (\u2191\u03bc).real E = 0 \u2228 (\u2191\u03bc).real E = 1) \u2227\n                  \u2203 p,\n                    (\u2200 (v : Heisenberg.Vertex), Measurable fun \u03c9 => p \u03c9 v) \u2227\n                      (\u2200\u1d50 (\u03c9 : Heisenberg.\u03a9) \u2202\u2191\u03bc,\n                          Function.Bijective (p \u03c9) \u2227\n                            \u2200 (v : Heisenberg.Vertex), \u2200\u1da0 (n : \u2115) in Filter.atTop, Heisenberg.view \u03c9 v n = p \u03c9 v) \u2227\n                        \u2200 (v : Heisenberg.Vertex), (\u2191\u03bc).real {\u03c9 | v \u2209 Function.periodicPts (p \u03c9)} = 2 * Heisenberg.m s)\n      x}",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Heisenberg.two_tag_scattering",
+     "statement": "Heisenberg.TwoTags",
+     "expanded_statement": "MeasureTheory.Integrable (fun k => 1 / Heisenberg.D k) Heisenberg.cube \u2227\n  0 < Heisenberg.x \u2227\n    Heisenberg.x < 1 \u2227\n      (\u2200 (a b : Heisenberg.Point), a \u2260 b \u2192 \u2200 t \u2265 0, 0 \u2264 Heisenberg.visit a b t \u2227 Heisenberg.visit a b t \u2264 1) \u2227\n        MeasureTheory.IntegrableOn\n            (fun t => Heisenberg.visit Heisenberg.east 0 t + Heisenberg.visit (-Heisenberg.east) 0 t) (Set.Ioi 0)\n            MeasureTheory.volume \u2227\n          1 + 2 * Heisenberg.G = Heisenberg.Q \u2227\n            1.64739265821251824292 \u2264 Heisenberg.Q \u2227\n              Heisenberg.Q \u2264 1.64739265821251824293 \u2227\n                Heisenberg.scattering < 0 \u2227\n                  -3609781634012143635e-20 \u2264 Heisenberg.spin \u2227 Heisenberg.spin \u2264 -3609781634012143634e-20",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Heisenberg.winding_limit",
+     "statement": "Heisenberg.Winding",
+     "expanded_statement": "Filter.atTop.sets.1\n  {x |\n    (fun s =>\n        Filter.Tendsto (fun j => Heisenberg.B (Heisenberg.side j) s) Filter.atTop (nhds 0) \u2227\n          \u2200 (\u03b2 t : \u211d),\n            0 < \u03b2 \u2192\n              0 < t \u2192\n                \u03b2 * t = s \u2192\n                  0 < Heisenberg.K \u03b2 t \u2227\n                    Filter.Tendsto (fun j => 3 / 2 * Heisenberg.A (Heisenberg.side j) \u03b2 t) Filter.atTop\n                        (nhds (Heisenberg.K \u03b2 t)) \u2227\n                      (\u2200 h \u2208 Set.Ioc 0 1,\n                          Filter.Tendsto\n                            (fun j =>\n                              Heisenberg.response (Heisenberg.Hy (Heisenberg.side j)) \u03b2 t\n                                (h * \u2191(Heisenberg.side j) ^ 3))\n                            Filter.atTop (nhds (Heisenberg.transverse \u03b2 t h))) \u2227\n                        Filter.Tendsto (Heisenberg.transverse \u03b2 t) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Heisenberg.K \u03b2 t)))\n      x}",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.H_eq",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L] (t : \u211d), Heisenberg.H L t = Dyson.Core.hamiltonian Dyson.Core.bond t 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Operators.2127195562._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.K_eq",
+     "statement": "\u2200 {\u03b2 t : \u211d}, Dyson.Core.Limit.WindingLimit \u03b2 t \u2192 Heisenberg.K \u03b2 t = Dyson.Core.Limit.K \u03b2 t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "Dyson.Core.Limit.WindingLimit \u03b2 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.P_eq",
+     "statement": "\u2200 {L : \u2115} [inst : NeZero L] (e : Heisenberg.Edge L), Heisenberg.P e = Dyson.Core.transport 0 (Dyson.Core.bond e)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Operators.896250184._hygCtx._hyg.5",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.Y_eq",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L] (t : \u211d) (\u03b8 : \u2102),\n  Heisenberg.Hy L t \u03b8 = Dyson.Core.yHamiltonian Dyson.Core.bond t (Dyson.Core.twist L \u03b8)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Operators.2462966541._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.Z_eq",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L] (t : \u211d) (\u03b8 : \u2102),\n  Heisenberg.Hz L t \u03b8 = Dyson.Core.hamiltonian Dyson.Core.bond t (Dyson.Core.twist L \u03b8)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Operators.3200724334._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.bloch",
+     "statement": "Heisenberg.Bloch",
+     "expanded_statement": "\u2203 C > 0,\n  \u2200\u1da0 (s : \u211d) in Filter.atTop,\n    (Summable fun i => Heisenberg.heat ((\u2191i + 1) * s) 0) \u2227\n      (Summable fun i => Heisenberg.gap ((\u2191i + 1) * s)) \u2227\n        |1 / 2 - Heisenberg.m s - Heisenberg.n s| \u2264 C / s ^ (66 / 25) \u2227\n          |1 / 2 - Heisenberg.m s - (Heisenberg.first / s ^ (3 / 2) + Heisenberg.second / s ^ (5 / 2))| \u2264\n            C / s ^ (66 / 25)",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.bond_eq",
+     "statement": "\u2200 (s : \u211d), Heisenberg.bond s = Dyson.Thermal.bondSum s 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.boxes",
+     "statement": "\u2200 {s : \u211d}, Dyson.Core.Bulk s \u2192 Heisenberg.Concentration s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "Dyson.Core.Bulk s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.clocks",
+     "statement": "Heisenberg.Clocks",
+     "expanded_statement": "Filter.atTop.sets.1\n  {x |\n    (fun s =>\n        \u2203 \u03bc,\n          Heisenberg.ClockLimit s \u03bc \u2227\n            (\u2200 (\u03bd : MeasureTheory.ProbabilityMeasure Heisenberg.\u03a9), Heisenberg.ClockLimit s \u03bd \u2192 \u03bd = \u03bc) \u2227\n              (\u2200 (v : Heisenberg.Vertex), MeasureTheory.MeasurePreserving (Heisenberg.translate v) \u2191\u03bc \u2191\u03bc) \u2227\n                (\u2200 (d : \u2115) [NeZero d] (E : Set Heisenberg.\u03a9),\n                    MeasurableSet E \u2192\n                      (\u2200 (v : Heisenberg.Vertex), Heisenberg.translate (d \u2022 v) \u207b\u00b9' E =\u1d50[\u2191\u03bc] E) \u2192\n                        (\u2191\u03bc).real E = 0 \u2228 (\u2191\u03bc).real E = 1) \u2227\n                  \u2203 p,\n                    (\u2200 (v : Heisenberg.Vertex), Measurable fun \u03c9 => p \u03c9 v) \u2227\n                      (\u2200\u1d50 (\u03c9 : Heisenberg.\u03a9) \u2202\u2191\u03bc,\n                          Function.Bijective (p \u03c9) \u2227\n                            \u2200 (v : Heisenberg.Vertex), \u2200\u1da0 (n : \u2115) in Filter.atTop, Heisenberg.view \u03c9 v n = p \u03c9 v) \u2227\n                        \u2200 (v : Heisenberg.Vertex), (\u2191\u03bc).real {\u03c9 | v \u2209 Function.periodicPts (p \u03c9)} = 2 * Heisenberg.m s)\n      x}",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.colors_eq",
+     "statement": "\u2200 {L : \u2115} [inst : NeZero L] (p : Equiv.Perm (Heisenberg.Site L)), Heisenberg.colors p = Dyson.Core.Layer.phase 0 p",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Record.4179554978._hygCtx._hyg.5",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.dyson",
+     "statement": "Heisenberg.DysonSeries",
+     "expanded_statement": "Filter.atTop.sets.1\n  {x |\n    (fun s =>\n        \u2200 (\u03b2 t : \u211d),\n          0 < \u03b2 \u2192\n            0 < t \u2192\n              \u03b2 * t = s \u2192\n                0 < Heisenberg.K \u03b2 t \u2227\n                  |Heisenberg.K \u03b2 t / (2 * t) - (1 - 2 * Heisenberg.n s - 2 * Heisenberg.Q * Heisenberg.bond s)| \u2264\n                      1 / s ^ (13 / 5) \u2227\n                    |Heisenberg.K \u03b2 t / (2 * t) - (2 * Heisenberg.m s - 2 * Heisenberg.Q * Heisenberg.bond s)| \u2264\n                        1 / s ^ (13 / 5) \u2227\n                      |2 - Heisenberg.K \u03b2 t / t -\n                              (4 * (1 / 2 - Heisenberg.m s) +\n                                Heisenberg.Q * Heisenberg.\u03b6 (5 / 2) / Heisenberg.volumeFactor / s ^ (5 / 2))| \u2264\n                          1 / s ^ (13 / 5) \u2227\n                        |Heisenberg.K \u03b2 t / (2 * t) -\n                              (1 - 2 * Heisenberg.first / s ^ (3 / 2) + Heisenberg.spin / s ^ (5 / 2))| \u2264\n                          1 / s ^ (13 / 5))\n      x}",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.exchange",
+     "statement": "Heisenberg.Exchange",
+     "expanded_statement": "\u2200 (L : \u2115) [inst : NeZero L],\n  3 \u2264 L \u2192\n    \u2200 (\u03b2 t : \u211d),\n      0 < \u03b2 \u2192\n        0 < t \u2192\n          Heisenberg.Hz L t 0 = Heisenberg.H L t \u2227\n            Heisenberg.Hy L t 0 = Heisenberg.H L t \u2227\n              (\u2200 (h : \u211d), Heisenberg.exponent L (\u03b2 * t) h = \u2191h \u2022 Heisenberg.Mz L + -\u2191\u03b2 \u2022 Heisenberg.H L t) \u2227\n                HasSum (Heisenberg.prior (\u03b2 * t)) 1 \u2227\n                  HasSum (Heisenberg.law (\u03b2 * t)) 1 \u2227\n                    \u2191(Heisenberg.norm L (\u03b2 * t)) =\n                        \u2191(Heisenberg.vacuum L (\u03b2 * t)) * (NormedSpace.exp (-\u2191\u03b2 \u2022 Heisenberg.H L t)).trace \u2227\n                      (\u2200 (h \u03b8 : \u2102),\n                          HasSum\n                            (fun j =>\n                              \u2191(Heisenberg.vacuum L (\u03b2 * t) * ((\u03b2 * t) ^ j / \u2191j.factorial)) *\n                                \u2211 w,\n                                  \u220f c,\n                                    have u :=\n                                      h * \u2191(Heisenberg.len (Heisenberg.path j w) c) / 2 +\n                                        Complex.I * \u03b8 * \u2191(Heisenberg.wind (Heisenberg.path j w) c);\n                                    Complex.exp u + Complex.exp (-u))\n                            (Heisenberg.Z \u03b2 t (Heisenberg.field L h) (Heisenberg.Hz L t \u03b8))) \u2227\n                        Heisenberg.response (Heisenberg.Hz L) \u03b2 t 0 = Heisenberg.A L \u03b2 t \u2227\n                          Heisenberg.response (Heisenberg.Hy L) \u03b2 t 0 = Heisenberg.A L \u03b2 t \u2227\n                            HasSum\n                              (fun \u03c9 =>\n                                Heisenberg.law (\u03b2 * t) \u03c9 *\n                                  \u2211 c, (\u2191(Heisenberg.wind (Heisenberg.run \u03c9) c) / \u221a(\u03b2 * \u2191L)) ^ 2)\n                              (Heisenberg.A L \u03b2 t)",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Statement.2755381738._hygCtx._hyg.8",
+       "type": "NeZero L",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "3 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < \u03b2",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.exponent_eq",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L] (\u03b2 t h : \u211d), Heisenberg.exponent L (\u03b2 * t) h = \u2191h \u2022 Heisenberg.Mz L + -\u2191\u03b2 \u2022 Heisenberg.H L t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Operators.3298222114._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.hermitian",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L], (Heisenberg.casimir L).IsHermitian",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Radius.3258056787._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.highest_eq",
+     "statement": "\u2200 {s : \u211d} (L : \u2115) [inst : NeZero L], 0 \u2264 s \u2192 Heisenberg.B L s = Dyson.Core.Polar.B L s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Radius.3169365440._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.law_eq",
+     "statement": "\u2200 {L : \u2115} [inst : NeZero L] (s : \u211d) (\u03c9 : Heisenberg.History L), Heisenberg.law s \u03c9 = Dyson.Core.law Dyson.Core.bond s \u03c9",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Paths.1045831271._hygCtx._hyg.5",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.local_unique",
+     "statement": "\u2200 {s : \u211d} {\u03bc \u03bd : MeasureTheory.ProbabilityMeasure Heisenberg.\u03a9},\n  Heisenberg.ClockLimit s \u03bc \u2192 Heisenberg.ClockLimit s \u03bd \u2192 \u03bc = \u03bd",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hu",
+       "type": "Heisenberg.ClockLimit s \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "Heisenberg.ClockLimit s \u03bd",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.long_eq",
+     "statement": "\u2200 {L : \u2115} [inst : NeZero L] (\u03c9 : Heisenberg.History L) (r : \u2115),\n  Heisenberg.long \u03c9 r = Dyson.Core.longMass r (Dyson.Core.run Dyson.Core.bond \u03c9)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Paths.1455749367._hygCtx._hyg.5",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.long_mass",
+     "statement": "\u2200 {s : \u211d}, Dyson.Core.Bulk s \u2192 Heisenberg.LongMass s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "Dyson.Core.Bulk s",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u03b5 > 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.longitudinal_eq",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L] (\u03b2 t c : \u211d), Heisenberg.response (Heisenberg.Hz L) \u03b2 t c = Dyson.Core.Rz L \u03b2 t c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Operators.776807029._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.mass_eq",
+     "statement": "\u2200 {L : \u2115} [inst : NeZero L] (s : \u211d) (\u03c9 : Heisenberg.History L),\n  Heisenberg.mass s \u03c9 = Dyson.Core.mass Dyson.Core.bond s \u03c9",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Paths.1020367203._hygCtx._hyg.5",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.n_eq",
+     "statement": "\u2200 (s : \u211d), Heisenberg.n s = Dyson.Thermal.returnSum s 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.norm_eq",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L] (s : \u211d), Heisenberg.norm L s = Dyson.Core.normalizer Dyson.Core.bond s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Paths.991195301._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.observe_eq",
+     "statement": "\u2200 {s : \u211d} (L q : \u2115) [inst : NeZero L],\n  0 \u2264 s \u2192\n    \u2200 (F : Heisenberg.\u03a9 \u2192 \u211d),\n      Heisenberg.observe L q s F = Dyson.Core.Layer.clock s 0 fun u => F (Dyson.Core.Process.code u)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Record.853897081._hygCtx._hyg.26",
+       "type": "NeZero L",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.order",
+     "statement": "Heisenberg.Order",
+     "expanded_statement": "(\u2200 (s h : \u211d),\n    Filter.Tendsto (fun j => Heisenberg.density (Heisenberg.side j) s h) Filter.atTop\n      (nhds (Heisenberg.pressure s h))) \u2227\n  (\u2200 (s : \u211d), 0 \u2264 s \u2192 HasDerivWithinAt (Heisenberg.phi s) (Heisenberg.m s) (Set.Ioi 0) 0) \u2227\n    (\u2200 (L : \u2115) [inst : NeZero L], (Heisenberg.casimir L).IsHermitian) \u2227\n      \u2200\u1da0 (s : \u211d) in Filter.atTop,\n        0 < Heisenberg.m s \u2227\n          Heisenberg.Concentration s \u2227\n            Heisenberg.LongMass s \u2227\n              \u2200 d > 0,\n                \u2203 C > 0,\n                  \u2203 c > 0,\n                    \u2200\u1da0 (j : \u2115) in Filter.atTop,\n                      Heisenberg.radiusTail (Heisenberg.side j) s d \u2264 C * Real.exp (-c * \u2191(Heisenberg.side j))",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.ordered",
+     "statement": "\u2200 {L : \u2115} [NeZero L] (j : \u2115) (w : Fin j \u2192 Heisenberg.Edge L),\n  Heisenberg.path j w = Dyson.Agreement.encode (Dyson.Core.path j w)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Paths.2805994558._hygCtx._hyg.5",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.radii_eq",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L], Heisenberg.radii L = Dyson.Core.Angular.radiiSq (Heisenberg.Site L)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Radius.2142448315._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.radius_eq",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L] (s d : \u211d), Heisenberg.radiusTail L s d = Dyson.Core.Layers.radiusTail L s d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Radius.599120955._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.read_eq",
+     "statement": "\u2200 {L : \u2115} [NeZero L] {q : \u2115} (u : Heisenberg.Room L q), Heisenberg.read u = Dyson.Core.Process.code u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Record.3115715626._hygCtx._hyg.5",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.run_eq",
+     "statement": "\u2200 {L : \u2115} [NeZero L] (\u03c9 : Heisenberg.History L),\n  Heisenberg.run \u03c9 = Dyson.Agreement.encode (Dyson.Core.run Dyson.Core.bond \u03c9)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Paths.2519179581._hygCtx._hyg.5",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.sphere_eq",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L] (r : \u211d), Heisenberg.sphere L r = Dyson.Core.Angular.sphere (Heisenberg.Site L) r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Radius.3713755902._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.spin_eq",
+     "statement": "\u2200 {L : \u2115} [inst : NeZero L] {s : \u211d},\n  0 \u2264 s \u2192 \u2200 (\u03c3 : Heisenberg.Spin L), Heisenberg.spinLaw s \u03c3 = Dyson.Core.spinLaw s 0 \u03c3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Boxes.2595779004._hygCtx._hyg.5",
+       "type": "NeZero L",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.tail_eq",
+     "statement": "\u2200 {L : \u2115} [inst : NeZero L] {s : \u211d},\n  0 \u2264 s \u2192 \u2200 (f : Heisenberg.Site L \u2192 \u211d) (t : \u211d), Heisenberg.tail s f t = Dyson.Core.MeasureSpin.tail s f t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Boxes.1252979315._hygCtx._hyg.5",
+       "type": "NeZero L",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.transverse_eq",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L] (\u03b2 t c : \u211d), Heisenberg.response (Heisenberg.Hy L) \u03b2 t c = Dyson.Core.Ry L \u03b2 t c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Operators.3392371759._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.transverse_limit",
+     "statement": "\u2200 {\u03b2 t h : \u211d},\n  Dyson.Core.Limit.WindingLimit \u03b2 t \u2192\n    h \u2208 Set.Ioc 0 1 \u2192 Heisenberg.transverse \u03b2 t h = Dyson.Core.Limit.transverseLimit \u03b2 t h",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "Dyson.Core.Limit.WindingLimit \u03b2 t",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "h \u2208 Set.Ioc 0 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.two_tags",
+     "statement": "Heisenberg.TwoTags",
+     "expanded_statement": "MeasureTheory.Integrable (fun k => 1 / Heisenberg.D k) Heisenberg.cube \u2227\n  0 < Heisenberg.x \u2227\n    Heisenberg.x < 1 \u2227\n      (\u2200 (a b : Heisenberg.Point), a \u2260 b \u2192 \u2200 t \u2265 0, 0 \u2264 Heisenberg.visit a b t \u2227 Heisenberg.visit a b t \u2264 1) \u2227\n        MeasureTheory.IntegrableOn\n            (fun t => Heisenberg.visit Heisenberg.east 0 t + Heisenberg.visit (-Heisenberg.east) 0 t) (Set.Ioi 0)\n            MeasureTheory.volume \u2227\n          1 + 2 * Heisenberg.G = Heisenberg.Q \u2227\n            1.64739265821251824292 \u2264 Heisenberg.Q \u2227\n              Heisenberg.Q \u2264 1.64739265821251824293 \u2227\n                Heisenberg.scattering < 0 \u2227\n                  -3609781634012143635e-20 \u2264 Heisenberg.spin \u2227 Heisenberg.spin \u2264 -3609781634012143634e-20",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.unbroken",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L] (t : \u211d), Heisenberg.Hz L t 0 = Heisenberg.H L t \u2227 Heisenberg.Hy L t 0 = Heisenberg.H L t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Operators.80031726._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.view_eq",
+     "statement": "\u2200 (\u03c9 : Heisenberg.\u03a9) (v : Heisenberg.Vertex) (n : \u2115), Heisenberg.view \u03c9 v n = Dyson.Core.OrbitLaw.view n \u03c9 v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.winding",
+     "statement": "Heisenberg.Winding",
+     "expanded_statement": "Filter.atTop.sets.1\n  {x |\n    (fun s =>\n        Filter.Tendsto (fun j => Heisenberg.B (Heisenberg.side j) s) Filter.atTop (nhds 0) \u2227\n          \u2200 (\u03b2 t : \u211d),\n            0 < \u03b2 \u2192\n              0 < t \u2192\n                \u03b2 * t = s \u2192\n                  0 < Heisenberg.K \u03b2 t \u2227\n                    Filter.Tendsto (fun j => 3 / 2 * Heisenberg.A (Heisenberg.side j) \u03b2 t) Filter.atTop\n                        (nhds (Heisenberg.K \u03b2 t)) \u2227\n                      (\u2200 h \u2208 Set.Ioc 0 1,\n                          Filter.Tendsto\n                            (fun j =>\n                              Heisenberg.response (Heisenberg.Hy (Heisenberg.side j)) \u03b2 t\n                                (h * \u2191(Heisenberg.side j) ^ 3))\n                            Filter.atTop (nhds (Heisenberg.transverse \u03b2 t h))) \u2227\n                        Filter.Tendsto (Heisenberg.transverse \u03b2 t) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Heisenberg.K \u03b2 t)))\n      x}",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Agreement.winding_eq",
+     "statement": "\u2200 (L : \u2115) [inst : NeZero L] (\u03b2 t : \u211d), Heisenberg.A L \u03b2 t = Dyson.Core.A L \u03b2 t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Agreement.Paths.2155736520._hygCtx._hyg.23",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Alarm.all_nn",
+     "statement": "\u2200 {L : \u2115} [inst : NeZero L] (\u03bc : Dyson.Gas.Mesh L) (D\u2080 : \u2115) (S : Finset (Dyson.Core.Site L))\n  (\u03b9 : Dyson.Core.Site L \u2192 Dyson.Core.Site L) (r : Dyson.Gas.Story L), 0 \u2264 Dyson.Alarm.allBoost \u03bc D\u2080 S \u03b9 r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Alarm.Grow.2595052267._hygCtx._hyg.20",
+       "type": "NeZero L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Alarm.bet_ge",
+     "statement": "\u2200 {L : \u2115} [inst : NeZero L] {z : \u211d},\n  0 \u2264 z \u2192 \u2200 (x : Dyson.Core.Site L) (r : Dyson.Gas.Story L), 1 \u2264 Dyson.Alarm.bet z x r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Alarm.Early.463896282._hygCtx._hyg.20",
+       "type": "NeZero L",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "0 \u2264 z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Dyson.Alarm.bet_large",
+     "statement": "\u2200 {L : \u2115} [inst : NeZero L] {r : Dyson.Gas.Story L} {x : Dyson.Core.Site L} {z : \u211d},\n  0 \u2264 z \u2192 \u00acDyson.Alarm.Quiet x r \u2192 z \u2264 Dyson.Alarm.bet z x r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Dyson.Alarm.Early.739573652._hygCtx._hyg.20",
+       "type": "NeZero L",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "0 \u2264 z",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "\u00acDyson.Alarm.Quiet x r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 1293,
+  "lean_lines": 117547,
+  "build_seconds": 1712,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-28T23:12:28Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52400009070"
+ },
  "takkyu2/holsm-counting-lean": {
   "repo": "takkyu2/holsm-counting-lean",
   "path": "",
