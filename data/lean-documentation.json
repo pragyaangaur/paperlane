@@ -1549,8 +1549,10 @@
   "commit": "ab9f24197b753912bcab9ff24135683be07de515",
   "build_note": {
    "path": "",
-   "description": "Lake requires the LemniscateDyadic package at vendor/lemniscate. The checked Git tree contains no files under vendor/. The package or instructions for obtaining this exact dependency are needed."
-  }
+   "description": "The README requires bash scripts/fetch_deps.sh to fetch and verify the pinned Chudnovsky and Lemniscate dependencies before Lake runs."
+  },
+  "setup": "fetch_deps",
+  "serial_build": true
  },
  "y2x0/masked-attention-lean": {
   "commit": "ef565fa6c5d7b74bc86898770f99ce3fdf089242",
@@ -1566,6 +1568,98 @@
    "path": "lean",
    "description": "From lean/, run ./regen.sh before lake build to generate the imported modules. The maintainer reports a 6.7-hour build. The default checkout lacked the generated files.",
    "reference": "README.md#L111"
+  }
+ },
+ "huebner21/cubic-ising-correlations": {
+  "commit": "befdad6c30fdcced069f3ae20e60d38dc87bf104",
+  "build_note": {
+   "path": "Lean",
+   "description": "Run python3 fetch_vitali.py to retrieve the seven files from the pinned IsingModel revision and verify their hashes before Lake runs."
+  },
+  "setup": "fetch_vitali"
+ },
+ "RuifengCao/feigenbaum-exclusion-lean": {
+  "commit": "056cb3cfa5698f0b857952998c6b8154e6c025a6",
+  "build_note": {
+   "path": "",
+   "description": "The earlier runner stopped unexpectedly. The retry limits Lake to one Lean worker to reduce peak resource use."
+  },
+  "serial_build": true
+ },
+ "weartem13/lean-pep": {
+  "commit": "c155e3c6ee6d950fe1125fe8b682f958e389bf6d",
+  "build_note": {
+   "path": "",
+   "description": "The earlier runner stopped unexpectedly. The retry limits Lake to one Lean worker to reduce peak resource use."
+  },
+  "serial_build": true
+ },
+ "tatashbar/nash-early-papers-revisited": {
+  "commit": "a7d9ca59a2a99bd49632dcdafaad07b24e60bcdc",
+  "build_note": {
+   "path": "lean",
+   "description": "The 16 files listed in this revision are standalone Lean modules without a default Lake target. Resolve the pinned Mathlib dependency before compiling them."
+  },
+  "setup": "lake_update",
+  "custom_build": {
+   "path": "lean",
+   "scope": "full",
+   "description": "Compile the 16 standalone modules, including the historical checks, and replay each module independently.",
+   "reference": "lean/README.md#L16",
+   "commands": [
+    [
+     "lake",
+     "env",
+     "lean",
+     "--version"
+    ]
+   ],
+   "modules": [
+    "BalanceAndDominance",
+    "NashExistence",
+    "NashMapIdentities",
+    "PredictedTies",
+    "ReturnsAndBeliefs",
+    "StrictEquilibriumBeliefs",
+    "WeakConformity",
+    "WeakMesh",
+    "historical.DegreeChecks",
+    "historical.FixedInterior",
+    "historical.FixedPointReductions",
+    "historical.MeshHypotheses",
+    "historical.OriginalProofs",
+    "historical.ProofLogic",
+    "historical.PureToMixed",
+    "historical.VertexRepair"
+   ],
+   "output_root": ".lake/build/lib/lean",
+   "objects": ".lake/build/lib/lean",
+   "recompile_with_lake": true
+  }
+ },
+ "paulinebourigault/leanpolish": {
+  "commit": "fd8ddc4c1a047bafeb9bb1487470d78bad226204",
+  "build_note": {
+   "path": "leanpolish",
+   "description": "The README names the LeanPolish executable. Compiling the tool alone does not verify the experiments in the paper."
+  },
+  "custom_build": {
+   "path": "leanpolish",
+   "scope": "partial",
+   "description": "Build the LeanPolish executable and attempt replay of its entry module. This excludes benchmark results and proof transformations.",
+   "reference": "README.md",
+   "commands": [
+    [
+     "lake",
+     "build",
+     "LeanPolish"
+    ]
+   ],
+   "modules": [
+    "LeanPolish"
+   ],
+   "output_root": ".lake/build/lib/lean",
+   "objects": ".lake/build/lib/lean"
   }
  }
 }

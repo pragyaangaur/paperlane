@@ -1399,6 +1399,18 @@ def run(repo, path, out, build_minutes=60, url=None, revision=None):
     return build_project(src, path, result, log, build_minutes, finish)
 
 
+def reviewed_setup(repo, commit, path):
+    """Select only reviewed commands for this exact checkout and directory."""
+    entry = documented_project(repo, commit)
+    if (entry.get("build_note") or {}).get("path") != path:
+        return None, []
+    command = {"fetch_deps": ["bash", "scripts/fetch_deps.sh"],
+               "fetch_vitali": ["python3", "fetch_vitali.py"],
+               "lake_update": ["lake", "update"]}.get(entry.get("setup"))
+    prefix = ["env", "LEAN_NUM_THREADS=1"] if entry.get("serial_build") is True else []
+    return command, prefix
+
+
 def build_project(src, path, result, log, build_minutes, finish):
     """Inspect and compile an already staged, isolated Lean project."""
     repo = result["repo"]
@@ -1433,6 +1445,11 @@ def build_project(src, path, result, log, build_minutes, finish):
         return finish("error", "the Lean toolchain could not be installed")
     if standalone:
         return custom_verification(proj, result, recipe, log, build_minutes, finish)
+    setup, prefix = reviewed_setup(repo, result["commit"], path)
+    if setup and sh(setup, cwd=proj, log=log, timeout=600) != 0:
+        result["reason"] = "dependencies"
+        result["build_errors"] = build_error_lines(log.read_text(errors="replace"), src)
+        return finish("error", "The documented dependency setup did not complete: " + " ".join(setup))
     config = lake_configuration(proj, log)
     result["lean_files"], result["lean_lines"] = code_size(proj, lake_source_dirs(src, proj, config))
     if not result["lean_files"]:
@@ -1449,13 +1466,13 @@ def build_project(src, path, result, log, build_minutes, finish):
         return custom_verification(proj, result, recipe, log, build_minutes, finish)
     mark = log.stat().st_size
     began = time.time()
-    code = sh(["lake", "build"], cwd=proj, timeout=build_minutes * 60, log=log)
+    code = sh([*prefix, "lake", "build"], cwd=proj, timeout=build_minutes * 60, log=log)
     if code == 0 and not project_modules(proj, lib_root):
         targets = lake_libraries(config)
         if targets:
             result["build_targets"] = targets
             remaining = build_minutes * 60 - (time.time() - began)
-            code = sh(["lake", "build", *targets], cwd=proj, timeout=remaining, log=log) if remaining > 0 else None
+            code = sh([*prefix, "lake", "build", *targets], cwd=proj, timeout=remaining, log=log) if remaining > 0 else None
     result["build_seconds"] = int(time.time() - began)
     with open(log, errors="replace") as f:
         f.seek(mark)

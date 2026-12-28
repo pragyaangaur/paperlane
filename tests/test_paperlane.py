@@ -453,6 +453,15 @@ class LeanCheckTest(unittest.TestCase):
             self.assertIn("file: lean/Proof.lean",errors[0])
             self.assertNotIn(str(root),errors[0])
 
+    def test_preparation_is_bound_to_reviewed_directory_and_revision(self):
+        repo = "huebner21/cubic-ising-correlations"
+        sha = "befdad6c30fdcced069f3ae20e60d38dc87bf104"
+        self.assertEqual(leancheck.reviewed_setup(repo, sha, "Lean"), (["python3", "fetch_vitali.py"], []))
+        self.assertEqual(leancheck.reviewed_setup(repo, sha, ""), (None, []))
+        self.assertEqual(leancheck.reviewed_setup(repo, "a" * 40, "Lean"), (None, []))
+        self.assertEqual(leancheck.reviewed_setup("weartem13/lean-pep", "c155e3c6ee6d950fe1125fe8b682f958e389bf6d", ""),
+                         (None, ["env", "LEAN_NUM_THREADS=1"]))
+
     def test_documented_setup_is_revision_specific(self):
         repo = "alejandrozarco/kissing-number-5"
         commit = "022f0441db273266fd15e4ec5d6ee3464c8e3a23"
