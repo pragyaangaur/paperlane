@@ -166429,6 +166429,1177 @@
    }
   }
  ],
+ "Galuisss/ss-owf-lean": [
+  {
+   "checked_at": "2026-12-29T18:48:41Z",
+   "commit": "078aac9b507c88aa6b4b512097a93b6c37e186ba",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 1266,
+   "declarations": {
+    "theorems": 608,
+    "definitions": 408,
+    "types": 15,
+    "axioms": 0
+   },
+   "build_seconds": 342,
+   "lean_files": 92,
+   "lean_lines": 8265,
+   "toolchain": "leanprover/lean4:v4.37.1",
+   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "Galuisss/ss-owf-lean",
+    "path": "",
+    "commit": "078aac9b507c88aa6b4b512097a93b6c37e186ba",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 491,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 1266,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 608,
+     "definitions": 408,
+     "types": 15,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 608,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "SSOWF.Advice.advised_lengths",
+       "statement": "∀ {I : Cslib.Crypto.Inverter},\n  SSOWF.Advised Cslib.Encoding.encBits I →\n    ∀ {M : ℕ → ℕ},\n      Cslib.PolynomiallyBounded M → SSOWF.Advised Cslib.Encoding.encBits fun n => SSOWF.Advice.atLength I (M n) n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "SSOWF.Advised Cslib.Encoding.encBits I",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "Cslib.PolynomiallyBounded M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.advised_predict",
+       "statement": "∀ (F : SSOWF.Prediction) {a : ℕ → SSOWF.Word},\n  (Cslib.PolynomiallyBounded fun n => List.length (a n)) →\n    ∀ {M : SSOWF.Advice.Machine},\n      SSOWF.Advice.Fast M → ∀ (c d : ℕ), SSOWF.Advised Cslib.Encoding.encBool (F.predict c d (SSOWF.Advice.plug M a))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "Cslib.PolynomiallyBounded fun n => List.length (a n)",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "SSOWF.Advice.Fast M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.advised_typed",
+       "statement": "∀ {γ : Type} (e : γ ↪ SSOWF.Word) (a : ℕ → γ),\n  (Cslib.PolynomiallyBounded fun n => List.length (e (a n))) →\n    ∀ (P : (ℕ × γ) × SSOWF.Word → Cslib.ProbComp SSOWF.Word),\n      Cslib.Probability.IsPPTOn (Cslib.Crypto.encAdvisedInputWith e) Cslib.Encoding.encBits P →\n        SSOWF.Advised Cslib.Encoding.encBits fun n y => P ((n, a n), y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "Cslib.PolynomiallyBounded fun n => List.length (e (a n))",
+         "type_truncated": false
+        },
+        {
+         "name": "hP",
+         "type": "Cslib.Probability.IsPPTOn (Cslib.Crypto.encAdvisedInputWith e) Cslib.Encoding.encBits P",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.amplify",
+       "statement": "∀ {f : SSOWF.Word → SSOWF.Word} {q : ℕ → ℕ},\n  Turing.MultiTapeTM.ComputableInPolyTime f Cslib.Encoding.encBits Cslib.Encoding.encBits →\n    Turing.MultiTapeTM.ComputableInPolyTime q Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary →\n      (∀ (n : ℕ), 0 < q n) → SSOWF.Advice.weakAt f q → ∃ g, Cslib.Crypto.NonuniformOneWay g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime f Cslib.Encoding.encBits Cslib.Encoding.encBits",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime q Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary",
+         "type_truncated": false
+        },
+        {
+         "name": "hq0",
+         "type": "∀ (n : ℕ), 0 < q n",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "SSOWF.Advice.weakAt f q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.best_lengths",
+       "statement": "∀ (core : ℕ → SSOWF.Word → SSOWF.Word) (m : ℕ → ℕ) (I : Cslib.Crypto.Inverter),\n  ∃ M,\n    (∀ (n : ℕ), M n ≤ m (n + 1)) ∧\n      ∀ (n r : ℕ),\n        r ≤ m (n + 1) →\n          SSOWF.Advice.familySucc m core (SSOWF.Advice.atLength I r) n ≤\n            SSOWF.Advice.familySucc m core (SSOWF.Advice.atLength I (M n)) n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.best_time",
+       "statement": "∀ (F : SSOWF.Prediction) {M : SSOWF.Advice.Machine},\n  SSOWF.Advice.Fast M →\n    Turing.MultiTapeTM.ComputableInPolyTime (SSOWF.Advice.winner F M) SSOWF.Advice.encArgs Turing.MultiTapeTM.encUnary",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "he",
+         "type": "SSOWF.Advice.Fast M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.candidate_time",
+       "statement": "∀ (F : SSOWF.Prediction) {M : SSOWF.Advice.Machine},\n  SSOWF.Advice.Fast M →\n    Turing.MultiTapeTM.ComputableInPolyTime (fun q => SSOWF.Advice.candidate F M q.1 q.2)\n      (Cslib.Encoding.encProd SSOWF.Advice.encArgs Turing.MultiTapeTM.encUnary) Cslib.Encoding.encBits",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "he",
+         "type": "SSOWF.Advice.Fast M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.cost_bound",
+       "statement": "∀ (c d C D n : ℕ) (w y : SSOWF.Word),\n  List.length w ≤ C * (n + 1) ^ D →\n    c * ((Cslib.Crypto.encAdvisedInput ((n, w), y)).length + 1) ^ d ≤\n      c * (4 + 2 * C) ^ d *\n        (((Cslib.Encoding.encProd Turing.MultiTapeTM.encUnary Cslib.Encoding.encBits) (n, y)).length + 1) ^\n          ((D + 1) * d)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "List.length w ≤ C * (n + 1) ^ D",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.guess_time",
+       "statement": "∀ (F : SSOWF.Prediction) {M : SSOWF.Advice.Machine},\n  SSOWF.Advice.Fast M →\n    Turing.MultiTapeTM.ComputableInPolyTime\n      (fun p =>\n        SSOWF.PrefixHash.guess (F.width p.1.1.1.1.1) (F.image p.1.1.1.1.1)\n          (F.extract (SSOWF.Advice.fixed M p.1.1.1.1.2) p.1.1.1.1.1) p.1.1.1.2 p.1.1.2 p.1.2 p.2)\n      SSOWF.Advice.encArgs Cslib.Encoding.encBool",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "he",
+         "type": "SSOWF.Advice.Fast M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.hard_of_private",
+       "statement": "∀ (d : SSOWF.Dealer) (s : SSOWF.Sampler),\n  Cslib.Crypto.NonuniformlyIndistinguishable (d.ensemble s false) (d.ensemble s true) →\n    SSOWF.Advice.Hard (d.challenge s)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Cslib.Crypto.NonuniformlyIndistinguishable (d.ensemble s false) (d.ensemble s true)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SSOWF.Advised Cslib.Encoding.encBool D",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.lift",
+       "statement": "∀ {m : ℕ → ℕ} (core : ℕ → SSOWF.Word → SSOWF.Word),\n  Turing.MultiTapeTM.ComputableInPolyTime m Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary →\n    (∀ (n : ℕ), n + 1 ≤ m n) →\n      ∀ {I : Cslib.Crypto.Inverter},\n        SSOWF.Advised Cslib.Encoding.encBits I →\n          ∃ J,\n            SSOWF.Advised Cslib.Encoding.encBits J ∧\n              ∀ᶠ (r : ℕ) in Filter.atTop,\n                Cslib.Crypto.Game.succProbability\n                    (Cslib.Crypto.inversionGame (Cslib.Crypto.OneWayReindex.reindex m core) I r).eval ≤\n                  SSOWF.Advice.familySucc m core J (Cslib.Crypto.GeneratorReindex.parameter m r)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hm",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime m Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary",
+         "type_truncated": false
+        },
+        {
+         "name": "hge",
+         "type": "∀ (n : ℕ), n + 1 ≤ m n",
+         "type_truncated": false
+        },
+        {
+         "name": "hI",
+         "type": "SSOWF.Advised Cslib.Encoding.encBits I",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.normalize",
+       "statement": "∀ {f : SSOWF.Word → SSOWF.Word} {q : ℕ → ℕ},\n  Turing.MultiTapeTM.ComputableInPolyTime f Cslib.Encoding.encBits Cslib.Encoding.encBits →\n    SSOWF.Advice.weakAt f q →\n      ∃ g outLen,\n        Turing.MultiTapeTM.ComputableInPolyTime g Cslib.Encoding.encBits Cslib.Encoding.encBits ∧\n          Turing.MultiTapeTM.ComputableInPolyTime outLen Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary ∧\n            (∀ (x : SSOWF.Word), List.length (g x) = outLen (List.length x)) ∧ SSOWF.Advice.weakAt g q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime f Cslib.Encoding.encBits Cslib.Encoding.encBits",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "SSOWF.Advice.weakAt f q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.parallel_negligible",
+       "statement": "∀ {f : SSOWF.Word → SSOWF.Word} {q L : ℕ → ℕ},\n  Turing.MultiTapeTM.ComputableInPolyTime f Cslib.Encoding.encBits Cslib.Encoding.encBits →\n    Turing.MultiTapeTM.ComputableInPolyTime L Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary →\n      (∀ (x : SSOWF.Word), List.length (f x) = L (List.length x)) →\n        Turing.MultiTapeTM.ComputableInPolyTime q Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary →\n          (∀ (n : ℕ), 0 < q n) →\n            SSOWF.Advice.weakAt f q →\n              ∀ (I : Cslib.Crypto.Inverter),\n                SSOWF.Advised Cslib.Encoding.encBits I →\n                  Cslib.Crypto.Negligible\n                    (SSOWF.Advice.familySucc (SSOWF.Advice.productLen q) (SSOWF.Advice.productCore q f) I)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime f Cslib.Encoding.encBits Cslib.Encoding.encBits",
+         "type_truncated": false
+        },
+        {
+         "name": "hl",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime L Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary",
+         "type_truncated": false
+        },
+        {
+         "name": "hlen",
+         "type": "∀ (x : SSOWF.Word), List.length (f x) = L (List.length x)",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime q Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary",
+         "type_truncated": false
+        },
+        {
+         "name": "hq0",
+         "type": "∀ (n : ℕ), 0 < q n",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "SSOWF.Advice.weakAt f q",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "SSOWF.Advised Cslib.Encoding.encBits I",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.pointwise",
+       "statement": "∀ {m : ℕ → ℕ} (core : ℕ → SSOWF.Word → SSOWF.Word) (I : Cslib.Crypto.Inverter) {M : ℕ},\n  m 0 ≤ M →\n    Cslib.Crypto.Game.succProbability\n        (Cslib.Crypto.inversionGame (Cslib.Crypto.OneWayReindex.reindex m core) I M).eval ≤\n      SSOWF.Advice.familySucc m core (SSOWF.Advice.atLength I M) (Cslib.Crypto.GeneratorReindex.parameter m M)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hM",
+         "type": "m 0 ≤ M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.preserve_length",
+       "statement": "∀ {f : SSOWF.Word → SSOWF.Word}, Cslib.Crypto.NonuniformOneWay f → SSOWF.AdviceOWF",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "Cslib.Crypto.NonuniformOneWay f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.reindex_strong",
+       "statement": "∀ {m : ℕ → ℕ} (core : ℕ → SSOWF.Word → SSOWF.Word),\n  Turing.MultiTapeTM.ComputableInPolyTime m Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary →\n    (∀ (n : ℕ), n + 1 ≤ m n) →\n      Turing.MultiTapeTM.ComputableInPolyTime (fun q => core q.1 q.2)\n          (Cslib.Encoding.encProd Turing.MultiTapeTM.encUnary Cslib.Encoding.encBits) Cslib.Encoding.encBits →\n        (∀ (I : ℕ → SSOWF.Word → Cslib.ProbComp (List Bool)),\n            SSOWF.Advised Cslib.Encoding.encBits I → Cslib.Crypto.Negligible (SSOWF.Advice.familySucc m core I)) →\n          Cslib.Crypto.NonuniformOneWay (Cslib.Crypto.OneWayReindex.reindex m core)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hm",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime m Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary",
+         "type_truncated": false
+        },
+        {
+         "name": "hge",
+         "type": "∀ (n : ℕ), n + 1 ≤ m n",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime (fun q => core q.1 q.2)\n  (Cslib.Encoding.encProd Turing.MultiTapeTM.encUnary Cslib.Encoding.encBits) Cslib.Encoding.encBits",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ (I : ℕ → SSOWF.Word → Cslib.ProbComp (List Bool)),\n  SSOWF.Advised Cslib.Encoding.encBits I → Cslib.Crypto.Negligible (SSOWF.Advice.familySucc m core I)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.reindex_weak",
+       "statement": "∀ {m : ℕ → ℕ} (core : ℕ → SSOWF.Word → SSOWF.Word),\n  Turing.MultiTapeTM.ComputableInPolyTime m Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary →\n    (∀ (n : ℕ), n + 1 ≤ m n) →\n      ∀ {q : Polynomial ℕ},\n        (∀ (n : ℕ), 0 < Polynomial.eval n q) →\n          (∀ (I : ℕ → SSOWF.Word → Cslib.ProbComp (List Bool)),\n              SSOWF.Advised Cslib.Encoding.encBits I →\n                ∀ᶠ (n : ℕ) in Filter.atTop, ↑(SSOWF.Advice.familySucc m core I n) ≤ 1 - 1 / ↑(Polynomial.eval n q)) →\n            SSOWF.Advice.weakAt (Cslib.Crypto.OneWayReindex.reindex m core) fun n => Polynomial.eval n q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hm",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime m Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary",
+         "type_truncated": false
+        },
+        {
+         "name": "hge",
+         "type": "∀ (n : ℕ), n + 1 ≤ m n",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "∀ (n : ℕ), 0 < Polynomial.eval n q",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ (I : ℕ → SSOWF.Word → Cslib.ProbComp (List Bool)),\n  SSOWF.Advised Cslib.Encoding.encBits I →\n    ∀ᶠ (n : ℕ) in Filter.atTop, ↑(SSOWF.Advice.familySucc m core I n) ≤ 1 - 1 / ↑(Polynomial.eval n q)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "SSOWF.Advised Cslib.Encoding.encBits I",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.seeded",
+       "statement": "∀ {I : Cslib.Crypto.Inverter},\n  SSOWF.Advised Cslib.Encoding.encBits I →\n    ∃ a c d M,\n      (Cslib.PolynomiallyBounded fun n => List.length (a n)) ∧\n        SSOWF.Advice.Fast M ∧ SSOWF.Prediction.Realizes I c d (SSOWF.Advice.plug M a)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hi",
+         "type": "SSOWF.Advised Cslib.Encoding.encBits I",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.trials",
+       "statement": "∀ {f : SSOWF.Word → SSOWF.Word} {q p L : ℕ → ℕ},\n  Turing.MultiTapeTM.ComputableInPolyTime f Cslib.Encoding.encBits Cslib.Encoding.encBits →\n    Turing.MultiTapeTM.ComputableInPolyTime q Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary →\n      Turing.MultiTapeTM.ComputableInPolyTime p Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary →\n        Turing.MultiTapeTM.ComputableInPolyTime L Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary →\n          ∀ {a : ℕ → SSOWF.Word},\n            (Cslib.PolynomiallyBounded fun n => List.length (a n)) →\n              ∀ {M : SSOWF.Advice.Machine},\n                SSOWF.Advice.Fast M →\n                  ∀ (c d : ℕ),\n                    SSOWF.Advised Cslib.Encoding.encBits\n                      (Cslib.Crypto.OneWayAmplification.amplificationTrialInverter q p L f c d (SSOWF.Advice.plug M a))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime f Cslib.Encoding.encBits Cslib.Encoding.encBits",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime q Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime p Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary",
+         "type_truncated": false
+        },
+        {
+         "name": "hl",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime L Turing.MultiTapeTM.encUnary Turing.MultiTapeTM.encUnary",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "Cslib.PolynomiallyBounded fun n => List.length (a n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hM",
+         "type": "SSOWF.Advice.Fast M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Advice.weak",
+       "statement": "∀ (F : SSOWF.Prediction),\n  F.Easy →\n    SSOWF.Advice.Hard F →\n      ∃ f q,\n        Turing.MultiTapeTM.ComputableInPolyTime f Cslib.Encoding.encBits Cslib.Encoding.encBits ∧\n          (∀ (n : ℕ), 0 < Polynomial.eval n q) ∧ SSOWF.Advice.weakAt f fun n => Polynomial.eval n q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "he",
+         "type": "F.Easy",
+         "type_truncated": false
+        },
+        {
+         "name": "hh",
+         "type": "SSOWF.Advice.Hard F",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.Tree.code_gate",
+       "statement": "∀ (c : Bool) (x y : SSOWF.Binary.Tree),\n  SSOWF.Binary.Tree.enc (SSOWF.Binary.Tree.gate c x y) =\n    Cslib.Encoding.delimit (SSOWF.Binary.Tree.encToken (2, c, 0)) ++\n      (SSOWF.Binary.Tree.enc x ++ SSOWF.Binary.Tree.enc y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.Tree.gate_time",
+       "statement": "∀ {α : Type} {e : α ↪ SSOWF.Word} (c : Bool) {x y : α → SSOWF.Binary.Tree},\n  Turing.MultiTapeTM.ComputableInPolyTime x e SSOWF.Binary.Tree.enc →\n    Turing.MultiTapeTM.ComputableInPolyTime y e SSOWF.Binary.Tree.enc →\n      Turing.MultiTapeTM.ComputableInPolyTime (fun a => SSOWF.Binary.Tree.gate c (x a) (y a)) e SSOWF.Binary.Tree.enc",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime x e SSOWF.Binary.Tree.enc",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime y e SSOWF.Binary.Tree.enc",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.Tree.parse",
+       "statement": "∀ (x y : SSOWF.Binary.Tree) (s t : List SSOWF.Binary.Tree.Token), x.code ++ s = y.code ++ t → x = y ∧ s = t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "x.code ++ s = y.code ++ t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.Tree.src_time",
+       "statement": "∀ {α : Type} {e : α ↪ SSOWF.Word} (p : Bool) {i : α → ℕ},\n  Turing.MultiTapeTM.ComputableInPolyTime i e Turing.MultiTapeTM.encUnary →\n    Turing.MultiTapeTM.ComputableInPolyTime (fun a => SSOWF.Binary.Tree.src p (i a)) e SSOWF.Binary.Tree.enc",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime i e Turing.MultiTapeTM.encUnary",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.balance_time",
+       "statement": "∀ (c : Bool),\n  Turing.MultiTapeTM.ComputableInPolyTime (SSOWF.Binary.balance c) SSOWF.Binary.encLayer SSOWF.Binary.Tree.enc",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.capacity_gt",
+       "statement": "∀ {r : SSOWF.MonotoneCircuit.Rule} {l : SSOWF.MonotoneCircuit.Layer}, r ∈ l → r.1 < SSOWF.Binary.capacity l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "r ∈ l",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.compile_eval",
+       "statement": "∀ (C : SSOWF.MonotoneCircuit.Code) (x : SSOWF.Word),\n  SSOWF.Binary.eval (SSOWF.Binary.compile C) x = SSOWF.MonotoneCircuit.eval C x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.compile_time",
+       "statement": "Turing.MultiTapeTM.ComputableInPolyTime SSOWF.Binary.compile SSOWF.MonotoneCircuit.encCode SSOWF.Binary.encCode",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.conjunction_time",
+       "statement": "Turing.MultiTapeTM.ComputableInPolyTime SSOWF.Binary.conjunction SSOWF.MonotoneCircuit.encRule SSOWF.Binary.Tree.enc",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.count_balance",
+       "statement": "∀ (c : Bool) (xs : List SSOWF.Binary.Tree),\n  ((SSOWF.Binary.balance c xs).count + if xs.isEmpty = true then 0 else 1) = SSOWF.Binary.mass xs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.depth_bound",
+       "statement": "∀ (g : ℕ → ℕ) {n : ℕ}, 4 ≤ n → SSOWF.Binary.depth (SSOWF.Binary.generate g n) ≤ (g n + 3) * (2 * (Nat.log 2 n + 4))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "4 ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.depth_le",
+       "statement": "∀ (C : SSOWF.MonotoneCircuit.Code),\n  SSOWF.Binary.depth (SSOWF.Binary.compile C) ≤\n    List.length C * (2 * (Nat.log 2 (SSOWF.MonotoneCircuit.gateCount C) + 1))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.eval_balance",
+       "statement": "∀ (c : Bool) (xs : List SSOWF.Binary.Tree) (x y : SSOWF.Word),\n  SSOWF.Binary.Tree.eval x y (SSOWF.Binary.balance c xs) = SSOWF.Binary.value c x y xs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.finish",
+       "statement": "∀ {k : ℕ} {xs : List SSOWF.Binary.Tree},\n  xs.length ≤ 2 ^ k →\n    ∀ (c : Bool) (x y : SSOWF.Word) {d : ℕ},\n      (∀ t ∈ xs, t.height ≤ d) →\n        SSOWF.Binary.Tree.eval x y (SSOWF.Binary.reduce c k xs) = SSOWF.Binary.value c x y xs ∧\n          ((SSOWF.Binary.reduce c k xs).count + if xs.isEmpty = true then 0 else 1) = SSOWF.Binary.mass xs ∧\n            (SSOWF.Binary.reduce c k xs).height ≤ d + k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "xs.length ≤ 2 ^ k",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ t ∈ xs, t.height ≤ d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.gate_bound",
+       "statement": "∀ (g : ℕ → ℕ) {n : ℕ},\n  4 ≤ n →\n    n ≤ SSOWF.Binary.gates (SSOWF.Binary.generate g n) ∧\n      SSOWF.Binary.gates (SSOWF.Binary.generate g n) ≤ n + 5 * SSOWF.Linear.size n ^ 5",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "4 ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.gate_ratio",
+       "statement": "∀ (g : ℕ → ℕ), Filter.Tendsto (fun n => ↑(SSOWF.Binary.gates (SSOWF.Binary.generate g n)) / ↑n) Filter.atTop (nhds 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.gates_le",
+       "statement": "∀ (C : SSOWF.MonotoneCircuit.Code), SSOWF.Binary.gates (SSOWF.Binary.compile C) ≤ SSOWF.MonotoneCircuit.gateCount C",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.generate_eval",
+       "statement": "∀ (g : ℕ → ℕ) (n : ℕ) (A : Finset (Fin n)),\n  SSOWF.Binary.eval (SSOWF.Binary.generate g n) (SSOWF.coalitionBits A) = true ↔ SSOWF.Shallow.witness g n A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.generate_time",
+       "statement": "∀ {g : ℕ → ℕ},\n  Turing.MultiTapeTM.ComputableInPolyTime g Turing.MultiTapeTM.encUnary Cslib.Encoding.encNat →\n    Turing.MultiTapeTM.ComputableInPolyTime (SSOWF.Binary.generate g) Turing.MultiTapeTM.encUnary SSOWF.Binary.encCode",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hg",
+         "type": "Turing.MultiTapeTM.ComputableInPolyTime g Turing.MultiTapeTM.encUnary Cslib.Encoding.encNat",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.group_charge",
+       "statement": "∀ (s : Finset ℕ) (l : SSOWF.MonotoneCircuit.Layer),\n  ∑ j ∈ s, SSOWF.Binary.charge (SSOWF.Binary.group l j) ≤ SSOWF.Binary.charge l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.height_balance",
+       "statement": "∀ (c : Bool) {xs : List SSOWF.Binary.Tree} {d : ℕ},\n  (∀ t ∈ xs, t.height ≤ d) → (SSOWF.Binary.balance c xs).height ≤ d + (Nat.log 2 xs.length + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "∀ t ∈ xs, t.height ≤ d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.height_pair",
+       "statement": "∀ (c : Bool) {xs : List SSOWF.Binary.Tree} {h : ℕ},\n  (∀ x ∈ xs, x.height ≤ h) → ∀ y ∈ SSOWF.Binary.pair c xs, y.height ≤ h + 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hh",
+         "type": "∀ x ∈ xs, x.height ≤ h",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "y ∈ SSOWF.Binary.pair c xs",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.input_count",
+       "statement": "∀ (r : SSOWF.MonotoneCircuit.Rule), SSOWF.Binary.mass (SSOWF.Binary.inputs r) + 1 = SSOWF.Binary.bill r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.iteration_bound",
+       "statement": "∀ (c : Bool) (i : ℕ) (ts : List SSOWF.Binary.Tree),\n  SSOWF.Binary.space c ((SSOWF.Binary.pair c)^[i] ts) ≤ SSOWF.Binary.space c ts",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.last_layer",
+       "statement": "∀ {n : ℕ}, 4 ≤ n → n ≤ (List.map SSOWF.Binary.Tree.count (SSOWF.Binary.layer (SSOWF.Linear.finalLayer n))).sum",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "4 ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.layerDepth_le",
+       "statement": "∀ {l : SSOWF.Binary.Layer} {b : ℕ}, (∀ t ∈ l, t.height ≤ b) → SSOWF.Binary.layerDepth l ≤ b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ t ∈ l, t.height ≤ b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.layer_count",
+       "statement": "∀ (l : SSOWF.MonotoneCircuit.Layer),\n  (List.map SSOWF.Binary.Tree.count (SSOWF.Binary.layer l)).sum ≤ SSOWF.Binary.charge l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.layer_length",
+       "statement": "∀ (l : SSOWF.MonotoneCircuit.Layer), List.length l ≤ SSOWF.Binary.charge l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.layer_time",
+       "statement": "Turing.MultiTapeTM.ComputableInPolyTime SSOWF.Binary.layer SSOWF.MonotoneCircuit.encLayer SSOWF.Binary.encLayer",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "SSOWF.Binary.length_pair",
+       "statement": "∀ (c : Bool) (xs : List SSOWF.Binary.Tree), (SSOWF.Binary.pair c xs).length = (xs.length + 1) / 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 92,
+    "lean_lines": 8265,
+    "build_seconds": 342,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T18:48:41Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52583938780"
+   }
+  }
+ ],
  "GamboaDd27/robin-triangle-isospectrality": [
   {
    "checked_at": "2026-12-29T08:35:20Z",
