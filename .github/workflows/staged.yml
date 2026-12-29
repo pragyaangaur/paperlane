@@ -1,0 +1,79 @@
+name: Staged Leray-Hopf verification
+on:
+  push:
+    branches: [checks/leray-hopf-03a2ab58]
+    paths: ['.github/workflows/staged.yml']
+  workflow_dispatch:
+permissions: {}
+env:
+  REPO: mcoiculescu/unforced-leray-hopf-public
+  REVISION: 03a2ab5823bb20ddc415c4313a6090bf8fc3469a
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - &checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - &prepare
+        name: Prepare hosted runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          bash scripts/install-elan.sh
+      - name: Build from clean pinned sources
+        run: |
+          git init result/src
+          git -C result/src fetch --depth=1 "https://github.com/$REPO.git" "$REVISION"
+          git -C result/src checkout --detach FETCH_HEAD
+          test "$(git -C result/src rev-parse HEAD)" = "$REVISION"
+          cd result/src/lean
+          rm -rf .lake/build
+          lake exe cache get
+          df -h .
+          status=0
+          timeout -k 60s 240m lake build UnforcedLeray NonUniqueEuler NavierStokes 2>&1 | tee ../../first.log || status=$?
+          [[ "$status" == 0 || "$status" == 124 ]] || exit "$status"
+          find .lake/build/lib/lean -name '*.olean' | wc -l
+          tar -I 'zstd -T2 -3' -cf ../../../checkpoint.tar.zst .lake/build
+          du -h ../../../checkpoint.tar.zst
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checkpoint
+          path: checkpoint.tar.zst
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: initial-log
+          path: result/first.log
+          retention-days: 7
+  verify:
+    needs: checkpoint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - *checkout
+      - *prepare
+      - uses: actions/download-artifact@v8
+        with:
+          name: checkpoint
+      - name: Resume all three targets and inspect declarations
+        run: |
+          python3 -m paperlane lean-run --repo "$REPO" --path lean --out result --minutes 270 --revision "$REVISION"
+          python3 -c 'import json; r=json.load(open("result/result.json")); assert r["status"] in ("builds","sorry") and r["theorems"]'
+      - name: Check the main theorem and its axioms
+        working-directory: result/src/lean
+        run: lake env lean verification/MainTheorem.lean 2>&1 | tee ../../theorem.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: staged-evidence
+          retention-days: 30
+          path: |
+            result/result.json
+            result/build.log
+            result/theorem.log
