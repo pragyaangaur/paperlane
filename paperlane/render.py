@@ -135,6 +135,8 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
         metadata += alternate(base + "/llms.txt", "text/plain")
     if not metadata and path:
         metadata = structured_data("WebPage", name=title, url=f"{base}/{path}", description=description)
+    if path == "labs.html":
+        metadata += f'<link rel="alternate" type="application/rss+xml" title="Paperlane lab checks" href="{esc(base)}/labs.xml">'
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == active else ""
         return f'<a href="{prefix}{href}"{cur}>{label}</a>'
@@ -1540,6 +1542,52 @@ def comparison_panel(comparisons):
             'Open a report to compare the evidence.</p><ul>' + "".join(rows) + '</ul></details>')
 
 
+def lab_feed(checks, releases, base):
+    """Each immutable check gets one item. Inventory changes are separate from build results."""
+    from collections import Counter
+    from . import labs
+
+    feed = ET.Element("rss", version="2.0")
+    channel = ET.SubElement(feed, "channel")
+    ET.SubElement(channel, "title").text = "Paperlane · Lab checks"
+    ET.SubElement(channel, "link").text = base + "/labs.html"
+    ET.SubElement(channel, "description").text = (
+        "Checks of selected OpenAI and Anthropic Lean declarations. New names may include renames.")
+    observed = {(r["repo"], r["commit"]): r for r in releases}
+    for check in sorted(checks, key=lambda c: c["checked_at"], reverse=True)[:60]:
+        repo, sha = check["repo"], check["commit"]
+        label = "OpenAI" if repo == labs.OPENAI else "Anthropic"
+        release = observed.get((repo, sha), {})
+        added = set(release.get("additions", {}).get(check["topic"], []))
+        selected = {n for names in check["targets"].values() for n in names}
+        added &= selected
+        rows = check["rows"]
+        counts = Counter(row["status"] for row in rows)
+        if added:
+            event = f"{len(added)} newly listed in this topic"
+        elif release.get("baseline") and check["baseline"]:
+            event = "Baseline"
+        else:
+            event = "Repeat check" if not check["baseline"] else "First check"
+        if check["outcome"] != "inspected":
+            event += " · Incomplete"
+        text = (f"{sha[:8]} · {len(rows)} of {len(selected)} named declarations inspected. "
+                f"{counts['standard']} with standard axioms only, {counts['gap']} using sorryAx, "
+                f"{counts['extra_axioms']} with other axioms.")
+        if added:
+            new_rows = [r for r in rows if r["name"] in added]
+            standard = sum(r["status"] == "standard" for r in new_rows)
+            text += (f" Of the {len(added)} newly listed names, {len(new_rows)} were inspected "
+                     f"and {standard} used only standard axioms. A rename can appear as an addition.")
+        item = ET.SubElement(channel, "item")
+        ET.SubElement(item, "title").text = f"{label} · {check['title']} · {event}"
+        ET.SubElement(item, "link").text = base + "/labs.html#check-" + check["id"]
+        ET.SubElement(item, "guid", isPermaLink="true").text = check["receipt"]
+        ET.SubElement(item, "pubDate").text = format_datetime(datetime.fromisoformat(check["checked_at"]))
+        ET.SubElement(item, "description").text = text
+    return ET.tostring(feed, encoding="utf-8", xml_declaration=True)
+
+
 def lab_reports(out, base, built):
     """List only inspected declarations in theorem counts. Keep earlier receipts linkable."""
     from collections import Counter
@@ -1579,6 +1627,7 @@ def lab_reports(out, base, built):
             if key not in latest:
                 pending_targets[topic] = size
     current = sorted(latest.values(), key=lambda c: c["checked_at"], reverse=True)
+    (out / "labs.xml").write_bytes(lab_feed(current + past, releases, base))
     counts = Counter(r["status"] for c in current for r in c["rows"])
     target_count = sum(len(names) for c in current for names in c["targets"].values())
     totals = dict(targeted=target_count + sum(pending_targets.values()), inspected=sum(counts.values()), standard=counts["standard"],
@@ -1648,7 +1697,7 @@ def lab_reports(out, base, built):
     titles = {**labs.AREAS, **labs.FOLDERS}
     waiting = [titles.get(topic, topic.removeprefix("OAI/").replace("/", " · ")) for topic in pending_targets]
     pending = f'<p>Awaiting current results for {esc(", ".join(waiting))}.</p>' if waiting else ""
-    earlier = "".join(f'<li><a href="{esc(c["receipt"])}">{esc(c["title"])} · {c["commit"][:8]} · {esc(c["checked_at"][:10])}</a></li>'
+    earlier = "".join(f'<li id="check-{c["id"]}"><a href="{esc(c["receipt"])}">{esc(c["title"])} · {c["commit"][:8]} · {esc(c["checked_at"][:10])}</a></li>'
                       for c in reversed(past))
     archive = f'<details class="technical-panel"><summary>Earlier receipts</summary><ul>{earlier}</ul></details>' if earlier else ""
     summary = f"""<section class="source-bars">{''.join(bars)}</section>
@@ -1661,7 +1710,8 @@ def lab_reports(out, base, built):
 """ if current or pending_targets else '<p>First checks pending. <a href="lean/v1/labs.json">Results JSON</a></p>'
     body = f"""<div class="wrap insights"><header class="issue-head">
 <p class="kicker mono">Independent checks · {esc(built)}</p><h1>Lab <em>releases.</em></h1>
-<p class="lede small">Paperlane builds selected Lean modules from <a href="https://github.com/openai/math">OpenAI</a> and <a href="https://github.com/anthropics/formal-math">Anthropic</a> and asks Lean which axioms each named theorem uses.</p></header>
+<p class="lede small">Paperlane builds selected Lean modules from <a href="https://github.com/openai/math">OpenAI</a> and <a href="https://github.com/anthropics/formal-math">Anthropic</a> and asks Lean which axioms each named theorem uses.</p>
+<p><a href="labs.xml">Follow lab checks by RSS</a></p></header>
 {summary}{pending}{''.join(project(c) for c in current)}{archive}
 <h2>Release inventory</h2>
 <p>The scan counts names in OpenAI’s manifest and top-level project folders at Anthropic. These units differ. Only selected topics enter the build queue automatically.</p>

@@ -184,3 +184,25 @@ class ReleaseChecks(unittest.TestCase):
                 raise OSError("unavailable")
             return '{"sha":"' + "a"*40 + '"}'
         self.assertTrue(labwatch.changed_head({"current": {}}, read))
+
+    def test_rss_separates_repeat_checks_from_new_names(self):
+        import xml.etree.ElementTree as ET
+        from paperlane import render
+        a = dict(self.job, title="A & B", checked_at="2026-12-29T07:40:00+00:00",
+                 baseline=True, outcome="timeout", rows=[], id="a"*64, receipt="https://example.org/a")
+        b = dict(a, commit="3"*40, baseline=False, checked_at="2026-12-29T08:00:00+00:00",
+                 targets={"Example": ["old", "new"]}, outcome="inspected", id="b"*64,
+                 rows=[dict(name="old", status="standard"), dict(name="new", status="gap")],
+                 receipt="https://example.org/b")
+        c = dict(b, commit="4"*40, checked_at="2026-12-29T09:00:00+00:00",
+                 id="c"*64, receipt="https://example.org/c")
+        releases = [dict(repo=labs.OPENAI, commit=a["commit"], baseline=True),
+                    dict(repo=labs.OPENAI, commit=b["commit"], additions={"A": ["new"]})]
+        rss = ET.fromstring(render.lab_feed([a, b, c], releases, "https://example.org"))
+        latest, changed, initial = rss.findall("channel/item")
+        self.assertIn("Repeat check", latest.findtext("title"))
+        self.assertIn("A & B", changed.findtext("title"))
+        self.assertEqual(changed.findtext("guid"), b["receipt"])
+        self.assertIn("1 newly listed", changed.findtext("title"))
+        self.assertIn("0 used only standard axioms", changed.findtext("description"))
+        self.assertIn("Baseline · Incomplete", initial.findtext("title"))

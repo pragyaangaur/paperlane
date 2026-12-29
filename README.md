@@ -34,6 +34,8 @@ The bounded build queue mixes both source backlogs with changed repositories and
 
 Paperlane uses the OpenAI manifest for plane coloring, Euclidean and spherical Ramsey theory, and perfect matching entropy. It reads Anthropic's comparator declarations for invariant subspaces and zeta zeros. New declarations in these topics enter automatically. Paperlane also picks up new OpenAI declarations in topology, category theory, set theory and measure theory, plus selected new topic folders in both repositories. See [the subject list](paperlane/labs.py). Other topics require review. The first observation establishes a baseline. A newly observed name may be a rename.
 
+The [lab RSS feed](https://pragyaangaur.dev/paperlane/labs.xml) lists the last 60 checks, including incomplete outcomes. The receipt URL identifies each item. Baseline and repeat checks are labeled separately.
+
 The [results API](https://pragyaangaur.dev/paperlane/lean/v1/labs.json) lists the latest check per topic, earlier receipts and each inspected theorem's transitive axioms. The `additions` field compares selected names at the two latest observed commits per lab. It counts pending and incomplete checks separately, links each available receipt and excludes repeat builds. A change of selection or a rename can add a name. Standard means at most `propext`, `Classical.choice` and `Quot.sound`. A dependency on `sorryAx` takes priority over other additional axioms. These are checks of the named declarations in the compiled Lean environment. They do not run the lab's comparator, establish correspondence with a manuscript, or independently replay the kernel. Lab observations are separate from paper coverage.
 
 ## Data and integrations
