@@ -1572,8 +1572,24 @@ def lab_reports(out, base, built):
     target_count = sum(len(names) for c in current for names in c["targets"].values())
     totals = dict(targeted=target_count + sum(pending_targets.values()), inspected=sum(counts.values()), standard=counts["standard"],
                   extra_axioms=counts["extra_axioms"], gaps=counts["gap"])
+    publishers, bars = {}, []
+    for repo, label in ((labs.OPENAI, "OpenAI"), (labs.ANTHROPIC, "Anthropic")):
+        topics = [c for c in current if c["repo"] == repo]
+        expected = inventory_data["current"].get(repo, {}).get("targets", {})
+        awaiting = sum(size for topic, size in expected.items() if topic in pending_targets)
+        selected = awaiting + sum(len(group) for c in topics for group in c["targets"].values())
+        if not selected:
+            continue
+        inspected = Counter(row["status"] for c in topics for row in c["rows"])
+        n = sum(inspected.values())
+        publishers[repo] = dict(targeted=selected, inspected=n, pending=awaiting,
+                                incomplete=selected - awaiting - n, standard=inspected["standard"],
+                                gaps=inspected["gap"], extra_axioms=inspected["extra_axioms"])
+        bars.append(f'<div id="{label.lower()}"><strong>{label}</strong>'
+                    f'<span>{n} of {selected} inspected · {inspected["standard"]} with standard axioms only</span>'
+                    f'<progress aria-label="{label} inspection progress" value="{n}" max="{selected}"></progress></div>')
     (dataset / "labs.json").write_text(json.dumps(dict(schema=1, generated=built, totals=totals,
-        releases=releases, pending=pending_targets, latest=current, earlier_receipts=[c["receipt"] for c in reversed(past)]), indent=2) + "\n")
+        publishers=publishers, releases=releases, pending=pending_targets, latest=current, earlier_receipts=[c["receipt"] for c in reversed(past)]), indent=2) + "\n")
     labels = {"standard": "Standard axioms only", "gap": "Uses sorryAx", "extra_axioms": "Additional axioms"}
     outcomes = {"setup": "Setup incomplete", "build_failed": "Module build failed",
                 "inspection_failed": "Theorem inspection incomplete", "timeout": "Timed out"}
@@ -1614,7 +1630,8 @@ def lab_reports(out, base, built):
     earlier = "".join(f'<li><a href="{esc(c["receipt"])}">{esc(c["title"])} · {c["commit"][:8]} · {esc(c["checked_at"][:10])}</a></li>'
                       for c in reversed(past))
     archive = f'<details class="technical-panel"><summary>Earlier receipts</summary><ul>{earlier}</ul></details>' if earlier else ""
-    summary = f"""<dl class="status-counts"><div><dt>Theorems inspected in the latest results</dt><dd>{totals['inspected']} of {totals['targeted']}</dd></div>
+    summary = f"""<section class="source-bars">{''.join(bars)}</section>
+<dl class="status-counts"><div><dt>Theorems inspected in the latest results</dt><dd>{totals['inspected']} of {totals['targeted']}</dd></div>
 <div><dt>Standard axioms only</dt><dd>{counts['standard']}</dd></div>
 <div><dt>Depend on sorryAx</dt><dd>{counts['gap']}</dd></div>
 <div><dt>Other additional axioms</dt><dd>{counts['extra_axioms']}</dd></div></dl>

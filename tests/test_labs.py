@@ -81,6 +81,9 @@ class ReleaseChecks(unittest.TestCase):
             updated = json.loads((root / "lean/v1/labs.json").read_text())
             self.assertEqual(updated["latest"], [])
             self.assertEqual(updated["pending"], {"A": 3})
+            self.assertEqual(updated["publishers"][labs.OPENAI]["pending"], 3)
+            self.assertEqual(updated["publishers"][labs.OPENAI]["incomplete"], 0)
+            self.assertEqual(data["publishers"][labs.OPENAI]["gaps"], 1)
             self.assertEqual((updated["totals"]["inspected"], updated["totals"]["targeted"]), (0, 3))
             self.assertEqual(len(updated["earlier_receipts"]), 2)
 
