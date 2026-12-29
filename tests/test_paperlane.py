@@ -358,6 +358,26 @@ class LeanCheckTest(unittest.TestCase):
         self.assertEqual((r["mathlib"], r["source"]), ("d" * 40, "default branch"))
         self.assertIsNone(leancheck.clean(dict(build_result("builds"), mathlib="main; rm"))["mathlib"])
 
+    def test_unavailable_mathlib_tree_retries_only_the_manifest_pin(self):
+        from unittest.mock import patch
+        import tempfile
+        from pathlib import Path
+        sha = "a"*40
+        text = f"fatal: unable to read tree ({sha})\nerror: external command 'git' exited with code 128"
+        with tempfile.TemporaryDirectory() as temp, patch.object(leancheck, "sh", return_value=0) as run:
+            root = Path(temp)
+            log = root / "log"
+            log.write_text(text)
+            self.assertFalse(leancheck.recover_mathlib_tree(root, sha, log))
+            (root / ".lake/packages/mathlib/.git").mkdir(parents=True)
+            self.assertFalse(leancheck.recover_mathlib_tree(root, "b"*40, log))
+            self.assertFalse(leancheck.recover_mathlib_tree(root, None, log))
+            run.assert_not_called()
+            self.assertTrue(leancheck.recover_mathlib_tree(root, sha, log))
+            self.assertEqual(run.call_args.args[0][-1], sha)
+            self.assertEqual(leancheck.failure_reason(text), ("dependencies", 0))
+            self.assertIn(sha, leancheck.build_error_lines(text)[0])
+
     def test_failure_reason(self):
         self.assertEqual(leancheck.failure_reason("error: no configuration file with a supported extension"), ("setup", 0))
         self.assertEqual(leancheck.failure_reason("error: mathlib: failed to clone repository"), ("dependencies", 0))

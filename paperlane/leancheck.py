@@ -370,7 +370,7 @@ def failure_reason(text):
     errors = len(LEAN_ERROR_RE.findall(text))
     if re.search(r"(?i)no configuration file|lakefile\.(lean|toml).{0,40}(not found|does not exist)|could not find .{0,20}lakefile|no such file or directory[^\n]*(?:\n\s*| )file: [^\n]+\.lean", text):
         return "setup", errors
-    if re.search(r"(?i)error:.{0,200}(failed to clone|failed to fetch|could not resolve|git exited|cloning|unknown package|package directory not found|manifest|dependency|revision)", text):
+    if re.search(r"(?i)error:.{0,200}(failed to clone|failed to fetch|could not resolve|git exited|external command 'git' exited|cloning|unknown package|package directory not found|manifest|dependency|revision)", text):
         return "dependencies", errors
     if errors:
         return "lean", errors
@@ -386,7 +386,7 @@ def build_error_lines(text, src=None):
     lines = text.splitlines()
     errors = []
     for i, line in enumerate(lines):
-        if not re.search(r"(?i)\berror:", line):
+        if not re.search(r"(?i)\berror:|^fatal: unable to read tree \([a-f0-9]{40}\)", line):
             continue
         if i + 1 < len(lines) and lines[i + 1].strip().startswith("file:"):
             line += " " + lines[i + 1].strip()
@@ -1520,6 +1520,24 @@ def reviewed_setup(repo, commit, path):
     return command, prefix
 
 
+def recover_mathlib_tree(proj, revision, log):
+    """Fetch an unadvertised Mathlib commit only when Lake failed to read that exact tree."""
+    if not revision or not COMMIT_RE.fullmatch(revision):
+        return False
+    repo = proj / ".lake/packages/mathlib"
+    if not (repo / ".git").is_dir() or not repo.resolve().is_relative_to(proj.resolve()):
+        return False
+    with log.open("rb") as f:
+        f.seek(max(0, log.stat().st_size - 8192))
+        tail = f.read().decode(errors="replace")
+    if f"fatal: unable to read tree ({revision})" not in tail:
+        return False
+    # Do not update the manifest or fall back to a different branch.
+    return sh(["git", "fetch", "--no-tags", "--depth=1",
+               "https://github.com/leanprover-community/mathlib4.git", revision],
+              cwd=repo, timeout=300, log=log) == 0
+
+
 def build_project(src, path, result, log, build_minutes, finish):
     """Inspect and compile an already staged, isolated Lean project."""
     repo = result["repo"]
@@ -1570,7 +1588,10 @@ def build_project(src, path, result, log, build_minutes, finish):
     result["mathlib"] = mathlib_rev(manifest)
     if manifest.is_file() and '"mathlib"' in manifest.read_text():
         # Downloads Mathlib's compiled files. Without them a build takes hours.
-        sh(["lake", "exe", "cache", "get"], cwd=proj, timeout=1800, log=log)
+        cache = ["lake", "exe", "cache", "get"]
+        code = sh(cache, cwd=proj, timeout=1800, log=log)
+        if code and recover_mathlib_tree(proj, result["mathlib"], log):
+            sh(cache, cwd=proj, timeout=1800, log=log)
     if recipe:
         return custom_verification(proj, result, recipe, log, build_minutes, finish)
     mark = log.stat().st_size
