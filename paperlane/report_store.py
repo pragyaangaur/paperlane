@@ -47,10 +47,11 @@ def load(path):
             contents = source.read_bytes()
             if hashlib.sha256(contents).hexdigest() != digest:
                 raise ValueError(f"Theorem report checksum mismatch in {source}")
-            cache[digest] = json.loads(contents)
+            cache[digest] = contents
         expanded = row.copy()
         del expanded[REFERENCE]
-        expanded["theorem_report"] = cache[digest]
+        # Callers may update a single observation before writing the index.
+        expanded["theorem_report"] = json.loads(cache[digest])
         return expanded
 
     return _transform(records, index.name == "lean-history.json", expand)

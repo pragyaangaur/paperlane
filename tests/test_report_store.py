@@ -23,6 +23,8 @@ class ReportStorageTests(unittest.TestCase):
             self.assertEqual(rows, history_rows)
             self.assertEqual([leancheck.history_evidence("x/y", r) for r in rows],
                              [leancheck.history_evidence("x/y", r) for r in history_rows])
+            history_rows[-1]["evidence"]["theorem_report"]["rows"].clear()
+            self.assertEqual(history_rows[1]["evidence"]["theorem_report"], report)
             blobs = list((root / report_store.REPORT_DIRECTORY).rglob("*.json"))
             self.assertEqual(len(blobs), 1)
             self.assertNotIn("theorem_report", json.loads(path.read_bytes())["x/y"])
