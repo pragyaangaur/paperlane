@@ -708093,6 +708093,1250 @@
    }
   }
  ],
+ "david44hello/paper_viterbo_inequality_parallelotopes": [
+  {
+   "checked_at": "2026-12-29T06:33:43Z",
+   "commit": "6f6dc8245dd9aeaed3ec9ba64eb4cbaf7a7b70c0",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 232,
+   "declarations": {
+    "theorems": 65,
+    "definitions": 12,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 16,
+   "lean_files": 32,
+   "lean_lines": 2925,
+   "toolchain": "leanprover/lean4:v4.37.1",
+   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "david44hello/paper_viterbo_inequality_parallelotopes",
+    "path": "lean",
+    "commit": "6f6dc8245dd9aeaed3ec9ba64eb4cbaf7a7b70c0",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 99,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 232,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 65,
+     "definitions": 12,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 65,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "Capacity.facet_limsup",
+       "statement": "∀ (m : ℕ → ℕ) (a : (n : ℕ) → Fin (2 * n) → ℝ) (Y : (n : ℕ) → Matrix (Fin (2 * n)) (Fin (m n)) ℝ) (c : ℕ → ℝ),\n  (∀ (n : ℕ), 2 ≤ n → (Y n * (Y n).transpose).PosDef) →\n    (∀ (n : ℕ), 2 ≤ n → Capacity.HaimKislev (Y n) (c n)) →\n      have R := fun n => Capacity.ratio n (Capacity.body (a n) (Y n)) (c n);\n      have L := Filter.limsup (fun n => ENNReal.ofReal (Real.log ↑(m n) / √↑n)) Filter.atTop;\n      Filter.limsup (fun n => ENNReal.ofReal (R n ^ (1 / ↑n))) Filter.atTop ≤ ENNReal.ofReal (√21 / Real.pi) * L ∧\n        (L < ENNReal.ofReal (Real.pi / √21) → ∀ᶠ (n : ℕ) in Filter.atTop, R n < 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hy",
+         "type": "∀ (n : ℕ), 2 ≤ n → (Y n * (Y n).transpose).PosDef",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "∀ (n : ℕ), 2 ≤ n → Capacity.HaimKislev (Y n) (c n)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.few_facets",
+       "statement": "∀ (b : ℝ),\n  0 < b →\n    b < Real.pi / √21 →\n      ∃ δ,\n        0 < δ ∧\n          ∀ᶠ (n : ℕ) in Filter.atTop,\n            ∀ (m : ℕ) (a : Fin (2 * n) → ℝ) (Y : Matrix (Fin (2 * n)) (Fin m) ℝ) (c : ℝ),\n              (Y * Y.transpose).PosDef →\n                Capacity.HaimKislev Y c →\n                  ↑m ≤ Real.exp (b * √↑n) → Capacity.ratio n (Capacity.body a Y) c ≤ Real.exp (-δ * ↑n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hb",
+         "type": "0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "hb'",
+         "type": "b < Real.pi / √21",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.parallel_four",
+       "statement": "∀ (a : Fin 4 → ℝ) (Y : Matrix (Fin 4) (Fin 4) ℝ),\n  Y.det ≠ 0 →\n    ∀ (c : ℝ),\n      Capacity.HaimKislev Y c →\n        Capacity.ratio 2 (Capacity.body a Y) c ≤ 1 ∧\n          (Capacity.ratio 2 (Capacity.body a Y) c = 1 ↔ Capacity.productShape (Capacity.body a Y))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hy",
+         "type": "Y.det ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "Capacity.HaimKislev Y c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.parallel_high",
+       "statement": "∀ {n : ℕ},\n  3 ≤ n →\n    ∀ (a : Fin (2 * n) → ℝ) (Y : Matrix (Fin (2 * n)) (Fin (2 * n)) ℝ),\n      Y.det ≠ 0 →\n        ∀ (c : ℝ),\n          Capacity.HaimKislev Y c →\n            have B := (21 * (2 * ↑n - 1) / 32) ^ (↑n / 2) / ↑n.factorial;\n            Capacity.ratio n (Capacity.body a Y) c ≤ B ∧ B < 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "3 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "Y.det ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "Capacity.HaimKislev Y c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.parallel_plane",
+       "statement": "∀ (a : Fin 2 → ℝ) (Y : Matrix (Fin 2) (Fin 2) ℝ),\n  Y.det ≠ 0 → ∀ (c : ℝ), Capacity.HaimKislev Y c → Capacity.ratio 1 (Capacity.body a Y) c = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hy",
+         "type": "Y.det ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "Capacity.HaimKislev Y c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.section_bound",
+       "statement": "∀ {n m : ℕ},\n  2 ≤ n →\n    6 ≤ m →\n      ∀ (a : Fin (2 * n) → ℝ) (Y : Matrix (Fin (2 * n)) (Fin m) ℝ),\n        (Y * Y.transpose).PosDef →\n          ∀ (c : ℝ),\n            Capacity.HaimKislev Y c →\n              Capacity.Vaaler Y →\n                Capacity.ratio n (Capacity.body a Y) c ≤ (21 * ↑m * (↑m - 1) / (64 * ↑n)) ^ (↑n / 2) / ↑n.factorial",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "2 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "6 ≤ m",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "(Y * Y.transpose).PosDef",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "Capacity.HaimKislev Y c",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "Capacity.Vaaler Y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.sphere_bound",
+       "statement": "∀ {n m : ℕ},\n  2 ≤ n →\n    ∀ (a : Fin (2 * n) → ℝ) (Y : Matrix (Fin (2 * n)) (Fin m) ℝ),\n      (Y * Y.transpose).PosDef →\n        ∀ (c : ℝ),\n          Capacity.HaimKislev Y c →\n            Capacity.ratio n (Capacity.body a Y) c ≤ 2 * (√(21 * ↑n) / Real.pi * (1 - (2 * ↑m) ^ (-1 / (↑n - 1)))) ^ n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "2 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "(Y * Y.transpose).PosDef",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "Capacity.HaimKislev Y c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.asymptotic",
+       "statement": "∀ (R : ℕ → ℝ) (m : ℕ → ℕ),\n  (∀ᶠ (n : ℕ) in Filter.atTop,\n      0 < m n ∧ 0 ≤ R n ∧ R n ≤ 2 * (√(21 * ↑n) / Real.pi * (1 - (2 * ↑(m n)) ^ (-1 / (↑n - 1)))) ^ n) →\n    Filter.limsup (fun n => ENNReal.ofReal (R n ^ (1 / ↑n))) Filter.atTop ≤\n      ENNReal.ofReal (√21 / Real.pi) * Filter.limsup (fun n => ENNReal.ofReal (Real.log ↑(m n) / √↑n)) Filter.atTop",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop,\n  0 < m n ∧ 0 ≤ R n ∧ R n ≤ 2 * (√(21 * ↑n) / Real.pi * (1 - (2 * ↑(m n)) ^ (-1 / (↑n - 1)))) ^ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.asymptotic_strict",
+       "statement": "∀ (R : ℕ → ℝ) (m : ℕ → ℕ),\n  (∀ᶠ (n : ℕ) in Filter.atTop,\n      0 < m n ∧ 0 ≤ R n ∧ R n ≤ 2 * (√(21 * ↑n) / Real.pi * (1 - (2 * ↑(m n)) ^ (-1 / (↑n - 1)))) ^ n) →\n    Filter.limsup (fun n => ENNReal.ofReal (Real.log ↑(m n) / √↑n)) Filter.atTop < ENNReal.ofReal (Real.pi / √21) →\n      ∀ᶠ (n : ℕ) in Filter.atTop, R n < 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop,\n  0 < m n ∧ 0 ≤ R n ∧ R n ≤ 2 * (√(21 * ↑n) / Real.pi * (1 - (2 * ↑(m n)) ^ (-1 / (↑n - 1)))) ^ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "Filter.limsup (fun n => ENNReal.ofReal (Real.log ↑(m n) / √↑n)) Filter.atTop < ENNReal.ofReal (Real.pi / √21)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.averages",
+       "statement": "∀ {m n : ℕ} {Y : Matrix (Fin (2 * n)) (Fin m) ℝ} {c : ℝ},\n  Capacity.HaimKislev Y c →\n    (6 ≤ m → ∑ i, ∑ j, Capacity.pairing Y c i j ^ 2 ≤ 21 / 32 * ↑m * (↑m - 1)) ∧\n      ∀ (p : Fin m → ℝ),\n        (∀ (i : Fin m), 0 ≤ p i) → ∑ i, p i = 1 → ∑ i, ∑ j, p i * p j * Capacity.pairing Y c i j ^ 2 ≤ 21 / 32",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Capacity.HaimKislev Y c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.ball_slabs",
+       "statement": "∀ {n m : ℕ},\n  2 ≤ n →\n    ∀ (Z : Matrix (Fin (2 * n)) (Fin m) ℝ) (s : ℝ),\n      0 < s →\n        s < 1 →\n          ↑m * (1 - s) ^ (n - 1) ≤ 1 / 2 →\n            (∀ (i : Fin m), ∑ j, Z j i ^ 2 ≤ 2 * ↑n) →\n              MeasureTheory.volume {x | ∀ (i : Fin m), |Z.transpose.mulVec x i| ≤ 1} ≠ ⊤ →\n                Real.pi ^ n / (2 * ↑n.factorial * (2 * ↑n * s) ^ n) ≤\n                  MeasureTheory.volume.real {x | ∀ (i : Fin m), |Z.transpose.mulVec x i| ≤ 1}",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "2 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "0 < s",
+         "type_truncated": false
+        },
+        {
+         "name": "hs'",
+         "type": "s < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "↑m * (1 - s) ^ (n - 1) ≤ 1 / 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hz",
+         "type": "∀ (i : Fin m), ∑ j, Z j i ^ 2 ≤ 2 * ↑n",
+         "type_truncated": false
+        },
+        {
+         "name": "hfin",
+         "type": "MeasureTheory.volume {x | ∀ (i : Fin m), |Z.transpose.mulVec x i| ≤ 1} ≠ ⊤",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.body_volume",
+       "statement": "∀ {d m : ℕ} (a : Fin d → ℝ) (Y : Matrix (Fin d) (Fin m) ℝ),\n  MeasureTheory.volume.real (Capacity.body a Y) = MeasureTheory.volume.real (Capacity.slabs Y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.bounded_posDef",
+       "statement": "∀ {d m : ℕ} (Y : Matrix (Fin d) (Fin m) ℝ), Bornology.IsBounded (Capacity.slabs Y) → (Y * Y.transpose).PosDef",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hb",
+         "type": "Bornology.IsBounded (Capacity.slabs Y)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.center_unique",
+       "statement": "∀ {d : ℕ} {Y Z : Matrix (Fin d) (Fin d) ℝ} {a b : Fin d → ℝ}, Y.det ≠ 0 → Capacity.body a Y = Capacity.body b Z → a = b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hy",
+         "type": "Y.det ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "Capacity.body a Y = Capacity.body b Z",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.choose_s",
+       "statement": "∀ {n m : ℕ},\n  2 ≤ n →\n    0 < m →\n      have s := 1 - (2 * ↑m) ^ (-1 / (↑n - 1));\n      0 < s ∧ s < 1 ∧ ↑m * (1 - s) ^ (n - 1) ≤ 1 / 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "2 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "0 < m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.cross_max",
+       "statement": "have C := !![0, 0, 1, 1; 0, 0, 1, -1; -1, -1, 0, 0; -1, 1, 0, 0];\nIsGreatest {t | ∃ r x, ∑ i, |x i| = 1 ∧ t = ∑ i, ∑ j, if r i < r j then x i * x j * C i j else 0} (1 / 4)",
+       "expanded_statement": "1 / 4 ∈\n    {t |\n      ∃ r x,\n        ∑ i, |x i| = 1 ∧\n          t =\n            ∑ i, ∑ j, if r i < r j then x i * x j * !![0, 0, 1, 1; 0, 0, 1, -1; -1, -1, 0, 0; -1, 1, 0, 0] i j else 0} ∧\n  1 / 4 ∈\n    upperBounds\n      {t |\n        ∃ r x,\n          ∑ i, |x i| = 1 ∧\n            t =\n              ∑ i, ∑ j, if r i < r j then x i * x j * !![0, 0, 1, 1; 0, 0, 1, -1; -1, -1, 0, 0; -1, 1, 0, 0] i j else 0}",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.cube_image",
+       "statement": "∀ {d : ℕ} (a : Fin d → ℝ) (L : Matrix (Fin d) (Fin d) ℝ),\n  L.det ≠ 0 → (fun x => a + L.mulVec x) '' {x | ∀ (i : Fin d), |x i| ≤ 1} = Capacity.body a L⁻¹.transpose",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "L.det ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.cube_ratio",
+       "statement": "∀ {n : ℕ} (a : Fin (2 * n) → ℝ) (Y : Matrix (Fin (2 * n)) (Fin (2 * n)) ℝ),\n  Y.det ≠ 0 → ∀ (c : ℝ), Capacity.ratio n (Capacity.body a Y) c = (c / 4) ^ n * |Y.det| / ↑n.factorial",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hy",
+         "type": "Y.det ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.cube_unique",
+       "statement": "∀ {d : ℕ} (Y Z : Matrix (Fin d) (Fin d) ℝ),\n  Y.det ≠ 0 →\n    Z.det ≠ 0 →\n      {x | ∀ (i : Fin d), |Y.transpose.mulVec x i| ≤ 1} = {x | ∀ (i : Fin d), |Z.transpose.mulVec x i| ≤ 1} →\n        ∃ e s, (∀ (i : Fin d), |s i| = 1) ∧ ∀ (i j : Fin d), Z i j = s j * Y i (e j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hy",
+         "type": "Y.det ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hz",
+         "type": "Z.det ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "{x | ∀ (i : Fin d), |Y.transpose.mulVec x i| ≤ 1} = {x | ∀ (i : Fin d), |Z.transpose.mulVec x i| ≤ 1}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.cube_witness",
+       "statement": "∀ {n : ℕ},\n  0 < n →\n    have Y := 1;\n    (Y * Y.transpose).PosDef ∧ Capacity.HaimKislev Y 4 ∧ Capacity.Vaaler Y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "0 < n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.det_frob",
+       "statement": "∀ {d : ℕ}, 0 < d → ∀ (D : Matrix (Fin d) (Fin d) ℝ), D.det ^ 2 ≤ ((∑ i, ∑ j, D i j ^ 2) / ↑d) ^ d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "0 < d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.det_of_shape",
+       "statement": "∀ (a : Fin 4 → ℝ) (Y : Matrix (Fin 4) (Fin 4) ℝ),\n  Y.det ≠ 0 → ∀ (c : ℝ), Capacity.HaimKislev Y c → Capacity.productShape (Capacity.body a Y) → (c / 4) ^ 2 * |Y.det| = 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hy",
+         "type": "Y.det ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "Capacity.HaimKislev Y c",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Capacity.productShape (Capacity.body a Y)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.det_omega",
+       "statement": "∀ (n : ℕ), (Capacity.omega n).det = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.exponential_bound",
+       "statement": "∀ (R : ℕ → ℝ) (m : ℕ → ℕ),\n  (∀ᶠ (n : ℕ) in Filter.atTop,\n      0 < m n ∧ 0 ≤ R n ∧ R n ≤ 2 * (√(21 * ↑n) / Real.pi * (1 - (2 * ↑(m n)) ^ (-1 / (↑n - 1)))) ^ n) →\n    ∀ (a : ℝ),\n      0 < a →\n        a < Real.pi / √21 →\n          (∀ᶠ (n : ℕ) in Filter.atTop, ↑(m n) ≤ Real.exp (a * √↑n)) →\n            ∃ δ, 0 < δ ∧ ∀ᶠ (n : ℕ) in Filter.atTop, R n ≤ Real.exp (-δ * ↑n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop,\n  0 < m n ∧ 0 ≤ R n ∧ R n ≤ 2 * (√(21 * ↑n) / Real.pi * (1 - (2 * ↑(m n)) ^ (-1 / (↑n - 1)))) ^ n",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "0 < a",
+         "type_truncated": false
+        },
+        {
+         "name": "ha'",
+         "type": "a < Real.pi / √21",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop, ↑(m n) ≤ Real.exp (a * √↑n)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.exponential_bound_uniform",
+       "statement": "∀ (a : ℝ),\n  0 < a →\n    a < Real.pi / √21 →\n      ∃ δ,\n        0 < δ ∧\n          ∀ᶠ (n : ℕ) in Filter.atTop,\n            ∀ (m : ℕ) (r : ℝ),\n              0 < m →\n                ↑m ≤ Real.exp (a * √↑n) →\n                  0 ≤ r → r ≤ 2 * (√(21 * ↑n) / Real.pi * (1 - (2 * ↑m) ^ (-1 / (↑n - 1)))) ^ n → r ≤ Real.exp (-δ * ↑n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "0 < a",
+         "type_truncated": false
+        },
+        {
+         "name": "ha'",
+         "type": "a < Real.pi / √21",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.factor",
+       "statement": "∀ {d : ℕ} (H : Matrix (Fin d) (Fin d) ℝ), H.PosDef → ∃ B, B * B.transpose = H",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hh",
+         "type": "H.PosDef",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.feasible",
+       "statement": "∀ {m n : ℕ} {Y : Matrix (Fin (2 * n)) (Fin m) ℝ} {c : ℝ},\n  Capacity.HaimKislev Y c →\n    ∀ (r : Equiv.Perm (Fin m)) (x : Fin m → ℝ),\n      ∑ i, |x i| = 1 → (∑ i, ∑ j, if r i < r j then x i * x j * Capacity.pairing Y c i j else 0) ≤ 1 / 4",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Capacity.HaimKislev Y c",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "∑ i, |x i| = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.four",
+       "statement": "∀ (A : Matrix (Fin 4) (Fin 4) ℝ),\n  A.transpose = -A →\n    (∀ (i j k : Fin 4),\n        A i j ^ 2 + A i k ^ 2 + A j k ^ 2 ≤ 2 ∧\n          (A i j ^ 2 + A i k ^ 2 + A j k ^ 2 = 2 →\n            |A i j| = 1 ∧ |A i k| = 1 ∧ A j k = 0 ∨\n              |A i j| = 1 ∧ A i k = 0 ∧ |A j k| = 1 ∨ A i j = 0 ∧ |A i k| = 1 ∧ |A j k| = 1)) →\n      ∑ i, ∑ j, A i j ^ 2 ≤ 8 ∧\n        (∑ i, ∑ j, A i j ^ 2 = 8 →\n          A.det ≠ 0 →\n            ∃ e s,\n              (∀ (i : Fin 4), |s i| = 1) ∧\n                ∀ (i j : Fin 4), s i * s j * A (e i) (e j) = !![0, 0, 1, 1; 0, 0, 1, -1; -1, -1, 0, 0; -1, 1, 0, 0] i j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "A.transpose = -A",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "∀ (i j k : Fin 4),\n  A i j ^ 2 + A i k ^ 2 + A j k ^ 2 ≤ 2 ∧\n    (A i j ^ 2 + A i k ^ 2 + A j k ^ 2 = 2 →\n      |A i j| = 1 ∧ |A i k| = 1 ∧ A j k = 0 ∨\n        |A i j| = 1 ∧ A i k = 0 ∧ |A j k| = 1 ∨ A i j = 0 ∧ |A i k| = 1 ∧ |A j k| = 1)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.four_bound",
+       "statement": "∀ {c : ℝ} {Z : Matrix (Fin 4) (Fin 4) ℝ},\n  Capacity.HaimKislev Z c →\n    have A := Capacity.pairing Z c;\n    ∑ i, ∑ j, A i j ^ 2 ≤ 8 ∧\n      (∑ i, ∑ j, A i j ^ 2 = 8 →\n        A.det ≠ 0 → ∃ e s, (∀ (i : Fin 4), |s i| = 1) ∧ ∀ (i j : Fin 4), s i * s j * A (e i) (e j) = Capacity.cross i j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Capacity.HaimKislev Z c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.from_heights",
+       "statement": "∀ {n m : ℕ} (N : Matrix (Fin (2 * n)) (Fin m) ℝ) (b : Fin m → ℝ),\n  (∀ (i : Fin m), 0 < b i) →\n    ∀ (c : ℝ),\n      0 < c →\n        IsGreatest\n            {t |\n              ∃ r x,\n                ∑ i, |x i| * b i = 1 / 2 ∧\n                  t = ∑ i, ∑ j, if r i < r j then x i * x j * (N.transpose * Capacity.omega n * N) i j else 0}\n            (c⁻¹ / 4) →\n          Capacity.HaimKislev (N * Matrix.diagonal fun i => (b i)⁻¹) c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hb",
+         "type": "∀ (i : Fin m), 0 < b i",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "IsGreatest\n  {t |\n    ∃ r x,\n      ∑ i, |x i| * b i = 1 / 2 ∧\n        t = ∑ i, ∑ j, if r i < r j then x i * x j * (N.transpose * Capacity.omega n * N) i j else 0}\n  (c⁻¹ / 4)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.from_section",
+       "statement": "∀ {n m : ℕ} (Y : Matrix (Fin (2 * n)) (Fin m) ℝ),\n  (Y * Y.transpose).PosDef →\n    (∀ (U : Matrix (Fin (2 * n)) (Fin m) ℝ),\n        U * U.transpose = 1 → 4 ^ n ≤ MeasureTheory.volume.real (Capacity.slabs U)) →\n      Capacity.Vaaler Y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hy",
+         "type": "(Y * Y.transpose).PosDef",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ (U : Matrix (Fin (2 * n)) (Fin m) ℝ), U * U.transpose = 1 → 4 ^ n ≤ MeasureTheory.volume.real (Capacity.slabs U)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.gram_trace",
+       "statement": "∀ {d m : ℕ} (Y : Matrix (Fin d) (Fin m) ℝ) (B J : Matrix (Fin d) (Fin d) ℝ) (p : Fin m → ℝ),\n  B * B.transpose = Y * Matrix.diagonal p * Y.transpose →\n    ∑ i, ∑ j, (B.transpose * J * B) i j ^ 2 = ∑ i, ∑ j, p i * p j * (Y.transpose * J * Y) i j ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "B * B.transpose = Y * Matrix.diagonal p * Y.transpose",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.hk_existsUnique",
+       "statement": "∀ {n m : ℕ}, 0 < n → ∀ (Y : Matrix (Fin (2 * n)) (Fin m) ℝ), (Y * Y.transpose).PosDef → ∃! c, Capacity.HaimKislev Y c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "0 < n",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "(Y * Y.transpose).PosDef",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.model_cross",
+       "statement": "Capacity.modelNormals.transpose * Capacity.omega 2 * Capacity.modelNormals = Capacity.cross",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.model_det",
+       "statement": "Capacity.modelNormals.det = -2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.model_slabs",
+       "statement": "Capacity.slabs Capacity.modelNormals = Capacity.squarePolar",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.normalized",
+       "statement": "∀ {m n : ℕ} {Y : Matrix (Fin (2 * n)) (Fin m) ℝ} {c : ℝ},\n  Capacity.HaimKislev Y c → IsGreatest (Capacity.scores (Capacity.pairing Y c)) (1 / 4)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Capacity.HaimKislev Y c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.omega_skew",
+       "statement": "∀ (n : ℕ), (Capacity.omega n).transpose = -Capacity.omega n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.optimal",
+       "statement": "∀ {d m : ℕ},\n  0 < d →\n    0 < m →\n      ∀ (Y : Matrix (Fin d) (Fin m) ℝ),\n        (Y * Y.transpose).PosDef →\n          ∃ p,\n            (∀ (i : Fin m), 0 ≤ p i) ∧\n              ∑ i, p i = 1 ∧\n                (Y * Matrix.diagonal p * Y.transpose).PosDef ∧\n                  ∀ (i : Fin m), (Y.transpose * (Y * Matrix.diagonal p * Y.transpose)⁻¹ * Y) i i ≤ ↑d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "0 < d",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "0 < m",
+         "type_truncated": false
+        },
+        {
+         "name": "hY",
+         "type": "(Y * Y.transpose).PosDef",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.pairing_det",
+       "statement": "∀ {n : ℕ} (Y : Matrix (Fin (2 * n)) (Fin (2 * n)) ℝ) (c : ℝ), (Capacity.pairing Y c).det = ((c / 4) ^ n * |Y.det|) ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.pairing_diag",
+       "statement": "∀ {m n : ℕ} (Y : Matrix (Fin (2 * n)) (Fin m) ℝ) (c : ℝ) (i : Fin m), Capacity.pairing Y c i i = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.pairing_eq",
+       "statement": "∀ {m n : ℕ} (Y : Matrix (Fin (2 * n)) (Fin m) ℝ) (c : ℝ),\n  Capacity.pairing Y c = (c / 4) • (Y.transpose * Capacity.omega n * Y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.pairing_rev",
+       "statement": "∀ {m n : ℕ} (Y : Matrix (Fin (2 * n)) (Fin m) ℝ) (c : ℝ) (i j : Fin m),\n  Capacity.pairing Y c j i = -Capacity.pairing Y c i j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.pairing_skew",
+       "statement": "∀ {m n : ℕ} (Y : Matrix (Fin (2 * n)) (Fin m) ℝ) (c : ℝ), (Capacity.pairing Y c).transpose = -Capacity.pairing Y c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.plane_det",
+       "statement": "∀ (A : Matrix (Fin 2) (Fin 2) ℝ),\n  A.transpose = -A →\n    IsGreatest {t | ∃ r x, ∑ i, |x i| = 1 ∧ t = ∑ i, ∑ j, if r i < r j then x i * x j * A i j else 0} (1 / 4) →\n      A.det = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "A.transpose = -A",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "IsGreatest {t | ∃ r x, ∑ i, |x i| = 1 ∧ t = ∑ i, ∑ j, if r i < r j then x i * x j * A i j else 0} (1 / 4)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.positive_count",
+       "statement": "∀ {d m : ℕ} (Y : Matrix (Fin d) (Fin m) ℝ), 0 < d → (Y * Y.transpose).PosDef → 0 < m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "0 < d",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "(Y * Y.transpose).PosDef",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.relabel",
+       "statement": "∀ {n m : ℕ} (Y Z : Matrix (Fin (2 * n)) (Fin m) ℝ) (e : Equiv.Perm (Fin m)) (s : Fin m → ℝ),\n  (∀ (i : Fin m), |s i| = 1) →\n    (∀ (i : Fin (2 * n)) (j : Fin m), Z i j = s j * Y i (e j)) →\n      Capacity.slabs Z = Capacity.slabs Y ∧\n        (∀ (c : ℝ) (i j : Fin m), Capacity.pairing Z c i j = s i * s j * Capacity.pairing Y c (e i) (e j)) ∧\n          ∀ (c : ℝ), Capacity.HaimKislev Y c → Capacity.HaimKislev Z c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "∀ (i : Fin m), |s i| = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "∀ (i : Fin (2 * n)) (j : Fin m), Z i j = s j * Y i (e j)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.sample_six",
+       "statement": "∀ {m : ℕ} (a : Fin m → Fin m → ℝ),\n  (∀ (i : Fin m), a i i = 0) →\n    (∀ (f : Fin 6 → Fin m), ∑ i, ∑ j, a (f i) (f j) ≤ 30 * (21 / 32)) →\n      (6 ≤ m → ∑ i, ∑ j, a i j ≤ 21 / 32 * ↑m * (↑m - 1)) ∧\n        ∀ (p : Fin m → ℝ), (∀ (i : Fin m), 0 ≤ p i) → ∑ i, p i = 1 → ∑ i, ∑ j, p i * p j * a i j ≤ 21 / 32",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hz",
+         "type": "∀ (i : Fin m), a i i = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ (f : Fin 6 → Fin m), ∑ i, ∑ j, a (f i) (f j) ≤ 30 * (21 / 32)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.scale_max",
+       "statement": "∀ {m : ℕ} {W : Matrix (Fin m) (Fin m) ℝ} {b t : ℝ},\n  IsGreatest (Capacity.scores W) b → 0 ≤ t → IsGreatest (Capacity.scores (t • W)) (t * b)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "IsGreatest (Capacity.scores W) b",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "0 ≤ t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Capacity.scores_smul",
+       "statement": "∀ {m : ℕ} (W : Matrix (Fin m) (Fin m) ℝ) (t : ℝ), Capacity.scores (t • W) = (fun z => t * z) '' Capacity.scores W",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 32,
+    "lean_lines": 2925,
+    "build_seconds": 16,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T06:33:43Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52452953594"
+   }
+  }
+ ],
  "david44hello/paper_weight-monodromy-classical-flag-varieties": [
   {
    "checked_at": "2026-12-27T04:30:06Z",
