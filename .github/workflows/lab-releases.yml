@@ -2,12 +2,21 @@ name: Lab release checks
 on:
   workflow_dispatch:
     inputs:
+      publisher:
+        description: Lab repository
+        type: choice
+        options: [both, openai/math, anthropics/formal-math]
+        default: both
+      revision:
+        description: Exact observed commit for a single repository
+        type: string
+        required: false
       retry:
         description: Retry incomplete checks for the latest release
         type: boolean
         default: false
 concurrency:
-  group: lab-release-checks
+  group: lab-release-checks-${{ inputs.publisher }}
   cancel-in-progress: false
 permissions:
   contents: read
@@ -34,6 +43,8 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
+          LAB_REPO: ${{ inputs.publisher }}
+          LAB_REVISION: ${{ inputs.revision }}
           RETRY: ${{ inputs.retry }}
         run: python -m paperlane.labs plan
 

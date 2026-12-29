@@ -167,3 +167,20 @@ class ReleaseChecks(unittest.TestCase):
         self.assertEqual([result[k] for k in ("targeted", "inspected", "standard", "gap", "incomplete", "pending")],
                          [3, 1, 0, 1, 1, 1])
         self.assertIsNone(result["rows"][-1]["receipt"])
+
+    @patch("paperlane.labs.discover")
+    def test_scan_pins_one_publisher(self, discover):
+        discover.return_value = [self.job]
+        self.assertEqual(labs.release_jobs(labs.OPENAI, "1"*40), [self.job])
+        discover.assert_called_once_with(labs.OPENAI, commit="1"*40)
+        for repo, rev in [("both", "1"*40), ("unknown", ""), (labs.ANTHROPIC, "main")]:
+            with self.assertRaises(ValueError):
+                labs.release_jobs(repo, rev)
+
+    def test_failed_head_does_not_hide_other_lab(self):
+        from paperlane import labwatch
+        def read(url):
+            if labs.OPENAI in url:
+                raise OSError("unavailable")
+            return '{"sha":"' + "a"*40 + '"}'
+        self.assertTrue(labwatch.changed_head({"current": {}}, read))

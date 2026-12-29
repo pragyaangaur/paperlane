@@ -151,6 +151,21 @@ def discover(repo, get=fetch, commit=None):
     return jobs
 
 
+def publishers(name):
+    if name in ("", "both"):
+        return (OPENAI, ANTHROPIC)
+    if name in (OPENAI, ANTHROPIC):
+        return (name,)
+    raise ValueError("Unknown lab")
+
+
+def release_jobs(name, revision):
+    repos = publishers(name)
+    if revision and (len(repos) != 1 or not SHA.fullmatch(revision)):
+        raise ValueError("A revision must identify one lab and a full commit")
+    return [job for repo in repos for job in discover(repo, commit=revision or None)]
+
+
 def plan(jobs, checks, retry=False):
     latest = {(c["repo"], c["topic"]): c for c in checks}
     pending = []
@@ -259,7 +274,7 @@ def record(job, observation, run):
 
 if __name__ == "__main__":
     if sys.argv[1] == "plan":
-        jobs = discover(OPENAI) + discover(ANTHROPIC)
+        jobs = release_jobs(os.getenv("LAB_REPO", ""), os.getenv("LAB_REVISION", ""))
         todo = plan(jobs, load()["checks"], os.getenv("RETRY") == "true")
         print("Changed topics:", [j["title"] for j in todo])
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:

@@ -11,6 +11,12 @@ permissions:
   actions: write
 jobs:
   watch:
+    strategy:
+      fail-fast: false
+      matrix:
+        publisher: [openai/math, anthropics/formal-math]
+    env:
+      LAB_REPO: ${{ matrix.publisher }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -34,7 +40,7 @@ jobs:
         if: steps.scan.outputs.build == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run lab-releases.yml --ref main
+        run: gh workflow run lab-releases.yml --ref main -f publisher="$LAB_REPO" -f revision="${{ steps.scan.outputs.commit }}"
       - name: Publish release inventory
         if: steps.scan.outputs.changed == 'true'
         env:

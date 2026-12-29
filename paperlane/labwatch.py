@@ -63,12 +63,19 @@ def report(release, current):
 
 def changed_head(data, get=labs.fetch):
     """Two reads on a normal deployment. Never run upstream code here."""
+    failure = None
     for repo in (labs.OPENAI, labs.ANTHROPIC):
-        sha = json.loads(get(f"https://api.github.com/repos/{repo}/commits/main"))["sha"]
-        if not labs.SHA.fullmatch(sha):
-            raise ValueError("Invalid upstream revision")
+        try:
+            sha = json.loads(get(f"https://api.github.com/repos/{repo}/commits/main"))["sha"]
+            if not labs.SHA.fullmatch(sha):
+                raise ValueError("Invalid upstream revision")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            failure = exc
+            continue
         if data["current"].get(repo, {}).get("commit") != sha:
             return True
+    if failure:
+        raise failure
     return False
 
 
@@ -140,13 +147,15 @@ if __name__ == "__main__":
             print("changed=" + str(changed).lower(), file=out)
     elif sys.argv[1] == "scan":
         snapshots = []
-        for repo in (labs.OPENAI, labs.ANTHROPIC):
+        for repo in labs.publishers(os.getenv("LAB_REPO", "")):
             item = changes(repo, data["current"].get(repo, {}))
             if item:
                 snapshots.append(item)
                 print(repo, item["unit"], item["total"], "added", item["added"], "removed", item["removed"])
         temp.write_text(json.dumps(snapshots))
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            if len(snapshots) == 1:
+                print("commit=" + snapshots[0]["commit"], file=out)
             print("changed=" + str(bool(snapshots)).lower(), file=out)
             print("build=" + str(any(s["needs_check"] for s in snapshots)).lower(), file=out)
     elif sys.argv[1] == "save":
