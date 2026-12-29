@@ -499942,6 +499942,1269 @@
   "checked_at": "2026-12-29T07:10:55Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52469377764"
  },
+ "cosecantai/rota-repetitions": {
+  "repo": "cosecantai/rota-repetitions",
+  "path": "",
+  "commit": "fdb199c2a25041fcfda8a31f2c8330dc81718398",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 195,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source": "pinned revision",
+  "requested_commit": "fdb199c2a25041fcfda8a31f2c8330dc81718398",
+  "theorems": 959,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 448,
+   "definitions": 181,
+   "types": 15,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 448,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "Repetition.Features.col",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} (self : Repetition.Features \u03c1 B R) (T : Finset E),\n  RotaPacking.Rep \u03c1 B T \u2192 \u2200 (j : Fin n), (\u2211 i, if T \u2208 self.C (Sum.inr (i, j)) then 1 else 0) = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "RotaPacking.Rep \u03c1 B T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Features.evaluate",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} (F : Repetition.Features \u03c1 B R) (w : Finset E \u2192 \u211a),\n  (\u2200 (T : Finset E), w T \u2260 0 \u2192 RotaPacking.Rep \u03c1 B T) \u2192\n    \u2200 (t : \u2115),\n      \u2211 T, w T = \u2191t \u2192\n        \u2200 (z : E \u2192 \u2115),\n          (\u2200 (e : E), \u2211 T, w T * RotaPacking.indicator T e = \u2191(z e)) \u2192\n            (\u2200 (e : E), RotaPacking.mass w (F.C (Sum.inl e)) = \u2191(z e)) \u2227\n              (\u2200 (i : Fin n), \u2211 j, RotaPacking.mass w (F.C (Sum.inr (i, j))) = \u2191(\u2211 e, if F.f e = i then z e else 0)) \u2227\n                (\u2200 (j : Fin n), \u2211 i, RotaPacking.mass w (F.C (Sum.inr (i, j))) = \u2191t) \u2227\n                  \u2200 (e : E),\n                    \u2211 q, RotaPacking.mass w (F.C q) * \u2191(F.D q (Repetition.atPoint e)) =\n                      \u2191(z e) - \u2191t * \u2191(Repetition.occurs e R)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "valid",
+       "type": "\u2200 (T : Finset E), w T \u2260 0 \u2192 RotaPacking.Rep \u03c1 B T",
+       "type_truncated": false
+      },
+      {
+       "name": "len",
+       "type": "\u2211 T, w T = \u2191t",
+       "type_truncated": false
+      },
+      {
+       "name": "target",
+       "type": "\u2200 (e : E), \u2211 T, w T * RotaPacking.indicator T e = \u2191(z e)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Features.integral",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} (F : Repetition.Features \u03c1 B R) (w : Finset E \u2192 \u211a),\n  (\u2200 (T : Finset E), 0 \u2264 w T) \u2192\n    (\u2200 (T : Finset E), w T \u2260 0 \u2192 RotaPacking.Rep \u03c1 B T) \u2192\n      \u2200 (t : \u2115),\n        \u2211 T, w T = \u2191t \u2192\n          \u2200 (z : E \u2192 \u2115),\n            (\u2200 (e : E), \u2211 T, w T * RotaPacking.indicator T e = \u2191(z e)) \u2192\n              \u2203 m,\n                (\u2200 (q : Repetition.Instr E n), |\u2191(m q) - RotaPacking.mass w (F.C q)| \u2264 1) \u2227\n                  \u2200 (e : E), \u2211 q, \u2191(m q) * \u2191(F.D q (Repetition.atPoint e)) = \u2191(z e) - \u2191t * \u2191(Repetition.occurs e R)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "nn",
+       "type": "\u2200 (T : Finset E), 0 \u2264 w T",
+       "type_truncated": false
+      },
+      {
+       "name": "valid",
+       "type": "\u2200 (T : Finset E), w T \u2260 0 \u2192 RotaPacking.Rep \u03c1 B T",
+       "type_truncated": false
+      },
+      {
+       "name": "len",
+       "type": "\u2211 T, w T = \u2191t",
+       "type_truncated": false
+      },
+      {
+       "name": "target",
+       "type": "\u2200 (e : E), \u2211 T, w T * RotaPacking.indicator T e = \u2191(z e)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Features.left",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} (self : Repetition.Features \u03c1 B R) (T : Finset E),\n  RotaPacking.Rep \u03c1 B T \u2192 \u2200 (e : E), (if T \u2208 self.C (Sum.inl e) then 1 else 0) = Repetition.occurs e T",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "RotaPacking.Rep \u03c1 B T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Features.price",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} (self : Repetition.Features \u03c1 B R) (i j : Fin n),\n  (self.C (Sum.inr (i, j))).Nonempty \u2192 \u2200 (\u03c6 : E \u2192 \u2124), self.D (Sum.inr (i, j)) \u03c6 = self.v j \u03c6 - self.v i \u03c6",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(self.C (Sum.inr (i, j))).Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Features.reserveTrades",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} (F : Repetition.Features \u03c1 B R) (L : \u2115),\n  \u2203 c,\n    Repetition.Valid \u03c1 B c \u2227\n      \u2211 U, c U \u2264 Fintype.card (Repetition.Instr E n) * (L * 108) \u2227\n        Repetition.LocalStock R c \u2227\n          \u2200 (d : Repetition.Instr E n \u2192 \u2124),\n            (\u2200 (q : Repetition.Instr E n), |d q| \u2264 \u2191L) \u2192\n              \u2203 b,\n                Repetition.Valid \u03c1 B b \u2227\n                  \u2200 (e : E), \u2191(Repetition.usage b e) = \u2191(Repetition.usage c e) + \u2211 q, d q * F.D q (Repetition.atPoint e)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Features.row",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} (self : Repetition.Features \u03c1 B R) (T : Finset E),\n  RotaPacking.Rep \u03c1 B T \u2192\n    \u2200 (i : Fin n),\n      (\u2211 j, if T \u2208 self.C (Sum.inr (i, j)) then 1 else 0) = \u2211 e, if self.f e = i then Repetition.occurs e T else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "RotaPacking.Rep \u03c1 B T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Features.signedRound",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} (F : Repetition.Features \u03c1 B R),\n  0 < n \u2192\n    \u2200 (w : Finset E \u2192 \u211a),\n      (\u2200 (T : Finset E), 0 \u2264 w T) \u2192\n        (\u2200 (T : Finset E), w T \u2260 0 \u2192 RotaPacking.Rep \u03c1 B T) \u2192\n          \u2200 (t : \u2115),\n            \u2211 T, w T = \u2191t \u2192\n              \u2200 (z : E \u2192 \u2115),\n                (\u2200 (e : E), \u2211 T, w T * RotaPacking.indicator T e = \u2191(z e)) \u2192\n                  \u2203 b d,\n                    Repetition.Valid \u03c1 B b \u2227\n                      (\u2200 (q : Repetition.Instr E n), |d q| \u2264 \u2191(5 * n)) \u2227\n                        \u2200 (e : E), \u2211 q, d q * F.D q (Repetition.atPoint e) = \u2191(z e) - \u2191(Repetition.usage b e)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "pos",
+       "type": "0 < n",
+       "type_truncated": false
+      },
+      {
+       "name": "nn",
+       "type": "\u2200 (T : Finset E), 0 \u2264 w T",
+       "type_truncated": false
+      },
+      {
+       "name": "valid",
+       "type": "\u2200 (T : Finset E), w T \u2260 0 \u2192 RotaPacking.Rep \u03c1 B T",
+       "type_truncated": false
+      },
+      {
+       "name": "len",
+       "type": "\u2211 T, w T = \u2191t",
+       "type_truncated": false
+      },
+      {
+       "name": "target",
+       "type": "\u2200 (e : E), \u2211 T, w T * RotaPacking.indicator T e = \u2191(z e)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Features.signedRoundWith",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} (F : Repetition.Features \u03c1 B R) (H : \u2115) (w : Finset E \u2192 \u211a),\n  (\u2200 (T : Finset E), 0 \u2264 w T) \u2192\n    (\u2200 (T : Finset E), w T \u2260 0 \u2192 RotaPacking.Rep \u03c1 B T) \u2192\n      \u2200 (t : \u2115),\n        \u2211 T, w T = \u2191t \u2192\n          \u2200 (z : E \u2192 \u2115),\n            (\u2200 (e : E), \u2211 T, w T * RotaPacking.indicator T e = \u2191(z e)) \u2192\n              (\u2203 b,\n                  (\u2200 (x : Finset E), w x = 0 \u2192 b x = 0) \u2227\n                    \u2211 x, b x = t \u2227\n                      \u2200 (q : Repetition.Instr E n), |\u2191(\u2211 x \u2208 F.C q, b x) - RotaPacking.mass w (F.C q)| \u2264 \u2191H) \u2192\n                \u2203 b d,\n                  Repetition.Valid \u03c1 B b \u2227\n                    (\u2200 (q : Repetition.Instr E n), |d q| \u2264 \u2191(H + 1)) \u2227\n                      \u2200 (e : E), \u2211 q, d q * F.D q (Repetition.atPoint e) = \u2191(z e) - \u2191(Repetition.usage b e)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "nn",
+       "type": "\u2200 (T : Finset E), 0 \u2264 w T",
+       "type_truncated": false
+      },
+      {
+       "name": "valid",
+       "type": "\u2200 (T : Finset E), w T \u2260 0 \u2192 RotaPacking.Rep \u03c1 B T",
+       "type_truncated": false
+      },
+      {
+       "name": "len",
+       "type": "\u2211 T, w T = \u2191t",
+       "type_truncated": false
+      },
+      {
+       "name": "target",
+       "type": "\u2200 (e : E), \u2211 T, w T * RotaPacking.indicator T e = \u2191(z e)",
+       "type_truncated": false
+      },
+      {
+       "name": "round",
+       "type": "\u2203 b,\n  (\u2200 (x : Finset E), w x = 0 \u2192 b x = 0) \u2227\n    \u2211 x, b x = t \u2227 \u2200 (q : Repetition.Instr E n), |\u2191(\u2211 x \u2208 F.C q, b x) - RotaPacking.mass w (F.C q)| \u2264 \u2191H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Features.thin",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} (self : Repetition.Features \u03c1 B R) (T : Finset E), (\u2211 q, if T \u2208 self.C q then 1 else 0) \u2264 2 * n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Features.total",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} (self : Repetition.Features \u03c1 B R) (T : Finset E),\n  RotaPacking.Rep \u03c1 B T \u2192\n    \u2200 (e : E),\n      (\u2211 q, if T \u2208 self.C q then self.D q (Repetition.atPoint e) else 0) =\n        \u2191(Repetition.occurs e T) - \u2191(Repetition.occurs e R)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "RotaPacking.Rep \u03c1 B T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Features.trade",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} (self : Repetition.Features \u03c1 B R) (q : Repetition.Instr E n), Repetition.Trade \u03c1 B R 54 (self.D q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Hits.unique",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] {n : \u2115} {B : Fin n \u2192 Finset E} {R : Finset E},\n  Repetition.Hits B R \u2192 \u2200 {i : Fin n} {a x : E}, a \u2208 R \u2192 a \u2208 B i \u2192 x \u2208 R \u2192 x \u2208 B i \u2192 x = a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hit",
+       "type": "Repetition.Hits B R",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "a \u2208 R",
+       "type_truncated": false
+      },
+      {
+       "name": "ai",
+       "type": "a \u2208 B i",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x \u2208 R",
+       "type_truncated": false
+      },
+      {
+       "name": "xi",
+       "type": "x \u2208 B i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Law.change",
+     "statement": "\u2200 {X : Type u_1} {u : X \u2192 \u211a} {P Q : (X \u2192 \u211a) \u2192 Prop},\n  Repetition.Law u P \u2192 (\u2200 (b : X \u2192 \u211a), P b \u2192 Q b) \u2192 Repetition.Law u Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Repetition.Law u P",
+       "type_truncated": false
+      },
+      {
+       "name": "le",
+       "type": "\u2200 (b : X \u2192 \u211a), P b \u2192 Q b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Law.mix",
+     "statement": "\u2200 {X : Type u_1} {u v : X \u2192 \u211a} {P : (X \u2192 \u211a) \u2192 Prop},\n  Repetition.Law u P \u2192\n    Repetition.Law v P \u2192 \u2200 (r s : \u211a), 0 \u2264 r \u2192 0 \u2264 s \u2192 r + s = 1 \u2192 Repetition.Law (fun x => r * u x + s * v x) P",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a",
+       "type": "Repetition.Law u P",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "Repetition.Law v P",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      },
+      {
+       "name": "sum",
+       "type": "r + s = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.LocalList.append",
+     "statement": "\u2200 {E : Type u_1} {R : Finset E} {U V : List (Finset E)},\n  Repetition.LocalList R U \u2192 Repetition.LocalList R V \u2192 Repetition.LocalList R (U ++ V)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Repetition.LocalList R U",
+       "type_truncated": false
+      },
+      {
+       "name": "g",
+       "type": "Repetition.LocalList R V",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (e : E), 0 \u2264 \u03c6 e",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 (e : E), \u03c6 e \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.LocalList.toStock",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {R : Finset E} {U : List (Finset E)},\n  Repetition.LocalList R U \u2192 Repetition.LocalStock R (Repetition.stock U)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Repetition.LocalList R U",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.LocalStock.add",
+     "statement": "\u2200 {E : Type u_1} [inst : DecidableEq E] [inst_1 : Fintype E] {R : Finset E} {c d : Finset E \u2192 \u2115},\n  Repetition.LocalStock R c \u2192 Repetition.LocalStock R d \u2192 Repetition.LocalStock R (c + d)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Repetition.LocalStock R c",
+       "type_truncated": false
+      },
+      {
+       "name": "k",
+       "type": "Repetition.LocalStock R d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Aff.sum",
+     "statement": "\u2200 {E : Type u_1} {A : Type u_3} [inst : Fintype A] (g : A \u2192 Finset E \u2192 \u211d),\n  (\u2200 (a : A), Repetition.Price.Aff (g a)) \u2192 Repetition.Price.Aff fun T => \u2211 a, g a T",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hg",
+       "type": "\u2200 (a : A), Repetition.Price.Aff (g a)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.anchors",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) (h p : Fin n),\n  \u2211 i, G.debt i \u2264 3 \u2192\n    \u2191n * (G.gap h p + G.debt p) \u2264 6 \u2192\n      \u2200 {T : Finset E} (a : Fin n \u2243 \u21a5T),\n        RotaPacking.Rep \u03c1 B T \u2192\n          (\u2200 (A : Finset E), A.card + \u03c1 A \u2264 n * \u03c1 A + (A \u2229 T).card) \u2192\n            \u2203 s, (\u2200 (i : Fin n), \u2191(G.r (s i)) \u2208 RotaPacking.partners \u03c1 R \u2191(a i)) \u2227 \u2211 i, G.toll h p i (s i) \u2191(a i) \u2264 30",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "all",
+       "type": "\u2211 i, G.debt i \u2264 3",
+       "type_truncated": false
+      },
+      {
+       "name": "low",
+       "type": "\u2191n * (G.gap h p + G.debt p) \u2264 6",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "RotaPacking.Rep \u03c1 B T",
+       "type_truncated": false
+      },
+      {
+       "name": "cheap",
+       "type": "\u2200 (A : Finset E), A.card + \u03c1 A \u2264 n * \u03c1 A + (A \u2229 T).card",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.debt_nonneg",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) (i : Fin n), 0 \u2264 G.debt i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.diag",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (self : Repetition.Price.Atlas \u03c1 B R w) (i : Fin n), \u2191((self.f i) i) = \u2191(self.r i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.direct",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) (h p i j k : Fin n) (x a : E),\n  x \u2208 B i \u2192\n    a \u2208 B i \u2192\n      \u2191(G.r j) \u2208 RotaPacking.partners \u03c1 R x \u2192\n        \u2191(G.r k) \u2208 RotaPacking.partners \u03c1 R a \u2192\n          \u2200 {b : Finset E \u2192 \u211d},\n            (\u2200 (T : Finset E), RotaPacking.Rep \u03c1 B T \u2192 b T \u2264 3 / \u2191n + Repetition.Price.fee w R T) \u2192\n              Repetition.Price.Safe \u03c1 n R \u2192\n                \u2203 M,\n                  Repetition.Price.Legal \u03c1 B h x a M \u2227 M.bill b \u2264 648 / \u2191n + 203 * (G.toll h p i j x + G.toll h p i k a)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "xi",
+       "type": "x \u2208 B i",
+       "type_truncated": false
+      },
+      {
+       "name": "ai",
+       "type": "a \u2208 B i",
+       "type_truncated": false
+      },
+      {
+       "name": "hit",
+       "type": "\u2191(G.r j) \u2208 RotaPacking.partners \u03c1 R x",
+       "type_truncated": false
+      },
+      {
+       "name": "other",
+       "type": "\u2191(G.r k) \u2208 RotaPacking.partners \u03c1 R a",
+       "type_truncated": false
+      },
+      {
+       "name": "price",
+       "type": "\u2200 (T : Finset E), RotaPacking.Rep \u03c1 B T \u2192 b T \u2264 3 / \u2191n + Repetition.Price.fee w R T",
+       "type_truncated": false
+      },
+      {
+       "name": "safe",
+       "type": "Repetition.Price.Safe \u03c1 n R",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.edgeSymm",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) {j k : Fin n}, G.edge j k \u2192 G.edge k j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "G.edge j k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.edgeTrade",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) (h : Fin n),\n  Repetition.Price.Safe \u03c1 n R \u2192\n    \u2200 {j k : Fin n},\n      G.edge j k \u2192 \u2203 x M, Repetition.Price.Legal \u03c1 B h x x M \u2227 M.src = \u2191((G.f h) k) \u2227 M.dst = \u2191((G.f h) j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "safe",
+       "type": "Repetition.Price.Safe \u03c1 n R",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "G.edge j k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.gap_le",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) (i j : Fin n), G.gap i j \u2264 G.debt i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.gap_nonneg",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) (i j : Fin n), 0 \u2264 G.gap i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.gap_sum",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) (i : Fin n), \u2211 j, G.gap i j = G.debt i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.hit",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (self : Repetition.Price.Atlas \u03c1 B R w) (i j : Fin n),\n  \u2191(self.r j) \u2208 RotaPacking.partners \u03c1 R \u2191((self.f i) j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.mem",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (self : Repetition.Price.Atlas \u03c1 B R w) (i : Fin n), \u2191(self.r i) \u2208 B i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.opt",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (self : Repetition.Price.Atlas \u03c1 B R w), Repetition.Price.Optimal \u03c1 B R w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.pieceTight",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) {s : Finset (Fin n)},\n  (\u2200 j \u2208 s, \u2200 (k : Fin n), G.edge j k \u2192 k \u2208 s) \u2192 (G.piece s).card = n * \u03c1 (G.piece s)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "closed",
+       "type": "\u2200 j \u2208 s, \u2200 (k : Fin n), G.edge j k \u2192 k \u2208 s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.piece_mem",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) {s : Finset (Fin n)},\n  (\u2200 j \u2208 s, \u2200 (k : Fin n), G.edge j k \u2192 k \u2208 s) \u2192 \u2200 (i j : Fin n), \u2191((G.f i) j) \u2208 G.piece s \u2194 j \u2208 s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "closed",
+       "type": "\u2200 j \u2208 s, \u2200 (k : Fin n), G.edge j k \u2192 k \u2208 s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.pivot",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) (h : Fin n),\n  \u2211 i, G.debt i \u2264 3 \u2192 \u2203 p, \u2191n * (G.gap h p + G.debt p) \u2264 6",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "all",
+       "type": "\u2211 i, G.debt i \u2264 3",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.residual",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) (h : Fin n),\n  Repetition.Saturated \u03c1 B \u2192\n    \u2200 (M : E \u2192 Repetition.Price.Move E) (A : E \u2192 E) (a : Fin n \u2192 E),\n      (\u2200 (i : Fin n), \u2200 e \u2208 B i, A e = a i) \u2192\n        (\u2200 (e : E), Repetition.Price.Legal \u03c1 B h e (A e) (M e)) \u2192\n          \u2200 (src dst : E \u2192 Fin n),\n            (\u2200 (e : E), \u2191((G.f h) (src e)) = (M e).src) \u2192\n              (\u2200 (e : E), \u2191((G.f h) (dst e)) = (M e).dst) \u2192\n                \u2200 (y : E \u2192 \u2124),\n                  Repetition.Price.ZeroRows B y \u2192\n                    Repetition.Price.ZeroTight \u03c1 n y \u2192\n                      Repetition.Price.Balanced G.edge (Repetition.Price.demand src dst y) \u2227\n                        \u2200 (\u03c6 : E \u2192 \u2124),\n                          \u2211 e, y e * (M e).change \u03c6 + \u2211 j, Repetition.Price.demand src dst y j * G.read h \u03c6 j =\n                            \u2211 e, y e * \u03c6 e",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "sat",
+       "type": "Repetition.Saturated \u03c1 B",
+       "type_truncated": false
+      },
+      {
+       "name": "constant",
+       "type": "\u2200 (i : Fin n), \u2200 e \u2208 B i, A e = a i",
+       "type_truncated": false
+      },
+      {
+       "name": "legal",
+       "type": "\u2200 (e : E), Repetition.Price.Legal \u03c1 B h e (A e) (M e)",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "\u2200 (e : E), \u2191((G.f h) (src e)) = (M e).src",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u2200 (e : E), \u2191((G.f h) (dst e)) = (M e).dst",
+       "type_truncated": false
+      },
+      {
+       "name": "zero",
+       "type": "Repetition.Price.ZeroRows B y",
+       "type_truncated": false
+      },
+      {
+       "name": "tight",
+       "type": "Repetition.Price.ZeroTight \u03c1 n y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.route",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) (h : Fin n),\n  Repetition.Price.Safe \u03c1 n R \u2192\n    \u2200 (P : Repetition.Price.Plan G.edge Finset.univ none),\n      \u2203 M,\n        (\u2200 (i : Fin P.steps.length), \u2203 x, Repetition.Price.Legal \u03c1 B h x x (M i)) \u2227\n          \u2200 (y : Fin n \u2192 \u2124),\n            Repetition.Price.Balanced G.edge y \u2192\n              \u2200 (H : \u2115),\n                (\u2200 k < Repetition.Price.depth n, \u2200 j < n, |Repetition.Price.block P.pos y k j| \u2264 \u2191H) \u2192\n                  \u2203 z,\n                    (\u2200 (i : Fin P.steps.length), |z i| \u2264 2 * \u2191(Repetition.Price.depth n) * \u2191H) \u2227\n                      \u2200 (\u03c6 : E \u2192 \u2124), \u2211 i, z i * (M i).change \u03c6 = \u2211 j, y j * G.read h \u03c6 j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "safe",
+       "type": "Repetition.Price.Safe \u03c1 n R",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.ticket",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) (p i j : Fin n),\n  \u2200 x \u2208 B i,\n    \u2191(G.r j) \u2208 RotaPacking.partners \u03c1 R x \u2192\n      Repetition.Price.Voucher \u03c1 B R w 27 (203 * G.charge p i j x) (G.effect p i j x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "xi",
+       "type": "x \u2208 B i",
+       "type_truncated": false
+      },
+      {
+       "name": "hit",
+       "type": "\u2191(G.r j) \u2208 RotaPacking.partners \u03c1 R x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Atlas.totalToll",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {R : Finset E} {w : E \u2192 \u211d} (G : Repetition.Price.Atlas \u03c1 B R w) (h p : Fin n),\n  \u2211 i, G.debt i \u2264 3 \u2192 \u2191n * (G.gap h p + G.debt p) \u2264 6 \u2192 \u2211 i, \u2211 j, G.toll h p i j \u2191((G.f i) j) \u2264 30 * \u2191n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "all",
+       "type": "\u2211 i, G.debt i \u2264 3",
+       "type_truncated": false
+      },
+      {
+       "name": "low",
+       "type": "\u2191n * (G.gap h p + G.debt p) \u2264 6",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Corrections.basis",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {h : Fin n} (C : Repetition.Price.Corrections \u03c1 B h),\n  Repetition.Square \u03c1 B \u2192\n    \u2200 (T : Finset E),\n      RotaPacking.Rep \u03c1 B T \u2192 \u2211 q, (\u2211 e \u2208 T, \u2191(C.weight q e)) ^ 2 \u2264 (2 * \u2191n * \u221a(Repetition.Walk.levels n)) ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "sq",
+       "type": "Repetition.Square \u03c1 B",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "RotaPacking.Rep \u03c1 B T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Corrections.closeRound",
+     "statement": "\u2200 {E : Type u_3} [inst : Fintype E] [inst_1 : DecidableEq E] {n d : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {h : Fin n} (C : Repetition.Price.Corrections \u03c1 B h),\n  Repetition.Square \u03c1 B \u2192\n    \u2200 {z : E \u2192 \u2115} (M : Repetition.Price.Measure \u03c1 B d z) (l : \u2115),\n      2 * n * d \u2264 d + l * n \u2192\n        \u2203 b,\n          Repetition.Valid \u03c1 B b \u2227\n            \u2211 T, b T = d + l * n \u2227\n              Repetition.Price.Tolerable C (fun e => \u2191(z e + l) - \u2191(Repetition.usage b e))\n                (Repetition.Price.marginNew n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "sq",
+       "type": "Repetition.Square \u03c1 B",
+       "type_truncated": false
+      },
+      {
+       "name": "size",
+       "type": "2 * n * d \u2264 d + l * n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Corrections.effect",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {h : Fin n} (self : Repetition.Price.Corrections \u03c1 B h) (y : E \u2192 \u2124),\n  Repetition.Price.ZeroRows B y \u2192\n    Repetition.Price.ZeroTight \u03c1 n y \u2192\n      \u2200 (H : \u2115),\n        (\u2200 k < Repetition.Price.depth n,\n            \u2200 j < n, |Repetition.Price.block self.pos (Repetition.Price.demand self.src self.dst y) k j| \u2264 \u2191H) \u2192\n          \u2203 z,\n            (\u2200 (i : Fin self.m), |z i| \u2264 2 * \u2191(Repetition.Price.depth n) * \u2191H) \u2227\n              \u2200 (\u03c6 : E \u2192 \u2124), \u2211 e, y e * (self.direct e).change \u03c6 + \u2211 i, z i * (self.tree i).change \u03c6 = \u2211 e, y e * \u03c6 e",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Repetition.Price.ZeroRows B y",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Repetition.Price.ZeroTight \u03c1 n y",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 k < Repetition.Price.depth n,\n  \u2200 j < n, |Repetition.Price.block self.pos (Repetition.Price.demand self.src self.dst y) k j| \u2264 \u2191H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Corrections.entry",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {h : Fin n} (C : Repetition.Price.Corrections \u03c1 B h) (e : E), \u2211 q, \u2191(C.weight q e) ^ 2 \u2264 4 * Repetition.Walk.levels n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Corrections.legal",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {h : Fin n} (self : Repetition.Price.Corrections \u03c1 B h) (i : Fin self.m),\n  \u2203 x, Repetition.Price.Legal \u03c1 B h x x (self.tree i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Corrections.points",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {h : Fin n} (self : Repetition.Price.Corrections \u03c1 B h) (x : E),\n  \u2211 e, (self.direct e).bill (Repetition.Price.pointFee x) \u2264 68000 * \u2191n * Repetition.Walk.levels n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Corrections.reserve",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {h : Fin n},\n  Repetition.Square \u03c1 B \u2192\n    \u2200 (C : Repetition.Price.Corrections \u03c1 B h) (H : \u2115),\n      \u2203 c,\n        Repetition.Valid \u03c1 B c \u2227\n          Repetition.Price.Limited \u03c1 n c (Repetition.Price.budget n H) \u2227\n            \u2200 (y : E \u2192 \u2124),\n              Repetition.Price.ZeroRows B y \u2192\n                Repetition.Price.ZeroTight \u03c1 n y \u2192\n                  Repetition.Price.Tolerable C y H \u2192\n                    \u2203 d, Repetition.Valid \u03c1 B d \u2227 \u2200 (e : E), \u2191(Repetition.usage d e) = \u2191(Repetition.usage c e) + y e",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "sq",
+       "type": "Repetition.Square \u03c1 B",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Corrections.round",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {h : Fin n} (C : Repetition.Price.Corrections \u03c1 B h),\n  Repetition.Square \u03c1 B \u2192\n    \u2200 (w : Finset E \u2192 \u211a),\n      (\u2200 (U : Finset E), 0 \u2264 w U) \u2192\n        \u2200 (t : \u2115),\n          \u2211 U, w U = \u2191t \u2192\n            (\u2200 (U : Finset E), w U \u2260 0 \u2192 RotaPacking.Rep \u03c1 B U) \u2192\n              \u2200 (z : E \u2192 \u2115),\n                (\u2200 (e : E), \u2211 U, w U * RotaPacking.indicator U e = \u2191(z e)) \u2192\n                  \u2200 (H : \u2115) (D : \u211d),\n                    0 < D \u2192\n                      49 * \u221a(Repetition.Walk.levels n) * D \u2264 \u2191H \u2192\n                        (\u2200 (T : Finset E), w T \u2260 0 \u2192 \u2211 q, (\u2211 e \u2208 T, \u2191(C.weight q e)) ^ 2 \u2264 D ^ 2) \u2192\n                          \u2203 b,\n                            Repetition.Valid \u03c1 B b \u2227\n                              \u2211 U, b U = t \u2227 Repetition.Price.Tolerable C (fun e => \u2191(z e) - \u2191(Repetition.usage b e)) H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "sq",
+       "type": "Repetition.Square \u03c1 B",
+       "type_truncated": false
+      },
+      {
+       "name": "nn",
+       "type": "\u2200 (U : Finset E), 0 \u2264 w U",
+       "type_truncated": false
+      },
+      {
+       "name": "len",
+       "type": "\u2211 U, w U = \u2191t",
+       "type_truncated": false
+      },
+      {
+       "name": "good",
+       "type": "\u2200 (U : Finset E), w U \u2260 0 \u2192 RotaPacking.Rep \u03c1 B U",
+       "type_truncated": false
+      },
+      {
+       "name": "eq",
+       "type": "\u2200 (e : E), \u2211 U, w U * RotaPacking.indicator U e = \u2191(z e)",
+       "type_truncated": false
+      },
+      {
+       "name": "pos",
+       "type": "0 < D",
+       "type_truncated": false
+      },
+      {
+       "name": "scale",
+       "type": "49 * \u221a(Repetition.Walk.levels n) * D \u2264 \u2191H",
+       "type_truncated": false
+      },
+      {
+       "name": "bd",
+       "type": "\u2200 (T : Finset E), w T \u2260 0 \u2192 \u2211 q, (\u2211 e \u2208 T, \u2191(C.weight q e)) ^ 2 \u2264 D ^ 2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Corrections.sets",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {h : Fin n} (self : Repetition.Price.Corrections \u03c1 B h) (A : Finset E),\n  \u2211 e, (self.direct e).bill (Repetition.Price.flatFee \u03c1 n A) \u2264 68000 * \u2191n * Repetition.Walk.levels n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Corrections.size",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {h : Fin n} (self : Repetition.Price.Corrections \u03c1 B h), self.m \u2264 n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Corrections.small",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {h : Fin n} (self : Repetition.Price.Corrections \u03c1 B h) (j : Fin n), self.pos j < n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Repetition.Price.Corrections.tolerates",
+     "statement": "\u2200 {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] {n : \u2115} {\u03c1 : Finset E \u2192 \u2115} {B : Fin n \u2192 Finset E}\n  {h : Fin n} (C : Repetition.Price.Corrections \u03c1 B h) (y : E \u2192 \u2124) (H : \u2115),\n  (\u2200 (q : Repetition.Price.Signal E n), |\u2211 e, y e * C.weight q e| \u2264 \u2191H) \u2192 Repetition.Price.Tolerable C y H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "small",
+       "type": "\u2200 (q : Repetition.Price.Signal E n), |\u2211 e, y e * C.weight q e| \u2264 \u2191H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 76,
+  "lean_lines": 10785,
+  "build_seconds": 97,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-29T07:14:00Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52469377764"
+ },
  "cosecantai/square-root-barrier": {
   "repo": "cosecantai/square-root-barrier",
   "path": "",
