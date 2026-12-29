@@ -722108,6 +722108,1553 @@
    }
   }
  ],
+ "david44hello/paper_3d_elastic_adhesion_laws": [
+  {
+   "checked_at": "2026-12-29T13:54:06Z",
+   "commit": "c0b9c6620ab20e0949753cbec167ccf4c2427b8c",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 3060,
+   "declarations": {
+    "theorems": 1233,
+    "definitions": 372,
+    "types": 34,
+    "axioms": 0
+   },
+   "build_seconds": 242,
+   "lean_files": 142,
+   "lean_lines": 50679,
+   "toolchain": "leanprover/lean4:v4.37.1",
+   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "david44hello/paper_3d_elastic_adhesion_laws",
+    "path": "lean",
+    "commit": "c0b9c6620ab20e0949753cbec167ccf4c2427b8c",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 348,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 3060,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 1233,
+     "definitions": 372,
+     "types": 34,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 1233,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "AdhesionContactLaw.Paper.thm_2c_variational_annulus",
+       "statement": "∀ {E_star : ℝ},\n  0 < E_star →\n    (∀ (b a : ℝ), 0 < b → b < a → 0 < AdhesionContactLaw.K_ringInvENN b a ∧ AdhesionContactLaw.K_ringInvENN b a < ⊤) ∧\n      (∀ (b a lam : ℝ),\n          0 < b →\n            b < a →\n              0 < lam →\n                have c :=\n                  (AdhesionContactLaw.ellipticK (b ^ 2 / a ^ 2) - AdhesionContactLaw.ellipticE (b ^ 2 / a ^ 2)) /\n                    (Real.pi ^ 2 * (a ^ 2 + lam) * √(a ^ 2 + lam));\n                AdhesionContactLaw.K_ringInvENN √(b ^ 2 + lam) √(a ^ 2 + lam) + ENNReal.ofReal (lam * c) ≤\n                  AdhesionContactLaw.K_ringInvENN b a) ∧\n        StrictMonoOn (AdhesionContactLaw.K_tilde_ring E_star) (Set.Ioo 0 1) ∧\n          (∀ (ρ : ℝ),\n              0 < ρ →\n                ρ < 1 →\n                  ∃ c,\n                    0 < c ∧\n                      ∀ᶠ (r : ℝ) in nhdsWithin ρ (Set.Ioi ρ),\n                        c ≤\n                          (AdhesionContactLaw.K_tilde_ring E_star r - AdhesionContactLaw.K_tilde_ring E_star ρ) /\n                            (r - ρ)) ∧\n            (∀ (ρ : ℝ),\n                0 < ρ →\n                  ρ < 1 →\n                    DifferentiableAt ℝ (fun r => AdhesionContactLaw.K_ring E_star r 1) ρ ∧\n                      DifferentiableAt ℝ (AdhesionContactLaw.K_tilde_ring E_star) ρ ∧\n                        0 < deriv (AdhesionContactLaw.K_tilde_ring E_star) ρ) ∧\n              (∀ (b a : ℝ),\n                  0 < b →\n                    b < a →\n                      have ρ := b / a;\n                      have κ := fun r => AdhesionContactLaw.K_ring E_star r 1;\n                      have Gout := (κ ρ - ρ * deriv κ ρ) / (4 * Real.pi * a);\n                      have Gin := -deriv κ ρ / (4 * Real.pi * b);\n                      HasDerivAt (fun t => AdhesionContactLaw.K_ring E_star b t) (4 * Real.pi * a * Gout) a ∧\n                        HasDerivAt (fun t => AdhesionContactLaw.K_ring E_star t a) (-(4 * Real.pi * b * Gin)) b ∧\n                          0 < Gin ∧\n                            Gin < Gout ∧\n                              ∀ (w : ℝ),\n                                0 < w →\n                                  have d := √(w / Gout);\n                                  have F := AdhesionContactLaw.K_ring E_star b a * d;\n                                  max (d ^ 2 * Gout) (d ^ 2 * Gin) = w ∧\n                                    AdhesionContactLaw.F_EB w (AdhesionContactLaw.K_ring E_star b a)\n                                          (Real.pi * (a ^ 2 - b ^ 2)) <\n                                        F ∧\n                                      F < √(4 * w * AdhesionContactLaw.K_ring E_star b a * (Real.pi * a ^ 2)) ∧\n                                        F =\n                                          √(4 * w * AdhesionContactLaw.K_ring E_star b a *\n                                              (Real.pi * a ^ 2 - Real.pi * b ^ 2 * (Gin / Gout)))) ∧\n                (∀ (b a : ℝ),\n                    0 < b →\n                      b < a →\n                        MeasureTheory.volume.real (AdhesionContactLaw.openRing b a) = Real.pi * (a ^ 2 - b ^ 2) ∧\n                          1 / 2 *\n                              ((∫ (θ : ℝ) in 0..2 * Real.pi,\n                                  a *\n                                    max (inner ℝ (AdhesionContactLaw.rimPoint a θ) (AdhesionContactLaw.rimPoint 1 θ))\n                                      0) +\n                                ∫ (θ : ℝ) in 0..2 * Real.pi,\n                                  b *\n                                    max (inner ℝ (AdhesionContactLaw.rimPoint b θ) (-AdhesionContactLaw.rimPoint 1 θ))\n                                      0) =\n                            Real.pi * a ^ 2) ∧\n                  (∀ (r R : ℝ),\n                      0 < r →\n                        r < R →\n                          1 / (2 * Real.pi ^ 2) *\n                              ∫ (θ : ℝ) in 0..2 * Real.pi, (√(r ^ 2 + R ^ 2 - 2 * r * R * Real.cos θ))⁻¹ =\n                            AdhesionContactLaw.G_axi r R) ∧",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": true,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hE",
+         "type": "0 < E_star",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.Paper.thm_3b_galin_ceiling",
+       "statement": "∀ {E_star w r1 r2 : ℝ},\n  0 < E_star →\n    0 < w →\n      0 < r2 →\n        r2 ≤ r1 →\n          (∀ (a g c d : ℝ),\n              0 < a →\n                0 < g →\n                  g ≤ 1 →\n                    have p := AdhesionContactLaw.galinPressure a (g * a) c d;\n                    have m := 1 - g ^ 2;\n                    have k1 := 1 / 2 * (r1⁻¹ + g ^ 2 * r2⁻¹);\n                    have k2 := 1 / 2 * (r1⁻¹ - g ^ 2 * r2⁻¹);\n                    ∫ (x : AdhesionContactLaw.R2), p x = 0 ∧\n                      ∫ (x : AdhesionContactLaw.R2), p x * (0 - AdhesionContactLaw.ellipsoidProfile r1 r2 x) =\n                          -(4 * Real.pi * a ^ 2 / 15) * (c * k1 + d * k2) ∧\n                        1 / E_star *\n                            ∫ (k : AdhesionContactLaw.R2),\n                              1 / (2 * Real.pi) ^ 2 * (‖AdhesionContactLaw.fourierTransform2D p k‖ ^ 2 / ‖k‖) =\n                          Real.pi / (10 * E_star * a) *\n                            (AdhesionContactLaw.M0_closed m * c ^ 2 + 2 * AdhesionContactLaw.M1_closed m * c * d +\n                              AdhesionContactLaw.M2_closed m * d ^ 2)) ∧\n            (∀ (a g : ℝ),\n                0 < a →\n                  0 < g →\n                    g ≤ 1 →\n                      have m := 1 - g ^ 2;\n                      have k1 := 1 / 2 * (r1⁻¹ + g ^ 2 * r2⁻¹);\n                      have k2 := 1 / 2 * (r1⁻¹ - g ^ 2 * r2⁻¹);\n                      have K := Real.pi * E_star * a / AdhesionContactLaw.ellipticK m;\n                      have A := Real.pi * g * a ^ 2;\n                      have d0 := a ^ 2 / 6 * (r1⁻¹ + g ^ 2 * r2⁻¹);\n                      have U := sSup (AdhesionContactLaw.galinValues E_star r1 r2 a g);\n                      IsGreatest (AdhesionContactLaw.galinValues E_star r1 r2 a g) U ∧\n                        U = 8 * Real.pi * E_star * a ^ 5 / 45 * AdhesionContactLaw.ellipQuadForm m k1 k2 ∧\n                          0 < U ∧\n                            AdhesionContactLaw.B_alpha w 2 K A d0 U = AdhesionContactLaw.B2_ellipsoid w r1 r2 g ∧\n                              ∀ (d : ℝ),\n                                have F := K * (d0 - d);\n                                have P := AdhesionContactLaw.ellipsePotential E_star w r1 r2 a g d;\n                                HasDerivAt P (5 * U + 2 * F * d0 + F ^ 2 / (2 * K) - 2 * w * A) 1 ∧\n                                  (deriv P 1 ≤ 0 →\n                                    F ≤ AdhesionContactLaw.B2_ellipsoid w r1 r2 g ∧\n                                      (F = AdhesionContactLaw.B2_ellipsoid w r1 r2 g ↔\n                                        F = AdhesionContactLaw.S_alpha 2 K U ∧ deriv P 1 = 0))) ∧\n              (∀ (a g : ℝ),\n                  0 < a →\n                    0 < g →\n                      g ≤ 1 →\n                        ∀ (d : ℝ),\n                          have K := Real.pi * E_star * a / AdhesionContactLaw.ellipticK (1 - g ^ 2);\n                          have d0 := a ^ 2 / 6 * (r1⁻¹ + g ^ 2 * r2⁻¹);\n                          have F := K * (d0 - d);\n                          have P := AdhesionContactLaw.ellipsePotential E_star w r1 r2 a g d;\n                          (IsLocalMin P 1 → deriv P 1 = 0 ∧ F ≤ AdhesionContactLaw.B2_ellipsoid w r1 r2 g) ∧\n                            ∀ (c : ℝ × ℝ),\n                              AdhesionContactLaw.galinValue E_star r1 r2 a g c =\n                                  sSup (AdhesionContactLaw.galinValues E_star r1 r2 a g) →\n                                deriv P 1 =\n                                    g * a ^ 2 *\n                                      ((∫ (θ : ℝ) in 0..2 * Real.pi, AdhesionContactLaw.edgeRate E_star a g F c θ) -\n                                        2 * Real.pi * w) ∧\n                                  (AdhesionContactLaw.edgeIntensity a g F c 0 = √(2 * E_star * w) →\n                                    AdhesionContactLaw.edgeIntensity a g F c 1 = √(2 * E_star * w) →\n                                      (∀ (θ : ℝ), AdhesionContactLaw.edgeRate E_star a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": true,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hE",
+         "type": "0 < E_star",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "0 < w",
+         "type_truncated": false
+        },
+        {
+         "name": "hr2",
+         "type": "0 < r2",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "r2 ≤ r1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AlmgrenLiebInput.energy_le",
+       "statement": "∀ {E : ℝ} (self : AdhesionContactLaw.AlmgrenLiebInput E) (v : AdhesionContactLaw.R2 → ℝ),\n  Measurable v →\n    MeasureTheory.MemLp v 4 MeasureTheory.volume →\n      (∀ (x : AdhesionContactLaw.R2), 0 ≤ v x ∧ v x ≤ 1) →\n        AdhesionContactLaw.U_elENN E (self.symm v) ≤ AdhesionContactLaw.U_elENN E v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Measurable v",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasureTheory.MemLp v 4 MeasureTheory.volume",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (x : AdhesionContactLaw.R2), 0 ≤ v x ∧ v x ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AlmgrenLiebInput.equality_rigidity",
+       "statement": "∀ {E : ℝ} (self : AdhesionContactLaw.AlmgrenLiebInput E) (v : AdhesionContactLaw.R2 → ℝ),\n  Measurable v →\n    MeasureTheory.MemLp v 4 MeasureTheory.volume →\n      (∀ (x : AdhesionContactLaw.R2), 0 ≤ v x ∧ v x ≤ 1) →\n        0 < AdhesionContactLaw.U_elENN E v →\n          AdhesionContactLaw.U_elENN E v < ⊤ →\n            AdhesionContactLaw.U_elENN E (self.symm v) = AdhesionContactLaw.U_elENN E v →\n              ∃ x₀, v =ᵐ[MeasureTheory.volume] fun x => self.symm v (x - x₀)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Measurable v",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasureTheory.MemLp v 4 MeasureTheory.volume",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (x : AdhesionContactLaw.R2), 0 ≤ v x ∧ v x ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < AdhesionContactLaw.U_elENN E v",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "AdhesionContactLaw.U_elENN E v < ⊤",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "AdhesionContactLaw.U_elENN E (self.symm v) = AdhesionContactLaw.U_elENN E v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AlmgrenLiebInput.equimeasurable",
+       "statement": "∀ {E : ℝ} (self : AdhesionContactLaw.AlmgrenLiebInput E) (v : AdhesionContactLaw.R2 → ℝ),\n  Measurable v →\n    MeasureTheory.MemLp v 4 MeasureTheory.volume →\n      (∀ (x : AdhesionContactLaw.R2), 0 ≤ v x ∧ v x ≤ 1) →\n        ∀ (t : ℝ), 0 < t → MeasureTheory.volume {x | t < self.symm v x} = MeasureTheory.volume {x | t < v x}",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Measurable v",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasureTheory.MemLp v 4 MeasureTheory.volume",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (x : AdhesionContactLaw.R2), 0 ≤ v x ∧ v x ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AlmgrenLiebInput.radial_antitone",
+       "statement": "∀ {E : ℝ} (self : AdhesionContactLaw.AlmgrenLiebInput E) (v : AdhesionContactLaw.R2 → ℝ),\n  Measurable v →\n    MeasureTheory.MemLp v 4 MeasureTheory.volume →\n      (∀ (x : AdhesionContactLaw.R2), 0 ≤ v x ∧ v x ≤ 1) →\n        ∀ (x y : AdhesionContactLaw.R2), ‖x‖ ≤ ‖y‖ → self.symm v y ≤ self.symm v x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Measurable v",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasureTheory.MemLp v 4 MeasureTheory.volume",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (x : AdhesionContactLaw.R2), 0 ≤ v x ∧ v x ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "‖x‖ ≤ ‖y‖",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AlmgrenLiebInput.symm_measurable",
+       "statement": "∀ {E : ℝ} (self : AdhesionContactLaw.AlmgrenLiebInput E) (v : AdhesionContactLaw.R2 → ℝ),\n  Measurable v →\n    MeasureTheory.MemLp v 4 MeasureTheory.volume →\n      (∀ (x : AdhesionContactLaw.R2), 0 ≤ v x ∧ v x ≤ 1) → Measurable (self.symm v)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Measurable v",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasureTheory.MemLp v 4 MeasureTheory.volume",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (x : AdhesionContactLaw.R2), 0 ≤ v x ∧ v x ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasurableSet t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AlmgrenLiebInput.symm_memLp",
+       "statement": "∀ {E : ℝ} (self : AdhesionContactLaw.AlmgrenLiebInput E) (v : AdhesionContactLaw.R2 → ℝ),\n  Measurable v →\n    MeasureTheory.MemLp v 4 MeasureTheory.volume →\n      (∀ (x : AdhesionContactLaw.R2), 0 ≤ v x ∧ v x ≤ 1) → MeasureTheory.MemLp (self.symm v) 4 MeasureTheory.volume",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Measurable v",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasureTheory.MemLp v 4 MeasureTheory.volume",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (x : AdhesionContactLaw.R2), 0 ≤ v x ∧ v x ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.compact_integral",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2} [MeasureTheory.IsFiniteMeasure p],\n  AdhesionContactLaw.AnisoContactPressure FS γ d h u p →\n    ∀ {f : AdhesionContactLaw.R2 → ℝ}, Continuous f → MeasureTheory.Integrable f p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AdhesionContactLaw.Paper.Anisotropic.3067206841._hygCtx._hyg.23",
+         "type": "MeasureTheory.IsFiniteMeasure p",
+         "type_truncated": false
+        },
+        {
+         "name": "P",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "Continuous f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.contact",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2},\n  AdhesionContactLaw.AnisoContactPressure FS γ d h u p → ∀ᵐ (x : AdhesionContactLaw.R2) ∂p, u x = d - h x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.field",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2},\n  AdhesionContactLaw.AnisoContactPressure FS γ d h u p → AdhesionContactLaw.FiniteField u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.horizontal",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2} [MeasureTheory.IsFiniteMeasure p] {E γ_min : ℝ} {hE : 0 < E},\n  0 < γ_min →\n    Measurable γ →\n      (∀ (q : AdhesionContactLaw.R2), γ_min ≤ γ q) →\n        ∀ (D : AdhesionContactLaw.FractionalSobolevData E hE),\n          AdhesionContactLaw.AnisoContactPressure FS γ d h u p →\n            ContDiff ℝ 1 h → ∀ (z : AdhesionContactLaw.R2), ∫ (x : AdhesionContactLaw.R2), (fderiv ℝ h x) z ∂p = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AdhesionContactLaw.Paper.Anisotropic.1922593361._hygCtx._hyg.23",
+         "type": "MeasureTheory.IsFiniteMeasure p",
+         "type_truncated": false
+        },
+        {
+         "name": "hE",
+         "type": "0 < E",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_min",
+         "type": "0 < γ_min",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_meas",
+         "type": "Measurable γ",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_ge",
+         "type": "∀ (q : AdhesionContactLaw.R2), γ_min ≤ γ q",
+         "type_truncated": false
+        },
+        {
+         "name": "P",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        },
+        {
+         "name": "hh",
+         "type": "ContDiff ℝ 1 h",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.ignores_polar",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2} [MeasureTheory.IsFiniteMeasure p],\n  AdhesionContactLaw.AnisoContactPressure FS γ d h u p →\n    ∀ {S : Set AdhesionContactLaw.R2}, MeasurableSet S → AdhesionContactLaw.outerHalfCap S = 0 → p S = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AdhesionContactLaw.Paper.Anisotropic.3534905926._hygCtx._hyg.23",
+         "type": "MeasureTheory.IsFiniteMeasure p",
+         "type_truncated": false
+        },
+        {
+         "name": "P",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "MeasurableSet S",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "AdhesionContactLaw.outerHalfCap S = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.minimum",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2} [MeasureTheory.IsFiniteMeasure p] {γ_min : ℝ},\n  0 < γ_min →\n    Measurable γ →\n      (∀ (q : AdhesionContactLaw.R2), γ_min ≤ γ q) →\n        AdhesionContactLaw.AnisoContactPressure FS γ d h u p →\n          Continuous h →\n            ∀ {v : AdhesionContactLaw.R2 → ℝ},\n              AdhesionContactLaw.FiniteField v →\n                AdhesionContactLaw.HalfQuasiContinuous v →\n                  AdhesionContactLaw.outerHalfCap {x | v x < d - h x} = 0 →\n                    AdhesionContactLaw.U_el_aniso γ (FS.F u) ≤ AdhesionContactLaw.U_el_aniso γ (FS.F v)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AdhesionContactLaw.Paper.Anisotropic.3665597661._hygCtx._hyg.23",
+         "type": "MeasureTheory.IsFiniteMeasure p",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_min",
+         "type": "0 < γ_min",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_meas",
+         "type": "Measurable γ",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_ge",
+         "type": "∀ (q : AdhesionContactLaw.R2), γ_min ≤ γ q",
+         "type_truncated": false
+        },
+        {
+         "name": "P",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        },
+        {
+         "name": "hh",
+         "type": "Continuous h",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "AdhesionContactLaw.FiniteField v",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "AdhesionContactLaw.HalfQuasiContinuous v",
+         "type_truncated": false
+        },
+        {
+         "name": "ho",
+         "type": "AdhesionContactLaw.outerHalfCap {x | v x < d - h x} = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.obstacle",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2},\n  AdhesionContactLaw.AnisoContactPressure FS γ d h u p → AdhesionContactLaw.outerHalfCap {x | u x < d - h x} = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.quasi",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2},\n  AdhesionContactLaw.AnisoContactPressure FS γ d h u p → AdhesionContactLaw.HalfQuasiContinuous u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < ε",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.radial_work",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2} [MeasureTheory.IsFiniteMeasure p] {E γ_min : ℝ} {hE : 0 < E},\n  0 < γ_min →\n    Measurable γ →\n      (∀ (q : AdhesionContactLaw.R2), γ_min ≤ γ q) →\n        (∀ (lam : ℝ), 0 < lam → ∀ (q : AdhesionContactLaw.R2), γ (lam • q) = γ q) →\n          ∀ (D : AdhesionContactLaw.FractionalSobolevData E hE),\n            AdhesionContactLaw.AnisoContactPressure FS γ d h u p →\n              Continuous h →\n                (∀ (x : AdhesionContactLaw.R2), x ≠ 0 → DifferentiableAt ℝ h x) →\n                  (Continuous fun x => (fderiv ℝ h x) x) →\n                    AdhesionContactLaw.U_el_aniso γ (FS.F u) = ∫ (x : AdhesionContactLaw.R2), (fderiv ℝ h x) x ∂p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AdhesionContactLaw.Paper.Anisotropic.2236153576._hygCtx._hyg.23",
+         "type": "MeasureTheory.IsFiniteMeasure p",
+         "type_truncated": false
+        },
+        {
+         "name": "hE",
+         "type": "0 < E",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_min",
+         "type": "0 < γ_min",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_meas",
+         "type": "Measurable γ",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_ge",
+         "type": "∀ (q : AdhesionContactLaw.R2), γ_min ≤ γ q",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_hom",
+         "type": "∀ (lam : ℝ), 0 < lam → ∀ (q : AdhesionContactLaw.R2), γ (lam • q) = γ q",
+         "type_truncated": false
+        },
+        {
+         "name": "P",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        },
+        {
+         "name": "hh",
+         "type": "Continuous h",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (x : AdhesionContactLaw.R2), x ≠ 0 → DifferentiableAt ℝ h x",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "Continuous fun x => (fderiv ℝ h x) x",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.support",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2},\n  AdhesionContactLaw.AnisoContactPressure FS γ d h u p → ∃ S, IsCompact S ∧ ∀ᵐ (x : AdhesionContactLaw.R2) ∂p, x ∈ S",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.test_motion",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2} [MeasureTheory.IsFiniteMeasure p] {E γ_min : ℝ} {hE : 0 < E},\n  0 < γ_min →\n    Measurable γ →\n      (∀ (q : AdhesionContactLaw.R2), γ_min ≤ γ q) →\n        ∀ (D : AdhesionContactLaw.FractionalSobolevData E hE),\n          AdhesionContactLaw.AnisoContactPressure FS γ d h u p →\n            Continuous h →\n              ∀ {T : AdhesionContactLaw.R2 → AdhesionContactLaw.R2} {r : ℝ},\n                AdhesionContactLaw.Motion T r →\n                  ∫ (x : AdhesionContactLaw.R2), d - h (T x) ∂p ≤\n                    AdhesionContactLaw.U_el_aniso γ (FS.F u) + AdhesionContactLaw.U_el_aniso γ (FS.F (u ∘ T))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AdhesionContactLaw.Paper.Anisotropic.2636796983._hygCtx._hyg.23",
+         "type": "MeasureTheory.IsFiniteMeasure p",
+         "type_truncated": false
+        },
+        {
+         "name": "hE",
+         "type": "0 < E",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_min",
+         "type": "0 < γ_min",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_meas",
+         "type": "Measurable γ",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ_ge",
+         "type": "∀ (q : AdhesionContactLaw.R2), γ_min ≤ γ q",
+         "type_truncated": false
+        },
+        {
+         "name": "P",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        },
+        {
+         "name": "hh",
+         "type": "Continuous h",
+         "type_truncated": false
+        },
+        {
+         "name": "M",
+         "type": "AdhesionContactLaw.Motion T r",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.variation",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2} [MeasureTheory.IsFiniteMeasure p],\n  AdhesionContactLaw.AnisoContactPressure FS γ d h u p →\n    ∀ (F G : ℝ → AdhesionContactLaw.R2 → ℝ) (a : ℝ) {J : Set ℝ},\n      J ∈ nhds a →\n        IsCompact J →\n          (∀ (t : ℝ), Continuous (F t)) →\n            ContinuousOn (Function.uncurry G) (J ×ˢ Set.univ) →\n              Continuous (G a) →\n                (∀ t ∈ J, ∀ (x : AdhesionContactLaw.R2), HasDerivAt (fun s => F s x) (G t x) t) →\n                  HasDerivAt (fun t => ∫ (x : AdhesionContactLaw.R2), F t x ∂p)\n                    (∫ (x : AdhesionContactLaw.R2), G a x ∂p) a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.AdhesionContactLaw.Paper.Anisotropic.825683417._hygCtx._hyg.23",
+         "type": "MeasureTheory.IsFiniteMeasure p",
+         "type_truncated": false
+        },
+        {
+         "name": "P",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        },
+        {
+         "name": "hJ",
+         "type": "J ∈ nhds a",
+         "type_truncated": false
+        },
+        {
+         "name": "hj",
+         "type": "IsCompact J",
+         "type_truncated": false
+        },
+        {
+         "name": "hF",
+         "type": "∀ (t : ℝ), Continuous (F t)",
+         "type_truncated": false
+        },
+        {
+         "name": "hG",
+         "type": "ContinuousOn (Function.uncurry G) (J ×ˢ Set.univ)",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "Continuous (G a)",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ t ∈ J, ∀ (x : AdhesionContactLaw.R2), HasDerivAt (fun s => F s x) (G t x) t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.weak",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2},\n  AdhesionContactLaw.AnisoContactPressure FS γ d h u p →\n    ∀ (v : AdhesionContactLaw.R2 → ℝ),\n      AdhesionContactLaw.FiniteField v →\n        AdhesionContactLaw.HalfQuasiContinuous v →\n          MeasureTheory.Integrable v p ∧\n            AdhesionContactLaw.B_el_aniso γ (FS.F u) (FS.F v) = ∫ (x : AdhesionContactLaw.R2), v x ∂p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "AdhesionContactLaw.FiniteField v",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "AdhesionContactLaw.HalfQuasiContinuous v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnisoContactPressure.work",
+       "statement": "∀ {FS : AdhesionContactLaw.FourierScaling2D} {γ : AdhesionContactLaw.R2 → ℝ} {d : ℝ} {h u : AdhesionContactLaw.R2 → ℝ}\n  {p : MeasureTheory.Measure AdhesionContactLaw.R2},\n  AdhesionContactLaw.AnisoContactPressure FS γ d h u p →\n    ∫ (x : AdhesionContactLaw.R2), d - h x ∂p = 2 * AdhesionContactLaw.U_el_aniso γ (FS.F u)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "P",
+         "type": "AdhesionContactLaw.AnisoContactPressure FS γ d h u p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnnulusHadamardData.hadamard_da",
+       "statement": "∀ {E_star : ℝ} {hE : 0 < E_star} (self : AdhesionContactLaw.AnnulusHadamardData E_star hE) (b a : ℝ),\n  0 < b → b < a → HasDerivAt (fun a' => AdhesionContactLaw.K_ring E_star b a') (4 * Real.pi * a * self.G_out1 b a) a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hE",
+         "type": "0 < E_star",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "b < a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.AnnulusHadamardData.hadamard_db",
+       "statement": "∀ {E_star : ℝ} {hE : 0 < E_star} (self : AdhesionContactLaw.AnnulusHadamardData E_star hE) (b a : ℝ),\n  0 < b → b < a → HasDerivAt (fun b' => AdhesionContactLaw.K_ring E_star b' a) (-(4 * Real.pi * b * self.G_in1 b a)) b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hE",
+         "type": "0 < E_star",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "b < a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.B2_attains_max",
+       "statement": "∀ {w r1 r2 : ℝ},\n  0 < w → 0 < r1 → 0 < r2 → ∃ g₀ ∈ Set.Ioc 0 1, IsMaxOn (AdhesionContactLaw.B2_ellipsoid w r1 r2) (Set.Ioc 0 1) g₀",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "0 < w",
+         "type_truncated": false
+        },
+        {
+         "name": "hr1",
+         "type": "0 < r1",
+         "type_truncated": false
+        },
+        {
+         "name": "hr2",
+         "type": "0 < r2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.B2_ellipsoid_le_linear",
+       "statement": "∀ {w r1 r2 g : ℝ},\n  0 < w → 0 < r1 → 0 < r2 → 0 < g → g ≤ 1 → AdhesionContactLaw.B2_ellipsoid w r1 r2 g ≤ 6 * Real.pi * w * r1 * g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "0 < w",
+         "type_truncated": false
+        },
+        {
+         "name": "hr1",
+         "type": "0 < r1",
+         "type_truncated": false
+        },
+        {
+         "name": "hr2",
+         "type": "0 < r2",
+         "type_truncated": false
+        },
+        {
+         "name": "hg0",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "hg1",
+         "type": "g ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.B_el_aniso_cauchy_schwarz",
+       "statement": "∀ (FS : AdhesionContactLaw.FourierScaling2D) {γ : AdhesionContactLaw.R2 → ℝ},\n  (∀ (q : AdhesionContactLaw.R2), 0 < γ q) →\n    ∀ {u v : AdhesionContactLaw.R2 → ℝ},\n      AdhesionContactLaw.FiniteField u →\n        AdhesionContactLaw.FiniteField v →\n          MeasureTheory.Integrable (fun q => 1 / (2 * Real.pi) ^ 2 * (‖q‖ / γ q) * ‖FS.F u q‖ ^ 2)\n              MeasureTheory.volume →\n            MeasureTheory.Integrable (fun q => 1 / (2 * Real.pi) ^ 2 * (‖q‖ / γ q) * ‖FS.F v q‖ ^ 2)\n                MeasureTheory.volume →\n              MeasureTheory.Integrable (fun q => 1 / (2 * Real.pi) ^ 2 * (‖q‖ / γ q) * (FS.F u q * star (FS.F v q)).re)\n                  MeasureTheory.volume →\n                AdhesionContactLaw.B_el_aniso γ (FS.F u) (FS.F v) ^ 2 ≤\n                  4 * AdhesionContactLaw.U_el_aniso γ (FS.F u) * AdhesionContactLaw.U_el_aniso γ (FS.F v)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hγ_pos",
+         "type": "∀ (q : AdhesionContactLaw.R2), 0 < γ q",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "AdhesionContactLaw.FiniteField u",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "AdhesionContactLaw.FiniteField v",
+         "type_truncated": false
+        },
+        {
+         "name": "hint_u",
+         "type": "MeasureTheory.Integrable (fun q => 1 / (2 * Real.pi) ^ 2 * (‖q‖ / γ q) * ‖FS.F u q‖ ^ 2) MeasureTheory.volume",
+         "type_truncated": false
+        },
+        {
+         "name": "hint_v",
+         "type": "MeasureTheory.Integrable (fun q => 1 / (2 * Real.pi) ^ 2 * (‖q‖ / γ q) * ‖FS.F v q‖ ^ 2) MeasureTheory.volume",
+         "type_truncated": false
+        },
+        {
+         "name": "hint_uv",
+         "type": "MeasureTheory.Integrable (fun q => 1 / (2 * Real.pi) ^ 2 * (‖q‖ / γ q) * (FS.F u q * star (FS.F v q)).re)\n  MeasureTheory.volume",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.B_el_aniso_congr_ae",
+       "statement": "∀ (FS : AdhesionContactLaw.FourierScaling2D) (γ : AdhesionContactLaw.R2 → ℝ) {u₁ u₂ v₁ v₂ : AdhesionContactLaw.R2 → ℝ},\n  AdhesionContactLaw.FiniteField u₁ →\n    AdhesionContactLaw.FiniteField u₂ →\n      AdhesionContactLaw.FiniteField v₁ →\n        AdhesionContactLaw.FiniteField v₂ →\n          u₁ =ᵐ[MeasureTheory.volume] u₂ →\n            v₁ =ᵐ[MeasureTheory.volume] v₂ →\n              AdhesionContactLaw.B_el_aniso γ (FS.F u₁) (FS.F v₁) = AdhesionContactLaw.B_el_aniso γ (FS.F u₂) (FS.F v₂)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu₁",
+         "type": "AdhesionContactLaw.FiniteField u₁",
+         "type_truncated": false
+        },
+        {
+         "name": "hu₂",
+         "type": "AdhesionContactLaw.FiniteField u₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hv₁",
+         "type": "AdhesionContactLaw.FiniteField v₁",
+         "type_truncated": false
+        },
+        {
+         "name": "hv₂",
+         "type": "AdhesionContactLaw.FiniteField v₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "u₁ =ᵐ[MeasureTheory.volume] u₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "v₁ =ᵐ[MeasureTheory.volume] v₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.B_el_aniso_self",
+       "statement": "∀ (γ : AdhesionContactLaw.R2 → ℝ) (u_hat : AdhesionContactLaw.R2 → ℂ),\n  AdhesionContactLaw.B_el_aniso γ u_hat u_hat = 2 * AdhesionContactLaw.U_el_aniso γ u_hat",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.B_el_aniso_symm",
+       "statement": "∀ (γ : AdhesionContactLaw.R2 → ℝ) (u_hat v_hat : AdhesionContactLaw.R2 → ℂ),\n  AdhesionContactLaw.B_el_aniso γ u_hat v_hat = AdhesionContactLaw.B_el_aniso γ v_hat u_hat",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BarnettLotheAnisoData.γ_even",
+       "statement": "∀ (self : AdhesionContactLaw.BarnettLotheAnisoData) (q : AdhesionContactLaw.R2), self.γ (-q) = self.γ q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BarnettLotheAnisoData.γ_hom0",
+       "statement": "∀ (self : AdhesionContactLaw.BarnettLotheAnisoData) (lam : ℝ),\n  0 < lam → ∀ (q : AdhesionContactLaw.R2), self.γ (lam • q) = self.γ q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < lam",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BarnettLotheAnisoData.γ_le",
+       "statement": "∀ (self : AdhesionContactLaw.BarnettLotheAnisoData) (q : AdhesionContactLaw.R2), self.γ q ≤ self.γ_max",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BarnettLotheAnisoData.γ_max_pos",
+       "statement": "∀ (self : AdhesionContactLaw.BarnettLotheAnisoData), 0 < self.γ_max",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BarnettLotheAnisoData.γ_pos",
+       "statement": "∀ (self : AdhesionContactLaw.BarnettLotheAnisoData) (q : AdhesionContactLaw.R2), 0 < self.γ q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.DD_meas",
+       "statement": "∀ {T : AdhesionContactLaw.ElasticTensor3D} {u : AdhesionContactLaw.R2 → ℝ}\n  (F : AdhesionContactLaw.BondedSlabField T 1 u) (i j : Fin 3), Measurable (AdhesionContactLaw.BondedSlab.DD F i j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasurableSet t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.DD_memLp",
+       "statement": "∀ {T : AdhesionContactLaw.ElasticTensor3D} {u : AdhesionContactLaw.R2 → ℝ}\n  (F : AdhesionContactLaw.BondedSlabField T 1 u) (i j : Fin 3),\n  MeasureTheory.MemLp (AdhesionContactLaw.BondedSlab.DD F i j) 2 AdhesionContactLaw.BondedSlab.nu",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.StripMotion.compact_limit",
+       "statement": "∀ {T : ℝ → AdhesionContactLaw.BondedSlab.XX → AdhesionContactLaw.BondedSlab.XX} {a r : ℝ → ℝ} {b : ℝ},\n  AdhesionContactLaw.BondedSlab.StripMotion T a r b →\n    ∀ {g : AdhesionContactLaw.BondedSlab.XX → ℝ},\n      Continuous g →\n        HasCompactSupport g →\n          MeasureTheory.MemLp g 2 MeasureTheory.volume →\n            Filter.Tendsto (fun t => ∫ (x : AdhesionContactLaw.BondedSlab.XX), (a t * g (T t x) - g x) ^ 2) (nhds b)\n              (nhds 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "M",
+         "type": "AdhesionContactLaw.BondedSlab.StripMotion T a r b",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "Continuous g",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "HasCompactSupport g",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "MeasureTheory.MemLp g 2 MeasureTheory.volume",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.StripMotion.factor",
+       "statement": "∀ {T : ℝ → AdhesionContactLaw.BondedSlab.XX → AdhesionContactLaw.BondedSlab.XX} {a r : ℝ → ℝ} {b : ℝ},\n  AdhesionContactLaw.BondedSlab.StripMotion T a r b → Filter.Tendsto r (nhds b) (nhds 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AdhesionContactLaw.BondedSlab.StripMotion T a r b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.StripMotion.point",
+       "statement": "∀ {T : ℝ → AdhesionContactLaw.BondedSlab.XX → AdhesionContactLaw.BondedSlab.XX} {a r : ℝ → ℝ} {b : ℝ},\n  AdhesionContactLaw.BondedSlab.StripMotion T a r b →\n    ∀ (x : AdhesionContactLaw.BondedSlab.XX), Filter.Tendsto (fun t => T t x) (nhds b) (nhds x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AdhesionContactLaw.BondedSlab.StripMotion T a r b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds x",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.StripMotion.pull",
+       "statement": "∀ {T : ℝ → AdhesionContactLaw.BondedSlab.XX → AdhesionContactLaw.BondedSlab.XX} {a r : ℝ → ℝ} {b : ℝ},\n  AdhesionContactLaw.BondedSlab.StripMotion T a r b →\n    ∀ᶠ (t : ℝ) in nhds b,\n      ∀ (f : AdhesionContactLaw.BondedSlab.XX → ℝ),\n        Measurable f →\n          MeasureTheory.MemLp f 2 MeasureTheory.volume →\n            MeasureTheory.MemLp (fun x => a t * f (T t x)) 2 MeasureTheory.volume ∧\n              ∫ (x : AdhesionContactLaw.BondedSlab.XX), (a t * f (T t x)) ^ 2 =\n                r t * ∫ (x : AdhesionContactLaw.BondedSlab.XX), f x ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AdhesionContactLaw.BondedSlab.StripMotion T a r b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.StripMotion.scalar",
+       "statement": "∀ {T : ℝ → AdhesionContactLaw.BondedSlab.XX → AdhesionContactLaw.BondedSlab.XX} {a r : ℝ → ℝ} {b : ℝ},\n  AdhesionContactLaw.BondedSlab.StripMotion T a r b → Filter.Tendsto a (nhds b) (nhds 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AdhesionContactLaw.BondedSlab.StripMotion T a r b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.StripMotion.spatial",
+       "statement": "∀ {T : ℝ → AdhesionContactLaw.BondedSlab.XX → AdhesionContactLaw.BondedSlab.XX} {a r : ℝ → ℝ} {b : ℝ},\n  AdhesionContactLaw.BondedSlab.StripMotion T a r b → ∀ (t : ℝ), Continuous (T t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "AdhesionContactLaw.BondedSlab.StripMotion T a r b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.StripMotion.strong",
+       "statement": "∀ {T : ℝ → AdhesionContactLaw.BondedSlab.XX → AdhesionContactLaw.BondedSlab.XX} {a r : ℝ → ℝ} {b : ℝ},\n  AdhesionContactLaw.BondedSlab.StripMotion T a r b →\n    ∀ {f : AdhesionContactLaw.BondedSlab.XX → ℝ},\n      Measurable f →\n        MeasureTheory.MemLp f 2 MeasureTheory.volume →\n          Filter.Tendsto (fun t => ∫ (x : AdhesionContactLaw.BondedSlab.XX), (a t * f (T t x) - f x) ^ 2) (nhds b)\n            (nhds 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "M",
+         "type": "AdhesionContactLaw.BondedSlab.StripMotion T a r b",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "Measurable f",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "MeasureTheory.MemLp f 2 MeasureTheory.volume",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.U_eq_inf",
+       "statement": "∀ (T : AdhesionContactLaw.ElasticTensor3D) {K : ℝ},\n  0 < K →\n    ∀ {u : AdhesionContactLaw.R2 → ℝ} (F₀ : AdhesionContactLaw.BondedSlabField T 1 u),\n      AdhesionContactLaw.U_slab_3D T K u =\n        sInf\n          {y |\n            ∃ v ∈ (AdhesionContactLaw.BondedSlab.preV T F₀).topologicalClosure,\n              y = AdhesionContactLaw.BondedSlab.qf T K (AdhesionContactLaw.BondedSlab.gam F₀ + v)}",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hK",
+         "type": "0 < K",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.WW_meas",
+       "statement": "∀ {T : AdhesionContactLaw.ElasticTensor3D} {u : AdhesionContactLaw.R2 → ℝ}\n  (F : AdhesionContactLaw.BondedSlabField T 1 u) (i : Fin 3), Measurable (AdhesionContactLaw.BondedSlab.WW F i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasurableSet t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.WW_memLp",
+       "statement": "∀ {T : AdhesionContactLaw.ElasticTensor3D} {u : AdhesionContactLaw.R2 → ℝ}\n  (F : AdhesionContactLaw.BondedSlabField T 1 u) (i : Fin 3),\n  MeasureTheory.MemLp (AdhesionContactLaw.BondedSlab.WW F i) 2 AdhesionContactLaw.BondedSlab.nu",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.arg_smul",
+       "statement": "∀ (K c : ℝ) (M : AdhesionContactLaw.SlabMatrix),\n  (AdhesionContactLaw.BondedSlab.arg K fun i j => c * M i j) = fun i j => c * AdhesionContactLaw.BondedSlab.arg K M i j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.avg_tendsto",
+       "statement": "∀ {φ ψ : AdhesionContactLaw.BondedSlab.XX → ℝ},\n  MeasureTheory.MemLp φ 2 AdhesionContactLaw.BondedSlab.nu →\n    MeasureTheory.MemLp ψ 2 AdhesionContactLaw.BondedSlab.nu →\n      ∀ (c : AdhesionContactLaw.BondedSlab.XX),\n        Filter.Tendsto\n          (fun s =>\n            ∫ (p : AdhesionContactLaw.BondedSlab.XX),\n              (∫ (t : ℝ) in 0..1, φ (p + (t * s) • c)) * ψ p ∂AdhesionContactLaw.BondedSlab.nu)\n          (nhds 0) (nhds (∫ (p : AdhesionContactLaw.BondedSlab.XX), φ p * ψ p ∂AdhesionContactLaw.BondedSlab.nu))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hφ",
+         "type": "MeasureTheory.MemLp φ 2 AdhesionContactLaw.BondedSlab.nu",
+         "type_truncated": false
+        },
+        {
+         "name": "hψ",
+         "type": "MeasureTheory.MemLp ψ 2 AdhesionContactLaw.BondedSlab.nu",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (∫ (p : AdhesionContactLaw.BondedSlab.XX), φ p * ψ p ∂AdhesionContactLaw.BondedSlab.nu)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "AdhesionContactLaw.BondedSlab.cHH_symm",
+       "statement": "∀ (T : AdhesionContactLaw.ElasticTensor3D) (a b : Fin 3 × Fin 3),\n  AdhesionContactLaw.BondedSlab.cHH T a b = AdhesionContactLaw.BondedSlab.cHH T b a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 142,
+    "lean_lines": 50679,
+    "build_seconds": 242,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T13:54:06Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52533538334"
+   }
+  }
+ ],
  "david44hello/paper_bezdek-2013-spherical-cap-covering": [
   {
    "checked_at": "2026-12-27T03:55:30Z",
