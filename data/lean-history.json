@@ -294355,6 +294355,1473 @@
    }
   }
  ],
+ "PalomarArchive/david44hello--paper_qubit-qudit-eof-additivity--90190d2dbb74": [
+  {
+   "checked_at": "2026-12-29T11:45:01Z",
+   "commit": "c52d45f44df7adce747b811a3f0480a02aea342e",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 2081,
+   "declarations": {
+    "theorems": 1131,
+    "definitions": 252,
+    "types": 11,
+    "axioms": 0
+   },
+   "build_seconds": 362,
+   "lean_files": 79,
+   "lean_lines": 35796,
+   "toolchain": "leanprover/lean4:v4.35.0",
+   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "PalomarArchive/david44hello--paper_qubit-qudit-eof-additivity--90190d2dbb74",
+    "path": "lean",
+    "commit": "c52d45f44df7adce747b811a3f0480a02aea342e",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 455,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 2081,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 1131,
+     "definitions": 252,
+     "types": 11,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 1131,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "QubitAdditivity.theorem_1_1",
+       "statement": "QubitAdditivity.VuongTwoRowCompression →\n  (∀ (dA dB dA' dB' : ℕ) (ρ : Matrix ((Fin dA × Fin dA') × Fin dB × Fin dB') ((Fin dA × Fin dA') × Fin dB × Fin dB') ℂ),\n      dA ≤ 2 →\n        QubitAdditivity.IsDensityMatrix ρ →\n          QubitAdditivity.entanglementOfFormation (QubitAdditivity.marginalAB ρ) +\n              QubitAdditivity.entanglementOfFormation (QubitAdditivity.marginalA'B' ρ) ≤\n            QubitAdditivity.entanglementOfFormation ρ) ∧\n    ∀ (dA dB dA' dB' : ℕ) (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)\n      (σ : Matrix (Fin dA' × Fin dB') (Fin dA' × Fin dB') ℂ),\n      dA ≤ 2 →\n        QubitAdditivity.IsDensityMatrix ρ →\n          QubitAdditivity.IsDensityMatrix σ →\n            QubitAdditivity.entanglementOfFormation (QubitAdditivity.bipartiteTensor ρ σ) =\n                QubitAdditivity.entanglementOfFormation ρ + QubitAdditivity.entanglementOfFormation σ ∧\n              (QubitAdditivity.DilutionCostTheorem →\n                ∀ (c : QubitAdditivity.Communication),\n                  QubitAdditivity.dilutionCost c ρ = ENNReal.ofReal (QubitAdditivity.entanglementOfFormation ρ) ∧\n                    QubitAdditivity.dilutionCost c (QubitAdditivity.bipartiteTensor ρ σ) =\n                      ENNReal.ofReal (QubitAdditivity.entanglementOfFormation ρ) + QubitAdditivity.dilutionCost c σ)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hVuong",
+         "type": "QubitAdditivity.VuongTwoRowCompression",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.theorem_1_2",
+       "statement": "(∀ (dIn dOut dE : ℕ) (V : Matrix (Fin dOut × Fin dE) (Fin dIn) ℂ),\n    0 < dIn →\n      (∀ (r : ℝ),\n          1 ≤ r →\n            IsLUB\n              {u |\n                ∃ ρ,\n                  QubitAdditivity.IsDensityMatrix ρ ∧ u = QubitAdditivity.schattenNorm r (QubitAdditivity.cpApply V ρ)}\n              (QubitAdditivity.nuR r V)) ∧\n        IsLUB\n          {u |\n            ∃ ρ,\n              QubitAdditivity.IsDensityMatrix ρ ∧ u = QubitAdditivity.schattenInftyNorm (QubitAdditivity.cpApply V ρ)}\n          (QubitAdditivity.nuInfty V)) ∧\n  (QubitAdditivity.VuongTwoRowCompression →\n    ∀ (dIn dOut dE dIn' dOut' dE' : ℕ) (V : Matrix (Fin dOut × Fin dE) (Fin dIn) ℂ)\n      (W : Matrix (Fin dOut' × Fin dE') (Fin dIn') ℂ),\n      dOut ≤ 2 ∨ dE ≤ 2 →\n        0 < dIn →\n          0 < dIn' →\n            (∀ (r : ℝ),\n                1 ≤ r →\n                  QubitAdditivity.nuR r (QubitAdditivity.cpTensor V W) =\n                    QubitAdditivity.nuR r V * QubitAdditivity.nuR r W) ∧\n              QubitAdditivity.nuInfty (QubitAdditivity.cpTensor V W) =\n                  QubitAdditivity.nuInfty V * QubitAdditivity.nuInfty W ∧\n                (QubitAdditivity.IsCPTP V →\n                  QubitAdditivity.IsCPTP W →\n                    (∀ (r : ℝ),\n                        1 < r →\n                          QubitAdditivity.minOutputRenyi r (QubitAdditivity.cpTensor V W) =\n                            QubitAdditivity.minOutputRenyi r V + QubitAdditivity.minOutputRenyi r W) ∧\n                      QubitAdditivity.minOutputEntropy (QubitAdditivity.cpTensor V W) =\n                          QubitAdditivity.minOutputEntropy V + QubitAdditivity.minOutputEntropy W ∧\n                        QubitAdditivity.minOutputRenyiInfty (QubitAdditivity.cpTensor V W) =\n                          QubitAdditivity.minOutputRenyiInfty V + QubitAdditivity.minOutputRenyiInfty W))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.theorem_1_3_capacity",
+       "statement": "(∀ (dA dB dE : ℕ) (V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ),\n    QubitAdditivity.IsCPTP V →\n      0 < dA →\n        IsLUB {R | QubitAdditivity.IsAchievableRate V (fun x x_1 => True) R} (QubitAdditivity.operationalCapacity V) ∧\n          Filter.Tendsto (fun n => (↑n + 1)⁻¹ * QubitAdditivity.holevoCap (QubitAdditivity.cpTensorPow V (n + 1)))\n            Filter.atTop (nhds (QubitAdditivity.operationalCapacity V))) ∧\n  (QubitAdditivity.VuongTwoRowCompression →\n    ∀ (dA dB dE dA' dB' dE' : ℕ) (V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ) (W : Matrix (Fin dB' × Fin dE') (Fin dA') ℂ),\n      QubitAdditivity.IsCPTP V →\n        QubitAdditivity.IsCPTP W →\n          dB ≤ 2 ∨ dE ≤ 2 →\n            0 < dA →\n              0 < dA' →\n                QubitAdditivity.holevoCap (QubitAdditivity.cpTensor V W) =\n                    QubitAdditivity.holevoCap V + QubitAdditivity.holevoCap W ∧\n                  QubitAdditivity.operationalCapacity V = QubitAdditivity.holevoCap V ∧\n                    QubitAdditivity.operationalCapacity (QubitAdditivity.cpTensorFin V W) =\n                      QubitAdditivity.holevoCap V + QubitAdditivity.operationalCapacity W)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.theorem_1_3_energy_constrained",
+       "statement": "QubitAdditivity.VuongTwoRowCompression →\n  ∀ (dA dB dE dA' dB' dE' : ℕ) (V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ) (W : Matrix (Fin dB' × Fin dE') (Fin dA') ℂ)\n    (H : Matrix (Fin dA) (Fin dA) ℂ) (H' : Matrix (Fin dA') (Fin dA') ℂ) (E E' : ℝ),\n    QubitAdditivity.IsCPTP V →\n      QubitAdditivity.IsCPTP W →\n        dB ≤ 2 ∨ dE ≤ 2 →\n          0 < dA →\n            0 < dA' →\n              H.IsHermitian →\n                H'.IsHermitian →\n                  QubitAdditivity.minEig H ≤ E →\n                    QubitAdditivity.minEig H' ≤ E' →\n                      QubitAdditivity.holevoCapConstrained (QubitAdditivity.cpTensor V W)\n                            (QubitAdditivity.additiveHam H H') (E + E') =\n                          sSup\n                            {u |\n                              ∃ E1 E2,\n                                QubitAdditivity.minEig H ≤ E1 ∧\n                                  QubitAdditivity.minEig H' ≤ E2 ∧\n                                    E1 + E2 ≤ E + E' ∧\n                                      u =\n                                        QubitAdditivity.holevoCapConstrained V H E1 +\n                                          QubitAdditivity.holevoCapConstrained W H' E2} ∧\n                        IsLUB\n                            {R |\n                              QubitAdditivity.IsAchievableRate V (fun x C => QubitAdditivity.Code.MeetsBudget H E C) R}\n                            (QubitAdditivity.holevoCapConstrained V H E) ∧\n                          IsLUB\n                            {R |\n                              QubitAdditivity.IsAchievableRate V (fun x C => QubitAdditivity.Code.MeetsMeanBudget H E C)\n                                R}\n                            (QubitAdditivity.holevoCapConstrained V H E)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hVuong",
+         "type": "QubitAdditivity.VuongTwoRowCompression",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "QubitAdditivity.IsCPTP V",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "QubitAdditivity.IsCPTP W",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "dB ≤ 2 ∨ dE ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < dA",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < dA'",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "H.IsHermitian",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "H'.IsHermitian",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "QubitAdditivity.minEig H ≤ E",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "QubitAdditivity.minEig H' ≤ E'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.theorem_1_3_superadditivity",
+       "statement": "(∀ (dA dB dE : ℕ) (V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ) (ρ : Matrix (Fin dA) (Fin dA) ℂ),\n    QubitAdditivity.IsCPTP V →\n      QubitAdditivity.IsDensityMatrix ρ →\n        QubitAdditivity.outputEntropyRoof V ρ = QubitAdditivity.entanglementOfFormation (V * ρ * V.conjTranspose) ∧\n          QubitAdditivity.outputEntropyRoof (QubitAdditivity.complementary V) ρ =\n            QubitAdditivity.entanglementOfFormation (V * ρ * V.conjTranspose)) ∧\n  (QubitAdditivity.VuongTwoRowCompression →\n    ∀ (dA dB dE dA' dB' dE' : ℕ) (V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ) (W : Matrix (Fin dB' × Fin dE') (Fin dA') ℂ),\n      QubitAdditivity.IsCPTP V →\n        QubitAdditivity.IsCPTP W →\n          dB ≤ 2 ∨ dE ≤ 2 →\n            (∀ (ρ : Matrix (Fin dA × Fin dA') (Fin dA × Fin dA') ℂ),\n                QubitAdditivity.IsDensityMatrix ρ →\n                  QubitAdditivity.outputEntropyRoof V (QubitAdditivity.ptraceR ρ) +\n                        QubitAdditivity.outputEntropyRoof W (QubitAdditivity.ptraceL ρ) ≤\n                      QubitAdditivity.outputEntropyRoof (QubitAdditivity.cpTensor V W) ρ ∧\n                    QubitAdditivity.holevoAt (QubitAdditivity.cpTensor V W) ρ ≤\n                      QubitAdditivity.holevoAt V (QubitAdditivity.ptraceR ρ) +\n                        QubitAdditivity.holevoAt W (QubitAdditivity.ptraceL ρ)) ∧\n              ∀ (ρ : Matrix (Fin dA) (Fin dA) ℂ) (σ : Matrix (Fin dA') (Fin dA') ℂ),\n                QubitAdditivity.IsDensityMatrix ρ →\n                  QubitAdditivity.IsDensityMatrix σ →\n                    QubitAdditivity.holevoAt (QubitAdditivity.cpTensor V W) (ρ.kronecker σ) =\n                      QubitAdditivity.holevoAt V ρ + QubitAdditivity.holevoAt W σ)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.theorem_1_4",
+       "statement": "QubitAdditivity.VuongTwoRowCompression →\n  QubitAdditivity.BeigiSuperadditivity →\n    QubitAdditivity.MosonyiOgawaRadius →\n      ∀ (dA dB dE dA' dB' dE' : ℕ) (V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ)\n        (W : Matrix (Fin dB' × Fin dE') (Fin dA') ℂ),\n        QubitAdditivity.IsCPTP V →\n          QubitAdditivity.IsCPTP W →\n            dB ≤ 2 ∨ dE ≤ 2 →\n              0 < dA →\n                0 < dA' →\n                  (∀ (α : ℝ),\n                      1 < α →\n                        QubitAdditivity.sandwichedHolevo α (QubitAdditivity.cpTensorFin V W) =\n                          QubitAdditivity.sandwichedHolevo α V + QubitAdditivity.sandwichedHolevo α W) ∧\n                    (QubitAdditivity.StrongConverseExponentTheorem →\n                      ∀ (R : ℝ),\n                        0 ≤ R →\n                          Filter.Tendsto (fun n => -Real.log (QubitAdditivity.bestSuccess V n R) / ↑n) Filter.atTop\n                            (nhds\n                              (sSup {u | ∃ α, 1 < α ∧ u = (α - 1) / α * (R - QubitAdditivity.sandwichedHolevo α V)})))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hVuong",
+         "type": "QubitAdditivity.VuongTwoRowCompression",
+         "type_truncated": false
+        },
+        {
+         "name": "hBeigi",
+         "type": "QubitAdditivity.BeigiSuperadditivity",
+         "type_truncated": false
+        },
+        {
+         "name": "hRadius",
+         "type": "QubitAdditivity.MosonyiOgawaRadius",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "QubitAdditivity.IsCPTP V",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "QubitAdditivity.IsCPTP W",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "dB ≤ 2 ∨ dE ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < dA",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < dA'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.theorem_1_5_dilution",
+       "statement": "∀ (dA dB : ℕ) (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n  dA ≤ 2 →\n    QubitAdditivity.IsDensityMatrix ρ →\n      QubitAdditivity.roofExponent ρ 0 = 0 ∧\n        Filter.Tendsto (fun t => QubitAdditivity.roofExponent ρ t / t) (nhdsWithin 0 (Set.Ioi 0))\n            (nhds (QubitAdditivity.entanglementOfFormation ρ)) ∧\n          (QubitAdditivity.VuongTwoRowCompression →\n            ∀ (R : ℝ),\n              0 ≤ R →\n                ∃ e,\n                  Filter.Tendsto\n                      (fun n => -Real.log (QubitAdditivity.dilutionFidelity ρ n ⌊Real.exp (↑n * R)⌋₊).toReal / ↑n)\n                      Filter.atTop (nhds e) ∧\n                    e = sSup {u | ∃ t, 0 ≤ t ∧ t ≤ 1 ∧ u = QubitAdditivity.roofExponent ρ t - t * R} ∧\n                      (0 < e ↔ R < QubitAdditivity.entanglementOfFormation ρ))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "dA ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "QubitAdditivity.IsDensityMatrix ρ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.theorem_1_5_multiplicativity",
+       "statement": "(∀ (dA dB : ℕ) (ω : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n    QubitAdditivity.IsDensityMatrix ω →\n      (∀ (r : ℝ),\n          1 ≤ r →\n            IsGreatest\n              {v |\n                ∃ k t ψ,\n                  QubitAdditivity.IsPureDecomp ω k t ψ ∧\n                    v =\n                      ∑ j,\n                        t j * QubitAdditivity.schattenNorm r (QubitAdditivity.ptraceR (QubitAdditivity.pureProj (ψ j)))}\n              (QubitAdditivity.concaveRoofL r ω)) ∧\n        IsGreatest\n            {v |\n              ∃ k t ψ,\n                QubitAdditivity.IsPureDecomp ω k t ψ ∧\n                  v =\n                    ∑ j,\n                      t j *\n                        QubitAdditivity.schattenInftyNorm (QubitAdditivity.ptraceR (QubitAdditivity.pureProj (ψ j)))}\n            (QubitAdditivity.concaveRoofLInfty ω) ∧\n          IsGreatest {u | ∃ τ, QubitAdditivity.IsSeparable τ ∧ u = QubitAdditivity.uhlmannSqFidelity ω τ}\n              (QubitAdditivity.sepFidelity ω) ∧\n            QubitAdditivity.concaveRoofLInfty ω = QubitAdditivity.sepFidelity ω) ∧\n  (QubitAdditivity.VuongTwoRowCompression →\n    ∀ (dA dB dA' dB' : ℕ) (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)\n      (σ : Matrix (Fin dA' × Fin dB') (Fin dA' × Fin dB') ℂ),\n      dA ≤ 2 →\n        QubitAdditivity.IsDensityMatrix ρ →\n          QubitAdditivity.IsDensityMatrix σ →\n            (∀ (r : ℝ),\n                1 ≤ r →\n                  QubitAdditivity.concaveRoofL r (QubitAdditivity.bipartiteTensor ρ σ) =\n                    QubitAdditivity.concaveRoofL r ρ * QubitAdditivity.concaveRoofL r σ) ∧\n              QubitAdditivity.concaveRoofLInfty (QubitAdditivity.bipartiteTensor ρ σ) =\n                  QubitAdditivity.concaveRoofLInfty ρ * QubitAdditivity.concaveRoofLInfty σ ∧\n                QubitAdditivity.sepFidelity (QubitAdditivity.bipartiteTensor ρ σ) =\n                    QubitAdditivity.sepFidelity ρ * QubitAdditivity.sepFidelity σ ∧\n                  QubitAdditivity.logGeomEntanglement (QubitAdditivity.bipartiteTensor ρ σ) =\n                      QubitAdditivity.logGeomEntanglement ρ + QubitAdditivity.logGeomEntanglement σ ∧\n                    QubitAdditivity.geomEntanglement (QubitAdditivity.bipartiteTensor ρ σ) =\n                      QubitAdditivity.geomEntanglement ρ + QubitAdditivity.geomEntanglement σ -\n                        QubitAdditivity.geomEntanglement ρ * QubitAdditivity.geomEntanglement σ)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.theorem_1_6",
+       "statement": "(∀ (dA dB dE : ℕ) (V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ),\n    QubitAdditivity.IsCPTP V →\n      0 < dA →\n        IsGreatest\n          {u |\n            ∃ ψ,\n              QubitAdditivity.isUnitVec ψ ∧\n                u =\n                  QubitAdditivity.entanglementOfFormation\n                    (QubitAdditivity.channelWithRef V (QubitAdditivity.pureProj ψ))}\n          (QubitAdditivity.maxChannelEoF V)) ∧\n  (QubitAdditivity.VuongTwoRowCompression →\n    QubitAdditivity.ParallelCostTheorem →\n      ∀ (dA dB dE dA' dB' dE' : ℕ) (V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ)\n        (W : Matrix (Fin dB' × Fin dE') (Fin dA') ℂ),\n        QubitAdditivity.IsCPTP V →\n          QubitAdditivity.IsCPTP W →\n            dA ≤ 2 ∨ dB ≤ 2 →\n              0 < dA →\n                0 < dA' →\n                  QubitAdditivity.parallelSimulationCost V = ENNReal.ofReal (QubitAdditivity.maxChannelEoF V) ∧\n                    QubitAdditivity.parallelSimulationCost (QubitAdditivity.cpTensorFin V W) =\n                      QubitAdditivity.parallelSimulationCost V + QubitAdditivity.parallelSimulationCost W)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.theorem_1_7_cost",
+       "statement": "QubitAdditivity.VuongTwoRowCompression →\n  QubitAdditivity.DilutionCostTheorem →\n    ∀ {α α' β β' : Type} [inst : Fintype α] [Countable α'] [Countable β] [Countable β'],\n      Fintype.card α ≤ 2 →\n        ∀ {ρ : Matrix (α × β) (α × β) ℂ},\n          QubitAdditivity.IsState ρ →\n            ∀ (c : QubitAdditivity.Communication),\n              QubitAdditivity.dilutionCost c ρ = QubitAdditivity.formationRoof ρ ∧\n                ∀ (σ : Matrix (α' × β') (α' × β') ℂ),\n                  QubitAdditivity.IsState σ →\n                    QubitAdditivity.entropy (QubitAdditivity.traceRight σ) ≠ ⊤ ∨\n                        QubitAdditivity.entropy (QubitAdditivity.traceLeft σ) ≠ ⊤ →\n                      QubitAdditivity.dilutionCost c (QubitAdditivity.bipartiteTensor ρ σ) =\n                        QubitAdditivity.formationRoof ρ + QubitAdditivity.dilutionCost c σ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hVuong",
+         "type": "QubitAdditivity.VuongTwoRowCompression",
+         "type_truncated": false
+        },
+        {
+         "name": "hCost",
+         "type": "QubitAdditivity.DilutionCostTheorem",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.QubitAdditivity.MainTheorems.2533866229._hygCtx._hyg.11",
+         "type": "Countable α'",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.QubitAdditivity.MainTheorems.2533866229._hygCtx._hyg.14",
+         "type": "Countable β",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.QubitAdditivity.MainTheorems.2533866229._hygCtx._hyg.17",
+         "type": "Countable β'",
+         "type_truncated": false
+        },
+        {
+         "name": "hα",
+         "type": "Fintype.card α ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ",
+         "type": "QubitAdditivity.IsState ρ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.theorem_1_7_norm_roof",
+       "statement": "∀ {α α' β β' : Type} [inst : Fintype α] [Countable α'] [Countable β] [Countable β'],\n  Fintype.card α ≤ 2 →\n    ∀ {ρ : Matrix (α × β) (α × β) ℂ},\n      QubitAdditivity.IsState ρ →\n        (∀ (r : ENNReal),\n            1 ≤ r →\n              ∀ (ρn : ℕ → Matrix (α × β) (α × β) ℂ),\n                (∀ (n : ℕ), QubitAdditivity.IsState (ρn n)) →\n                  (∀ (p q : α × β), Filter.Tendsto (fun n => ρn n p q) Filter.atTop (nhds (ρ p q))) →\n                    Filter.Tendsto (fun n => QubitAdditivity.normRoof r (ρn n)) Filter.atTop\n                      (nhds (QubitAdditivity.normRoof r ρ))) ∧\n          (QubitAdditivity.VuongTwoRowCompression →\n            (∀ (r : ENNReal),\n                1 ≤ r →\n                  ∀ (σ : Matrix (α' × β') (α' × β') ℂ),\n                    QubitAdditivity.IsState σ →\n                      QubitAdditivity.normRoof r (QubitAdditivity.bipartiteTensor ρ σ) =\n                        QubitAdditivity.normRoof r ρ * QubitAdditivity.normRoof r σ) ∧\n              ∀ (R : ℝ),\n                0 ≤ R →\n                  ∃ e,\n                    Filter.Tendsto\n                        (fun n => -Real.log (QubitAdditivity.dilutionFidelity ρ n ⌊Real.exp (↑n * R)⌋₊).toReal / ↑n)\n                        Filter.atTop (nhds e) ∧\n                      e =\n                          sSup\n                            {u |\n                              ∃ t,\n                                0 ≤ t ∧\n                                  t ≤ 1 ∧\n                                    u =\n                                      -Real.log (QubitAdditivity.normRoof (QubitAdditivity.dilutionOrder t) ρ).toReal -\n                                        t * R} ∧\n                        (0 < e ↔ ENNReal.ofReal R < QubitAdditivity.formationRoof ρ))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.QubitAdditivity.MainTheorems.258580846._hygCtx._hyg.9",
+         "type": "Countable α'",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.QubitAdditivity.MainTheorems.258580846._hygCtx._hyg.12",
+         "type": "Countable β",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.QubitAdditivity.MainTheorems.258580846._hygCtx._hyg.15",
+         "type": "Countable β'",
+         "type_truncated": false
+        },
+        {
+         "name": "hα",
+         "type": "Fintype.card α ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ",
+         "type": "QubitAdditivity.IsState ρ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.theorem_1_7_superadditivity",
+       "statement": "QubitAdditivity.VuongTwoRowCompression →\n  ∀ {α α' β β' : Type} [inst : Fintype α] [Countable α'] [Countable β] [Countable β'],\n    Fintype.card α ≤ 2 →\n      (∀ (ω : Matrix ((α × α') × β × β') ((α × α') × β × β') ℂ),\n          QubitAdditivity.IsState ω →\n            QubitAdditivity.formationRoof (QubitAdditivity.marginalFirst ω) +\n                QubitAdditivity.formationRoof (QubitAdditivity.marginalSecond ω) ≤\n              QubitAdditivity.formationRoof ω) ∧\n        ∀ (ρ : Matrix (α × β) (α × β) ℂ) (σ : Matrix (α' × β') (α' × β') ℂ),\n          QubitAdditivity.IsState ρ →\n            QubitAdditivity.IsState σ →\n              QubitAdditivity.formationRoof (QubitAdditivity.bipartiteTensor ρ σ) =\n                QubitAdditivity.formationRoof ρ + QubitAdditivity.formationRoof σ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hVuong",
+         "type": "QubitAdditivity.VuongTwoRowCompression",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.QubitAdditivity.MainTheorems.3170223976._hygCtx._hyg.10",
+         "type": "Countable α'",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.QubitAdditivity.MainTheorems.3170223976._hygCtx._hyg.13",
+         "type": "Countable β",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.QubitAdditivity.MainTheorems.3170223976._hygCtx._hyg.16",
+         "type": "Countable β'",
+         "type_truncated": false
+        },
+        {
+         "name": "hα",
+         "type": "Fintype.card α ≤ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.theorem_1_8",
+       "statement": "QubitAdditivity.IsCPTP QubitAdditivity.wernerHolevoV ∧\n  (∀ (X : Matrix (Fin 3) (Fin 3) ℂ),\n      QubitAdditivity.cpApply QubitAdditivity.wernerHolevoV X = QubitAdditivity.wernerHolevoChannel X) ∧\n    (∀ (dE : ℕ) (V : Matrix (Fin 3 × Fin dE) (Fin 3) ℂ),\n        (∀ (X : Matrix (Fin 3) (Fin 3) ℂ), QubitAdditivity.cpApply V X = QubitAdditivity.wernerHolevoChannel X) →\n          3 ≤ dE) ∧\n      QubitAdditivity.IsDensityMatrix QubitAdditivity.antisymmetricState ∧\n        (∀ (r : ℝ),\n            1 ≤ r →\n              QubitAdditivity.nuR r QubitAdditivity.wernerHolevoV = 2 ^ (1 / r - 1) ∧\n                QubitAdditivity.concaveRoofL r QubitAdditivity.antisymmetricState = 2 ^ (1 / r - 1)) ∧\n          QubitAdditivity.nuInfty QubitAdditivity.wernerHolevoV = 1 / 2 ∧\n            QubitAdditivity.concaveRoofLInfty QubitAdditivity.antisymmetricState = 1 / 2 ∧\n              (∀ (r : ℝ),\n                  5 ≤ r →\n                    QubitAdditivity.nuR r QubitAdditivity.wernerHolevoV ^ 2 <\n                        QubitAdditivity.nuR r\n                          (QubitAdditivity.cpTensor QubitAdditivity.wernerHolevoV QubitAdditivity.wernerHolevoV) ∧\n                      QubitAdditivity.concaveRoofL r QubitAdditivity.antisymmetricState ^ 2 <\n                        QubitAdditivity.concaveRoofL r\n                          (QubitAdditivity.bipartiteTensor QubitAdditivity.antisymmetricState\n                            QubitAdditivity.antisymmetricState)) ∧\n                QubitAdditivity.nuInfty QubitAdditivity.wernerHolevoV ^ 2 <\n                    QubitAdditivity.nuInfty\n                      (QubitAdditivity.cpTensor QubitAdditivity.wernerHolevoV QubitAdditivity.wernerHolevoV) ∧\n                  QubitAdditivity.concaveRoofLInfty QubitAdditivity.antisymmetricState ^ 2 <\n                    QubitAdditivity.concaveRoofLInfty\n                      (QubitAdditivity.bipartiteTensor QubitAdditivity.antisymmetricState\n                        QubitAdditivity.antisymmetricState)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Achievable.tensor",
+       "statement": "∀ {α α' β β' : Type} [Countable α] [Countable α'] [Countable β] [Countable β'] {c : QubitAdditivity.Communication}\n  {ρ : Matrix (α × β) (α × β) ℂ} {σ : Matrix (α' × β') (α' × β') ℂ},\n  QubitAdditivity.IsState ρ →\n    QubitAdditivity.IsState σ →\n      ∀ {r s : ℝ},\n        0 < r →\n          0 < s →\n            QubitAdditivity.Achievable c ρ r →\n              QubitAdditivity.Achievable c σ s →\n                QubitAdditivity.Achievable c (QubitAdditivity.bipartiteTensor ρ σ) (r + s)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.QubitAdditivity.Separable.Cost.1234455399._hygCtx._hyg.8",
+         "type": "Countable α",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.QubitAdditivity.Separable.Cost.1234455399._hygCtx._hyg.11",
+         "type": "Countable α'",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.QubitAdditivity.Separable.Cost.1234455399._hygCtx._hyg.14",
+         "type": "Countable β",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.QubitAdditivity.Separable.Cost.1234455399._hygCtx._hyg.17",
+         "type": "Countable β'",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ",
+         "type": "QubitAdditivity.IsState ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hσ",
+         "type": "QubitAdditivity.IsState σ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < r",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "0 < s",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "QubitAdditivity.Achievable c ρ r",
+         "type_truncated": false
+        },
+        {
+         "name": "h'",
+         "type": "QubitAdditivity.Achievable c σ s",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.CapacityLaws.hC_reg",
+       "statement": "∀ (self : QubitAdditivity.CapacityLaws) {dIn dOut dE : ℕ} (V : Matrix (Fin dOut × Fin dE) (Fin dIn) ℂ),\n  QubitAdditivity.IsCPTP V →\n    0 < dIn →\n      Filter.Tendsto (fun n => (↑n + 1)⁻¹ * QubitAdditivity.holevoCap (QubitAdditivity.cpTensorPow V (n + 1)))\n        Filter.atTop (nhds (self.C V))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "QubitAdditivity.IsCPTP V",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < dIn",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (self.C V)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.MeetsBudget.mean",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ} {H : Matrix (Fin dA) (Fin dA) ℂ} {E : ℝ}\n  {C : QubitAdditivity.Code V n}, QubitAdditivity.Code.MeetsBudget H E C → QubitAdditivity.Code.MeetsMeanBudget H E C",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "QubitAdditivity.Code.MeetsBudget H E C",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.decoding_pos",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ} (self : QubitAdditivity.Code V n)\n  (m : Fin self.messages), (self.decoding m).PosSemidef",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.decoding_sum",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ} (self : QubitAdditivity.Code V n),\n  ∑ m, self.decoding m = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.encoding_state",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ} (self : QubitAdditivity.Code V n)\n  (m : Fin self.messages), QubitAdditivity.IsDensityMatrix (self.encoding m)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.errorProb_nonneg",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ},\n  QubitAdditivity.IsCPTP V → ∀ {n : ℕ} (C : QubitAdditivity.Code V n), 0 ≤ C.errorProb",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hV",
+         "type": "QubitAdditivity.IsCPTP V",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.log_dimension_le",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ},\n  QubitAdditivity.IsCPTP V →\n    ∀ (C : QubitAdditivity.Code V n),\n      C.errorProb ≤ 1 / 2 → Real.log ↑(dB ^ n * C.messages) ≤ 2 * ↑n * Real.log ↑dB + Real.log 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hV",
+         "type": "QubitAdditivity.IsCPTP V",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "C.errorProb ≤ 1 / 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.log_messages_le",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ},\n  QubitAdditivity.IsCPTP V →\n    ∀ (C : QubitAdditivity.Code V n) {ε : ℝ},\n      0 < ε →\n        Real.log ↑C.messages ≤\n          QubitAdditivity.holevoAt (QubitAdditivity.cpTensorPow V n) C.mean +\n            2 * QubitAdditivity.Packing.factorError ε (2 * C.errorProb) (dB ^ n * C.messages)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hV",
+         "type": "QubitAdditivity.IsCPTP V",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.log_messages_le_of_error",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ},\n  QubitAdditivity.IsCPTP V →\n    ∀ (C : QubitAdditivity.Code V n) {ε : ℝ},\n      0 < ε →\n        C.errorProb ≤ 1 / 2 →\n          C.errorProb ≤ 2 * ε ^ 2 →\n            Real.log ↑C.messages ≤\n              QubitAdditivity.holevoAt (QubitAdditivity.cpTensorPow V n) C.mean + 8 * ε * ↑n * Real.log ↑dB +\n                (2 + 8 * ε) * Real.log 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hV",
+         "type": "QubitAdditivity.IsCPTP V",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "C.errorProb ≤ 1 / 2",
+         "type_truncated": false
+        },
+        {
+         "name": "heε",
+         "type": "C.errorProb ≤ 2 * ε ^ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.mean_energy",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ} (H : Matrix (Fin dA) (Fin dA) ℂ)\n  (C : QubitAdditivity.Code V n),\n  (QubitAdditivity.additiveHamPow H n * C.mean).trace.re = (∑ m, QubitAdditivity.Code.energy H C m) / ↑C.messages",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.mean_state",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ} (C : QubitAdditivity.Code V n),\n  QubitAdditivity.IsDensityMatrix C.mean",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.messages_le",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ},\n  QubitAdditivity.IsCPTP V → ∀ (C : QubitAdditivity.Code V n), C.errorProb ≤ 1 / 2 → ↑C.messages ≤ 2 * ↑dB ^ n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hV",
+         "type": "QubitAdditivity.IsCPTP V",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "C.errorProb ≤ 1 / 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.messages_pos",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ} (self : QubitAdditivity.Code V n), 0 < self.messages",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.messages_pos'",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ} (C : QubitAdditivity.Code V n), 0 < ↑C.messages",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Code.sum_inv_messages",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {n : ℕ} (C : QubitAdditivity.Code V n),\n  ∑ _m, (↑C.messages)⁻¹ = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.Convex.integral_mem_of_isProbabilityMeasure",
+       "statement": "∀ {Ω : Type u_1} {E : Type u_2} {mΩ : MeasurableSpace Ω} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  [FiniteDimensional ℝ E] {ν : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure ν] {S : Set E},\n  Convex ℝ S → ∀ {f : Ω → E}, MeasureTheory.Integrable f ν → (∀ᵐ (ω : Ω) ∂ν, f ω ∈ S) → ∫ (ω : Ω), f ω ∂ν ∈ S",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.QubitAdditivity.Separable.ConvexIntegral.4064419623._hygCtx._hyg.15",
+         "type": "FiniteDimensional ℝ E",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.QubitAdditivity.Separable.ConvexIntegral.4064419623._hygCtx._hyg.23",
+         "type": "MeasureTheory.IsProbabilityMeasure ν",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "Convex ℝ S",
+         "type_truncated": false
+        },
+        {
+         "name": "hf_int",
+         "type": "MeasureTheory.Integrable f ν",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "∀ᵐ (ω : Ω) ∂ν, f ω ∈ S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.CostLaws.hEC_reg",
+       "statement": "∀ (self : QubitAdditivity.CostLaws) {dA dB : ℕ} (ω : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n  QubitAdditivity.IsDensityMatrix ω →\n    Filter.Tendsto\n      (fun n => (↑n + 1)⁻¹ * QubitAdditivity.entanglementOfFormation (QubitAdditivity.bipartiteTensorPow ω (n + 1)))\n      Filter.atTop (nhds (self.EC ω))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "QubitAdditivity.IsDensityMatrix ω",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (self.EC ω)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.DilutionLaws.hEdil_formula",
+       "statement": "∀ {dA dB : ℕ} {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (self : QubitAdditivity.DilutionLaws ρ) (R : ℝ),\n  0 ≤ R → self.Edil R = sSup {u | ∃ t, 0 ≤ t ∧ t ≤ 1 ∧ u = self.aReg t - t * R}",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 ≤ R",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.DilutionLaws.haReg_finite",
+       "statement": "∀ {dA dB : ℕ} {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (self : QubitAdditivity.DilutionLaws ρ) (t : ℝ),\n  0 < t →\n    t < 1 →\n      Filter.Tendsto\n        (fun n =>\n          -(↑n + 1)⁻¹ *\n            Real.log (QubitAdditivity.concaveRoofL (1 / (1 - t)) (QubitAdditivity.bipartiteTensorPow ρ (n + 1))))\n        Filter.atTop (nhds (self.aReg t))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (self.aReg t)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.DilutionLaws.haReg_one",
+       "statement": "∀ {dA dB : ℕ} {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (self : QubitAdditivity.DilutionLaws ρ),\n  Filter.Tendsto\n    (fun n => -(↑n + 1)⁻¹ * Real.log (QubitAdditivity.concaveRoofLInfty (QubitAdditivity.bipartiteTensorPow ρ (n + 1))))\n    Filter.atTop (nhds (self.aReg 1))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (self.aReg 1)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.DilutionLaws.haReg_zero",
+       "statement": "∀ {dA dB : ℕ} {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (self : QubitAdditivity.DilutionLaws ρ),\n  self.aReg 0 = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.HasRank.actFirst",
+       "statement": "∀ {α β α' Y : Type} {k : ℕ} {v : α × β → ℂ},\n  QubitAdditivity.HasRank k v →\n    ∀ {K : Y → Matrix α' α ℂ},\n      QubitAdditivity.IsInstrument K → ∀ (y : Y), QubitAdditivity.HasRank k (QubitAdditivity.actFirst (K y) v)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "QubitAdditivity.HasRank k v",
+         "type_truncated": false
+        },
+        {
+         "name": "hK",
+         "type": "QubitAdditivity.IsInstrument K",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.HasRank.actSecond",
+       "statement": "∀ {α β β' Y : Type} {k : ℕ} {v : α × β → ℂ},\n  QubitAdditivity.HasRank k v →\n    ∀ {L : Y → Matrix β' β ℂ},\n      QubitAdditivity.IsInstrument L → ∀ (y : Y), QubitAdditivity.HasRank k (QubitAdditivity.actSecond (L y) v)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "QubitAdditivity.HasRank k v",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "QubitAdditivity.IsInstrument L",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsAchievableRate.le",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ},\n  QubitAdditivity.IsCPTP V →\n    ∀ {P : (n : ℕ) → QubitAdditivity.Code V n → Prop} {R χ : ℝ},\n      (∀ᶠ (n : ℕ) in Filter.atTop,\n          ∀ (C : QubitAdditivity.Code V n),\n            P n C → QubitAdditivity.holevoAt (QubitAdditivity.cpTensorPow V n) C.mean ≤ ↑n * χ) →\n        QubitAdditivity.IsAchievableRate V P R → R ≤ χ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hV",
+         "type": "QubitAdditivity.IsCPTP V",
+         "type_truncated": false
+        },
+        {
+         "name": "hχ",
+         "type": "∀ᶠ (n : ℕ) in Filter.atTop,\n  ∀ (C : QubitAdditivity.Code V n), P n C → QubitAdditivity.holevoAt (QubitAdditivity.cpTensorPow V n) C.mean ≤ ↑n * χ",
+         "type_truncated": false
+        },
+        {
+         "name": "hR",
+         "type": "QubitAdditivity.IsAchievableRate V P R",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsAchievableRate.le_classicalCapacity",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ},\n  QubitAdditivity.IsCPTP V →\n    0 < dA →\n      ∀ {R : ℝ}, QubitAdditivity.IsAchievableRate V (fun x x_1 => True) R → R ≤ QubitAdditivity.classicalCapacity V",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hV",
+         "type": "QubitAdditivity.IsCPTP V",
+         "type_truncated": false
+        },
+        {
+         "name": "hdA",
+         "type": "0 < dA",
+         "type_truncated": false
+        },
+        {
+         "name": "hR",
+         "type": "QubitAdditivity.IsAchievableRate V (fun x x_1 => True) R",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsAchievableRate.le_holevoCapConstrained",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ},\n  QubitAdditivity.VuongTwoRowCompression →\n    QubitAdditivity.IsCPTP V →\n      dB ≤ 2 ∨ dE ≤ 2 →\n        0 < dA →\n          ∀ {H : Matrix (Fin dA) (Fin dA) ℂ},\n            H.IsHermitian →\n              ∀ {E : ℝ},\n                QubitAdditivity.minEig H ≤ E →\n                  ∀ {R : ℝ},\n                    QubitAdditivity.IsAchievableRate V (fun x C => QubitAdditivity.Code.MeetsMeanBudget H E C) R →\n                      R ≤ QubitAdditivity.holevoCapConstrained V H E",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hVuong",
+         "type": "QubitAdditivity.VuongTwoRowCompression",
+         "type_truncated": false
+        },
+        {
+         "name": "hV",
+         "type": "QubitAdditivity.IsCPTP V",
+         "type_truncated": false
+        },
+        {
+         "name": "hdim",
+         "type": "dB ≤ 2 ∨ dE ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hdA",
+         "type": "0 < dA",
+         "type_truncated": false
+        },
+        {
+         "name": "hH",
+         "type": "H.IsHermitian",
+         "type_truncated": false
+        },
+        {
+         "name": "hE",
+         "type": "QubitAdditivity.minEig H ≤ E",
+         "type_truncated": false
+        },
+        {
+         "name": "hR",
+         "type": "QubitAdditivity.IsAchievableRate V (fun x C => QubitAdditivity.Code.MeetsMeanBudget H E C) R",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsAchievableRate.mono",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ} {P Q : (n : ℕ) → QubitAdditivity.Code V n → Prop},\n  (∀ (n : ℕ) (C : QubitAdditivity.Code V n), P n C → Q n C) →\n    ∀ {R : ℝ}, QubitAdditivity.IsAchievableRate V P R → QubitAdditivity.IsAchievableRate V Q R",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hPQ",
+         "type": "∀ (n : ℕ) (C : QubitAdditivity.Code V n), P n C → Q n C",
+         "type_truncated": false
+        },
+        {
+         "name": "hR",
+         "type": "QubitAdditivity.IsAchievableRate V P R",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsAchievableRate.of_blocks",
+       "statement": "∀ {dA dB dE : ℕ} {V : Matrix (Fin dB × Fin dE) (Fin dA) ℂ},\n  QubitAdditivity.IsCPTP V →\n    0 < dA →\n      ∀ {k : ℕ},\n        0 < k →\n          ∀ {r r' : ℝ},\n            0 ≤ r →\n              ↑k * r < r' →\n                QubitAdditivity.IsAchievableRate (QubitAdditivity.cpTensorPow V k) (fun x x_1 => True) r' →\n                  QubitAdditivity.IsAchievableRate V (fun x x_1 => True) r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hV",
+         "type": "QubitAdditivity.IsCPTP V",
+         "type_truncated": false
+        },
+        {
+         "name": "hdA",
+         "type": "0 < dA",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "0 < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 ≤ r",
+         "type_truncated": false
+        },
+        {
+         "name": "hrr'",
+         "type": "↑k * r < r'",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "QubitAdditivity.IsAchievableRate (QubitAdditivity.cpTensorPow V k) (fun x x_1 => True) r'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsClose.bobFlag",
+       "statement": "∀ {α β β' E : Type} {ω ρ : Matrix (α × β) (α × β) ℂ} {ε : ENNReal},\n  QubitAdditivity.IsClose (ω - ρ) ε →\n    ε ≠ ⊤ →\n      QubitAdditivity.IsMean ω 1 →\n        QubitAdditivity.IsMean ρ 1 →\n          ∀ {j : β → β' × E},\n            Function.Injective j → QubitAdditivity.IsClose (QubitAdditivity.bobFlag j ω - QubitAdditivity.bobFlag j ρ) ε",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "QubitAdditivity.IsClose (ω - ρ) ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "ε ≠ ⊤",
+         "type_truncated": false
+        },
+        {
+         "name": "hω",
+         "type": "QubitAdditivity.IsMean ω 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ",
+         "type": "QubitAdditivity.IsMean ρ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hj",
+         "type": "Function.Injective j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsClose.relabel",
+       "statement": "∀ {α α' β β' : Type} {M : Matrix (α × β) (α × β) ℂ} {ε : ENNReal},\n  QubitAdditivity.IsClose M ε →\n    ∀ (eA : α' ≃ α) (eB : β' ≃ β), QubitAdditivity.IsClose (QubitAdditivity.relabel eA eB M) ε",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "QubitAdditivity.IsClose M ε",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsClose.tensor",
+       "statement": "∀ {α α' β β' : Type} {ω ρ : Matrix (α × β) (α × β) ℂ} {ω' ρ' : Matrix (α' × β') (α' × β') ℂ} {ε ε' : ENNReal},\n  QubitAdditivity.IsClose (ω - ρ) ε →\n    QubitAdditivity.IsClose (ω' - ρ') ε' →\n      ε ≠ ⊤ →\n        ε' ≠ ⊤ →\n          QubitAdditivity.IsMean ω' 1 →\n            QubitAdditivity.IsMean ρ 1 →\n              QubitAdditivity.IsClose (QubitAdditivity.bipartiteTensor ω ω' - QubitAdditivity.bipartiteTensor ρ ρ')\n                (ε + ε')",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "QubitAdditivity.IsClose (ω - ρ) ε",
+         "type_truncated": false
+        },
+        {
+         "name": "h'",
+         "type": "QubitAdditivity.IsClose (ω' - ρ') ε'",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "ε ≠ ⊤",
+         "type_truncated": false
+        },
+        {
+         "name": "hε'",
+         "type": "ε' ≠ ⊤",
+         "type_truncated": false
+        },
+        {
+         "name": "hω'",
+         "type": "QubitAdditivity.IsMean ω' 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ",
+         "type": "QubitAdditivity.IsMean ρ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsClose.traceNorm_le",
+       "statement": "∀ {α β : Type} {M : Matrix (α × β) (α × β) ℂ} {ε : ENNReal},\n  QubitAdditivity.IsClose M ε → ε ≠ ⊤ → QubitAdditivity.traceNorm M ≤ ε",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "QubitAdditivity.IsClose M ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "ε ≠ ⊤",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsInstrument.flag",
+       "statement": "∀ {α β β' E Z : Type} {j : β → β' × E},\n  Function.Injective j →\n    ∀ {L : Z → Matrix β α ℂ},\n      QubitAdditivity.IsInstrument L → QubitAdditivity.IsInstrument (QubitAdditivity.flagKraus j L)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hj",
+         "type": "Function.Injective j",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "QubitAdditivity.IsInstrument L",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsInstrument.hasSum_mul",
+       "statement": "∀ {Y α α' : Type} [inst : DecidableEq α] {K : Y → Matrix α' α ℂ},\n  QubitAdditivity.IsInstrument K →\n    ∀ (i j : α), HasSum (fun p => K p.1 p.2 i * star (K p.1 p.2 j)) (if i = j then 1 else 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hK",
+         "type": "QubitAdditivity.IsInstrument K",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (if i = j then 1 else 0)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsInstrument.prod",
+       "statement": "∀ {Y Y' α α' γ γ' : Type} {K : Y → Matrix α' α ℂ} {K' : Y' → Matrix γ' γ ℂ},\n  QubitAdditivity.IsInstrument K →\n    QubitAdditivity.IsInstrument K' → QubitAdditivity.IsInstrument (QubitAdditivity.prodKraus K K')",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hK",
+         "type": "QubitAdditivity.IsInstrument K",
+         "type_truncated": false
+        },
+        {
+         "name": "hK'",
+         "type": "QubitAdditivity.IsInstrument K'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "QubitAdditivity.IsInstrument.submatrix",
+       "statement": "∀ {Y α α' γ γ' : Type} {K : Y → Matrix α' α ℂ},\n  QubitAdditivity.IsInstrument K →\n    ∀ (e : γ' ≃ α') {f : γ → α}, Function.Injective f → QubitAdditivity.IsInstrument fun y => (K y).submatrix (⇑e) f",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hK",
+         "type": "QubitAdditivity.IsInstrument K",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "Function.Injective f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 79,
+    "lean_lines": 35796,
+    "build_seconds": 362,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T11:45:01Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52503752989"
+   }
+  }
+ ],
  "PalomarArchive/dongdimianlyu--zbarsky-conjecture-15--0de01fb3f6ee": [
   {
    "checked_at": "2026-12-26T14:10:32Z",
