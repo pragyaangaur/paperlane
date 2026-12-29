@@ -627585,6 +627585,1479 @@
   "checked_at": "2026-12-27T20:24:24Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52165327703"
  },
+ "david44hello/paper_bose-gas-superfluid-transition-temperature": {
+  "repo": "david44hello/paper_bose-gas-superfluid-transition-temperature",
+  "path": "lean",
+  "commit": "66f05303d08f91a480fcd83a068b73f024bc6522",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 228,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 1508,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 543,
+   "definitions": 192,
+   "types": 7,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 543,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "BoseSuperfluid.lemma_2_1_concrete",
+     "statement": "\u2200 {v : \u211d \u2192 ENNReal},\n  Measurable v \u2192\n    \u2200 {L T \u03c1 : \u211d},\n      0 < L \u2192\n        0 < T \u2192\n          0 < \u03c1 \u2192\n            \u2200 {N : \u2115},\n              0 < N \u2192\n                0 < (BoseSuperfluid.partitionFunction3 v L T N 0).re \u2192\n                  \u2203 \u03a9 x \u03bc W,\n                    MeasureTheory.IsProbabilityMeasure \u03bc \u2227\n                      Measurable W \u2227\n                        (\u2200 (\u03b8 : \u211d), (BoseSuperfluid.partitionFunction3 v L T N \u03b8).im = 0) \u2227\n                          (\u2200 (\u03b8 : \u211d),\n                              BoseSuperfluid.partitionFunction3 v L T N \u03b8 =\n                                BoseSuperfluid.partitionFunction3 v L T N 0 *\n                                  ProbabilityTheory.complexMGF W \u03bc (\u2191\u03b8 * Complex.I)) \u2227\n                            (\u2200 (t : \u211d), MeasureTheory.Integrable (fun \u03c9 => Real.exp (t * W \u03c9)) \u03bc) \u2227\n                              (\u2200 (t : \u211d),\n                                  ProbabilityTheory.mgf W \u03bc t \u2264\n                                    Real.exp\n                                      (BoseSuperfluid.cConst * BoseSuperfluid.betaR \u03c1 T * \u2191N * t ^ 2 /\n                                        BoseSuperfluid.boxS \u03c1 L ^ 2)) \u2227\n                                BoseSuperfluid.superfluidFraction3 v L T N =\n                                    L ^ 2 * ProbabilityTheory.variance W \u03bc / (2 * T\u207b\u00b9 * \u2191N) \u2227\n                                  BoseSuperfluid.superfluidFraction3 v L T N =\n                                      BoseSuperfluid.boxS \u03c1 L ^ 2 * ProbabilityTheory.variance W \u03bc /\n                                        (2 * BoseSuperfluid.cConst * BoseSuperfluid.betaR \u03c1 T * \u2191N) \u2227\n                                    0 \u2264 BoseSuperfluid.superfluidFraction3 v L T N \u2227\n                                      BoseSuperfluid.superfluidFraction3 v L T N \u2264 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "Measurable v",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "hT",
+       "type": "0 < T",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c1",
+       "type": "0 < \u03c1",
+       "type_truncated": false
+      },
+      {
+       "name": "hN",
+       "type": "0 < N",
+       "type_truncated": false
+      },
+      {
+       "name": "hZ0",
+       "type": "0 < (BoseSuperfluid.partitionFunction3 v L T N 0).re",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.prop_3_1_closed_routes",
+     "statement": "\u2200 (R : \u2115),\n  1 \u2264 R \u2192\n    \u2200 (\u03b4_rej : \u211d),\n      0 < \u03b4_rej \u2192\n        \u03b4_rej < 1 \u2192\n          \u2203 p\u2080 \u03ba C n\u2080,\n            0 < p\u2080 \u2227\n              0 < \u03ba \u2227\n                0 \u2264 C \u2227\n                  40 * (R + 2) \u2264 n\u2080 \u2227\n                    \u2200 (n : \u2115) [inst : NeZero n],\n                      n\u2080 \u2264 n \u2192\n                        \u2203 Aux x \u03bd route,\n                          MeasureTheory.IsProbabilityMeasure \u03bd \u2227\n                            (\u2200 (D : Finset (BoseSuperfluid.Routes.Lorus n)), Measurable (route D)) \u2227\n                              (\u2200 (D : Finset (BoseSuperfluid.Routes.Lorus n)) (\u03c3 : Aux)\n                                  (\u03b3 : List (BoseSuperfluid.Routes.Lorus n)),\n                                  route D \u03c3 = some \u03b3 \u2192 BoseSuperfluid.Routes.IsGoodWindingCycle D \u03b3) \u2227\n                                \u2200 {\u03a9 : Type} [inst_1 : MeasurableSpace \u03a9] (\u03bc : MeasureTheory.Measure \u03a9)\n                                  [MeasureTheory.IsProbabilityMeasure \u03bc]\n                                  (D : \u03a9 \u2192 Finset (BoseSuperfluid.Routes.Lorus n)),\n                                  Measurable D \u2192\n                                    \u2200 (p : \u211d),\n                                      0 \u2264 p \u2192\n                                        p \u2264 p\u2080 \u2192\n                                          BoseSuperfluid.Routes.HasExpBadBound \u03bc D p \u2192\n                                            (\u03bc.prod \u03bd).real {x | route (D x.1) x.2 = none} \u2264 \u03b4_rej \u2227\n                                              \u222b (x : \u03a9 \u00d7 Aux \u00d7 Aux) in\n                                                  {x |\n                                                    (route (D x.1) x.2.1).isSome = true \u2227\n                                                      (route (D x.1) x.2.2).isSome = true},\n                                                  Real.exp\n                                                      (\u03ba *\n                                                        \u2191(match route (D x.1) x.2.1, route (D x.1) x.2.2 with\n                                                          | some \u03b3, some \u03b3' =>\n                                                            BoseSuperfluid.Routes.encounterCount R \u03b3 \u03b3'\n                                                          | x, x_1 => 0)) -\n                                                    1 \u2202\u03bc.prod (\u03bd.prod \u03bd) \u2264\n                                                C / \u2191n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hR",
+       "type": "1 \u2264 R",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b40",
+       "type": "0 < \u03b4_rej",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b41",
+       "type": "\u03b4_rej < 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.IsSoftPotential.bounded",
+     "statement": "\u2200 {v : \u211d \u2192 ENNReal} {R\u2080 a : \u211d}, BoseSuperfluid.IsSoftPotential v R\u2080 a \u2192 \u2203 B, \u2200 (r : \u211d), v r \u2264 ENNReal.ofReal B",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.IsSoftPotential v R\u2080 a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.IsSoftPotential.finite_range",
+     "statement": "\u2200 {v : \u211d \u2192 ENNReal} {R\u2080 a : \u211d}, BoseSuperfluid.IsSoftPotential v R\u2080 a \u2192 \u2200 (r : \u211d), R\u2080 < r \u2192 v r = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.IsSoftPotential v R\u2080 a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "R\u2080 < r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.IsSoftPotential.measurable",
+     "statement": "\u2200 {v : \u211d \u2192 ENNReal} {R\u2080 a : \u211d}, BoseSuperfluid.IsSoftPotential v R\u2080 a \u2192 Measurable v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.IsSoftPotential v R\u2080 a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.IsSoftPotential.nonzero",
+     "statement": "\u2200 {v : \u211d \u2192 ENNReal} {R\u2080 a : \u211d}, BoseSuperfluid.IsSoftPotential v R\u2080 a \u2192 MeasureTheory.volume {x | v \u2016x\u2016 \u2260 0} \u2260 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.IsSoftPotential v R\u2080 a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasureTheory.volume {x | v \u2016x\u2016 \u2260 0} = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.IsSoftPotential.range_pos",
+     "statement": "\u2200 {v : \u211d \u2192 ENNReal} {R\u2080 a : \u211d}, BoseSuperfluid.IsSoftPotential v R\u2080 a \u2192 0 < R\u2080",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.IsSoftPotential v R\u2080 a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.IsSoftPotential.scat_pos",
+     "statement": "\u2200 {v : \u211d \u2192 ENNReal} {R\u2080 a : \u211d}, BoseSuperfluid.IsSoftPotential v R\u2080 a \u2192 0 < a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.IsSoftPotential v R\u2080 a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.IsSoftPotential.scattering",
+     "statement": "\u2200 {v : \u211d \u2192 ENNReal} {R\u2080 a : \u211d}, BoseSuperfluid.IsSoftPotential v R\u2080 a \u2192 \u2203 f, BoseSuperfluid.IsScattering3 v f a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.IsSoftPotential v R\u2080 a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.IsAdmissibleInteraction.measurable",
+     "statement": "\u2200 {v : \u211d \u2192 ENNReal} {a : \u211d}, BoseSuperfluid.IsAdmissibleInteraction v a \u2192 Measurable v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "BoseSuperfluid.IsAdmissibleInteraction v a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsDominated3.le",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {t : \u211d} {K : (\u03b9 \u2192 BoseSuperfluid.Space3) \u2192 (\u03b9 \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192\n    \u2200 (X Y : \u03b9 \u2192 BoseSuperfluid.Space3), K X Y \u2264 BoseSuperfluid.freeKernel3 t X Y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsDominated3.measurable",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {t : \u211d} {K : (\u03b9 \u2192 BoseSuperfluid.Space3) \u2192 (\u03b9 \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192 Measurable (Function.uncurry K)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t\u271d K",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsDominated3.nonneg",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {t : \u211d} {K : (\u03b9 \u2192 BoseSuperfluid.Space3) \u2192 (\u03b9 \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192 \u2200 (X Y : \u03b9 \u2192 BoseSuperfluid.Space3), 0 \u2264 K X Y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsDominated3.of_tendsto",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {t : \u211d} {K : \u2115 \u2192 (\u03b9 \u2192 BoseSuperfluid.Space3) \u2192 (\u03b9 \u2192 BoseSuperfluid.Space3) \u2192 \u211d}\n  {K' : (\u03b9 \u2192 BoseSuperfluid.Space3) \u2192 (\u03b9 \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  (\u2200 (k : \u2115), BoseSuperfluid.Model3D.Limit.IsDominated3 t (K k)) \u2192\n    (\u2200 (X Y : \u03b9 \u2192 BoseSuperfluid.Space3), Filter.Tendsto (fun k => K k X Y) Filter.atTop (nhds (K' X Y))) \u2192\n      BoseSuperfluid.Model3D.Limit.IsDominated3 t K'",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "\u2200 (k : \u2115), BoseSuperfluid.Model3D.Limit.IsDominated3 t (K k)",
+       "type_truncated": false
+      },
+      {
+       "name": "hlim",
+       "type": "\u2200 (X Y : \u03b9 \u2192 BoseSuperfluid.Space3), Filter.Tendsto (fun k => K k X Y) Filter.atTop (nhds (K' X Y))",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.dist_le",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9}\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D : \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192 \u2200\u1d50 (\u03c9 : \u03a9) \u2202\u03bc, \u2200 (i : Fin n), \u2016Q \u03c9 i - P \u03c9 i\u2016 \u2264 D",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.integrable_kernel",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9} [MeasureTheory.IsFiniteMeasure \u03bc]\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D t : \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192\n      0 < t \u2192\n        \u2200 (L : \u211d) (u : Fin n \u2192 Fin 3 \u2192 \u2124),\n          MeasureTheory.Integrable (fun \u03c9 => K (P \u03c9) fun i => Q \u03c9 i + BoseSuperfluid.period3 L (u i)) \u03bc",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BoseSuperfluid.Model3D.GasLimitTrace3.1336961368._hygCtx._hyg.11",
+       "type": "MeasureTheory.IsFiniteMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t K",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.integral_gibbsKernel3",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9} [MeasureTheory.IsFiniteMeasure \u03bc]\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D L t : \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    \u2200 {v : \u211d \u2192 ENNReal},\n      Measurable v \u2192\n        0 < L \u2192\n          0 < t \u2192\n            \u2200 (\u03b8 : \u211d) {\u03c8 : (Fin n \u2192 Fin 3 \u2192 \u2124) \u2192 \u211d},\n              (\u2200 (\u03c9 : \u03a9) (u : Fin n \u2192 Fin 3 \u2192 \u2124),\n                  \u03b8 * \u2211 i, (P \u03c9 i - (Q \u03c9 i + BoseSuperfluid.period3 L (u i))).ofLp 0 / L = \u03c8 u) \u2192\n                \u222b (\u03c9 : \u03a9), BoseSuperfluid.gibbsKernel3 v L t \u03b8 (P \u03c9) (Q \u03c9) \u2202\u03bc =\n                  \u2211' (u : Fin n \u2192 Fin 3 \u2192 \u2124),\n                    Complex.exp (Complex.I * \u2191(\u03c8 u)) *\n                      \u2191(BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L (BoseSuperfluid.planeKernel3 v L t) u)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BoseSuperfluid.Model3D.GasLimitTrace3.703344009._hygCtx._hyg.11",
+       "type": "MeasureTheory.IsFiniteMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "Measurable v",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c8",
+       "type": "\u2200 (\u03c9 : \u03a9) (u : Fin n \u2192 Fin 3 \u2192 \u2124), \u03b8 * \u2211 i, (P \u03c9 i - (Q \u03c9 i + BoseSuperfluid.period3 L (u i))).ofLp 0 / L = \u03c8 u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.kernel_le",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9}\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D t : \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192\n      0 < t \u2192\n        \u2200 (L : \u211d) (u : Fin n \u2192 Fin 3 \u2192 \u2124),\n          \u2200\u1d50 (\u03c9 : \u03a9) \u2202\u03bc,\n            \u2016K (P \u03c9) fun i => Q \u03c9 i + BoseSuperfluid.period3 L (u i)\u2016 \u2264 BoseSuperfluid.Model3D.Limit.shiftBound3 L t D u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t K",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.left",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9}\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D : \u211d}, BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192 Measurable P",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.measurable_kernel",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9}\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D t : \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192\n      \u2200 (L : \u211d) (u : Fin n \u2192 Fin 3 \u2192 \u2124), Measurable fun \u03c9 => K (P \u03c9) fun i => Q \u03c9 i + BoseSuperfluid.period3 L (u i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t\u271d K",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.norm_weight_mul_le",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9} [MeasureTheory.IsFiniteMeasure \u03bc]\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D L t : \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192\n      0 < t \u2192\n        \u2200 {wt : (Fin n \u2192 Fin 3 \u2192 \u2124) \u2192 \u211d} {C : \u211d},\n          0 \u2264 C \u2192\n            (\u2200 (u : Fin n \u2192 Fin 3 \u2192 \u2124), |wt u| \u2264 C * BoseSuperfluid.Model3D.Limit.windFactor3 u) \u2192\n              \u2200 (u : Fin n \u2192 Fin 3 \u2192 \u2124),\n                \u2016wt u * BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L K u\u2016 \u2264\n                  C * \u03bc.real Set.univ *\n                    (BoseSuperfluid.Model3D.Limit.windFactor3 u * BoseSuperfluid.Model3D.Limit.shiftBound3 L t D u)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BoseSuperfluid.Model3D.GasLimitTrace3.2478812567._hygCtx._hyg.11",
+       "type": "MeasureTheory.IsFiniteMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t K",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "0 \u2264 C",
+       "type_truncated": false
+      },
+      {
+       "name": "hwt",
+       "type": "\u2200 (u : Fin n \u2192 Fin 3 \u2192 \u2124), |wt u| \u2264 C * BoseSuperfluid.Model3D.Limit.windFactor3 u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.right",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9}\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D : \u211d}, BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192 Measurable Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.shiftTrace3_le",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9} [MeasureTheory.IsFiniteMeasure \u03bc]\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D t : \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192\n      0 < t \u2192\n        \u2200 (L : \u211d) (u : Fin n \u2192 Fin 3 \u2192 \u2124),\n          BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L K u \u2264\n            BoseSuperfluid.Model3D.Limit.shiftBound3 L t D u * \u03bc.real Set.univ",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BoseSuperfluid.Model3D.GasLimitTrace3.1481262523._hygCtx._hyg.11",
+       "type": "MeasureTheory.IsFiniteMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t K",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.summable_exp_weight",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9} [MeasureTheory.IsFiniteMeasure \u03bc]\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D L t : \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192\n      0 < L \u2192\n        0 < t \u2192\n          \u2200 (a : \u211d),\n            Summable fun u => Real.exp (a * \u2211 i, \u2191(u i 0)) * BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L K u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BoseSuperfluid.Model3D.GasLimitTrace3.3035269017._hygCtx._hyg.11",
+       "type": "MeasureTheory.IsFiniteMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t K",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.summable_moments",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9} [MeasureTheory.IsFiniteMeasure \u03bc]\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D L t : \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192\n      0 < L \u2192 0 < t \u2192 Summable fun u => BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L K u * (1 + (\u2211 i, \u2191(u i 0)) ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BoseSuperfluid.Model3D.GasLimitTrace3.1633194391._hygCtx._hyg.11",
+       "type": "MeasureTheory.IsFiniteMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t K",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.summable_shiftTrace3",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9} [MeasureTheory.IsFiniteMeasure \u03bc]\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D L t : \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192\n      0 < L \u2192 0 < t \u2192 Summable (BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L K)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BoseSuperfluid.Model3D.GasLimitTrace3.1849691043._hygCtx._hyg.11",
+       "type": "MeasureTheory.IsFiniteMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t K",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.summable_weight",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9} [MeasureTheory.IsFiniteMeasure \u03bc]\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D L t : \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192\n      0 < L \u2192\n        0 < t \u2192\n          \u2200 {wt : (Fin n \u2192 Fin 3 \u2192 \u2124) \u2192 \u211d},\n            BoseSuperfluid.Model3D.Limit.IsWeight3 wt \u2192\n              Summable fun u => wt u * BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L K u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BoseSuperfluid.Model3D.GasLimitTrace3.270096221._hygCtx._hyg.11",
+       "type": "MeasureTheory.IsFiniteMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t K",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hwt",
+       "type": "BoseSuperfluid.Model3D.Limit.IsWeight3 wt",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.tendsto_tsum",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9} [MeasureTheory.IsFiniteMeasure \u03bc]\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D L t : \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    0 < L \u2192\n      0 < t \u2192\n        \u2200 {wt : (Fin n \u2192 Fin 3 \u2192 \u2124) \u2192 \u211d},\n          BoseSuperfluid.Model3D.Limit.IsWeight3 wt \u2192\n            \u2200 {Ks : \u2115 \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n              (\u2200 (k : \u2115), BoseSuperfluid.Model3D.Limit.IsDominated3 t (Ks k)) \u2192\n                (\u2200 (X Y : Fin n \u2192 BoseSuperfluid.Space3),\n                    Filter.Tendsto (fun k => Ks k X Y) Filter.atTop (nhds (K X Y))) \u2192\n                  Filter.Tendsto\n                    (fun k =>\n                      \u2211' (u : Fin n \u2192 Fin 3 \u2192 \u2124), wt u * BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L (Ks k) u)\n                    Filter.atTop\n                    (nhds (\u2211' (u : Fin n \u2192 Fin 3 \u2192 \u2124), wt u * BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L K u))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BoseSuperfluid.Model3D.GasLimitTrace3.885182016._hygCtx._hyg.11",
+       "type": "MeasureTheory.IsFiniteMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hwt",
+       "type": "BoseSuperfluid.Model3D.Limit.IsWeight3 wt",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "\u2200 (k : \u2115), BoseSuperfluid.Model3D.Limit.IsDominated3 t (Ks k)",
+       "type_truncated": false
+      },
+      {
+       "name": "hlim",
+       "type": "\u2200 (X Y : Fin n \u2192 BoseSuperfluid.Space3), Filter.Tendsto (fun k => Ks k X Y) Filter.atTop (nhds (K X Y))",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds (\u2211' (u : Fin n \u2192 Fin 3 \u2192 \u2124), wt u * BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L K u)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.tendsto_tsum_exp",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9} [MeasureTheory.IsFiniteMeasure \u03bc]\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D L t : \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    0 < L \u2192\n      0 < t \u2192\n        \u2200 (a : \u211d) {Ks : \u2115 \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n          (\u2200 (k : \u2115), BoseSuperfluid.Model3D.Limit.IsDominated3 t (Ks k)) \u2192\n            (\u2200 (X Y : Fin n \u2192 BoseSuperfluid.Space3), Filter.Tendsto (fun k => Ks k X Y) Filter.atTop (nhds (K X Y))) \u2192\n              Filter.Tendsto\n                (fun k =>\n                  \u2211' (u : Fin n \u2192 Fin 3 \u2192 \u2124),\n                    Real.exp (a * \u2211 i, \u2191(u i 0)) * BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L (Ks k) u)\n                Filter.atTop\n                (nhds\n                  (\u2211' (u : Fin n \u2192 Fin 3 \u2192 \u2124),\n                    Real.exp (a * \u2211 i, \u2191(u i 0)) * BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L K u))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BoseSuperfluid.Model3D.GasLimitTrace3.450434958._hygCtx._hyg.11",
+       "type": "MeasureTheory.IsFiniteMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "\u2200 (k : \u2115), BoseSuperfluid.Model3D.Limit.IsDominated3 t (Ks k)",
+       "type_truncated": false
+      },
+      {
+       "name": "hlim",
+       "type": "\u2200 (X Y : Fin n \u2192 BoseSuperfluid.Space3), Filter.Tendsto (fun k => Ks k X Y) Filter.atTop (nhds (K X Y))",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208\n  nhds (\u2211' (u : Fin n \u2192 Fin 3 \u2192 \u2124), Real.exp (a * \u2211 i, \u2191(u i 0)) * BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L K u)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.IsFrame3.tsum_lintegral",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {n : \u2115} {\u03bc : MeasureTheory.Measure \u03a9} [MeasureTheory.IsFiniteMeasure \u03bc]\n  {P Q : \u03a9 \u2192 Fin n \u2192 BoseSuperfluid.Space3} {D L t : \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D \u2192\n    BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192\n      0 < L \u2192\n        0 < t \u2192\n          \u2200 {wt : (Fin n \u2192 Fin 3 \u2192 \u2124) \u2192 \u211d},\n            BoseSuperfluid.Model3D.Limit.IsWeight3 wt \u2192\n              (\u2200 (u : Fin n \u2192 Fin 3 \u2192 \u2124), 0 \u2264 wt u) \u2192\n                \u2211' (u : Fin n \u2192 Fin 3 \u2192 \u2124),\n                    (\u222b\u207b (\u03c9 : \u03a9), ENNReal.ofReal (K (P \u03c9) fun i => Q \u03c9 i + BoseSuperfluid.period3 L (u i)) \u2202\u03bc) *\n                      ENNReal.ofReal (wt u) =\n                  ENNReal.ofReal\n                    (\u2211' (u : Fin n \u2192 Fin 3 \u2192 \u2124), wt u * BoseSuperfluid.Model3D.Limit.shiftTrace3 \u03bc P Q L K u)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.BoseSuperfluid.Model3D.GasLimitTrace3.420366164._hygCtx._hyg.11",
+       "type": "MeasureTheory.IsFiniteMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hF",
+       "type": "BoseSuperfluid.Model3D.Limit.IsFrame3 \u03bc P Q D",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t K",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hwt",
+       "type": "BoseSuperfluid.Model3D.Limit.IsWeight3 wt",
+       "type_truncated": false
+      },
+      {
+       "name": "hwt0",
+       "type": "\u2200 (u : Fin n \u2192 Fin 3 \u2192 \u2124), 0 \u2264 wt u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.ae_cellVol3",
+     "statement": "\u2200 (L : \u211d) (n : \u2115),\n  \u2200\u1d50 (X : Fin n \u2192 BoseSuperfluid.Space3) \u2202BoseSuperfluid.Model3D.Limit.cellVol3 L n,\n    \u2200 (i : Fin n), X i \u2208 BoseSuperfluid.cell3 L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.antitone_boundedKernel3",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {v : \u211d \u2192 ENNReal},\n  Measurable v \u2192\n    \u2200 (L : \u211d) {t : \u211d},\n      0 < t \u2192\n        \u2200 (X Y : \u03b9 \u2192 BoseSuperfluid.Space3),\n          Antitone fun m => BoseSuperfluid.boundedKernel3 (BoseSuperfluid.energy3 v L m) t X Y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "Measurable v",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a \u2264 b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.closedSum3_nonneg",
+     "statement": "\u2200 {L t : \u211d} {n : \u2115} {wt : (Fin n \u2192 Fin 3 \u2192 \u2124) \u2192 \u211d}\n  {K : (Fin n \u2192 BoseSuperfluid.Space3) \u2192 (Fin n \u2192 BoseSuperfluid.Space3) \u2192 \u211d},\n  BoseSuperfluid.Model3D.Limit.IsDominated3 t K \u2192\n    (\u2200 (u : Fin n \u2192 Fin 3 \u2192 \u2124), 0 \u2264 wt u) \u2192 0 \u2264 BoseSuperfluid.Model3D.Limit.closedSum3 L n wt K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "BoseSuperfluid.Model3D.Limit.IsDominated3 t K",
+       "type_truncated": false
+      },
+      {
+       "name": "hwt0",
+       "type": "\u2200 (u : Fin n \u2192 Fin 3 \u2192 \u2124), 0 \u2264 wt u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.energy3_mono",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (v : \u211d \u2192 ENNReal) (L : \u211d) {m m' : \u2115},\n  m \u2264 m' \u2192 \u2200 (X : \u03b9 \u2192 BoseSuperfluid.Space3), BoseSuperfluid.energy3 v L m X \u2264 BoseSuperfluid.energy3 v L m' X",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "m \u2264 m'",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.energy3_nonneg",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (v : \u211d \u2192 ENNReal) (L : \u211d) (m : \u2115)\n  (X : \u03b9 \u2192 BoseSuperfluid.Space3), 0 \u2264 BoseSuperfluid.energy3 v L m X",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.ennreal_prod_tsum",
+     "statement": "\u2200 {\u03ba : Type u_1} (n : \u2115) (f : Fin n \u2192 \u03ba \u2192 ENNReal), \u220f i, \u2211' (k : \u03ba), f i k = \u2211' (u : Fin n \u2192 \u03ba), \u220f i, f i (u i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.exists_energy3_le",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (v : \u211d \u2192 ENNReal) (L : \u211d) (m : \u2115),\n  \u2203 B, \u2200 (X : \u03b9 \u2192 BoseSuperfluid.Space3), |BoseSuperfluid.energy3 v L m X| \u2264 B",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.freeKernel3_le_shiftBound3",
+     "statement": "\u2200 {t D : \u211d},\n  0 < t \u2192\n    \u2200 (L : \u211d) {n : \u2115} {X Y : Fin n \u2192 BoseSuperfluid.Space3},\n      (\u2200 (i : Fin n), \u2016Y i - X i\u2016 \u2264 D) \u2192\n        \u2200 (u : Fin n \u2192 Fin 3 \u2192 \u2124),\n          (BoseSuperfluid.freeKernel3 t X fun i => Y i + BoseSuperfluid.period3 L (u i)) \u2264\n            BoseSuperfluid.Model3D.Limit.shiftBound3 L t D u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hD",
+       "type": "\u2200 (i : Fin n), \u2016Y i - X i\u2016 \u2264 D",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.hasDerivAt_cosSeries",
+     "statement": "\u2200 {\u03ba : Type u_1} {c w : \u03ba \u2192 \u211d},\n  (\u2200 (a : \u03ba), 0 \u2264 c a) \u2192\n    (Summable fun a => c a * (1 + w a ^ 2)) \u2192\n      \u2200 (\u03b8 : \u211d),\n        HasDerivAt (fun \u03b8 => \u2211' (a : \u03ba), c a * Real.cos (\u03b8 * w a)) (\u2211' (a : \u03ba), -(c a * w a * Real.sin (\u03b8 * w a))) \u03b8",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "\u2200 (a : \u03ba), 0 \u2264 c a",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "Summable fun a => c a * (1 + w a ^ 2)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.hasDerivAt_sinSeries",
+     "statement": "\u2200 {\u03ba : Type u_1} {c w : \u03ba \u2192 \u211d},\n  (\u2200 (a : \u03ba), 0 \u2264 c a) \u2192\n    (Summable fun a => c a * (1 + w a ^ 2)) \u2192\n      \u2200 (\u03b8 : \u211d),\n        HasDerivAt (fun \u03b8 => \u2211' (a : \u03ba), -(c a * w a * Real.sin (\u03b8 * w a)))\n          (\u2211' (a : \u03ba), -(c a * w a ^ 2 * Real.cos (\u03b8 * w a))) \u03b8",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "\u2200 (a : \u03ba), 0 \u2264 c a",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "Summable fun a => c a * (1 + w a ^ 2)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.heat3_add_period3_le",
+     "statement": "\u2200 {t D : \u211d},\n  0 < t \u2192\n    \u2200 (L : \u211d) {z : BoseSuperfluid.Space3},\n      \u2016z\u2016 \u2264 D \u2192\n        \u2200 (u : Fin 3 \u2192 \u2124),\n          BoseSuperfluid.heat3 t (z + BoseSuperfluid.period3 L u) \u2264\n            4 * Real.exp (D ^ 2 / (4 * t)) * BoseSuperfluid.heat3 (2 * t) (BoseSuperfluid.period3 L u)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2016z\u2016 \u2264 D",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.inv_factorial_mul_ofReal",
+     "statement": "\u2200 (n : \u2115) (s : \u211d), (\u2191n.factorial)\u207b\u00b9 * ENNReal.ofReal s = ENNReal.ofReal ((\u2191n.factorial)\u207b\u00b9 * s)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.isDominated3_boundedKernel3",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {v : \u211d \u2192 ENNReal},\n  Measurable v \u2192\n    \u2200 (L : \u211d) {t : \u211d},\n      0 < t \u2192\n        \u2200 (m : \u2115),\n          BoseSuperfluid.Model3D.Limit.IsDominated3 t (BoseSuperfluid.boundedKernel3 (BoseSuperfluid.energy3 v L m) t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "Measurable v",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.isDominated3_gridKernel3",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {v : \u211d \u2192 ENNReal},\n  Measurable v \u2192\n    \u2200 (L : \u211d) {t : \u211d},\n      0 < t \u2192\n        \u2200 (m j : \u2115),\n          BoseSuperfluid.Model3D.Limit.IsDominated3 t\n            (BoseSuperfluid.Model3D.gridKernel3 (BoseSuperfluid.energy3 v L m) (t / (\u2191j + 1)) j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "Measurable v",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.isDominated3_planeKernel3",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {v : \u211d \u2192 ENNReal},\n  Measurable v \u2192\n    \u2200 (L : \u211d) {t : \u211d}, 0 < t \u2192 BoseSuperfluid.Model3D.Limit.IsDominated3 t (BoseSuperfluid.planeKernel3 v L t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "Measurable v",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.isFiniteMeasure_cellVol3",
+     "statement": "\u2200 {L : \u211d}, 0 < L \u2192 \u2200 (n : \u2115), MeasureTheory.IsFiniteMeasure (BoseSuperfluid.Model3D.Limit.cellVol3 L n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.isFrame3_closed",
+     "statement": "\u2200 {L : \u211d},\n  0 < L \u2192\n    \u2200 (n : \u2115) (\u03c3 : Equiv.Perm (Fin n)),\n      BoseSuperfluid.Model3D.Limit.IsFrame3 (BoseSuperfluid.Model3D.Limit.cellVol3 L n) (fun X => X) (fun X => X \u2218 \u21d1\u03c3)\n        (2 * L + 2 * L)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.isWeight3_one",
+     "statement": "\u2200 {n : \u2115}, BoseSuperfluid.Model3D.Limit.IsWeight3 fun x => 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.isWeight3_sq",
+     "statement": "\u2200 {n : \u2115}, BoseSuperfluid.Model3D.Limit.IsWeight3 fun u => (\u2211 i, \u2191(u i 0)) ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "BoseSuperfluid.Model3D.Limit.iteratedDeriv_two_log",
+     "statement": "\u2200 {G G' : \u211d \u2192 \u211d} {G'' T : \u211d},\n  (\u2200 (\u03b8 : \u211d), HasDerivAt G (G' \u03b8) \u03b8) \u2192\n    HasDerivAt G' G'' 0 \u2192 G' 0 = 0 \u2192 0 < G 0 \u2192 iteratedDeriv 2 (fun \u03b8 => -T * Real.log (G \u03b8)) 0 = -T * (G'' / G 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h1",
+       "type": "\u2200 (\u03b8 : \u211d), HasDerivAt G (G' \u03b8) \u03b8",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "HasDerivAt G' G'' 0",
+       "type_truncated": false
+      },
+      {
+       "name": "h0",
+       "type": "G' 0 = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hG",
+       "type": "0 < G 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 43,
+  "lean_lines": 17449,
+  "build_seconds": 129,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-29T13:25:08Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52528153895"
+ },
  "david44hello/paper_bounded-height-products-drinfeld-modules": {
   "repo": "david44hello/paper_bounded-height-products-drinfeld-modules",
   "path": "lean",
