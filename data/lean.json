@@ -1236027,6 +1236027,737 @@
   "checked_at": "2026-12-28T18:54:36Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52352889240"
  },
+ "u5n/euclidean-tensor-prices": {
+  "repo": "u5n/euclidean-tensor-prices",
+  "path": "04_lean",
+  "commit": "ec9acdebbe38dcd91fe0b8b3de8de86c75047f30",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 14,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "audit"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": null,
+  "source": "pinned revision",
+  "requested_commit": "ec9acdebbe38dcd91fe0b8b3de8de86c75047f30",
+  "theorems": 160,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 27,
+   "definitions": 19,
+   "types": 0,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 27,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "PriceBarrier.binaryJointBoundary",
+     "statement": "\u2200 (a b c d : Bool),\n  (a ^^ b) = true \u2192\n    (c ^^ d) = true \u2192\n      (a, b) \u2260 (c, d) \u2192 (a, b, c, d) = (true, false, false, true) \u2228 (a, b, c, d) = (false, true, true, false)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "r",
+       "type": "(a ^^ b) = true",
+       "type_truncated": false
+      },
+      {
+       "name": "s",
+       "type": "(c ^^ d) = true",
+       "type_truncated": false
+      },
+      {
+       "name": "indep",
+       "type": "(a, b) \u2260 (c, d)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.boundaryRigidity",
+     "statement": "\u2200 {V : Type} (edge : V \u2192 V \u2192 Prop) (root : V),\n  (\u2200 (f : V \u2192 Bool), (\u2200 (i j : V), edge i j \u2192 f i = f j) \u2192 \u2200 (i : V), f i = f root) \u2192\n    \u2200 (x y : V \u2192 Bool), (\u2200 (i j : V), edge i j \u2192 (x i = x j \u2194 y i = y j)) \u2192 x = y \u2228 x = fun i => !y i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "connected",
+       "type": "\u2200 (f : V \u2192 Bool), (\u2200 (i j : V), edge i j \u2192 f i = f j) \u2192 \u2200 (i : V), f i = f root",
+       "type_truncated": false
+      },
+      {
+       "name": "same",
+       "type": "\u2200 (i j : V), edge i j \u2192 (x i = x j \u2194 y i = y j)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.boundedZeroPartition",
+     "statement": "\u2200 {V : Type} (w : V \u2192 Int) (b : Nat) (xs : List V),\n  (\u2200 (i : V), i \u2208 xs \u2192 -\u2191b \u2264 w i \u2227 w i \u2264 \u2191b) \u2192\n    PriceBarrier.charge w xs = 0 \u2192\n      \u2203 groups,\n        xs.Perm groups.flatten \u2227\n          \u2200 (g : List V), g \u2208 groups \u2192 0 < g.length \u2227 g.length \u2264 2 * b + 1 \u2227 PriceBarrier.charge w g = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "small",
+       "type": "\u2200 (i : V), i \u2208 xs \u2192 -\u2191b \u2264 w i \u2227 w i \u2264 \u2191b",
+       "type_truncated": false
+      },
+      {
+       "name": "zero",
+       "type": "PriceBarrier.charge w xs = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.disjointExpansion",
+     "statement": "\u2200 (n : Nat) (f : PriceBarrier.Word n \u2192 Int) (y : PriceBarrier.Word n),\n  (PriceBarrier.rowEval n f fun p => PriceBarrier.disjoint n p y) = f y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.evalLinear",
+     "statement": "\u2200 (n : Nat) (f u v : PriceBarrier.Word n \u2192 Int) (a : Int),\n  (PriceBarrier.rowEval n f fun p => a * u p + v p) = a * PriceBarrier.rowEval n f u + PriceBarrier.rowEval n f v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.fixedShell",
+     "statement": "\u2200 {V : Type} [inst : DecidableEq V] (points : List V),\n  points.Nodup \u2192\n    \u2200 (masks : List (V \u2192 Bool)) (a b : V),\n      a \u2260 b \u2192\n        \u2200 (j : Nat),\n          (\u2200 (x : V \u2192 Bool), x \u2208 masks \u2192 List.countP x points = j) \u2192\n            (\u2200 (u v : V), (List.map (fun x i => x (PriceBarrier.exchange u v i)) masks).Perm masks) \u2192\n              \u2200 (entries : List (V \u00d7 V \u00d7 Int)),\n                have d := \u2191points.length;\n                have m := \u2191masks.length;\n                have z := 4 * m * \u2191j * (d - \u2191j);\n                d * (d - 1) * (List.map (fun x => PriceBarrier.energy entries x) masks).sum =\n                  (d * (d - 1) * m - z) * (List.map (fun e => e.snd.snd) entries).sum +\n                    z * (List.map (fun e => if e.fst = e.snd.fst then e.snd.snd else 0) entries).sum",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "distinct",
+       "type": "points.Nodup",
+       "type_truncated": false
+      },
+      {
+       "name": "ab",
+       "type": "a \u2260 b",
+       "type_truncated": false
+      },
+      {
+       "name": "weight",
+       "type": "\u2200 (x : V \u2192 Bool), x \u2208 masks \u2192 List.countP x points = j",
+       "type_truncated": false
+      },
+      {
+       "name": "symmetric",
+       "type": "\u2200 (u v : V), (List.map (fun x i => x (PriceBarrier.exchange u v i)) masks).Perm masks",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.hubCoercivity",
+     "statement": "\u2200 {R : Type} [inst : Grind.CommRing R] [inst_1 : LE R] [inst_2 : LT R] [Std.LawfulOrderLT R]\n  [inst_4 : Std.IsLinearOrder R] [Grind.OrderedRing R] (f y2 mixed width slack : R),\n  0 \u2264 f \u2192 0 \u2264 y2 \u2192 4 * mixed ^ 2 \u2264 f * y2 \u2192 4 * f + y2 - 4 * mixed \u2264 8 * width * slack \u2192 f + y2 \u2264 16 * width * slack",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Solution.470634921._hygCtx._hyg.16",
+       "type": "Std.LawfulOrderLT R",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Solution.470634921._hygCtx._hyg.19",
+       "type": "Std.IsLinearOrder R",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Solution.470634921._hygCtx._hyg.22",
+       "type": "Grind.OrderedRing R",
+       "type_truncated": false
+      },
+      {
+       "name": "pf",
+       "type": "0 \u2264 f",
+       "type_truncated": false
+      },
+      {
+       "name": "py",
+       "type": "0 \u2264 y2",
+       "type_truncated": false
+      },
+      {
+       "name": "small",
+       "type": "4 * mixed ^ 2 \u2264 f * y2",
+       "type_truncated": false
+      },
+      {
+       "name": "expansion",
+       "type": "4 * f + y2 - 4 * mixed \u2264 8 * width * slack",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.liftObstruction",
+     "statement": "\u2200 {A B C : Type} (P : (A \u2192 B \u2192 C \u2192 Prop) \u2192 Prop) (Q : (A \u2192 B \u2192 A \u00d7 C \u2192 Prop) \u2192 Prop),\n  (\u2200 (R : A \u2192 B \u2192 C \u2192 Prop) (G : A \u2192 B \u2192 A \u00d7 C \u2192 Prop),\n      (\u2200 (a : A) (b : B) (c : C) (t : A), G a b (t, c) \u2194 t = a \u2227 R a b c) \u2192 P R \u2192 Q G) \u2192\n    (\u2200 (U : B \u2192 A \u00d7 C \u2192 Prop) (W : A \u2192 A \u00d7 C \u2192 Prop), \u00acQ fun a b z => U b z \u2227 W a z) \u2192 \u2200 (R : A \u2192 B \u2192 C \u2192 Prop), \u00acP R",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "stable",
+       "type": "\u2200 (R : A \u2192 B \u2192 C \u2192 Prop) (G : A \u2192 B \u2192 A \u00d7 C \u2192 Prop),\n  (\u2200 (a : A) (b : B) (c : C) (t : A), G a b (t, c) \u2194 t = a \u2227 R a b c) \u2192 P R \u2192 Q G",
+       "type_truncated": false
+      },
+      {
+       "name": "easy",
+       "type": "\u2200 (U : B \u2192 A \u00d7 C \u2192 Prop) (W : A \u2192 A \u00d7 C \u2192 Prop), \u00acQ fun a b z => U b z \u2227 W a z",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "P R",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.minority_le_star",
+     "statement": "\u2200 {V : Type} (xs : List V) (z : V) (cuts : List ((V \u2192 Bool) \u00d7 Nat)),\n  PriceBarrier.minority xs z cuts \u2264 PriceBarrier.star xs z cuts",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.overlap",
+     "statement": "\u2200 {A B C : Type} (R : A \u2192 B \u2192 C \u2192 Prop),\n  (\u2200 (a a' : A) (b b' : B) (c : C), R a b c \u2192 R a' b' c \u2192 a = a' \u2227 b = b') \u2192\n    \u2200 (a : A) (b : B) (c : C), R a b c \u2194 (\u2203 a', R a' b c) \u2227 \u2203 b', R a b' c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "unique",
+       "type": "\u2200 (a a' : A) (b b' : B) (c : C), R a b c \u2192 R a' b' c \u2192 a = a' \u2227 b = b'",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.paidBridge",
+     "statement": "\u2200 {R : Type} [inst : Grind.CommRing R] [inst_1 : LE R] [inst_2 : LT R] [Std.LawfulOrderLT R]\n  [inst_4 : Std.IsLinearOrder R] [Grind.OrderedRing R] (s low h q rho cross slack : R),\n  0 \u2264 s \u2192\n    0 \u2264 slack \u2192\n      0 \u2264 q * (rho + s) \u2192\n        cross ^ 2 \u2264 slack * (q * (rho + s)) \u2192 2 * low + q \u2264 2 * h \u2192 2 * (low * s + cross - h * s - slack) \u2264 q * rho",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Solution.482665323._hygCtx._hyg.16",
+       "type": "Std.LawfulOrderLT R",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Solution.482665323._hygCtx._hyg.19",
+       "type": "Std.IsLinearOrder R",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Solution.482665323._hygCtx._hyg.22",
+       "type": "Grind.OrderedRing R",
+       "type_truncated": false
+      },
+      {
+       "name": "ps",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      },
+      {
+       "name": "pz",
+       "type": "0 \u2264 slack",
+       "type_truncated": false
+      },
+      {
+       "name": "pg",
+       "type": "0 \u2264 q * (rho + s)",
+       "type_truncated": false
+      },
+      {
+       "name": "high",
+       "type": "cross ^ 2 \u2264 slack * (q * (rho + s))",
+       "type_truncated": false
+      },
+      {
+       "name": "paid",
+       "type": "2 * low + q \u2264 2 * h",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.privateColumns",
+     "statement": "\u2200 {A B : Type} [DecidableEq A] (labels : List A),\n  labels.Nodup \u2192\n    (\u2200 (i : A), i \u2208 labels) \u2192\n      \u2200 (table : A \u2192 B \u2192 Bool) (empty : B) (col : A \u2192 B),\n        (\u2200 (i : A), table i empty = false) \u2192\n          (\u2200 (i t : A), table i (col t) = true \u2194 i = t) \u2192\n            \u2200 (a : Int) (f : A \u2192 Int),\n              PriceBarrier.augmented labels table a f empty = a \u2227\n                \u2200 (t : A),\n                  PriceBarrier.augmented labels table a f (col t) - PriceBarrier.augmented labels table a f empty = f t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "nd",
+       "type": "labels.Nodup",
+       "type_truncated": false
+      },
+      {
+       "name": "full",
+       "type": "\u2200 (i : A), i \u2208 labels",
+       "type_truncated": false
+      },
+      {
+       "name": "clear",
+       "type": "\u2200 (i : A), table i empty = false",
+       "type_truncated": false
+      },
+      {
+       "name": "unique",
+       "type": "\u2200 (i t : A), table i (col t) = true \u2194 i = t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.quadraticBridge",
+     "statement": "\u2200 {R : Type} [inst : Grind.CommRing R] [inst_1 : LE R] [inst_2 : LT R] [Std.LawfulOrderLT R]\n  [inst_4 : Std.IsLinearOrder R] [Grind.OrderedRing R] (s low h q rho cross slack a : R),\n  0 < a \u2192\n    0 \u2264 slack \u2192\n      0 \u2264 q * (rho + s) \u2192\n        cross ^ 2 \u2264 slack * (q * (rho + s)) \u2192\n          a * s ^ 2 \u2264 slack \u2192 4 * a * (2 * (low * s + cross - h * s - slack) - q * rho) \u2264 (2 * low + q - 2 * h) ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Solution.612717137._hygCtx._hyg.16",
+       "type": "Std.LawfulOrderLT R",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Solution.612717137._hygCtx._hyg.19",
+       "type": "Std.IsLinearOrder R",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Solution.612717137._hygCtx._hyg.22",
+       "type": "Grind.OrderedRing R",
+       "type_truncated": false
+      },
+      {
+       "name": "pa",
+       "type": "0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "pz",
+       "type": "0 \u2264 slack",
+       "type_truncated": false
+      },
+      {
+       "name": "pg",
+       "type": "0 \u2264 q * (rho + s)",
+       "type_truncated": false
+      },
+      {
+       "name": "high",
+       "type": "cross ^ 2 \u2264 slack * (q * (rho + s))",
+       "type_truncated": false
+      },
+      {
+       "name": "control",
+       "type": "a * s ^ 2 \u2264 slack",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.roundingCount",
+     "statement": "\u2200 {A B C : Type} (samples : List A) (outputs : List B) (codes : List C) (cost : A \u2192 Nat) (t : Nat) (out : A \u2192 B)\n  (code : A \u2192 C) (decode : B \u2192 C \u2192 A),\n  samples.Nodup \u2192\n    (List.map cost samples).sum \u2264 t * samples.length \u2192\n      (\u2200 (x : A), x \u2208 samples \u2192 cost x \u2264 2 * t \u2192 out x \u2208 outputs \u2227 code x \u2208 codes \u2227 decode (out x) (code x) = x) \u2192\n        samples.length \u2264 2 * (outputs.length * codes.length)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "distinct",
+       "type": "samples.Nodup",
+       "type_truncated": false
+      },
+      {
+       "name": "budget",
+       "type": "(List.map cost samples).sum \u2264 t * samples.length",
+       "type_truncated": false
+      },
+      {
+       "name": "valid",
+       "type": "\u2200 (x : A), x \u2208 samples \u2192 cost x \u2264 2 * t \u2192 out x \u2208 outputs \u2227 code x \u2208 codes \u2227 decode (out x) (code x) = x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.roundingEndpoint",
+     "statement": "\u2200 {R : Type} [inst : Grind.CommRing R] [inst_1 : LE R] [inst_2 : LT R] [Std.LawfulOrderLT R]\n  [inst_4 : Std.IsLinearOrder R] [Grind.OrderedRing R] (a b slope curvature : R),\n  0 < a \u2192 0 < b \u2192 curvature \u2264 0 \u2192 curvature * a ^ 2 - slope * a \u2264 0 \u2228 curvature * b ^ 2 + slope * b \u2264 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Solution.2743686342._hygCtx._hyg.16",
+       "type": "Std.LawfulOrderLT R",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Solution.2743686342._hygCtx._hyg.19",
+       "type": "Std.IsLinearOrder R",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Solution.2743686342._hygCtx._hyg.22",
+       "type": "Grind.OrderedRing R",
+       "type_truncated": false
+      },
+      {
+       "name": "left",
+       "type": "0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "right",
+       "type": "0 < b",
+       "type_truncated": false
+      },
+      {
+       "name": "concave",
+       "type": "curvature \u2264 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.shearAffineImage",
+     "statement": "\u2200 (n : Nat) (f : PriceBarrier.Word n \u2192 PriceBarrier.Word n \u2192 Int) (base inc : Int) (y : PriceBarrier.Word n),\n  (PriceBarrier.shear n f 1 fun i => inc * PriceBarrier.easyColumn n y i + base) = fun i =>\n    inc * PriceBarrier.insertedColumn n f y i + base",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.shearInverse",
+     "statement": "\u2200 (n : Nat) (f : PriceBarrier.Word n \u2192 PriceBarrier.Word n \u2192 Int) (a : Int) (v : PriceBarrier.InputRow n \u2192 Int),\n  PriceBarrier.shear n f (-a) (PriceBarrier.shear n f a v) = v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.shearLinear",
+     "statement": "\u2200 (n : Nat) (f : PriceBarrier.Word n \u2192 PriceBarrier.Word n \u2192 Int) (u v : PriceBarrier.InputRow n \u2192 Int) (a b : Int),\n  (PriceBarrier.shear n f a fun i => b * u i + v i) = fun i =>\n    b * PriceBarrier.shear n f a u i + PriceBarrier.shear n f a v i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.shellMoment",
+     "statement": "\u2200 {A V : Type} [inst : DecidableEq V] (samples : List A) (s : A \u2192 V \u2192 Bool) (k : Nat),\n  (\u2200 (i j : V), i \u2260 j \u2192 List.countP (fun x => s x i != s x j) samples = k) \u2192\n    \u2200 (entries : List (V \u00d7 V \u00d7 Int)),\n      (List.map (fun x => PriceBarrier.energy entries (s x)) samples).sum =\n        (\u2191samples.length - 2 * \u2191k) * (List.map (fun e => e.snd.snd) entries).sum +\n          2 * \u2191k * (List.map (fun e => if e.fst = e.snd.fst then e.snd.snd else 0) entries).sum",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "regular",
+       "type": "\u2200 (i j : V), i \u2260 j \u2192 List.countP (fun x => s x i != s x j) samples = k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.shellPairMass",
+     "statement": "\u2200 {A V : Type} [DecidableEq V] (points : List V),\n  points.Nodup \u2192\n    \u2200 (samples : List A) (s : A \u2192 V \u2192 Bool) (j k : Nat),\n      (\u2200 (a : A), a \u2208 samples \u2192 List.countP (s a) points = j) \u2192\n        (\u2200 (i t : V), i \u2260 t \u2192 List.countP (fun x => s x i != s x t) samples = k) \u2192\n          \u2191points.length * (\u2191points.length - 1) * \u2191k = \u2191samples.length * (2 * \u2191j * (\u2191points.length - \u2191j))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "distinct",
+       "type": "points.Nodup",
+       "type_truncated": false
+      },
+      {
+       "name": "weight",
+       "type": "\u2200 (a : A), a \u2208 samples \u2192 List.countP (s a) points = j",
+       "type_truncated": false
+      },
+      {
+       "name": "regular",
+       "type": "\u2200 (i t : V), i \u2260 t \u2192 List.countP (fun x => s x i != s x t) samples = k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.splitSubmodular",
+     "statement": "\u2200 {V : Type} (cuts : List ((V \u2192 Bool) \u00d7 Nat)) (X Y : V \u2192 Prop),\n  (\u2203 z, X z \u2227 Y z) \u2192\n    ((PriceBarrier.diversity cuts fun i => X i \u2228 Y i) + PriceBarrier.diversity cuts fun i => X i \u2227 Y i) \u2264\n      PriceBarrier.diversity cuts X + PriceBarrier.diversity cuts Y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "meet",
+       "type": "\u2203 z, X z \u2227 Y z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.star_tight_iff",
+     "statement": "\u2200 {V : Type} (xs : List V) (z : V) (cuts : List ((V \u2192 Bool) \u00d7 Nat)),\n  PriceBarrier.star xs z cuts = PriceBarrier.minority xs z cuts \u2194\n    \u2200 (e : (V \u2192 Bool) \u00d7 Nat),\n      e \u2208 cuts \u2192 0 < e.snd \u2192 PriceBarrier.oppositeCount xs z e.fst \u2264 PriceBarrier.sameCount xs z e.fst",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.tagAffineImage",
+     "statement": "\u2200 {A : Type} [inst : DecidableEq A] (labels : List A),\n  labels.Nodup \u2192\n    (\u2200 (x : A), x \u2208 labels) \u2192\n      \u2200 (symbol : Option A) (base inc : Int),\n        (PriceBarrier.tagAction labels fun t => if t = some symbol then base + inc else base) = fun t =>\n          if t = none \u2228 t = some symbol \u2227 symbol \u2260 none then base + inc else base",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "nd",
+       "type": "labels.Nodup",
+       "type_truncated": false
+      },
+      {
+       "name": "full",
+       "type": "\u2200 (x : A), x \u2208 labels",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.tagLinear",
+     "statement": "\u2200 {A : Type} (labels : List A) (u v : Option (Option A) \u2192 Int) (a : Int),\n  (PriceBarrier.tagAction labels fun i => a * u i + v i) = fun i =>\n    a * PriceBarrier.tagAction labels u i + PriceBarrier.tagAction labels v i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.tagRoundTrip",
+     "statement": "\u2200 {A : Type} (labels : List A) (v : Option (Option A) \u2192 Int),\n  PriceBarrier.tagUndo labels (PriceBarrier.tagAction labels v) = v \u2227\n    PriceBarrier.tagAction labels (PriceBarrier.tagUndo labels v) = v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.taggedLift",
+     "statement": "\u2200 {A B C : Type} (R : A \u2192 B \u2192 C \u2192 Prop),\n  \u2203 U V', \u2200 (a : A) (b : B) (c : C) (t : A), U b (t, c) \u2227 V' a (t, c) \u2194 t = a \u2227 R a b c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "PriceBarrier.twoViewCriterion",
+     "statement": "\u2200 {A B C : Type} (R : A \u2192 B \u2192 C \u2192 Prop),\n  (\u2203 U V', \u2200 (a : A) (b : B) (c : C), R a b c \u2194 U b c \u2227 V' a c) \u2194\n    \u2200 (a a' : A) (b b' : B) (c : C), R a b' c \u2192 R a' b c \u2192 R a b c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": true
+  },
+  "paper_mappings": null,
+  "lean_files": 3,
+  "lean_lines": 1903,
+  "build_seconds": 2,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-29T07:26:51Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52469377764"
+ },
  "u5n/exotic-four-sphere-monoid": {
   "repo": "u5n/exotic-four-sphere-monoid",
   "path": "4-lean",
