@@ -70,8 +70,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/days
           git commit -m "Add papers for ${{ steps.fetch.outputs.date }}"
-          git pull --rebase
-          git push
+          bash scripts/publish-ingestion.sh data/days
 
       - name: Note a failed fetch
         if: steps.fetch.outcome == 'failure'
