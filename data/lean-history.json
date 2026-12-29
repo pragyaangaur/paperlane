@@ -1251502,6 +1251502,1606 @@
    }
   }
  ],
+ "mathdiscoveries/optimal-frustration-free-gap-thresholds": [
+  {
+   "checked_at": "2026-12-29T08:35:38Z",
+   "commit": "fe63bec9c2508de6e34b5bcf05c54b3bf6d4d7de",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 420,
+   "declarations": {
+    "theorems": 84,
+    "definitions": 48,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 55,
+   "lean_files": 11,
+   "lean_lines": 7573,
+   "toolchain": "leanprover/lean4:v4.35.0",
+   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "mathdiscoveries/optimal-frustration-free-gap-thresholds",
+    "path": "",
+    "commit": "fe63bec9c2508de6e34b5bcf05c54b3bf6d4d7de",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 137,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 420,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 84,
+     "definitions": 48,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 84,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "FrustrationFreeGaps.collatz_wielandt_conflict_gap",
+       "statement": "∀ {E idx : Type} [inst : Fintype E] [inst_1 : DecidableEq E] [inst_2 : Fintype idx] [inst_3 : DecidableEq idx]\n  (adj : E → E → Prop) [inst_4 : DecidableRel adj],\n  (∀ (e : E), ¬adj e e) →\n    (∀ (e e' : E), adj e e' → adj e' e) →\n      ∀ (h : E → Matrix idx idx ℂ),\n        (∀ (e : E), FrustrationFreeGaps.IsOrthoProj (h e)) →\n          (∀ (e e' : E), e ≠ e' → ¬adj e e' → h e * h e' = h e' * h e) →\n            ∀ (c : E → E → ℝ),\n              (∀ (e e' : E),\n                  adj e e' →\n                    0 ≤ c e e' ∧\n                      c e e' ≤ 1 ∧ c e e' = c e' e ∧ FrustrationFreeGaps.HasOperatorGap (h e + h e') (1 - c e e')) →\n                ∀ (w : E → ℝ),\n                  (∀ (e : E), 0 < w e) →\n                    ∀ {ρ : ℝ},\n                      (∀ (e : E), (FrustrationFreeGaps.weightedConflictMatrix adj c).mulVec w e ≤ ρ * w e) →\n                        FrustrationFreeGaps.HasOperatorGap (∑ e, h e) (1 - ρ)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hirrefl",
+         "type": "∀ (e : E), ¬adj e e",
+         "type_truncated": false
+        },
+        {
+         "name": "hsymm",
+         "type": "∀ (e e' : E), adj e e' → adj e' e",
+         "type_truncated": false
+        },
+        {
+         "name": "hproj",
+         "type": "∀ (e : E), FrustrationFreeGaps.IsOrthoProj (h e)",
+         "type_truncated": false
+        },
+        {
+         "name": "hcomm",
+         "type": "∀ (e e' : E), e ≠ e' → ¬adj e e' → h e * h e' = h e' * h e",
+         "type_truncated": false
+        },
+        {
+         "name": "hc_edge",
+         "type": "∀ (e e' : E),\n  adj e e' → 0 ≤ c e e' ∧ c e e' ≤ 1 ∧ c e e' = c e' e ∧ FrustrationFreeGaps.HasOperatorGap (h e + h e') (1 - c e e')",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "∀ (e : E), 0 < w e",
+         "type_truncated": false
+        },
+        {
+         "name": "hrow",
+         "type": "∀ (e : E), (FrustrationFreeGaps.weightedConflictMatrix adj c).mulVec w e ≤ ρ * w e",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.collatz_wielandt_spectral_gap",
+       "statement": "∀ {E idx : Type} [inst : Fintype E] [inst_1 : DecidableEq E] [inst_2 : Fintype idx] [inst_3 : DecidableEq idx]\n  (adj : E → E → Prop) [inst_4 : DecidableRel adj],\n  (∀ (e : E), ¬adj e e) →\n    (∀ (e e' : E), adj e e' → adj e' e) →\n      ∀ (h : E → Matrix idx idx ℂ),\n        (∀ (e : E), FrustrationFreeGaps.IsOrthoProj (h e)) →\n          (∀ (e e' : E), e ≠ e' → ¬adj e e' → h e * h e' = h e' * h e) →\n            ∀ (c : E → E → ℝ),\n              (∀ (e e' : E),\n                  adj e e' →\n                    0 ≤ c e e' ∧\n                      c e e' ≤ 1 ∧ c e e' = c e' e ∧ FrustrationFreeGaps.HasOperatorGap (h e + h e') (1 - c e e')) →\n                ∀ {ρ : ℝ},\n                  0 ≤ ρ →\n                    (ρ • 1 - FrustrationFreeGaps.weightedConflictMatrix adj c).PosSemidef →\n                      FrustrationFreeGaps.HasOperatorGap (∑ e, h e) (1 - ρ)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hirrefl",
+         "type": "∀ (e : E), ¬adj e e",
+         "type_truncated": false
+        },
+        {
+         "name": "hsymm",
+         "type": "∀ (e e' : E), adj e e' → adj e' e",
+         "type_truncated": false
+        },
+        {
+         "name": "hproj",
+         "type": "∀ (e : E), FrustrationFreeGaps.IsOrthoProj (h e)",
+         "type_truncated": false
+        },
+        {
+         "name": "hcomm",
+         "type": "∀ (e e' : E), e ≠ e' → ¬adj e e' → h e * h e' = h e' * h e",
+         "type_truncated": false
+        },
+        {
+         "name": "hc_edge",
+         "type": "∀ (e e' : E),\n  adj e e' → 0 ≤ c e e' ∧ c e e' ≤ 1 ∧ c e e' = c e' e ∧ FrustrationFreeGaps.HasOperatorGap (h e + h e') (1 - c e e')",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ0",
+         "type": "0 ≤ ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hdom",
+         "type": "(ρ • 1 - FrustrationFreeGaps.weightedConflictMatrix adj c).PosSemidef",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.comb_conflict_gap_bound",
+       "statement": "∀ {N : ℕ} [inst : NeZero N],\n  3 ≤ N →\n    ∀ {idx : Type} [inst_1 : Fintype idx] [inst_2 : DecidableEq idx]\n      (h : FrustrationFreeGaps.CombBond N → Matrix idx idx ℂ),\n      (∀ (b : FrustrationFreeGaps.CombBond N), FrustrationFreeGaps.IsOrthoProj (h b)) →\n        (∀ (b b' : FrustrationFreeGaps.CombBond N),\n            b ≠ b' →\n              ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst b b' →\n                h b * h b' = h b' * h b) →\n          ∀ {γ₂ : ℝ},\n            0 ≤ γ₂ →\n              γ₂ ≤ 1 →\n                (∀ (b b' : FrustrationFreeGaps.CombBond N),\n                    FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst b b' →\n                      FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂) →\n                  FrustrationFreeGaps.HasOperatorGap (∑ b, h b) (1 - (1 + √5) * (1 - γ₂)) ∧\n                    ((5 - √5) / 4 < γ₂ → 0 < 1 - (1 + √5) * (1 - γ₂))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.TwoProjectorAndGraph.1421379993._hygCtx._hyg.5",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "hN3",
+         "type": "3 ≤ N",
+         "type_truncated": false
+        },
+        {
+         "name": "hproj",
+         "type": "∀ (b : FrustrationFreeGaps.CombBond N), FrustrationFreeGaps.IsOrthoProj (h b)",
+         "type_truncated": false
+        },
+        {
+         "name": "hcomm",
+         "type": "∀ (b b' : FrustrationFreeGaps.CombBond N),\n  b ≠ b' →\n    ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst b b' →\n      h b * h b' = h b' * h b",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ0",
+         "type": "0 ≤ γ₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ1",
+         "type": "γ₂ ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hpair",
+         "type": "∀ (b b' : FrustrationFreeGaps.CombBond N),\n  FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst b b' →\n    FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
+       "statement": "∀ {N : ℕ} [inst : NeZero N],\n  3 ≤ N →\n    have h := fun b =>\n      FrustrationFreeGaps.entangledExcitedBondProj 5 (FrustrationFreeGaps.combSrc b) (FrustrationFreeGaps.combDst b);\n    FrustrationFreeGaps.IsFrustrationFree h ∧\n      (∀ (b b' : FrustrationFreeGaps.CombBond N),\n          FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst b b' →\n            FrustrationFreeGaps.HasExactSpectralGap (h b + h b') (3 / 4)) ∧\n        3 / 4 = FrustrationFreeGaps.maxDegreePairThreshold 3 ∧\n          0 < (3 - √5) / 4 ∧\n            FrustrationFreeGaps.HasOperatorGap\n              (FrustrationFreeGaps.entangledExcitedGraphHam 5 FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst)\n              ((3 - √5) / 4)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.PhysicalModels.485819130._hygCtx._hyg.5",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "hN3",
+         "type": "3 ≤ N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap",
+       "statement": "∀ {V E : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {d : ℕ},\n  3 ≤ d →\n    ∀ (src dst : E → V),\n      (∀ (e : E), src e ≠ dst e) →\n        (∀ (e e' : E), src e = src e' ∧ dst e = dst e' ∨ src e = dst e' ∧ dst e = src e' → e = e') →\n          ∀ {e e' : E},\n            FrustrationFreeGaps.sharesVertex src dst e e' →\n              FrustrationFreeGaps.HasExactSpectralGap\n                (FrustrationFreeGaps.entangledExcitedBondProj d (src e) (dst e) +\n                  FrustrationFreeGaps.entangledExcitedBondProj d (src e') (dst e'))\n                (1 - 1 / (↑d - 1))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd3",
+         "type": "3 ≤ d",
+         "type_truncated": false
+        },
+        {
+         "name": "hloop",
+         "type": "∀ (e : E), src e ≠ dst e",
+         "type_truncated": false
+        },
+        {
+         "name": "hsimple",
+         "type": "∀ (e e' : E), src e = src e' ∧ dst e = dst e' ∨ src e = dst e' ∧ dst e = src e' → e = e'",
+         "type_truncated": false
+        },
+        {
+         "name": "hadj",
+         "type": "FrustrationFreeGaps.sharesVertex src dst e e'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp",
+       "statement": "∀ {ε₄ : ℝ},\n  FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ →\n    ε₄ ≤ 1 →\n      0 < FrustrationFreeGaps.fourSiteRationalCoeff ε₄ ∧\n        FrustrationFreeGaps.fourSiteRationalCoeff ε₄ ≤ FrustrationFreeGaps.fourSiteSharpCoeff ε₄ ∧\n          FrustrationFreeGaps.fourSiteSharpCoeff ε₄ ≤ 1 / 4",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hlo",
+         "type": "FrustrationFreeGaps.optimalFourSiteThreshold < ε₄",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "ε₄ ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.gram_conflict_graph_tightness",
+       "statement": "∀ {E : Type} [inst : Fintype E] [inst_1 : DecidableEq E] (adj : E → E → Prop) [inst_2 : DecidableRel adj],\n  (∀ (e : E), ¬adj e e) →\n    (∀ (e e' : E), adj e e' → adj e' e) →\n      (∃ e₁ e₂, adj e₁ e₂) →\n        ∀ {μ : ℝ},\n          FrustrationFreeGaps.IsLargestEigenvalue (FrustrationFreeGaps.graphAdjMatrix adj) μ →\n            ∀ {c : ℝ},\n              0 < c →\n                c < 1 / μ →\n                  1 ≤ μ ∧\n                    ∃ P,\n                      FrustrationFreeGaps.IsFrustrationFree P ∧\n                        (∀ (e : E), (P e).trace = 1) ∧\n                          (∀ (e e' : E), e ≠ e' → ¬adj e e' → P e * P e' = 0) ∧\n                            (∀ (e e' : E), adj e e' → FrustrationFreeGaps.HasExactSpectralGap (P e + P e') (1 - c)) ∧\n                              FrustrationFreeGaps.HasExactSpectralGap (∑ e, P e) (1 - c * μ)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hirrefl",
+         "type": "∀ (e : E), ¬adj e e",
+         "type_truncated": false
+        },
+        {
+         "name": "hsymm",
+         "type": "∀ (e e' : E), adj e e' → adj e' e",
+         "type_truncated": false
+        },
+        {
+         "name": "hedge",
+         "type": "∃ e₁ e₂, adj e₁ e₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hμ",
+         "type": "FrustrationFreeGaps.IsLargestEigenvalue (FrustrationFreeGaps.graphAdjMatrix adj) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hc0",
+         "type": "0 < c",
+         "type_truncated": false
+        },
+        {
+         "name": "hc_lt",
+         "type": "c < 1 / μ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.heavyHex_conflict_gap_bound",
+       "statement": "∀ {Lx Ly : ℕ} [inst : NeZero Lx] [inst_1 : NeZero Ly],\n  2 ≤ Lx →\n    2 ≤ Ly →\n      ∀ {idx : Type} [inst_2 : Fintype idx] [inst_3 : DecidableEq idx]\n        (h : FrustrationFreeGaps.HeavyHexBond Lx Ly → Matrix idx idx ℂ),\n        (∀ (b : FrustrationFreeGaps.HeavyHexBond Lx Ly), FrustrationFreeGaps.IsOrthoProj (h b)) →\n          (∀ (b b' : FrustrationFreeGaps.HeavyHexBond Lx Ly),\n              b ≠ b' →\n                ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b b' →\n                  h b * h b' = h b' * h b) →\n            ∀ {γ₂ : ℝ},\n              0 ≤ γ₂ →\n                γ₂ ≤ 1 →\n                  (∀ (b b' : FrustrationFreeGaps.HeavyHexBond Lx Ly),\n                      FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b\n                          b' →\n                        FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂) →\n                    FrustrationFreeGaps.HasOperatorGap (∑ b, h b) (3 * γ₂ - 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.TwoProjectorAndGraph.3817237995._hygCtx._hyg.8",
+         "type": "NeZero Lx",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.FrustrationFreeGaps.TwoProjectorAndGraph.3817237995._hygCtx._hyg.11",
+         "type": "NeZero Ly",
+         "type_truncated": false
+        },
+        {
+         "name": "hLx",
+         "type": "2 ≤ Lx",
+         "type_truncated": false
+        },
+        {
+         "name": "hLy",
+         "type": "2 ≤ Ly",
+         "type_truncated": false
+        },
+        {
+         "name": "hproj",
+         "type": "∀ (b : FrustrationFreeGaps.HeavyHexBond Lx Ly), FrustrationFreeGaps.IsOrthoProj (h b)",
+         "type_truncated": false
+        },
+        {
+         "name": "hcomm",
+         "type": "∀ (b b' : FrustrationFreeGaps.HeavyHexBond Lx Ly),\n  b ≠ b' →\n    ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b b' →\n      h b * h b' = h b' * h b",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ0",
+         "type": "0 ≤ γ₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ1",
+         "type": "γ₂ ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hpair",
+         "type": "∀ (b b' : FrustrationFreeGaps.HeavyHexBond Lx Ly),\n  FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b b' →\n    FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.heavyHex_entangled_d5_gap_certificate",
+       "statement": "∀ {Lx Ly : ℕ} [inst : NeZero Lx] [inst_1 : NeZero Ly],\n  2 ≤ Lx →\n    2 ≤ Ly →\n      have h := fun b =>\n        FrustrationFreeGaps.entangledExcitedBondProj 5 (FrustrationFreeGaps.heavyHexSrc b)\n          (FrustrationFreeGaps.heavyHexDst b);\n      FrustrationFreeGaps.IsFrustrationFree h ∧\n        (∀ (b b' : FrustrationFreeGaps.HeavyHexBond Lx Ly),\n            FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b b' →\n              FrustrationFreeGaps.HasExactSpectralGap (h b + h b') (3 / 4)) ∧\n          3 / 4 = FrustrationFreeGaps.maxDegreePairThreshold 3 ∧\n            FrustrationFreeGaps.HasOperatorGap\n              (FrustrationFreeGaps.entangledExcitedGraphHam 5 FrustrationFreeGaps.heavyHexSrc\n                FrustrationFreeGaps.heavyHexDst)\n              (1 / 4)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.PhysicalModels.2387154507._hygCtx._hyg.8",
+         "type": "NeZero Lx",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.FrustrationFreeGaps.PhysicalModels.2387154507._hygCtx._hyg.11",
+         "type": "NeZero Ly",
+         "type_truncated": false
+        },
+        {
+         "name": "hLx",
+         "type": "2 ≤ Lx",
+         "type_truncated": false
+        },
+        {
+         "name": "hLy",
+         "type": "2 ≤ Ly",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.heisenbergOpenFour_hasExactSpectralGap",
+       "statement": "FrustrationFreeGaps.HasExactSpectralGap FrustrationFreeGaps.heisenbergOpenFourHam\n  FrustrationFreeGaps.optimalFourSiteThreshold",
+       "expanded_statement": "FrustrationFreeGaps.heisenbergOpenFourHam.PosSemidef ∧\n  FrustrationFreeGaps.HasOperatorGap FrustrationFreeGaps.heisenbergOpenFourHam\n      FrustrationFreeGaps.optimalFourSiteThreshold ∧\n    (∃ ψ₀, ψ₀ ≠ 0 ∧ FrustrationFreeGaps.heisenbergOpenFourHam.mulVec ψ₀ = 0) ∧\n      ∃ ψ₁,\n        ψ₁ ≠ 0 ∧\n          (∀ (φ : FrustrationFreeGaps.SpinChainState 4 → ℂ),\n              FrustrationFreeGaps.heisenbergOpenFourHam.mulVec φ = 0 → star φ ⬝ᵥ ψ₁ = 0) ∧\n            FrustrationFreeGaps.heisenbergOpenFourHam.mulVec ψ₁ = ↑FrustrationFreeGaps.optimalFourSiteThreshold • ψ₁",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate",
+       "statement": "∀ {m : ℕ} [inst : NeZero m],\n  3 ≤ m →\n    have H := FrustrationFreeGaps.heisenbergRingHam m;\n    have lam1 := 1 - Real.cos (2 * Real.pi / ↑m);\n    (FrustrationFreeGaps.IsFrustrationFree fun i =>\n        FrustrationFreeGaps.heisenbergBondProj m i (FrustrationFreeGaps.cycStep 1 i)) ∧\n      0 < lam1 ∧\n        FrustrationFreeGaps.heisenbergSpinWaveVec m ≠ 0 ∧\n          (∀ (φ : FrustrationFreeGaps.SpinChainState m → ℂ),\n              H.mulVec φ = 0 → star φ ⬝ᵥ FrustrationFreeGaps.heisenbergSpinWaveVec m = 0) ∧\n            H.mulVec (FrustrationFreeGaps.heisenbergSpinWaveVec m) =\n                ↑lam1 • FrustrationFreeGaps.heisenbergSpinWaveVec m ∧\n              ∀ (γ : ℝ), lam1 < γ → ¬FrustrationFreeGaps.HasOperatorGap H γ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.HeisenbergTightness.2058023581._hygCtx._hyg.5",
+         "type": "NeZero m",
+         "type_truncated": false
+        },
+        {
+         "name": "hm3",
+         "type": "3 ≤ m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.heisenberg_four_site_threshold_tight",
+       "statement": "∀ {γ : ℝ},\n  0 < γ →\n    ∃ m,\n      ∃ (x : NeZero m),\n        5 ≤ m ∧\n          (∀ (i : Fin m),\n              FrustrationFreeGaps.HasOperatorGap\n                (FrustrationFreeGaps.heisenbergBondProj m i (FrustrationFreeGaps.cycStep 1 i) +\n                    FrustrationFreeGaps.heisenbergBondProj m (FrustrationFreeGaps.cycStep 1 i)\n                      (FrustrationFreeGaps.cycStep 2 i) +\n                  FrustrationFreeGaps.heisenbergBondProj m (FrustrationFreeGaps.cycStep 2 i)\n                    (FrustrationFreeGaps.cycStep 3 i))\n                FrustrationFreeGaps.optimalFourSiteThreshold) ∧\n            ¬FrustrationFreeGaps.HasOperatorGap (FrustrationFreeGaps.heisenbergRingHam m) γ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hγ",
+         "type": "0 < γ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.lieb_conflict_gap_bound",
+       "statement": "∀ {Lx Ly : ℕ} [inst : NeZero Lx] [inst_1 : NeZero Ly],\n  2 ≤ Lx →\n    2 ≤ Ly →\n      ∀ {idx : Type} [inst_2 : Fintype idx] [inst_3 : DecidableEq idx]\n        (h : FrustrationFreeGaps.LiebBond Lx Ly → Matrix idx idx ℂ),\n        (∀ (b : FrustrationFreeGaps.LiebBond Lx Ly), FrustrationFreeGaps.IsOrthoProj (h b)) →\n          (∀ (b b' : FrustrationFreeGaps.LiebBond Lx Ly),\n              b ≠ b' →\n                ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b b' →\n                  h b * h b' = h b' * h b) →\n            ∀ {γ₂ : ℝ},\n              0 ≤ γ₂ →\n                γ₂ ≤ 1 →\n                  (∀ (b b' : FrustrationFreeGaps.LiebBond Lx Ly),\n                      FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b b' →\n                        FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂) →\n                    FrustrationFreeGaps.HasOperatorGap (∑ b, h b) (4 * γ₂ - 3)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.TwoProjectorAndGraph.2521785481._hygCtx._hyg.8",
+         "type": "NeZero Lx",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.FrustrationFreeGaps.TwoProjectorAndGraph.2521785481._hygCtx._hyg.11",
+         "type": "NeZero Ly",
+         "type_truncated": false
+        },
+        {
+         "name": "hLx",
+         "type": "2 ≤ Lx",
+         "type_truncated": false
+        },
+        {
+         "name": "hLy",
+         "type": "2 ≤ Ly",
+         "type_truncated": false
+        },
+        {
+         "name": "hproj",
+         "type": "∀ (b : FrustrationFreeGaps.LiebBond Lx Ly), FrustrationFreeGaps.IsOrthoProj (h b)",
+         "type_truncated": false
+        },
+        {
+         "name": "hcomm",
+         "type": "∀ (b b' : FrustrationFreeGaps.LiebBond Lx Ly),\n  b ≠ b' →\n    ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b b' →\n      h b * h b' = h b' * h b",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ0",
+         "type": "0 ≤ γ₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ1",
+         "type": "γ₂ ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hpair",
+         "type": "∀ (b b' : FrustrationFreeGaps.LiebBond Lx Ly),\n  FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b b' →\n    FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.lieb_entangled_d6_gap_certificate",
+       "statement": "∀ {Lx Ly : ℕ} [inst : NeZero Lx] [inst_1 : NeZero Ly],\n  2 ≤ Lx →\n    2 ≤ Ly →\n      have h := fun b =>\n        FrustrationFreeGaps.entangledExcitedBondProj 6 (FrustrationFreeGaps.liebSrc b) (FrustrationFreeGaps.liebDst b);\n      FrustrationFreeGaps.IsFrustrationFree h ∧\n        (∀ (b b' : FrustrationFreeGaps.LiebBond Lx Ly),\n            FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b b' →\n              FrustrationFreeGaps.HasExactSpectralGap (h b + h b') (4 / 5)) ∧\n          4 / 5 < FrustrationFreeGaps.maxDegreePairThreshold 4 ∧\n            FrustrationFreeGaps.HasOperatorGap\n              (FrustrationFreeGaps.entangledExcitedGraphHam 6 FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst)\n              (1 / 5)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.PhysicalModels.412656441._hygCtx._hyg.8",
+         "type": "NeZero Lx",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.FrustrationFreeGaps.PhysicalModels.412656441._hygCtx._hyg.11",
+         "type": "NeZero Ly",
+         "type_truncated": false
+        },
+        {
+         "name": "hLx",
+         "type": "2 ≤ Lx",
+         "type_truncated": false
+        },
+        {
+         "name": "hLy",
+         "type": "2 ≤ Ly",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.optimal_four_site_local_rational_bound",
+       "statement": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] (h₁ h₂ h₃ : Matrix idx idx ℂ),\n  FrustrationFreeGaps.IsOrthoProj h₁ →\n    FrustrationFreeGaps.IsOrthoProj h₂ →\n      FrustrationFreeGaps.IsOrthoProj h₃ →\n        h₁ * h₃ = h₃ * h₁ →\n          ∀ {ε₄ : ℝ},\n            FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ →\n              ε₄ ≤ 1 →\n                FrustrationFreeGaps.HasOperatorGap (h₁ + h₂ + h₃) ε₄ →\n                  FrustrationFreeGaps.loewnerGe (FrustrationFreeGaps.taperedTripleOp h₁ h₂ h₃)\n                    (↑(FrustrationFreeGaps.fourSiteRationalCoeff ε₄) • (h₁ + h₂ + h₃))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp1",
+         "type": "FrustrationFreeGaps.IsOrthoProj h₁",
+         "type_truncated": false
+        },
+        {
+         "name": "hp2",
+         "type": "FrustrationFreeGaps.IsOrthoProj h₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hp3",
+         "type": "FrustrationFreeGaps.IsOrthoProj h₃",
+         "type_truncated": false
+        },
+        {
+         "name": "hcomm",
+         "type": "h₁ * h₃ = h₃ * h₁",
+         "type_truncated": false
+        },
+        {
+         "name": "hlo",
+         "type": "FrustrationFreeGaps.optimalFourSiteThreshold < ε₄",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "ε₄ ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hgap",
+         "type": "FrustrationFreeGaps.HasOperatorGap (h₁ + h₂ + h₃) ε₄",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.optimal_four_site_local_sharp_bound",
+       "statement": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] (h₁ h₂ h₃ : Matrix idx idx ℂ),\n  FrustrationFreeGaps.IsOrthoProj h₁ →\n    FrustrationFreeGaps.IsOrthoProj h₂ →\n      FrustrationFreeGaps.IsOrthoProj h₃ →\n        h₁ * h₃ = h₃ * h₁ →\n          ∀ {ε₄ : ℝ},\n            FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ →\n              ε₄ ≤ 1 →\n                FrustrationFreeGaps.HasOperatorGap (h₁ + h₂ + h₃) ε₄ →\n                  FrustrationFreeGaps.loewnerGe (FrustrationFreeGaps.taperedTripleOp h₁ h₂ h₃)\n                    (↑(FrustrationFreeGaps.fourSiteSharpCoeff ε₄) • (h₁ + h₂ + h₃))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp1",
+         "type": "FrustrationFreeGaps.IsOrthoProj h₁",
+         "type_truncated": false
+        },
+        {
+         "name": "hp2",
+         "type": "FrustrationFreeGaps.IsOrthoProj h₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hp3",
+         "type": "FrustrationFreeGaps.IsOrthoProj h₃",
+         "type_truncated": false
+        },
+        {
+         "name": "hcomm",
+         "type": "h₁ * h₃ = h₃ * h₁",
+         "type_truncated": false
+        },
+        {
+         "name": "hlo",
+         "type": "FrustrationFreeGaps.optimalFourSiteThreshold < ε₄",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "ε₄ ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hgap",
+         "type": "FrustrationFreeGaps.HasOperatorGap (h₁ + h₂ + h₃) ε₄",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
+       "statement": "∀ {m : ℕ} [inst : NeZero m],\n  5 ≤ m →\n    ∀ {idx : Type} [inst_1 : Fintype idx] [inst_2 : DecidableEq idx] (h : Fin m → Matrix idx idx ℂ),\n      (∀ (i : Fin m), FrustrationFreeGaps.IsOrthoProj (h i)) →\n        (∀ (i j : Fin m), 2 ≤ FrustrationFreeGaps.cyclicDist i j → h i * h j = h j * h i) →\n          ∀ {ε₄ : ℝ},\n            FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ →\n              ε₄ ≤ 1 →\n                (∀ (i : Fin m),\n                    FrustrationFreeGaps.HasOperatorGap\n                      (h i + h (FrustrationFreeGaps.cycStep 1 i) + h (FrustrationFreeGaps.cycStep 2 i)) ε₄) →\n                  0 < 1 / 2 - (1 - ε₄) ^ 2 ∧\n                    1 / 2 - (1 - ε₄) ^ 2 ≤ (9 - 3 * √(16 * (1 - ε₄) ^ 2 + 1)) / 8 ∧\n                      FrustrationFreeGaps.HasOperatorGap (FrustrationFreeGaps.periodicRingHam h) (1 / 2 - (1 - ε₄) ^ 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.FourSiteOptimal.2557668030._hygCtx._hyg.5",
+         "type": "NeZero m",
+         "type_truncated": false
+        },
+        {
+         "name": "hm5",
+         "type": "5 ≤ m",
+         "type_truncated": false
+        },
+        {
+         "name": "hproj",
+         "type": "∀ (i : Fin m), FrustrationFreeGaps.IsOrthoProj (h i)",
+         "type_truncated": false
+        },
+        {
+         "name": "hcomm",
+         "type": "∀ (i j : Fin m), 2 ≤ FrustrationFreeGaps.cyclicDist i j → h i * h j = h j * h i",
+         "type_truncated": false
+        },
+        {
+         "name": "hlo",
+         "type": "FrustrationFreeGaps.optimalFourSiteThreshold < ε₄",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "ε₄ ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hlocal",
+         "type": "∀ (i : Fin m),\n  FrustrationFreeGaps.HasOperatorGap (h i + h (FrustrationFreeGaps.cycStep 1 i) + h (FrustrationFreeGaps.cycStep 2 i))\n    ε₄",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
+       "statement": "∀ {m : ℕ} [inst : NeZero m],\n  5 ≤ m →\n    ∀ {idx : Type} [inst_1 : Fintype idx] [inst_2 : DecidableEq idx] (h : Fin m → Matrix idx idx ℂ),\n      (∀ (i : Fin m), FrustrationFreeGaps.IsOrthoProj (h i)) →\n        (∀ (i j : Fin m), 2 ≤ FrustrationFreeGaps.cyclicDist i j → h i * h j = h j * h i) →\n          ∀ {ε₄ : ℝ},\n            FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ →\n              ε₄ ≤ 1 →\n                (∀ (i : Fin m),\n                    FrustrationFreeGaps.HasOperatorGap\n                      (h i + h (FrustrationFreeGaps.cycStep 1 i) + h (FrustrationFreeGaps.cycStep 2 i)) ε₄) →\n                  0 < (9 - 3 * √(16 * (1 - ε₄) ^ 2 + 1)) / 8 ∧\n                    FrustrationFreeGaps.HasOperatorGap (FrustrationFreeGaps.periodicRingHam h)\n                      ((9 - 3 * √(16 * (1 - ε₄) ^ 2 + 1)) / 8)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.FourSiteOptimal.4134478769._hygCtx._hyg.5",
+         "type": "NeZero m",
+         "type_truncated": false
+        },
+        {
+         "name": "hm5",
+         "type": "5 ≤ m",
+         "type_truncated": false
+        },
+        {
+         "name": "hproj",
+         "type": "∀ (i : Fin m), FrustrationFreeGaps.IsOrthoProj (h i)",
+         "type_truncated": false
+        },
+        {
+         "name": "hcomm",
+         "type": "∀ (i j : Fin m), 2 ≤ FrustrationFreeGaps.cyclicDist i j → h i * h j = h j * h i",
+         "type_truncated": false
+        },
+        {
+         "name": "hlo",
+         "type": "FrustrationFreeGaps.optimalFourSiteThreshold < ε₄",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "ε₄ ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hlocal",
+         "type": "∀ (i : Fin m),\n  FrustrationFreeGaps.HasOperatorGap (h i + h (FrustrationFreeGaps.cycStep 1 i) + h (FrustrationFreeGaps.cycStep 2 i))\n    ε₄",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.periodic_ring_decomposition_eq",
+       "statement": "∀ {m : ℕ} [inst : NeZero m],\n  5 ≤ m →\n    ∀ {idx : Type} [inst_1 : Fintype idx] [inst_2 : DecidableEq idx] (h : Fin m → Matrix idx idx ℂ),\n      (∀ (i : Fin m), FrustrationFreeGaps.IsOrthoProj (h i)) →\n        FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h -\n            ∑ i,\n              FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i))\n                (h (FrustrationFreeGaps.cycStep 2 i)) =\n          ∑ p with 3 ≤ FrustrationFreeGaps.cyclicDist p.1 p.2, h p.1 * h p.2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.RingDecomposition.3744837072._hygCtx._hyg.5",
+         "type": "NeZero m",
+         "type_truncated": false
+        },
+        {
+         "name": "hm5",
+         "type": "5 ≤ m",
+         "type_truncated": false
+        },
+        {
+         "name": "hproj",
+         "type": "∀ (i : Fin m), FrustrationFreeGaps.IsOrthoProj (h i)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.periodic_ring_decomposition_five",
+       "statement": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] (h : Fin 5 → Matrix idx idx ℂ),\n  (∀ (i : Fin 5), FrustrationFreeGaps.IsOrthoProj (h i)) →\n    FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h =\n      ∑ i,\n        FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i))\n          (h (FrustrationFreeGaps.cycStep 2 i))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hproj",
+         "type": "∀ (i : Fin 5), FrustrationFreeGaps.IsOrthoProj (h i)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.periodic_ring_decomposition_loewnerGe",
+       "statement": "∀ {m : ℕ} [inst : NeZero m],\n  5 ≤ m →\n    ∀ {idx : Type} [inst_1 : Fintype idx] [inst_2 : DecidableEq idx] (h : Fin m → Matrix idx idx ℂ),\n      (∀ (i : Fin m), FrustrationFreeGaps.IsOrthoProj (h i)) →\n        (∀ (i j : Fin m), 2 ≤ FrustrationFreeGaps.cyclicDist i j → h i * h j = h j * h i) →\n          FrustrationFreeGaps.loewnerGe (FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h)\n            (∑ i,\n              FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i))\n                (h (FrustrationFreeGaps.cycStep 2 i)))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.RingDecomposition.3249586093._hygCtx._hyg.5",
+         "type": "NeZero m",
+         "type_truncated": false
+        },
+        {
+         "name": "hm5",
+         "type": "5 ≤ m",
+         "type_truncated": false
+        },
+        {
+         "name": "hproj",
+         "type": "∀ (i : Fin m), FrustrationFreeGaps.IsOrthoProj (h i)",
+         "type_truncated": false
+        },
+        {
+         "name": "hcomm",
+         "type": "∀ (i j : Fin m), 2 ≤ FrustrationFreeGaps.cyclicDist i j → h i * h j = h j * h i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.periodic_ring_four_heisenberg_not_loewnerGe",
+       "statement": "have h := fun i => FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i);\n(∀ (i : Fin 4), FrustrationFreeGaps.IsOrthoProj (h i)) ∧\n  (∀ (i j : Fin 4), 2 ≤ FrustrationFreeGaps.cyclicDist i j → h i * h j = h j * h i) ∧\n    ¬FrustrationFreeGaps.loewnerGe (FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h)\n        (∑ i,\n          FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i))\n            (h (FrustrationFreeGaps.cycStep 2 i)))",
+       "expanded_statement": "(∀ (i : Fin 4),\n    FrustrationFreeGaps.IsOrthoProj\n      ((fun i => FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i)) i)) ∧\n  (∀ (i j : Fin 4),\n      2 ≤ FrustrationFreeGaps.cyclicDist i j →\n        (fun i => FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i)) i *\n            (fun i => FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i)) j =\n          (fun i => FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i)) j *\n            (fun i => FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i)) i) ∧\n    ¬FrustrationFreeGaps.loewnerGe\n        ((FrustrationFreeGaps.periodicRingHam fun i =>\n            FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i)) *\n          FrustrationFreeGaps.periodicRingHam fun i =>\n            FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i))\n        (∑ i,\n          FrustrationFreeGaps.taperedTripleOp\n            ((fun i => FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i)) i)\n            ((fun i => FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i))\n              (FrustrationFreeGaps.cycStep 1 i))\n            ((fun i => FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i))\n              (FrustrationFreeGaps.cycStep 2 i)))",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.periodic_ring_four_wrap_identity",
+       "statement": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] (h : Fin 4 → Matrix idx idx ℂ),\n  (∀ (i : Fin 4), FrustrationFreeGaps.IsOrthoProj (h i)) →\n    FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h -\n        ∑ i,\n          FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i))\n            (h (FrustrationFreeGaps.cycStep 2 i)) =\n      -(FrustrationFreeGaps.symmAnticomm (h 0) (h 2) + FrustrationFreeGaps.symmAnticomm (h 1) (h 3))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hproj",
+         "type": "∀ (i : Fin 4), FrustrationFreeGaps.IsOrthoProj (h i)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap",
+       "statement": "∀ {q : ℝ},\n  0 < q → FrustrationFreeGaps.HasExactSpectralGap (FrustrationFreeGaps.pvbsOpenFourHam q) (1 - √2 * q / (1 + q ^ 2))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq",
+         "type": "0 < q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap",
+       "statement": "FrustrationFreeGaps.HasExactSpectralGap (FrustrationFreeGaps.pvbsOpenFourHam (7 / 8)) (1 - 56 * √2 / 113) ∧\n  FrustrationFreeGaps.optimalFourSiteThreshold < 1 - 56 * √2 / 113 ∧ 1 - 56 * √2 / 113 < 3 / 10 ∧ 3 / 10 < 1 / 3",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
+       "statement": "∀ {m : ℕ} [inst : NeZero m],\n  5 ≤ m →\n    (FrustrationFreeGaps.IsFrustrationFree fun i =>\n        FrustrationFreeGaps.pvbsBondProj m (7 / 8) i (FrustrationFreeGaps.cycStep 1 i)) ∧\n      0 < 225 / 25538 ∧\n        225 / 25538 ≤ 9 * (113 - √12569) / 904 ∧\n          FrustrationFreeGaps.HasOperatorGap (FrustrationFreeGaps.pvbsRingHam m (7 / 8)) (9 * (113 - √12569) / 904) ∧\n            FrustrationFreeGaps.HasOperatorGap (FrustrationFreeGaps.pvbsRingHam m (7 / 8)) (225 / 25538)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.PhysicalModels.2557306057._hygCtx._hyg.5",
+         "type": "NeZero m",
+         "type_truncated": false
+        },
+        {
+         "name": "hm5",
+         "type": "5 ≤ m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.two_projector_one_square_identity",
+       "statement": "∀ {A : Type} [inst : Ring A] [inst_1 : Algebra ℝ A] (P Q : A),\n  P * P = P →\n    Q * Q = Q →\n      ∀ (c t : ℝ),\n        have gap := P * Q + Q * P + c • (P + Q);\n        have rHat := (c + 1) • 1 + (t - 1) • P;\n        have lStar := c • 1 + t • P;\n        have lHat := Q * lStar;\n        (t * (c + t) ^ 2) • (P * Q + Q * P) + (c * t ^ 2 * (c + t) ^ 2) • P + (c * (c + t) ^ 2) • Q =\n          t ^ 2 • (rHat * gap * rHat) + ((1 - t) * (c * t + c + 2 * t)) • (lStar * Q * lHat)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hP",
+         "type": "P * P = P",
+         "type_truncated": false
+        },
+        {
+         "name": "hQ",
+         "type": "Q * Q = Q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.two_projector_weighted_posSemidef",
+       "statement": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] {P Q : Matrix idx idx ℂ},\n  FrustrationFreeGaps.IsOrthoProj P →\n    FrustrationFreeGaps.IsOrthoProj Q →\n      ∀ {c t : ℝ},\n        0 ≤ c →\n          c ≤ 1 →\n            0 < t →\n              FrustrationFreeGaps.HasOperatorGap (P + Q) (1 - c) →\n                (FrustrationFreeGaps.symmAnticomm P Q + ↑c • (↑t • P + ↑(1 / t) • Q)).PosSemidef",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hP",
+         "type": "FrustrationFreeGaps.IsOrthoProj P",
+         "type_truncated": false
+        },
+        {
+         "name": "hQ",
+         "type": "FrustrationFreeGaps.IsOrthoProj Q",
+         "type_truncated": false
+        },
+        {
+         "name": "hc0",
+         "type": "0 ≤ c",
+         "type_truncated": false
+        },
+        {
+         "name": "_hc1",
+         "type": "c ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "ht0",
+         "type": "0 < t",
+         "type_truncated": false
+        },
+        {
+         "name": "hgap",
+         "type": "FrustrationFreeGaps.HasOperatorGap (P + Q) (1 - c)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.IsOrthoProj.conjTranspose_eq",
+       "statement": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] {P : Matrix idx idx ℂ},\n  FrustrationFreeGaps.IsOrthoProj P → P.conjTranspose = P",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hP",
+         "type": "FrustrationFreeGaps.IsOrthoProj P",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.IsOrthoProj.isHermitian",
+       "statement": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] {P : Matrix idx idx ℂ},\n  FrustrationFreeGaps.IsOrthoProj P → P.IsHermitian",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hP",
+         "type": "FrustrationFreeGaps.IsOrthoProj P",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.IsOrthoProj.mul_self",
+       "statement": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] {P : Matrix idx idx ℂ},\n  FrustrationFreeGaps.IsOrthoProj P → P * P = P",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hP",
+         "type": "FrustrationFreeGaps.IsOrthoProj P",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.IsOrthoProj.posSemidef",
+       "statement": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] {P : Matrix idx idx ℂ},\n  FrustrationFreeGaps.IsOrthoProj P → P.PosSemidef",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hP",
+         "type": "FrustrationFreeGaps.IsOrthoProj P",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.IsOrthoProj.posSemidef_mul_of_comm",
+       "statement": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] {P Q : Matrix idx idx ℂ},\n  FrustrationFreeGaps.IsOrthoProj P → FrustrationFreeGaps.IsOrthoProj Q → P * Q = Q * P → (P * Q).PosSemidef",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hP",
+         "type": "FrustrationFreeGaps.IsOrthoProj P",
+         "type_truncated": false
+        },
+        {
+         "name": "hQ",
+         "type": "FrustrationFreeGaps.IsOrthoProj Q",
+         "type_truncated": false
+        },
+        {
+         "name": "hcomm",
+         "type": "P * Q = Q * P",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.comb_perron_row_sum",
+       "statement": "∀ {N : ℕ} [inst : NeZero N],\n  3 ≤ N →\n    ∀ (b : FrustrationFreeGaps.CombBond N),\n      (FrustrationFreeGaps.graphAdjMatrix\n              (FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst)).mulVec\n          FrustrationFreeGaps.combPerronWeight b =\n        (1 + √5) * FrustrationFreeGaps.combPerronWeight b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.TwoProjectorAndGraph.2587424517._hygCtx._hyg.5",
+         "type": "NeZero N",
+         "type_truncated": false
+        },
+        {
+         "name": "hN3",
+         "type": "3 ≤ N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.comb_threshold_lt_maxDegree",
+       "statement": "(5 - √5) / 4 < FrustrationFreeGaps.maxDegreePairThreshold 3 ∧ FrustrationFreeGaps.maxDegreePairThreshold 3 = 3 / 4",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.comm_proj_idempotents",
+       "statement": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] {h₁ h₃ : Matrix idx idx ℂ},\n  FrustrationFreeGaps.IsOrthoProj h₁ →\n    FrustrationFreeGaps.IsOrthoProj h₃ →\n      h₁ * h₃ = h₃ * h₁ →\n        have E₀ := 1 - h₁ - h₃ + h₁ * h₃;\n        have E₁ := h₁ + h₃ - 2 • (h₁ * h₃);\n        have E₂ := h₁ * h₃;\n        E₀.IsHermitian ∧\n          E₁.IsHermitian ∧\n            E₂.IsHermitian ∧\n              E₀ + E₁ + E₂ = 1 ∧\n                h₁ + h₃ = E₁ + 2 • E₂ ∧\n                  (h₁ + h₃) * (h₁ + h₃) = E₁ + 4 • E₂ ∧\n                    FrustrationFreeGaps.symmAnticomm h₁ h₃ = 2 • E₂ ∧\n                      E₀ * E₀ = E₀ ∧\n                        E₁ * E₁ = E₁ ∧\n                          E₂ * E₂ = E₂ ∧\n                            E₀ * E₁ = 0 ∧ E₁ * E₀ = 0 ∧ E₀ * E₂ = 0 ∧ E₂ * E₀ = 0 ∧ E₁ * E₂ = 0 ∧ E₂ * E₁ = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp1",
+         "type": "FrustrationFreeGaps.IsOrthoProj h₁",
+         "type_truncated": false
+        },
+        {
+         "name": "hp3",
+         "type": "FrustrationFreeGaps.IsOrthoProj h₃",
+         "type_truncated": false
+        },
+        {
+         "name": "hcomm",
+         "type": "h₁ * h₃ = h₃ * h₁",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.cycStep_add",
+       "statement": "∀ {m : ℕ} [inst : NeZero m] (a b : ℕ) (i : Fin m),\n  FrustrationFreeGaps.cycStep a (FrustrationFreeGaps.cycStep b i) = FrustrationFreeGaps.cycStep (b + a) i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.RingDecomposition.266073666._hygCtx._hyg.5",
+         "type": "NeZero m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.cycStep_bijective",
+       "statement": "∀ {m : ℕ} [inst : NeZero m] (k : ℕ), Function.Bijective (FrustrationFreeGaps.cycStep k)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.RingDecomposition.911302683._hygCtx._hyg.5",
+         "type": "NeZero m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.cycStep_zero",
+       "statement": "∀ {m : ℕ} [inst : NeZero m] (i : Fin m), FrustrationFreeGaps.cycStep 0 i = i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.RingDecomposition.1795736027._hygCtx._hyg.5",
+         "type": "NeZero m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.cyclicDist_eq_one_iff",
+       "statement": "∀ {m : ℕ} [inst : NeZero m],\n  3 ≤ m →\n    ∀ (i j : Fin m),\n      FrustrationFreeGaps.cyclicDist i j = 1 ↔ j = FrustrationFreeGaps.cycStep 1 i ∨ i = FrustrationFreeGaps.cycStep 1 j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.RingDecomposition.284781037._hygCtx._hyg.5",
+         "type": "NeZero m",
+         "type_truncated": false
+        },
+        {
+         "name": "hm3",
+         "type": "3 ≤ m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.cyclicDist_eq_two_iff",
+       "statement": "∀ {m : ℕ} [inst : NeZero m],\n  5 ≤ m →\n    ∀ (i j : Fin m),\n      FrustrationFreeGaps.cyclicDist i j = 2 ↔ j = FrustrationFreeGaps.cycStep 2 i ∨ i = FrustrationFreeGaps.cycStep 2 j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.FrustrationFreeGaps.RingDecomposition.99741740._hygCtx._hyg.5",
+         "type": "NeZero m",
+         "type_truncated": false
+        },
+        {
+         "name": "hm5",
+         "type": "5 ≤ m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.cyclicDist_eq_zero_iff",
+       "statement": "∀ {m : ℕ} (i j : Fin m), FrustrationFreeGaps.cyclicDist i j = 0 ↔ j = i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.cyclicDist_symm",
+       "statement": "∀ {m : ℕ} (i j : Fin m), FrustrationFreeGaps.cyclicDist i j = FrustrationFreeGaps.cyclicDist j i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.eigenvalue_ge_of_hasOperatorGap",
+       "statement": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] {H : Matrix idx idx ℂ},\n  H.PosSemidef →\n    ∀ {γ μ : ℝ},\n      FrustrationFreeGaps.HasOperatorGap H γ → ∀ {ψ : idx → ℂ}, ψ ≠ 0 → H.mulVec ψ = ↑μ • ψ → μ ≠ 0 → 0 < μ ∧ γ ≤ μ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hH",
+         "type": "H.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hgap",
+         "type": "FrustrationFreeGaps.HasOperatorGap H γ",
+         "type_truncated": false
+        },
+        {
+         "name": "hψ",
+         "type": "ψ ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "heig",
+         "type": "H.mulVec ψ = ↑μ • ψ",
+         "type_truncated": false
+        },
+        {
+         "name": "hμ0",
+         "type": "μ ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.entangledExcitedBondProj_comm_of_disjoint",
+       "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (d : ℕ) {u₁ v₁ u₂ v₂ : V},\n  u₁ ≠ v₁ →\n    u₂ ≠ v₂ →\n      u₁ ≠ u₂ ∧ u₁ ≠ v₂ ∧ v₁ ≠ u₂ ∧ v₁ ≠ v₂ →\n        FrustrationFreeGaps.entangledExcitedBondProj d u₁ v₁ * FrustrationFreeGaps.entangledExcitedBondProj d u₂ v₂ =\n          FrustrationFreeGaps.entangledExcitedBondProj d u₂ v₂ * FrustrationFreeGaps.entangledExcitedBondProj d u₁ v₁",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h1",
+         "type": "u₁ ≠ v₁",
+         "type_truncated": false
+        },
+        {
+         "name": "h2",
+         "type": "u₂ ≠ v₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hdisj",
+         "type": "u₁ ≠ u₂ ∧ u₁ ≠ v₂ ∧ v₁ ≠ u₂ ∧ v₁ ≠ v₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.entangledExcitedBondProj_isOrthoProj",
+       "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {d : ℕ},\n  2 ≤ d → ∀ {u v : V}, u ≠ v → FrustrationFreeGaps.IsOrthoProj (FrustrationFreeGaps.entangledExcitedBondProj d u v)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd2",
+         "type": "2 ≤ d",
+         "type_truncated": false
+        },
+        {
+         "name": "huv",
+         "type": "u ≠ v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.entangledExcitedBondProj_symm",
+       "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (d : ℕ) (u v : V),\n  FrustrationFreeGaps.entangledExcitedBondProj d u v = FrustrationFreeGaps.entangledExcitedBondProj d v u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.entangledExcitedGraph_isFrustrationFree",
+       "statement": "∀ {V E : Type} [inst : Fintype V] [Fintype E] [inst_2 : DecidableEq V] {d : ℕ},\n  2 ≤ d →\n    ∀ (src dst : E → V),\n      (∀ (e : E), src e ≠ dst e) →\n        FrustrationFreeGaps.IsFrustrationFree fun e => FrustrationFreeGaps.entangledExcitedBondProj d (src e) (dst e)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd2",
+         "type": "2 ≤ d",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "∀ (e : E), src e ≠ dst e",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.entangledExcited_comm_of_not_sharesVertex",
+       "statement": "∀ {V E : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (d : ℕ) (src dst : E → V),\n  (∀ (e : E), src e ≠ dst e) →\n    ∀ {e e' : E},\n      e ≠ e' →\n        ¬FrustrationFreeGaps.sharesVertex src dst e e' →\n          FrustrationFreeGaps.entangledExcitedBondProj d (src e) (dst e) *\n              FrustrationFreeGaps.entangledExcitedBondProj d (src e') (dst e') =\n            FrustrationFreeGaps.entangledExcitedBondProj d (src e') (dst e') *\n              FrustrationFreeGaps.entangledExcitedBondProj d (src e) (dst e)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hloop",
+         "type": "∀ (e : E), src e ≠ dst e",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "e ≠ e'",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬FrustrationFreeGaps.sharesVertex src dst e e'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FrustrationFreeGaps.entangledExcited_vee_hasExactSpectralGap",
+       "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {d : ℕ},\n  3 ≤ d →\n    ∀ {u v w : V},\n      u ≠ v →\n        u ≠ w →\n          v ≠ w →\n            FrustrationFreeGaps.HasExactSpectralGap\n              (FrustrationFreeGaps.entangledExcitedBondProj d u v + FrustrationFreeGaps.entangledExcitedBondProj d u w)\n              (1 - 1 / (↑d - 1))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd3",
+         "type": "3 ≤ d",
+         "type_truncated": false
+        },
+        {
+         "name": "huv",
+         "type": "u ≠ v",
+         "type_truncated": false
+        },
+        {
+         "name": "huw",
+         "type": "u ≠ w",
+         "type_truncated": false
+        },
+        {
+         "name": "hvw",
+         "type": "v ≠ w",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 11,
+    "lean_lines": 7573,
+    "build_seconds": 55,
+    "challenge_sorries": 28,
+    "checked_at": "2026-12-29T08:35:38Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52478374543"
+   }
+  }
+ ],
  "mathdiscoveries/optimal-switching-curve-for-two-queue-polling": [
   {
    "checked_at": "2026-12-25T13:57:33Z",
