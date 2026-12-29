@@ -1134090,12 +1134090,12 @@
   "path": "",
   "commit": "454d7fea1e442053996ce3bd93623ab2405ec497",
   "toolchain": "leanprover/lean4:v4.33.1",
-  "status": "timeout",
-  "depends_on_sorry": null,
+  "status": "builds",
+  "depends_on_sorry": false,
   "sorries": 0,
-  "seconds": 5498,
-  "detail": "Module compilation timed out",
-  "minutes": 90,
+  "seconds": 13196,
+  "detail": "",
+  "minutes": 300,
   "assumptions": [],
   "axiom_files": [],
   "external_inputs": null,
@@ -1134105,19 +1134105,1243 @@
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
   "source": "pinned revision",
   "requested_commit": "454d7fea1e442053996ce3bd93623ab2405ec497",
-  "theorems": null,
-  "axioms": null,
+  "theorems": 11708,
+  "axioms": [],
   "axiom_note": "",
-  "declarations": null,
-  "theorem_report": null,
+  "declarations": {
+   "theorems": 6731,
+   "definitions": 2078,
+   "types": 190,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 6731,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "Access.Arbor.cell_tree",
+     "statement": "\u2200 {m b r n : \u2115} {d : Type} [inst : Fintype d] (u : \u211d)\n  (U : Matrix (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u211d)\n  (H Q : Matrix d (Access.Grove.Leaf m b \u00d7 Fin r) \u211d) (B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d)\n  (\u03be : Fin n \u2192 Access.Grove.Site m b \u00d7 Access.Canopy.Node m b \u00d7 Fin r \u2192 \u211d) (c : \u211d),\n  0 < m \u2192\n    0 < b \u2192\n      0 < n \u2192\n        \u2200 {R : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d} {h \u03c3 \u03c4 : \u211d},\n          0 \u2264 h \u2192\n            0 \u2264 \u03c4 \u2192\n              c \u2260 0 \u2192\n                h / (u ^ 2 * \u2191n) \u2264 c ^ 2 \u2192\n                  U \u2208 Access.Hull.contractions (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u2192\n                    (\u2200 (w : d \u2192 \u211d), H.transpose.mulVec w \u2b1d\u1d65 H.transpose.mulVec w \u2264 h * w \u2b1d\u1d65 w) \u2192\n                      Q.transpose * Q = Access.Canopy.gramT R m b \u2192\n                        (\u2200 (j : \u2115), (R j).transpose = R j) \u2192\n                          (\u2200 j \u2264 m, \u2200 (a : Fin r \u2192 \u211d), 0 \u2264 a \u2b1d\u1d65 (R j).mulVec a) \u2192\n                            (\u2200 (i j : \u2115),\n                                i \u2264 j \u2192 j \u2264 m \u2192 \u2200 (a : Fin r \u2192 \u211d), a \u2b1d\u1d65 (R i).mulVec a \u2264 a \u2b1d\u1d65 (R j).mulVec a) \u2192\n                              (\u2200 j < m,\n                                  \u2200 (a : Fin r \u2192 \u211d), a \u2b1d\u1d65 (R (j + 1)).mulVec a \u2264 a \u2b1d\u1d65 (R j).mulVec a + \u03c3 * a \u2b1d\u1d65 a) \u2192\n                                R m = 1 \u2192\n                                  (\u2200 (j : Fin m) (\u03b1 : Access.Grove.Leaf m b) (v : Fin r \u2192 \u211d),\n                                      v \u2b1d\u1d65 v \u2264 \u03c4\u207b\u00b9 \u2192\n                                        (\u2191n)\u207b\u00b9 *\n                                            \u2211 i,\n                                              \u2016(\u2191b)\u207b\u00b9 *\n                                                    \u2211 a,\n                                                      Complex.exp\n                                                        (\u2191(v \u2b1d\u1d65 Access.Canopy.inc B j (Function.update \u03b1 j a) (\u03be i)) *\n                                                          Complex.I) -\n                                                  \u2191(Real.exp\n                                                      (-(v \u2b1d\u1d65\n                                                            (Access.Canopy.qc R m (\u2191j + 1) -\n                                                                  Access.Canopy.qc R m \u2191j).mulVec\n                                                              v) /\n                                                        2))\u2016 \u2264\n                                          \u03c4) \u2192\n                                    (\u2200 (\u03b1 : Access.Grove.Leaf m b) (a : Fin r \u2192 \u211d),\n                                        (\u2191n)\u207b\u00b9 * \u2211 i, (a \u2b1d\u1d65 \u2211 j, Access.Canopy.inc B j \u03b1 (\u03be i)) ^ 2 \u2264\n                                          (1 + \u03c4) * a \u2b1d\u1d65 a) \u2192\n                                      (\u2200 (j : Fin m) (\u03b1 : Access.Grove.Leaf m b),\n                                          (\u2191n)\u207b\u00b9 * \u2211 i, \u2211 k, Access.Canopy.inc B j \u03b1 (\u03be i) k ^ 2 \u2264 2 * \u2191r) \u2192\n                                        Access.Cell r m 0 (\u03c3 + 3 / \u221a\u2191b) u (6 * \u2191r * (\u2191m + 1)) \u03c4\n                                          (Access.Arbor.law u U H Q B \u03be c)\n                                          (MeasureTheory.Measure.map (Access.out u) (Access.Arbor.law u U H Q B \u03be c))\n                                          (Access.Arbor.sched R m)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 < b",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "0 < n",
+       "type_truncated": false
+      },
+      {
+       "name": "h0",
+       "type": "0 \u2264 h",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c4",
+       "type": "0 \u2264 \u03c4",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "c \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hcn",
+       "type": "h / (u ^ 2 * \u2191n) \u2264 c ^ 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hU",
+       "type": "U \u2208 Access.Hull.contractions (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r)",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "\u2200 (w : d \u2192 \u211d), H.transpose.mulVec w \u2b1d\u1d65 H.transpose.mulVec w \u2264 h * w \u2b1d\u1d65 w",
+       "type_truncated": false
+      },
+      {
+       "name": "hQ",
+       "type": "Q.transpose * Q = Access.Canopy.gramT R m b",
+       "type_truncated": false
+      },
+      {
+       "name": "hsym",
+       "type": "\u2200 (j : \u2115), (R j).transpose = R j",
+       "type_truncated": false
+      },
+      {
+       "name": "hpsd",
+       "type": "\u2200 j \u2264 m, \u2200 (a : Fin r \u2192 \u211d), 0 \u2264 a \u2b1d\u1d65 (R j).mulVec a",
+       "type_truncated": false
+      },
+      {
+       "name": "hmono",
+       "type": "\u2200 (i j : \u2115), i \u2264 j \u2192 j \u2264 m \u2192 \u2200 (a : Fin r \u2192 \u211d), a \u2b1d\u1d65 (R i).mulVec a \u2264 a \u2b1d\u1d65 (R j).mulVec a",
+       "type_truncated": false
+      },
+      {
+       "name": "hstep",
+       "type": "\u2200 j < m, \u2200 (a : Fin r \u2192 \u211d), a \u2b1d\u1d65 (R (j + 1)).mulVec a \u2264 a \u2b1d\u1d65 (R j).mulVec a + \u03c3 * a \u2b1d\u1d65 a",
+       "type_truncated": false
+      },
+      {
+       "name": "hlast",
+       "type": "R m = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "htest",
+       "type": "\u2200 (j : Fin m) (\u03b1 : Access.Grove.Leaf m b) (v : Fin r \u2192 \u211d),\n  v \u2b1d\u1d65 v \u2264 \u03c4\u207b\u00b9 \u2192\n    (\u2191n)\u207b\u00b9 *\n        \u2211 i,\n          \u2016(\u2191b)\u207b\u00b9 * \u2211 a, Complex.exp (\u2191(v \u2b1d\u1d65 Access.Canopy.inc B j (Function.update \u03b1 j a) (\u03be i)) * Complex.I) -\n              \u2191(Real.exp (-(v \u2b1d\u1d65 (Access.Canopy.qc R m (\u2191j + 1) - Access.Canopy.qc R m \u2191j).mulVec v) / 2))\u2016 \u2264\n      \u03c4",
+       "type_truncated": false
+      },
+      {
+       "name": "hZ",
+       "type": "\u2200 (\u03b1 : Access.Grove.Leaf m b) (a : Fin r \u2192 \u211d),\n  (\u2191n)\u207b\u00b9 * \u2211 i, (a \u2b1d\u1d65 \u2211 j, Access.Canopy.inc B j \u03b1 (\u03be i)) ^ 2 \u2264 (1 + \u03c4) * a \u2b1d\u1d65 a",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "\u2200 (j : Fin m) (\u03b1 : Access.Grove.Leaf m b), (\u2191n)\u207b\u00b9 * \u2211 i, \u2211 k, Access.Canopy.inc B j \u03b1 (\u03be i) k ^ 2 \u2264 2 * \u2191r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.disp_row",
+     "statement": "\u2200 {m b r n : \u2115} {d : Type} [inst : Fintype d] (u : \u211d)\n  (U : Matrix (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u211d)\n  (H Q : Matrix d (Access.Grove.Leaf m b \u00d7 Fin r) \u211d) (B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d)\n  (\u03be : Fin n \u2192 Access.Grove.Site m b \u00d7 Access.Canopy.Node m b \u00d7 Fin r \u2192 \u211d) (c : \u211d) (p : Access.Grove.Leaf m b \u00d7 Fin n),\n  Access.disp (Access.Arbor.row u U H Q B \u03be c p) = c\u207b\u00b9 \u2022 Access.Timber.node u U H Q m p.1 p.2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.gap",
+     "statement": "\u2200 {m b r n : \u2115} {d : Type} [inst : Fintype d] (u : \u211d)\n  (U : Matrix (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u211d)\n  (H Q : Matrix d (Access.Grove.Leaf m b \u00d7 Fin r) \u211d) (B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d)\n  (\u03be : Fin n \u2192 Access.Grove.Site m b \u00d7 Access.Canopy.Node m b \u00d7 Fin r \u2192 \u211d) (c : \u211d),\n  0 < m \u2192\n    0 < b \u2192\n      0 < n \u2192\n        \u2200 {R : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d} {h : \u211d},\n          c \u2260 0 \u2192\n            U \u2208 Access.Hull.contractions (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u2192\n              (\u2200 (w : d \u2192 \u211d), H.transpose.mulVec w \u2b1d\u1d65 H.transpose.mulVec w \u2264 h * w \u2b1d\u1d65 w) \u2192\n                Q.transpose * Q = Access.Canopy.gramT R m b \u2192\n                  R m = 1 \u2192\n                    u \u2260 0 \u2192\n                      \u2200 (Y : Matrix (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u211d),\n                        (\u2191(Fintype.card (Access.Grove.Leaf m b)))\u207b\u00b9 *\n                            \u2211 \u03b1,\n                              (\u2191n)\u207b\u00b9 *\n                                \u2211 i,\n                                  \u2211 k,\n                                    (Access.out u (Access.Arbor.row u U H Q B \u03be c (\u03b1, i)) k -\n                                        Access.Canopy.lift \u03b1 Y i k) ^\n                                      2 \u2264\n                          2 *\n                              (Access.Hull.sqn\n                                  (Access.Canopy.field \u03be * Access.Canopy.coefMat B m b - Y - U * H.transpose * Q) /\n                                (\u2191(Fintype.card (Access.Grove.Leaf m b)) * \u2191n)) +\n                            2 * u ^ 2 * (1 - c\u207b\u00b9) ^ 2 * \u2191r * (h / (u ^ 2 * \u2191n))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 < b",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "0 < n",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "c \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hU",
+       "type": "U \u2208 Access.Hull.contractions (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r)",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "\u2200 (w : d \u2192 \u211d), H.transpose.mulVec w \u2b1d\u1d65 H.transpose.mulVec w \u2264 h * w \u2b1d\u1d65 w",
+       "type_truncated": false
+      },
+      {
+       "name": "hQ",
+       "type": "Q.transpose * Q = Access.Canopy.gramT R m b",
+       "type_truncated": false
+      },
+      {
+       "name": "hlast",
+       "type": "R m = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "u \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.inc_congr",
+     "statement": "\u2200 {m b r : \u2115} (B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d) (j : Fin m) {\u03b1 \u03b1' : Access.Grove.Leaf m b},\n  Access.Canopy.agree (\u2191j + 1) \u03b1 \u03b1' \u2192\n    \u2200 (x : Access.Grove.Site m b \u00d7 Access.Canopy.Node m b \u00d7 Fin r \u2192 \u211d),\n      Access.Canopy.inc B j \u03b1 x = Access.Canopy.inc B j \u03b1' x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Access.Canopy.agree (\u2191j + 1) \u03b1 \u03b1'",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.incr_row",
+     "statement": "\u2200 {m b r n : \u2115} {d : Type} [inst : Fintype d] (u : \u211d)\n  (U : Matrix (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u211d)\n  (H Q : Matrix d (Access.Grove.Leaf m b \u00d7 Fin r) \u211d) (B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d)\n  (\u03be : Fin n \u2192 Access.Grove.Site m b \u00d7 Access.Canopy.Node m b \u00d7 Fin r \u2192 \u211d) (c : \u211d) (p : Access.Grove.Leaf m b \u00d7 Fin n),\n  Access.incr (Access.Arbor.row u U H Q B \u03be c p) = \u2211 j, Access.Canopy.inc B j p.1 (\u03be p.2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.integral_law",
+     "statement": "\u2200 {m b r n : \u2115} {d : Type} [inst : Fintype d] (u : \u211d)\n  (U : Matrix (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u211d)\n  (H Q : Matrix d (Access.Grove.Leaf m b \u00d7 Fin r) \u211d) (B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d)\n  (\u03be : Fin n \u2192 Access.Grove.Site m b \u00d7 Access.Canopy.Node m b \u00d7 Fin r \u2192 \u211d) (c : \u211d) {f : Access.Rows r (m + 1) \u2192 \u211d},\n  Measurable f \u2192\n    \u222b (y : Access.Rows r (m + 1)), f y \u2202Access.Arbor.law u U H Q B \u03be c =\n      (\u2191(Fintype.card (Access.Grove.Leaf m b \u00d7 Fin n)))\u207b\u00b9 * \u2211 p, f (Access.Arbor.row u U H Q B \u03be c p)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "Measurable f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.late_row",
+     "statement": "\u2200 {m b r n : \u2115} {d : Type} [inst : Fintype d] (u : \u211d)\n  (U : Matrix (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u211d)\n  (H Q : Matrix d (Access.Grove.Leaf m b \u00d7 Fin r) \u211d) (B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d)\n  (\u03be : Fin n \u2192 Access.Grove.Site m b \u00d7 Access.Canopy.Node m b \u00d7 Fin r \u2192 \u211d) (c : \u211d) (p : Access.Grove.Leaf m b \u00d7 Fin n)\n  {i : \u2115},\n  i \u2264 m \u2192\n    (\u2211 j, if i < \u2191j then (Access.Arbor.row u U H Q B \u03be c p).2 j else 0) =\n      c\u207b\u00b9 \u2022 (Access.Timber.node u U H Q m p.1 p.2 - Access.Timber.node u U H Q i p.1 p.2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hi",
+       "type": "i \u2264 m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.law_memLp",
+     "statement": "\u2200 {m b r n : \u2115} {d : Type} [inst : Fintype d] (u : \u211d)\n  (U : Matrix (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u211d)\n  (H Q : Matrix d (Access.Grove.Leaf m b \u00d7 Fin r) \u211d) (B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d)\n  (\u03be : Fin n \u2192 Access.Grove.Site m b \u00d7 Access.Canopy.Node m b \u00d7 Fin r \u2192 \u211d) (c : \u211d),\n  MeasureTheory.MemLp (fun y => y) 2 (Access.Arbor.law u U H Q B \u03be c) \u2228 Fintype.card (Access.Grove.Leaf m b \u00d7 Fin n) = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.law_prob",
+     "statement": "\u2200 {m b r n : \u2115} {d : Type} [inst : Fintype d] (u : \u211d)\n  (U : Matrix (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u211d)\n  (H Q : Matrix d (Access.Grove.Leaf m b \u00d7 Fin r) \u211d) (B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d)\n  (\u03be : Fin n \u2192 Access.Grove.Site m b \u00d7 Access.Canopy.Node m b \u00d7 Fin r \u2192 \u211d) (c : \u211d),\n  0 < b \u2192 0 < n \u2192 MeasureTheory.IsProbabilityMeasure (Access.Arbor.law u U H Q B \u03be c)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hb",
+       "type": "0 < b",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "0 < n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.marks_upto",
+     "statement": "\u2200 {m b r n : \u2115} {d : Type} [inst : Fintype d] (u : \u211d)\n  (U : Matrix (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u211d)\n  (H Q : Matrix d (Access.Grove.Leaf m b \u00d7 Fin r) \u211d) (B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d)\n  (\u03be : Fin n \u2192 Access.Grove.Site m b \u00d7 Access.Canopy.Node m b \u00d7 Fin r \u2192 \u211d) (c : \u211d) (p : Access.Grove.Leaf m b \u00d7 Fin n)\n  {i : \u2115},\n  i \u2264 m \u2192\n    (\u2211 j, if \u2191j \u2264 i then (Access.Arbor.row u U H Q B \u03be c p).2 j else 0) = c\u207b\u00b9 \u2022 Access.Timber.node u U H Q i p.1 p.2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hi",
+       "type": "i \u2264 m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.node_congr",
+     "statement": "\u2200 {m b r n : \u2115} {d : Type} [inst : Fintype d] (u : \u211d)\n  (U : Matrix (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u211d)\n  (H Q : Matrix d (Access.Grove.Leaf m b \u00d7 Fin r) \u211d) (i : \u2115) {\u03b1 \u03b1' : Access.Grove.Leaf m b},\n  Access.Canopy.agree i \u03b1 \u03b1' \u2192 Access.Timber.node u U H Q i \u03b1 = Access.Timber.node u U H Q i \u03b1'",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Access.Canopy.agree i \u03b1 \u03b1'",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.node_sq",
+     "statement": "\u2200 {m b r n : \u2115} {d : Type} [inst : Fintype d] (u : \u211d)\n  (U : Matrix (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u211d)\n  (H Q : Matrix d (Access.Grove.Leaf m b \u00d7 Fin r) \u211d),\n  0 < m \u2192\n    0 < b \u2192\n      \u2200 {R : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d} {h : \u211d},\n        U \u2208 Access.Hull.contractions (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r) \u2192\n          (\u2200 (w : d \u2192 \u211d), H.transpose.mulVec w \u2b1d\u1d65 H.transpose.mulVec w \u2264 h * w \u2b1d\u1d65 w) \u2192\n            Q.transpose * Q = Access.Canopy.gramT R m b \u2192\n              R m = 1 \u2192\n                \u2200 (i : \u2115) (\u03b1 : Access.Grove.Leaf m b) (a : Fin r \u2192 \u211d),\n                  \u2211 row, (a \u2b1d\u1d65 Access.Timber.node u U H Q i \u03b1 row) ^ 2 \u2264 h / u ^ 2 * a \u2b1d\u1d65 a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 < b",
+       "type_truncated": false
+      },
+      {
+       "name": "hU",
+       "type": "U \u2208 Access.Hull.contractions (Access.Grove.Site m b \u00d7 Fin n) (Access.Grove.Leaf m b \u00d7 Fin r)",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "\u2200 (w : d \u2192 \u211d), H.transpose.mulVec w \u2b1d\u1d65 H.transpose.mulVec w \u2264 h * w \u2b1d\u1d65 w",
+       "type_truncated": false
+      },
+      {
+       "name": "hQ",
+       "type": "Q.transpose * Q = Access.Canopy.gramT R m b",
+       "type_truncated": false
+      },
+      {
+       "name": "hlast",
+       "type": "R m = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.schedule_sched",
+     "statement": "\u2200 {m r : \u2115},\n  0 < m \u2192\n    \u2200 {R : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d},\n      (\u2200 (j : \u2115), (R j).transpose = R j) \u2192\n        (\u2200 j \u2264 m, \u2200 (a : Fin r \u2192 \u211d), 0 \u2264 a \u2b1d\u1d65 (R j).mulVec a) \u2192\n          (\u2200 (i j : \u2115), i \u2264 j \u2192 j \u2264 m \u2192 \u2200 (a : Fin r \u2192 \u211d), a \u2b1d\u1d65 (R i).mulVec a \u2264 a \u2b1d\u1d65 (R j).mulVec a) \u2192\n            R m = 1 \u2192 Access.Schedule (m + 1) (Access.Arbor.sched R m)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hsym",
+       "type": "\u2200 (j : \u2115), (R j).transpose = R j",
+       "type_truncated": false
+      },
+      {
+       "name": "hpsd",
+       "type": "\u2200 j \u2264 m, \u2200 (a : Fin r \u2192 \u211d), 0 \u2264 a \u2b1d\u1d65 (R j).mulVec a",
+       "type_truncated": false
+      },
+      {
+       "name": "hmono",
+       "type": "\u2200 (i j : \u2115), i \u2264 j \u2192 j \u2264 m \u2192 \u2200 (a : Fin r \u2192 \u211d), a \u2b1d\u1d65 (R i).mulVec a \u2264 a \u2b1d\u1d65 (R j).mulVec a",
+       "type_truncated": false
+      },
+      {
+       "name": "hlast",
+       "type": "R m = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Arbor.telescope",
+     "statement": "\u2200 {M : Type u_1} [inst : AddCommGroup M] (f : \u2115 \u2192 M) (k : \u2115), \u2211 j \u2208 Finset.range (k + 1), (f j - f (j - 1)) = f k - f 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Axes.exists_choice",
+     "statement": "\u2200 (d : \u2115) {\u03b5 : \u211d},\n  0 < \u03b5 \u2192\n    \u2203 f,\n      Measurable f \u2227\n        (\u2200 (K : Fin d \u2192 Fin d \u2192 \u211d),\n            (Matrix.of (f K)).transpose * Matrix.of (f K) = 1 \u2227 Matrix.of (f K) * (Matrix.of (f K)).transpose = 1) \u2227\n          \u2200 (K : Fin d \u2192 Fin d \u2192 \u211d), (Matrix.of K).PosSemidef \u2192 Access.Axes.Tidy \u03b5 (Matrix.of K) (Matrix.of (f K))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Axes.exists_exact",
+     "statement": "\u2200 {d : \u2115} {K : Matrix (Fin d) (Fin d) \u211d},\n  K.PosSemidef \u2192 \u2203 O, O.transpose * O = 1 \u2227 O * O.transpose = 1 \u2227 Access.Axes.Tidy 0 K O",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "K.PosSemidef",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Axes.exists_turn",
+     "statement": "\u2200 {d : \u2115} {K : Matrix (Fin d) (Fin d) \u211d},\n  K.PosSemidef \u2192 \u2200 {\u03b5 : \u211d}, 0 < \u03b5 \u2192 \u2203 k, Access.Axes.Tidy \u03b5 K \u2191(Access.Axes.turn d k)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "K.PosSemidef",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Axes.form_le",
+     "statement": "\u2200 {d : \u2115} (D : Matrix (Fin d) (Fin d) \u211d) (x : Fin d \u2192 \u211d), x \u2b1d\u1d65 D.mulVec x \u2264 (\u2211 i, \u2211 j, |D i j|) * x \u2b1d\u1d65 x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Axes.instNonemptyTurn",
+     "statement": "\u2200 {d : \u2115}, Nonempty (Access.Axes.Turn d)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Axes.instSecondCountableTopologyMatrixFinReal_axes",
+     "statement": "\u2200 {d : \u2115}, SecondCountableTopology (Matrix (Fin d) (Fin d) \u211d)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Axes.instSeparableSpaceTurn",
+     "statement": "\u2200 {d : \u2115}, TopologicalSpace.SeparableSpace (Access.Axes.Turn d)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Axes.measurableSet_tidy",
+     "statement": "\u2200 {d : \u2115} (\u03b5 : \u211d) (O : Matrix (Fin d) (Fin d) \u211d), MeasurableSet {K | Access.Axes.Tidy \u03b5 (Matrix.of K) O}",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Axes.trace_turn",
+     "statement": "\u2200 {d : \u2115} {K O : Matrix (Fin d) (Fin d) \u211d}, O * O.transpose = 1 \u2192 (O.transpose * K * O).trace = K.trace",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "O * O.transpose = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.arc_between",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {f : E \u2192 \u211d},\n  ContDiff \u211d 1 f \u2192\n    \u2200 (p : E \u00d7 E) (a b : \u211d),\n      \u222b (t : \u211d) in a..b, (fderiv \u211d f (Access.Blow.arc t p)) (Access.Blow.vel t p) =\n        f (Access.Blow.arc b p) - f (Access.Blow.arc a p)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "ContDiff \u211d 1 f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.arc_chain",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {f : E \u2192 \u211d},\n  ContDiff \u211d 1 f \u2192\n    \u2200 (p : E \u00d7 E) (t : \u211d),\n      HasDerivAt (fun s => f (Access.Blow.arc s p)) ((fderiv \u211d f (Access.Blow.arc t p)) (Access.Blow.vel t p)) t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "ContDiff \u211d 1 f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.arc_continuous",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E],\n  Continuous fun q => Access.Blow.arc q.1 q.2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.arc_deriv",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (p : E \u00d7 E) (t : \u211d),\n  HasDerivAt (fun s => Access.Blow.arc s p) (Access.Blow.vel t p) t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.arc_integral",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {f : E \u2192 \u211d},\n  ContDiff \u211d 1 f \u2192\n    \u2200 (p : E \u00d7 E), f p.2 - f p.1 = \u222b (t : \u211d) in 0..Real.pi / 2, (fderiv \u211d f (Access.Blow.arc t p)) (Access.Blow.vel t p)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "ContDiff \u211d 1 f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.arc_speed",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] {f : E \u2192 \u211d},\n  ContDiff \u211d 1 f \u2192 \u2200 (p : E \u00d7 E), Continuous fun t => (fderiv \u211d f (Access.Blow.arc t p)) (Access.Blow.vel t p)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "ContDiff \u211d 1 f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.arc_start",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (p : E \u00d7 E), Access.Blow.arc 0 p = p.1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.arc_stop",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (p : E \u00d7 E),\n  Access.Blow.arc (Real.pi / 2) p = p.2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.blowup",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : FiniteDimensional \u211d E]\n  [inst_3 : MeasurableSpace E] [BorelSpace E] {A : Set E},\n  MeasurableSet A \u2192\n    \u2200 {s : \u211d},\n      0 \u2264 s \u2192\n        (ProbabilityTheory.stdGaussian E) A * (ProbabilityTheory.stdGaussian E) {x | s \u2264 Metric.infDist x A} \u2264\n          ENNReal.ofReal (Real.exp (-(2 * s ^ 2 / Real.pi ^ 2)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Blowup.2256263883._hygCtx._hyg.12",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Blowup.2256263883._hygCtx._hyg.21",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "hA",
+       "type": "MeasurableSet A",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.blowup_mat",
+     "statement": "\u2200 {\u03b9 : Type u_2} {\u03ba : Type u_3} [inst : Fintype \u03b9] [inst_1 : Fintype \u03ba] {A : Set (Matrix \u03b9 \u03ba \u211d)},\n  MeasurableSet A \u2192\n    \u2200 {s : \u211d},\n      0 \u2264 s \u2192\n        (Access.Exposure.gmat \u03b9 \u03ba) A *\n            (Access.Exposure.gmat \u03b9 \u03ba) {X | \u2200 Y \u2208 A, s ^ 2 \u2264 \u2211 i, (X i - Y i) \u2b1d\u1d65 (X i - Y i)} \u2264\n          ENNReal.ofReal (Real.exp (-(2 * s ^ 2 / Real.pi ^ 2)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "MeasurableSet A",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.difference_moment",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : FiniteDimensional \u211d E]\n  [inst_3 : MeasurableSpace E] [BorelSpace E] {f : E \u2192 \u211d} {L : NNReal},\n  LipschitzWith L f \u2192\n    \u222b\u207b (p : E \u00d7 E),\n        ENNReal.ofReal\n          (Real.exp (f p.2 - f p.1)) \u2202(ProbabilityTheory.stdGaussian E).prod (ProbabilityTheory.stdGaussian E) \u2264\n      ENNReal.ofReal (Real.exp (Real.pi ^ 2 * \u2191L ^ 2 / 8))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Blowup.242736103._hygCtx._hyg.12",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Blowup.242736103._hygCtx._hyg.21",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "LipschitzWith L f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.jensen_exp",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : MeasurableSpace \u03b1] {\u03bc : MeasureTheory.Measure \u03b1} [MeasureTheory.IsProbabilityMeasure \u03bc]\n  {f : \u03b1 \u2192 \u211d},\n  MeasureTheory.Integrable f \u03bc \u2192\n    ENNReal.ofReal (Real.exp (\u222b (x : \u03b1), f x \u2202\u03bc)) \u2264 \u222b\u207b (x : \u03b1), ENNReal.ofReal (Real.exp (f x)) \u2202\u03bc",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Blowup.3573458543._hygCtx._hyg.8",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "MeasureTheory.Integrable f \u03bc",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.lintegral_exp_dual",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : FiniteDimensional \u211d E]\n  [inst_3 : MeasurableSpace E] [BorelSpace E] (L : StrongDual \u211d E),\n  \u222b\u207b (y : E), ENNReal.ofReal (Real.exp (L y)) \u2202ProbabilityTheory.stdGaussian E = ENNReal.ofReal (Real.exp (\u2016L\u2016 ^ 2 / 2))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Blowup.827138013._hygCtx._hyg.12",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Blowup.827138013._hygCtx._hyg.21",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.map_dual_stdGaussian",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : FiniteDimensional \u211d E]\n  [inst_3 : MeasurableSpace E] [BorelSpace E] (L : StrongDual \u211d E),\n  MeasureTheory.Measure.map (\u21d1L) (ProbabilityTheory.stdGaussian E) = ProbabilityTheory.gaussianReal 0 (\u2016L\u2016 ^ 2).toNNReal",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Blowup.888385131._hygCtx._hyg.12",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Blowup.888385131._hygCtx._hyg.21",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.measurable_toMat",
+     "statement": "\u2200 {\u03b9 : Type u_2} {\u03ba : Type u_3}, Measurable Access.Blow.toMat",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.mollify",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [FiniteDimensional \u211d E]\n  [inst_3 : MeasurableSpace E] [BorelSpace E] {f : E \u2192 \u211d} {L : NNReal},\n  LipschitzWith L f \u2192 \u2200 {\u03b4 : \u211d}, 0 < \u03b4 \u2192 \u2203 g, ContDiff \u211d 1 g \u2227 LipschitzWith L g \u2227 \u2200 (x : E), |g x - f x| \u2264 \u2191L * \u03b4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Blowup.3064480809._hygCtx._hyg.12",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Blowup.3064480809._hygCtx._hyg.21",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "LipschitzWith L f",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b4",
+       "type": "0 < \u03b4",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.rotated_law",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : FiniteDimensional \u211d E]\n  [inst_3 : MeasurableSpace E] [BorelSpace E] (t : \u211d),\n  MeasureTheory.Measure.map (fun p => (Access.Blow.arc t p, Access.Blow.vel t p))\n      ((ProbabilityTheory.stdGaussian E).prod (ProbabilityTheory.stdGaussian E)) =\n    (ProbabilityTheory.stdGaussian E).prod (ProbabilityTheory.stdGaussian E)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Blowup.178674300._hygCtx._hyg.12",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Blowup.178674300._hygCtx._hyg.21",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.smooth_difference",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] [inst_2 : FiniteDimensional \u211d E]\n  [inst_3 : MeasurableSpace E] [BorelSpace E] {f : E \u2192 \u211d},\n  ContDiff \u211d 1 f \u2192\n    \u2200 {L : NNReal},\n      LipschitzWith L f \u2192\n        \u222b\u207b (p : E \u00d7 E),\n            ENNReal.ofReal\n              (Real.exp (f p.2 - f p.1)) \u2202(ProbabilityTheory.stdGaussian E).prod (ProbabilityTheory.stdGaussian E) \u2264\n          ENNReal.ofReal (Real.exp (Real.pi ^ 2 * \u2191L ^ 2 / 8))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Blowup.3719385624._hygCtx._hyg.12",
+       "type": "FiniteDimensional \u211d E",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Blowup.3719385624._hygCtx._hyg.21",
+       "type": "BorelSpace E",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "ContDiff \u211d 1 f",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "LipschitzWith L f",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.toMat_law",
+     "statement": "\u2200 {\u03b9 : Type u_2} {\u03ba : Type u_3} [inst : Fintype \u03b9] [inst_1 : Fintype \u03ba],\n  MeasureTheory.Measure.map Access.Blow.toMat (ProbabilityTheory.stdGaussian (EuclideanSpace \u211d (\u03b9 \u00d7 \u03ba))) =\n    Access.Exposure.gmat \u03b9 \u03ba",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Blow.vel_continuous",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E],\n  Continuous fun q => Access.Blow.vel q.1 q.2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Canopy.agree_iff",
+     "statement": "\u2200 {m b a : \u2115}, a \u2264 m \u2192 \u2200 {\u03b1 \u03b3 : Access.Grove.Leaf m b}, Access.Canopy.agree a \u03b1 \u03b3 \u2194 a \u2264 Access.Canopy.lev \u03b1 \u03b3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "a \u2264 m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Canopy.agree_mono",
+     "statement": "\u2200 {m b a a' : \u2115}, a \u2264 a' \u2192 \u2200 {\u03b1 \u03b3 : Access.Grove.Leaf m b}, Access.Canopy.agree a' \u03b1 \u03b3 \u2192 Access.Canopy.agree a \u03b1 \u03b3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "a \u2264 a'",
+       "type_truncated": false
+      },
+      {
+       "name": "h'",
+       "type": "Access.Canopy.agree a' \u03b1 \u03b3",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191k < a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Canopy.agree_zero",
+     "statement": "\u2200 {m b : \u2115} (\u03b1 \u03b3 : Access.Grove.Leaf m b), Access.Canopy.agree 0 \u03b1 \u03b3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2191k < 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Canopy.anc_eq",
+     "statement": "\u2200 {m b : \u2115} {a a' : Fin (m + 1)} {\u03b1 \u03b3 : Access.Grove.Leaf m b},\n  Access.Canopy.anc a \u03b1 = Access.Canopy.anc a' \u03b3 \u2194 a = a' \u2227 Access.Canopy.agree (\u2191a) \u03b1 \u03b3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Canopy.coef_dot",
+     "statement": "\u2200 {m b r : \u2115} (R B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d),\n  0 < m \u2192\n    (\u2200 a \u2264 m, (B a).transpose * B a = Access.Canopy.step R a) \u2192\n      \u2200 (j j' : Fin m) (\u03b1 \u03b3 : Access.Grove.Leaf m b) (v w : Fin r \u2192 \u211d),\n        Access.Canopy.coef B j \u03b1 v \u2b1d\u1d65 Access.Canopy.coef B j' \u03b3 w =\n          if j = j' \u2227 \u2191j < Access.Canopy.lev \u03b1 \u03b3 then\n            v \u2b1d\u1d65 (Access.Canopy.qc R m (\u2191j + 1) - Access.Canopy.qc R m \u2191j).mulVec w\n          else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "\u2200 a \u2264 m, (B a).transpose * B a = Access.Canopy.step R a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Canopy.coef_gram",
+     "statement": "\u2200 {m b r : \u2115} (R B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d),\n  (\u2200 a \u2264 m, (B a).transpose * B a = Access.Canopy.step R a) \u2192\n    (Access.Canopy.coefMat B m b).transpose * Access.Canopy.coefMat B m b = Access.Canopy.gramT R m b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hB",
+       "type": "\u2200 a \u2264 m, (B a).transpose * B a = Access.Canopy.step R a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Access.Canopy.coef_sum",
+     "statement": "\u2200 {m b r : \u2115} (B : \u2115 \u2192 Matrix (Fin r) (Fin r) \u211d) (j : Fin m) (\u03b1 : Access.Grove.Leaf m b) (v : Fin r \u2192 \u211d),\n  Access.Canopy.coef B j \u03b1 v = \u2211 k, v k \u2022 Access.Canopy.coef B j \u03b1 (Pi.single k 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
   "paper_mappings": null,
   "lean_files": 154,
   "lean_lines": 34673,
-  "build_seconds": 5400,
-  "build_errors": [],
+  "build_seconds": 13091,
   "custom_build": {
    "scope": "full",
-   "outcome": "incomplete",
+   "outcome": "passed",
    "description": "Run the clean verification script, regenerate the 483 modules from the two pinned companion libraries using the author's import rules, and independently compile and replay those modules and the 151 local modules.",
    "reference": "verify.py",
    "commands": [
@@ -1134133,12 +1135357,647 @@
      "import shutil,verify as v\noutside=v.inventory()[2]\np={x for x in outside if x.startswith('Pursuit')}\nbase=v.ROOT/'.lake/packages'\nv.copied(base/'ProjectionPursuit/lean',p,v.LEAN)\nf=base/'ProjectionAccess/lean'\nfor m in v.closure(f,outside-p): shutil.copy(f/(m+'.lean'),v.LEAN)"
     ]
    ],
-   "verified_modules": [],
+   "verified_modules": [
+    "Direction",
+    "Net",
+    "Reveal",
+    "Region",
+    "Couple",
+    "Rotation",
+    "Energy",
+    "Axes",
+    "Nodes",
+    "Average",
+    "Residual",
+    "Micro",
+    "Tail",
+    "Triangle",
+    "Marks",
+    "Powers",
+    "Hull",
+    "Foliage",
+    "Node",
+    "Select",
+    "Machine",
+    "Blowup",
+    "Hermitian",
+    "Shadow",
+    "PathSum",
+    "Construct",
+    "Mesh",
+    "Run",
+    "Smooth",
+    "Fields",
+    "Tests",
+    "Shade",
+    "Defect",
+    "Path",
+    "Past",
+    "Gibbs",
+    "Influence",
+    "Canopy",
+    "Cuts",
+    "Augment",
+    "Sums",
+    "Positive",
+    "Stride",
+    "Lift",
+    "Raster",
+    "Realize",
+    "Size",
+    "Normal",
+    "Positivity",
+    "Thicket",
+    "Predict",
+    "Good",
+    "Slack",
+    "Cone",
+    "Branching",
+    "Seed",
+    "Persist",
+    "Event",
+    "Cross",
+    "Common",
+    "Stable",
+    "Procedure",
+    "Trials",
+    "Escape",
+    "Absorb",
+    "Limit",
+    "Alignment",
+    "Cells",
+    "Block",
+    "Twin",
+    "Timber",
+    "Passes",
+    "Arbor",
+    "Transfer",
+    "Gauge",
+    "Groups",
+    "Confine",
+    "Samples",
+    "Steady",
+    "Plan",
+    "Replay",
+    "Small",
+    "Follow",
+    "Rows",
+    "Reach",
+    "Approx",
+    "Frame",
+    "Chrono",
+    "Decompose",
+    "Timely",
+    "Member",
+    "Assemble",
+    "Attain",
+    "Slim",
+    "Achieve",
+    "Prepend",
+    "Theorems",
+    "Summit",
+    "Seedwise",
+    "PursuitIsonormal",
+    "PursuitLogMean",
+    "PursuitCones",
+    "PursuitNet",
+    "PursuitTriangle",
+    "PursuitResponse",
+    "PursuitWass",
+    "PursuitGaussJensen",
+    "PursuitTrimCount",
+    "PursuitTrimSelect",
+    "PursuitGradient",
+    "PursuitLogDet",
+    "PursuitScale",
+    "PursuitRowSteady",
+    "PursuitPressureLimits",
+    "PursuitClockScalar",
+    "PursuitGaussianTest",
+    "PursuitTilt",
+    "PursuitReplica",
+    "PursuitSignScore",
+    "PursuitRenewal",
+    "PursuitSkew",
+    "PursuitFluct",
+    "PursuitThermal",
+    "PursuitNewReplica",
+    "PursuitShift",
+    "PursuitTailProduct",
+    "PursuitRecoverScore",
+    "PursuitSoftCouple",
+    "PursuitGaussConc",
+    "PursuitApproach",
+    "PursuitLinearGaussian",
+    "PursuitMarkStep",
+    "PursuitShared",
+    "PursuitSignDerivative",
+    "PursuitSignCoins",
+    "PursuitFieldMake",
+    "PursuitEnergy",
+    "PursuitThermostat",
+    "PursuitHeadIdentity",
+    "PursuitSplitRow",
+    "PursuitRetain",
+    "PursuitRowCovariance",
+    "PursuitPoissonTilt",
+    "PursuitFresh",
+    "PursuitReplicas",
+    "PursuitOrderedEquation",
+    "PursuitTrimRows",
+    "PursuitPoissonLaw",
+    "PursuitConditional",
+    "PursuitProbe",
+    "PursuitOrderedInverse",
+    "PursuitOpBound",
+    "PursuitTrimRefit",
+    "PursuitPointCounts",
+    "PursuitInsertion",
+    "PursuitBlend",
+    "PursuitThreeReplica",
+    "PursuitTrimTail",
+    "PursuitRanked",
+    "PursuitPosterior",
+    "PursuitBlendPart",
+    "PursuitRightLimits",
+    "PursuitTrimming",
+    "PursuitRankedLaw",
+    "PursuitBlendFlow",
+    "PursuitTangentInverse",
+    "PursuitTrimFrames",
+    "PursuitBranchLaw",
+    "PursuitBlendRise",
+    "PursuitPriceOrder",
+    "PursuitBranchLog",
+    "PursuitAverages",
+    "PursuitPriceEndpoint",
+    "PursuitSortPoints",
+    "PursuitSwap",
+    "PursuitPriceCertificate",
+    "PursuitBranch",
+    "PursuitCoin",
+    "PursuitPlateau",
+    "PursuitCampbell",
+    "PursuitPathBound",
+    "PursuitPoissonMoment",
+    "PursuitPoissonEmpty",
+    "PursuitArrival",
+    "PursuitTraceScore",
+    "PursuitFractionalMass",
+    "PursuitCounts",
+    "PursuitGenealogy",
+    "PursuitMassLog",
+    "PursuitTangent",
+    "PursuitMassSquare",
+    "PursuitFrameDiv",
+    "PursuitPressurePair",
+    "PursuitPairRule",
+    "PursuitChildTransport",
+    "PursuitFrameAction",
+    "PursuitTrialSupport",
+    "PursuitPriceSquare",
+    "PursuitClockLaw",
+    "PursuitOneSorter",
+    "PursuitFrameOrbit",
+    "PursuitPricePrimitive",
+    "PursuitClockSupport",
+    "PursuitClockQuantile",
+    "PursuitClockBoxes",
+    "PursuitClockMaximum",
+    "PursuitClockTerm",
+    "PursuitRecursiveStep",
+    "PursuitFrameHaar",
+    "PursuitPriceCurve",
+    "PursuitClockMatrix",
+    "PursuitClockRange",
+    "PursuitClockGG",
+    "PursuitClockTangent",
+    "PursuitAncestor",
+    "PursuitFrameBall",
+    "PursuitFrameIntegral",
+    "PursuitPriceResidual",
+    "PursuitClockOrder",
+    "PursuitKernels",
+    "PursuitClockLift",
+    "PursuitClockMap",
+    "PursuitSignEdges",
+    "PursuitDuplicate",
+    "PursuitCascadeLevel",
+    "PursuitAvg",
+    "PursuitFrameUnique",
+    "PursuitPriceComparison",
+    "PursuitSignNodes",
+    "PursuitUltrametric",
+    "PursuitTreeMass",
+    "PursuitOpSure",
+    "PursuitRecur",
+    "PursuitPriceZero",
+    "PursuitCascadeFamily",
+    "PursuitLimits",
+    "PursuitPriceInjective",
+    "PursuitCascadeBuild",
+    "PursuitFeasible",
+    "PursuitPriceStrict",
+    "PursuitCascadeRoot",
+    "PursuitMarked",
+    "PursuitPriceTrial",
+    "PursuitPriceDefect",
+    "PursuitCascadeValue",
+    "PursuitSched",
+    "PursuitPathCost",
+    "PursuitInterpolation",
+    "PursuitPriceReturn",
+    "PursuitLeafScore",
+    "PursuitPredict",
+    "PursuitGrid",
+    "PursuitPriceCompact",
+    "PursuitPriceCost",
+    "PursuitLeafTree",
+    "PursuitMerge",
+    "PursuitQuad",
+    "PursuitPathQuantile",
+    "PursuitClockEnd",
+    "PursuitLeafFlatten",
+    "PursuitCompare",
+    "PursuitControl",
+    "PursuitPerturb",
+    "PursuitClockPath",
+    "PursuitPathIdentify",
+    "PursuitLeafLaw",
+    "PursuitExists",
+    "PursuitPathSched",
+    "PursuitFit",
+    "PursuitPush",
+    "PursuitFlat",
+    "PursuitClockDecode",
+    "PursuitLeafDraw",
+    "PursuitCostPass",
+    "PursuitWalk",
+    "PursuitPick",
+    "PursuitFeed",
+    "PursuitClockSync",
+    "PursuitLeafDisorder",
+    "PursuitCool",
+    "PursuitCtrl",
+    "PursuitClockRefine",
+    "PursuitLeafSystem",
+    "PursuitCooled",
+    "PursuitReach",
+    "PursuitRecord",
+    "PursuitClockArray",
+    "PursuitHelly",
+    "PursuitLeafValue",
+    "PursuitSignSeeds",
+    "PursuitPlans",
+    "PursuitClockReadout",
+    "PursuitClockThree",
+    "PursuitBulk",
+    "PursuitLeafLimit",
+    "PursuitSignTree",
+    "PursuitPlanLimit",
+    "PursuitClockCompare",
+    "PursuitBulkLimit",
+    "PursuitGram",
+    "PursuitMatching",
+    "PursuitSignTrial",
+    "PursuitSeparate",
+    "PursuitClockBound",
+    "PursuitDrawn",
+    "PursuitGramPoly",
+    "PursuitLeafOrder",
+    "PursuitSignRule",
+    "PursuitCostform",
+    "PursuitLeafPermutation",
+    "PursuitLeafAncestry",
+    "PursuitLeafDensity",
+    "PursuitLeafNormalize",
+    "PursuitRankWindow",
+    "PursuitLeafConditional",
+    "PursuitRankSingle",
+    "PursuitLeafSamples",
+    "PursuitRankAction",
+    "PursuitDensityCopies",
+    "PursuitRankSeed",
+    "PursuitLeafReadout",
+    "PursuitRankRotate",
+    "PursuitLeafAnnealed",
+    "PursuitRankProduct",
+    "PursuitLeafMarginal",
+    "PursuitRankKernel",
+    "PursuitPoissonExist",
+    "PursuitSignDensity",
+    "PursuitLeafInvariant",
+    "PursuitRankBuild",
+    "PursuitSignPaths",
+    "PursuitDepthComparison",
+    "PursuitRankSeparate",
+    "PursuitSignAttachment",
+    "PursuitDeletion",
+    "PursuitSignExchange",
+    "PursuitColorShape",
+    "PursuitClockBare",
+    "PursuitSignClock",
+    "PursuitColorBias",
+    "PursuitClockDelete",
+    "PursuitWeakEquation",
+    "PursuitSignLayout",
+    "PursuitColorBelow",
+    "PursuitWeakRule",
+    "PursuitSignGrid",
+    "PursuitColorSplit",
+    "PursuitWeakSupport",
+    "PursuitSignBridge",
+    "PursuitColorRun",
+    "PursuitWeakEdges",
+    "PursuitColorModel",
+    "PursuitWeakGrid",
+    "PursuitColorCut",
+    "PursuitWeakClock",
+    "PursuitColorSchedule",
+    "PursuitColorGrid",
+    "PursuitColorCanonical",
+    "PursuitColorBridge",
+    "PursuitRankSource",
+    "PursuitPathMix",
+    "PursuitFieldCloud",
+    "PursuitPathLaw",
+    "PursuitLeafDraws",
+    "PursuitPathBranch",
+    "PursuitPathNode",
+    "PursuitBranches",
+    "PursuitGrove",
+    "PursuitBranchComp",
+    "PursuitBush",
+    "PursuitBranchAdd",
+    "PursuitBushLaw",
+    "PursuitGroveBoth",
+    "PursuitSway",
+    "PursuitTurned",
+    "PursuitSwayMean",
+    "PursuitTreeField",
+    "PursuitPairSplit",
+    "PursuitRootSteady",
+    "PursuitBushPush",
+    "PursuitGaussTilt",
+    "PursuitTurnedAll",
+    "PursuitStir",
+    "PursuitCropSplit",
+    "PursuitMute",
+    "PursuitStirProbe",
+    "PursuitRung",
+    "PursuitStirMiss",
+    "PursuitRungTest",
+    "PursuitStirArray",
+    "PursuitRungMany",
+    "PursuitRungFree",
+    "PursuitStirDefect",
+    "PursuitOneTree",
+    "PursuitStirMake",
+    "PursuitSeries",
+    "PursuitGaussQuad",
+    "PursuitSwing",
+    "PursuitSeriesLimit",
+    "PursuitRig",
+    "PursuitPolar",
+    "PursuitQuadStep",
+    "PursuitSwingRise",
+    "PursuitSeriesTree",
+    "PursuitRungPush",
+    "PursuitRigCore",
+    "PursuitSeriesFree",
+    "PursuitTrack",
+    "PursuitLanesMono",
+    "PursuitTreeChain",
+    "PursuitRigRow",
+    "PursuitTrackAvg",
+    "PursuitSeriesFit",
+    "PursuitClimb",
+    "PursuitRigSeries",
+    "PursuitTreeSum",
+    "PursuitTreeSwap",
+    "PursuitScene",
+    "PursuitPlain",
+    "PursuitBand",
+    "PursuitPlainPart",
+    "PursuitHoistForm",
+    "PursuitPlainTurn",
+    "PursuitSceneTurn",
+    "PursuitSceneTangent",
+    "PursuitSmoothPot",
+    "PursuitSceneNear",
+    "PursuitFrameField",
+    "PursuitSheeted",
+    "PursuitSceneSwing",
+    "PursuitBandTest",
+    "PursuitOneMore",
+    "PursuitTightEvent",
+    "PursuitMarch",
+    "PursuitSceneFlow",
+    "PursuitLarger",
+    "PursuitQuadTree",
+    "PursuitSettle",
+    "PursuitSceneChord",
+    "PursuitHoist",
+    "PursuitLargerLaw",
+    "PursuitFieldValue",
+    "PursuitQuadLow",
+    "PursuitSettled",
+    "PursuitBandFlow",
+    "PursuitFrameExist",
+    "PursuitFieldLimit",
+    "PursuitCubeLow",
+    "PursuitMarchTrace",
+    "PursuitHoistFlow",
+    "PursuitStepPrice",
+    "PursuitSummit",
+    "PursuitMarchTangent",
+    "PursuitMarchPair",
+    "PursuitMarchSlope",
+    "PursuitSceneSeries",
+    "PursuitPlan",
+    "PursuitSceneEnd",
+    "PursuitKnob",
+    "PursuitTreeGrid",
+    "PursuitSceneRows",
+    "PursuitSceneFlat",
+    "PursuitStepMatch",
+    "PursuitTwoSystems",
+    "PursuitPathTree",
+    "PursuitRaise",
+    "PursuitUpperBound",
+    "PursuitRaiseEnds",
+    "PursuitCrown",
+    "PursuitRaiseStep",
+    "PursuitSpinLow",
+    "PursuitLoss",
+    "PursuitLowerPath",
+    "PursuitFloors",
+    "PursuitRowBlend",
+    "PursuitRaiseLow",
+    "PursuitGainLow",
+    "PursuitLevMeas",
+    "PursuitLowerBound",
+    "PursuitRowLimit",
+    "PursuitLipLimit",
+    "PursuitRowSure",
+    "PursuitMarkedFormula",
+    "Prices",
+    "Geometry",
+    "Descent",
+    "Shrink",
+    "Patch",
+    "TameEvent",
+    "RowCorrection",
+    "Pursue",
+    "Learn",
+    "ScoreLaw",
+    "HeatDrop",
+    "HeatShape",
+    "PriceList",
+    "PriceOrder",
+    "PriceTrack",
+    "NextStep",
+    "BandCost",
+    "GaussFacts",
+    "Envelope",
+    "CoverMass",
+    "MassLimit",
+    "HeightLimit",
+    "Necessity",
+    "Moments",
+    "RowEnergy",
+    "Permute",
+    "Lists",
+    "Counting",
+    "Survival",
+    "Thinning",
+    "Survivors",
+    "RoundFit",
+    "RoundBound",
+    "RoundCount",
+    "FirstMoment",
+    "DirectionLaw",
+    "PairBand",
+    "SecondMoment",
+    "SearchCapacity",
+    "SearchLimit",
+    "RoundFail",
+    "Excess",
+    "Columns",
+    "Renew",
+    "Stage",
+    "Chain",
+    "CostBound",
+    "Blocks",
+    "Phase",
+    "Growth",
+    "LearnChain",
+    "SmoothStep",
+    "Dims",
+    "NoiseStable",
+    "Nudge",
+    "FullNear",
+    "Move",
+    "Reserve",
+    "Settle",
+    "Start",
+    "RowRounds",
+    "Bounded",
+    "Compact",
+    "Wide",
+    "Caught",
+    "Approached",
+    "Dyadic",
+    "PositiveMass",
+    "Control",
+    "SeedMix",
+    "Outside",
+    "Coarse",
+    "Attained",
+    "NearPlan",
+    "FirmPlan",
+    "PlanSeeds",
+    "Success",
+    "Cut",
+    "StableBand",
+    "Sway",
+    "Calm",
+    "Stages",
+    "Partner",
+    "Guide",
+    "Seeded",
+    "Tags",
+    "CalmStart",
+    "CalmRounds",
+    "BandRounds",
+    "Motion",
+    "Records",
+    "GridLimit",
+    "GridPrice",
+    "PriceMix",
+    "ManyPrices",
+    "FreePrice",
+    "StepPrice",
+    "FreeHeight",
+    "FreeSearch",
+    "RateClock",
+    "TimeChange",
+    "Isogauss",
+    "MotionExists",
+    "Caged",
+    "CoarseView",
+    "CoarseRows",
+    "FreeCapacity",
+    "Horizon",
+    "GridBound",
+    "ListFail",
+    "ListFit",
+    "StieltjesSum",
+    "MatrixPrice",
+    "MatrixParts",
+    "PathMotion",
+    "PathWalk",
+    "PathRows",
+    "PathRealize",
+    "WideLists",
+    "WideCompact",
+    "RegionCompact",
+    "PathLimit",
+    "PathJoin",
+    "PathVectors",
+    "PathExists",
+    "PathForward",
+    "PathSplit",
+    "PathRamp",
+    "PathConverse",
+    "OneSchedule",
+    "QueryAdaptive",
+    "QueryTensor",
+    "QueryGrow",
+    "QueryPick",
+    "QueryState",
+    "QueryInv",
+    "QueryMoves",
+    "QueryChain",
+    "QueryWalk",
+    "QueryRounding",
+    "QueryOpnorm",
+    "QueryCover",
+    "QueryCouple",
+    "QuerySurvey",
+    "QueryProtocol",
+    "QuerySimulation",
+    "QueryConfined",
+    "QueryCapacity",
+    "SmallMargin",
+    "StableCapacity",
+    "StableLists"
+   ],
    "expected_modules": 634
   },
   "challenge_sorries": 0,
-  "checked_at": "2026-12-29T12:23:56Z",
-  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52504531930"
+  "checked_at": "2026-12-29T16:10:34Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52520681016"
  },
  "joshnunley/entropy-deviations": {
   "repo": "joshnunley/entropy-deviations",
