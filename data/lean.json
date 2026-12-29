@@ -395948,6 +395948,864 @@
   "checked_at": "2026-12-29T07:22:17Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52469792671"
  },
+ "ZackaryLoevseth/q88-directed-path-certificate-lean": {
+  "repo": "ZackaryLoevseth/q88-directed-path-certificate-lean",
+  "path": "",
+  "commit": "8059402441dd7fd93242ac3c09c5a48c54b8a635",
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 83,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "verification"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "source": "pinned revision",
+  "requested_commit": "8059402441dd7fd93242ac3c09c5a48c54b8a635",
+  "theorems": 83,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 31,
+   "definitions": 11,
+   "types": 1,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 31,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "Q88.branch_coverage",
+     "statement": "\u2200 {U : Type u_1} {V : Type u_2} [inst : Fintype U] [Fintype V] [DecidableEq U] [DecidableEq V] {req : U \u2192 U \u2192 Prop}\n  {arc : V \u2192 V \u2192 Prop} [inst_4 : DecidableRel req] [DecidableRel arc] {f : U \u2192 V},\n  Q88.Realizes req arc f \u2192\n    Q88.ThreeOutneighbors arc \u2192\n      \u2200 (u : U) (S : Finset U) (allowFresh : Bool) (H : Finset U),\n        H = Finset.filter (req u) Finset.univ \u2192\n          H.card < 3 \u2192\n            (\u2200 (w : U), arc (f u) (f w) \u2192 w \u2209 H \u2192 w \u2208 S) \u2192\n              (\u2200 (v : V), arc (f u) v \u2192 (\u2200 (x : U), f x \u2260 v) \u2192 allowFresh = true) \u2192\n                \u2203 j T g,\n                  j \u2264 3 - H.card \u2227\n                    T.card = 3 - H.card - j \u2227\n                      T \u2286 S \u2227\n                        (allowFresh = false \u2192 j = 0) \u2227\n                          Q88.Realizes (Q88.ChildReq (Fin j) req u fun w => w \u2208 T) arc (Sum.elim f g)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "Q88.Realizes req arc f",
+       "type_truncated": false
+      },
+      {
+       "name": "out",
+       "type": "Q88.ThreeOutneighbors arc",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "H = Finset.filter (req u) Finset.univ",
+       "type_truncated": false
+      },
+      {
+       "name": "deficient",
+       "type": "H.card < 3",
+       "type_truncated": false
+      },
+      {
+       "name": "old_allowed",
+       "type": "\u2200 (w : U), arc (f u) (f w) \u2192 w \u2209 H \u2192 w \u2208 S",
+       "type_truncated": false
+      },
+      {
+       "name": "fresh_allowed",
+       "type": "\u2200 (v : V), arc (f u) v \u2192 (\u2200 (x : U), f x \u2260 v) \u2192 allowFresh = true",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.heads_card_ge_three",
+     "statement": "\u2200 {V : Type u_1} [inst : Fintype V] [DecidableEq V] {arc : V \u2192 V \u2192 Prop} [inst_2 : DecidableRel arc],\n  Q88.ThreeOutneighbors arc \u2192 \u2200 (u : V), 3 \u2264 (Finset.filter (arc u) Finset.univ).card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Q88.ThreeOutneighbors arc",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.incoming_exact13",
+     "statement": "\u2200 (u v : Fin 13), Q88.arc13 u v \u2194 u = Q88.shift13 v 12 \u2228 u = Q88.shift13 v 11 \u2228 u = Q88.shift13 v 10",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.long_witness_contains_head",
+     "statement": "\u2200 {U : Type u_1} {V : Type u_2} {req : U \u2192 U \u2192 Prop} {arc : V \u2192 V \u2192 Prop} {f : U \u2192 V},\n  Q88.Realizes req arc f \u2192\n    \u00acQ88.SimplePath arc 12 \u2192\n      \u2200 {u : U} {p : Fin 12 \u2192 U}, Q88.LongWitness req u p \u2192 \u2200 {v : V}, arc (f u) v \u2192 \u2203 i, f (p i) = v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "Q88.Realizes req arc f",
+       "type_truncated": false
+      },
+      {
+       "name": "noPath",
+       "type": "\u00acQ88.SimplePath arc 12",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "Q88.LongWitness req u p",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "arc (f u) v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.outgoing_exact13",
+     "statement": "\u2200 (u v : Fin 13), Q88.arc13 u v \u2194 v = Q88.shift13 u 1 \u2228 v = Q88.shift13 u 2 \u2228 v = Q88.shift13 u 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.rule1_exclusion",
+     "statement": "\u2200 {V : Type u_1} {arc : V \u2192 V \u2192 Prop} {k : \u2115},\n  (\u2200 (j : \u2115), 2 \u2264 j \u2192 j \u2264 4 \u2192 \u00acQ88.SimpleCycle arc j) \u2192\n    1 \u2264 k \u2192\n      k \u2264 3 \u2192\n        \u2200 (f : Fin (k + 1) \u2192 V),\n          Function.Injective f \u2192 (\u2200 (i : Fin k), arc (f i.castSucc) (f i.succ)) \u2192 \u00acarc (f (Fin.last k)) (f 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "girth",
+       "type": "\u2200 (j : \u2115), 2 \u2264 j \u2192 j \u2264 4 \u2192 \u00acQ88.SimpleCycle arc j",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hk3",
+       "type": "k \u2264 3",
+       "type_truncated": false
+      },
+      {
+       "name": "inj",
+       "type": "Function.Injective f",
+       "type_truncated": false
+      },
+      {
+       "name": "edges",
+       "type": "\u2200 (i : Fin k), arc (f i.castSucc) (f i.succ)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "arc (f (Fin.last k)) (f 0)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.rule2_exclusion",
+     "statement": "\u2200 {V : Type u_1} {arc : V \u2192 V \u2192 Prop},\n  \u00acQ88.SimplePath arc 12 \u2192\n    \u2200 (f : Fin 12 \u2192 V),\n      Function.Injective f \u2192\n        (\u2200 (i : Fin 11), arc (f i.castSucc) (f i.succ)) \u2192 \u2200 (w : V), arc (f (Fin.last 11)) w \u2192 \u2203 i, f i = w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "noPath",
+       "type": "\u00acQ88.SimplePath arc 12",
+       "type_truncated": false
+      },
+      {
+       "name": "inj",
+       "type": "Function.Injective f",
+       "type_truncated": false
+      },
+      {
+       "name": "edges",
+       "type": "\u2200 (i : Fin 11), arc (f i.castSucc) (f i.succ)",
+       "type_truncated": false
+      },
+      {
+       "name": "edge",
+       "type": "arc (f (Fin.last 11)) w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.sharp_witness13",
+     "statement": "Q88.Oriented Q88.arc13 \u2227\n  Q88.ThreeOutneighbors Q88.arc13 \u2227\n    (\u2200 (k : \u2115), 1 \u2264 k \u2192 k \u2264 4 \u2192 \u00acQ88.SimpleCycle Q88.arc13 k) \u2227\n      Q88.SimpleCycle Q88.arc13 5 \u2227 Q88.SimplePath Q88.arc13 12 \u2227 \u2200 (k : \u2115), Q88.SimplePath Q88.arc13 k \u2192 k \u2264 12",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.short_witness_excludes",
+     "statement": "\u2200 {U : Type u_1} {V : Type u_2} {req : U \u2192 U \u2192 Prop} {arc : V \u2192 V \u2192 Prop} {f : U \u2192 V},\n  Q88.Realizes req arc f \u2192\n    (\u2200 (k : \u2115), 2 \u2264 k \u2192 k \u2264 4 \u2192 \u00acQ88.SimpleCycle arc k) \u2192 \u2200 {u w : U}, Q88.ShortWitness req u w \u2192 \u00acarc (f u) (f w)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "Q88.Realizes req arc f",
+       "type_truncated": false
+      },
+      {
+       "name": "girth",
+       "type": "\u2200 (k : \u2115), 2 \u2264 k \u2192 k \u2264 4 \u2192 \u00acQ88.SimpleCycle arc k",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "Q88.ShortWitness req u w",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "arc (f u) (f w)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.stronglyConnected13",
+     "statement": "\u2200 (u v : Fin 13), \u2203 k, Q88.Walk Q88.arc13 k u v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.witnessed_branch_coverage",
+     "statement": "\u2200 {U : Type u_1} {V : Type u_2} [inst : Fintype U] [Fintype V] [DecidableEq U] [DecidableEq V] {req : U \u2192 U \u2192 Prop}\n  {arc : V \u2192 V \u2192 Prop} [inst_4 : DecidableRel req] [DecidableRel arc] {f : U \u2192 V},\n  Q88.Realizes req arc f \u2192\n    Q88.ThreeOutneighbors arc \u2192\n      (\u2200 (v : V), \u00acarc v v) \u2192\n        (\u2200 (k : \u2115), 2 \u2264 k \u2192 k \u2264 4 \u2192 \u00acQ88.SimpleCycle arc k) \u2192\n          \u00acQ88.SimplePath arc 12 \u2192\n            \u2200 (u : U) (H : Finset U),\n              H = Finset.filter (req u) Finset.univ \u2192\n                H.card < 3 \u2192\n                  \u2200 (supShort : U \u2192 Prop) (supLong : (Fin 12 \u2192 U) \u2192 Prop),\n                    (\u2200 (w : U), supShort w \u2192 Q88.ShortWitness req u w) \u2192\n                      (\u2200 (p : Fin 12 \u2192 U), supLong p \u2192 Q88.LongWitness req u p) \u2192\n                        \u2203 j T g,\n                          j \u2264 3 - H.card \u2227\n                            T.card = 3 - H.card - j \u2227\n                              (\u2200 w \u2208 T, Q88.allowedOld u H supShort supLong w) \u2227\n                                ((\u2203 p, supLong p) \u2192 j = 0) \u2227\n                                  Q88.Realizes (Q88.ChildReq (Fin j) req u fun w => w \u2208 T) arc (Sum.elim f g)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "Q88.Realizes req arc f",
+       "type_truncated": false
+      },
+      {
+       "name": "out",
+       "type": "Q88.ThreeOutneighbors arc",
+       "type_truncated": false
+      },
+      {
+       "name": "loopless",
+       "type": "\u2200 (v : V), \u00acarc v v",
+       "type_truncated": false
+      },
+      {
+       "name": "girth",
+       "type": "\u2200 (k : \u2115), 2 \u2264 k \u2192 k \u2264 4 \u2192 \u00acQ88.SimpleCycle arc k",
+       "type_truncated": false
+      },
+      {
+       "name": "noPath",
+       "type": "\u00acQ88.SimplePath arc 12",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "H = Finset.filter (req u) Finset.univ",
+       "type_truncated": false
+      },
+      {
+       "name": "deficient",
+       "type": "H.card < 3",
+       "type_truncated": false
+      },
+      {
+       "name": "validShort",
+       "type": "\u2200 (w : U), supShort w \u2192 Q88.ShortWitness req u w",
+       "type_truncated": false
+      },
+      {
+       "name": "validLong",
+       "type": "\u2200 (p : Fin 12 \u2192 U), supLong p \u2192 Q88.LongWitness req u p",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.arc_shift",
+     "statement": "\u2200 (u : Fin 13) (s : \u2115), 1 \u2264 s \u2192 s \u2264 3 \u2192 Q88.arc13 u (Q88.shift13 u s)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "1 \u2264 s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "s \u2264 3",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.cycle5",
+     "statement": "Q88.SimpleCycle Q88.arc13 5",
+     "expanded_statement": "1 \u2264 5 \u2227 \u2203 f, Function.Injective f \u2227 \u2200 (i : Fin 5), Q88.arc13 (f i) (f \u27e8(\u2191i + 1) % 5, \u22ef\u27e9)",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.cycle_gives_closed_walk",
+     "statement": "\u2200 {V : Type u_1} {arc : V \u2192 V \u2192 Prop} {k : \u2115}, Q88.SimpleCycle arc k \u2192 \u2203 v, Q88.Walk arc k v v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Q88.SimpleCycle arc k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.exclude_parent",
+     "statement": "\u2200 {C : Type u_1} (parent : Prop) (child : C \u2192 Prop), (parent \u2192 \u2203 c, child c) \u2192 (\u2200 (c : C), \u00acchild c) \u2192 \u00acparent",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "cover",
+       "type": "parent \u2192 \u2203 c, child c",
+       "type_truncated": false
+      },
+      {
+       "name": "excluded",
+       "type": "\u2200 (c : C), \u00acchild c",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "parent",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.extend_child_realization",
+     "statement": "\u2200 {U : Type u_1} {V : Type u_2} {F : Type u_3} {req : U \u2192 U \u2192 Prop} {arc : V \u2192 V \u2192 Prop} {f : U \u2192 V},\n  Q88.Realizes req arc f \u2192\n    \u2200 (u : U) (oldHeads : U \u2192 Prop) (g : F \u2192 V),\n      Function.Injective g \u2192\n        (\u2200 (x : U) (y : F), f x \u2260 g y) \u2192\n          (\u2200 (v : U), oldHeads v \u2192 arc (f u) (f v)) \u2192\n            (\u2200 (y : F), arc (f u) (g y)) \u2192 Q88.Realizes (Q88.ChildReq F req u oldHeads) arc (Sum.elim f g)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Q88.Realizes req arc f",
+       "type_truncated": false
+      },
+      {
+       "name": "ginj",
+       "type": "Function.Injective g",
+       "type_truncated": false
+      },
+      {
+       "name": "fresh",
+       "type": "\u2200 (x : U) (y : F), f x \u2260 g y",
+       "type_truncated": false
+      },
+      {
+       "name": "oldEdges",
+       "type": "\u2200 (v : U), oldHeads v \u2192 arc (f u) (f v)",
+       "type_truncated": false
+      },
+      {
+       "name": "newEdges",
+       "type": "\u2200 (y : F), arc (f u) (g y)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.extend_simple_path",
+     "statement": "\u2200 {V : Type u_1} {arc : V \u2192 V \u2192 Prop} {k : \u2115} (f : Fin (k + 1) \u2192 V),\n  Function.Injective f \u2192\n    (\u2200 (i : Fin k), arc (f i.castSucc) (f i.succ)) \u2192\n      \u2200 (w : V), (\u2200 (i : Fin (k + 1)), f i \u2260 w) \u2192 arc (f (Fin.last k)) w \u2192 Q88.SimplePath arc (k + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inj",
+       "type": "Function.Injective f",
+       "type_truncated": false
+      },
+      {
+       "name": "edges",
+       "type": "\u2200 (i : Fin k), arc (f i.castSucc) (f i.succ)",
+       "type_truncated": false
+      },
+      {
+       "name": "fresh",
+       "type": "\u2200 (i : Fin (k + 1)), f i \u2260 w",
+       "type_truncated": false
+      },
+      {
+       "name": "lastEdge",
+       "type": "arc (f (Fin.last k)) w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.maps_simple_path",
+     "statement": "\u2200 {U : Type u_1} {V : Type u_2} {req : U \u2192 U \u2192 Prop} {arc : V \u2192 V \u2192 Prop} {f : U \u2192 V},\n  Q88.Realizes req arc f \u2192 \u2200 {k : \u2115}, Q88.SimplePath req k \u2192 Q88.SimplePath arc k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Q88.Realizes req arc f",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "Q88.SimplePath req k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.maps_walk",
+     "statement": "\u2200 {U : Type u_1} {V : Type u_2} {req : U \u2192 U \u2192 Prop} {arc : V \u2192 V \u2192 Prop} {f : U \u2192 V},\n  Q88.Realizes req arc f \u2192 \u2200 {k : \u2115} {u v : U}, Q88.Walk req k u v \u2192 Q88.Walk arc k (f u) (f v)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Q88.Realizes req arc f",
+       "type_truncated": false
+      },
+      {
+       "name": "p",
+       "type": "Q88.Walk req k u v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.no_longer_path13",
+     "statement": "\u2200 (k : \u2115), Q88.SimplePath Q88.arc13 k \u2192 k \u2264 12",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Q88.SimplePath Q88.arc13 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.no_short_closed_walk13",
+     "statement": "\u2200 (k : \u2115), 1 \u2264 k \u2192 k \u2264 4 \u2192 \u2200 (v : Fin 13), \u00acQ88.Walk Q88.arc13 k v v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hk4",
+       "type": "k \u2264 4",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Q88.Walk Q88.arc13 k v v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.no_short_cycle13",
+     "statement": "\u2200 (k : \u2115), 1 \u2264 k \u2192 k \u2264 4 \u2192 \u00acQ88.SimpleCycle Q88.arc13 k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hk4",
+       "type": "k \u2264 4",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Q88.SimpleCycle Q88.arc13 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.oriented13",
+     "statement": "Q88.Oriented Q88.arc13",
+     "expanded_statement": "(\u2200 (v : Fin 13), \u00acQ88.arc13 v v) \u2227 \u2200 (u v : Fin 13), Q88.arc13 u v \u2192 \u00acQ88.arc13 v u",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.path12",
+     "statement": "Q88.SimplePath Q88.arc13 12",
+     "expanded_statement": "\u2203 f, Function.Injective f \u2227 \u2200 (i : Fin 12), Q88.arc13 (f i.castSucc) (f i.succ)",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.path_closing_cycle",
+     "statement": "\u2200 {V : Type u_1} {arc : V \u2192 V \u2192 Prop} {k : \u2115} (f : Fin (k + 1) \u2192 V),\n  Function.Injective f \u2192\n    (\u2200 (i : Fin k), arc (f i.castSucc) (f i.succ)) \u2192 arc (f (Fin.last k)) (f 0) \u2192 Q88.SimpleCycle arc (k + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inj",
+       "type": "Function.Injective f",
+       "type_truncated": false
+      },
+      {
+       "name": "edges",
+       "type": "\u2200 (i : Fin k), arc (f i.castSucc) (f i.succ)",
+       "type_truncated": false
+      },
+      {
+       "name": "back",
+       "type": "arc (f (Fin.last k)) (f 0)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.predecessors_distinct13",
+     "statement": "\u2200 (v : Fin 13),\n  Q88.shift13 v 12 \u2260 Q88.shift13 v 11 \u2227 Q88.shift13 v 12 \u2260 Q88.shift13 v 10 \u2227 Q88.shift13 v 11 \u2260 Q88.shift13 v 10",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.shift_distinct",
+     "statement": "\u2200 (u : Fin 13) (s t : \u2115), s \u2264 3 \u2192 t \u2264 3 \u2192 s \u2260 t \u2192 Q88.shift13 u s \u2260 Q88.shift13 u t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "s \u2264 3",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "t \u2264 3",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "s \u2260 t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Q88.shift13 u s = Q88.shift13 u t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.threeOutneighbors13",
+     "statement": "Q88.ThreeOutneighbors Q88.arc13",
+     "expanded_statement": "\u2200 (u : Fin 13), \u2203 v w z, Q88.arc13 u v \u2227 Q88.arc13 u w \u2227 Q88.arc13 u z \u2227 v \u2260 w \u2227 v \u2260 z \u2227 w \u2260 z",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.walk13_shift",
+     "statement": "\u2200 (k : \u2115) (u : Fin 13), Q88.Walk Q88.arc13 k u (Q88.shift13 u k)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.walk13_step_sum",
+     "statement": "\u2200 {k : \u2115} {u v : Fin 13}, Q88.Walk Q88.arc13 k u v \u2192 \u2203 s, k \u2264 s \u2227 s \u2264 3 * k \u2227 (\u2191u + s) % 13 = \u2191v",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "p",
+       "type": "Q88.Walk Q88.arc13 k u v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q88.walk_of_sequence",
+     "statement": "\u2200 {V : Type u_1} {arc : V \u2192 V \u2192 Prop} (n : \u2115) (f : \u2115 \u2192 V), (\u2200 i < n, arc (f i) (f (i + 1))) \u2192 Q88.Walk arc n (f 0) (f n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "edges",
+       "type": "\u2200 i < n, arc (f i) (f (i + 1))",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": true
+  },
+  "paper_mappings": null,
+  "lean_files": 2,
+  "lean_lines": 756,
+  "build_seconds": 3,
+  "challenge_sorries": 11,
+  "checked_at": "2026-12-29T07:23:01Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52469792671"
+ },
  "ZackaryLoevseth/star-coloring-lean": {
   "repo": "ZackaryLoevseth/star-coloring-lean",
   "path": "",
