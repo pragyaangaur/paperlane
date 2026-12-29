@@ -1815045,6 +1815045,836 @@
    }
   }
  ],
+ "zxcipo753/pate-permanental-dominance-all-orders-log-convexity": [
+  {
+   "checked_at": "2026-12-29T11:03:06Z",
+   "commit": "e31797fa38cb8f5a1b0fd352a8b07ac0697988f2",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 2886,
+   "declarations": {
+    "theorems": 1730,
+    "definitions": 453,
+    "types": 6,
+    "axioms": 0
+   },
+   "build_seconds": 330,
+   "lean_files": 220,
+   "lean_lines": 36003,
+   "toolchain": "leanprover/lean4:v4.35.0",
+   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "zxcipo753/pate-permanental-dominance-all-orders-log-convexity",
+    "path": "lean",
+    "commit": "e31797fa38cb8f5a1b0fd352a8b07ac0697988f2",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 425,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "lean/audit"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 2886,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 1730,
+     "definitions": 453,
+     "types": 6,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 1730,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "PateAllOrders.Audit.spec_gate_conditional_centering",
+       "statement": "PateAllOrders.SpecGate.conditional_centering =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n              have rS := fun S => Module.finrank ℂ ↥(Submodule.span ℂ (v '' ↑S));\n              have inDom := fun p =>\n                (∀ (i : Fin m), 0 < p i) ∧ ∀ (S : Finset (Fin m)), S.Nonempty → ∑ i ∈ S, p i < ↑(rS S);\n              have H := fun y => (1 + ∑ i, ↑(Real.exp (y i)) • Matrix.vecMulVec (v i) (star (v i))).det.re;\n              have Z := fun p => ∫ (y : Fin m → ℝ), Real.exp (∑ i, p i * y i) / H y;\n              have calL := fun p => Real.log (Z p) - ∑ i, Real.log (Real.Gamma (p i) * Real.Gamma (1 - p i));\n              (∀ (p : Fin m → ℝ),\n                  (∀ (i : Fin m), 0 < p i) →\n                    (MeasureTheory.Integrable (fun z => g z * ∏ i, (‖l i z‖ ^ 2) ^ (-p i)) MeasureTheory.volume ↔\n                      inDom p)) ∧\n                ∀ (p : Fin m → ℝ),\n                  inDom p →\n                    (∏ i, Real.Gamma (p i)) * ∫ (z : Fin d → ℂ), g z * ∏ i, (‖l i z‖ ^ 2) ^ (-p i) = Z p ∧\n                      ∀ (h : Fin m → ℝ),\n                        (∀ (i : Fin m), 0 ≤ h i) →\n                          0 ≤ iteratedDeriv 2 (fun t => calL fun i => p i + t * h i) 0 ∧\n                            ((∀ (i : Fin m), 0 < h i) →\n                              ¬diag → 0 < iteratedDeriv 2 (fun t => calL fun i => p i + t * h i) 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_curvature_coefficient",
+       "statement": "PateAllOrders.SpecGate.curvature_coefficient =\n  have δ := fun s => (s ^ 4 + 4 * s ^ 3 - 5 * s + 3) / (12 * (s + 2) * (s ^ 2 + 5 * s + 5));\n  have C := fun s => s / (s + 1) / s ^ 2 * min (s / (12 * ((s + 2) / (s + 1)))) (δ s);\n  Filter.Tendsto C (nhdsWithin 0 (Set.Ioi 0)) (nhds (1 / 24)) ∧\n    ∀ (s : ℝ), 0 < s → (s < 1 → 0 < δ s ∧ 0 < C s) ∧ 0 < if s < 1 then C s else 1 / (12 * s ^ 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_diagonal_limits",
+       "statement": "PateAllOrders.SpecGate.diagonal_limits =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n              have L := fun t => Real.log (q t);\n              have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n              have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n              have u := fun i z => ‖l i z‖ ^ 2 / (M i i).re;\n              have w := fun s z => g z * ‖f z‖ ^ (2 * s);\n              diag →\n                (ConvexOn ℝ (Set.Ici 0) L ∧\n                    (∀ (s : ℝ), 0 < s → deriv L s = Real.log R ∧ iteratedDeriv 2 L s = 0) ∧\n                      ∀ (x y : ℝ), 0 ≤ x → x ≤ y → q y = R ^ (y - x) * q x) ∧\n                  (∀ (s : ℝ),\n                      0 < s →\n                        ∀ (b : ℝ),\n                          ↑m * ((∫ (t : ℝ) in Set.Ioi 0, t ^ s * Real.exp (-t) / (t + b) ^ 2) / Real.Gamma (1 + s)) -\n                              ∑ i, (∫ (z : Fin d → ℂ), w s z / (u i z + b) ^ 2) / ∫ (z : Fin d → ℂ), w s z =\n                            0) ∧\n                    ∀ (α : Fin m → ℝ),\n                      (∀ (i : Fin m), 0 < α i) →\n                        have Lα := fun t =>\n                          Real.log\n                            ((∫ (z : Fin d → ℂ), g z * ∏ i, ‖l i z‖ ^ (2 * (t * α i))) / ∏ i, Real.Gamma (1 + t * α i));\n                        ConvexOn ℝ (Set.Ici 0) Lα ∧ ∀ (t : ℝ), 0 < t → iteratedDeriv 2 Lα t = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_extreme_grams",
+       "statement": "PateAllOrders.SpecGate.extreme_grams =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            have l := fun i z => ∑ j, star (v i j) * z j;\n            have f := fun z => ∏ i, l i z;\n            have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n            have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n            have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n            have P := M.permanent.re;\n            have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n            (diag → R = P ∧ ∀ (s : ℝ), 0 ≤ s → q s = P ^ s) ∧\n              (M.rank = 1 →\n                ∀ (s : ℝ), 0 ≤ s → q s = (∏ i, (M i i).re) ^ s * Real.Gamma (1 + ↑m * s) / Real.Gamma (1 + s) ^ m)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_first_center",
+       "statement": "PateAllOrders.SpecGate.first_center =\n  ∀ (m : ℕ),\n    0 < m →\n      ∀ (M : Matrix (Fin m) (Fin m) ℂ),\n        M.PosSemidef →\n          have F := fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.re;\n          have Q := fun k => F k / ↑k.factorial ^ m;\n          have P := M.permanent.re;\n          have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n          P ^ 2 ≤ Q 2 ∧ (Q 2 = P ^ 2 ↔ diag ∨ ∃ i, M i i = 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_fixed_positive_rays",
+       "statement": "PateAllOrders.SpecGate.fixed_positive_rays =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              ∀ (α : Fin m → ℝ),\n                (∀ (i : Fin m), 0 < α i) →\n                  have l := fun i z => ∑ j, star (v i j) * z j;\n                  have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                  have w := fun t z => g z * ∏ i, ‖l i z‖ ^ (2 * (t * α i));\n                  have L := fun t => Real.log ((∫ (z : Fin d → ℂ), w t z) / ∏ i, Real.Gamma (1 + t * α i));\n                  have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n                  have u := fun i z => ‖l i z‖ ^ 2 / (M i i).re;\n                  have δ := fun s => (s ^ 4 + 4 * s ^ 3 - 5 * s + 3) / (12 * (s + 2) * (s ^ 2 + 5 * s + 5));\n                  have C := fun s => s / (s + 1) / s ^ 2 * min (s / (12 * ((s + 2) / (s + 1)))) (δ s);\n                  have D := fun t i => 1 - t * α i * ((∫ (z : Fin d → ℂ), w t z / u i z) / ∫ (z : Fin d → ℂ), w t z);\n                  have K := fun t i => if 1 ≤ t * α i then 1 / (12 * t ^ 2) else α i ^ 2 * C (t * α i);\n                  ConvexOn ℝ (Set.Ici 0) L ∧\n                    ∀ (t : ℝ),\n                      0 < t →\n                        (∀ (i : Fin m), 0 ≤ D t i ∧ 0 ≤ K t i * D t i) ∧\n                          ∑ i, K t i * D t i ≤ iteratedDeriv 2 L t ∧\n                            (0 < iteratedDeriv 2 L t ↔ ¬diag) ∧ (diag → iteratedDeriv 2 L t = 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_gamma_kernel",
+       "statement": "PateAllOrders.SpecGate.gamma_kernel =\n  have k := fun v => ∫ (t : ℝ) in Set.Ioi 0, Real.exp (-t) / (t + v);\n  have H := fun v => 1 - v * k v;\n  ∀ (v : ℝ),\n    0 < v →\n      MeasureTheory.IntegrableOn (fun t => Real.exp (-t) / (t + v)) (Set.Ioi 0) MeasureTheory.volume ∧\n        HasDerivAt k (k v - 1 / v) v ∧\n          HasDerivAt H (((1 + v) * H v - 1) / v) v ∧\n            H v = ∫ (t : ℝ) in Set.Ioi 0, t * Real.exp (-t) / (t + v) ∧\n              (2 + v)⁻¹ < H v ∧\n                H v < (1 + v)⁻¹ ∧\n                  (1 + v + √(2 / 7) * √v)⁻¹ < H v ∧\n                    0 < H v ∧\n                      H v < 1 ∧\n                        -v * deriv H v = 1 - (1 + v) * H v ∧\n                          0 < -v * deriv H v ∧ -v * deriv H v ≤ H v ∧ -v * deriv H v ≤ √(2 / 7) * √v * H v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_gaussian_matching",
+       "statement": "PateAllOrders.SpecGate.gaussian_matching =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            have l := fun i z => ∑ j, star (v i j) * z j;\n            have f := fun z => ∏ i, l i z;\n            have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n            have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n            have F := fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.re;\n            have Q := fun k => F k / ↑k.factorial ^ m;\n            have P := M.permanent.re;\n            q 0 = 1 ∧\n              q 1 = P ∧\n                ∀ (k : ℕ),\n                  ∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * ↑k) = F k ∧\n                    q ↑k = Q k ∧ (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.im = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_growth_from_convexity",
+       "statement": "PateAllOrders.SpecGate.growth_from_convexity =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n              have L := fun t => Real.log (q t);\n              have P := M.permanent.re;\n              have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n              have F := fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.re;\n              have Q := fun k => F k / ↑k.factorial ^ m;\n              have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n              ConvexOn ℝ (Set.Ici 0) L →\n                (∀ (x y : ℝ), 0 ≤ x → 0 ≤ y → q x * q y ≤ q (x + y) ∧ (q x * q y < q (x + y) ↔ ¬diag ∧ 0 < x ∧ 0 < y)) ∧\n                  (∀ (s : ℝ), 0 ≤ s → P * q s ≤ q (s + 1) ∧ (P * q s < q (s + 1) ↔ ¬diag ∧ 0 < s)) ∧\n                    (∀ (t : ℝ), 1 ≤ t → P ^ t ≤ q t ∧ (P ^ t < q t ↔ ¬diag ∧ 1 < t)) ∧\n                      (∀ (s : ℝ), 1 ≤ s → Q 2 / P ≤ q (s + 1) / q s ∧ (Q 2 / P < q (s + 1) / q s ↔ ¬diag ∧ 1 < s)) ∧\n                        (∀ (x y : ℝ),\n                            0 ≤ x → x ≤ y → q y ≤ R ^ (y - x) * q x ∧ (q y < R ^ (y - x) * q x ↔ ¬diag ∧ x < y)) ∧\n                          (∀ (s : ℝ), 0 < s → deriv L s ≤ Real.log R ∧ (¬diag → deriv L s < Real.log R)) ∧\n                            P ≤ Q 2 / P ∧ Q 2 / P ≤ R ∧ (P < Q 2 / P ↔ ¬diag) ∧ (Q 2 / P < R ↔ ¬diag)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_hilbert_variance_test",
+       "statement": "PateAllOrders.SpecGate.hilbert_variance_test =\n  ∀ (V E G X I J : Type) [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [inst_2 : CompleteSpace V]\n    [inst_3 : NormedAddCommGroup E] [inst_4 : InnerProductSpace ℂ E] [inst_5 : CompleteSpace E]\n    [inst_6 : NormedAddCommGroup G] [inst_7 : InnerProductSpace ℂ G] [inst_8 : Fintype I] [inst_9 : Fintype J]\n    (j : V →L[ℂ] E) (f : J → E) (Y : G) (W : X → V) (T : X → G) (D : X → I → I → E),\n    DenseRange W →\n      (∀ (x : X), (inner ℂ Y (T x)).re = (inner ℂ (∑ i, f i) (j (W x))).re) →\n        (∀ (x : X), ‖T x‖ ^ 2 = ‖j (W x)‖ ^ 2 + ∑ i, ∑ k, (inner ℂ (D x i k) (D x k i)).re) →\n          (∀ (x : X), ‖W x‖ ^ 2 = ‖j (W x)‖ ^ 2 + ∑ i, ∑ k, ‖D x i k‖ ^ 2) →\n            ∑ i, (inner ℂ (∑ k, f k) (j ((ContinuousLinearMap.adjoint j) (f i)))).re ≤ ‖Y‖ ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_integrated_margin",
+       "statement": "PateAllOrders.SpecGate.integrated_margin =\n  have δ := fun s => (s ^ 4 + 4 * s ^ 3 - 5 * s + 3) / (12 * (s + 2) * (s ^ 2 + 5 * s + 5));\n  have C := fun s => s / (s + 1) / s ^ 2 * min (s / (12 * ((s + 2) / (s + 1)))) (δ s);\n  have k := fun v => ∫ (t : ℝ) in Set.Ioi 0, Real.exp (-t) / (t + v);\n  have H := fun v => 1 - v * k v;\n  ∀ (s u : ℝ),\n    0 < s →\n      0 < u →\n        have ρ := s / (s + 1);\n        have a := fun x => ∫ (y : ℝ) in Set.Ioo 0 1, s * (1 - y) ^ s * H (x * y);\n        have b := ∫ (y : ℝ) in Set.Ioo 0 1, s * (1 - y) ^ s * (1 - (1 + u * y) * H (u * y));\n        have τ := (s + 2) / (s + 1);\n        have E := if u < τ then ρ * (s - u) / (12 * τ) else -ρ * (1 + (1 - s) / u) / 12;\n        have q := s * max (1 / a u - 2) 0;\n        have z := if a u < 1 / 2 then b ^ 2 / (4 * u * a u ^ 2 * (1 - a u) ^ 2) else 0;\n        s * (1 + q * (a u / s)) ^ 2 / (4 * (s + q) * (1 - z)) ≤\n            a u * (1 - a u) + max (a u - 1 / 2) 0 ^ 2 + ρ / (12 * max u τ) ∧\n          (s ^ 2 * if s < 1 then C s else 1 / (12 * s ^ 2)) <\n            ρ / 2 + (a u - 1 / 2) * (a u + b) + (s - u) * max (a u - 1 / 2) 0 ^ 2 - 2 * b * max (a u - 1 / 2) 0 + E",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_inverse_integer",
+       "statement": "PateAllOrders.SpecGate.inverse_integer =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have u := fun i z => ‖l i z‖ ^ 2 / (M i i).re;\n              ∀ (k : ℕ),\n                1 ≤ k →\n                  ∀ (i : Fin m),\n                    have w := fun z => g z * ‖f z‖ ^ (2 * ↑k);\n                    have D := 1 - ↑k * ((∫ (z : Fin d → ℂ), w z / u i z) / ∫ (z : Fin d → ℂ), w z);\n                    MeasureTheory.Integrable (fun z => w z / u i z) MeasureTheory.volume ∧\n                      0 ≤ D ∧ (0 < D ↔ ∃ j, i ≠ j ∧ M i j ≠ 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_inverse_real_exponents",
+       "statement": "PateAllOrders.SpecGate.inverse_real_exponents =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have u := fun i z => ‖l i z‖ ^ 2 / (M i i).re;\n              have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n              ∀ (s : ℝ),\n                0 < s →\n                  have w := fun z => g z * ‖f z‖ ^ (2 * s);\n                  ∀ (i : Fin m),\n                    MeasureTheory.Integrable (fun z => w z / u i z) MeasureTheory.volume ∧\n                      have D := 1 - s * ((∫ (z : Fin d → ℂ), w z / u i z) / ∫ (z : Fin d → ℂ), w z);\n                      (diag → D = 0) ∧ (M.rank = 1 → D = 1 - 1 / ↑m)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_isolated_factor",
+       "statement": "PateAllOrders.SpecGate.isolated_factor =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have u := fun i z => ‖l i z‖ ^ 2 / (M i i).re;\n              ∀ (p : Fin m → ℝ),\n                (∀ (j : Fin m), 0 < p j) →\n                  ∀ (i : Fin m),\n                    (∀ (j : Fin m), i ≠ j → M i j = 0) →\n                      have w := fun z => g z * ∏ j, (‖l j z‖ ^ 2) ^ p j;\n                      have Z := ∫ (z : Fin d → ℂ), w z;\n                      (∀ (φ : ℝ → ℝ),\n                          Real.Gamma (1 + p i) * ∫ (z : Fin d → ℂ), w z * φ (u i z) =\n                            (∫ (t : ℝ) in Set.Ioi 0, Real.exp (-t) * (t ^ p i * φ t)) * Z) ∧\n                        1 - p i * ((∫ (z : Fin d → ℂ), w z / u i z) / Z) = 0 ∧\n                          ∀ (b : ℝ),\n                            (∫ (z : Fin d → ℂ), w z / (u i z + b) ^ 2) / Z =\n                              (∫ (t : ℝ) in Set.Ioi 0, t ^ p i * Real.exp (-t) / (t + b) ^ 2) / Real.Gamma (1 + p i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_log_variance",
+       "statement": "PateAllOrders.SpecGate.log_variance =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n              have L := fun t => Real.log (q t);\n              have Y := fun z => Real.log (‖f z‖ ^ 2);\n              ContinuousOn L (Set.Ici 0) ∧\n                AnalyticOnNhd ℝ L (Set.Ioi 0) ∧\n                  ∀ (s : ℝ),\n                    0 < s →\n                      have Z := ∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * s);\n                      have mean := (∫ (z : Fin d → ℂ), g z * (Y z * Real.exp (s * Y z))) / Z;\n                      0 < Z ∧\n                        iteratedDeriv 2 L s =\n                          (∫ (z : Fin d → ℂ), g z * ((Y z - mean) ^ 2 * Real.exp (s * Y z))) / Z -\n                            ↑m * iteratedDeriv 2 (fun t => Real.log (Real.Gamma (1 + t))) s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_low_rank_midpoints",
+       "statement": "PateAllOrders.SpecGate.low_rank_midpoints =\n  ∀ (m : ℕ),\n    0 < m →\n      ∀ (M : Matrix (Fin m) (Fin m) ℂ),\n        M.PosSemidef →\n          (∀ (i : Fin m), 0 < (M i i).re) →\n            have F := fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.re;\n            have Q := fun k => F k / ↑k.factorial ^ m;\n            2 * M.rank ≤ m + 2 → (∀ (k : ℕ), Q (k + 1) ^ 2 ≤ Q k * Q (k + 2)) ∧ ∀ (i j : ℕ), Q i * Q j ≤ Q (i + j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_monomial_pairing",
+       "statement": "PateAllOrders.SpecGate.monomial_pairing =\n  ∀ (d : ℕ) (a b : Fin d → ℕ),\n    ∫ (z : Fin d → ℂ), ((∏ j, ↑(Real.exp (-‖z j‖ ^ 2) / Real.pi)) * ∏ j, z j ^ a j) * star (∏ j, z j ^ b j) =\n      if a = b then ↑(∏ j, (a j).factorial) else 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_multiplier_cost",
+       "statement": "PateAllOrders.SpecGate.multiplier_cost =\n  ∀ (s u a b c : ℝ),\n    0 < s →\n      0 < u →\n        have ρ := s / (s + 1);\n        have τ := (s + 2) / (s + 1);\n        0 < a →\n          a ≤ ρ →\n            0 ≤ b →\n              b ≤ a * (1 - a / ρ) →\n                b ^ 2 ≤ 2 / 7 * a * c →\n                  c ≤ u * a / (s + 2) →\n                    have q := s * max (1 / a - 2) 0;\n                    have z := if a < 1 / 2 then b ^ 2 / (4 * u * a ^ 2 * (1 - a) ^ 2) else 0;\n                    z ≤ 2 / 21 ∧\n                      s * (1 + q * (a / s)) ^ 2 / (4 * (s + q) * (1 - z)) ≤\n                        a * (1 - a) + max (a - 1 / 2) 0 ^ 2 + ρ / (12 * max u τ)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_negative_powers_and_inversion",
+       "statement": "PateAllOrders.SpecGate.negative_powers_and_inversion =\n  ((∀ (m d : ℕ),\n      0 < m →\n        0 < d →\n          ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n            (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n              (∀ (i : Fin m), 0 < (M i i).re) →\n                ∀ (α : Fin m → ℝ),\n                  (∀ (i : Fin m), 0 < α i) →\n                    have l := fun i z => ∑ j, star (v i j) * z j;\n                    have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                    have w := fun t z => g z * ∏ i, (‖l i z‖ ^ 2) ^ (t * α i);\n                    have L := fun t => Real.log ((∫ (z : Fin d → ℂ), w t z) / ∏ i, Real.Gamma (1 + t * α i));\n                    have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n                    have rS := fun S => Module.finrank ℂ ↥(Submodule.span ℂ (v '' ↑S));\n                    ∃ tStar,\n                      0 < tStar ∧\n                        (∀ (S : Finset (Fin m)), S.Nonempty → tStar ≤ ↑(rS S) / ∑ i ∈ S, α i) ∧\n                          (∃ S, S.Nonempty ∧ tStar = ↑(rS S) / ∑ i ∈ S, α i) ∧\n                            (∀ (t : ℝ), MeasureTheory.Integrable (w t) MeasureTheory.volume ↔ -tStar < t) ∧\n                              AnalyticOnNhd ℝ L (Set.Ioi (-tStar)) ∧\n                                ConvexOn ℝ (Set.Ioi (-tStar)) L ∧\n                                  (∀ (t : ℝ),\n                                      -tStar < t → 0 ≤ iteratedDeriv 2 L t ∧ (¬diag → 0 < iteratedDeriv 2 L t)) ∧\n                                    (diag → ∀ (t : ℝ), -tStar < t → L t = t * ∑ i, α i * Real.log (M i i).re)) ∧\n    ∀ (m d d' : ℕ),\n      0 < m →\n        0 < d →\n          0 < d' →\n            ∀ (M : Matrix (Fin m) (Fin m) ℂ),\n              M.PosDef →\n                ∀ (v : Fin m → Fin d → ℂ) (w : Fin m → Fin d' → ℂ),\n                  (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n                    (∀ (i j : Fin m), M⁻¹ i j = ∑ x, star (w i x) * w j x) →\n                      have lv := fun i z => ∑ j, star (v i j) * z j;\n                      have lw := fun i z => ∑ j, star (w i j) * z j;\n                      have gv := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                      have gw := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                      have qM := fun t => (∫ (z : Fin d → ℂ), gv z * ‖∏ i, lv i z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n                      have qMinv := fun t =>\n                        (∫ (z : Fin d' → ℂ), gw z * ‖∏ i, lw i z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n                      have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n                      ∃ F_M F_Minv,\n                        Differentiable ℂ F_M ∧\n                          Differentiable ℂ F_Minv ∧\n                            (∀ (s : ℂ), F_M s = M.det⁻¹ * F_Minv (-1 - s)) ∧\n                              (∀ (s : ℝ), -1 < s → F_M ↑s = ↑(qM s)) ∧\n                                (∀ (s : ℝ), -1 < s → F_Minv ↑s = ↑(qMinv s)) ∧\n                                  (∀ (s : ℝ), 0 < (F_M ↑s).re ∧ (F_M ↑s).im = 0) ∧\n                                    (∀ (s : ℝ), (F_M ↑s).re = M.det.re⁻¹ * (F_Minv ↑(-1 - s)).re) ∧\n                                      have L_full := fun s => Real.log (F_M ↑s).re;\n                                      AnalyticOnNhd ℝ L_full Set.univ ∧\n                                        ConvexOn ℝ Set.univ L_full ∧\n                                          (∀ (s : ℝ),\n                                              0 ≤ iteratedDeriv 2 L_full s ∧ (¬diag → 0 < iteratedDeriv 2 L_full s)) ∧\n                                            (diag → ∀ (s : ℝ), L_full s = s * Real.log M.permanent.re))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_origin_curvature_formula",
+       "statement": "PateAllOrders.SpecGate.origin_curvature_formula =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              ∀ (α : Fin m → ℝ),\n                (∀ (i : Fin m), 0 < α i) →\n                  have l := fun i z => ∑ j, star (v i j) * z j;\n                  have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                  have L := fun t =>\n                    Real.log\n                      ((∫ (z : Fin d → ℂ), g z * ∏ i, (‖l i z‖ ^ 2) ^ (t * α i)) / ∏ i, Real.Gamma (1 + t * α i));\n                  have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n                  deriv L 0 = ∑ i, α i * Real.log (M i i).re ∧\n                    iteratedDeriv 2 L 0 =\n                        ∑ i,\n                          ∑ j ∈ Finset.univ.erase i,\n                            α i * α j * ∑' (k : ℕ), (‖M i j‖ ^ 2 / ((M i i).re * (M j j).re)) ^ (k + 1) / (↑k + 1) ^ 2 ∧\n                      0 ≤ iteratedDeriv 2 L 0 ∧ (¬diag → 0 < iteratedDeriv 2 L 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_pate_all_orders",
+       "statement": "PateAllOrders.SpecGate.pate_all_orders =\n  ∀ (m : ℕ),\n    0 < m →\n      ∀ (M : Matrix (Fin m) (Fin m) ℂ),\n        M.PosSemidef →\n          have F := fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.re;\n          have Q := fun k => F k / ↑k.factorial ^ m;\n          have P := M.permanent.re;\n          have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n          have pd := ∀ (i : Fin m), 0 < (M i i).re;\n          ∀ (k : ℕ),\n            1 ≤ k →\n              ↑k.factorial ^ m * P ^ k ≤ F k ∧\n                Q k ^ 2 ≤ Q (k - 1) * Q (k + 1) ∧\n                  (↑k.factorial ^ m * P ^ k < F k ↔ pd ∧ ¬diag ∧ 1 < k) ∧ (Q k ^ 2 < Q (k - 1) * Q (k + 1) ↔ pd ∧ ¬diag)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_polar_integration",
+       "statement": "PateAllOrders.SpecGate.polar_integration =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            have l := fun i z => ∑ j, star (v i j) * z j;\n            have f := fun z => ∏ i, l i z;\n            have F := fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.re;\n            have Q := fun k => F k / ↑k.factorial ^ m;\n            have μ :=\n              (MeasureTheory.Measure.map (⇑(PiLp.continuousLinearEquiv 2 ℝ fun x => ℂ).symm)\n                  MeasureTheory.volume).toSphere;\n            have a := fun k => (∫ (x : ↑(Metric.sphere 0 1)), (‖f (↑x).ofLp‖ ^ 2) ^ k ∂μ) / μ.real Set.univ;\n            (∀ (k : ℕ), Q k = ↑(d.ascFactorial (k * m)) / ↑k.factorial ^ m * a k) ∧\n              Filter.Tendsto (fun k => a k ^ (↑k)⁻¹) Filter.atTop\n                (nhds (sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r}))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_quantitative_curvature",
+       "statement": "PateAllOrders.SpecGate.quantitative_curvature =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n              have L := fun t => Real.log (q t);\n              have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n              have u := fun i z => ‖l i z‖ ^ 2 / (M i i).re;\n              have δ := fun s => (s ^ 4 + 4 * s ^ 3 - 5 * s + 3) / (12 * (s + 2) * (s ^ 2 + 5 * s + 5));\n              have C := fun s => s / (s + 1) / s ^ 2 * min (s / (12 * ((s + 2) / (s + 1)))) (δ s);\n              have w := fun s z => g z * ‖f z‖ ^ (2 * s);\n              have D := fun i s => 1 - s * ((∫ (z : Fin d → ℂ), w s z / u i z) / ∫ (z : Fin d → ℂ), w s z);\n              have total := fun s => ∑ i, D i s;\n              ContinuousOn L (Set.Ici 0) ∧\n                ConvexOn ℝ (Set.Ici 0) L ∧\n                  ContDiffOn ℝ ⊤ L (Set.Ioi 0) ∧\n                    (diag → ∀ (s : ℝ), 0 ≤ s → L s = s * Real.log M.permanent.re) ∧\n                      Filter.Tendsto C (nhdsWithin 0 (Set.Ioi 0)) (nhds (1 / 24)) ∧\n                        ∀ (s : ℝ),\n                          0 < s →\n                            (∀ (i : Fin m),\n                                MeasureTheory.Integrable (fun z => w s z / u i z) MeasureTheory.volume ∧\n                                  0 ≤ D i s ∧ (0 < D i s ↔ ∃ j, i ≠ j ∧ M i j ≠ 0)) ∧\n                              (s < 1 → 0 < δ s ∧ 0 < C s) ∧\n                                have K := if s < 1 then C s else 1 / (12 * s ^ 2);\n                                0 ≤ K * total s ∧\n                                  K * total s ≤ iteratedDeriv 2 L s ∧\n                                    (¬diag → 0 < K * total s ∧ K * total s < iteratedDeriv 2 L s)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_radial_bounds",
+       "statement": "PateAllOrders.SpecGate.radial_bounds =\n  have k := fun v => ∫ (t : ℝ) in Set.Ioi 0, Real.exp (-t) / (t + v);\n  have H := fun v => 1 - v * k v;\n  ∀ (s u : ℝ),\n    0 < s →\n      0 < u →\n        have ρ := s / (s + 1);\n        have a := fun x => ∫ (y : ℝ) in Set.Ioo 0 1, s * (1 - y) ^ s * H (x * y);\n        have b := ∫ (y : ℝ) in Set.Ioo 0 1, s * (1 - y) ^ s * (1 - (1 + u * y) * H (u * y));\n        have c := ∫ (y : ℝ) in Set.Ioo 0 1, u * y * (s * (1 - y) ^ s * H (u * y));\n        HasDerivAt a (-b / u) u ∧\n          b = -u * deriv a u ∧\n            c = ρ - a u - b ∧\n              0 < a u ∧\n                a u < ρ ∧\n                  0 < b ∧\n                    b ≤ a u * (1 - a u / ρ) ∧\n                      (1 / 2 < a u → u < s) ∧\n                        b ^ 2 ≤ 2 / 7 * a u * c ∧ ρ * u / ((s + 2) * (2 + 2 * u / (s + 3))) ≤ c ∧ c ≤ u * a u / (s + 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_ray_deficits",
+       "statement": "PateAllOrders.SpecGate.ray_deficits =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              ∀ (α : Fin m → ℝ),\n                (∀ (i : Fin m), 0 < α i) →\n                  have l := fun i z => ∑ j, star (v i j) * z j;\n                  have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                  have w := fun t z => g z * ∏ i, ‖l i z‖ ^ (2 * (t * α i));\n                  have L := fun t => Real.log ((∫ (z : Fin d → ℂ), w t z) / ∏ i, Real.Gamma (1 + t * α i));\n                  have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n                  have u := fun i z => ‖l i z‖ ^ 2 / (M i i).re;\n                  have D := fun t i => 1 - t * α i * ((∫ (z : Fin d → ℂ), w t z / u i z) / ∫ (z : Fin d → ℂ), w t z);\n                  (diag → ∀ (t : ℝ), 0 ≤ t → L t = t * ∑ i, α i * Real.log (M i i).re) ∧\n                    ∀ (t : ℝ),\n                      0 < t →\n                        MeasureTheory.Integrable (w t) MeasureTheory.volume ∧\n                          0 < ∫ (z : Fin d → ℂ), w t z ∧\n                            ∀ (i : Fin m),\n                              MeasureTheory.Integrable (fun z => w t z / u i z) MeasureTheory.volume ∧\n                                (diag → D t i = 0) ∧ (M.rank = 1 → D t i = 1 - α i / ∑ j, α j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_ray_variance_identity",
+       "statement": "PateAllOrders.SpecGate.ray_variance_identity =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              ∀ (α : Fin m → ℝ),\n                (∀ (i : Fin m), 0 < α i) →\n                  have l := fun i z => ∑ j, star (v i j) * z j;\n                  have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                  have w := fun t z => g z * ∏ i, ‖l i z‖ ^ (2 * (t * α i));\n                  have L := fun t => Real.log ((∫ (z : Fin d → ℂ), w t z) / ∏ i, Real.Gamma (1 + t * α i));\n                  have Y := fun z => ∑ i, α i * Real.log (‖l i z‖ ^ 2);\n                  ContinuousOn L (Set.Ici 0) ∧\n                    AnalyticOnNhd ℝ L (Set.Ioi 0) ∧\n                      ∀ (t : ℝ),\n                        0 < t →\n                          have Z := ∫ (z : Fin d → ℂ), w t z;\n                          have mean := (∫ (z : Fin d → ℂ), g z * (Y z * Real.exp (t * Y z))) / Z;\n                          iteratedDeriv 2 L t =\n                            (∫ (z : Fin d → ℂ), g z * ((Y z - mean) ^ 2 * Real.exp (t * Y z))) / Z -\n                              ∑ i, α i ^ 2 * iteratedDeriv 2 (fun x => Real.log (Real.Gamma (1 + x))) (t * α i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_real_comparisons",
+       "statement": "PateAllOrders.SpecGate.real_comparisons =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n              have L := fun t => Real.log (q t);\n              have P := M.permanent.re;\n              have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n              have F := fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.re;\n              have Q := fun k => F k / ↑k.factorial ^ m;\n              have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n              (∀ (x y : ℝ), 0 ≤ x → 0 ≤ y → q x * q y ≤ q (x + y) ∧ (q x * q y < q (x + y) ↔ ¬diag ∧ 0 < x ∧ 0 < y)) ∧\n                (∀ (s : ℝ), 0 ≤ s → P * q s ≤ q (s + 1) ∧ (P * q s < q (s + 1) ↔ ¬diag ∧ 0 < s)) ∧\n                  (∀ (t : ℝ), 1 ≤ t → P ^ t ≤ q t ∧ (P ^ t < q t ↔ ¬diag ∧ 1 < t)) ∧\n                    (∀ (s : ℝ), 1 ≤ s → Q 2 / P ≤ q (s + 1) / q s ∧ (Q 2 / P < q (s + 1) / q s ↔ ¬diag ∧ 1 < s)) ∧\n                      (∀ (x y : ℝ),\n                          0 ≤ x → x ≤ y → q y ≤ R ^ (y - x) * q x ∧ (q y < R ^ (y - x) * q x ↔ ¬diag ∧ x < y)) ∧\n                        (∀ (s : ℝ), 0 < s → deriv L s ≤ Real.log R ∧ (¬diag → deriv L s < Real.log R)) ∧\n                          P ≤ Q 2 / P ∧ Q 2 / P ≤ R ∧ (P < Q 2 / P ↔ ¬diag) ∧ (Q 2 / P < R ↔ ¬diag)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_real_log_convexity",
+       "statement": "PateAllOrders.SpecGate.real_log_convexity =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n              have L := fun t => Real.log (q t);\n              ConvexOn ℝ (Set.Ici 0) L",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_reciprocal_representation",
+       "statement": "PateAllOrders.SpecGate.reciprocal_representation =\n  ((∀ (m d : ℕ),\n      0 < m →\n        0 < d →\n          ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n            (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n              have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n              ∀ (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν],\n                ν (Set.Iio 0) = 0 →\n                  (∀ (k : ℕ), MeasureTheory.Integrable (fun x => x ^ k) ν ∧ ∫ (x : ℝ), x ^ k ∂ν = q ↑k) →\n                    (∀ (s : ℝ), 0 < s → MeasureTheory.Integrable (fun x => x ^ s) ν ∧ ∫ (x : ℝ), x ^ s ∂ν = q s) ∧\n                      (∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ],\n                          μ (Set.Iio 0) = 0 →\n                            (∀ (k : ℕ), MeasureTheory.Integrable (fun x => x ^ k) μ ∧ ∫ (x : ℝ), x ^ k ∂μ = q ↑k) →\n                              μ = ν) ∧\n                        ((∀ (i : Fin m), 0 < (M i i).re) →\n                          ν {0} = 0 ∧ ν (Set.Ioi R) = 0 ∧ ∀ ε > 0, 0 < ν (Set.Ioc (R - ε) R))) ∧\n    ∀ (m d d' : ℕ),\n      0 < m →\n        0 < d →\n          0 < d' →\n            ∀ (M : Matrix (Fin m) (Fin m) ℂ),\n              M.PosDef →\n                ∀ (v : Fin m → Fin d → ℂ) (w : Fin m → Fin d' → ℂ),\n                  (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n                    (∀ (i j : Fin m), M⁻¹ i j = ∑ x, star (w i x) * w j x) →\n                      have lv := fun i z => ∑ j, star (v i j) * z j;\n                      have lw := fun i z => ∑ j, star (w i j) * z j;\n                      have gv := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                      have gw := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                      have qM := fun t => (∫ (z : Fin d → ℂ), gv z * ‖∏ i, lv i z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n                      have qMinv := fun t =>\n                        (∫ (z : Fin d' → ℂ), gw z * ‖∏ i, lw i z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n                      have RM := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖∏ i, lv i z‖ ^ 2 = r};\n                      have RMinv := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖∏ i, lw i z‖ ^ 2 = r};\n                      (∀ (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν],\n                          ν (Set.Iio 0) = 0 →\n                            (∀ (k : ℕ), MeasureTheory.Integrable (fun x => x ^ k) ν ∧ ∫ (x : ℝ), x ^ k ∂ν = qM ↑k) →\n                              (∀ (s : ℝ),\n                                  0 < s → MeasureTheory.Integrable (fun x => x ^ s) ν ∧ ∫ (x : ℝ), x ^ s ∂ν = qM s) ∧\n                                (∃ F_M,\n                                    Differentiable ℂ F_M ∧\n                                      (∀ (s : ℝ), -1 < s → F_M ↑s = ↑(qM s)) ∧\n                                        ∀ (r : ℝ),\n                                          0 < r →\n                                            MeasureTheory.Integrable (fun x => x ^ (-r)) ν ∧\n                                              ∫ (x : ℝ), x ^ (-r) ∂ν = (F_M ↑(-r)).re) ∧\n                                  (∃! ν_inv,\n                                      MeasureTheory.IsProbabilityMeasure ν_inv ∧\n                                        ν_inv (Set.Iio 0) = 0 ∧\n                                          (∀ (k : ℕ),\n                                              MeasureTheory.Integrable (fun y => y ^ k) ν_inv ∧\n                                                ∫ (y : ℝ), y ^ k ∂ν_inv = qMinv ↑k) ∧\n                                            ∀ (φ : ℝ → ℝ) (C : ℝ),\n                                              Measurable φ →\n                                             ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": true,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_resolvent_integration",
+       "statement": "PateAllOrders.SpecGate.resolvent_integration =\n  ∀ (s m : ℝ) (B g r : ℝ → ℝ),\n    0 < s →\n      (∀ (x : ℝ), 0 < x → |B x| ≤ m / x) →\n        (∀ (x : ℝ), 0 < x → HasDerivAt B (2 * (s + x) / x * B x - (g x + r x)) x) →\n          (∀ (x : ℝ), 0 < x → 0 ≤ g x) →\n            (∀ (x : ℝ), 0 < x → 0 ≤ r x) →\n              ContinuousOn g (Set.Ioi 0) →\n                have W := fun a x => Real.exp (-2 * (x - a)) * (a / x) ^ (2 * s);\n                (∀ (a : ℝ),\n                    0 < a →\n                      ∫ (x : ℝ) in Set.Ioi a, W a x * (g x + r x) = B a ∧\n                        0 ≤ ∫ (x : ℝ) in Set.Ioi a, W a x * g x ∧ ∫ (x : ℝ) in Set.Ioi a, W a x * g x ≤ B a) ∧\n                  (MeasureTheory.IntegrableOn B (Set.Ioi 0) MeasureTheory.volume →\n                    1 / 2 * Real.exp (-4) * 4 ^ (-2 * s) * ∫ (x : ℝ) in 1..2, g x ≤ ∫ (a : ℝ) in Set.Ioi 0, B a)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_resolvent_slope",
+       "statement": "PateAllOrders.SpecGate.resolvent_slope =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n              have L := fun t => Real.log (q t);\n              have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n              have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n              have u := fun i z => ‖l i z‖ ^ 2 / (M i i).re;\n              have w := fun s z => g z * ‖f z‖ ^ (2 * s);\n              have gap := fun s b =>\n                ↑m * ((∫ (t : ℝ) in Set.Ioi 0, t ^ s * Real.exp (-t) / (t + b) ^ 2) / Real.Gamma (1 + s)) -\n                  ∑ i, (∫ (z : Fin d → ℂ), w s z / (u i z + b) ^ 2) / ∫ (z : Fin d → ℂ), w s z;\n              (∀ (s : ℝ),\n                  0 < s →\n                    have G := ∫ (b : ℝ) in 1..2, gap s b;\n                    (∀ (b : ℝ), 0 < b → 0 ≤ gap s b) ∧\n                      0 ≤ G ∧\n                        (0 < G ↔ ¬diag) ∧\n                          1 / 2 * Real.exp (-4) * 4 ^ (-2 * s) * G ≤ Real.log R - deriv L s ∧\n                            (diag → deriv L s = Real.log R)) ∧\n                ∀ (a b : ℝ), 0 ≤ a → a ≤ b → q b ≤ R ^ (b - a) * q a ∧ (a < b → (q b = R ^ (b - a) * q a ↔ diag))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_resolvent_slope_triangle",
+       "statement": "PateAllOrders.SpecGate.resolvent_slope_triangle =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n              have L := fun t => Real.log (q t);\n              have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n              have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n              have u := fun i z => ‖l i z‖ ^ 2 / (M i i).re;\n              have w := fun s z => g z * ‖f z‖ ^ (2 * s);\n              have gap := fun s b =>\n                ↑m * ((∫ (t : ℝ) in Set.Ioi 0, t ^ s * Real.exp (-t) / (t + b) ^ 2) / Real.Gamma (1 + s)) -\n                  ∑ i, (∫ (z : Fin d → ℂ), w s z / (u i z + b) ^ 2) / ∫ (z : Fin d → ℂ), w s z;\n              (∀ (s : ℝ),\n                  0 < s →\n                    (∀ (b : ℝ), 0 < b → 0 ≤ gap s b) ∧\n                      MeasureTheory.IntegrableOn (fun b => b * gap s b / (2 * s + 2 * b + 1)) (Set.Ioi 0)\n                          MeasureTheory.volume ∧\n                        0 ≤ ∫ (b : ℝ) in 1..2, gap s b ∧\n                          (0 < ∫ (b : ℝ) in 1..2, gap s b ↔ ¬diag) ∧\n                            0 ≤ ∫ (b : ℝ) in Set.Ioi 0, b * gap s b / (2 * s + 2 * b + 1) ∧\n                              (0 < ∫ (b : ℝ) in Set.Ioi 0, b * gap s b / (2 * s + 2 * b + 1) ↔ ¬diag) ∧\n                                1 / (2 * s + 3) * ∫ (b : ℝ) in 1..2, gap s b ≤\n                                    ∫ (b : ℝ) in Set.Ioi 0, b * gap s b / (2 * s + 2 * b + 1) ∧\n                                  ∫ (b : ℝ) in Set.Ioi 0, b * gap s b / (2 * s + 2 * b + 1) ≤ Real.log R - deriv L s ∧\n                                    (diag → deriv L s = Real.log R)) ∧\n                ∀ (a b : ℝ), 0 ≤ a → a ≤ b → q b ≤ R ^ (b - a) * q a ∧ (a < b → (q b = R ^ (b - a) * q a ↔ diag))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_scalar_margin",
+       "statement": "PateAllOrders.SpecGate.scalar_margin =\n  have δ := fun s => (s ^ 4 + 4 * s ^ 3 - 5 * s + 3) / (12 * (s + 2) * (s ^ 2 + 5 * s + 5));\n  have C := fun s => s / (s + 1) / s ^ 2 * min (s / (12 * ((s + 2) / (s + 1)))) (δ s);\n  ∀ (s u a b : ℝ),\n    0 < s →\n      0 < u →\n        have ρ := s / (s + 1);\n        have τ := (s + 2) / (s + 1);\n        have E := if u < τ then ρ * (s - u) / (12 * τ) else -ρ * (1 + (1 - s) / u) / 12;\n        0 < a →\n          a < ρ →\n            0 < b →\n              b < a →\n                (1 / 2 < a → u < s) →\n                  ρ * u / ((s + 2) * (2 + 2 * u / (s + 3))) ≤ ρ - a - b →\n                    (s ^ 2 * if s < 1 then C s else 1 / (12 * s ^ 2)) <\n                      ρ / 2 + (a - 1 / 2) * (a + b) + (s - u) * max (a - 1 / 2) 0 ^ 2 - 2 * b * max (a - 1 / 2) 0 + E",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_small_rank_convexity",
+       "statement": "PateAllOrders.SpecGate.small_rank_convexity =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n              have L := fun t => Real.log (q t);\n              have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n              2 * M.rank ≤ m + 1 → ConvexOn ℝ (Set.Ici 0) L ∧ (¬diag → StrictConvexOn ℝ (Set.Ici 0) L)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_sphere_limit_and_equality",
+       "statement": "PateAllOrders.SpecGate.sphere_limit_and_equality =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            have l := fun i z => ∑ j, star (v i j) * z j;\n            have f := fun z => ∏ i, l i z;\n            have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n            have F := fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.re;\n            have Q := fun k => F k / ↑k.factorial ^ m;\n            have P := M.permanent.re;\n            IsGreatest {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = ↑m ∧ ‖f z‖ ^ 2 = r} R ∧\n              ↑m.factorial / ↑m ^ m * R ≤ P ∧\n                ((∀ (i : Fin m), 0 < (M i i).re) → (↑m.factorial / ↑m ^ m * R = P ↔ M.rank = 1)) ∧\n                  Filter.Tendsto (fun k => Q k ^ (↑k)⁻¹) Filter.atTop (nhds R) ∧\n                    ((∀ (k : ℕ), 1 ≤ k → P ^ k ≤ Q k) → P ≤ R)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_sphere_maximum_decay",
+       "statement": "PateAllOrders.SpecGate.sphere_maximum_decay =\n  ((∀ (m d : ℕ),\n      0 < m →\n        0 < d →\n          ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n            (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n              (∀ (i : Fin m), 0 < (M i i).re) →\n                have l := fun i z => ∑ j, star (v i j) * z j;\n                have f := fun z => ∏ i, l i z;\n                have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n                have L := fun t => Real.log (q t);\n                have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n                have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n                have cM := 7 / 24 * (1 - (∏ i, (M i i).re) / R);\n                0 ≤ cM ∧\n                  (¬diag → 0 < cM) ∧\n                    ↑cM ≤ Filter.liminf (fun s => ↑s ^ 2 * ↑(iteratedDeriv 2 L s)) Filter.atTop ∧\n                      (∀ ε > 0, ∀ᶠ (s : ℝ) in Filter.atTop, cM - ε ≤ s ^ 2 * iteratedDeriv 2 L s) ∧\n                        (∃ C > 0, ∀ (s : ℝ), 2 ≤ s → q s / R ^ s ≤ C * s ^ (-cM)) ∧\n                          ((fun s => q s / R ^ s) =O[Filter.atTop] fun s => s ^ (-cM)) ∧\n                            (¬diag →\n                              ∀ (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν],\n                                ν (Set.Iio 0) = 0 →\n                                  (∀ (k : ℕ),\n                                      MeasureTheory.Integrable (fun x => x ^ k) ν ∧ ∫ (x : ℝ), x ^ k ∂ν = q ↑k) →\n                                    ν {R} = 0)) ∧\n    ∀ (m d d' : ℕ),\n      0 < m →\n        0 < d →\n          0 < d' →\n            ∀ (M : Matrix (Fin m) (Fin m) ℂ),\n              M.PosDef →\n                ∀ (v : Fin m → Fin d → ℂ) (w : Fin m → Fin d' → ℂ),\n                  (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n                    (∀ (i j : Fin m), M⁻¹ i j = ∑ x, star (w i x) * w j x) →\n                      have lv := fun i z => ∑ j, star (v i j) * z j;\n                      have lw := fun i z => ∑ j, star (w i j) * z j;\n                      have gv := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                      have qM := fun t => (∫ (z : Fin d → ℂ), gv z * ‖∏ i, lv i z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n                      have RMinv := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖∏ i, lw i z‖ ^ 2 = r};\n                      have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n                      ¬diag →\n                        ∀ (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν],\n                          ν (Set.Iio 0) = 0 →\n                            (∀ (k : ℕ), MeasureTheory.Integrable (fun x => x ^ k) ν ∧ ∫ (x : ℝ), x ^ k ∂ν = qM ↑k) →\n                              ν {1 / RMinv} = 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_successive_ratios",
+       "statement": "PateAllOrders.SpecGate.successive_ratios =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n              have F := fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.re;\n              have Q := fun k => F k / ↑k.factorial ^ m;\n              2 * M.rank ≤ m + 2 →\n                ∀ (j : ℕ), Q (j + 1) / Q j ≤ R ∧ (M.rank < m → Q (j + 1) ^ 2 < Q j * Q (j + 2) ∧ Q (j + 1) / Q j < R)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_unconditional_power_ranges",
+       "statement": "PateAllOrders.SpecGate.unconditional_power_ranges =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            have l := fun i z => ∑ j, star (v i j) * z j;\n            have f := fun z => ∏ i, l i z;\n            have P := M.permanent.re;\n            have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n            have F := fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.re;\n            have Q := fun k => F k / ↑k.factorial ^ m;\n            have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n            (M.rank ≤ 4 ∨ 2 * M.rank ≤ m + 2 ∨ diag ∨ ∃ i, M i i = 0) →\n              (∀ (k : ℕ), P ^ k ≤ Q k) ∧\n                P ≤ R ∧ ((∀ (i : Fin m), 0 < (M i i).re) → ¬diag → P < R ∧ ∀ (k : ℕ), 2 ≤ k → P ^ k < Q k)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_unified_curvature",
+       "statement": "PateAllOrders.SpecGate.unified_curvature =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n              have L := fun t => Real.log (q t);\n              have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n              have u := fun i z => ‖l i z‖ ^ 2 / (M i i).re;\n              have w := fun s z => g z * ‖f z‖ ^ (2 * s);\n              have D := fun i s => 1 - s * ((∫ (z : Fin d → ℂ), w s z / u i z) / ∫ (z : Fin d → ℂ), w s z);\n              have total := fun s => ∑ i, D i s;\n              have κ := fun s => 1 / (4 * (1 + s + s ^ 2));\n              have hC := fun s => (7 * s - 3) / (24 * (s + 1));\n              ContinuousOn L (Set.Ici 0) ∧\n                ConvexOn ℝ (Set.Ici 0) L ∧\n                  ContDiffOn ℝ ⊤ L (Set.Ioi 0) ∧\n                    (diag → ∀ (s : ℝ), 0 ≤ s → L s = s * Real.log M.permanent.re) ∧\n                      ∀ (s : ℝ),\n                        0 < s →\n                          (∀ (i : Fin m),\n                              MeasureTheory.Integrable (fun z => w s z / u i z) MeasureTheory.volume ∧\n                                0 ≤ D i s ∧ (0 < D i s ↔ ∃ j, i ≠ j ∧ M i j ≠ 0)) ∧\n                            0 ≤ κ s * total s ∧\n                              κ s * total s ≤ iteratedDeriv 2 L s ∧\n                                (¬diag → 0 < κ s * total s ∧ κ s * total s < iteratedDeriv 2 L s) ∧\n                                  (1 ≤ s →\n                                    hC s * total s ≤ s ^ 2 * iteratedDeriv 2 L s ∧\n                                      (¬diag → hC s * total s < s ^ 2 * iteratedDeriv 2 L s))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_unified_fixed_positive_rays",
+       "statement": "PateAllOrders.SpecGate.unified_fixed_positive_rays =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              ∀ (α : Fin m → ℝ),\n                (∀ (i : Fin m), 0 < α i) →\n                  have l := fun i z => ∑ j, star (v i j) * z j;\n                  have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                  have w := fun t z => g z * ∏ i, (‖l i z‖ ^ 2) ^ (t * α i);\n                  have L := fun t => Real.log ((∫ (z : Fin d → ℂ), w t z) / ∏ i, Real.Gamma (1 + t * α i));\n                  have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n                  have u := fun i z => ‖l i z‖ ^ 2 / (M i i).re;\n                  have D := fun t i => 1 - t * α i * ((∫ (z : Fin d → ℂ), w t z / u i z) / ∫ (z : Fin d → ℂ), w t z);\n                  have κ := fun s => 1 / (4 * (1 + s + s ^ 2));\n                  ContinuousOn L (Set.Ici 0) ∧\n                    ConvexOn ℝ (Set.Ici 0) L ∧\n                      ContDiffOn ℝ ⊤ L (Set.Ioi 0) ∧\n                        (diag → ∀ (t : ℝ), 0 ≤ t → L t = t * ∑ i, α i * Real.log (M i i).re) ∧\n                          ∀ (t : ℝ),\n                            0 < t →\n                              have lower := ∑ i, α i ^ 2 * κ (t * α i) * D t i;\n                              (∀ (i : Fin m),\n                                  MeasureTheory.Integrable (fun z => w t z / u i z) MeasureTheory.volume ∧\n                                    0 ≤ D t i ∧ (0 < D t i ↔ ∃ j, i ≠ j ∧ M i j ≠ 0)) ∧\n                                0 ≤ lower ∧\n                                  lower ≤ iteratedDeriv 2 L t ∧ (¬diag → 0 < lower ∧ lower < iteratedDeriv 2 L t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_variance_criterion",
+       "statement": "PateAllOrders.SpecGate.variance_criterion =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              have l := fun i z => ∑ j, star (v i j) * z j;\n              have f := fun z => ∏ i, l i z;\n              have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n              have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n              have L := fun t => Real.log (q t);\n              have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n              have Y := fun z => Real.log (‖f z‖ ^ 2);\n              have Z := fun s => ∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * s);\n              have mean := fun s => (∫ (z : Fin d → ℂ), g z * (Y z * Real.exp (s * Y z))) / Z s;\n              have V := fun s => (∫ (z : Fin d → ℂ), g z * ((Y z - mean s) ^ 2 * Real.exp (s * Y z))) / Z s;\n              ContDiffOn ℝ ⊤ L (Set.Ioi 0) ∧\n                (diag → ∀ (s : ℝ), 0 ≤ s → L s = s * Real.log M.permanent.re) ∧\n                  ((∀ (s : ℝ), 0 < s → ↑m * iteratedDeriv 2 (fun x => Real.log (Real.Gamma (1 + x))) s ≤ V s) →\n                    ConvexOn ℝ (Set.Ici 0) L)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_weighted_sphere",
+       "statement": "PateAllOrders.SpecGate.weighted_sphere =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            (∀ (i : Fin m), 0 < (M i i).re) →\n              ∀ (α : Fin m → ℝ),\n                (∀ (i : Fin m), 0 < α i) →\n                  have l := fun i z => ∑ j, star (v i j) * z j;\n                  have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n                  have A := ∑ i, α i;\n                  have Uα := sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ∏ i, (‖l i z‖ ^ 2) ^ α i = r};\n                  have Rα := (A ^ A / ∏ i, α i ^ α i) * Uα;\n                  have Qα := fun t =>\n                    (∫ (z : Fin d → ℂ), g z * ∏ i, (‖l i z‖ ^ 2) ^ (t * α i)) / ∏ i, Real.Gamma (1 + t * α i);\n                  have lower := (Real.Gamma (1 + A) / A ^ A * ∏ i, α i ^ α i / Real.Gamma (1 + α i)) * Rα;\n                  have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n                  IsGreatest {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = A ∧ ∏ i, (‖l i z‖ ^ 2 / α i) ^ α i = r} Rα ∧\n                    lower ≤ Qα 1 ∧\n                      (lower = Qα 1 ↔ M.rank = 1) ∧\n                        Qα 1 ≤ Rα ∧\n                          (Qα 1 = Rα ↔ diag) ∧\n                            ∀ (a b : ℝ),\n                              0 ≤ a → a < b → Qα b ≤ Rα ^ (b - a) * Qα a ∧ (Qα b = Rα ^ (b - a) * Qα a ↔ diag)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_yuan_parrilo",
+       "statement": "PateAllOrders.SpecGate.yuan_parrilo =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            have l := fun i z => ∑ j, star (v i j) * z j;\n            have f := fun z => ∏ i, l i z;\n            have P := M.permanent.re;\n            have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n            have F := fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.re;\n            have Q := fun k => F k / ↑k.factorial ^ m;\n            have diag := ∀ (i j : Fin m), i ≠ j → M i j = 0;\n            ↑m.factorial / ↑m ^ m * R ≤ P ∧\n              P ≤ R ∧\n                ((∀ (i : Fin m), 0 < (M i i).re) →\n                  (↑m.factorial / ↑m ^ m * R = P ↔ M.rank = 1) ∧\n                    P ≤ Q 2 / P ∧ Q 2 / P ≤ R ∧ (P < Q 2 / P ↔ ¬diag) ∧ (Q 2 / P < R ↔ ¬diag))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.spec_gate_zero_entry_case",
+       "statement": "PateAllOrders.SpecGate.zero_entry_case =\n  ∀ (m d : ℕ),\n    0 < m →\n      0 < d →\n        ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),\n          (∀ (i j : Fin m), M i j = ∑ x, star (v i x) * v j x) →\n            have l := fun i z => ∑ j, star (v i j) * z j;\n            have f := fun z => ∏ i, l i z;\n            have g := fun z => ∏ j, Real.exp (-‖z j‖ ^ 2) / Real.pi;\n            have q := fun t => (∫ (z : Fin d → ℂ), g z * ‖f z‖ ^ (2 * t)) / Real.Gamma (1 + t) ^ m;\n            have R := ↑m ^ m * sSup {r | ∃ z, ∑ j, ‖z j‖ ^ 2 = 1 ∧ ‖f z‖ ^ 2 = r};\n            have F := fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (fun x x_1 => 1) M).permanent.re;\n            have Q := fun k => F k / ↑k.factorial ^ m;\n            have P := M.permanent.re;\n            (∃ i, M i i = 0) →\n              P = 0 ∧ R = 0 ∧ (∀ (s : ℝ), q s = if s = 0 then 1 else 0) ∧ ∀ (k : ℕ), 1 ≤ k → F k = 0 ∧ Q k = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Audit.verified_bundle",
+       "statement": "PateAllOrders.SpecGate.monomial_pairing ∧\n  PateAllOrders.SpecGate.gaussian_matching ∧\n    PateAllOrders.SpecGate.sphere_limit_and_equality ∧\n      PateAllOrders.SpecGate.polar_integration ∧\n        PateAllOrders.SpecGate.first_center ∧\n          PateAllOrders.SpecGate.zero_entry_case ∧\n            PateAllOrders.SpecGate.extreme_grams ∧\n              PateAllOrders.SpecGate.log_variance ∧\n                PateAllOrders.SpecGate.unconditional_power_ranges ∧\n                  PateAllOrders.SpecGate.small_rank_convexity ∧\n                    PateAllOrders.SpecGate.low_rank_midpoints ∧\n                      PateAllOrders.SpecGate.growth_from_convexity ∧\n                        PateAllOrders.SpecGate.curvature_coefficient ∧\n                          PateAllOrders.SpecGate.scalar_margin ∧\n                            PateAllOrders.SpecGate.multiplier_cost ∧\n                              PateAllOrders.SpecGate.inverse_integer ∧\n                                PateAllOrders.SpecGate.gamma_kernel ∧\n                                  PateAllOrders.SpecGate.radial_bounds ∧\n                                    PateAllOrders.SpecGate.integrated_margin ∧\n                                      PateAllOrders.SpecGate.inverse_real_exponents ∧\n                                        PateAllOrders.SpecGate.ray_deficits ∧\n                                          PateAllOrders.SpecGate.ray_variance_identity ∧\n                                            PateAllOrders.SpecGate.resolvent_integration ∧\n                                              PateAllOrders.SpecGate.hilbert_variance_test ∧\n                                                PateAllOrders.SpecGate.variance_criterion ∧\n                                                  PateAllOrders.SpecGate.isolated_factor ∧\n                                                    PateAllOrders.SpecGate.successive_ratios ∧\n                                                      PateAllOrders.SpecGate.diagonal_limits ∧\n                                                        PateAllOrders.SpecGate.fixed_positive_rays ∧\n                                                          PateAllOrders.SpecGate.quantitative_curvature ∧\n                                                            PateAllOrders.SpecGate.real_log_convexity ∧\n                                                              PateAllOrders.SpecGate.pate_all_orders ∧\n                                                                PateAllOrders.SpecGate.yuan_parrilo ∧\n                                                                  PateAllOrders.SpecGate.real_comparisons ∧\n                                                                    PateAllOrders.SpecGate.resolvent_slope ∧\n                                                                      PateAllOrders.SpecGate.unified_curvature ∧\n                                                                        PateAllOrders.SpecGate.unified_fixed_positive_rays ∧\n                                                                          PateAllOrders.SpecGate.resolvent_slope_triangle ∧\n                                                                            PateAllOrders.SpecGate.weighted_sphere ∧\n                                                                              PateAllOrders.SpecGate.conditional_centering ∧\n                                                                                PateAllOrders.SpecGate.origin_curvature_formula ∧\n                                                                                  PateAllOrders.SpecGate.negative_powers_and_inversion ∧\n                                                                                    PateAllOrders.SpecGate.reciprocal_representation ∧\n                                                                                      PateAllOrders.SpecGate.sphere_maximum_decay",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Bargmann.F_pos",
+       "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {A : Matrix I I ℂ},\n  A.PosSemidef → PateAllOrders.PositiveDiag A → ∀ (k : ℕ), 0 < PateAllOrders.F A k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "A.PosSemidef",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "PateAllOrders.PositiveDiag A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Bargmann.K_X",
+       "statement": "∀ {D : Type} [inst : Fintype D] (f g p q : PateAllOrders.Bargmann.Form D) (a : D) (h : ℕ),\n  PateAllOrders.Bargmann.K (h + 1) (MvPolynomial.X a * f) g p q =\n    PateAllOrders.Bargmann.K (h + 1) f ((MvPolynomial.pderiv a) g) p q +\n      PateAllOrders.Bargmann.K h f g ((MvPolynomial.pderiv a) p) q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Bargmann.K_X_zero",
+       "statement": "∀ {D : Type} [inst : Fintype D] (f g p q : PateAllOrders.Bargmann.Form D) (a : D),\n  PateAllOrders.Bargmann.K 0 (MvPolynomial.X a * f) g p q = PateAllOrders.Bargmann.K 0 f ((MvPolynomial.pderiv a) g) p q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Bargmann.K_add",
+       "statement": "∀ {D : Type} [inst : Fintype D] (f g p q r : PateAllOrders.Bargmann.Form D) (h : ℕ),\n  PateAllOrders.Bargmann.K h (f + r) g p q = PateAllOrders.Bargmann.K h f g p q + PateAllOrders.Bargmann.K h r g p q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PateAllOrders.Bargmann.K_empty",
+       "statement": "∀ {D : Type} [inst : Fintype D] (g p q : PateAllOrders.Bargmann.Form D) (h : ℕ), PateAllOrders.Bargmann.K h 0 g p q = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 220,
+    "lean_lines": 36003,
+    "build_seconds": 330,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T11:03:06Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52499080215"
+   }
+  }
+ ],
  "zxcipo753/persistent-phylogeny-1-dollo-polynomial-time": [
   {
    "checked_at": "2026-12-25T05:47:19Z",
