@@ -403317,6 +403317,1113 @@
   "checked_at": "2026-12-27T06:07:58Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52065871601"
  },
+ "TrainerBlade/intrinsic-cost-syndrome-extraction": {
+  "repo": "TrainerBlade/intrinsic-cost-syndrome-extraction",
+  "path": "lean",
+  "commit": "8733b466a987c0de98c0890ed2d3f2ff34d2693d",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 1374,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [
+   "lean/Audit/Axioms.lean"
+  ],
+  "external_inputs": null,
+  "reports": [
+   "finite-evidence/audit",
+   "lean/Audit"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 11655,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 5814,
+   "definitions": 2278,
+   "types": 70,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 5814,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "Audit239.correctable_iff_KL",
+     "statement": "\u2200 {D : Type} [inst : Fintype D] [inst_1 : DecidableEq D] (C : IntrinsicCutCost.PauliList D) (U : Finset D),\n  C.Commuting \u2192 C.Indep \u2192 (C.Correctable U \u2194 Audit239.ErasureKL C U)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hC",
+       "type": "C.Commuting",
+       "type_truncated": false
+      },
+      {
+       "name": "hI",
+       "type": "C.Indep",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Audit239.kl_to_marginal",
+     "statement": "\u2200 {D : Type} [inst : Fintype D] [inst_1 : DecidableEq D] (C : IntrinsicCutCost.PauliList D) (U : Finset D),\n  C.Commuting \u2192 Audit239.ErasureKL C U \u2192 C.Correctable U",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hC",
+       "type": "C.Commuting",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Audit239.ErasureKL C U",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "C.IsCodeState \u03c1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "C.IsCodeState \u03c3",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Audit239.sector_to_cuts",
+     "statement": "\u2200 {V D : Type} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype D] [inst_3 : DecidableEq D]\n  {G : SimpleGraph V} {pos : D \u21aa V} (C : IntrinsicCutCost.PauliList D),\n  C.Commuting \u2192\n    C.Indep \u2192\n      \u2200 (c : IntrinsicCutCost.HwCircuit G pos ((Fin C.r \u2192 ZMod 2) \u00d7 IntrinsicCutCost.BinVec D)),\n        Audit239.SectorTests C c \u2192\n          (\u2200 (L : Finset V) (\u03b2 : c.FTraj),\n              c.K \u03b2 \u2260 0 \u2192 IntrinsicCutCost.chi C.space \u2191(IntrinsicCutCost.dataIn pos L) \u2264 2 * c.cross L \u03b2) \u2227\n            IntrinsicCutCost.kappa G pos C.space / 2 \u2264 \u2191c.depth \u2227\n              (\u2200 (L : Finset V),\n                  IntrinsicCutCost.edgeBoundary G L = \u2205 \u2192\n                    IntrinsicCutCost.chi C.space \u2191(IntrinsicCutCost.dataIn pos L) = 0) \u2227\n                (\u2200 (L : Finset V),\n                    (c.AllPrims fun p => p.Crosses L \u2192 p.IsRankTwo) \u2192\n                      \u2200 (\u03b2 : c.FTraj),\n                        c.K \u03b2 \u2260 0 \u2192 IntrinsicCutCost.chi C.space \u2191(IntrinsicCutCost.dataIn pos L) \u2264 c.cross L \u03b2) \u2227\n                  (\u2200 (L : Finset V),\n                      (c.AllPrims fun p => p.Crosses L \u2192 p.IsCNOT) \u2192\n                        0 < (IntrinsicCutCost.edgeBoundary G L).card \u2192\n                          \u2191(IntrinsicCutCost.chi C.space \u2191(IntrinsicCutCost.dataIn pos L)) /\n                              \u2191(IntrinsicCutCost.edgeBoundary G L).card \u2264\n                            \u2191(c.worstLayersWith IntrinsicCutCost.QOp.IsCNOT)) \u2227\n                    (\u2200 (L : Finset V),\n                        (c.AllPrims fun p => p.Crosses L \u2192 p.IsUnitary \u2228 p.IsPauliMeas) \u2192\n                          \u2200 (\u03b2 : c.FTraj),\n                            c.K \u03b2 \u2260 0 \u2192\n                              IntrinsicCutCost.chi C.space \u2191(IntrinsicCutCost.dataIn pos L) \u2264\n                                2 * c.crossWith L (fun p => p.IsUnitary \u2227 \u00acp.IsPauliMeas) \u03b2 +\n                                  c.crossWith L IntrinsicCutCost.QOp.IsPauliMeas \u03b2) \u2227\n                      \u2200 (L : Finset V),\n                        0 < IntrinsicCutCost.bdryMatching G L \u2192\n                          \u2191(IntrinsicCutCost.chi C.space \u2191(IntrinsicCutCost.dataIn pos L)) /\n                              (2 * \u2191(IntrinsicCutCost.bdryMatching G L)) \u2264\n                            \u2191c.depth",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hC",
+       "type": "C.Commuting",
+       "type_truncated": false
+      },
+      {
+       "name": "hI",
+       "type": "C.Indep",
+       "type_truncated": false
+      },
+      {
+       "name": "tests",
+       "type": "Audit239.SectorTests C c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Audit239.sector_to_framed",
+     "statement": "\u2200 {V D : Type} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype D] [inst_3 : DecidableEq D]\n  {G : SimpleGraph V} {pos : D \u21aa V} (C : IntrinsicCutCost.PauliList D),\n  C.Commuting \u2192\n    C.Indep \u2192\n      \u2200 (c : IntrinsicCutCost.HwCircuit G pos ((Fin C.r \u2192 ZMod 2) \u00d7 IntrinsicCutCost.BinVec D)),\n        Audit239.SectorTests C c \u2192 IntrinsicCutCost.HwCircuit.IsFramedExact C c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hC",
+       "type": "C.Commuting",
+       "type_truncated": false
+      },
+      {
+       "name": "hI",
+       "type": "C.Indep",
+       "type_truncated": false
+      },
+      {
+       "name": "tests",
+       "type": "Audit239.SectorTests C c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.AncLocal.mul",
+     "statement": "\u2200 {V D : Type} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype D] [DecidableEq D] {pos : D \u21aa V}\n  {M N : Matrix (V \u2192 Fin 2) (V \u2192 Fin 2) \u2102}\n  {m n : Matrix (IntrinsicCutCost.Anc pos \u2192 Fin 2) (IntrinsicCutCost.Anc pos \u2192 Fin 2) \u2102},\n  C3.AncLocal pos M m \u2192 C3.AncLocal pos N n \u2192 C3.AncLocal pos (M * N) (m * n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hM",
+       "type": "C3.AncLocal pos M m",
+       "type_truncated": false
+      },
+      {
+       "name": "hN",
+       "type": "C3.AncLocal pos N n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.AncLocal.mul_apply",
+     "statement": "\u2200 {V D : Type} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype D] [DecidableEq D] {pos : D \u21aa V}\n  {M : Matrix (V \u2192 Fin 2) (V \u2192 Fin 2) \u2102}\n  {m : Matrix (IntrinsicCutCost.Anc pos \u2192 Fin 2) (IntrinsicCutCost.Anc pos \u2192 Fin 2) \u2102},\n  C3.AncLocal pos M m \u2192\n    \u2200 {Y : Type u_1} (F : Matrix (V \u2192 Fin 2) Y \u2102) (x : D \u2192 Fin 2) (b : IntrinsicCutCost.Anc pos \u2192 Fin 2) (y : Y),\n      (M * F) (IntrinsicCutCost.fullCfg pos x b) y = \u2211 b', m b b' * F (IntrinsicCutCost.fullCfg pos x b') y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "C3.AncLocal pos M m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.AncLocal.one",
+     "statement": "\u2200 {V D : Type} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype D] {pos : D \u21aa V}, C3.AncLocal pos 1 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.active_ge",
+     "statement": "\u2200 (L : \u2115), \u2191L \u2264 \u2191(Fintype.card (IntrinsicCutCost.AnnQ (L + 1))) / \u221a\u2191(32 * (L + 1) ^ 2 + 16 * (L + 1) - 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.active_no_bound",
+     "statement": "\u2200 (E : (L : \u2115) \u2192 SimpleGraph (IntrinsicCutCost.AnnBlack (L + 1))),\n  \u2203 pos c A,\n    (\u2200 (L : \u2115),\n        IntrinsicCutCost.HwCircuit.IsExact (IntrinsicCutCost.annList (L + 1) (E L)) (c L) \u2227\n          (c L).IsDBTCircuit \u2227\n            (c L).depth \u2264 13 \u2227\n              ((c L).AllPrims fun p => p.sites \u2286 A L) \u2227 (A L).card = 32 * (L + 1) ^ 2 + 16 * (L + 1) - 1) \u2227\n      Filter.Tendsto (fun L => \u2191(Fintype.card (IntrinsicCutCost.AnnQ (L + 1))) / \u221a\u2191(A L).card) Filter.atTop\n          Filter.atTop \u2227\n        \u00ac\u2203 \u03ba,\n            0 < \u03ba \u2227\n              \u2200\u1da0 (L : \u2115) in Filter.atTop,\n                \u03ba * (\u2191(Fintype.card (IntrinsicCutCost.AnnQ (L + 1))) / \u221a\u2191(A L).card) \u2264 \u2191(c L).depth",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.all_vertices",
+     "statement": "\u2200 {L : \u2115},\n  1 \u2264 L \u2192\n    \u2200 (z : IntrinsicCutCost.AnnQ L \u2192 ZMod 2),\n      (\u2200 (v : IntrinsicCutCost.AnnV L),\n          \u00acIntrinsicCutCost.IsW0 v \u2192 \u2211 q, C3.vstar (C3.Annulus.cv v) (C3.Annulus.cq q) * z q = 0) \u2192\n        \u2200 (v : IntrinsicCutCost.AnnV L), \u2211 q, C3.vstar (C3.Annulus.cv v) (C3.Annulus.cq q) * z q = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2200 (v : IntrinsicCutCost.AnnV L), \u00acIntrinsicCutCost.IsW0 v \u2192 \u2211 q, C3.vstar (C3.Annulus.cv v) (C3.Annulus.cq q) * z q = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.annFace_iff",
+     "statement": "\u2200 {L i j : \u2115}, IntrinsicCutCost.annFace L i j = true \u2194 i < 3 * L \u2227 j < 3 * L \u2227 \u00ac(L \u2264 i \u2227 i < 2 * L \u2227 L \u2264 j \u2227 j < 2 * L)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.annList_eq",
+     "statement": "\u2200 {L : \u2115} (hL : 1 \u2264 L) (E : SimpleGraph (IntrinsicCutCost.AnnBlack L)),\n  IntrinsicCutCost.annList L E = (C3.Annulus.annulus L hL).list (C3.BlockCode.mixP E C3.Annulus.lexOrd)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.annOrig_distance",
+     "statement": "\u2200 {L : \u2115}, 1 \u2264 L \u2192 (IntrinsicCutCost.annOrig L).distance = \u2191(L + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.annOrig_eq",
+     "statement": "\u2200 {L : \u2115}, IntrinsicCutCost.annOrig L = C3.cssOf (C3.Annulus.oKind L) (C3.Annulus.oRow L)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.annOrig_facts",
+     "statement": "\u2200 {L : \u2115} (hL : 1 \u2264 L),\n  (IntrinsicCutCost.annOrig L).Commuting \u2227\n    (IntrinsicCutCost.annOrig L).Indep \u2227\n      (IntrinsicCutCost.annOrig L).IsCSS \u2227\n        (IntrinsicCutCost.annOrig L).space = ((C3.Annulus.annulus L hL).list Eq).space \u2227\n          (IntrinsicCutCost.annOrig L).proj 0 = ((C3.Annulus.annulus L hL).list Eq).proj 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.annOrig_k",
+     "statement": "\u2200 {L : \u2115}, 1 \u2264 L \u2192 (IntrinsicCutCost.annOrig L).k = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.annulus_X",
+     "statement": "\u2200 {L : \u2115} (hL : 1 \u2264 L) (x : IntrinsicCutCost.AnnQ L \u2192 ZMod 2),\n  (\u2200 (f : IntrinsicCutCost.AnnF L), \u2211 q, (C3.Annulus.annulus L hL).face f q * x q = 0) \u2192\n    (\u2203 \u03b2 \u03b3,\n        \u2200 (q : IntrinsicCutCost.AnnQ L),\n          x q = \u03b2 ((C3.Annulus.annulus L hL).own q) + \u2211 w, \u03b3 w * (C3.Annulus.annulus L hL).white w q) \u2228\n      L + 1 \u2264 {q | x q \u2260 0}.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "\u2200 (f : IntrinsicCutCost.AnnF L), \u2211 q, (C3.Annulus.annulus L hL).face f q * x q = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.annulus_Z",
+     "statement": "\u2200 {L : \u2115} (hL : 1 \u2264 L) (z : IntrinsicCutCost.AnnQ L \u2192 ZMod 2),\n  (\u2200 (i : IntrinsicCutCost.AnnBlack L \u2295 IntrinsicCutCost.AnnWhiteRet L),\n      \u2211 q, (C3.Annulus.annulus L hL).rowX i q * z q = 0) \u2192\n    (\u2203 \u03b3, \u2200 (q : IntrinsicCutCost.AnnQ L), z q = \u2211 f, \u03b3 f * (C3.Annulus.annulus L hL).face f q) \u2228\n      L + 1 \u2264 {q | z q \u2260 0}.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2200 (i : IntrinsicCutCost.AnnBlack L \u2295 IntrinsicCutCost.AnnWhiteRet L), \u2211 q, (C3.Annulus.annulus L hL).rowX i q * z q = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.annulus_Z_strong",
+     "statement": "\u2200 {L : \u2115} (hL : 1 \u2264 L) (z : IntrinsicCutCost.AnnQ L \u2192 ZMod 2),\n  (\u2200 (i : IntrinsicCutCost.AnnBlack L \u2295 IntrinsicCutCost.AnnWhiteRet L),\n      \u2211 q, (C3.Annulus.annulus L hL).rowX i q * z q = 0) \u2192\n    (\u2203 \u03b3, \u2200 (q : IntrinsicCutCost.AnnQ L), z q = \u2211 f, \u03b3 f * (C3.Annulus.annulus L hL).face f q) \u2228\n      4 * L \u2264 {q | z q \u2260 0}.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2200 (i : IntrinsicCutCost.AnnBlack L \u2295 IntrinsicCutCost.AnnWhiteRet L), \u2211 q, (C3.Annulus.annulus L hL).rowX i q * z q = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.annulus_distance",
+     "statement": "\u2200 {L : \u2115} (hL : 1 \u2264 L), ((C3.Annulus.annulus L hL).list Eq).distance = \u2191(L + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.annulus_distance_ge",
+     "statement": "\u2200 {L : \u2115} (hL : 1 \u2264 L), \u2191(L + 1) \u2264 ((C3.Annulus.annulus L hL).list Eq).distance",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.annulus_family",
+     "statement": "\u2203 E, \u2200 (L : \u2115), IntrinsicCutCost.IsC1Expander (E L)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.below_card",
+     "statement": "\u2200 {B : Type} [inst : Fintype B] [DecidableEq B] {ord : B \u2192 \u2115} (b : B), C3.Annulus.below ord b < Fintype.card B",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.below_lt",
+     "statement": "\u2200 {B : Type} [inst : Fintype B] [DecidableEq B] {ord : B \u2192 \u2115} {u b : B},\n  ord u < ord b \u2192 C3.Annulus.below ord u < C3.Annulus.below ord b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "ord u < ord b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.big_count",
+     "statement": "\u2200 {x : \u211d}, 100000000 \u2264 x \u2192 13 * (64 * (6 * x + 1)) * (18 * (132 * 131 / 2)) < 8 * x ^ 2 - 2 * x - 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "100000000 \u2264 x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.black1_all",
+     "statement": "\u2200 (a b : Fin (3 * 1 + 1)),\n  IntrinsicCutCost.annVertB 1 \u2191a \u2191b = true \u2192 (\u2191a + \u2191b) % 2 = 0 \u2192 \u2203 i, C3.Annulus.black1 i = (a, b)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "IntrinsicCutCost.annVertB 1 \u2191a \u2191b = true",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(\u2191a + \u2191b) % 2 = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.black1_lt",
+     "statement": "\u2200 (i j : Fin 8),\n  i < j \u2194\n    \u2191(C3.Annulus.black1 i).1 < \u2191(C3.Annulus.black1 j).1 \u2228\n      \u2191(C3.Annulus.black1 i).1 = \u2191(C3.Annulus.black1 j).1 \u2227 \u2191(C3.Annulus.black1 i).2 < \u2191(C3.Annulus.black1 j).2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.black1_mem",
+     "statement": "\u2200 (i : Fin 8),\n  IntrinsicCutCost.annVertB 1 \u2191(C3.Annulus.black1 i).1 \u2191(C3.Annulus.black1 i).2 = true \u2227\n    (\u2191(C3.Annulus.black1 i).1 + \u2191(C3.Annulus.black1 i).2) % 2 = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.block_one",
+     "statement": "\u2200 (hL : 1 \u2264 1) (b : IntrinsicCutCost.AnnBlack 1),\n  {q | (C3.Annulus.annulus 1 hL).own q = b}.card = {q | C3.vstar (C3.Annulus.cv \u2191b) (C3.Annulus.cq q) \u2260 0}.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.block_sizes",
+     "statement": "\u2200 {L : \u2115} (hL : 1 \u2264 L) (b : IntrinsicCutCost.AnnBlack L),\n  2 \u2264 {q | (C3.Annulus.annulus L hL).own q = b}.card \u2227 {q | (C3.Annulus.annulus L hL).own q = b}.card \u2264 4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.bound_eight",
+     "statement": "\u2200 (E : SimpleGraph (Fin 8)), C3.Annulus.NeighbourBound E \u2194 E.Connected",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.card_annF",
+     "statement": "\u2200 {L : \u2115}, Fintype.card (IntrinsicCutCost.AnnF L) = 8 * L ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.card_annQ",
+     "statement": "\u2200 {L : \u2115}, 1 \u2264 L \u2192 Fintype.card (IntrinsicCutCost.AnnQ L) = 16 * L ^ 2 + 8 * L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.card_annV",
+     "statement": "\u2200 {L : \u2115}, 1 \u2264 L \u2192 Fintype.card (IntrinsicCutCost.AnnV L) = 8 * L ^ 2 + 8 * L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.card_annulus",
+     "statement": "\u2200 {L : \u2115},\n  1 \u2264 L \u2192\n    Fintype.card (IntrinsicCutCost.AnnQ L) =\n      Fintype.card (IntrinsicCutCost.AnnBlack L) + Fintype.card (IntrinsicCutCost.AnnWhiteRet L) +\n          Fintype.card (IntrinsicCutCost.AnnF L) +\n        1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.card_black",
+     "statement": "\u2200 {L : \u2115}, 1 \u2264 L \u2192 Fintype.card (IntrinsicCutCost.AnnBlack L) = 4 * L * (L + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.card_checks",
+     "statement": "\u2200 {L : \u2115},\n  1 \u2264 L \u2192\n    Fintype.card (IntrinsicCutCost.AnnBlack L) + Fintype.card (IntrinsicCutCost.AnnWhiteRet L) +\n          Fintype.card (IntrinsicCutCost.AnnF L) +\n        1 =\n      16 * L ^ 2 + 8 * L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.card_coords",
+     "statement": "\u2200 {\u03b9 P : Type} [inst : Fintype \u03b9] {c : \u03b9 \u2192 P},\n  Function.Injective c \u2192 \u2200 (S : Finset P), (\u2200 (p : P), p \u2208 S \u2194 \u2203 i, c i = p) \u2192 Fintype.card \u03b9 = S.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "Function.Injective c",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 (p : P), p \u2208 S \u2194 \u2203 i, c i = p",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.card_four",
+     "statement": "\u2200 {L : \u2115} (P : IntrinsicCutCost.AnnQ L \u2192 Prop) [inst : DecidablePred P] (a b c d : Fin 2 \u00d7 \u2124 \u00d7 \u2124),\n  (\u2200 (q : IntrinsicCutCost.AnnQ L),\n      P q \u2192 C3.Annulus.cq q = a \u2228 C3.Annulus.cq q = b \u2228 C3.Annulus.cq q = c \u2228 C3.Annulus.cq q = d) \u2192\n    (Finset.filter P Finset.univ).card \u2264 4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (q : IntrinsicCutCost.AnnQ L),\n  P q \u2192 C3.Annulus.cq q = a \u2228 C3.Annulus.cq q = b \u2228 C3.Annulus.cq q = c \u2228 C3.Annulus.cq q = d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.card_retained",
+     "statement": "\u2200 {L : \u2115},\n  1 \u2264 L \u2192\n    Fintype.card (IntrinsicCutCost.AnnBlack L) + Fintype.card (IntrinsicCutCost.AnnWhiteRet L) + 1 = 8 * L ^ 2 + 8 * L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.card_tvec",
+     "statement": "\u2200 {L : \u2115} (z : Bool) (g : IntrinsicCutCost.AnnQ L \u2192 ZMod 2),\n  (IntrinsicCutCost.bsupp (C3.tvec z g)).card = {q | g q \u2260 0}.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.card_white",
+     "statement": "\u2200 {L : \u2115}, 1 \u2264 L \u2192 Fintype.card (IntrinsicCutCost.AnnWhiteRet L) + 1 = 4 * L * (L + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.cb_inj",
+     "statement": "\u2200 {L : \u2115}, Function.Injective fun b => C3.Annulus.cv \u2191b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(fun b => C3.Annulus.cv \u2191b) a\u2081 = (fun b => C3.Annulus.cv \u2191b) a\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.ceil_sqrt",
+     "statement": "\u2200 {m : \u2115}, 1 \u2264 m \u2192 m \u2264 \u2308\u221a\u2191m\u2309\u208a * \u2308\u221a\u2191m\u2309\u208a \u2227 \u2308\u221a\u2191m\u2309\u208a * \u2308\u221a\u2191m\u2309\u208a \u2264 2 * m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "1 \u2264 m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.cf_inj",
+     "statement": "\u2200 {L : \u2115}, Function.Injective C3.Annulus.cf",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "C3.Annulus.cf a\u2081 = C3.Annulus.cf a\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.commutes_all",
+     "statement": "\u2200 {L : \u2115} (hL : 1 \u2264 L) (z : IntrinsicCutCost.AnnQ L \u2192 ZMod 2),\n  (\u2200 (i : IntrinsicCutCost.AnnBlack L \u2295 IntrinsicCutCost.AnnWhiteRet L),\n      \u2211 q, (C3.Annulus.annulus L hL).rowX i q * z q = 0) \u2192\n    \u2200 (v : IntrinsicCutCost.AnnV L), \u2211 q, C3.vstar (C3.Annulus.cv v) (C3.Annulus.cq q) * z q = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2200 (i : IntrinsicCutCost.AnnBlack L \u2295 IntrinsicCutCost.AnnWhiteRet L), \u2211 q, (C3.Annulus.annulus L hL).rowX i q * z q = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.commutes_iff",
+     "statement": "\u2200 {L : \u2115} (hL : 1 \u2264 L) (z : Bool) (g : IntrinsicCutCost.AnnQ L \u2192 ZMod 2),\n  (\u2200 (j : Fin ((C3.Annulus.annulus L hL).list Eq).r),\n      IntrinsicCutCost.symp (C3.tvec z g) (((C3.Annulus.annulus L hL).list Eq).bin j) = 0) \u2194\n    \u2200 (j : IntrinsicCutCost.AnnBlack L \u2295 IntrinsicCutCost.AnnWhiteRet L \u2295 IntrinsicCutCost.AnnF L),\n      C3.BlockCode.kind j \u2260 z \u2192 \u2211 q, (C3.Annulus.annulus L hL).row Eq j q * g q = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.connected",
+     "statement": "\u2200 {L : \u2115} (P : \u2124 \u00d7 \u2124 \u2192 ZMod 2),\n  (\u2200 (i j : \u2124), C3.Annulus.HorE L i j \u2192 P (i, j) = P (i + 1, j)) \u2192\n    (\u2200 (i j : \u2124), C3.Annulus.VerE L i j \u2192 P (i, j) = P (i, j + 1)) \u2192\n      \u2200 {i j : \u2124}, C3.Annulus.VertE L i j \u2192 P (i, j) = P (0, 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hH",
+       "type": "\u2200 (i j : \u2124), C3.Annulus.HorE L i j \u2192 P (i, j) = P (i + 1, j)",
+       "type_truncated": false
+      },
+      {
+       "name": "hV",
+       "type": "\u2200 (i j : \u2124), C3.Annulus.VerE L i j \u2192 P (i, j) = P (i, j + 1)",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "C3.Annulus.VertE L i j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.converse_fails",
+     "statement": "\u2200 (\u03ba : \u211d),\n  0 < \u03ba \u2192\n    \u2203 L\u2080,\n      \u2200 (L : \u2115),\n        1 \u2264 L \u2192\n          L\u2080 \u2264 L \u2192\n            \u2200 (E : SimpleGraph (IntrinsicCutCost.AnnBlack L)),\n              IntrinsicCutCost.IsC1Expander E \u2192\n                \u2203 U,\n                  0 < U.card \u2227\n                    2 * U.card \u2264 Fintype.card (IntrinsicCutCost.AnnQ L) \u2227\n                      \u2191(IntrinsicCutCost.chi (IntrinsicCutCost.annList L E).space \u2191U) \u2264\n                          3 * \u221a\u2191(Fintype.card (IntrinsicCutCost.AnnQ L)) \u2227\n                        \u2191(IntrinsicCutCost.chi (IntrinsicCutCost.annList L E).space \u2191U) < \u03ba * \u2191U.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03ba",
+       "type": "0 < \u03ba",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "C3.Annulus.corollary_5_3",
+     "statement": "\u2200 (E : (L : \u2115) \u2192 SimpleGraph (IntrinsicCutCost.AnnBlack (L + 1))),\n  (\u2200 (L : \u2115), IntrinsicCutCost.IsC1Expander (E L)) \u2192\n    \u2203 pos c,\n      (\u2200 (L : \u2115),\n          (IntrinsicCutCost.annList (L + 1) (E L)).WeightLE 132 \u2227\n            (IntrinsicCutCost.annList (L + 1) (E L)).IncidenceLE 36 \u2227\n              (\u2200 (A : Finset (IntrinsicCutCost.AnnQ (L + 1))),\n                  0 < A.card \u2192\n                    \u2191A.card \u2264 \u2191(Fintype.card (IntrinsicCutCost.AnnQ (L + 1))) / 2 \u2192\n                      \u2191A.card / 18 \u2264\n                        \u2191(IntrinsicCutCost.edgeBdryCard (IntrinsicCutCost.annList (L + 1) (E L)).tannerGraph A)) \u2227\n                IntrinsicCutCost.HwCircuit.IsExact (IntrinsicCutCost.annList (L + 1) (E L)) (c L) \u2227\n                  (c L).IsDBTCircuit \u2227\n                    (c L).depth \u2264 13 \u2227\n                      \u2191(Fintype.card (IntrinsicCutCost.AnnQ (L + 1))) / \u221a((6 * (\u2191L + 1) + 1) ^ 2) =\n                        (16 * (\u2191L + 1) ^ 2 + 8 * (\u2191L + 1)) / (6 * (\u2191L + 1) + 1)) \u2227\n        Filter.Tendsto (fun L => \u2191(Fintype.card (IntrinsicCutCost.AnnQ (L + 1))) / \u221a((6 * (\u2191L + 1) + 1) ^ 2))\n            Filter.atTop Filter.atTop \u2227\n          \u00ac\u2203 \u03ba,\n              0 < \u03ba \u2227\n                \u2200\u1da0 (L : \u2115) in Filter.atTop,\n                  \u03ba * (\u2191(Fintype.card (IntrinsicCutCost.AnnQ (L + 1))) / \u221a((6 * (\u2191L + 1) + 1) ^ 2)) \u2264 \u2191(c L).depth",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hE",
+       "type": "\u2200 (L : \u2115), IntrinsicCutCost.IsC1Expander (E L)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 294,
+  "lean_lines": 138760,
+  "build_seconds": 1253,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-29T10:20:33Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52486856093"
+ },
  "TulaltinKerman/heddon-conjecture-7-1-lean": {
   "repo": "TulaltinKerman/heddon-conjecture-7-1-lean",
   "path": "lean",
