@@ -83,3 +83,27 @@ class VerifySiteTest(unittest.TestCase):
         self.badge.unlink()
         with self.assertRaisesRegex(ValueError, "Missing project badge"):
             verify_site(self.root)
+
+    def test_lab_receipt_content_and_totals(self):
+        from scripts.verify_site import verify_labs
+        from paperlane import labs, render
+        from unittest.mock import patch
+        self.publish()
+        check = dict(repo=labs.OPENAI, commit="a"*40, topic="Example", path="lean",
+                     title="Example", checked_at="2026-12-29T12:00:00Z", outcome="timeout",
+                     run="https://example.org/run", targets={"Example": ["Example.result"]}, rows=[])
+        check["id"] = hashlib.sha256(json.dumps(check, sort_keys=True).encode()).hexdigest()
+        with patch("paperlane.labs.load", return_value={"checks": [check]}), patch(
+                "paperlane.labwatch.load", return_value={"current": {}, "history": []}):
+            render.lab_reports(self.root, self.manifest["base_url"], "2026-12-29")
+        path = self.api / "labs.json"
+        index = json.loads(path.read_text())
+        self.assertEqual(verify_labs(self.root), len(index["latest"]))
+        index["totals"]["inspected"] += 1
+        path.write_text(json.dumps(index))
+        with self.assertRaisesRegex(ValueError, "Lab totals"):
+            verify_labs(self.root)
+        receipt = self.api / "labs" / (index["latest"][0]["id"] + ".json")
+        receipt.write_text("{}")
+        with self.assertRaisesRegex(ValueError, "Lab receipt"):
+            verify_labs(self.root)

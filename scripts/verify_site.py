@@ -106,6 +106,7 @@ def verify_papers(site):
     """Check the published lookup, Markdown, badges and receipts as one release."""
     from urllib.parse import unquote
     import xml.etree.ElementTree as ET
+    import re
 
     api = site / "lean/v1"
     base = json.loads((api / "manifest.json").read_bytes())["base_url"].rstrip("/") + "/"
@@ -121,6 +122,8 @@ def verify_papers(site):
             raise ValueError(f"Missing local evidence file for {url}")
         return path
 
+    records, receipts = set(), set()
+    outcomes = dict.fromkeys(("builds", "sorry", "fails", "timeout", "error"), 0)
     for key, paper in catalogue.items():
         slug = paper["id"].replace("/", "-")
         entry = json.loads((api / paper["source"] / f"{slug}.json").read_bytes())
@@ -132,10 +135,21 @@ def verify_papers(site):
         checked = any(project.get("record_url") for project in entry["projects"])
         if checked != (entry["stage"] == "checked") or checked != (entry["page"] in sitemap):
             raise ValueError(f"Paper evidence and indexing disagree for {key}")
+        if checked:
+            cross = entry.get("arxiv_id") if paper["source"] == "hexagon" else None
+            records.add("arxiv:" + re.sub(r"v[0-9]+$", "", cross) if cross else key)
+            statuses = {pr["status"] for pr in entry["projects"] if pr.get("record_url")}
+            for status in outcomes:
+                if status in statuses:
+                    outcomes[status] += 1
+                    break
+            else:
+                raise ValueError(f"Unknown paper outcome for {key}")
         for project in entry["projects"]:
             url = project.get("record_url")
             if not url:
                 continue
+            receipts.add(url)
             receipt = file_at(url)
             raw = receipt.read_bytes()
             result = json.loads(raw)["result"]
@@ -147,10 +161,46 @@ def verify_papers(site):
                 raise ValueError(f"Repository scope mismatch for {key}")
             file_at(project["report"])
             file_at(project["badge"])
+    stats = json.loads((api / "stats.json").read_bytes())
+    if (stats["paper_outcomes"] != outcomes or stats["checked"] != sum(outcomes.values())
+            or stats["clean"] != outcomes["builds"] or stats["distinct_receipts"] != len(receipts)
+            or stats["checked_after_explicit_links"] != len(records)):
+        raise ValueError("Coverage totals disagree with the published paper records")
     return len(catalogue)
 
 
+def verify_labs(site):
+    """Recompute receipt identifiers and headline counts before deployment."""
+    from collections import Counter
+    api = site / "lean/v1"
+    base = json.loads((api / "manifest.json").read_bytes())["base_url"].rstrip("/")
+    index = json.loads((api / "labs.json").read_bytes())
+    counts = Counter()
+    targeted = sum(index["pending"].values())
+    topics = set()
+    for check in index["latest"]:
+        key = check["repo"], check["topic"]
+        if key in topics:
+            raise ValueError("Duplicate current lab topic")
+        topics.add(key)
+        identifier = check["id"]
+        evidence = {k: v for k, v in check.items() if k not in ("receipt", "baseline", "new_names")}
+        payload = {k: v for k, v in evidence.items() if k != "id"}
+        if (hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest() != identifier
+                or check["receipt"] != f"{base}/lean/v1/labs/{identifier}.json"
+                or json.loads((api / "labs" / f"{identifier}.json").read_bytes()) != evidence):
+            raise ValueError("Lab receipt mismatch")
+        targeted += sum(map(len, check["targets"].values()))
+        counts.update(row["status"] for row in check["rows"])
+    totals = dict(targeted=targeted, inspected=sum(counts.values()), standard=counts["standard"],
+                  gaps=counts["gap"], extra_axioms=counts["extra_axioms"])
+    if totals != index["totals"]:
+        raise ValueError("Lab totals disagree with receipts")
+    return len(topics)
+
+
 if __name__ == "__main__":
+    print("Verified", verify_labs(Path(sys.argv[1])), "current lab receipts")
     print("Verified", verify_papers(Path(sys.argv[1])), "paper records")
     print("Verified", verify_search(Path(sys.argv[1])), "canonical sitemap URLs")
     count, records = verify_site(Path(sys.argv[1]))
