@@ -506896,6 +506896,1145 @@
    }
   }
  ],
+ "Zzi-Wang/boyd-mahler-measure-limit-lean4": [
+  {
+   "checked_at": "2026-12-29T09:28:53Z",
+   "commit": "69e7934322e5a206bc3eca7ad1419d844f1a94f7",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 2483,
+   "declarations": {
+    "theorems": 646,
+    "definitions": 198,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 222,
+   "lean_files": 102,
+   "lean_lines": 37320,
+   "toolchain": "leanprover/lean4:v4.37.0",
+   "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "Zzi-Wang/boyd-mahler-measure-limit-lean4",
+    "path": "",
+    "commit": "69e7934322e5a206bc3eca7ad1419d844f1a94f7",
+    "toolchain": "leanprover/lean4:v4.37.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 307,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 2483,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 646,
+     "definitions": 198,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 646,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "FirstLimit.Sparse.avoids",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e →\n    ∀ (v : FirstLimit.Sparse.Lattice e), v ≠ 0 → ∀ᶠ (k : ℕ) in Filter.atTop, (FirstLimit.Sparse.spec e k) v ≠ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "v ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.balanced_limit",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e →\n    ∀ {c : FirstLimit.Sparse.Positions R → ℤ} {P : ℕ → Polynomial ℤ},\n      (∀ (k : ℕ), FirstLimit.eligible (P k)) →\n        (∀ (k : ℕ), P k * FirstLimit.Sparse.output e c false k = (P k).reverse * FirstLimit.Sparse.output e c true k) →\n          FirstLimit.Sparse.multivar e c true * FirstLimit.Sparse.invert (FirstLimit.Sparse.multivar e c true) =\n            FirstLimit.Sparse.multivar e c false * FirstLimit.Sparse.invert (FirstLimit.Sparse.multivar e c false)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "∀ (k : ℕ), FirstLimit.eligible (P k)",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "∀ (k : ℕ), P k * FirstLimit.Sparse.output e c false k = (P k).reverse * FirstLimit.Sparse.output e c true k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.balanced_pair",
+       "statement": "∀ {P U V : Polynomial ℤ},\n  FirstLimit.eligible P →\n    P * V = P.reverse * U →\n      Polynomial.toLaurent U * FirstLimit.Sparse.invert (Polynomial.toLaurent U) =\n        Polynomial.toLaurent V * FirstLimit.Sparse.invert (Polynomial.toLaurent V)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "FirstLimit.eligible P",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "P * V = P.reverse * U",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.bounded_words_subsequence",
+       "statement": "∀ {A B : ℕ → Polynomial ℤ} (N : ℕ),\n  (∀ (k : ℕ), FirstLimit.Sparse.polyLength (A k) ≤ ↑N) →\n    (∀ (k : ℕ), FirstLimit.Sparse.polyLength (B k) ≤ ↑N) →\n      ∃ φ c e,\n        StrictMono φ ∧\n          FirstLimit.Sparse.stable e ∧\n            ∀ (k : ℕ), FirstLimit.Sparse.output e c true k = A (φ k) ∧ FirstLimit.Sparse.output e c false k = B (φ k)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "∀ (k : ℕ), FirstLimit.Sparse.polyLength (A k) ≤ ↑N",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "∀ (k : ℕ), FirstLimit.Sparse.polyLength (B k) ≤ ↑N",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.cancel_pair",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e →\n    ∀ {U V : FirstLimit.Sparse.AlgebraZ e},\n      U ≠ 0 →\n        V ≠ 0 →\n          U * FirstLimit.Sparse.invert U = V * FirstLimit.Sparse.invert V →\n            ∃ A B D,\n              A ≠ 0 ∧\n                B ≠ 0 ∧\n                  D ≠ 0 ∧\n                    IsRelPrime A B ∧\n                      D * A = U ∧\n                        D * B = V ∧\n                          Associated A (FirstLimit.Sparse.invert B) ∧ IsRelPrime A (FirstLimit.Sparse.invert A)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        },
+        {
+         "name": "hU",
+         "type": "U ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hV",
+         "type": "V ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "U * FirstLimit.Sparse.invert U = V * FirstLimit.Sparse.invert V",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.clear",
+       "statement": "∀ {ι : Type} (P : FirstLimit.Sparse.Laurent ι),\n  ∃ u d, P * (FirstLimit.Sparse.localMap ι) ↑d = (FirstLimit.Sparse.localMap ι) u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.commute_invert",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ} (k : ℕ) (p : FirstLimit.Sparse.AlgebraZ e),\n  (FirstLimit.Sparse.Φ e k) (FirstLimit.Sparse.invert p) = FirstLimit.Sparse.invert ((FirstLimit.Sparse.Φ e k) p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.factors",
+       "statement": "∀ {R : ℕ} (e : ℕ → FirstLimit.Sparse.Positions R → ℕ),\n  ∀ᶠ (k : ℕ) in Filter.atTop, FirstLimit.Sparse.relations e ≤ (FirstLimit.Sparse.evalZ (e k)).ker",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.flip_dvd",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ} {a b : FirstLimit.Sparse.AlgebraZ e},\n  a ∣ FirstLimit.Sparse.invert b → FirstLimit.Sparse.invert a ∣ b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "a ∣ FirstLimit.Sparse.invert b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.free_lattice",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e → Module.Free ℤ (FirstLimit.Sparse.Lattice e)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.inv_monomial",
+       "statement": "∀ (n : ℕ) (a : ℤ),\n  FirstLimit.Sparse.invert (Polynomial.toLaurent (Polynomial.C a * Polynomial.X ^ n)) =\n    LaurentPolynomial.C a * LaurentPolynomial.T (-↑n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.invert_mapDomain",
+       "statement": "∀ {G H : Type} [inst : AddCommGroup G] [inst_1 : AddCommGroup H] (f : G →+ H) (F : AddMonoidAlgebra ℤ G),\n  FirstLimit.Sparse.invert ((AddMonoidAlgebra.mapDomainRingHom ℤ f) F) =\n    (AddMonoidAlgebra.mapDomainRingHom ℤ f) (FirstLimit.Sparse.invert F)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.invert_twice",
+       "statement": "∀ {G : Type} [inst : AddCommGroup G] (p : AddMonoidAlgebra ℤ G),\n  FirstLimit.Sparse.invert (FirstLimit.Sparse.invert p) = p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.lattice_ufd",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e → UniqueFactorizationMonoid (FirstLimit.Sparse.AlgebraZ e)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.laurent_ufd",
+       "statement": "∀ (ι : Type) [Fintype ι], UniqueFactorizationMonoid (FirstLimit.Sparse.Laurent ι)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.lift_identity",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e →\n    ∀ {U V : FirstLimit.Sparse.AlgebraZ e},\n      (∀ᶠ (k : ℕ) in Filter.atTop, (FirstLimit.Sparse.Φ e k) U = (FirstLimit.Sparse.Φ e k) V) → U = V",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "∀ᶠ (k : ℕ) in Filter.atTop, (FirstLimit.Sparse.Φ e k) U = (FirstLimit.Sparse.Φ e k) V",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.local_inj",
+       "statement": "∀ (ι : Type), Function.Injective ⇑(FirstLimit.Sparse.localMap ι)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(FirstLimit.Sparse.localMap ι) a₁ = (FirstLimit.Sparse.localMap ι) a₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.ordinary_sparse_quotient",
+       "statement": "∀ (H : ℝ),\n  ∃ N,\n    ∀ (P : Polynomial ℤ),\n      FirstLimit.eligible P →\n        Real.log (FirstLimit.M P) ≤ H →\n          ∃ A B,\n            A ≠ 0 ∧ B ≠ 0 ∧ P * B = P.reverse * A ∧ FirstLimit.Sparse.polyLength A + FirstLimit.Sparse.polyLength B ≤ ↑N",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.primitive_common_factor",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e →\n    ∀ {U V : FirstLimit.Sparse.AlgebraZ e},\n      IsRelPrime U V →\n        ∀ᶠ (k : ℕ) in Filter.atTop,\n          ∀ (Q : Polynomial ℤ),\n            Polynomial.toLaurent Q ∣ (FirstLimit.Sparse.Φ e k) U →\n              Polynomial.toLaurent Q ∣ (FirstLimit.Sparse.Φ e k) V → Q.IsPrimitive",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        },
+        {
+         "name": "hUV",
+         "type": "IsRelPrime U V",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.reverse_laurent",
+       "statement": "∀ (P : Polynomial ℤ),\n  Polynomial.toLaurent P.reverse = FirstLimit.Sparse.invert (Polynomial.toLaurent P) * LaurentPolynomial.T ↑P.natDegree",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.sep_on",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e →\n    ∀ (S : Finset (FirstLimit.Sparse.Lattice e)), ∀ᶠ (k : ℕ) in Filter.atTop, Set.InjOn ⇑(FirstLimit.Sparse.spec e k) ↑S",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.separates_nonzero",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e →\n    ∀ (U : FirstLimit.Sparse.AlgebraZ e), U ≠ 0 → ∀ᶠ (k : ℕ) in Filter.atTop, (FirstLimit.Sparse.Φ e k) U ≠ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "U ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.spec_mk",
+       "statement": "∀ {R : ℕ} (e : ℕ → FirstLimit.Sparse.Positions R → ℕ),\n  ∀ᶠ (k : ℕ) in Filter.atTop,\n    ∀ (u : FirstLimit.Sparse.VectorZ R),\n      (FirstLimit.Sparse.spec e k) (Submodule.Quotient.mk u) = (FirstLimit.Sparse.evalZ (e k)) u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.specialization_log_measure",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e →\n    ∀ {U V : FirstLimit.Sparse.AlgebraZ e},\n      IsRelPrime U V →\n        ∀ {P : ℕ → Polynomial ℤ},\n          (∀ᶠ (k : ℕ) in Filter.atTop,\n              ∃ C,\n                C ≠ 0 ∧\n                  (FirstLimit.Sparse.Φ e k) U = Polynomial.toLaurent (P k) * C ∧\n                    (FirstLimit.Sparse.Φ e k) V = Polynomial.toLaurent (P k).reverse * C) →\n            (∀ᶠ (k : ℕ) in Filter.atTop,\n                ∀ (Q : Polynomial ℤ),\n                  Q.coeff 0 ≠ 0 →\n                    Polynomial.toLaurent Q ∣ (FirstLimit.Sparse.Φ e k) U →\n                      Polynomial.toLaurent Q ∣ (FirstLimit.Sparse.Φ e k) V →\n                        ∀ (z : ℂ), (Polynomial.aeval z) Q = 0 → IsOfFinOrder z) →\n              ∀ᶠ (k : ℕ) in Filter.atTop,\n                ∫ (t : UnitAddCircle),\n                    Real.log ‖Manuscript.D26.eval1 (Manuscript.D26.laurentToComplex ((FirstLimit.Sparse.Φ e k) U)) t‖ =\n                  Real.log (FirstLimit.M (P k))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        },
+        {
+         "name": "hUV",
+         "type": "IsRelPrime U V",
+         "type_truncated": false
+        },
+        {
+         "name": "hfactor",
+         "type": "∀ᶠ (k : ℕ) in Filter.atTop,\n  ∃ C,\n    C ≠ 0 ∧\n      (FirstLimit.Sparse.Φ e k) U = Polynomial.toLaurent (P k) * C ∧\n        (FirstLimit.Sparse.Φ e k) V = Polynomial.toLaurent (P k).reverse * C",
+         "type_truncated": false
+        },
+        {
+         "name": "htorsion",
+         "type": "∀ᶠ (k : ℕ) in Filter.atTop,\n  ∀ (Q : Polynomial ℤ),\n    Q.coeff 0 ≠ 0 →\n      Polynomial.toLaurent Q ∣ (FirstLimit.Sparse.Φ e k) U →\n        Polynomial.toLaurent Q ∣ (FirstLimit.Sparse.Φ e k) V → ∀ (z : ℂ), (Polynomial.aeval z) Q = 0 → IsOfFinOrder z",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.specialization_measure_limit",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e →\n    ∀ {U : FirstLimit.Sparse.AlgebraZ e},\n      U ≠ 0 →\n        ∀ {P : ℕ → Polynomial ℤ},\n          (∀ (k : ℕ), P k ≠ 0) →\n            (Function.Injective fun k => FirstLimit.M (P k)) →\n              (∀ᶠ (k : ℕ) in Filter.atTop,\n                  ∫ (t : UnitAddCircle),\n                      Real.log\n                        ‖Manuscript.D26.eval1 (Manuscript.D26.laurentToComplex ((FirstLimit.Sparse.Φ e k) U)) t‖ =\n                    Real.log (FirstLimit.M (P k))) →\n                ∀ {s : ℕ} (coord : FirstLimit.Sparse.Lattice e ≃+ Manuscript.D23.Index s),\n                  Filter.Tendsto (fun k => FirstLimit.M (P k)) Filter.atTop\n                      (nhds (Real.exp (Manuscript.D23.logMeasure ((AddMonoidAlgebra.domCongr ℤ ℤ coord) U)))) ∧\n                    2 ≤ Manuscript.D26.newtonDim ((AddMonoidAlgebra.domCongr ℤ ℤ coord) U)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        },
+        {
+         "name": "hU",
+         "type": "U ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hP",
+         "type": "∀ (k : ℕ), P k ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hdistinct",
+         "type": "Function.Injective fun k => FirstLimit.M (P k)",
+         "type_truncated": false
+        },
+        {
+         "name": "hlog",
+         "type": "∀ᶠ (k : ℕ) in Filter.atTop,\n  ∫ (t : UnitAddCircle),\n      Real.log ‖Manuscript.D26.eval1 (Manuscript.D26.laurentToComplex ((FirstLimit.Sparse.Φ e k) U)) t‖ =\n    Real.log (FirstLimit.M (P k))",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.specialize_reduced_forms",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e →\n    ∀ {c : FirstLimit.Sparse.Positions R → ℤ} {P : ℕ → Polynomial ℤ},\n      (∀ (k : ℕ), FirstLimit.eligible (P k)) →\n        (∀ (k : ℕ), FirstLimit.Sparse.output e c true k ≠ 0) →\n          (∀ (k : ℕ), FirstLimit.Sparse.output e c false k ≠ 0) →\n            (∀ (k : ℕ),\n                P k * FirstLimit.Sparse.output e c false k = (P k).reverse * FirstLimit.Sparse.output e c true k) →\n              ∃ U V,\n                U ≠ 0 ∧\n                  V ≠ 0 ∧\n                    IsRelPrime U V ∧\n                      Associated U (FirstLimit.Sparse.invert V) ∧\n                        IsRelPrime U (FirstLimit.Sparse.invert U) ∧\n                          ∀ᶠ (k : ℕ) in Filter.atTop,\n                            ∃ C,\n                              C ≠ 0 ∧\n                                (FirstLimit.Sparse.Φ e k) U = Polynomial.toLaurent (P k) * C ∧\n                                  (FirstLimit.Sparse.Φ e k) V = Polynomial.toLaurent (P k).reverse * C",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "∀ (k : ℕ), FirstLimit.eligible (P k)",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (k : ℕ), FirstLimit.Sparse.output e c true k ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "∀ (k : ℕ), FirstLimit.Sparse.output e c false k ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "∀ (k : ℕ), P k * FirstLimit.Sparse.output e c false k = (P k).reverse * FirstLimit.Sparse.output e c true k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.specializes",
+       "statement": "∀ {R : ℕ} (e : ℕ → FirstLimit.Sparse.Positions R → ℕ) (c : FirstLimit.Sparse.Positions R → ℤ),\n  ∀ᶠ (k : ℕ) in Filter.atTop,\n    ∀ (b : Bool),\n      (FirstLimit.Sparse.Φ e k) (FirstLimit.Sparse.multivar e c b) =\n        Polynomial.toLaurent (FirstLimit.Sparse.output e c b k)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.stabilize",
+       "statement": "∀ {R : ℕ} (e : ℕ → FirstLimit.Sparse.Positions R → ℕ), ∃ φ, StrictMono φ ∧ FirstLimit.Sparse.stable (e ∘ φ)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.tag_eval",
+       "statement": "∀ {R : ℕ} (e : ℕ → FirstLimit.Sparse.Positions R → ℕ),\n  ∀ᶠ (k : ℕ) in Filter.atTop,\n    ∀ (i : FirstLimit.Sparse.Positions R), (FirstLimit.Sparse.spec e k) (FirstLimit.Sparse.tag e i) = ↑(e k i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.Sparse.torsionfree",
+       "statement": "∀ {R : ℕ} {e : ℕ → FirstLimit.Sparse.Positions R → ℕ},\n  FirstLimit.Sparse.stable e → Module.IsTorsionFree ℤ (FirstLimit.Sparse.Lattice e)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "FirstLimit.Sparse.stable e",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.alt2_exp_bound",
+       "statement": "Real.exp (4 * Real.log FirstLimit.rho) - Real.exp (2 * Real.log FirstLimit.rho) < 449 / 258",
+       "expanded_statement": "Quot.lift (fun a₁ => Quotient.lift ((fun x1 x2 => x1 < x2) a₁) ⋯ (↑449 * (↑258)⁻¹)) ⋯\n  ((Complex.exp ↑(4 * Real.log FirstLimit.rho)).1.cauchy + -(Complex.exp ↑(2 * Real.log FirstLimit.rho)).1.cauchy)",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.alt2_linear_bound",
+       "statement": "4 * Real.exp (2 * Real.log FirstLimit.rho) * (Real.log FirstLimit.rho - 277 / 1000) < 1",
+       "expanded_statement": "Quot.lift (fun a₁ => Quotient.lift ((fun x1 x2 => x1 < x2) a₁) ⋯ 1) ⋯\n  (↑4 * (Complex.exp ↑(2 * Real.log FirstLimit.rho)).1.cauchy *\n    ((Bool.rec (motive := fun x => x.Reflects (FirstLimit.rho = 0) → ℝ)\n          (fun hx => Real.expOrderIso.symm ⟨|FirstLimit.rho|, ⋯⟩) (fun hx => 0) (decide (FirstLimit.rho = 0))\n          ⋯).cauchy +\n      -(↑277 * (↑1000)⁻¹)))",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.arsinh_ge_poly4",
+       "statement": "∀ {x : ℝ}, 0 ≤ x → x ≤ 1 / 2 → x - x ^ 3 / 6 + 3 / 40 * x ^ 5 - 5 / 112 * x ^ 7 ≤ Real.arsinh x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx0",
+         "type": "0 ≤ x",
+         "type_truncated": false
+        },
+        {
+         "name": "hx1",
+         "type": "x ≤ 1 / 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.arsinh_ge_poly6",
+       "statement": "∀ {x : ℝ},\n  0 ≤ x →\n    x ≤ 7 / 10 →\n      x - x ^ 3 / 6 + 3 / 40 * x ^ 5 - 5 / 112 * x ^ 7 + 35 / 1152 * x ^ 9 - 63 / 2816 * x ^ 11 ≤ Real.arsinh x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx0",
+         "type": "0 ≤ x",
+         "type_truncated": false
+        },
+        {
+         "name": "hx1",
+         "type": "x ≤ 7 / 10",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.arsinh_le_poly5",
+       "statement": "∀ {x : ℝ}, 0 ≤ x → x ≤ 7 / 10 → Real.arsinh x ≤ x - x ^ 3 / 6 + 3 / 40 * x ^ 5 - 5 / 112 * x ^ 7 + 35 / 1152 * x ^ 9",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx0",
+         "type": "0 ≤ x",
+         "type_truncated": false
+        },
+        {
+         "name": "hx1",
+         "type": "x ≤ 7 / 10",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.avg_log_one_add_tau",
+       "statement": "∀ {a : ℝ},\n  0 < a →\n    2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, 1 / 2 * Real.log (1 + a / (16 * Real.sin θ ^ 2)) = Real.arsinh (√a / 4)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "0 < a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.avg_three_term_gt",
+       "statement": "325 / 1000 <\n  2 / Real.pi *\n    ∫ (θ : ℝ) in 0..Real.pi / 2,\n      1 / 2 *\n        Real.log\n          ((1 + 6 * (1 / (16 * Real.sin θ ^ 2)) + 5 * (1 / (16 * Real.sin θ ^ 2)) ^ 2 +\n              (1 / (16 * Real.sin θ ^ 2)) ^ 3) /\n            (1 + 3 * (1 / (16 * Real.sin θ ^ 2)) + (1 / (16 * Real.sin θ ^ 2)) ^ 2))",
+       "expanded_statement": "Quot.lift ((fun x1 x2 => x1 < x2) ((fun x1 x2 => x1 * x2) (↑325) (if h : (↑1000).LimZero then 0 else (↑1000).inv h))) ⋯\n  (↑2 *\n      (↑2 *\n          (Classical.indefiniteDescription (fun x => x ∈ Set.Icc 1 2 ∧ Real.cos x = 0)\n                Real.exists_cos_eq_zero).1.cauchy)⁻¹ *\n    ((Bool.rec (motive := fun x => x.Reflects (CompleteSpace ℝ) → ℝ) (fun x => 0)\n          (fun x =>\n            if hf :\n                MeasureTheory.Integrable\n                  (fun x =>\n                    (fun θ =>\n                        1 / 2 *\n                          Real.log\n                            ((1 + 6 * (1 / (16 * Real.sin θ ^ 2)) + 5 * (1 / (16 * Real.sin θ ^ 2)) ^ 2 +\n                                (1 / (16 * Real.sin θ ^ 2)) ^ 3) /\n                              (1 + 3 * (1 / (16 * Real.sin θ ^ 2)) + (1 / (16 * Real.sin θ ^ 2)) ^ 2)))\n                      x)\n                  (MeasureTheory.volume.restrict (Set.Ioc 0 (Real.pi / 2))) then\n              MeasureTheory.L1.integral\n                (MeasureTheory.Integrable.toL1\n                  (fun x =>\n                    (fun θ =>\n                        1 / 2 *\n                          Real.log\n                            ((1 + 6 * (1 / (16 * Real.sin θ ^ 2)) + 5 * (1 / (16 * Real.sin θ ^ 2)) ^ 2 +\n                                (1 / (16 * Real.sin θ ^ 2)) ^ 3) /\n                              (1 + 3 * (1 / (16 * Real.sin θ ^ 2)) + (1 / (16 * Real.sin θ ^ 2)) ^ 2)))\n                      x)\n                  hf)\n            else 0)\n          (decide (CompleteSpace ℝ)) ⋯).cauchy +\n      -(Bool.rec (motive := fun x => x.Reflects (CompleteSpace ℝ) → ℝ) (fun x => 0)\n            (fun x =>\n              if hf :\n                  MeasureTheory.Integrable\n                    (fun x =>\n                      (fun θ =>\n                          1 / 2 *\n                            Real.log\n                              ((1 + 6 * (1 / (16 * Real.sin θ ^ 2)) + 5 * (1 / (16 * Real.sin θ ^ 2)) ^ 2 +\n                                  (1 / (16 * Real.sin θ ^ 2)) ^ 3) /\n                                (1 + 3 * (1 / (16 * Real.sin θ ^ 2)) + (1 / (16 * Real.sin θ ^ 2)) ^ 2)))\n                        x)\n                    (MeasureTheory.volume.restrict (Set.Ioc (Real.pi / 2) 0)) then\n                MeasureTheory.L1.integral\n                  (MeasureTheory.Integrable.toL1\n                    (fun x =>\n                      (fun θ =>\n                          1 / 2 *\n                            Real.log\n                              ((1 + 6 * (1 / (16 * Real.sin θ ^ 2)) + 5 * (1 / (16 * Real.sin θ ^ 2)) ^ 2 +\n                                  (1 / (16 * Real.sin θ ^ 2)) ^ 3) /\n                                (1 + 3 * (1 / (16 * Real.sin θ ^ 2)) + (1 / (16 * Real.sin θ ^ 2)) ^ 2)))\n                        x)\n                    hf)\n              else 0)\n            (decide (CompleteSpace ℝ)) ⋯).cauchy))",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.blaschke_pair",
+       "statement": "∀ {F G : Polynomial ℂ},\n  F ≠ 0 →\n    (∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z G‖ = ‖Polynomial.eval z F‖) →\n      have W := FirstLimit.reflectPoly F;\n      ∃ f g,\n        (Summable fun n => ‖f n‖) ∧\n          (Summable fun n => ‖g n‖) ∧\n            FirstLimit.cprod (FirstLimit.polySeq W) f = FirstLimit.polySeq (Polynomial.C (Polynomial.eval 0 W) * F) ∧\n              FirstLimit.cprod (FirstLimit.polySeq W) g = FirstLimit.polySeq (Polynomial.C (Polynomial.eval 0 W) * G) ∧\n                f 0 = Polynomial.eval 0 F ∧\n                  g 0 = Polynomial.eval 0 G ∧\n                    (∀ (z : ℂ), ‖z‖ = 1 → ‖FirstLimit.evalSeries f z‖ = F.mahlerMeasure) ∧\n                      (∀ (z : ℂ), ‖z‖ = 1 → ‖FirstLimit.evalSeries g z‖ = F.mahlerMeasure) ∧\n                        FirstLimit.cprod f (FirstLimit.polySeq G) = FirstLimit.cprod g (FirstLimit.polySeq F) ∧\n                          (Polynomial.map (starRingEnd ℂ) F = F →\n                            Polynomial.map (starRingEnd ℂ) G = G →\n                              (∀ (n : ℕ), (starRingEnd ℂ) (f n) = f n) ∧ ∀ (n : ℕ), (starRingEnd ℂ) (g n) = g n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hF",
+         "type": "F ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "heq",
+         "type": "∀ (z : ℂ), ‖z‖ = 1 → ‖Polynomial.eval z G‖ = ‖Polynomial.eval z F‖",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.cf_torusEval_polyToLaurent1_mul",
+       "statement": "∀ (P : Polynomial ℤ) (F : Manuscript.D23.Trig 1) (n : ℕ),\n  (∀ k < 0, Manuscript.D23.cf F (FirstLimit.idx1 k) = 0) →\n    Manuscript.D23.cf (Manuscript.D23.torusEval (FirstLimit.polyToLaurent1 P) * F) (FirstLimit.idx1 ↑n) =\n      FirstLimit.cprod (FirstLimit.polySeq (Polynomial.map (Int.castRingHom ℂ) P))\n        (fun k => Manuscript.D23.cf F (FirstLimit.idx1 ↑k)) n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hF_neg",
+         "type": "∀ k < 0, Manuscript.D23.cf F (FirstLimit.idx1 k) = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.charF_cons",
+       "statement": "∀ {m : ℕ} (v : Manuscript.D23.Index (m + 1)) (t : UnitAddCircle) (y : Manuscript.D23.Torus m),\n  (Manuscript.D23.charF v) (Fin.cons t y) =\n    ↑(AddCircle.toCircle t) ^ FirstLimit.headIdx v * (Manuscript.D23.charF (FirstLimit.tailIdx v)) y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.charF_neg",
+       "statement": "∀ {s : ℕ} (v : Manuscript.D23.Index s) (x : Manuscript.D23.Torus s),\n  (Manuscript.D23.charF (-v)) x = (starRingEnd ℂ) ((Manuscript.D23.charF v) x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.cluster_iff",
+       "statement": "∀ (x : ℝ), x ∈ derivedSet FirstLimit.spectrum ↔ FirstLimit.clusterByRoots x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.consIdx_add",
+       "statement": "∀ {m : ℕ} (k₁ k₂ : ℤ) (u₁ u₂ : Manuscript.D23.Index m),\n  FirstLimit.consIdx (k₁ + k₂) (u₁ + u₂) = FirstLimit.consIdx k₁ u₁ + FirstLimit.consIdx k₂ u₂",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.consIdx_head_tail",
+       "statement": "∀ {m : ℕ} (v : Manuscript.D23.Index (m + 1)), FirstLimit.consIdx (FirstLimit.headIdx v) (FirstLimit.tailIdx v) = v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.continuousOn_evalSeries",
+       "statement": "∀ {a : ℕ → ℂ}, (Summable fun n => ‖a n‖) → ContinuousOn (FirstLimit.evalSeries a) {z | ‖z‖ ≤ 1}",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "Summable fun n => ‖a n‖",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ {z | ‖z‖ ≤ 1}",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (FirstLimit.evalSeries a x)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.continuous_jumpFn",
+       "statement": "∀ {s : ℕ} {P : Manuscript.D23.Laurent (Manuscript.D23.Index s)},\n  P ≠ 0 → IsRelPrime P (FirstLimit.Sparse.invert P) → 1 ≤ Manuscript.D26.newtonDim P → Continuous (FirstLimit.jumpFn P)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hP",
+         "type": "P ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hcop",
+         "type": "IsRelPrime P (FirstLimit.Sparse.invert P)",
+         "type_truncated": false
+        },
+        {
+         "name": "hdim",
+         "type": "1 ≤ Manuscript.D26.newtonDim P",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.cosh_add_le_exp_mul_cosh",
+       "statement": "∀ {x u : ℝ}, 0 ≤ x → 0 ≤ u → Real.cosh (x + u) ≤ Real.exp u * Real.cosh x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "_hx",
+         "type": "0 ≤ x",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "0 ≤ u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.cosh_cube_le",
+       "statement": "∀ {p : ℝ}, 0 ≤ p → p ≤ 1 / 2 → √(1 + p ^ 2) ^ 3 ≤ 1 + 8 / 5 * p ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "_hp0",
+         "type": "0 ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "hp1",
+         "type": "p ≤ 1 / 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.cosine_branch_sum_gt",
+       "statement": "138 / 10000 <\n  7 / (11 * 24) *\n    ∑ j ∈ Finset.Icc 1 12,\n      (1 - 2 * (↑j / 24) ^ 2) ^ 2 /\n        (128 * (↑j / 48 * (1 + 8 / 5 * (↑j / 48) ^ 2) + 1 / 54) + 3 * (1 - 2 * (↑j / 24) ^ 2) ^ 2)",
+       "expanded_statement": "∃ K > 0,\n  ∃ i,\n    ∀ (j : ⋯),\n      ⋯ →\n        K ≤\n          ((fun x1 x2 => x1 * x2)\n                ((fun x1 x2 => x1 * x2) (↑7)\n                  (if h : ((fun x1 x2 => x1 * x2) ↑11 ↑24).LimZero then 0 else ((fun x1 x2 => x1 * x2) ↑11 ↑24).inv h))\n                ((fun x1 x2 => x1 + x2)\n                  ((fun x1 x2 => x1 * x2)\n                    ((fun x1 x2 => x1 * x2)\n                      ((fun x1 x2 => x1 * x2) (CauSeq.const abs 1)\n                        ((fun x1 x2 => x1 + x2) (CauSeq.const abs 1)\n                          (-(fun x1 x2 => x1 * x2) (↑2)\n                              ((fun x1 x2 => x1 * x2)\n                                ((fun x1 x2 => x1 * x2) (CauSeq.const abs 1)\n                                  ((fun x1 x2 => x1 * x2) (↑1) (if h : (↑24).LimZero then 0 else (↑24).inv h)))\n                                ((fun x1 x2 => x1 * x2) (↑1) (if h : (↑24).LimZero then 0 else (↑24).inv h))))))\n                      ((fun x1 x2 => x1 + x2) (CauSeq.const abs 1)\n                        (-(fun x1 x2 => x1 * x2) (↑2)\n                            ((fun x1 x2 => x1 * x2)\n                              ((fun x1 x2 => x1 * x2) (CauSeq.const abs 1)\n                                ((fun x1 x2 => x1 * x2) (↑1) (if h : (↑24).LimZero then 0 else (↑24).inv h)))\n                              ((fun x1 x2 => x1 * x2) (↑1) (if h : (↑24).LimZero then 0 else (↑24).inv h))))))\n                    (if h :\n                        ((fun x1 x2 => x1 + x2)\n                            ((fun x1 x2 => x1 * x2) (↑128)\n                              ((fun x1 x2 => x1 + x2)\n                                ((fun x1 x2 => x1 * x2)\n                                  ((fun x1 x2 => x1 * x2) (↑1) (if h : (↑48).LimZero then 0 else (↑48).inv h))\n                                  ((fun x1 x2 => x1 + x2) (CauSeq.const abs 1)\n                                    ((fun x1 x2 => x1 * x2)\n                                      ((fun x1 x2 => x1 * x2) (↑8) (if h : (↑5).LimZero then 0 else (↑5).inv h))\n                                      ((fun x1 x2 => x1 * x2)\n                                        ((fun x1 x2 => x1 * x2) (CauSeq.const abs 1)\n                                          ((fun x1 x2 => x1 * x2) (↑1) (if h : (↑48).LimZero then 0 else (↑48).inv h)))\n                                        ((fun x1 x2 => x1 * x2) (↑1) (if h : (↑48).LimZero then 0 else (↑48).inv h))))))\n                                ((fun x1 x2 => x1 * x2) (CauSeq.const abs 1)\n                                  (if h : (↑54).LimZero then 0 else (↑54).inv h))))\n                            ((fun x1 x2 => x1 * x2) (↑3)\n                              ((fun x1 x2 => x1 * x2)\n                                ((fun x1 x2 => x1 * x2) (CauSeq.const abs 1)\n                                  ((fun x1 x2 => x1 + x2) (CauSeq.const abs 1)\n                                    (-(fun x1 x2 => x1 * x2) (↑2)\n                                        ((fun x1 x2 => x1 * x2)\n                                          ((fun x1 x2 => x1 * x2) (CauSeq.const abs 1)\n                                            ((fun x1 x2 => x1 * x2) (↑1)\n                                              (if h : (↑24).LimZero then 0 else (↑24).inv h)))\n                                          ((fun x1 x2 => x1 * x2) (↑1)\n                                            (if h : (↑24).LimZero then 0 else (↑24).inv h))))))\n                                ((fun x1 x2 => x1 + x2) (CauSeq.const abs 1)\n                                  (-(fun x1 x2 => x1 * x2) (↑2)\n                                      ((fun x1 x2 => x1 * x2)\n                                        ((fun x1 x2 => x1 * x2) (CauSeq.const abs 1)\n                                          ((fun x1 x2 => x1 * x2) (↑1) (if h : (↑24).LimZero then 0 else (↑24).inv h)))\n                                        ((fun x1 x2 => x1 * x2) (↑1)\n                                          (if h : (↑24).LimZero then 0 else (↑24).inv h)))))))).LimZero then\n                      0\n                   ",
+       "expanded_statement_truncated": true,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "FirstLimit.cprod_add_right",
+       "statement": "∀ (a b c : ℕ → ℂ), (FirstLimit.cprod a fun n => b n + c n) = fun n => FirstLimit.cprod a b n + FirstLimit.cprod a c n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 102,
+    "lean_lines": 37320,
+    "build_seconds": 222,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T09:28:53Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52490159225"
+   }
+  }
+ ],
  "ZzxsA/GPT-Proof": [
   {
    "checked_at": "2026-12-26T20:57:07Z",
