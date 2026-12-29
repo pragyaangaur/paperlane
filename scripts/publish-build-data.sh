@@ -20,6 +20,9 @@ case "$kind" in
   licences) paths=(data/licenses.json); message='Update the code licences of Lean repositories' ;;
   *) echo "Unknown publication kind: $kind" >&2; exit 1 ;;
 esac
+case "$kind" in
+  lean|long|request-results) export PAPERLANE_WRITE_REPORTS=1 ;;
+esac
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 max_attempts=12
@@ -28,6 +31,9 @@ for ((attempt=1; attempt<=max_attempts; attempt++)); do
   git reset --hard origin/main
   "$@"
   git add "${paths[@]}"
+  if [[ ${PAPERLANE_WRITE_REPORTS:-} == 1 && -d data/theorem-reports ]]; then
+    git add data/theorem-reports
+  fi
   if git diff --cached --quiet; then
     exit 0
   fi

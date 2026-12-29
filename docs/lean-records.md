@@ -148,3 +148,16 @@ by that identifier without its version suffix. Count the distinct keys. Unlinked
 duplicates can remain. This grouping never transfers a check to another version.
 `distinct_receipts` counts the different `record_url` values across those paper
 records, including source archives. A receipt can support multiple records.
+
+### Reading the source checkout
+
+The current results in `data/lean.json` and historical evidence in `data/lean-history.json` can share a declaration report. A result with `theorem_report_sha256` stores its full `theorem_report` object in `data/theorem-reports/<first two hex digits>/<digest>.json`. The digest covers the exact UTF-8 bytes, including the final newline. Smaller reports and older checkouts can store the object inline. Historical summary records can lack a declaration report.
+
+Use the loader to read either layout and verify referenced files. Public API responses and immutable receipt JSON include their available evidence inline.
+
+```python
+from paperlane.leancheck import load
+
+current = load("data/lean.json")
+history = load("data/lean-history.json")
+```

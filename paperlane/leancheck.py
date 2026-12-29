@@ -18,7 +18,7 @@ import tomllib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import signals
+from . import report_store, signals
 
 STATUSES = ("builds", "sorry", "fails", "timeout", "error")
 COMMIT_RE = re.compile(r"[0-9a-f]{40}")
@@ -1028,8 +1028,7 @@ def registered(path=REGISTERED):
 
 
 def load(path):
-    path = Path(path)
-    return json.loads(path.read_text()) if path.exists() else {}
+    return report_store.load(path)
 
 
 def plan(days, results, when=None, force=(), limit=MAX_PER_RUN):
@@ -1760,10 +1759,17 @@ def history_evidence(repo, h):
     return evidence_record(repo, evidence) if isinstance(evidence, dict) else evidence_record(repo, h, legacy=True)
 
 
+def write_records(path, records, *, history=False):
+    destination = Path(path)
+    create = (os.environ.get("PAPERLANE_WRITE_REPORTS") == "1"
+              and destination.resolve().parent == Path("data").resolve())
+    report_store.write(destination, records, create_reports=create, history=history)
+
+
 def add_history(history_path, results, repos, previous=None):
     """Archive the previous latest result before replacing it, and append the new results."""
     path = Path(history_path)
-    hist = json.loads(path.read_text()) if path.exists() else {}
+    hist = load(path)
     for repo in sorted(repos):
         if repo not in results:
             continue
@@ -1778,7 +1784,7 @@ def add_history(history_path, results, repos, previous=None):
             else:
                 entries.append(snapshot(prior))
         entries.append(snapshot(results[repo]))
-    path.write_text(json.dumps(dict(sorted(hist.items())), ensure_ascii=False, indent=1) + "\n")
+    write_records(path, hist, history=True)
 
 
 def record(folder, store, run_url=None, expect=None, keep_missing=False, history=None, expected_revisions=None, expected_paths=None):
@@ -1825,7 +1831,7 @@ def record(folder, store, run_url=None, expect=None, keep_missing=False, history
         if (expected_revisions or {}).get(repo):
             results[repo].update(source="pinned revision", requested_commit=expected_revisions[repo])
         n += 1
-    Path(store).write_text(json.dumps(dict(sorted(results.items())), indent=1) + "\n")
+    write_records(store, results)
     if history:
         add_history(history, results, seen | (set() if keep_missing else (expect or set()) - seen), previous)
     return n
