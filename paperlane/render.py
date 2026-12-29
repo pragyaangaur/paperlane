@@ -1532,7 +1532,7 @@ def comparison_panel(comparisons):
 def lab_reports(out, base, built):
     """List only inspected declarations in theorem counts. Keep earlier receipts linkable."""
     from collections import Counter
-    from . import labs
+    from . import labs, labwatch
 
     dataset = out / "lean/v1"
     folder = dataset / "labs"
@@ -1552,13 +1552,14 @@ def lab_reports(out, base, built):
         (out / path).write_text(raw)
         latest[key] = {**check, "baseline": previously is None, "new_names": new,
                        "receipt": base + "/" + path}
+    releases = labwatch.load()["history"]
     current = sorted(latest.values(), key=lambda c: c["checked_at"], reverse=True)
     counts = Counter(r["status"] for c in current for r in c["rows"])
     target_count = sum(len(names) for c in current for names in c["targets"].values())
     totals = dict(targeted=target_count, inspected=sum(counts.values()), standard=counts["standard"],
                   extra_axioms=counts["extra_axioms"], gaps=counts["gap"])
     (dataset / "labs.json").write_text(json.dumps(dict(schema=1, generated=built, totals=totals,
-        latest=current, earlier_receipts=[c["receipt"] for c in reversed(past)]), indent=2) + "\n")
+        releases=releases, latest=current, earlier_receipts=[c["receipt"] for c in reversed(past)]), indent=2) + "\n")
     labels = {"standard": "Standard axioms only", "gap": "Uses sorryAx", "extra_axioms": "Additional axioms"}
     outcomes = {"setup": "Setup incomplete", "build_failed": "Module build failed",
                 "inspection_failed": "Theorem inspection incomplete", "timeout": "Timed out"}
@@ -1587,6 +1588,12 @@ def lab_reports(out, base, built):
 <p><a href="{url}">{revision[:8]}</a> · {esc(c.get('toolchain', 'Toolchain unavailable'))} · <a href="{esc(c['run'])}">Build log</a> · <a href="{esc(c['receipt'])}">Receipt</a></p>
 <details class="technical-panel"><summary>Target modules and theorem names ({total})</summary>{''.join(details)}</details></article>"""
 
+    inventory = []
+    for repo, release in {r["repo"]: r for r in releases}.items():
+        sha = release["commit"]
+        event = "Baseline" if release["baseline"] else f'{release["added"]} added · {release["removed"]} removed'
+        inventory.append(f'<li><a href="https://github.com/{repo}/tree/{sha}">{repo} · {sha[:8]}</a>'
+                         f' · {release["total"]} {release["unit"]} · {event}</li>')
     available = {(c["repo"], c["topic"]) for c in current}
     waiting = [title for repo, topics in ((labs.OPENAI, labs.AREAS), (labs.ANTHROPIC, labs.FOLDERS))
                for topic, title in topics.items() if (repo, topic) not in available]
@@ -1594,16 +1601,21 @@ def lab_reports(out, base, built):
     earlier = "".join(f'<li><a href="{esc(c["receipt"])}">{esc(c["title"])} · {c["commit"][:8]} · {esc(c["checked_at"][:10])}</a></li>'
                       for c in reversed(past))
     archive = f'<details class="technical-panel"><summary>Earlier receipts</summary><ul>{earlier}</ul></details>' if earlier else ""
-    body = f"""<div class="wrap insights"><header class="issue-head">
-<p class="kicker mono">Independent checks · {esc(built)}</p><h1>Lab <em>releases.</em></h1>
-<p class="lede small">Paperlane builds selected Lean modules from <a href="https://github.com/openai/math">OpenAI</a> and <a href="https://github.com/anthropics/formal-math">Anthropic</a> and asks Lean which axioms each named theorem uses.</p></header>
-<dl class="status-counts"><div><dt>Theorems inspected in the latest results</dt><dd>{totals['inspected']} of {target_count}</dd></div>
+    summary = f"""<dl class="status-counts"><div><dt>Theorems inspected in the latest results</dt><dd>{totals['inspected']} of {target_count}</dd></div>
 <div><dt>Standard axioms only</dt><dd>{counts['standard']}</dd></div>
 <div><dt>Depend on sorryAx</dt><dd>{counts['gap']}</dd></div>
 <div><dt>Other additional axioms</dt><dd>{counts['extra_axioms']}</dd></div></dl>
 <p>A theorem can use any subset of propext, Classical.choice and Quot.sound in the standard group. A build failure leaves the theorem unassessed. These checks do not compare the theorem with the paper or independently replay the kernel.</p>
 <p>Counts cover the latest recorded check per topic, separate from the paper catalogue. A new name can reflect a rename. <a href="lean/v1/labs.json">Download the results</a></p>
-{pending}{''.join(project(c) for c in current)}{archive}</div>"""
+""" if current else '<p>First checks pending. <a href="lean/v1/labs.json">Results JSON</a></p>'
+    body = f"""<div class="wrap insights"><header class="issue-head">
+<p class="kicker mono">Independent checks · {esc(built)}</p><h1>Lab <em>releases.</em></h1>
+<p class="lede small">Paperlane builds selected Lean modules from <a href="https://github.com/openai/math">OpenAI</a> and <a href="https://github.com/anthropics/formal-math">Anthropic</a> and asks Lean which axioms each named theorem uses.</p></header>
+{summary}{pending}{''.join(project(c) for c in current)}{archive}
+<h2>Release inventory</h2>
+<p>The scan counts names in OpenAI’s manifest and top-level project folders at Anthropic. These units differ. Only selected topics enter the build queue automatically.</p>
+<ul>{''.join(inventory)}</ul>
+<p><a href="https://github.com/pragyaangaur/paperlane/actions/workflows/lab-releases.yml">Follow the builds on GitHub</a></p></div>"""
     (out / "labs.html").write_text(page("Lab releases · Paperlane", body, "", built,
         "Independent checks of named Lean theorems from OpenAI and Anthropic, with pinned commits and axiom lists.",
         base, path="labs.html", active="checks"))

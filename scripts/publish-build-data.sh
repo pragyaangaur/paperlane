@@ -9,6 +9,7 @@ fi
 kind=$1
 shift
 case "$kind" in
+  lab-releases) paths=(data/lab-releases.json); message="Update lab release inventory" ;;
   labs) paths=(data/lab-checks.json); message="Record independent lab release check" ;;
   scoped) paths=(data/scoped); message='Record a pinned paper project' ;;
   lean) paths=(data/lean.json data/lean-history.json); message='Add Lean build results' ;;

@@ -74,3 +74,25 @@ class ReleaseChecks(unittest.TestCase):
             self.assertEqual(data["latest"][0]["new_names"], ["OAI.b"])
             self.assertTrue((root / "lean/v1/labs" / (job["id"] + ".json")).is_file())
             self.assertIn("Uses sorryAx", (root / "labs.html").read_text())
+
+    def test_watch_does_not_announce_the_baseline_or_rebuild_docs(self):
+        from paperlane import labwatch
+        import json
+        commit = "a" * 40
+        names = ["One", "Two"]
+
+        def get(url):
+            if url.endswith("commits/main"):
+                return json.dumps({"sha": commit})
+            if "git/trees" in url:
+                return json.dumps({"tree": [{"type": "tree", "path": "lean", "sha": "b"*40}]})
+            return "".join(f"    - comparator_config: test.json\n      declaration: {n}\n" for n in names)
+
+        baseline = labwatch.changes(labs.OPENAI, {}, get)
+        self.assertEqual((baseline["total"], baseline["added"]), (2, 0))
+        self.assertIsNone(labwatch.changes(labs.OPENAI, baseline, get))
+        commit = "c" * 40
+        self.assertFalse(labwatch.changes(labs.OPENAI, baseline, get)["needs_check"])
+        names[:] = ["One", "Three"]
+        delta = labwatch.changes(labs.OPENAI, baseline, get)
+        self.assertEqual((delta["added"], delta["removed"]), (1, 1))

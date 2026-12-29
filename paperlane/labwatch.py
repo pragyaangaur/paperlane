@@ -1,0 +1,85 @@
+"""Detect releases independently of the potentially long Lean worker queue."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sys
+from datetime import datetime, timezone
+
+from . import labs
+
+STORE = Path("data/lab-releases.json")
+
+
+def load():
+    if not STORE.exists():
+        return {"current": {}, "history": []}
+    return json.loads(STORE.read_text())
+
+
+def changes(repo, old, get=labs.fetch):
+    def api(path):
+        return json.loads(get(f"https://api.github.com/repos/{repo}/{path}"))
+    sha = api("commits/main")["sha"]
+    if not labs.SHA.fullmatch(sha):
+        raise ValueError("Missing upstream commit")
+    if sha == old.get("commit"):
+        return None
+    root = api("git/trees/" + sha)
+    if root.get("truncated"):
+        raise ValueError("Truncated repository listing")
+    dirs = {e["path"]: e["sha"] for e in root["tree"] if e["type"] == "tree" and not e["path"].startswith(".")}
+    if repo == labs.OPENAI:
+        text = get(f"https://raw.githubusercontent.com/{repo}/{sha}/lean/formalization.yaml")
+        names = re.findall(r"(?m)^      declaration: (\S+)[ \t]*$", text)
+        if not names or len(names) != len(re.findall(r"(?m)^    - comparator_config:", text)):
+            raise ValueError("OpenAI declaration format changed")
+        keys = set(names)
+        unit = "manifest names"
+        tracked = {"lean": dirs["lean"]}
+    elif repo == labs.ANTHROPIC:
+        keys = set(dirs)
+        unit = "project folders"
+        tracked = {name: dirs[name] for name in labs.FOLDERS if name in dirs}
+    else:
+        raise ValueError("Unknown publisher")
+    # The discovery ledger measures publisher metadata, not successful builds.
+    # Do not label the entire initial inventory as a new release.
+    ids = sorted(hashlib.sha256(k.encode()).hexdigest() for k in keys)
+    before = set(old.get("ids", []))
+    baseline = not old
+    return dict(repo=repo, commit=sha, tracked=tracked, ids=ids, unit=unit, total=len(ids),
+                baseline=baseline, added=0 if baseline else len(set(ids)-before),
+                removed=0 if baseline else len(before-set(ids)),
+                needs_check=tracked != old.get("tracked"),
+                observed_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+
+
+def save(data, snapshots):
+    for s in snapshots:
+        repo = s["repo"]
+        if data["current"].get(repo, {}).get("commit") == s["commit"]:
+            continue
+        data["current"][repo] = s
+        data["history"].append({k: v for k, v in s.items() if k not in ("ids", "tracked")})
+    STORE.parent.mkdir(exist_ok=True)
+    STORE.write_text(json.dumps(data, indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    data = load()
+    temp = Path(os.environ["RUNNER_TEMP"]) / "lab-scan.json"
+    if sys.argv[1] == "scan":
+        snapshots = []
+        for repo in (labs.OPENAI, labs.ANTHROPIC):
+            item = changes(repo, data["current"].get(repo, {}))
+            if item:
+                snapshots.append(item)
+                print(repo, item["unit"], item["total"], "added", item["added"], "removed", item["removed"])
+        temp.write_text(json.dumps(snapshots))
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            print("changed=" + str(bool(snapshots)).lower(), file=out)
+            print("build=" + str(any(s["needs_check"] for s in snapshots)).lower(), file=out)
+    else:
+        save(data, json.loads(temp.read_text()))

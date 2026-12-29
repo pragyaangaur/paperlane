@@ -1,0 +1,44 @@
+name: Discover lab releases
+on:
+  schedule:
+    - cron: '11,26,41,56 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: lab-metadata
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: |
+            paperlane
+            scripts
+            data/lab-releases.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Compare upstream commits and release metadata
+        id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m paperlane.labwatch scan
+      - name: Queue changed Lean projects
+        if: steps.scan.outputs.build == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run lab-releases.yml --ref main
+      - name: Publish release inventory
+        if: steps.scan.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/publish-build-data.sh lab-releases python -m paperlane.labwatch save
+          gh workflow run deploy.yml --ref main -f incremental=true
