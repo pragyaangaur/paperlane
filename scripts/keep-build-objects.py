@@ -1,0 +1,39 @@
+"""Keep one reviewed verifier's fresh scratch objects for independent replay."""
+import os
+from pathlib import Path
+import runpy
+import sys
+import tempfile
+from contextlib import contextmanager
+
+
+def main(prefix, subdirectory, destination, script, *arguments):
+    destination = Path(destination).resolve()
+    script = Path(script).resolve()
+    temporary_directory = tempfile.TemporaryDirectory
+
+    @contextmanager
+    def keep_on_success(*args, **kwargs):
+        selected = kwargs.get("prefix") == prefix
+        if selected:
+            kwargs["dir"] = destination.parent
+        with temporary_directory(*args, **kwargs) as scratch:
+            yield scratch
+            if selected:
+                objects = Path(scratch) / subdirectory
+                if destination.exists() or destination.is_symlink():
+                    raise FileExistsError(destination)
+                if not objects.is_dir() or objects.is_symlink():
+                    raise ValueError("Expected fresh build objects in " + str(objects))
+                # Both locations must be on the same filesystem. A failed or
+                # interrupted build must never leave a partially copied tree.
+                os.rename(objects, destination)
+
+    tempfile.TemporaryDirectory = keep_on_success
+    sys.path[0] = str(script.parent)
+    sys.argv = [str(script), *arguments]
+    runpy.run_path(str(script), run_name="__main__")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

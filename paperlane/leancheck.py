@@ -1391,6 +1391,10 @@ def custom_verification(proj, result, recipe, log, build_minutes, finish):
         return finish(status, detail)
 
     for command in recipe["commands"]:
+        helper = "@paperlane/keep-build-objects.py"
+        if helper in command:
+            script = Path(__file__).resolve().parents[1] / "scripts/keep-build-objects.py"
+            command = [str(script) if arg == helper else arg for arg in command]
         code = run_step(command)
         if code is None:
             return complete("incomplete", "The documented custom verification ran out of time", "timeout")
