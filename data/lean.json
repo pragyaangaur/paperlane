@@ -956237,6 +956237,1859 @@
   "checked_at": "2026-12-25T03:19:47Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/51696616047"
  },
+ "igor-kortchemski/BKT-hierarchical-pinning": {
+  "repo": "igor-kortchemski/BKT-hierarchical-pinning",
+  "path": "",
+  "commit": "f6c13a4134d8b0a1246f9ba7760a3c5a73db50bb",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 331,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 2573,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 703,
+   "definitions": 145,
+   "types": 2,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 703,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "DiamondPinning.bkt",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc],\n  (\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w) \u2192\n    \u222b (w : \u211d), w \u2202\u03bc = 1 \u2192\n      \u2200 {B : \u211d},\n        2 < B \u2192\n          Real.log (B - 1) < DiamondPinning.criticalPoint \u03bc B \u2192\n            \u2203 \u2113\u2083 \u03ba \u03b3,\n              0 < \u2113\u2083 \u2227\n                0 < \u03ba \u2227\n                  \u03b3 = 3 * Real.log B ^ 2 * \u03ba / (2 * \u2113\u2083) \u2227\n                    Filter.Tendsto\n                        (fun n =>\n                          DiamondPinning.tiltedLogMoment \u03bc B (DiamondPinning.criticalPoint \u03bc B) 3 n /\n                            DiamondPinning.tiltedProduct \u03bc B (DiamondPinning.criticalPoint \u03bc B) n)\n                        Filter.atTop (nhds \u2113\u2083) \u2227\n                      (\u2200 (n : \u2115),\n                          DifferentiableAt \u211d (fun h => DiamondPinning.tiltedLogMoment \u03bc B h 1 n)\n                            (DiamondPinning.criticalPoint \u03bc B)) \u2227\n                        Filter.Tendsto\n                            (fun n =>\n                              deriv (fun h => DiamondPinning.tiltedLogMoment \u03bc B h 1 n)\n                                  (DiamondPinning.criticalPoint \u03bc B) /\n                                DiamondPinning.tiltedProduct \u03bc B (DiamondPinning.criticalPoint \u03bc B) n)\n                            Filter.atTop (nhds \u03ba) \u2227\n                          (Asymptotics.IsEquivalent Filter.atTop\n                              (fun n => DiamondPinning.tiltedProduct \u03bc B (DiamondPinning.criticalPoint \u03bc B) n) fun n =>\n                              3 * Real.log B ^ 3 * \u2191n ^ 2 / (2 * \u2113\u2083)) \u2227\n                            Filter.Tendsto\n                                (fun n =>\n                                  deriv (fun h => DiamondPinning.tiltedLogMoment \u03bc B h 1 n)\n                                      (DiamondPinning.criticalPoint \u03bc B) /\n                                    (Real.log B * \u2191n ^ 2))\n                                Filter.atTop (nhds \u03b3) \u2227\n                              (\u2200 (u : \u211d),\n                                  0 < u \u2192 0 < DiamondPinning.freeEnergy \u03bc B (DiamondPinning.criticalPoint \u03bc B + u)) \u2227\n                                Filter.Tendsto\n                                  (fun u =>\n                                    \u221au *\n                                      Real.log (DiamondPinning.freeEnergy \u03bc B (DiamondPinning.criticalPoint \u03bc B + u)))\n                                  (nhdsWithin 0 (Set.Ioi 0)) (nhds (-(Real.pi * Real.log 2) / \u221a\u03b3))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Statements.Main.717750705._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w",
+       "type_truncated": false
+      },
+      {
+       "name": "hmean",
+       "type": "\u222b (w : \u211d), w \u2202\u03bc = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hshift",
+       "type": "Real.log (B - 1) < DiamondPinning.criticalPoint \u03bc B",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.criticalPoint_isGreatest",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc],\n  (\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w) \u2192\n    \u222b (w : \u211d), w \u2202\u03bc = 1 \u2192\n      \u2200 {B : \u211d}, 2 < B \u2192 IsGreatest {h | DiamondPinning.freeEnergy \u03bc B h = 0} (DiamondPinning.criticalPoint \u03bc B)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Statements.Main.477980993._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w",
+       "type_truncated": false
+      },
+      {
+       "name": "hmean",
+       "type": "\u222b (w : \u211d), w \u2202\u03bc = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.freeEnergy_tendsto",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc],\n  (\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w) \u2192\n    \u222b (w : \u211d), w \u2202\u03bc = 1 \u2192\n      \u2200 {B : \u211d},\n        2 < B \u2192\n          \u2200 (h : \u211d),\n            Filter.Tendsto (fun n => (2 ^ n)\u207b\u00b9 * \u222b (x : \u211d), Real.log x \u2202DiamondPinning.lawR \u03bc B h n) Filter.atTop\n              (nhds (DiamondPinning.freeEnergy \u03bc B h))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Statements.Main.1172138229._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w",
+       "type_truncated": false
+      },
+      {
+       "name": "hmean",
+       "type": "\u222b (w : \u211d), w \u2202\u03bc = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds (DiamondPinning.freeEnergy \u03bc B h)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.integrable_lawR",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc],\n  (\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w) \u2192\n    \u222b (w : \u211d), w \u2202\u03bc = 1 \u2192\n      \u2200 {B : \u211d}, 2 < B \u2192 \u2200 (h : \u211d) (n : \u2115), MeasureTheory.Integrable (fun x => x) (DiamondPinning.lawR \u03bc B h n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Statements.Main.3338310347._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w",
+       "type_truncated": false
+      },
+      {
+       "name": "hmean",
+       "type": "\u222b (w : \u211d), w \u2202\u03bc = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.integrable_log_lawR",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc],\n  (\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w) \u2192\n    \u222b (w : \u211d), w \u2202\u03bc = 1 \u2192\n      \u2200 {B : \u211d}, 2 < B \u2192 \u2200 (h : \u211d) {n : \u2115}, 1 \u2264 n \u2192 MeasureTheory.Integrable Real.log (DiamondPinning.lawR \u03bc B h n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Statements.Main.3038150987._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w",
+       "type_truncated": false
+      },
+      {
+       "name": "hmean",
+       "type": "\u222b (w : \u211d), w \u2202\u03bc = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "1 \u2264 n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.integrable_tiltedLogPower",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc],\n  (\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w) \u2192\n    \u222b (w : \u211d), w \u2202\u03bc = 1 \u2192\n      \u2200 {B : \u211d},\n        2 < B \u2192\n          \u2200 (h : \u211d) (n : \u2115) {q : \u211d},\n            0 \u2264 q \u2192\n              MeasureTheory.Integrable (fun x => x ^ DiamondPinning.theta B * |Real.log x| ^ q)\n                (DiamondPinning.lawR \u03bc B h n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Statements.Main.2936643004._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w",
+       "type_truncated": false
+      },
+      {
+       "name": "hmean",
+       "type": "\u222b (w : \u211d), w \u2202\u03bc = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "0 \u2264 q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.ContinuationTest.abs_le_of_nonneg",
+     "statement": "\u2200 {g : \u211d \u2192 \u211d}, DiamondPinning.ContinuationTest g \u2192 \u2200 {y : \u211d}, 0 \u2264 y \u2192 |g y| \u2264 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hg",
+       "type": "DiamondPinning.ContinuationTest g",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "0 \u2264 y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.bounds",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C),\n  \u2200 t \u2208 Set.Ioc 0 T,\n    |self.d t| \u2264 C * lam * t ^ 2 \u2227 C\u207b\u00b9 * t \u2264 self.K t \u2227 self.K t \u2264 C * t \u2227 C\u207b\u00b9 * t ^ 2 \u2264 self.P t \u2227 self.P t \u2264 C * t ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2208 Set.Ioc 0 T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.bounds_S",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C),\n  \u2200\u1d50 (t : \u211d), t \u2208 Set.Ioc 0 T \u2192 C\u207b\u00b9 * t\u207b\u00b9 \u2264 self.S t \u2227 self.S t \u2264 C * t\u207b\u00b9",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.bv_S",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C), LocallyBoundedVariationOn self.S (Set.Ioc 0 T)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a \u2208 Set.Ioc 0 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "b \u2208 Set.Ioc 0 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "eVariationOn self.S (Set.Ioc 0 T \u2229 Set.Icc a b) = \u22a4",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.laplace_extension",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C),\n  \u2200\u1d50 (t : \u211d),\n    t \u2208 Set.Ioc 0 T \u2192\n      DifferentiableOn \u2102 (DiamondPinning.complexCompensatedLaplace (self.\u03bd t)) {z | 0 < z.re} \u2227\n        ContinuousOn (DiamondPinning.complexCompensatedLaplace (self.\u03bd t)) {z | 0 \u2264 z.re}",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.lipschitz",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C) (r : \u211d),\n  0 < r \u2192\n    \u2203 L,\n      LipschitzOnWith L self.d (Set.Icc r T) \u2227\n        LipschitzOnWith L self.K (Set.Icc r T) \u2227 LipschitzOnWith L self.P (Set.Icc r T)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.matching",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C),\n  Filter.Tendsto (fun t => self.d t / self.P t) (nhdsWithin 0 (Set.Ioi 0)) (nhds \u03b1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds \u03b1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.measurable_\u03bd",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C), Measurable self.\u03bd",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.ode_K",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C) (r t : \u211d),\n  0 < r \u2192\n    r \u2264 t \u2192\n      t \u2264 T \u2192 self.K t - self.K r = DiamondPinning.timeIntegral (fun \u03c4 => self.S \u03c4 * self.K \u03c4 + self.d \u03c4 ^ 2 - 1) r t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "r \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2264 T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.ode_P",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C) (r t : \u211d),\n  0 < r \u2192\n    r \u2264 t \u2192\n      t \u2264 T \u2192\n        self.P t - self.P r = DiamondPinning.timeIntegral (fun \u03c4 => self.S \u03c4 * self.P \u03c4 + 3 * self.d \u03c4 * self.K \u03c4) r t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "r \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2264 T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.ode_d",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C) (r t : \u211d),\n  0 < r \u2192 r \u2264 t \u2192 t \u2264 T \u2192 self.d t - self.d r = DiamondPinning.timeIntegral (fun \u03c4 => self.S \u03c4 * self.d \u03c4) r t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "r \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2264 T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.representation",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C),\n  \u2200\u1d50 (t : \u211d),\n    t \u2208 Set.Ioc 0 T \u2192\n      MeasureTheory.IsFiniteMeasure (self.\u03bd t) \u2227\n        (self.\u03bd t) (Set.Iio 0) = 0 \u2227\n          MeasureTheory.Integrable (fun x => x ^ 3) (self.\u03bd t) \u2227\n            (\u2200 (s : \u211d), 0 \u2264 s \u2192 self.H t s = s + DiamondPinning.compensatedLaplace (self.\u03bd t) s) \u2227\n              DiamondPinning.measureMoment (self.\u03bd t) 0 = self.S t \u2227\n                DiamondPinning.measureMoment (self.\u03bd t) 1 = 1 + self.d t \u2227\n                  DiamondPinning.measureMoment (self.\u03bd t) 2 = self.K t \u2227\n                    DiamondPinning.measureMoment (self.\u03bd t) 3 = self.P t \u2227 (self.\u03bd t) {0} = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.riccati",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C) (s : \u211d),\n  0 \u2264 s \u2192\n    \u2200 (r t : \u211d),\n      0 < r \u2192\n        r \u2264 t \u2192\n          t \u2264 T \u2192\n            self.H t s - self.H r s =\n              DiamondPinning.timeIntegral (fun \u03c4 => self.S \u03c4 * self.H \u03c4 s + self.H \u03c4 s ^ 2 / 2 - s ^ 2 / 2) r t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "r \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2264 T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.taylor",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C) (s\u2081 : \u211d),\n  \u2203 C',\n    \u2200 t \u2208 Set.Ioc 0 T,\n      \u2200 s \u2208 Set.Icc 0 s\u2081,\n        |self.H t s - (-(s * self.d t) + s ^ 2 * self.K t / 2 - s ^ 3 * self.P t / 6)| \u2264 C' * s ^ (7 / 2) * t ^ (5 / 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.EntranceData.taylor_complex",
+     "statement": "\u2200 {T lam \u03b1 C : \u211d} (self : DiamondPinning.EntranceData T lam \u03b1 C) (Kc : Set \u2102),\n  IsCompact Kc \u2192\n    Kc \u2286 {z | 0 \u2264 z.re} \u2192\n      \u2203 C',\n        \u2200\u1d50 (t : \u211d),\n          t \u2208 Set.Ioc 0 T \u2192\n            \u2200 s \u2208 Kc,\n              \u2016s + DiamondPinning.complexCompensatedLaplace (self.\u03bd t) s -\n                    (-(s * \u2191(self.d t)) + s ^ 2 * \u2191(self.K t) / 2 - s ^ 3 * \u2191(self.P t) / 6)\u2016 \u2264\n                C' * \u2016s\u2016 ^ (7 / 2) * t ^ (5 / 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "IsCompact Kc",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Kc \u2286 {z | 0 \u2264 z.re}",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.HardTree.instCountable",
+     "statement": "\u2200 (n : \u2115), Countable (DiamondPinning.HardTree n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.HardTree.instMeasurableSingletonClass",
+     "statement": "\u2200 (n : \u2115), MeasurableSingletonClass (DiamondPinning.HardTree n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.bounds_on",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc] {B : \u211d},\n  2 < B \u2192\n    \u2200 {n\u2080 : \u2115} {\u03b7 C c : \u211d},\n      0 < C \u2192\n        0 < c \u2192\n          DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c \u2192\n            \u2200 {lam T : \u211d},\n              0 \u2264 lam \u2192\n                0 < T \u2192\n                  lam * (2 * T) ^ 2 \u2264 \u03b7 \u2192\n                    \u2200 {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n                      DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n                        \u2200 {r : \u211d},\n                          0 < r \u2192\n                            \u2200 \u03c4 \u2208 Set.Icc r T,\n                              |S \u03c4| \u2264 (2 * C + c) / r + 2 * C * lam * T \u2227\n                                |d \u03c4| \u2264 (C + 4 * C * lam * T ^ 2 + 16 * C * lam ^ 2 * T ^ 4) / Real.log B \u2227\n                                  |K \u03c4| \u2264 (C * T + 8 * C * lam * T ^ 3) / Real.log B ^ 2 \u2227\n                                    |P \u03c4| \u2264 (4 * C * T ^ 2 + 16 * C * lam * T ^ 4) / Real.log B ^ 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Proofs.CompactnessProof2.674723325._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "0 < C",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 < c",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c",
+       "type_truncated": false
+      },
+      {
+       "name": "hlam",
+       "type": "0 \u2264 lam",
+       "type_truncated": false
+      },
+      {
+       "name": "hT",
+       "type": "0 < T",
+       "type_truncated": false
+      },
+      {
+       "name": "hlamT",
+       "type": "lam * (2 * T) ^ 2 \u2264 \u03b7",
+       "type_truncated": false
+      },
+      {
+       "name": "L",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u03c4 \u2208 Set.Icc r T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.bv",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc],\n  (\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w) \u2192\n    \u222b (w : \u211d), w \u2202\u03bc = 1 \u2192\n      \u2200 {B : \u211d},\n        2 < B \u2192\n          \u2200 {n\u2080 : \u2115} {\u03b7 C c : \u211d},\n            0 < C \u2192\n              0 < c \u2192\n                DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c \u2192\n                  \u2200 {lam T : \u211d},\n                    0 \u2264 lam \u2192\n                      0 < T \u2192\n                        lam * (2 * T) ^ 2 \u2264 \u03b7 \u2192\n                          \u2200 {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n                            DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192 LocallyBoundedVariationOn S (Set.Ioc 0 T)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Proofs.CompactnessProof2.1369463802._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w",
+       "type_truncated": false
+      },
+      {
+       "name": "hmean",
+       "type": "\u222b (w : \u211d), w \u2202\u03bc = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "0 < C",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 < c",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c",
+       "type_truncated": false
+      },
+      {
+       "name": "hlam",
+       "type": "0 \u2264 lam",
+       "type_truncated": false
+      },
+      {
+       "name": "hT",
+       "type": "0 < T",
+       "type_truncated": false
+      },
+      {
+       "name": "hlamT",
+       "type": "lam * (2 * T) ^ 2 \u2264 \u03b7",
+       "type_truncated": false
+      },
+      {
+       "name": "L",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "a \u2208 Set.Ioc 0 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "b \u2208 Set.Ioc 0 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "eVariationOn S (Set.Ioc 0 T \u2229 Set.Icc a b) = \u22a4",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.conv_H",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n    \u2200 {t s : \u211d},\n      t \u2208 Set.Ioc 0 T \u2192\n        0 \u2264 s \u2192\n          Filter.Tendsto (fun j => DiamondPinning.scaledCompensated \u03bc B lam (Ns j) t s) Filter.atTop (nhds (H t s))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "L",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "t \u2208 Set.Ioc 0 T",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds (H t s)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.conv_K",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n    \u2200 {t : \u211d},\n      t \u2208 Set.Ioc 0 T \u2192 Filter.Tendsto (fun j => DiamondPinning.scaledSecond \u03bc B lam (Ns j) t) Filter.atTop (nhds (K t))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "L",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "t \u2208 Set.Ioc 0 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds (K t)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.conv_P",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n    \u2200 {t : \u211d},\n      t \u2208 Set.Ioc 0 T \u2192 Filter.Tendsto (fun j => DiamondPinning.scaledThird \u03bc B lam (Ns j) t) Filter.atTop (nhds (P t))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "L",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "t \u2208 Set.Ioc 0 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds (P t)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.conv_S",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n    \u2200 t \u2208 Set.Ioc 0 T, Filter.Tendsto (fun j => DiamondPinning.scaledMass \u03bc B lam (Ns j) t) Filter.atTop (nhds (S t))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2208 Set.Ioc 0 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds (S t)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.conv_d",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n    \u2200 {t : \u211d},\n      t \u2208 Set.Ioc 0 T \u2192 Filter.Tendsto (fun j => DiamondPinning.scaledDrift \u03bc B lam (Ns j) t) Filter.atTop (nhds (d t))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "L",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "t \u2208 Set.Ioc 0 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds (d t)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.lipschitz",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc],\n  (\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w) \u2192\n    \u222b (w : \u211d), w \u2202\u03bc = 1 \u2192\n      \u2200 {B : \u211d},\n        2 < B \u2192\n          \u2200 {n\u2080 : \u2115} {\u03b7 C c : \u211d},\n            0 < C \u2192\n              0 < c \u2192\n                DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c \u2192\n                  \u2200 {lam T : \u211d},\n                    0 \u2264 lam \u2192\n                      0 < T \u2192\n                        lam * (2 * T) ^ 2 \u2264 \u03b7 \u2192\n                          \u2200 {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n                            DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n                              \u2200 (r : \u211d),\n                                0 < r \u2192\n                                  \u2203 Lc,\n                                    LipschitzOnWith Lc d (Set.Icc r T) \u2227\n                                      LipschitzOnWith Lc K (Set.Icc r T) \u2227 LipschitzOnWith Lc P (Set.Icc r T)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Proofs.CompactnessProof2.2607412972._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w",
+       "type_truncated": false
+      },
+      {
+       "name": "hmean",
+       "type": "\u222b (w : \u211d), w \u2202\u03bc = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "0 < C",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 < c",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c",
+       "type_truncated": false
+      },
+      {
+       "name": "hlam",
+       "type": "0 \u2264 lam",
+       "type_truncated": false
+      },
+      {
+       "name": "hT",
+       "type": "0 < T",
+       "type_truncated": false
+      },
+      {
+       "name": "hlamT",
+       "type": "lam * (2 * T) ^ 2 \u2264 \u03b7",
+       "type_truncated": false
+      },
+      {
+       "name": "L",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.matching",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc] {B : \u211d},\n  2 < B \u2192\n    \u2200 {n\u2080 : \u2115} {\u03ba \u2113\u2083 \u03b7 C c : \u211d},\n      0 < C \u2192\n        0 < c \u2192\n          DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c \u2192\n            DiamondPinning.WinMatching \u03bc B \u03ba \u2113\u2083 \u03b7 C \u2192\n              \u2200 {lam T : \u211d},\n                0 \u2264 lam \u2192\n                  0 < T \u2192\n                    lam * (2 * T) ^ 2 \u2264 \u03b7 \u2192\n                      lam * T ^ 2 \u2264 c / (32 * C) \u2192\n                        \u2200 {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n                          DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n                            Filter.Tendsto (fun t => d t / P t) (nhdsWithin 0 (Set.Ioi 0))\n                              (nhds (lam * \u03ba * Real.log B ^ 2 / \u2113\u2083))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Proofs.CompactnessProof2.2805755383._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "0 < C",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 < c",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c",
+       "type_truncated": false
+      },
+      {
+       "name": "hWM",
+       "type": "DiamondPinning.WinMatching \u03bc B \u03ba \u2113\u2083 \u03b7 C",
+       "type_truncated": false
+      },
+      {
+       "name": "hlam",
+       "type": "0 \u2264 lam",
+       "type_truncated": false
+      },
+      {
+       "name": "hT",
+       "type": "0 < T",
+       "type_truncated": false
+      },
+      {
+       "name": "hlamT",
+       "type": "lam * (2 * T) ^ 2 \u2264 \u03b7",
+       "type_truncated": false
+      },
+      {
+       "name": "hsmall",
+       "type": "lam * T ^ 2 \u2264 c / (32 * C)",
+       "type_truncated": false
+      },
+      {
+       "name": "L",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds (lam * \u03ba * Real.log B ^ 2 / \u2113\u2083)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.meas_H",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192 \u2200 (s : \u211d), Measurable fun t => H t s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.meas_K",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192 Measurable K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.meas_P",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192 Measurable P",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.meas_S",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192 Measurable S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.meas_d",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192 Measurable d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "MeasurableSet t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.odes",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc],\n  (\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w) \u2192\n    \u222b (w : \u211d), w \u2202\u03bc = 1 \u2192\n      \u2200 {B : \u211d},\n        2 < B \u2192\n          \u2200 {n\u2080 : \u2115} {\u03b7 C c : \u211d},\n            0 < C \u2192\n              0 < c \u2192\n                DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c \u2192\n                  \u2200 {lam T : \u211d},\n                    0 \u2264 lam \u2192\n                      0 < T \u2192\n                        lam * (2 * T) ^ 2 \u2264 \u03b7 \u2192\n                          \u2200 {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n                            DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n                              \u2200 {r t : \u211d},\n                                0 < r \u2192\n                                  r \u2264 t \u2192\n                                    t \u2264 T \u2192\n                                      d t - d r = \u222b (\u03c4 : \u211d) in r..t, S \u03c4 * d \u03c4 \u2227\n                                        K t - K r = \u222b (\u03c4 : \u211d) in r..t, S \u03c4 * K \u03c4 + d \u03c4 ^ 2 - 1 \u2227\n                                          P t - P r = \u222b (\u03c4 : \u211d) in r..t, S \u03c4 * P \u03c4 + 3 * d \u03c4 * K \u03c4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Proofs.CompactnessProof2.3989124463._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w",
+       "type_truncated": false
+      },
+      {
+       "name": "hmean",
+       "type": "\u222b (w : \u211d), w \u2202\u03bc = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "0 < C",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 < c",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c",
+       "type_truncated": false
+      },
+      {
+       "name": "hlam",
+       "type": "0 \u2264 lam",
+       "type_truncated": false
+      },
+      {
+       "name": "hT",
+       "type": "0 < T",
+       "type_truncated": false
+      },
+      {
+       "name": "hlamT",
+       "type": "lam * (2 * T) ^ 2 \u2264 \u03b7",
+       "type_truncated": false
+      },
+      {
+       "name": "L",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "hrt",
+       "type": "r \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "htT",
+       "type": "t \u2264 T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.riccati",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc],\n  (\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w) \u2192\n    \u222b (w : \u211d), w \u2202\u03bc = 1 \u2192\n      \u2200 {B : \u211d},\n        2 < B \u2192\n          \u2200 {n\u2080 : \u2115} {\u03b7 C c : \u211d},\n            0 < C \u2192\n              0 < c \u2192\n                DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c \u2192\n                  \u2200 {lam T : \u211d},\n                    0 \u2264 lam \u2192\n                      0 < T \u2192\n                        lam * (2 * T) ^ 2 \u2264 \u03b7 \u2192\n                          \u2200 {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n                            DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n                              \u2200 (s : \u211d),\n                                0 \u2264 s \u2192\n                                  \u2200 (r t : \u211d),\n                                    0 < r \u2192\n                                      r \u2264 t \u2192\n                                        t \u2264 T \u2192\n                                          H t s - H r s =\n                                            DiamondPinning.timeIntegral\n                                              (fun \u03c4 => S \u03c4 * H \u03c4 s + H \u03c4 s ^ 2 / 2 - s ^ 2 / 2) r t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Proofs.CompactnessProof2.2941670639._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w",
+       "type_truncated": false
+      },
+      {
+       "name": "hmean",
+       "type": "\u222b (w : \u211d), w \u2202\u03bc = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "0 < C",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 < c",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c",
+       "type_truncated": false
+      },
+      {
+       "name": "hlam",
+       "type": "0 \u2264 lam",
+       "type_truncated": false
+      },
+      {
+       "name": "hT",
+       "type": "0 < T",
+       "type_truncated": false
+      },
+      {
+       "name": "hlamT",
+       "type": "lam * (2 * T) ^ 2 \u2264 \u03b7",
+       "type_truncated": false
+      },
+      {
+       "name": "L",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "r \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2264 T",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.taylor",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc],\n  (\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w) \u2192\n    \u222b (w : \u211d), w \u2202\u03bc = 1 \u2192\n      \u2200 {B : \u211d},\n        2 < B \u2192\n          \u2200 {n\u2080 : \u2115} {\u03b7 C c : \u211d},\n            0 < C \u2192\n              0 < c \u2192\n                DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c \u2192\n                  \u2200 {lam T : \u211d},\n                    0 \u2264 lam \u2192\n                      0 < T \u2192\n                        lam * (2 * T) ^ 2 \u2264 \u03b7 \u2192\n                          \u2200 {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n                            DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n                              \u2200 {t s : \u211d},\n                                t \u2208 Set.Ioc 0 T \u2192\n                                  0 \u2264 s \u2192\n                                    |H t s - (-(s * d t) + s ^ 2 * K t / 2 - s ^ 3 * P t / 6)| \u2264\n                                      32 * C / (Real.log B ^ 3 * \u221a(Real.log B)) * (s ^ 3 * \u221as) * (t ^ 2 * \u221at)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Proofs.CompactnessProof2.3645184148._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200\u1d50 (w : \u211d) \u2202\u03bc, 0 < w",
+       "type_truncated": false
+      },
+      {
+       "name": "hmean",
+       "type": "\u222b (w : \u211d), w \u2202\u03bc = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "2 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "0 < C",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "0 < c",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "DiamondPinning.WinBounds \u03bc B n\u2080 \u03b7 C c",
+       "type_truncated": false
+      },
+      {
+       "name": "hlam",
+       "type": "0 \u2264 lam",
+       "type_truncated": false
+      },
+      {
+       "name": "hT",
+       "type": "0 < T",
+       "type_truncated": false
+      },
+      {
+       "name": "hlamT",
+       "type": "lam * (2 * T) ^ 2 \u2264 \u03b7",
+       "type_truncated": false
+      },
+      {
+       "name": "L",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "t \u2208 Set.Ioc 0 T",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 \u2264 s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.tendsto_Ns",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192 Filter.Tendsto Ns Filter.atTop Filter.atTop",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 Filter.atTop",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.unif_H",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n    \u2200 (r M : \u211d),\n      0 < r \u2192\n        r \u2264 T \u2192\n          0 \u2264 M \u2192\n            TendstoUniformlyOn (fun j p => DiamondPinning.scaledCompensated \u03bc B lam (Ns j) p.1 p.2) (fun p => H p.1 p.2)\n              Filter.atTop (Set.Icc r T \u00d7\u02e2 Set.Icc 0 M)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "r \u2264 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 \u2264 M",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "u \u2208 uniformity \u211d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.unif_K",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n    \u2200 (r : \u211d),\n      0 < r \u2192\n        r \u2264 T \u2192\n          TendstoUniformlyOn (fun j t => DiamondPinning.scaledSecond \u03bc B lam (Ns j) t) K Filter.atTop (Set.Icc r T)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "r \u2264 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "u \u2208 uniformity \u211d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.unif_P",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n    \u2200 (r : \u211d),\n      0 < r \u2192\n        r \u2264 T \u2192 TendstoUniformlyOn (fun j t => DiamondPinning.scaledThird \u03bc B lam (Ns j) t) P Filter.atTop (Set.Icc r T)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "r \u2264 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "u \u2208 uniformity \u211d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.LimData.unif_d",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} {B lam T : \u211d} {Ns : \u2115 \u2192 \u211d} {S d K P : \u211d \u2192 \u211d} {H : \u211d \u2192 \u211d \u2192 \u211d},\n  DiamondPinning.LimData \u03bc B lam T Ns S d K P H \u2192\n    \u2200 (r : \u211d),\n      0 < r \u2192\n        r \u2264 T \u2192 TendstoUniformlyOn (fun j t => DiamondPinning.scaledDrift \u03bc B lam (Ns j) t) d Filter.atTop (Set.Icc r T)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "DiamondPinning.LimData \u03bc B lam T Ns S d K P H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "r \u2264 T",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "u \u2208 uniformity \u211d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.WindowProof.K_le_of",
+     "statement": "\u2200 {K P C\u2080 t : \u211d}, 0 < C\u2080 \u2192 0 \u2264 t \u2192 P \u2264 C\u2080 * t ^ 2 \u2192 K ^ 2 \u2264 C\u2080 * P \u2192 K \u2264 C\u2080 * t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hC\u2080",
+       "type": "0 < C\u2080",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "hP",
+       "type": "P \u2264 C\u2080 * t ^ 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "K ^ 2 \u2264 C\u2080 * P",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.WindowProof.absTilted_eq_env",
+     "statement": "\u2200 {\u03bc : MeasureTheory.Measure \u211d} [MeasureTheory.IsProbabilityMeasure \u03bc] (B h : \u211d) (n : \u2115),\n  DiamondPinning.absTiltedLogRpowMoment \u03bc B h (7 / 2) n =\n    \u222b (e : DiamondPinning.Env n),\n      DiamondPinning.evalR B h n e ^ DiamondPinning.theta B *\n        |Real.log (DiamondPinning.evalR B h n e) - Real.log B| ^ (7 / 2) \u2202DiamondPinning.envMeasure \u03bc n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.DiamondPinning.Proofs.WindowProof.3163783074._hygCtx._hyg.6",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.WindowProof.abs_log_sub_le_shift",
+     "statement": "\u2200 {a R\u2080 R \u03b5 : \u211d}, 0 < R\u2080 \u2192 R\u2080 \u2264 R \u2192 R / R\u2080 - 1 \u2264 \u03b5 \u2192 |Real.log R - a| \u2264 |Real.log R\u2080 - a| + \u03b5",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hR\u2080",
+       "type": "0 < R\u2080",
+       "type_truncated": false
+      },
+      {
+       "name": "hRR",
+       "type": "R\u2080 \u2264 R",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5",
+       "type": "R / R\u2080 - 1 \u2264 \u03b5",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.WindowProof.abs_prod_one_add_sub_one_le",
+     "statement": "\u2200 (\u03b4 : \u2115 \u2192 \u211d) (n : \u2115), |\u220f j \u2208 Finset.range n, (1 + \u03b4 j) - 1| \u2264 \u220f j \u2208 Finset.range n, (1 + |\u03b4 j|) - 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "DiamondPinning.WindowProof.abs_tiltD2_le",
+     "statement": "\u2200 {\u03b8 a R\u2080 R T1 T2 : \u211d},\n  0 < \u03b8 \u2192\n    \u03b8 < 1 \u2192\n      0 < R\u2080 \u2192\n        R\u2080 \u2264 R \u2192\n          0 \u2264 T1 \u2192\n            0 \u2264 T2 \u2192\n              T1 ^ 2 \u2264 R * T2 \u2192\n                |Real.exp (\u03b8 * Real.log R) * (\u03b8 * (\u03b8 * (Real.log R - a) + 1) + \u03b8) * (T1 / R) * (T1 / R) +\n                      Real.exp (\u03b8 * Real.log R) * (\u03b8 * (Real.log R - a) + 1) * ((T2 * R - T1 * T1) / R ^ 2)| \u2264\n                  3 * (|Real.log R - a| + 2) * (Real.exp (\u03b8 * Real.log R\u2080) / R\u2080 * T2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b8",
+       "type": "0 < \u03b8",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b81",
+       "type": "\u03b8 < 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hR\u2080",
+       "type": "0 < R\u2080",
+       "type_truncated": false
+      },
+      {
+       "name": "hRR",
+       "type": "R\u2080 \u2264 R",
+       "type_truncated": false
+      },
+      {
+       "name": "hT1",
+       "type": "0 \u2264 T1",
+       "type_truncated": false
+      },
+      {
+       "name": "hT2",
+       "type": "0 \u2264 T2",
+       "type_truncated": false
+      },
+      {
+       "name": "hCS",
+       "type": "T1 ^ 2 \u2264 R * T2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 77,
+  "lean_lines": 43230,
+  "build_seconds": 241,
+  "challenge_sorries": 6,
+  "checked_at": "2026-12-29T15:24:18Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52550265137"
+ },
  "igor-kortchemski/biconditioned-trees-maps": {
   "repo": "igor-kortchemski/biconditioned-trees-maps",
   "path": "",
