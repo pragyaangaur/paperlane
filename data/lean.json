@@ -800100,6 +800100,1363 @@
   "checked_at": "2026-12-29T10:04:40Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52494603305"
  },
+ "h-lu/critical-excitation-ratio": {
+  "repo": "h-lu/critical-excitation-ratio",
+  "path": "formalization",
+  "commit": "8a24d6e8eff2d79b8443efd6bd0b87ad975c7015",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 421,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 3140,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 2057,
+   "definitions": 544,
+   "types": 34,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 2057,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "Excitation.theorem_1_1",
+     "statement": "Excitation.MainResult",
+     "expanded_statement": "\u2203 gamma limit,\n  Excitation.Critical gamma \u2227\n    1 < limit \u2227\n      Filter.Tendsto (fun dim => \u2191dim * (1 - gamma dim)) Filter.atTop (nhds limit) \u2227 Excitation.Effective gamma limit",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Pricing.theorem_4_6",
+     "statement": "Pricing.Theorem46",
+     "expanded_statement": "(\u2200 (a b : \u211d) (E : Finset \u2115) (L : List Pricing.Block),\n    Pricing.RationalData a b E L \u2192\n      \u2203 F h,\n        Pricing.IsTrial a b E L F \u2227\n          Pricing.Inverse F h \u2227\n            Pricing.FromFormula F h \u2227\n              MeasureTheory.Integrable (Pricing.boundary F) MeasureTheory.volume \u2227\n                Filter.Tendsto h Filter.atTop (nhds 0) \u2227\n                  (\u2200 (g : \u211d \u2192 \u211d), Pricing.FromFormula F g \u2194 Pricing.Inverse F g) \u2227\n                    \u2200 (G : \u2102 \u2192 \u2102) (g : \u211d \u2192 \u211d),\n                      Pricing.IsTrial a b E L G \u2192 Pricing.Inverse G g \u2192 G = F \u2227 Set.EqOn g h (Set.Ici 0)) \u2227\n  (\u2200 (m : \u2115), IsGLB {c | \u2203 k, Pricing.Growth k c 0} (Pricing.price m)) \u2227\n    Pricing.trials.Nonempty \u2227\n      IsGLB Pricing.trials Pricing.starPrice \u2227\n        0 < Pricing.starPrice \u2227\n          Filter.Tendsto Pricing.price Filter.atTop (nhds Pricing.starPrice) \u2227\n            (\u2203 f h, Pricing.Admissible f h) \u2227\n              IsGLB {v | \u2203 f h, Pricing.Admissible f h \u2227 v = Pricing.cost h} Pricing.starPrice \u2227\n                Pricing.starPrice < 1 \u2227\n                  1 < 1 / Pricing.starPrice \u2227\n                    (\u2203 gamma, Pricing.Critical gamma) \u2227\n                      \u2200 (gamma : \u2115 \u2192 \u211d),\n                        Pricing.Critical gamma \u2192\n                          (\u2200 (m : \u2115), Pricing.price m = 1 / (\u2191(m + 1) * (1 - gamma (m + 1)))) \u2227\n                            Filter.Tendsto (fun n => \u2191n * (1 - gamma n)) Filter.atTop (nhds (1 / Pricing.starPrice)) \u2227\n                              \u2200 (C : \u211d),\n                                Filter.Tendsto (fun n => \u2191n * (1 - gamma n)) Filter.atTop (nhds C) \u2192\n                                  C = 1 / Pricing.starPrice",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Pricing.theorem_9_3",
+     "statement": "Pricing.Theorem93",
+     "expanded_statement": "IsLeast (Pricing.action '' {f | Pricing.Profile f}) (ENNReal.ofReal Pricing.starPrice) \u2227\n  (\u2200 (f : \u2102 \u2192 \u2102), Pricing.Minimizer f \u2194 Pricing.OptimalLimit f) \u2227\n    \u2200 (f : \u2102 \u2192 \u2102),\n      Pricing.Minimizer f \u2192\n        Pricing.Realized f \u2227\n          (\u2200 s \u2208 Set.Ioo 0 (1 / 4),\n              (\u2203 h, Pricing.Shifted f s h) \u2227\n                \u2200 (h : \u211d \u2192 \u211d),\n                  Pricing.Shifted f s h \u2192\n                    Pricing.starPrice \u2264 Pricing.cost h \u2227\n                      Pricing.cost h \u2264 Pricing.starPrice / (1 - s * Pricing.starPrice)) \u2227\n            (\u2200 (x : \u211d), 0 < x \u2192 0 < (f \u2191x).re \u2227 (f \u2191x).im = 0) \u2227\n              (\u2200 (p : \u2115) (a : \u211d) (L : \u2115 \u2192 Pricing.Block) (D : \u211d),\n                  Pricing.Represents f p a L \u2192\n                    Pricing.RealType f D \u2192\n                      (\u2200 r > 0, (Pricing.poleIndices L r).Finite) \u2227\n                        Filter.Tendsto (fun r => Real.pi * r / 2 * \u2191(Pricing.poleIndices L r).ncard)\n                            (nhdsWithin 0 (Set.Ioi 0)) (nhds (D - a)) \u2227\n                          a = max 1 (2 - (D - a))) \u2227\n                Filter.Tendsto (Pricing.shiftedCost f) (nhdsWithin 0 (Set.Ioi 0)) (nhds Pricing.starPrice) \u2227\n                  \u2200 (h : \u211d \u2192 \u211d \u2192 \u211d),\n                    (\u2200\u1da0 (s : \u211d) in nhdsWithin 0 (Set.Ioi 0), Pricing.Shifted f s (h s)) \u2192\n                      Filter.Tendsto (fun s => Pricing.cost (h s)) (nhdsWithin 0 (Set.Ioi 0)) (nhds Pricing.starPrice)",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.axis_bound",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192\n    0 < ceiling \u2192\n      1 < root \u2192\n        \u2200 (idx : Fin (order + 1)), |gain (Excitation.axis idx)| \u2264 (ceiling + 1) * (ceiling + root) ^ (order + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "pos",
+       "type": "0 < ceiling",
+       "type_truncated": false
+      },
+      {
+       "name": "large",
+       "type": "1 < root",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.damped_cost",
+     "statement": "\u2200 {dim count order : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps root ceiling : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192\n    ceiling \u2264 2 \u2192\n      Excitation.Precision base dim count rate eps \u2192\n        (\u2200 (point : \u2102),\n            0 \u2264 point.re \u2192\n              Excitation.transfer root gain (Excitation.toDisk point) =\n                Excitation.normalized dim rate (Excitation.packet params) point) \u2192\n          Excitation.Charge\n            (fun point =>\n              1 / base ^ 108 *\n                \u2016Excitation.normalized dim rate (Excitation.packet params) (Excitation.displace eps point)\u2016 ^ 2)\n            (1 / base ^ 108 * (10 * base ^ 100))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "ceiling \u2264 2",
+       "type_truncated": false
+      },
+      {
+       "name": "spec",
+       "type": "Excitation.Precision base dim count rate eps",
+       "type_truncated": false
+      },
+      {
+       "name": "read",
+       "type": "\u2200 (point : \u2102),\n  0 \u2264 point.re \u2192\n    Excitation.transfer root gain (Excitation.toDisk point) =\n      Excitation.normalized dim rate (Excitation.packet params) point",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.den_ne",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192 \u2200 {freq : \u2102}, \u2016freq\u2016 < 1 \u2192 Excitation.denom root gain freq \u2260 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "inside",
+       "type": "\u2016freq\u2016 < 1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Excitation.denom root gain freq = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.energy",
+     "statement": "\u2200 {order : \u2115} {root ceiling damp : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192\n    ceiling \u2264 2 \u2192\n      damp \u2208 Set.Ico 0 1 \u2192\n        (Excitation.energy fun freq => Excitation.transfer root gain (\u2191damp * freq)) \u2264 10 / (1 - damp ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "ceiling \u2264 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "damp \u2208 Set.Ico 0 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.gain_bound",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192\n    \u2200 (point : Excitation.Chain order),\n      |gain point| * measure.size (Excitation.actuator order) \u2264 (ceiling + 1) * measure.size point",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.impulse",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192 \u2200 (delay : \u2115), |Excitation.impulse root gain delay| \u2264 ceiling + 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.inBox",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192 root \u2208 Set.Ioc 1 2 \u2192 ceiling \u2208 Set.Icc 1 2 \u2192 Excitation.InBox gain",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "root \u2208 Set.Ioc 1 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "ceiling \u2208 Set.Icc 1 2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.not_rejected",
+     "statement": "\u2200 {order length : \u2115} {root ceiling : \u211d} {gain other : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192\n    root \u2208 Set.Ioc 1 2 \u2192\n      ceiling \u2208 Set.Icc 1 2 \u2192\n        Excitation.InBox other \u2192\n          Excitation.Neighbor gain other (Excitation.mesh (order + 1) length) \u2192\n            \u00acExcitation.Reject root ceiling other length",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "root \u2208 Set.Ioc 1 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "ceiling \u2208 Set.Icc 1 2",
+       "type_truncated": false
+      },
+      {
+       "name": "inside",
+       "type": "Excitation.InBox other",
+       "type_truncated": false
+      },
+      {
+       "name": "close",
+       "type": "Excitation.Neighbor gain other (Excitation.mesh (order + 1) length)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Excitation.Reject root ceiling other length",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.orbit_bdd",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order} {measure : Excitation.Gauge (Excitation.Chain order)}\n  {step : Excitation.EndChain order},\n  Excitation.Accepts root ceiling gain measure \u2192\n    ceiling \u2264 2 \u2192\n      (\u2200 (point : Excitation.Chain order), measure.size (step point) \u2264 measure.size point) \u2192\n        \u2200 (freq : \u2102),\n          BddAbove (Set.range fun delay => \u2016Excitation.outputAt root gain (Excitation.runners gain step delay) freq\u2016)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "ceiling \u2264 2",
+       "type_truncated": false
+      },
+      {
+       "name": "contract",
+       "type": "\u2200 (point : Excitation.Chain order), measure.size (step point) \u2264 measure.size point",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.orbit_le",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192\n    ceiling \u2264 2 \u2192\n      \u2200 {freq : \u2102},\n        \u2016freq\u2016 < 1 \u2192\n          \u2200 (delay : \u2115),\n            \u2016Excitation.outputAt root gain (Excitation.runners gain (Excitation.fixed root gain) delay) freq\u2016 \u2264\n              3 / (1 - \u2016freq\u2016)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "ceiling \u2264 2",
+       "type_truncated": false
+      },
+      {
+       "name": "inside",
+       "type": "\u2016freq\u2016 < 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.output_energy",
+     "statement": "\u2200 {order : \u2115} {root ceiling damp : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192\n    ceiling \u2264 2 \u2192\n      damp \u2208 Set.Ico 0 1 \u2192\n        (Excitation.energy fun freq => Excitation.outputAt root gain gain (\u2191damp * freq)) \u2264 9 / (1 - damp ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "ceiling \u2264 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "damp \u2208 Set.Ico 0 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.pole",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order} {measure : Excitation.Gauge (Excitation.Chain order)}\n  {pole : \u2102},\n  Excitation.Accepts root ceiling gain measure \u2192 (Excitation.characteristic (-gain)).IsRoot pole \u2192 \u2016\u2191root + pole\u2016 \u2264 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "hit",
+       "type": "(Excitation.characteristic (-gain)).IsRoot pole",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.products",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192\n    0 < ceiling \u2192\n      \u2200 (point : Excitation.Chain order) (steps : List Bool),\n        measure.size ((Excitation.word root gain steps) point) \u2264 Excitation.bill ceiling steps * measure.size point",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "pos",
+       "type": "0 < ceiling",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.readBound",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192 0 < ceiling \u2192 Excitation.ReadBound root ceiling gain (ceiling + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "pos",
+       "type": "0 < ceiling",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.runners_last",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order} {measure : Excitation.Gauge (Excitation.Chain order)}\n  {step : Excitation.EndChain order},\n  Excitation.Accepts root ceiling gain measure \u2192\n    ceiling \u2264 2 \u2192\n      (\u2200 (point : Excitation.Chain order), measure.size (step point) \u2264 measure.size point) \u2192\n        \u2200 (delay : \u2115), \u2016\u2191((Excitation.runners gain step delay) (Excitation.actuator order))\u2016 \u2264 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "ceiling \u2264 2",
+       "type_truncated": false
+      },
+      {
+       "name": "contract",
+       "type": "\u2200 (point : Excitation.Chain order), measure.size (step point) \u2264 measure.size point",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.runners_le",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order} {measure : Excitation.Gauge (Excitation.Chain order)}\n  {step : Excitation.EndChain order},\n  Excitation.Accepts root ceiling gain measure \u2192\n    ceiling \u2264 2 \u2192\n      (\u2200 (point : Excitation.Chain order), measure.size (step point) \u2264 measure.size point) \u2192\n        \u2200 (delay : \u2115) (point : Excitation.Chain order),\n          |(Excitation.runners gain step delay) point| \u2264\n            3 * measure.size point / measure.size (Excitation.actuator order)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "ceiling \u2264 2",
+       "type_truncated": false
+      },
+      {
+       "name": "contract",
+       "type": "\u2200 (point : Excitation.Chain order), measure.size (step point) \u2264 measure.size point",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.safe",
+     "statement": "\u2200 {order : \u2115} {root ceiling damp : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192 damp \u2208 Set.Ico 0 1 \u2192 Excitation.Safe root gain damp",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "damp \u2208 Set.Ico 0 1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "freq \u2208 Excitation.disk",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Excitation.denom root gain (\u2191damp * freq) = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.shrink",
+     "statement": "\u2200 {order : \u2115} {root ceiling factor : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192\n    0 < factor \u2192\n      \u2203 other adjusted,\n        Excitation.StrictStep (factor * root) (factor * ceiling) factor other adjusted \u2227\n          (factor \u2264 1 \u2192\n            Excitation.Smoothed root ceiling gain measure \u2192\n              Excitation.Smoothed (factor * root) (factor * ceiling) other adjusted)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "pos",
+       "type": "0 < factor",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.trace_bounds",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192\n    \u2191(order + 1) * (root - 1) \u2264 gain (Excitation.actuator order) \u2227 gain (Excitation.actuator order) \u2264 ceiling + 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Accepts.visible",
+     "statement": "\u2200 {order : \u2115} {root ceiling : \u211d} {gain : Excitation.Readout order}\n  {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Accepts root ceiling gain measure \u2192 1 < root \u2192 (root - 1) ^ (order + 1) \u2264 |gain (Excitation.axis 0)|",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "large",
+       "type": "1 < root",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.adjusted_nonzero",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d} {point : \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    0 \u2264 point.re \u2192 Excitation.adjustedPacket params eps count extra point \u2260 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 \u2264 point.re",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "Excitation.adjustedPacket params eps count extra point = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.attenuation_decay",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d} {point : \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    0 \u2264 point.re \u2192 base ^ 51 \u2264 \u2016point\u2016 \u2192 Excitation.attenuation newRate extra point ^ (count - 2) \u2264 1 / base ^ 500",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 \u2264 point.re",
+       "type_truncated": false
+      },
+      {
+       "name": "far",
+       "type": "base ^ 51 \u2264 \u2016point\u2016",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.attenuation_mem",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d} {point : \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    0 \u2264 point.re \u2192 Excitation.attenuation newRate extra point \u2208 Set.Icc 0 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 \u2264 point.re",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.attenuation_weight",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d} {point : \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    0 \u2264 point.re \u2192 (1 + Excitation.cutoff dim point) * Excitation.attenuation newRate extra point \u2264 3 * base ^ 96",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 \u2264 point.re",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.charge",
+     "statement": "\u2200 {dim count order : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate root ceiling : \u211d}\n  {gain : Excitation.Readout order} {measure : Excitation.Gauge (Excitation.Chain order)},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    Excitation.Accepts root ceiling gain measure \u2192\n      ceiling \u2264 2 \u2192\n        (\u2200 (point : \u2102),\n            0 \u2264 point.re \u2192\n              Excitation.transfer root gain (Excitation.toDisk point) =\n                Excitation.normalized dim rate (Excitation.packet params) point) \u2192\n          Excitation.Charge\n            (fun point =>\n              \u2016Excitation.normalized (dim + count) newRate (Excitation.adjustedPacket params eps count extra) point -\n                  Excitation.normalized dim rate (Excitation.packet params) (Excitation.displace eps point)\u2016)\n            (1 / base ^ 7)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "good",
+       "type": "Excitation.Accepts root ceiling gain measure",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "ceiling \u2264 2",
+       "type_truncated": false
+      },
+      {
+       "name": "read",
+       "type": "\u2200 (point : \u2102),\n  0 \u2264 point.re \u2192\n    Excitation.transfer root gain (Excitation.toDisk point) =\n      Excitation.normalized dim rate (Excitation.packet params) point",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.disc_bound",
+     "statement": "\u2200 {dim count : \u2115} {rate eps extra base newRate : \u211d} {params : Fin dim \u2192 \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    \u2200 {point : \u2102},\n      \u2016point\u2016 \u2264 5 * base ^ 300 \u2192\n        \u2016Polynomial.eval point (Excitation.adjustedPoly params eps count extra)\u2016 \u2264 Real.exp (base ^ 700)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "inside",
+       "type": "\u2016point\u2016 \u2264 5 * base ^ 300",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.envelope",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d} {point : \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    0 \u2264 point.re \u2192\n      \u20161 + \u2191newRate * point\u2016 ^ (dim + count) \u2264\n        8 * (1 + Excitation.cutoff dim point) ^ 2 * Excitation.attenuation newRate extra point ^ count *\n          \u2016Excitation.adjustedPacket params eps count extra point\u2016",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 \u2264 point.re",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.error_bound",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d} {point : \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    0 \u2264 point.re \u2192\n      \u2016point\u2016 \u2264 base ^ 51 \u2192\n        \u2016Excitation.correction params rate newRate eps count extra point\u2016 \u2264 (1 + \u2016point\u2016) / base ^ 86",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 \u2264 point.re",
+       "type_truncated": false
+      },
+      {
+       "name": "near",
+       "type": "\u2016point\u2016 \u2264 base ^ 51",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.extraRange",
+     "statement": "\u2200 {dim : \u2115} {base : \u211d} {params : Fin dim \u2192 \u2102} {rate newRate eps : \u211d} {count : \u2115} {extra : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192 extra \u2208 Set.Icc (1 / base ^ 96) (4 / base ^ 95)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.extra_le",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192 extra \u2264 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.far",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d} {point : \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    0 \u2264 point.re \u2192\n      base ^ 51 \u2264 \u2016point\u2016 \u2192\n        \u2016Excitation.fraction (dim + count) newRate (Excitation.adjustedPacket params eps count extra) point\u2016 \u2264\n          1 / base ^ 300",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 \u2264 point.re",
+       "type_truncated": false
+      },
+      {
+       "name": "far",
+       "type": "base ^ 51 \u2264 \u2016point\u2016",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.far_close",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d} {point : \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    0 \u2264 point.re \u2192\n      base ^ 51 \u2264 \u2016point\u2016 \u2192\n        \u2016Excitation.normalized (dim + count) newRate (Excitation.adjustedPacket params eps count extra) point -\n              Excitation.normalized dim rate (Excitation.packet params) (Excitation.displace eps point)\u2016 \u2264\n          1 / base ^ 200",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 \u2264 point.re",
+       "type_truncated": false
+      },
+      {
+       "name": "far",
+       "type": "base ^ 51 \u2264 \u2016point\u2016",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.global",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d} {point : \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    0 \u2264 point.re \u2192\n      \u20161 + \u2191newRate * point\u2016 ^ (dim + count) \u2264 base ^ 104 * \u2016Excitation.adjustedPacket params eps count extra point\u2016",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 \u2264 point.re",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.growth",
+     "statement": "\u2200 {dim count : \u2115} {rate eps extra base newRate : \u211d} {params : Fin dim \u2192 \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    \u2200 (point : \u2102), \u2016Excitation.adjustedPacket params eps count extra point\u2016 \u2264 Real.exp (16 * (1 + \u2016point\u2016) ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.increase",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192 2 * newRate \u2264 extra",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.le_rate",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192 newRate \u2264 rate",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.local_close",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d} {point : \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    0 \u2264 point.re \u2192\n      \u2016point\u2016 \u2264 base ^ 51 \u2192\n        have prior := Excitation.normalized dim rate (Excitation.packet params) (Excitation.displace eps point);\n        have next :=\n          Excitation.normalized (dim + count) newRate (Excitation.adjustedPacket params eps count extra) point;\n        \u2016next - prior\u2016 \u2264 6 * ((1 + \u2016point\u2016) / base ^ 86) * \u2016prior\u2016",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 \u2264 point.re",
+       "type_truncated": false
+      },
+      {
+       "name": "near",
+       "type": "\u2016point\u2016 \u2264 base ^ 51",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.local_identity",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d} {point : \u2102},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    0 \u2264 point.re \u2192\n      \u2016point\u2016 \u2264 base ^ 51 \u2192\n        Excitation.fraction (dim + count) newRate (Excitation.adjustedPacket params eps count extra) point =\n          Complex.exp (Excitation.correction params rate newRate eps count extra point) *\n            Excitation.fraction dim rate (Excitation.packet params) (Excitation.displace eps point)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 \u2264 point.re",
+       "type_truncated": false
+      },
+      {
+       "name": "near",
+       "type": "\u2016point\u2016 \u2264 base ^ 51",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.matching",
+     "statement": "\u2200 {dim : \u2115} {base : \u211d} {params : Fin dim \u2192 \u2102} {rate newRate eps : \u211d} {count : \u2115} {extra : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    Excitation.MatchedRates params rate newRate eps count extra",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.newDim",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192 base ^ 500 \u2264 \u2191(dim + count)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.newMass",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192 \u2191(dim + count) * newRate \u2208 Set.Icc (1 / (2 * base)) 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.new_normal",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    \u2016Excitation.fraction (dim + count) newRate (Excitation.adjustedPacket params eps count extra) 1\u2016\u207b\u00b9 \u2264 base",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.old_bound",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    \u2016Excitation.fraction dim rate (Excitation.packet params) 1\u2016\u207b\u00b9 \u2264 base",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.old_normal",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192\n    \u2016Excitation.fraction dim rate (Excitation.packet params) 1\u2016\u207b\u00b9 \u2264 Real.exp 14",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.positive",
+     "statement": "\u2200 {dim count : \u2115} {params : Fin dim \u2192 \u2102} {base rate eps extra newRate : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192 0 < newRate",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "change",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.profile",
+     "statement": "\u2200 {dim : \u2115} {base : \u211d} {params : Fin dim \u2192 \u2102} {rate newRate eps : \u211d} {count : \u2115} {extra : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192 Excitation.Profile params rate",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Excitation.Adjustment.quadratic",
+     "statement": "\u2200 {dim : \u2115} {base : \u211d} {params : Fin dim \u2192 \u2102} {rate newRate eps : \u211d} {count : \u2115} {extra : \u211d},\n  Excitation.Adjustment base params rate newRate eps count extra \u2192 1 / base ^ 101 \u2264 \u2191count * extra ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "Excitation.Adjustment base params rate newRate eps count extra",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 254,
+  "lean_lines": 26592,
+  "build_seconds": 337,
+  "challenge_sorries": 3,
+  "checked_at": "2026-12-29T10:32:36Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52499080215"
+ },
  "h-lu/fixed-input-global-controllability": {
   "repo": "h-lu/fixed-input-global-controllability",
   "path": "",
