@@ -22,7 +22,18 @@ AREAS = {
     "OAI/Combinatorics/PerfectMatching": "Perfect matching entropy",
 }
 FOLDERS = {"isp-hilbert-spaces": "Invariant subspaces", "zeta23": "Zeros of the zeta function"}
+# New modules in these subjects can enter the queue even when they have no
+# predecessor in the initial sample. Unfamiliar subjects stay inventory-only.
+NEW_FIELDS = {"Topology", "CategoryTheory", "SetTheory", "MeasureTheory"}
+NEW_TOPICS = {
+    "coloring", "colouring", "ramsey", "tiling", "tilings", "treewidth",
+    "sperner", "kakeya", "kissingnumber", "spherepacking", "poincare",
+    "hilbertspaces", "invariantsubspaces", "banachspaces", "ricciflow",
+    "minimalsurfaces", "riemannhypothesis", "zetazeros",
+    "perfectmatching", "triangulation", "eulercharacteristic", "hadwiger",
+}
 STORE = Path("data/lab-checks.json")
+RELEASES = Path("data/lab-releases.json")
 NAME = leancheck.MODULE_RE
 SHA = leancheck.COMMIT_RE
 SCHEMA = 1
@@ -36,7 +47,24 @@ def fetch(url):
         return r.read(2_000_000).decode()
 
 
-def openai_targets(text):
+def reviewed_topic(topic):
+    slug = re.sub(r"[-_0-9]", "", topic.lower())
+    return slug in NEW_TOPICS
+
+
+def anthropic_folders(root):
+    return {**FOLDERS, **{name: name.replace("-", " ").capitalize() for name in root
+                          if re.fullmatch("[a-z][a-z0-9-]{1,65}", name) and reviewed_topic(name)}}
+
+
+def initial_ids():
+    if not RELEASES.exists():
+        return set()
+    inventory = json.loads(RELEASES.read_text())["current"].get(OPENAI, {})
+    return set(inventory.get("initial_ids", inventory.get("ids", [])))
+
+
+def openai_targets(text, baseline=None):
     """Read the bounded declaration/file pairs in OpenAI's v0.4 manifest."""
     body = text.split("\n  main_results:\n", 1)
     if len(body) != 2:
@@ -47,14 +75,21 @@ def openai_targets(text):
         file = re.search(r"(?m)^      file: (\S+)\.lean\s*$", block)
         if not file:
             continue
-        area = file[1].rsplit("/", 1)[0]
-        if area not in AREAS:
-            continue
+        area = next((key for key in AREAS if file[1].startswith(key + "/")), None)
+        if not area:
+            parts = file[1].split("/")
+            if (not baseline or not name or len(parts) < 3 or parts[0] != "OAI"
+                    or hashlib.sha256(name[1].encode()).hexdigest() in baseline):
+                continue
+            if parts[1] not in NEW_FIELDS and not (
+                    parts[1] in {"Geometry", "Combinatorics", "Analysis"} and reviewed_topic(parts[2])):
+                continue
+            area = "/".join(parts[:3])
         module = file[1].replace("/", ".")
         if not name or not NAME.fullmatch(module) or not NAME.fullmatch(name[1]):
             raise ValueError("Unrecognized theorem entry in " + area)
         rows.setdefault(area, {}).setdefault(module, []).append(name[1])
-    if set(rows) != set(AREAS):
+    if not set(AREAS).issubset(rows):
         raise ValueError("A reviewed OpenAI topic is missing from the manifest")
     return rows
 
@@ -99,12 +134,13 @@ def discover(repo, get=fetch, commit=None):
         return dict(repo=repo, commit=sha, tree=root[folder], path=folder, topic=topic,
                     title=title, targets=targets, schema=SCHEMA)
     if repo == OPENAI:
-        rows = openai_targets(raw("lean/formalization.yaml"))
-        return [job("lean", area, AREAS[area], targets) for area, targets in rows.items()]
+        rows = openai_targets(raw("lean/formalization.yaml"), initial_ids())
+        return [job("lean", area, AREAS.get(area, area.removeprefix("OAI/").replace("/", " · ")), targets)
+                for area, targets in rows.items()]
     if repo != ANTHROPIC:
         raise ValueError("Unknown publisher")
     jobs = []
-    for folder, title in FOLDERS.items():
+    for folder, title in anthropic_folders(root).items():
         files = tree(root[folder])
         paths = [name for name in files if re.fullmatch(r"comparator(?:-[\w-]+)?\.json", name)]
         if "comparator" in files:

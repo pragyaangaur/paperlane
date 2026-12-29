@@ -106,3 +106,22 @@ class ReleaseChecks(unittest.TestCase):
         names[:] = ["One", "Three"]
         delta = labwatch.changes(labs.OPENAI, baseline, get)
         self.assertEqual((delta["added"], delta["removed"]), (1, 1))
+
+    @patch.dict(labs.AREAS, {}, clear=True)
+    def test_new_topic_detection_excludes_the_old_inventory(self):
+        import hashlib
+        entries = [
+            ("OAI.Previous", "OAI/Topology/Previous/Main"),
+            ("OAI.New", "OAI/Topology/New/Main"),
+            ("OAI.Tiling", "OAI/Geometry/Tiling/Main"),
+            ("OAI.Unknown", "OAI/Unreviewed/Other"),
+        ]
+        body = "\n  main_results:\n" + "".join(
+            f"    - comparator_config: X.json\n      declaration: {name}\n      file: {file}.lean\n"
+            for name, file in entries)
+        targets = labs.openai_targets(body, {hashlib.sha256(b"OAI.Previous").hexdigest()})
+        self.assertEqual(set(targets), {"OAI/Topology/New", "OAI/Geometry/Tiling"})
+        folders = labs.anthropic_folders({"ricci-flow", "unreviewed", "../tiling"})
+        self.assertIn("ricci-flow", folders)
+        self.assertNotIn("unreviewed", folders)
+        self.assertNotIn("../tiling", folders)

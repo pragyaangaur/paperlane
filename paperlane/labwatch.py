@@ -45,7 +45,7 @@ def changes(repo, old, get=labs.fetch):
     elif repo == labs.ANTHROPIC:
         keys = set(dirs)
         unit = "project folders"
-        tracked = {name: dirs[name] for name in labs.FOLDERS if name in dirs}
+        tracked = {name: dirs[name] for name in labs.anthropic_folders(dirs) if name in dirs}
     else:
         raise ValueError("Unknown publisher")
     # The discovery ledger measures publisher metadata, not successful builds.
@@ -67,8 +67,11 @@ def save(data, snapshots):
         repo = s["repo"]
         if data["current"].get(repo, {}).get("commit") == s["commit"]:
             continue
+        previous = data["current"].get(repo, {})
+        if repo == labs.OPENAI:
+            s["initial_ids"] = previous.get("initial_ids", previous.get("ids", s["ids"]))
         data["current"][repo] = s
-        data["history"].append({k: v for k, v in s.items() if k not in ("ids", "tracked")})
+        data["history"].append({k: v for k, v in s.items() if k not in ("ids", "initial_ids", "tracked")})
     STORE.parent.mkdir(exist_ok=True)
     STORE.write_text(json.dumps(data, indent=1) + "\n")
 

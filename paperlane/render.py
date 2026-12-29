@@ -1555,6 +1555,10 @@ def lab_reports(out, base, built):
     inventory_data = labwatch.load()
     releases = inventory_data["history"]
     pending_targets = {}
+    for key, row in list(latest.items()):
+        release = inventory_data["current"].get(key[0])
+        if release and key[1] not in release.get("targets", {}):
+            past.append(latest.pop(key))
     for repo, release in inventory_data["current"].items():
         for topic, size in release.get("targets", {}).items():
             key = (repo, topic)
@@ -1604,9 +1608,8 @@ def lab_reports(out, base, built):
         event = "Baseline" if release["baseline"] else f'{release["added"]} added · {release["removed"]} removed'
         inventory.append(f'<li><a href="https://github.com/{repo}/tree/{sha}">{repo} · {sha[:8]}</a>'
                          f' · {release["total"]} {release["unit"]} · {event}</li>')
-    available = {(c["repo"], c["topic"]) for c in current}
-    waiting = [title for repo, topics in ((labs.OPENAI, labs.AREAS), (labs.ANTHROPIC, labs.FOLDERS))
-               for topic, title in topics.items() if (repo, topic) not in available]
+    titles = {**labs.AREAS, **labs.FOLDERS}
+    waiting = [titles.get(topic, topic.removeprefix("OAI/").replace("/", " · ")) for topic in pending_targets]
     pending = f'<p>Awaiting current results for {esc(", ".join(waiting))}.</p>' if waiting else ""
     earlier = "".join(f'<li><a href="{esc(c["receipt"])}">{esc(c["title"])} · {c["commit"][:8]} · {esc(c["checked_at"][:10])}</a></li>'
                       for c in reversed(past))
