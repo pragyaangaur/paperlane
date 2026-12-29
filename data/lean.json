@@ -682231,6 +682231,2129 @@
   "checked_at": "2026-12-25T03:19:47Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/51696616047"
  },
+ "david44hello/paper_escaped_nematic_textures": {
+  "repo": "david44hello/paper_escaped_nematic_textures",
+  "path": "lean",
+  "commit": "ab1df31d58f7242478b708e621bb791bc66cf797",
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 328,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 4633,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 2387,
+   "definitions": 852,
+   "types": 107,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 2387,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "Nematic.Active.ceilings",
+     "statement": "\u2200 {D : Nematic.Body} {c : Nematic.Stationary.Leslie} {\u03b6 : \u211d} {s : \u211d \u00d7 Nematic.Space \u2192 Nematic.Stationary.Strain}\n  {v : \u211d \u2192 Nematic.Stationary.Velocity} {d : \u211d \u2192 Nematic.Director} {\u03c1 S T k q : \u211d}\n  {\u03c4 : \u211d \u00d7 Nematic.Space \u2192 Nematic.Mat},\n  c.Admissible \u2192\n    Nematic.Active.Kinematics D c s v (Nematic.Active.axes d) \u2192\n      Nematic.Active.EnergyData D v d \u2192\n        Nematic.Active.Tested D c \u03b6 s v d \u03c1 S T k q \u03c4 \u2192\n          Filter.Tendsto (Nematic.Stationary.imbalance D.\u03bc (Nematic.Active.total D v d \u03c1 S T k q)) Filter.atTop\n              (nhds 0) \u2192\n            (\u2200 a > Nematic.Stationary.dissipationBound c \u03b6,\n                \u2200\u1da0 (t : \u211d) in Filter.atTop, Nematic.Stationary.mean D.\u03bc (fun x => (s x).phi c) t < a) \u2227\n              (\u2200 b > Nematic.Stationary.enstrophyBound c \u03b6,\n                  \u2200\u1da0 (t : \u211d) in Filter.atTop, Nematic.Stationary.mean D.\u03bc (Nematic.Stationary.enstrophy v) t < b) \u2227\n                (\u2200 (a : \u211d),\n                    Filter.Tendsto (Nematic.Stationary.mean D.\u03bc fun x => (s x).phi c) Filter.atTop (nhds a) \u2192\n                      a \u2264 Nematic.Stationary.dissipationBound c \u03b6) \u2227\n                  \u2200 (b : \u211d),\n                    Filter.Tendsto (Nematic.Stationary.mean D.\u03bc (Nematic.Stationary.enstrophy v)) Filter.atTop\n                        (nhds b) \u2192\n                      b \u2264 Nematic.Stationary.enstrophyBound c \u03b6",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "c.Admissible",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Nematic.Active.Kinematics D c s v (Nematic.Active.axes d)",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "Nematic.Active.EnergyData D v d",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "Nematic.Active.Tested D c \u03b6 s v d \u03c1 S T k q \u03c4",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "Filter.Tendsto (Nematic.Stationary.imbalance D.\u03bc (Nematic.Active.total D v d \u03c1 S T k q)) Filter.atTop (nhds 0)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Active.decay",
+     "statement": "\u2200 {B : Nematic.Body} {F : Nematic.Decay.Flow} {p : Nematic.Decay.Parameters} {a b : \u211d},\n  p.Positive \u2192\n    Bornology.IsBounded B.region \u2192\n      IsOpen B.region \u2192\n        (\u2200\u1d50 (x : Nematic.Space) \u2202B.\u03c3, x \u2209 B.region) \u2192\n          Nematic.Decay.Green B \u2192\n            Nematic.Decay.DirichletPoincare B p.lam \u2192\n              Nematic.Active.Smooth F B p a b \u2192\n                (|p.\u03b6| \u2264 p.critical \u2192\n                    (\u2200 t \u2208 Set.Ioo a b, deriv (Nematic.Decay.energy F B p) t \u2264 0) \u2227\n                      AntitoneOn (Nematic.Decay.energy F B p) (Set.Icc a b)) \u2227\n                  \u2200 (\u03b5 : \u211d),\n                    0 < \u03b5 \u2192\n                      \u03b5 \u2264 1 \u2192\n                        |p.\u03b6| \u2264 (1 - \u03b5) * p.critical \u2192\n                          0 < p.rate \u03b5 \u2227\n                            \u2200 u \u2208 Set.Icc a b,\n                              \u2200 v \u2208 Set.Icc a b,\n                                u \u2264 v \u2192\n                                  Nematic.Decay.energy F B p v \u2264\n                                    Nematic.Decay.energy F B p u * Real.exp (-p.rate \u03b5 * (v - u))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "p.Positive",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "Bornology.IsBounded B.region",
+       "type_truncated": false
+      },
+      {
+       "name": "ho",
+       "type": "IsOpen B.region",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c3",
+       "type": "\u2200\u1d50 (x : Nematic.Space) \u2202B.\u03c3, x \u2209 B.region",
+       "type_truncated": false
+      },
+      {
+       "name": "green",
+       "type": "Nematic.Decay.Green B",
+       "type_truncated": false
+      },
+      {
+       "name": "pc",
+       "type": "Nematic.Decay.DirichletPoincare B p.lam",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Nematic.Active.Smooth F B p a b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Active.stationary",
+     "statement": "\u2200 (D : Nematic.Body) (c : Nematic.Stationary.Leslie) (\u03b6 : \u211d) (s : \u211d \u00d7 Nematic.Space \u2192 Nematic.Stationary.Strain)\n  (v : \u211d \u2192 Nematic.Stationary.Velocity) (d : \u211d \u2192 Nematic.Director) (\u03c1 S T k q : \u211d),\n  c.Admissible \u2192\n    Nematic.Active.Kinematics D c s v (Nematic.Active.axes d) \u2192\n      Nematic.Active.EnergyData D v d \u2192\n        (Nematic.Active.Mechanical D c s v (Nematic.Active.total D v d \u03c1 S T k q) fun p =>\n            Nematic.Active.stress \u03b6 ((d p.1).n p.2)) \u2192\n          Filter.Tendsto (Nematic.Stationary.imbalance D.\u03bc (Nematic.Active.total D v d \u03c1 S T k q)) Filter.atTop\n              (nhds 0) \u2192\n            (\u2200 (t : \u211d),\n                0 \u2264 t \u2192\n                  MeasureTheory.Integrable (fun x => \u2211 i, ((v t).u i).val x ^ 2) D.\u03bc \u2227\n                    MeasureTheory.Integrable (fun x => ((d t).jet x).energy S T k q) D.\u03bc) \u2227\n              (\u2200 a > Nematic.Stationary.dissipationBound c \u03b6,\n                  \u2200\u1da0 (t : \u211d) in Filter.atTop, Nematic.Stationary.mean D.\u03bc (fun x => (s x).phi c) t < a) \u2227\n                (\u2200 b > Nematic.Stationary.enstrophyBound c \u03b6,\n                    \u2200\u1da0 (t : \u211d) in Filter.atTop, Nematic.Stationary.mean D.\u03bc (Nematic.Stationary.enstrophy v) t < b) \u2227\n                  (\u2200 (a : \u211d),\n                      Filter.Tendsto (Nematic.Stationary.mean D.\u03bc fun x => (s x).phi c) Filter.atTop (nhds a) \u2192\n                        a \u2264 Nematic.Stationary.dissipationBound c \u03b6) \u2227\n                    \u2200 (b : \u211d),\n                      Filter.Tendsto (Nematic.Stationary.mean D.\u03bc (Nematic.Stationary.enstrophy v)) Filter.atTop\n                          (nhds b) \u2192\n                        b \u2264 Nematic.Stationary.enstrophyBound c \u03b6",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "c.Admissible",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Nematic.Active.Kinematics D c s v (Nematic.Active.axes d)",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "Nematic.Active.EnergyData D v d",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "Nematic.Active.Mechanical D c s v (Nematic.Active.total D v d \u03c1 S T k q) fun p =>\n  Nematic.Active.stress \u03b6 ((d p.1).n p.2)",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "Filter.Tendsto (Nematic.Stationary.imbalance D.\u03bc (Nematic.Active.total D v d \u03c1 S T k q)) Filter.atTop (nhds 0)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Box.remark_one_M",
+     "statement": "\u2200\u1da0 (M : \u211d) in Filter.atTop,\n  have L := Nematic.Box.lengths M;\n  1 < M \u2227\n    MeasureTheory.volume (Nematic.Box.region L) = MeasureTheory.volume Nematic.Box.ball \u2227\n      Nematic.Box.quotient L M = Nematic.Box.level M \u2227\n        (Nematic.Box.threshold (Nematic.Box.region L) M).toReal \u2264 Nematic.Box.level M \u2227\n          Nematic.Box.level M < M / 10 \u2227\n            M / 10 \u2264 (Nematic.Box.threshold Nematic.Box.ball M).toReal \u2227\n              \u2200 (h : \u211d),\n                Nematic.Box.level M < h \u2192\n                  deriv (deriv (Nematic.Box.path L M h)) 0 < 0 \u2227 \u00acNematic.Box.Stable (Nematic.Box.region L) M h",
+     "expanded_statement": "Filter.atTop.sets.1\n  {x |\n    (fun M =>\n        have L := Nematic.Box.lengths M;\n        1 < M \u2227\n          MeasureTheory.volume (Nematic.Box.region L) = MeasureTheory.volume Nematic.Box.ball \u2227\n            Nematic.Box.quotient L M = Nematic.Box.level M \u2227\n              (Nematic.Box.threshold (Nematic.Box.region L) M).toReal \u2264 Nematic.Box.level M \u2227\n                Nematic.Box.level M < M / 10 \u2227\n                  M / 10 \u2264 (Nematic.Box.threshold Nematic.Box.ball M).toReal \u2227\n                    \u2200 (h : \u211d),\n                      Nematic.Box.level M < h \u2192\n                        deriv (deriv (Nematic.Box.path L M h)) 0 < 0 \u2227 \u00acNematic.Box.Stable (Nematic.Box.region L) M h)\n      x}",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.CompactSystem.PhiStar_jacobian",
+     "statement": "\u2200 {d : Nematic.Director} {v : Nematic.Coord} {K : Set Nematic.Space} {\u03b6 : Nematic.Space \u2192 \u211d} {c : Nematic.Charges},\n  Nematic.Global.Sobolev d v \u2192\n    IsCompact K \u2192\n      (\u2200\u1d50 (x : Nematic.Space), x \u2209 K \u2192 d.n x = v) \u2192\n        Nematic.Global.Distributional d c \u2192\n          ContDiff \u211d (\u2191\u22a4) \u03b6 \u2192\n            HasCompactSupport \u03b6 \u2192\n              \u2200 (e : Nematic.Space),\n                \u2016e\u2016 = 1 \u2192\n                  \u2200 {m k : \u211d},\n                    0 < m \u2192\n                      0 < k \u2192\n                        \u222b (x : Nematic.Space),\n                            Nematic.PhiStar m k (d.u e x) * (fderiv \u211d \u03b6 x) (Nematic.Flux.current d x) =\n                          -(4 * Real.pi) * Nematic.keff m k * c.eval \u03b6",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "Nematic.Global.Sobolev d v",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "IsCompact K",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "\u2200\u1d50 (x : Nematic.Space), x \u2209 K \u2192 d.n x = v",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "Nematic.Global.Distributional d c",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b6",
+       "type": "ContDiff \u211d (\u2191\u22a4) \u03b6",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "HasCompactSupport \u03b6",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "\u2016e\u2016 = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Cylinder.automatic_A2",
+     "statement": "\u2200 {R L w c s : \u211d} {d : Nematic.Director},\n  0 < R \u2192\n    0 < L \u2192\n      d.H1 (Nematic.RelativeDegree.body R L) \u2192\n        Nematic.RelativeDegree.WallTrace R L w c s d \u2192\n          ContinuousOn d.n (Nematic.Extension.withWall R L) \u2192 Nematic.Extension.PhysicalA2 R L w c s d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "0 < R",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "d.H1 (Nematic.RelativeDegree.body R L)",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "Nematic.RelativeDegree.WallTrace R L w c s d",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "ContinuousOn d.n (Nematic.Extension.withWall R L)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Cylinder.escape_law",
+     "statement": "\u2200 (R L s t k q : \u211d) (twist : Bool),\n  Nematic.Cylinder.Background \u2192\n    0 < R \u2192\n      0 < L \u2192\n        0 < s \u2192\n          0 < t \u2192\n            0 < k \u2192\n              have c := if twist = true then 0 else 1;\n              have b := if twist = true then 1 else 0;\n              have m := min s t;\n              have A := {d | Nematic.Cylinder.WallClass R L m k q c b d};\n              have E := Nematic.Cylinder.lineEnergy R L s t k q;\n              have B := 2 * Real.pi * Nematic.keff m k + Real.pi * (m - q);\n              (\u2200 d \u2208 A, B \u2264 E d) \u2227\n                ((if twist = true then t else s) = m \u2192\n                  IsLeast (E '' A) B \u2227\n                    \u2203 u,\n                      Nematic.Escape.Physical s t k q R L twist u \u2227\n                        Nematic.Escape.field twist u R \u2208 A \u2227\n                          E (Nematic.Escape.field twist u R) = B \u2227 IsMinOn E A (Nematic.Escape.field twist u R))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Nematic.Cylinder.Background",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 < R",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Divergence.pointwise_calibration",
+     "statement": "\u2200 {n : Nematic.Space \u2192 Nematic.Coord} {x e : Nematic.Space},\n  ContDiffAt \u211d 2 n x \u2192\n    (\u2200\u1da0 (y : Nematic.Space) in nhds x, n y \u2b1d\u1d65 n y = 1) \u2192\n      \u2016e\u2016 = 1 \u2192\n        \u2200 {s t k : \u211d},\n          0 < s \u2192\n            0 < t \u2192\n              0 < k \u2192\n                have m := min s t;\n                Nematic.PhiStar m k (Nematic.Divergence.u n e x) * inner \u211d e (Nematic.Colloid.bcl n x) \u2264\n                  Nematic.Divergence.bulk n s t k x +\n                    Nematic.Divergence.divergence\n                        (fun y => Nematic.PhiH m k (Nematic.Divergence.u n e y) \u2022 Nematic.Divergence.V n y) x /\n                      2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hn",
+       "type": "ContDiffAt \u211d 2 n x",
+       "type_truncated": false
+      },
+      {
+       "name": "hunit",
+       "type": "\u2200\u1da0 (y : Nematic.Space) in nhds x, n y \u2b1d\u1d65 n y = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "\u2016e\u2016 = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Global.bounded_extension",
+     "statement": "\u2200 {d : Nematic.Director} {D : Nematic.Body} {v : Nematic.Coord} {c : Nematic.Charges},\n  Nematic.Global.LocalSobolev d \u2192\n    Bornology.IsBounded D.region \u2192\n      (\u2200\u1d50 (x : Nematic.Space), x \u2209 D.region \u2192 d.n x = v) \u2192\n        Nematic.Global.Distributional d c \u2192\n          \u2200 (s t k q : \u211d),\n            0 < s \u2192\n              0 < t \u2192\n                0 < k \u2192\n                  (\u2200 (r : \u211d), d.elastic D s t k q = d.elastic D s t k r) \u2227\n                    4 * Real.pi * Nematic.keff (min s t) k * \u2016c.moment\u2016 \u2264 d.elastic D s t k q \u2227\n                      4 * Real.pi * min (min s t) \u221a(min s t * k) * c.length \u2264 d.elastic D s t k q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "Nematic.Global.LocalSobolev d",
+       "type_truncated": false
+      },
+      {
+       "name": "hD",
+       "type": "Bornology.IsBounded D.region",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "\u2200\u1d50 (x : Nematic.Space), x \u2209 D.region \u2192 d.n x = v",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "Nematic.Global.Distributional d c",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Global.finite_system",
+     "statement": "\u2200 {d : Nematic.Director} {v : Nematic.Coord} {K : Set Nematic.Space} {c : Nematic.Charges},\n  Nematic.Global.Sobolev d v \u2192\n    IsCompact K \u2192\n      (\u2200\u1d50 (x : Nematic.Space), x \u2209 K \u2192 d.n x = v) \u2192\n        Nematic.Global.Distributional d c \u2192\n          \u2200 (s t k q : \u211d),\n            0 < s \u2192\n              0 < t \u2192\n                0 < k \u2192\n                  have m := min s t;\n                  (\u2200 a \u2208 Set.Icc 0 (2 * m),\n                      IsLeast {r | \u2203 j, 0 < j.mass \u2227 r = j.energy s t k a / j.mass} (Nematic.ratio m k a)) \u2227\n                    IsGreatest (Nematic.ratio m k '' Set.Icc 0 (2 * m)) (min m \u221a(m * k)) \u2227\n                      4 * Real.pi * min m \u221a(m * k) * c.length \u2264 Nematic.Global.energy d s t k q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "Nematic.Global.Sobolev d v",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "IsCompact K",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "\u2200\u1d50 (x : Nematic.Space), x \u2209 K \u2192 d.n x = v",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "Nematic.Global.Distributional d c",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Global.point_defects_local",
+     "statement": "\u2200 {d : Nematic.Director} {v : Nematic.Coord} {K : Set Nematic.Space} {c : Nematic.Charges},\n  Nematic.Global.LocalSobolev d \u2192\n    IsCompact K \u2192\n      (\u2200\u1d50 (x : Nematic.Space), x \u2209 K \u2192 d.n x = v) \u2192\n        Nematic.Global.Distributional d c \u2192\n          \u2200 (s t k q : \u211d),\n            0 < s \u2192\n              0 < t \u2192\n                0 < k \u2192\n                  (\u2200 (r : \u211d), Nematic.Global.energy d s t k q = Nematic.Global.energy d s t k r) \u2227\n                    4 * Real.pi * Nematic.keff (min s t) k * \u2016c.moment\u2016 \u2264 Nematic.Global.energy d s t k q \u2227\n                      4 * Real.pi * min (min s t) \u221a(min s t * k) * c.length \u2264 Nematic.Global.energy d s t k q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "Nematic.Global.LocalSobolev d",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "IsCompact K",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "\u2200\u1d50 (x : Nematic.Space), x \u2209 K \u2192 d.n x = v",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "Nematic.Global.Distributional d c",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Hedgehog.radial_minimum",
+     "statement": "\u2200 {D : Nematic.Body} {R : \u211d},\n  Nematic.Sharpness.Genuine D \u2192\n    0 < R \u2192\n      D.region = Metric.ball 0 R \u2192\n        \u2200 (s t k q : \u211d),\n          0 < s \u2192\n            0 < k \u2192\n              s \u2264 t \u2192\n                have A := {d | d.H1 D \u2227 \u2200\u1d50 (x : Nematic.Space) \u2202D.\u03c3, d.tr x = Nematic.Colloid.hedgehog x};\n                have E := fun d => d.elastic D s t k q;\n                have B := (2 * s - q) * (3 * D.\u03bc.real Set.univ / R ^ 2);\n                IsLeast (E '' A) B \u2227\n                  \u2203 d \u2208 A, (\u2200 (x : Nematic.Space), x \u2260 0 \u2192 d.n x = Nematic.Colloid.hedgehog x) \u2227 E d = B \u2227 IsMinOn E A d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hD",
+       "type": "Nematic.Sharpness.Genuine D",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 < R",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "D.region = Metric.ball 0 R",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      },
+      {
+       "name": "hst",
+       "type": "s \u2264 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Infinite.defect_cores",
+     "statement": "\u2200 {D : Nematic.Body} {fB : Nematic.Mat \u2192 \u211d} {feq S : \u211d},\n  IsOpen D.region \u2192\n    D.\u03bc Set.univ = \u22a4 \u2192\n      Nematic.Infinite.ZeroLipschitzChain D \u2192\n        Nematic.Spectral.Potential fB feq S \u2192\n          \u2200 (A : Nematic.Space \u2192 Nematic.Mat) (H : Nematic.Space \u2192 Fin 3 \u2192 Nematic.Mat),\n            (\u2200\u1d50 (x : Nematic.Space) \u2202D.\u03bc, Matrix.transpose (A x) = A x \u2227 Matrix.trace (A x) = 0) \u2192\n              (\u2200 (i j : Fin 3), Nematic.Spectral.W12 D (fun x => A x i j) fun x k => H x k i j) \u2192\n                \u2203 J,\n                  (fun x => (J x).Q) =\u1d50[D.\u03bc] A \u2227\n                    (fun x => (J x).dQ) =\u1d50[D.\u03bc] H \u2227\n                      Nematic.Spectral.Field D J \u2227\n                        (\u2200 (x : Nematic.Space), 0 < (J x).gap \u2192 (J x).Differential) \u2227\n                          \u2200 (L\u2081 L\u2082 L\u2083 \u03b7 : \u211d),\n                            \u03b7 \u2208 Set.Ioo 0 1 \u2192\n                              Nematic.Infinite.Estimates D J fB feq L\u2081 L\u2082 L\u2083 S \u03b7\n                                (Nematic.Core.bulkFloor fB feq Nematic.Spectral.orderedGap \u03b7 S)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ho",
+       "type": "IsOpen D.region",
+       "type_truncated": false
+      },
+      {
+       "name": "hvol",
+       "type": "D.\u03bc Set.univ = \u22a4",
+       "type_truncated": false
+      },
+      {
+       "name": "chain",
+       "type": "Nematic.Infinite.ZeroLipschitzChain D",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "Nematic.Spectral.Potential fB feq S",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "\u2200\u1d50 (x : Nematic.Space) \u2202D.\u03bc, Matrix.transpose (A x) = A x \u2227 Matrix.trace (A x) = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "\u2200 (i j : Fin 3), Nematic.Spectral.W12 D (fun x => A x i j) fun x k => H x k i j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Pair.dependence",
+     "statement": "\u2200 (p n : Nematic.Space) (v : Nematic.Coord),\n  Nematic.Tubes.UnitVec v \u2192\n    0 < \u2016p - n\u2016 \u2192\n      \u2200 (s t q : \u211d),\n        0 < s \u2192\n          0 < t \u2192\n            (\u2200 (s' t' k q' : \u211d),\n                0 < s' \u2192\n                  0 < t' \u2192\n                    0 < k \u2192\n                      min s t = min s' t' \u2192\n                        Nematic.Pair.infimum p n v s t k q = Nematic.Pair.infimum p n v s' t' k q') \u2227\n              (\u2200 (K : \u211d), 0 < K \u2192 Nematic.Pair.infimum p n v K K K q = 4 * Real.pi * K * \u2016p - n\u2016) \u2227\n                Filter.Tendsto (fun k => Nematic.Pair.infimum p n v s t k q) (nhdsWithin 0 (Set.Ioi 0))\n                    (nhds (2 * Real.pi * min s t * \u2016p - n\u2016)) \u2227\n                  0 < 2 * Real.pi * min s t * \u2016p - n\u2016",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "Nematic.Tubes.UnitVec v",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < \u2016p - n\u2016",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Pair.opposite_charges",
+     "statement": "\u2200 (p n : Nematic.Space) (v : Nematic.Coord),\n  Nematic.Tubes.UnitVec v \u2192\n    0 < \u2016p - n\u2016 \u2192\n      \u2200 (s t k q : \u211d),\n        0 < s \u2192\n          0 < t \u2192\n            0 < k \u2192\n              (\u2200 (d : Nematic.Director),\n                  Nematic.Pair.Competitor p n v d \u2192\n                    \u2200 (r : \u211d), Nematic.Global.energy d s t k q = Nematic.Global.energy d s t k r) \u2227\n                Nematic.Pair.Approximation p n v s t k q \u2227\n                  IsGLB (Nematic.Pair.spectrum p n v s t k q) (4 * Real.pi * Nematic.keff (min s t) k * \u2016p - n\u2016) \u2227\n                    Nematic.Pair.infimum p n v s t k q = 4 * Real.pi * Nematic.keff (min s t) k * \u2016p - n\u2016",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "Nematic.Tubes.UnitVec v",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < \u2016p - n\u2016",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Pair.recovery_profiles",
+     "statement": "\u2200 {p n : Nematic.Space} {v : Nematic.Coord},\n  Nematic.Tubes.UnitVec v \u2192\n    0 < \u2016p - n\u2016 \u2192\n      \u2200 (s t k q : \u211d),\n        0 < s \u2192\n          0 < t \u2192\n            0 < k \u2192\n              \u2200 (R \u03b5 : \u211d),\n                0 < R \u2192\n                  0 < \u03b5 \u2192\n                    \u2203 Q,\n                      \u2016p - n\u2016 \u2022 WithLp.toLp 2 Q.axis + n = p \u2227\n                        \u2203 \u03b4 w,\n                          0 < \u03b4 \u2227\n                            \u03b4 < R \u2227\n                              2 * \u03b4 < \u2016p - n\u2016 \u2227\n                                0 < w \u2227\n                                  w < R \u2227\n                                    have approx := fun d =>\n                                      Nematic.Pair.Competitor p n v d \u2227\n                                        Nematic.Pair.Index d.n p 1 \u2227\n                                          Nematic.Pair.Index d.n n (-1) \u2227\n                                            (\u00acContinuousAt d.n n \u2227 \u00acContinuousAt d.n p) \u2227\n                                              (\u2200 (x : Nematic.Space),\n                                                  R \u2264 Metric.infDist x (segment \u211d n p) \u2192 d.n x = v) \u2227\n                                                MeasureTheory.Integrable (fun x => (d.jet x).energy s t k q)\n                                                    MeasureTheory.volume \u2227\n                                                  |Nematic.Global.energy d s t k q -\n                                                          4 * Real.pi * Nematic.keff (min s t) k * \u2016p - n\u2016| <\n                                                      \u03b5 \u2227\n                                                    |\u222b (x : Nematic.Space) in\n                                                          {x | w \u2264 Metric.infDist x (segment \u211d n p)},\n                                                          (d.jet x).energy s t k q| <\n                                                      \u03b5;\n                                    have core := fun F =>\n                                      \u2200 z \u2208 Set.Icc \u03b4 (\u2016p - n\u2016 - \u03b4),\n                                        \u2200 r \u2208 Set.Icc 0 w,\n                                          \u2200 (\u03c6 : \u211d),\n                                            F (Nematic.Pair.chart Q n !\u2082[r * Real.cos \u03c6, r * Real.sin \u03c6, z]) r \u03c6;\n                                    have u := fun \u03c6 a =>\n                                      Matrix.mulVec Q.O ![Real.sin a * Real.cos \u03c6, Real.sin a * Real.sin \u03c6, Real.cos a];\n                                    have angle := fun \u03b8 rate =>\n                                      ContDiff \u211d (\u2191\u22a4) \u03b8 \u2227\n                                        \u03b8 0 = Real.pi \u2227\n                                          \u03b8 w = 0 \u2227\n                                            (\u2203 r \u2208 Set.Ioo 0 (w / 2), \u03b8 r = Real.pi / 2) \u2227\n                                              \u2200 r \u2208 Set.Ioo 0 (w / 2), r * deriv \u03b8 r = -rate (\u03b8 r);\n                                    (s \u2264 t \u2192\n                                        \u2203 d \u03b8,\n                                          approx d \u2227\n                                            (angle \u03b8 fun a =>\n                                                \u221as * Real.sin a / \u221a(s * Real.cos a ^ 2 + k * Real.sin a ^ 2)) \u2227\n                                              core fun x r \u03c6 => d.n x = u \u03c6 (\u03b8 r) \u2227 Nematic.IdealTube.twist d.n x = 0) \u2227\n                                      (t \u2264 s \u2192\n                                        \u2203 a b \u03b8,\n                                          approx a \u2227\n                                            approx b \u2227\n                                              (angle \u03b8 fun c =>\n                                                  Real.sin c * \u221a(Real.cos c ^ 2 + k / t * Real.sin c ^ 2)) \u2227\n                                                a.n \u2260 b.n \u2227\n                                                  Nematic.Global.energy a s t k q = Nematic.Global.energy b s t k q \u2227\n                                                    (\u2200 (x : Nematic.Space),\n                                                        (a.jet x).energy s t k q = (b.jet x).energy s t k q) \u2227\n     ",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": true,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hv",
+       "type": "Nematic.Tubes.UnitVec v",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < \u2016p - n\u2016",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      },
+      {
+       "name": "hR",
+       "type": "0 < R",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.PhysicalScale.soliton_compact",
+     "statement": "\u2200 {d : Nematic.Director} {s t k q\u2080 \u03c7 H : \u211d},\n  Nematic.PhysicalScale.Homogeneous d \u2192\n    \u2200 {K : Set Nematic.Space},\n      IsCompact K \u2192\n        (\u2200\u1d50 (x : Nematic.Space), x \u2209 K \u2192 d.n x = Nematic.axial 1) \u2192\n          0 < \u03c7 \u2192\n            0 < Nematic.PhysicalScale.E\u2082 d s t k \u2192\n              HasDerivAt (Nematic.PhysicalScale.radial d s t k q\u2080 \u03c7 H) 0 1 \u2192\n                Nematic.PhysicalScale.Conclusions d s t k q\u2080 \u03c7 H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "Nematic.PhysicalScale.Homogeneous d",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "IsCompact K",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "\u2200\u1d50 (x : Nematic.Space), x \u2209 K \u2192 d.n x = Nematic.axial 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c7",
+       "type": "0 < \u03c7",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u2082",
+       "type": "0 < Nematic.PhysicalScale.E\u2082 d s t k",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "HasDerivAt (Nematic.PhysicalScale.radial d s t k q\u2080 \u03c7 H) 0 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.PhysicalScale.soliton_decay",
+     "statement": "\u2200 {d : Nematic.Director} {s t k q\u2080 \u03c7 H : \u211d},\n  Nematic.PhysicalScale.Homogeneous d \u2192\n    Nematic.PhysicalScale.Decay d t q\u2080 \u03c7 H \u2192\n      0 < \u03c7 \u2192\n        0 < Nematic.PhysicalScale.E\u2082 d s t k \u2192\n          HasDerivAt (Nematic.PhysicalScale.radial d s t k q\u2080 \u03c7 H) 0 1 \u2192\n            Nematic.PhysicalScale.Conclusions d s t k q\u2080 \u03c7 H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "Nematic.PhysicalScale.Homogeneous d",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Nematic.PhysicalScale.Decay d t q\u2080 \u03c7 H",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c7",
+       "type": "0 < \u03c7",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u2082",
+       "type": "0 < Nematic.PhysicalScale.E\u2082 d s t k",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "HasDerivAt (Nematic.PhysicalScale.radial d s t k q\u2080 \u03c7 H) 0 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.PhysicalScale.zero_field_nonconstant",
+     "statement": "\u2200 {d : Nematic.Director} {s t k q\u2080 \u03c7 : \u211d},\n  Nematic.PhysicalScale.Homogeneous d \u2192\n    0 < s \u2192\n      0 < t \u2192\n        0 < k \u2192\n          0 < \u03c7 \u2192\n            MeasureTheory.Integrable (Nematic.PhysicalScale.chiral d t q\u2080) MeasureTheory.volume \u2192\n              \u222b (x : Nematic.Space), Nematic.nullTerm (d.G x) = 0 \u2192\n                (\u00ac\u2203 c, \u2200\u1d50 (x : Nematic.Space), d.n x = c) \u2192 \u00acIsLocalMin (Nematic.PhysicalScale.radial d s t k q\u2080 \u03c7 0) 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "Nematic.PhysicalScale.Homogeneous d",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c7",
+       "type": "0 < \u03c7",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u2081",
+       "type": "MeasureTheory.Integrable (Nematic.PhysicalScale.chiral d t q\u2080) MeasureTheory.volume",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u222b (x : Nematic.Space), Nematic.nullTerm (d.G x) = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "\u00ac\u2203 c, \u2200\u1d50 (x : Nematic.Space), d.n x = c",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "IsLocalMin (Nematic.PhysicalScale.radial d s t k q\u2080 \u03c7 0) 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Sharpness.Slab.slab_field_thresholds",
+     "statement": "\u2200 {d K W : \u211d},\n  0 < d \u2192\n    0 < K \u2192\n      0 < W \u2192\n        \u2203 \u03b1 \u2208 Set.Ioo 0 (Real.pi / 2),\n          \u03b1 * Real.tan \u03b1 = W * d / (2 * K) \u2227\n            \u2200 (h : \u211d),\n              ((\u2203 n,\n                    Nematic.Sharpness.Slab.SmoothUnit n \u2227\n                      Nematic.Sharpness.Slab.Clamped d n \u2227 Nematic.Sharpness.Slab.excess d K 0 h n < 0) \u2194\n                  K * Real.pi ^ 2 / d ^ 2 < h) \u2227\n                ((\u2203 n, Nematic.Sharpness.Slab.SmoothUnit n \u2227 Nematic.Sharpness.Slab.excess d K W h n < 0) \u2194\n                  K * (4 * \u03b1 ^ 2) / d ^ 2 < h)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "0 < d",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "0 < K",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "0 < W",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Sharpness.Slab.slab_spectrum",
+     "statement": "\u2200 {d K W : \u211d},\n  0 < d \u2192\n    0 < K \u2192\n      0 < W \u2192\n        sInf (Nematic.Sharpness.Slab.dirichlet d) = Real.pi ^ 2 / d ^ 2 \u2227\n          \u2203 \u03b1 \u2208 Set.Ioo 0 (Real.pi / 2),\n            \u03b1 * Real.tan \u03b1 = W * d / (2 * K) \u2227 sInf (Nematic.Sharpness.Slab.robin d (W / K)) = 4 * \u03b1 ^ 2 / d ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "0 < d",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < K",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "0 < W",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Sharpness.ball_bounds",
+     "statement": "\u2200 {D B : Nematic.Body},\n  Nematic.Sharpness.Genuine D \u2192\n    Nematic.Sharpness.Genuine B \u2192\n      Nematic.Published.DirichletBound D \u2192\n        Nematic.Published.DirichletBound B \u2192\n          Nematic.Sharpness.BosselDaners \u2192\n            \u2200 {r : \u211d},\n              0 < r \u2192\n                B.region = Metric.ball 0 r \u2192\n                  MeasureTheory.volume B.region = MeasureTheory.volume D.region \u2192\n                    \u2200 {k p W : \u211d},\n                      0 < k \u2192\n                        0 < p \u2192\n                          0 < W \u2192\n                            k * Nematic.Sharpness.dirichletLambda B.region B.\u03bd \u2264\n                                k * Nematic.Sharpness.dirichletLambda D.region D.\u03bd \u2227\n                              p * Nematic.Sharpness.robinLambda B.region B.\u03bd (W / p) \u2264\n                                p * Nematic.Sharpness.robinLambda D.region D.\u03bd (W / p)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hD",
+       "type": "Nematic.Sharpness.Genuine D",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "Nematic.Sharpness.Genuine B",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Nematic.Published.DirichletBound D",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "Nematic.Published.DirichletBound B",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Nematic.Sharpness.BosselDaners",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "hball",
+       "type": "B.region = Metric.ball 0 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "MeasureTheory.volume B.region = MeasureTheory.volume D.region",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 < p",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "0 < W",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Sharpness.ball_onsets",
+     "statement": "\u2200 {D B : Nematic.Body},\n  Nematic.Sharpness.Genuine D \u2192\n    Nematic.Sharpness.Genuine B \u2192\n      Nematic.Sharpness.ScalarInputs D \u2192\n        Nematic.Sharpness.ScalarInputs B \u2192\n          Nematic.Sharpness.BosselDaners \u2192\n            \u2200 {r : \u211d},\n              0 < r \u2192\n                B.region = Metric.ball 0 r \u2192\n                  MeasureTheory.volume B.region = MeasureTheory.volume D.region \u2192\n                    \u2200 {K W : \u211d},\n                      0 < K \u2192\n                        0 < W \u2192\n                          Nematic.Sharpness.onset B (Nematic.strongClass B) K 0 \u2264\n                              Nematic.Sharpness.onset D (Nematic.strongClass D) K 0 \u2227\n                            Nematic.Sharpness.onset B (Nematic.weakClass B) K W \u2264\n                              Nematic.Sharpness.onset D (Nematic.weakClass D) K W",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hD",
+       "type": "Nematic.Sharpness.Genuine D",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "Nematic.Sharpness.Genuine B",
+       "type_truncated": false
+      },
+      {
+       "name": "aD",
+       "type": "Nematic.Sharpness.ScalarInputs D",
+       "type_truncated": false
+      },
+      {
+       "name": "aB",
+       "type": "Nematic.Sharpness.ScalarInputs B",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Nematic.Sharpness.BosselDaners",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 < r",
+       "type_truncated": false
+      },
+      {
+       "name": "hball",
+       "type": "B.region = Metric.ball 0 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "MeasureTheory.volume B.region = MeasureTheory.volume D.region",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < K",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "0 < W",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Sharpness.direct_minimizers",
+     "statement": "\u2200 {D : Nematic.Body},\n  Nematic.Sharpness.Genuine D \u2192\n    \u2200 (s t k q W h : \u211d),\n      0 < s \u2192\n        0 < t \u2192\n          0 < k \u2192\n            0 < q \u2192\n              q < 2 * min s t \u2192\n                0 < W \u2192\n                  (h < Nematic.kmin s t k * Nematic.Sharpness.dirichletLambda D.region D.\u03bd \u2192\n                      IsLeast (Nematic.fieldValues D (Nematic.strongClass D) s t k q 0 h) 0 \u2227\n                        \u2200 d \u2208 Nematic.strongClass D, d.total D s t k q 0 h = 0 \u2194 d.uniform D 1) \u2227\n                    (h < Nematic.kpw s t k q * Nematic.Sharpness.robinLambda D.region D.\u03bd (W / Nematic.kpw s t k q) \u2192\n                      IsLeast (Nematic.fieldValues D (Nematic.weakClass D) s t k q W h) 0 \u2227\n                        (\u2203 d \u2208 Nematic.weakClass D, d.uniform D 1) \u2227\n                          (\u2203 d \u2208 Nematic.weakClass D, d.uniform D (-1)) \u2227\n                            \u2200 d \u2208 Nematic.weakClass D, d.total D s t k q W h = 0 \u2194 d.uniform D 1 \u2228 d.uniform D (-1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hD",
+       "type": "Nematic.Sharpness.Genuine D",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "0 < q",
+       "type_truncated": false
+      },
+      {
+       "name": "hqt",
+       "type": "q < 2 * min s t",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "0 < W",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Sharpness.direct_onsets",
+     "statement": "\u2200 {D : Nematic.Body},\n  Nematic.Sharpness.Genuine D \u2192\n    Nematic.Published.Chain D \u2192\n      \u2200 {K W : \u211d},\n        0 < K \u2192\n          0 < W \u2192\n            Nematic.Sharpness.onset D (Nematic.strongClass D) K 0 = K * Nematic.Sharpness.dirichletLambda D.region D.\u03bd \u2227\n              Nematic.Sharpness.onset D (Nematic.weakClass D) K W =\n                K * Nematic.Sharpness.robinLambda D.region D.\u03bd (W / K)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hD",
+       "type": "Nematic.Sharpness.Genuine D",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "Nematic.Published.Chain D",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < K",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "0 < W",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.SignedTilt.signed_law",
+     "statement": "\u2200 (R L s t k q w W : \u211d),\n  Nematic.Cylinder.Background \u2192\n    0 < R \u2192\n      0 < L \u2192\n        0 < s \u2192\n          0 < t \u2192\n            0 < k \u2192\n              q \u2208 Set.Icc 0 (2 * min s t) \u2192\n                w \u2208 Set.Icc (-1) 1 \u2192\n                  \u2200 (d : Nematic.Director),\n                    d.H1 (Nematic.RelativeDegree.body R L) \u2192\n                      Nematic.RelativeDegree.WallTrace R L w 1 0 d \u2192\n                        Nematic.Cylinder.Periodic R L d \u2192\n                          Nematic.Extension.PhysicalA2 R L w 1 0 d \u2192\n                            have E := Nematic.Cylinder.perLength R L s t k q W d;\n                            have m := min s t;\n                            Nematic.wallCost m k q (R * W) |w| \u2264 E \u2227\n                              (\u2203 u, IsLeast (Nematic.wallCost m k q (R * W) '' Set.Icc 0 1) u \u2227 u \u2264 E) \u2227\n                                sInf (Nematic.gap m k q '' Set.Ico 0 1) = 2 * m - q \u2227\n                                  (R * W < 2 * m - q \u2192\n                                    |w| < 1 \u2192 Nematic.Cylinder.perLength R L s t k q W Nematic.vertical < E)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Nematic.Cylinder.Background",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 < R",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "q \u2208 Set.Icc 0 (2 * min s t)",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "w \u2208 Set.Icc (-1) 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "d.H1 (Nematic.RelativeDegree.body R L)",
+       "type_truncated": false
+      },
+      {
+       "name": "htr",
+       "type": "Nematic.RelativeDegree.WallTrace R L w 1 0 d",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "Nematic.Cylinder.Periodic R L d",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "Nematic.Extension.PhysicalA2 R L w 1 0 d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.SignedTilt.uniform_law",
+     "statement": "\u2200 {R L s t k q W : \u211d},\n  Nematic.Cylinder.Background \u2192\n    0 < R \u2192\n      0 < L \u2192\n        0 < s \u2192\n          0 < t \u2192\n            0 < k \u2192\n              q \u2208 Set.Icc 0 (2 * min s t) \u2192\n                R * W \u2264 2 * min s t - q \u2192\n                  Nematic.SignedTilt.Admissible R L 1 Nematic.vertical \u2227\n                    Nematic.vertical \u2208 Nematic.SignedTilt.competitors R L \u2227\n                      IsLeast (Nematic.Cylinder.perLength R L s t k q W '' Nematic.SignedTilt.competitors R L)\n                          (Real.pi * R * W) \u2227\n                        IsMinOn (Nematic.Cylinder.perLength R L s t k q W) (Nematic.SignedTilt.competitors R L)\n                            Nematic.vertical \u2227\n                          \u2200 (w : \u211d) (d : Nematic.Director),\n                            |w| < 1 \u2192\n                              Nematic.SignedTilt.Admissible R L w d \u2192\n                                Real.pi * R * W < Nematic.Cylinder.perLength R L s t k q W d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Nematic.Cylinder.Background",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "0 < R",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "q \u2208 Set.Icc 0 (2 * min s t)",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "R * W \u2264 2 * min s t - q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Spectral.core_volume",
+     "statement": "\u2200 {D : Nematic.Body} [MeasureTheory.IsFiniteMeasure D.\u03bc] {fB : Nematic.Mat \u2192 \u211d} {feq S : \u211d},\n  IsOpen D.region \u2192\n    Nematic.Spectral.LipschitzChain D \u2192\n      Nematic.Spectral.Potential fB feq S \u2192\n        \u2200 (A : Nematic.Space \u2192 Nematic.Mat) (H : Nematic.Space \u2192 Fin 3 \u2192 Nematic.Mat),\n          (\u2200\u1d50 (x : Nematic.Space) \u2202D.\u03bc, Matrix.transpose (A x) = A x \u2227 Matrix.trace (A x) = 0) \u2192\n            (\u2200 (i j : Fin 3), Nematic.Spectral.W12 D (fun x => A x i j) fun x k => H x k i j) \u2192\n              \u2203 J,\n                (fun x => (J x).Q) =\u1d50[D.\u03bc] A \u2227\n                  (fun x => (J x).dQ) =\u1d50[D.\u03bc] H \u2227\n                    Nematic.Spectral.Field D J \u2227\n                      Nematic.Infinite.EigenvectorCharts D J \u2227\n                        (\u2200 (x : Nematic.Space), 0 < (J x).gap \u2192 (J x).Differential) \u2227\n                          \u2200 (L\u2081 L\u2082 L\u2083 \u03b7 : \u211d),\n                            0 < L\u2081 \u2192\n                              Nematic.Spectral.Conditions D J L\u2082 L\u2083 \u2192\n                                \u03b7 \u2208 Set.Ioo 0 1 \u2192\n                                  have \u03b2 := Nematic.Core.bulkFloor fB feq Nematic.Spectral.orderedGap \u03b7 S;\n                                  Nematic.Spectral.Estimates D J fB feq L\u2081 L\u2082 L\u2083 S \u03b7 \u03b2 \u2227\n                                    (MeasureTheory.Integrable (fun x => (J x).density L\u2081 L\u2082 L\u2083 fB feq) D.\u03bc \u2192\n                                      D.\u03bc.real (Nematic.Core.region J \u03b7 S) \u2264\n                                        (\u222b (x : Nematic.Space), (J x).density L\u2081 L\u2082 L\u2083 fB feq \u2202D.\u03bc) / \u03b2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Nematic.CoreVolume.3122182670._hygCtx._hyg.3",
+       "type": "MeasureTheory.IsFiniteMeasure D.\u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "ho",
+       "type": "IsOpen D.region",
+       "type_truncated": false
+      },
+      {
+       "name": "chain",
+       "type": "Nematic.Spectral.LipschitzChain D",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "Nematic.Spectral.Potential fB feq S",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "\u2200\u1d50 (x : Nematic.Space) \u2202D.\u03bc, Matrix.transpose (A x) = A x \u2227 Matrix.trace (A x) = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hw",
+       "type": "\u2200 (i j : Fin 3), Nematic.Spectral.W12 D (fun x => A x i j) fun x k => H x k i j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Sphere.Rectangle.integral_eq_iff_ratios",
+     "statement": "\u2200 (o u v : Nematic.Space) {m k : \u211d},\n  0 < m \u2192\n    0 < k \u2192\n      0 < \u2016v\u2016 \u2192\n        \u2016v\u2016 \u2264 \u2016u\u2016 \u2192\n          inner \u211d u v = 0 \u2192\n            (\u222b (p : \u2191Nematic.Sphere.Point),\n                  Nematic.Sphere.pairingMin (Nematic.Sphere.Rectangle.pos o u v) (Nematic.Sphere.Rectangle.neg o u v) m\n                    k p \u2202Nematic.Sphere.area =\n                4 * Real.pi * Nematic.keff m k *\n                  Nematic.Sphere.pairingLength (Nematic.Sphere.Rectangle.pos o u v)\n                    (Nematic.Sphere.Rectangle.neg o u v) \u2194\n              (\u2016v\u2016 / \u2016u\u2016) ^ 2 \u2264 k / m \u2227 (\u2016v\u2016 / \u2016u\u2016) ^ 2 \u2264 m / k)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "0 < \u2016v\u2016",
+       "type_truncated": false
+      },
+      {
+       "name": "hle",
+       "type": "\u2016v\u2016 \u2264 \u2016u\u2016",
+       "type_truncated": false
+      },
+      {
+       "name": "huv",
+       "type": "inner \u211d u v = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Sphere.fiber_ratio_limit",
+     "statement": "\u2200 (m : \u211d),\n  0 < m \u2192\n    Filter.Tendsto\n      (fun b =>\n        (\u222b (p : \u2191Nematic.Sphere.Point), \u2a05 \u03c3, Nematic.Sphere.cost (Nematic.Sphere.gamma m b p) \u03c3 \u2202Nematic.Sphere.area) /\n          \u2a05 \u03c3, \u222b (p : \u2191Nematic.Sphere.Point), Nematic.Sphere.cost (Nematic.Sphere.gamma m b p) \u03c3 \u2202Nematic.Sphere.area)\n      (nhdsWithin 0 (Set.Ioi 0)) (nhds (2 - \u221a2))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds (2 - \u221a2)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Sphere.integral_pairingMin_eq_dual_iff",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] (x y : \u03b9 \u2192 Nematic.Space) (m k : \u211d),\n  0 < m \u2192\n    0 < k \u2192\n      (\u222b (p : \u2191Nematic.Sphere.Point), Nematic.Sphere.pairingMin x y m k p \u2202Nematic.Sphere.area =\n          4 * Real.pi * Nematic.keff m k * (Nematic.Sphere.pairingCharges x y).length \u2194\n        \u2203 \u03c3,\n          \u2200\u1d50 (p : \u2191Nematic.Sphere.Point) \u2202Nematic.Sphere.area,\n            Nematic.Sphere.pairingMin x y m k p = Nematic.Sphere.pairingCost x y (Nematic.Sphere.gamma m k p) \u03c3)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "_hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "_hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Sphere.square_normalization",
+     "statement": "\u2200 {m k : \u211d},\n  0 < m \u2192\n    0 < k \u2192\n      Nematic.Sphere.square.length = 2 \u2227\n        Nematic.Sphere.Lmin = 2 \u2227\n          \u2a05 \u03c3, \u222b (p : \u2191Nematic.Sphere.Point), Nematic.Sphere.cost (Nematic.Sphere.gamma m k p) \u03c3 \u2202Nematic.Sphere.area =\n              4 * Real.pi * Nematic.keff m k * Nematic.Sphere.square.length \u2227\n            0 < 4 * Real.pi * Nematic.keff m k * Nematic.Sphere.square.length",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Stationary.baseline_limit",
+     "statement": "\u2200 {D : Nematic.Body} {c : Nematic.Stationary.Leslie} {\u03b6 : \u211d} {s : \u211d \u00d7 Nematic.Space \u2192 Nematic.Stationary.Strain}\n  {E : \u211d \u2192 \u211d} {v : \u211d \u2192 Nematic.Stationary.Velocity} {Q : \u211d \u00d7 Nematic.Space \u2192 Nematic.Frame},\n  c.Admissible \u2192\n    Nematic.Stationary.Evolution D c \u03b6 s v Q E \u2192\n      Filter.Tendsto (Nematic.Stationary.imbalance D.\u03bc E) Filter.atTop (nhds 0) \u2192\n        \u2200 {b : \u211d},\n          Filter.Tendsto (Nematic.Stationary.mean D.\u03bc (Nematic.Stationary.enstrophy v)) Filter.atTop (nhds b) \u2192\n            b \u2264 Nematic.Stationary.enstrophyBound c \u03b6 \u2227\n              Nematic.Stationary.enstrophyBound c \u03b6 \u2264 \u03b6 ^ 2 / (3 * c.least ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "c.Admissible",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Nematic.Stationary.Evolution D c \u03b6 s v Q E",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "Filter.Tendsto (Nematic.Stationary.imbalance D.\u03bc E) Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "Filter.Tendsto (Nematic.Stationary.mean D.\u03bc (Nematic.Stationary.enstrophy v)) Filter.atTop (nhds b)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Stationary.dissipation_modes",
+     "statement": "\u2200 {c : Nematic.Stationary.Leslie},\n  c.Admissible \u2192\n    \u2200 (s : Nematic.Stationary.Strain),\n      s.phi c = 1 / c.\u03b3\u2081 * s.hsq c + 2 * c.M\u2083 * s.plane + 3 * c.ext * s.D33 ^ 2 + 4 * c.bf * s.shear \u2227\n        c.bf = c.M\u2081 - c.\u03b1\u2083 ^ 2 / c.\u03b3\u2081 \u2227\n          c.bf = c.M\u2082 - c.\u03b1\u2082 ^ 2 / c.\u03b3\u2081 \u2227 1 / c.\u03b3\u2081 * s.hsq c + 2 * c.least * s.Dsq \u2264 s.phi c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "c.Admissible",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Stationary.material_gains",
+     "statement": "\u2200 (\u03b6 : \u211d),\n  \u03b6 \u2260 0 \u2192\n    Nematic.Stationary.mbba.Admissible \u2227\n      Nematic.Stationary.fiveCB.Admissible \u2227\n        Nematic.Stationary.illustrative.Admissible \u2227\n          2 * Nematic.Stationary.mbba.perp \u2264 Nematic.Stationary.mbba.ext \u2227\n            2 * Nematic.Stationary.fiveCB.perp \u2264 Nematic.Stationary.fiveCB.ext \u2227\n              Nematic.Stationary.illustrative.ext < 2 * Nematic.Stationary.illustrative.perp \u2227\n                Nematic.Stationary.gain Nematic.Stationary.mbba \u03b6 \u2208 Set.Ioo 4.355 4.365 \u2227\n                  Nematic.Stationary.gain Nematic.Stationary.fiveCB \u03b6 \u2208 Set.Ioo 4.895 4.905 \u2227\n                    Nematic.Stationary.gain Nematic.Stationary.illustrative \u03b6 \u2208 Set.Ioo 2.605 2.615",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u03b6 \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Stationary.sharpness",
+     "statement": "\u2200 {c : Nematic.Stationary.Leslie},\n  c.Admissible \u2192\n    \u2200 (\u03b6 : \u211d),\n      (\u2203 t, Nematic.Stationary.Balanced c \u03b6 t \u2227 t.phi c = Nematic.Stationary.dissipationBound c \u03b6) \u2227\n        \u2203 t, Nematic.Stationary.Balanced c \u03b6 t \u2227 2 * Nematic.frob t.matrix = Nematic.Stationary.enstrophyBound c \u03b6",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "c.Admissible",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Stationary.time_ceilings",
+     "statement": "\u2200 {D : Nematic.Body} {c : Nematic.Stationary.Leslie} {\u03b6 : \u211d} {s : \u211d \u00d7 Nematic.Space \u2192 Nematic.Stationary.Strain}\n  {E : \u211d \u2192 \u211d} {v : \u211d \u2192 Nematic.Stationary.Velocity} {Q : \u211d \u00d7 Nematic.Space \u2192 Nematic.Frame},\n  c.Admissible \u2192\n    Nematic.Stationary.Evolution D c \u03b6 s v Q E \u2192\n      Filter.Tendsto (Nematic.Stationary.imbalance D.\u03bc E) Filter.atTop (nhds 0) \u2192\n        (\u2200 a > Nematic.Stationary.dissipationBound c \u03b6,\n            \u2200\u1da0 (T : \u211d) in Filter.atTop, Nematic.Stationary.mean D.\u03bc (fun x => (s x).phi c) T < a) \u2227\n          (\u2200 b > Nematic.Stationary.enstrophyBound c \u03b6,\n              \u2200\u1da0 (T : \u211d) in Filter.atTop, Nematic.Stationary.mean D.\u03bc (Nematic.Stationary.enstrophy v) T < b) \u2227\n            (\u2200 (a : \u211d),\n                Filter.Tendsto (Nematic.Stationary.mean D.\u03bc fun x => (s x).phi c) Filter.atTop (nhds a) \u2192\n                  a \u2264 Nematic.Stationary.dissipationBound c \u03b6) \u2227\n              \u2200 (b : \u211d),\n                Filter.Tendsto (Nematic.Stationary.mean D.\u03bc (Nematic.Stationary.enstrophy v)) Filter.atTop (nhds b) \u2192\n                  b \u2264 Nematic.Stationary.enstrophyBound c \u03b6",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "c.Admissible",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "Nematic.Stationary.Evolution D c \u03b6 s v Q E",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "Filter.Tendsto (Nematic.Stationary.imbalance D.\u03bc E) Filter.atTop (nhds 0)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.Stationary.wall_strain",
+     "statement": "\u2200 {wall : Set Nematic.Space} {x : Nematic.Space} {\u03bd n : Nematic.Coord},\n  Nematic.Stationary.RegularWallAt wall x \u03bd \u2192\n    \u03bd 2 = 0 \u2192\n      n = Nematic.axial 1 \u2192\n        \u2200 (u : Nematic.Space \u2192 Nematic.Coord),\n          DifferentiableAt \u211d u x \u2192\n            (\u2200 y \u2208 wall, u y = 0) \u2192\n              n \u2b1d\u1d65 Matrix.mulVec (Nematic.Stationary.symPart (Nematic.IdealTube.gradient u x)) n = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hwall",
+       "type": "Nematic.Stationary.RegularWallAt wall x \u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bd",
+       "type": "\u03bd 2 = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "n = Nematic.axial 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "DifferentiableAt \u211d u x",
+       "type_truncated": false
+      },
+      {
+       "name": "hzero",
+       "type": "\u2200 y \u2208 wall, u y = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.SurfaceTrace.satellite",
+     "statement": "\u2200 {P : Nematic.Colloid.Surface} {d : Nematic.Director} {deg : Nematic.Colloid.Degree} {charge : Nematic.Space \u2192 \u2124}\n  {c a : Nematic.Space} {R s t k : \u211d},\n  P.body.\u03c3 = Nematic.SurfaceTrace.surfaceArea P.body.region \u2192\n    Nematic.SurfaceTrace.ExteriorGauss P.body.region P.body.\u03bd \u2192\n      Nematic.SurfaceTrace.ZeroDensity P.ext.region \u2192\n        Nematic.Colloid.DegreeFormula deg \u2192\n          Nematic.Colloid.Texture P d {a} \u2192\n            Nematic.Colloid.LocalDegrees deg d {a} charge \u2192\n              0 < s \u2192\n                0 < t \u2192\n                  0 < k \u2192\n                    \u2200 (q : \u211d),\n                      P.body.region = Metric.ball c R \u2192\n                        0 < R \u2192\n                          Nematic.SurfaceTrace.Facts deg P d {a} charge \u2227\n                            charge a = -1 \u2227\n                              R < dist a c \u2227\n                                4 * Real.pi * q * R \u2264 d.elastic P.ext s t k q \u2227\n                                  dist a c - R \u2264 Nematic.Colloid.lengthExt P d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "P.body.\u03c3 = Nematic.SurfaceTrace.surfaceArea P.body.region",
+       "type_truncated": false
+      },
+      {
+       "name": "hgreen",
+       "type": "Nematic.SurfaceTrace.ExteriorGauss P.body.region P.body.\u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Nematic.SurfaceTrace.ZeroDensity P.ext.region",
+       "type_truncated": false
+      },
+      {
+       "name": "hdeg",
+       "type": "Nematic.Colloid.DegreeFormula deg",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "Nematic.Colloid.Texture P d {a}",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "Nematic.Colloid.LocalDegrees deg d {a} charge",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "htw",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      },
+      {
+       "name": "hball",
+       "type": "P.body.region = Metric.ball c R",
+       "type_truncated": false
+      },
+      {
+       "name": "hR",
+       "type": "0 < R",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.SurfaceTrace.sphere_bounds",
+     "statement": "\u2200 {P : Nematic.Colloid.Surface} {d : Nematic.Director} {deg : Nematic.Colloid.Degree} {A : Finset Nematic.Space}\n  {charge : Nematic.Space \u2192 \u2124} {c : Nematic.Space} {R D s t k : \u211d},\n  P.body.\u03c3 = Nematic.SurfaceTrace.surfaceArea P.body.region \u2192\n    Nematic.SurfaceTrace.ExteriorGauss P.body.region P.body.\u03bd \u2192\n      Nematic.SurfaceTrace.ZeroDensity P.ext.region \u2192\n        Nematic.Colloid.DegreeFormula deg \u2192\n          Nematic.Colloid.Texture P d A \u2192\n            Nematic.Colloid.LocalDegrees deg d A charge \u2192\n              (\u2200 a \u2208 A, charge a \u2260 0) \u2192\n                0 < s \u2192\n                  0 < t \u2192\n                    0 < k \u2192\n                      \u2200 (q : \u211d),\n                        P.body.region = Metric.ball c R \u2192\n                          0 < R \u2192\n                            R < D \u2192\n                              Nematic.Colloid.ClearAnnulus A c R D \u2192\n                                Nematic.SurfaceTrace.Facts deg P d A charge \u2227\n                                  \u2211 a \u2208 A, charge a = -1 \u2227\n                                    4 * Real.pi * q * R \u2264 d.elastic P.ext s t k q \u2227\n                                      D - R \u2264 Nematic.Colloid.lengthExt P d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "P.body.\u03c3 = Nematic.SurfaceTrace.surfaceArea P.body.region",
+       "type_truncated": false
+      },
+      {
+       "name": "hgreen",
+       "type": "Nematic.SurfaceTrace.ExteriorGauss P.body.region P.body.\u03bd",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Nematic.SurfaceTrace.ZeroDensity P.ext.region",
+       "type_truncated": false
+      },
+      {
+       "name": "hdeg",
+       "type": "Nematic.Colloid.DegreeFormula deg",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "Nematic.Colloid.Texture P d A",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "Nematic.Colloid.LocalDegrees deg d A charge",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2200 a \u2208 A, charge a \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "htw",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      },
+      {
+       "name": "hball",
+       "type": "P.body.region = Metric.ball c R",
+       "type_truncated": false
+      },
+      {
+       "name": "hR",
+       "type": "0 < R",
+       "type_truncated": false
+      },
+      {
+       "name": "hD",
+       "type": "R < D",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "Nematic.Colloid.ClearAnnulus A c R D",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.SurfaceTrace.theorem2b",
+     "statement": "\u2200 {P : Nematic.Colloid.Surface} {d : Nematic.Director} {deg : Nematic.Colloid.Degree} {A : Finset Nematic.Space}\n  {charge : Nematic.Space \u2192 \u2124} {g : \u2115} {s t k : \u211d},\n  Nematic.SurfaceTrace.Particle P \u2192\n    Nematic.SurfaceTrace.ZeroDensity P.ext.region \u2192\n      Nematic.Colloid.DegreeFormula deg \u2192\n        Nematic.SurfaceTrace.BoundaryDegree deg P.body \u2192\n          Nematic.SurfaceTrace.TotalCurvature P g \u2192\n            Nematic.Colloid.Texture P d A \u2192\n              Nematic.Colloid.LocalDegrees deg d A charge \u2192\n                (\u2200 a \u2208 A, charge a \u2260 0) \u2192\n                  0 < s \u2192\n                    0 < t \u2192\n                      0 < k \u2192\n                        \u2200 (q : \u211d),\n                          Nematic.SurfaceTrace.Facts deg P d A charge \u2227\n                            \u2211 a \u2208 A, charge a = \u2191g - 1 \u2227\n                              q * P.meanIntegral \u2264 d.elastic P.ext s t k q \u2227\n                                sSup (Nematic.Colloid.comparison P d s t k q '' Set.Icc 0 (2 * min s t)) \u2264\n                                  d.elastic P.ext s t k q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "Nematic.SurfaceTrace.Particle P",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "Nematic.SurfaceTrace.ZeroDensity P.ext.region",
+       "type_truncated": false
+      },
+      {
+       "name": "hdeg",
+       "type": "Nematic.Colloid.DegreeFormula deg",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "Nematic.SurfaceTrace.BoundaryDegree deg P.body",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "Nematic.SurfaceTrace.TotalCurvature P g",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "Nematic.Colloid.Texture P d A",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "Nematic.Colloid.LocalDegrees deg d A charge",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "\u2200 a \u2208 A, charge a \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "htw",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.keff_closed",
+     "statement": "\u2200 (m k : \u211d),\n  0 < m \u2192\n    0 < k \u2192\n      Nematic.keff m k =\n        if k < m then 1 / 2 * \u221am * (\u221am + k / \u221a(m - k) * Real.arsinh \u221a((m - k) / k))\n        else if k = m then m else 1 / 2 * \u221am * (\u221am + k / \u221a(k - m) * Real.arcsin \u221a((k - m) / k))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Nematic.schur_criterion",
+     "statement": "\u2200 (s t k p r v : \u211d),\n  0 < s \u2192\n    0 < t \u2192\n      0 < k \u2192\n        ((\u2200 (a d x b c y : \u211d),\n            0 \u2264\n              s / 2 * (a + d) ^ 2 + t / 2 * (c - b) ^ 2 + k / 2 * (x ^ 2 + y ^ 2) - p * (a * d - b * c) +\n                1 / 2 * v * r * (d * x - b * y)) \u2194\n          0 \u2264 p \u2227 p \u2264 2 * min s t \u2227 v ^ 2 * r ^ 2 \u2264 4 * k / min s t * p * (2 * min s t - p))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "0 < s",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hk",
+       "type": "0 < k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HubbardCoexistence.Phys.FaberKrahn.Energy.exists_gradient",
+     "statement": "\u2200 {d : \u2115} (L : HubbardCoexistence.Space d \u2192L[\u211d] \u211d), \u2203 v, \u2016v\u2016 = \u2016L\u2016 \u2227 L v = \u2016L\u2016 ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HubbardCoexistence.Phys.FaberKrahn.Energy.exists_scales",
+     "statement": "\u2200 {M : \u211d}, 0 \u2264 M \u2192 \u2203 e, (\u2200 (n : \u2115), 0 < e n) \u2227 (\u2200 (n : \u2115), e n * M < 1) \u2227 Filter.Tendsto e Filter.atTop (nhds 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hM",
+       "type": "0 \u2264 M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HubbardCoexistence.Phys.FaberKrahn.Energy.exists_taylor_bound",
+     "statement": "\u2200 {d : \u2115} {u : HubbardCoexistence.Space d \u2192 \u211d},\n  ContDiff \u211d (\u2191\u22a4) u \u2192\n    HasCompactSupport u \u2192\n      \u2203 C, \u2200 (x y : HubbardCoexistence.Space d), |u y - u x - (fderiv \u211d u x) (y - x)| \u2264 \u2191C * \u2016x - y\u2016 ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hu",
+       "type": "ContDiff \u211d (\u2191\u22a4) u",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "HasCompactSupport u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HubbardCoexistence.Phys.FaberKrahn.Energy.le_liminf_supConv",
+     "statement": "\u2200 {d : \u2115} {g : HubbardCoexistence.Space d \u2192 \u211d} {C : \u211d},\n  (\u2200 (x : HubbardCoexistence.Space d), g x \u2264 C) \u2192\n    \u2200 {e : \u2115 \u2192 \u211d},\n      (\u2200 (n : \u2115), 0 < e n) \u2192\n        Filter.Tendsto e Filter.atTop (nhds 0) \u2192\n          \u2200 {x : HubbardCoexistence.Space d},\n            DifferentiableAt \u211d g x \u2192\n              ENNReal.ofReal (\u2016fderiv \u211d g x\u2016 ^ 2 / 2) \u2264\n                Filter.liminf\n                  (fun n => ENNReal.ofReal ((e n)\u207b\u00b9 * (HubbardCoexistence.Phys.FaberKrahn.supConv (e n) g x - g x)))\n                  Filter.atTop",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hC",
+       "type": "\u2200 (x : HubbardCoexistence.Space d), g x \u2264 C",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "\u2200 (n : \u2115), 0 < e n",
+       "type_truncated": false
+      },
+      {
+       "name": "he0",
+       "type": "Filter.Tendsto e Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "DifferentiableAt \u211d g x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HubbardCoexistence.Phys.FaberKrahn.Energy.le_supConv",
+     "statement": "\u2200 {d : \u2115} {g : HubbardCoexistence.Space d \u2192 \u211d} {C : \u211d},\n  (\u2200 (x : HubbardCoexistence.Space d), g x \u2264 C) \u2192\n    \u2200 {\u03b5 : \u211d},\n      0 < \u03b5 \u2192\n        \u2200 (x y : HubbardCoexistence.Space d),\n          g y - \u2016x - y\u2016 ^ 2 / (2 * \u03b5) \u2264 HubbardCoexistence.Phys.FaberKrahn.supConv \u03b5 g x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hC",
+       "type": "\u2200 (x : HubbardCoexistence.Space d), g x \u2264 C",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HubbardCoexistence.Phys.FaberKrahn.Energy.quadratic_max",
+     "statement": "\u2200 {\u03b5 M p \u03c4 : \u211d}, 0 < \u03b5 \u2192 \u03b5 * M < 1 \u2192 p * \u03c4 + M / 2 * \u03c4 ^ 2 - \u03c4 ^ 2 / (2 * \u03b5) \u2264 \u03b5 / (2 * (1 - \u03b5 * M)) * p ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "hM",
+       "type": "\u03b5 * M < 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "HubbardCoexistence.Phys.FaberKrahn.Energy.quotient_le_supConv",
+     "statement": "\u2200 {d : \u2115} {g : HubbardCoexistence.Space d \u2192 \u211d} {C : \u211d},\n  (\u2200 (x : HubbardCoexistence.Space d), g x \u2264 C) \u2192\n    \u2200 {\u03b5 : \u211d},\n      0 < \u03b5 \u2192\n        \u2200 (x v : HubbardCoexistence.Space d),\n          \u03b5\u207b\u00b9 * (g (x + \u03b5 \u2022 v) - g x) - \u2016v\u2016 ^ 2 / 2 \u2264 \u03b5\u207b\u00b9 * (HubbardCoexistence.Phys.FaberKrahn.supConv \u03b5 g x - g x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hC",
+       "type": "\u2200 (x : HubbardCoexistence.Space d), g x \u2264 C",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 262,
+  "lean_lines": 43759,
+  "build_seconds": 227,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-29T14:28:42Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52538685234"
+ },
  "david44hello/paper_even_log_concave_quadratic_variance": {
   "repo": "david44hello/paper_even_log_concave_quadratic_variance",
   "path": "lean",
