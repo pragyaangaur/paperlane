@@ -76,7 +76,7 @@ class ReleaseChecks(unittest.TestCase):
             self.assertTrue((root / "lean/v1/labs" / (job["id"] + ".json")).is_file())
             self.assertIn("Uses sorryAx", (root / "labs.html").read_text())
             inventory.return_value["current"] = {
-                labs.OPENAI: {"targets": {"A": 3}, "tracked": {"lean": "f"*40}}}
+                labs.OPENAI: {"repo": labs.OPENAI, "commit": "e"*40, "targets": {"A": 3}, "tracked": {"lean": "f"*40}}}
             render.lab_reports(root, "https://example.org", "2026-12-30")
             updated = json.loads((root / "lean/v1/labs.json").read_text())
             self.assertEqual(updated["latest"], [])
@@ -142,3 +142,22 @@ class ReleaseChecks(unittest.TestCase):
         self.assertTrue(labwatch.changed_head(data, read))
         with self.assertRaises(ValueError):
             labwatch.changed_head(data, lambda url: '{"sha":"invalid"}')
+
+    def test_release_summary_excludes_rechecks_and_stale_trees(self):
+        from paperlane import labwatch
+        before = {"selected": {"A": ["old"], "B": ["moved"]}}
+        after = {"A": ["old", "moved", "new"], "C": ["fresh"], "D": ["other"]}
+        self.assertEqual(labwatch.additions(labs.OPENAI, {}, after), {})
+        delta = labwatch.additions(labs.OPENAI, before, after)
+        self.assertEqual(delta, {"A": ["new"], "C": ["fresh"], "D": ["other"]})
+        self.assertEqual(labwatch.additions(labs.ANTHROPIC, before, after)["A"], ["moved", "new"])
+        release = dict(repo=labs.OPENAI, commit="3"*40, tracked={"lean": self.job["tree"]},
+                       additions=delta, previous="2"*40)
+        a = dict(self.job, path="lean", receipt="receipt",
+                 rows=[dict(name="old", status="standard"), dict(name="new", status="gap")])
+        c = dict(a, topic="C", rows=[])
+        d = dict(a, topic="D", tree="0"*40, rows=[dict(name="other", status="standard")])
+        result = labwatch.report(release, [a, c, d])
+        self.assertEqual([result[k] for k in ("targeted", "inspected", "standard", "gap", "incomplete", "pending")],
+                         [3, 1, 0, 1, 1, 1])
+        self.assertIsNone(result["rows"][-1]["receipt"])

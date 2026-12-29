@@ -22,6 +22,45 @@ def expected(jobs):
     return {job["topic"]: sum(map(len, job["targets"].values())) for job in jobs}
 
 
+def selected(jobs):
+    return {job["topic"]: sorted(n for group in job["targets"].values() for n in group)
+            for job in jobs}
+
+
+def additions(repo, old, names):
+    """Compare like units. Anthropic projects have separate Lean namespaces."""
+    if not old or "selected" not in old:
+        return {}
+    before = old["selected"]
+    existing = {name for group in before.values() for name in group}
+    added = {}
+    for topic, group in names.items():
+        previous = existing if repo == labs.OPENAI else set(before.get(topic, []))
+        delta = sorted(set(group) - previous)
+        if delta:
+            added[topic] = delta
+    return added
+
+
+def report(release, current):
+    """Join new selected names to this source tree only, including missing results."""
+    results = {c["topic"]: c for c in current if c["repo"] == release["repo"]
+               and c["tree"] == release["tracked"].get(c["path"])}
+    rows = []
+    for topic, names in release.get("additions", {}).items():
+        result = results.get(topic)
+        by_name = {r["name"]: r["status"] for r in result["rows"]} if result else {}
+        for name in names:
+            rows.append(dict(topic=topic, name=name,
+                             status=by_name.get(name, "incomplete" if result else "pending"),
+                             receipt=result["receipt"] if result else None))
+    counts = {k: sum(r["status"] == k for r in rows)
+              for k in ("standard", "gap", "extra_axioms", "incomplete", "pending")}
+    return dict(commit=release["commit"], previous=release.get("previous"),
+                targeted=len(rows), inspected=len(rows)-counts["incomplete"]-counts["pending"],
+                rows=rows, **counts)
+
+
 def changed_head(data, get=labs.fetch):
     """Two reads on a normal deployment. Never run upstream code here."""
     for repo in (labs.OPENAI, labs.ANTHROPIC):
@@ -65,8 +104,13 @@ def changes(repo, old, get=labs.fetch):
     before = set(old.get("ids", []))
     baseline = not old
     needs_check = tracked != old.get("tracked")
-    targets = expected(labs.discover(repo, get=get, commit=sha)) if needs_check else old["targets"]
+    if needs_check or "selected" not in old:
+        jobs = labs.discover(repo, get=get, commit=sha)
+        names, targets = selected(jobs), expected(jobs)
+    else:
+        names, targets = old["selected"], old["targets"]
     return dict(repo=repo, commit=sha, tracked=tracked, ids=ids, unit=unit, total=len(ids), targets=targets,
+                selected=names, additions=additions(repo, old, names), previous=old.get("commit"),
                 baseline=baseline, added=0 if baseline else len(set(ids)-before),
                 removed=0 if baseline else len(before-set(ids)),
                 needs_check=needs_check,
@@ -82,7 +126,7 @@ def save(data, snapshots):
         if repo == labs.OPENAI:
             s["initial_ids"] = previous.get("initial_ids", previous.get("ids", s["ids"]))
         data["current"][repo] = s
-        data["history"].append({k: v for k, v in s.items() if k not in ("ids", "initial_ids", "tracked")})
+        data["history"].append({k: v for k, v in s.items() if k not in ("ids", "initial_ids", "tracked", "selected")})
     STORE.parent.mkdir(exist_ok=True)
     STORE.write_text(json.dumps(data, indent=1) + "\n")
 

@@ -1572,7 +1572,7 @@ def lab_reports(out, base, built):
     target_count = sum(len(names) for c in current for names in c["targets"].values())
     totals = dict(targeted=target_count + sum(pending_targets.values()), inspected=sum(counts.values()), standard=counts["standard"],
                   extra_axioms=counts["extra_axioms"], gaps=counts["gap"])
-    publishers, bars = {}, []
+    publishers, bars, additions = {}, [], {}
     for repo, label in ((labs.OPENAI, "OpenAI"), (labs.ANTHROPIC, "Anthropic")):
         topics = [c for c in current if c["repo"] == repo]
         expected = inventory_data["current"].get(repo, {}).get("targets", {})
@@ -1585,11 +1585,21 @@ def lab_reports(out, base, built):
         publishers[repo] = dict(targeted=selected, inspected=n, pending=awaiting,
                                 incomplete=selected - awaiting - n, standard=inspected["standard"],
                                 gaps=inspected["gap"], extra_axioms=inspected["extra_axioms"])
+        release = inventory_data["current"].get(repo)
+        if release:
+            delta = additions[repo] = labwatch.report(release, current)
+            if delta["targeted"]:
+                comparison = f'https://github.com/{repo}/compare/{delta["previous"]}...{delta["commit"]}'
+                bars.append(f'<p><a href="{comparison}">{label} · {delta["commit"][:8]}</a>'
+                            f' added {delta["targeted"]} named targets to the selected set. '
+                            f'{delta["inspected"]} inspected, {delta["standard"]} with standard axioms only, '
+                            f'{delta["gap"]} using sorryAx, {delta["extra_axioms"]} with other axioms. '
+                            f'{delta["pending"]} pending, {delta["incomplete"]} incomplete.</p>')
         bars.append(f'<div id="{label.lower()}"><strong>{label}</strong>'
                     f'<span>{n} of {selected} inspected · {inspected["standard"]} with standard axioms only</span>'
                     f'<progress aria-label="{label} inspection progress" value="{n}" max="{selected}"></progress></div>')
     (dataset / "labs.json").write_text(json.dumps(dict(schema=1, generated=built, totals=totals,
-        publishers=publishers, releases=releases, pending=pending_targets, latest=current, earlier_receipts=[c["receipt"] for c in reversed(past)]), indent=2) + "\n")
+        publishers=publishers, additions=additions, releases=releases, pending=pending_targets, latest=current, earlier_receipts=[c["receipt"] for c in reversed(past)]), indent=2) + "\n")
     labels = {"standard": "Standard axioms only", "gap": "Uses sorryAx", "extra_axioms": "Additional axioms"}
     outcomes = {"setup": "Setup incomplete", "build_failed": "Module build failed",
                 "inspection_failed": "Theorem inspection incomplete", "timeout": "Timed out"}
