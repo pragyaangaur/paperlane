@@ -44,6 +44,7 @@ class OverviewTests(unittest.TestCase):
             render.public_overview(root, entries, {"x/y": r}, {"x/y": [r]}, {}, "https://example.org", r["checked_at"][:10])
             stats = json.loads((dataset / "stats.json").read_text())
             self.assertEqual((stats["checked"], stats["with_gaps"], stats["repositories"]), (2, 2, 1))
+            self.assertEqual(stats["paper_outcomes"], dict(builds=0, sorry=2, fails=0, timeout=0, error=0))
             self.assertEqual(stats["checked_after_explicit_links"], 2)
             self.assertEqual(stats["distinct_receipts"], 1)
             self.assertEqual(sum(stats["repository_checks_by_day"].values()), 1)
@@ -63,6 +64,16 @@ class OverviewTests(unittest.TestCase):
             self.assertEqual((stats["checked"], stats["checked_after_explicit_links"], stats["distinct_receipts"]), (4, 2, 1))
             linked = json.loads((dataset / "hexagon/2610.00001.json").read_text())
             self.assertEqual(linked["arxiv_id"], "2610.00001v3")
+            both = dict(paper, source="arxiv", signals={"github": [{"repo": "x/y"}, {"repo": "x/z"}]})
+            for status in ("builds", "fails", "timeout", "error"):
+                other = dict(build_result(status), repo="x/z")
+                single = dict(both, id="2610.00005", signals={"github": [{"repo": "x/z"}]})
+                render.public_overview(root, [(both, {}), (single, {})], {"x/y": r, "x/z": other},
+                                       {}, {}, "https://example.org", r["checked_at"][:10])
+                stats = json.loads((dataset / "stats.json").read_text())
+                self.assertEqual(sum(stats["paper_outcomes"].values()), stats["checked"])
+                self.assertEqual(stats["paper_outcomes"][status], 2 if status=="builds" else 1)
+                self.assertEqual(stats["with_gaps"], 1)
             self.assertNotIn("arxiv_id", json.loads((dataset / "hexagon/2610.00003.json").read_text()))
 
 
