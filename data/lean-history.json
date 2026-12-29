@@ -822442,6 +822442,1426 @@
    }
   }
  ],
+ "enaslund/linniks-constant-3.99": [
+  {
+   "checked_at": "2026-12-29T08:22:54Z",
+   "commit": "0400629d89408c41c545f1fa8b7265051aa079c7",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 1876,
+   "declarations": {
+    "theorems": 823,
+    "definitions": 649,
+    "types": 42,
+    "axioms": 0
+   },
+   "build_seconds": 143,
+   "lean_files": 86,
+   "lean_lines": 24213,
+   "toolchain": "leanprover/lean4:v4.35.0-rc3",
+   "mathlib": "c55e6e786f49471c72fbddbec5415808896aec1e",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "enaslund/linniks-constant-3.99",
+    "path": "",
+    "commit": "0400629d89408c41c545f1fa8b7265051aa079c7",
+    "toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 246,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "computations/audit"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "c55e6e786f49471c72fbddbec5415808896aec1e",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 1876,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 823,
+     "definitions": 649,
+     "types": 42,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 823,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "GradedNear.Cert.certified",
+       "statement": "∀ {L : GradedNear.Cert.Leaf} {T : GradedNear.Cert.Tree} {val : ℤ},\n  GradedNear.Cert.checkLeaf L T = some val →\n    ∀ (x : Fin L.cols.length → ℝ) (τ : ℕ → ℝ),\n      GradedNear.Cert.Feasible L x τ → GradedNear.Cert.objective L x < ↑GradedNear.Cert.S",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "GradedNear.Cert.checkLeaf L T = some val",
+         "type_truncated": false
+        },
+        {
+         "name": "hfeas",
+         "type": "GradedNear.Cert.Feasible L x τ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.checkLeaf_lt",
+       "statement": "∀ {L : GradedNear.Cert.Leaf} {T : GradedNear.Cert.Tree} {val : ℤ},\n  GradedNear.Cert.checkLeaf L T = some val → val < GradedNear.Cert.S",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "GradedNear.Cert.checkLeaf L T = some val",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.checkLeaf_sound",
+       "statement": "∀ {L : GradedNear.Cert.Leaf} {T : GradedNear.Cert.Tree} {val : ℤ},\n  GradedNear.Cert.checkLeaf L T = some val →\n    ∀ (x : Fin L.cols.length → ℝ) (τ : ℕ → ℝ), GradedNear.Cert.Feasible L x τ → GradedNear.Cert.objective L x ≤ ↑val",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "GradedNear.Cert.checkLeaf L T = some val",
+         "type_truncated": false
+        },
+        {
+         "name": "hfeas",
+         "type": "GradedNear.Cert.Feasible L x τ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.near_row_of_bins",
+       "statement": "∀ (L : GradedNear.Cert.Leaf) (k : ℕ) {ι : Type u_1} [inst : Fintype ι] (v Dg : ι → ℝ) (d τ : ℝ),\n  (∀ (j : ι), 0 < Dg j) →\n    0 < d →\n      0 ≤ τ →\n        τ ≤ √d →\n          ∑ j, max 0 (v j - τ) ^ 2 / Dg j ≤ 1 - τ ^ 2 / d →\n            ∀ (bin : ι → Option (Fin L.cols.length ⊕ Fin (L.rows.getD k { d := 1, fam := [] }).fam.length)),\n              (∀ (j : ι) (c : Fin L.cols.length),\n                  bin j = some (Sum.inl c) →\n                    (↑((L.cols.get c).v.getD k 0) / ↑GradedNear.Cert.S ≤ v j ∨ (L.cols.get c).v.getD k 0 ≤ 0) ∧\n                      Dg j ≤ ↑((L.cols.get c).D.getD k 1) / ↑GradedNear.Cert.S) →\n                (∀ (j : ι) (i : Fin (L.rows.getD k { d := 1, fam := [] }).fam.length),\n                    bin j = some (Sum.inr i) →\n                      (↑((L.rows.getD k { d := 1, fam := [] }).fam.get i).2.1 / ↑GradedNear.Cert.S ≤ v j ∨\n                          ((L.rows.getD k { d := 1, fam := [] }).fam.get i).2.1 ≤ 0) ∧\n                        Dg j ≤ ↑((L.rows.getD k { d := 1, fam := [] }).fam.get i).2.2 / ↑GradedNear.Cert.S) →\n                  (∀ (i : Fin (L.rows.getD k { d := 1, fam := [] }).fam.length),\n                      0 < ((L.rows.getD k { d := 1, fam := [] }).fam.get i).2.2) →\n                    (∀ (i : Fin (L.rows.getD k { d := 1, fam := [] }).fam.length),\n                        ↑((L.rows.getD k { d := 1, fam := [] }).fam.get i).1 ≤ ↑{j | bin j = some (Sum.inr i)}.card) →\n                      d ≤ ↑(L.rows.getD k { d := 1, fam := [] }).d / ↑GradedNear.Cert.S →\n                        ∀ (x : Fin L.cols.length → ℝ),\n                          (∀ (c : Fin L.cols.length), 0 ≤ x c) →\n                            (∀ (c : Fin L.cols.length),\n                                0 < (L.cols.get c).v.getD k 0 → x c ≤ ↑{j | bin j = some (Sum.inl c)}.card) →\n                              0 ≤ τ ∧\n                                τ ^ 2 ≤ ↑(L.rows.getD k { d := 1, fam := [] }).d / ↑GradedNear.Cert.S ∧\n                                  GradedNear.Cert.rowLHS L x k τ ≤\n                                    1 - τ ^ 2 / (↑(L.rows.getD k { d := 1, fam := [] }).d / ↑GradedNear.Cert.S)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hDg",
+         "type": "∀ (j : ι), 0 < Dg j",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "0 < d",
+         "type_truncated": false
+        },
+        {
+         "name": "hτ0",
+         "type": "0 ≤ τ",
+         "type_truncated": false
+        },
+        {
+         "name": "hτd",
+         "type": "τ ≤ √d",
+         "type_truncated": false
+        },
+        {
+         "name": "hT",
+         "type": "∑ j, max 0 (v j - τ) ^ 2 / Dg j ≤ 1 - τ ^ 2 / d",
+         "type_truncated": false
+        },
+        {
+         "name": "hcol",
+         "type": "∀ (j : ι) (c : Fin L.cols.length),\n  bin j = some (Sum.inl c) →\n    (↑((L.cols.get c).v.getD k 0) / ↑GradedNear.Cert.S ≤ v j ∨ (L.cols.get c).v.getD k 0 ≤ 0) ∧\n      Dg j ≤ ↑((L.cols.get c).D.getD k 1) / ↑GradedNear.Cert.S",
+         "type_truncated": false
+        },
+        {
+         "name": "hfam",
+         "type": "∀ (j : ι) (i : Fin (L.rows.getD k { d := 1, fam := [] }).fam.length),\n  bin j = some (Sum.inr i) →\n    (↑((L.rows.getD k { d := 1, fam := [] }).fam.get i).2.1 / ↑GradedNear.Cert.S ≤ v j ∨\n        ((L.rows.getD k { d := 1, fam := [] }).fam.get i).2.1 ≤ 0) ∧\n      Dg j ≤ ↑((L.rows.getD k { d := 1, fam := [] }).fam.get i).2.2 / ↑GradedNear.Cert.S",
+         "type_truncated": false
+        },
+        {
+         "name": "hfamD",
+         "type": "∀ (i : Fin (L.rows.getD k { d := 1, fam := [] }).fam.length), 0 < ((L.rows.getD k { d := 1, fam := [] }).fam.get i).2.2",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "∀ (i : Fin (L.rows.getD k { d := 1, fam := [] }).fam.length),\n  ↑((L.rows.getD k { d := 1, fam := [] }).fam.get i).1 ≤ ↑{j | bin j = some (Sum.inr i)}.card",
+         "type_truncated": false
+        },
+        {
+         "name": "hdrow",
+         "type": "d ≤ ↑(L.rows.getD k { d := 1, fam := [] }).d / ↑GradedNear.Cert.S",
+         "type_truncated": false
+        },
+        {
+         "name": "hx0",
+         "type": "∀ (c : Fin L.cols.length), 0 ≤ x c",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "∀ (c : Fin L.cols.length), 0 < (L.cols.get c).v.getD k 0 → x c ≤ ↑{j | bin j = some (Sum.inl c)}.card",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.builder_threshold",
+       "statement": "GradedNear.XylourisLemma31 →\n  GradedNear.XylourisLemma32 →\n    GradedNear.BurgessPrimitive →\n      GradedNear.GrahamEstimate →\n        ∀ (D : GradedNear.NearData),\n          D.Valid →\n            GradedNear.Condition2 D.f →\n              ∀ (K₀ : ℕ) {η : ℝ},\n                0 < η →\n                  ∀ {Iu Du : ℝ},\n                    D.IB ≤ Iu →\n                      0 < Du →\n                        ∃ M,\n                          0 < M ∧\n                            ∃ δ,\n                              0 < δ ∧\n                                δ < 1 ∧\n                                  ∃ q₀,\n                                    ∀ (q : ℕ) [inst : NeZero q],\n                                      q₀ ≤ q →\n                                        ∀ (T : ℝ),\n                                          0 ≤ T →\n                                            T ≤ Real.log ↑q / 3 →\n                                              GradedNear.SafeAnchor q D.s₁ (2 * T + 1) →\n                                                ∀ (ι : Type) [inst_1 : Fintype ι] (E : GradedNear.Entries q ι),\n                                                  (∀ (j : ι), E.χ j ≠ 1) →\n                                                    (∀ (j : ι), |E.γ j| ≤ T) →\n                                                      (∀ (j : ι), E.δ j ∈ D.Δ) →\n                                                        ((∃ k < D.m, D.h k ≠ 0) → Function.Injective E.χ) →\n                                                          ∀ (Sz : ι → Finset ℂ),\n                                                            (∀ (j : ι),\n                                                                ∀ ρ ∈ Sz j,\n                                                                  DirichletCharacter.LFunction (E.χ j) ρ = 0 ∧\n                                                                    ‖1 + ↑(E.γ j) * Complex.I - ρ‖ ≤ δ) →\n                                                              (∀ (j : ι) (ρ : ℂ),\n                                                                  DirichletCharacter.LFunction (E.χ j) ρ = 0 →\n                                                                    ‖1 + ↑(E.γ j) * Complex.I - ρ‖ ≤ δ →\n                                                                      ρ ∉ Sz j →\n                                                                        (1 - ρ.re) * Real.log ↑q < D.s - E.δ j →\n                                                                          M ≤ |E.γ j - ρ.im| * Real.log ↑q) →\n                                                                (∀ (j : ι),\n                                                                    ∑ᶠ (ρ : ℂ) (_ :\n                                                                        ρ ∈\n                                                                          {ρ |\n                                                                            DirichletCharacter.LFunction (E.χ j) ρ = 0 ∧\n                                                                              ‖1 + ↑(E.γ j) * Complex.I - ρ‖ ≤ δ ∧\n                                                                                ρ ∉ Sz j ∧\n                                                                                  (1 - ρ.re) * Real.log ↑q <\n                                                                                    D.s - E.δ j}),\n                                                                        GradedNear.zmult (E.χ j) ρ ≤\n                                                                      ↑K₀) →\n                                                                  ∀ (r De : ι → ℝ),\n                                                                    (∀ (j : ι),\n                                                                        r j ≤ GradedNear.keptBound D E Sz 0 j ∨\n                                                                          r j ≤ 0) →\n                                                                      (∀ (j : ι),\n                                                                 ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": true,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hX31",
+         "type": "GradedNear.XylourisLemma31",
+         "type_truncated": false
+        },
+        {
+         "name": "hX32",
+         "type": "GradedNear.XylourisLemma32",
+         "type_truncated": false
+        },
+        {
+         "name": "hBur",
+         "type": "GradedNear.BurgessPrimitive",
+         "type_truncated": false
+        },
+        {
+         "name": "hGr",
+         "type": "GradedNear.GrahamEstimate",
+         "type_truncated": false
+        },
+        {
+         "name": "hD",
+         "type": "D.Valid",
+         "type_truncated": false
+        },
+        {
+         "name": "hf2",
+         "type": "GradedNear.Condition2 D.f",
+         "type_truncated": false
+        },
+        {
+         "name": "hη",
+         "type": "0 < η",
+         "type_truncated": false
+        },
+        {
+         "name": "hIu",
+         "type": "D.IB ≤ Iu",
+         "type_truncated": false
+        },
+        {
+         "name": "hDu",
+         "type": "0 < Du",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.burgessBound_of_primitive",
+       "statement": "GradedNear.BurgessPrimitive → GradedNear.BurgessBound",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hB",
+         "type": "GradedNear.BurgessPrimitive",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < ε",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.graded_near_lemma",
+       "statement": "GradedNear.XylourisLemma31 →\n  GradedNear.XylourisLemma32 →\n    GradedNear.BurgessPrimitive →\n      GradedNear.GrahamEstimate →\n        ∀ (D : GradedNear.NearData),\n          D.Valid →\n            ∀ {η : ℝ},\n              0 < η →\n                ∃ q₀,\n                  ∀ (q : ℕ) [inst : NeZero q],\n                    q₀ ≤ q →\n                      ∀ (T : ℝ),\n                        0 ≤ T →\n                          T ≤ Real.log ↑q / 3 →\n                            GradedNear.SafeAnchor q D.s₁ (2 * T + 1) →\n                              ∀ (ι : Type) [inst : Fintype ι] (E : GradedNear.Entries q ι),\n                                (∀ (j : ι), E.χ j ≠ 1) →\n                                  (∀ (j : ι), |E.γ j| ≤ T) →\n                                    (∀ (j : ι), E.δ j ∈ D.Δ) →\n                                      ((∃ k < D.m, D.h k ≠ 0) → Function.Injective E.χ) →\n                                        ∀ (a : ι → ℝ),\n                                          (∀ (j : ι), 0 ≤ a j) →\n                                            max 0 (∑ j, a j * GradedNear.response D E j) ^ 2 ≤\n                                              (1 + η) * D.IB *\n                                                (∑ j, (D.Dδ (E.δ j) - D.d₁ + GradedNear.pairExcess D E j) * a j ^ 2 +\n                                                  (D.d₁ + η) * (∑ j, a j) ^ 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hX31",
+         "type": "GradedNear.XylourisLemma31",
+         "type_truncated": false
+        },
+        {
+         "name": "hX32",
+         "type": "GradedNear.XylourisLemma32",
+         "type_truncated": false
+        },
+        {
+         "name": "hBur",
+         "type": "GradedNear.BurgessPrimitive",
+         "type_truncated": false
+        },
+        {
+         "name": "hGr",
+         "type": "GradedNear.GrahamEstimate",
+         "type_truncated": false
+        },
+        {
+         "name": "hD",
+         "type": "D.Valid",
+         "type_truncated": false
+        },
+        {
+         "name": "hη",
+         "type": "0 < η",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.graded_near_threshold",
+       "statement": "GradedNear.XylourisLemma31 →\n  GradedNear.XylourisLemma32 →\n    GradedNear.BurgessPrimitive →\n      GradedNear.GrahamEstimate →\n        ∀ (D : GradedNear.NearData),\n          D.Valid →\n            GradedNear.Condition2 D.f →\n              ∀ (K₀ : ℕ) {η : ℝ},\n                0 < η →\n                  ∃ M,\n                    0 < M ∧\n                      ∃ δ,\n                        0 < δ ∧\n                          δ < 1 ∧\n                            ∃ q₀,\n                              ∀ (q : ℕ) [inst : NeZero q],\n                                q₀ ≤ q →\n                                  ∀ (T : ℝ),\n                                    0 ≤ T →\n                                      T ≤ Real.log ↑q / 3 →\n                                        GradedNear.SafeAnchor q D.s₁ (2 * T + 1) →\n                                          ∀ (ι : Type) [inst_1 : Fintype ι] (E : GradedNear.Entries q ι),\n                                            (∀ (j : ι), E.χ j ≠ 1) →\n                                              (∀ (j : ι), |E.γ j| ≤ T) →\n                                                (∀ (j : ι), E.δ j ∈ D.Δ) →\n                                                  ((∃ k < D.m, D.h k ≠ 0) → Function.Injective E.χ) →\n                                                    ∀ (Sz : ι → Finset ℂ),\n                                                      (∀ (j : ι),\n                                                          ∀ ρ ∈ Sz j,\n                                                            DirichletCharacter.LFunction (E.χ j) ρ = 0 ∧\n                                                              ‖1 + ↑(E.γ j) * Complex.I - ρ‖ ≤ δ) →\n                                                        (∀ (j : ι) (ρ : ℂ),\n                                                            DirichletCharacter.LFunction (E.χ j) ρ = 0 →\n                                                              ‖1 + ↑(E.γ j) * Complex.I - ρ‖ ≤ δ →\n                                                                ρ ∉ Sz j →\n                                                                  (1 - ρ.re) * Real.log ↑q < D.s - E.δ j →\n                                                                    M ≤ |E.γ j - ρ.im| * Real.log ↑q) →\n                                                          (∀ (j : ι),\n                                                              ∑ᶠ (ρ : ℂ) (_ :\n                                                                  ρ ∈\n                                                                    {ρ |\n                                                                      DirichletCharacter.LFunction (E.χ j) ρ = 0 ∧\n                                                                        ‖1 + ↑(E.γ j) * Complex.I - ρ‖ ≤ δ ∧\n                                                                          ρ ∉ Sz j ∧\n                                                                            (1 - ρ.re) * Real.log ↑q < D.s - E.δ j}),\n                                                                  GradedNear.zmult (E.χ j) ρ ≤\n                                                                ↑K₀) →\n                                                            ∀ (Dn : ℝ),\n                                                              0 < Dn →\n                                                                (∀ (j : ι),\n                                                                    0 <\n                                                                      D.Dδ (E.δ j) - D.d₁ +\n                                                                        GradedNear.pairExcess D E j) →\n                                                                  ∃ τ,\n                                                                    0 ≤ τ ∧\n                                                                      τ ≤ √((D.d₁ + η) / Dn) ∧\n                                                                        ∑ j,\n                                                                            max 0\n                             ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": true,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hX31",
+         "type": "GradedNear.XylourisLemma31",
+         "type_truncated": false
+        },
+        {
+         "name": "hX32",
+         "type": "GradedNear.XylourisLemma32",
+         "type_truncated": false
+        },
+        {
+         "name": "hBur",
+         "type": "GradedNear.BurgessPrimitive",
+         "type_truncated": false
+        },
+        {
+         "name": "hGr",
+         "type": "GradedNear.GrahamEstimate",
+         "type_truncated": false
+        },
+        {
+         "name": "hD",
+         "type": "D.Valid",
+         "type_truncated": false
+        },
+        {
+         "name": "hf2",
+         "type": "GradedNear.Condition2 D.f",
+         "type_truncated": false
+        },
+        {
+         "name": "hη",
+         "type": "0 < η",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.keptBound_double",
+       "statement": "∀ {q : ℕ} {ι : Type u_1} [inst : NeZero q] (D : GradedNear.NearData),\n  D.Valid →\n    GradedNear.Condition2 D.f →\n      ∀ (E : GradedNear.Entries q ι) (Sz : ι → Finset ℂ) (η : ℝ) (j : ι) {ρ : ℂ} {hi : ℝ},\n        Sz j = {ρ} →\n          2 ≤ GradedNear.zmult (E.χ j) ρ →\n            ρ.im = E.γ j →\n              (1 - ρ.re) * Real.log ↑q ≤ hi →\n                (GradedNear.laplace D.f ↑(hi - (D.s - E.δ j))).re + GradedNear.zeroTerm D.f q (D.s - E.δ j) (E.γ j) ρ -\n                      D.f 0 / 6 -\n                    η ≤\n                  GradedNear.keptBound D E Sz η j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.GradedNear.Entry.3881428382._hygCtx._hyg.6",
+         "type": "NeZero q",
+         "type_truncated": false
+        },
+        {
+         "name": "hD",
+         "type": "D.Valid",
+         "type_truncated": false
+        },
+        {
+         "name": "hf2",
+         "type": "GradedNear.Condition2 D.f",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "Sz j = {ρ}",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "2 ≤ GradedNear.zmult (E.χ j) ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ",
+         "type": "ρ.im = E.γ j",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "(1 - ρ.re) * Real.log ↑q ≤ hi",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.keptBound_pair",
+       "statement": "∀ {q : ℕ} {ι : Type u_1} [inst : NeZero q] (D : GradedNear.NearData),\n  D.Valid →\n    GradedNear.Condition2 D.f →\n      ∀ (E : GradedNear.Entries q ι) (Sz : ι → Finset ℂ) (η : ℝ) (j : ι),\n        E.χ j ≠ 1 →\n          ∀ {ρ ρ' : ℂ} {hi : ℝ},\n            ρ ≠ ρ' →\n              Sz j = {ρ, ρ'} →\n                DirichletCharacter.LFunction (E.χ j) ρ = 0 →\n                  ρ.im = E.γ j →\n                    (1 - ρ.re) * Real.log ↑q ≤ hi →\n                      DirichletCharacter.LFunction (E.χ j) ρ' = 0 →\n                        D.s - E.δ j ≤ (1 - ρ'.re) * Real.log ↑q →\n                          (GradedNear.laplace D.f ↑(hi - (D.s - E.δ j))).re +\n                                  GradedNear.zeroTerm D.f q (D.s - E.δ j) (E.γ j) ρ' -\n                                D.f 0 / 6 -\n                              η ≤\n                            GradedNear.keptBound D E Sz η j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.GradedNear.Entry.617996023._hygCtx._hyg.6",
+         "type": "NeZero q",
+         "type_truncated": false
+        },
+        {
+         "name": "hD",
+         "type": "D.Valid",
+         "type_truncated": false
+        },
+        {
+         "name": "hf2",
+         "type": "GradedNear.Condition2 D.f",
+         "type_truncated": false
+        },
+        {
+         "name": "hχ",
+         "type": "E.χ j ≠ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "ρ ≠ ρ'",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "Sz j = {ρ, ρ'}",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ",
+         "type": "DirichletCharacter.LFunction (E.χ j) ρ = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ",
+         "type": "ρ.im = E.γ j",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "(1 - ρ.re) * Real.log ↑q ≤ hi",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ'",
+         "type": "DirichletCharacter.LFunction (E.χ j) ρ' = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hleft",
+         "type": "D.s - E.δ j ≤ (1 - ρ'.re) * Real.log ↑q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.keptBound_pair_neg",
+       "statement": "∀ {q : ℕ} {ι : Type u_1} [inst : NeZero q] (D : GradedNear.NearData),\n  D.Valid →\n    GradedNear.Condition2 D.f →\n      ∀ (E : GradedNear.Entries q ι) (Sz : ι → Finset ℂ) (j : ι),\n        E.χ j ≠ 1 →\n          ∀ {ρ ρ' : ℂ} {hi C : ℝ},\n            ρ ≠ ρ' →\n              Sz j = {ρ, ρ'} →\n                ρ.im = E.γ j →\n                  (1 - ρ.re) * Real.log ↑q ≤ hi →\n                    DirichletCharacter.LFunction (E.χ j) ρ' = 0 →\n                      GradedNear.zmult (E.χ j) ρ' ≤ GradedNear.zmult (E.χ j) ρ →\n                        -C ≤ GradedNear.zeroTerm D.f q (D.s - E.δ j) (E.γ j) ρ' →\n                          (GradedNear.laplace D.f ↑(hi - (D.s - E.δ j))).re - C - D.f 0 / 6 ≤\n                              GradedNear.keptBound D E Sz 0 j ∨\n                            (GradedNear.laplace D.f ↑(hi - (D.s - E.δ j))).re - C - D.f 0 / 6 ≤ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.GradedNear.Entry.1173168670._hygCtx._hyg.6",
+         "type": "NeZero q",
+         "type_truncated": false
+        },
+        {
+         "name": "hD",
+         "type": "D.Valid",
+         "type_truncated": false
+        },
+        {
+         "name": "hf2",
+         "type": "GradedNear.Condition2 D.f",
+         "type_truncated": false
+        },
+        {
+         "name": "hχ",
+         "type": "E.χ j ≠ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "ρ ≠ ρ'",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "Sz j = {ρ, ρ'}",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ",
+         "type": "ρ.im = E.γ j",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "(1 - ρ.re) * Real.log ↑q ≤ hi",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ'",
+         "type": "DirichletCharacter.LFunction (E.χ j) ρ' = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "GradedNear.zmult (E.χ j) ρ' ≤ GradedNear.zmult (E.χ j) ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hC",
+         "type": "-C ≤ GradedNear.zeroTerm D.f q (D.s - E.δ j) (E.γ j) ρ'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.keptBound_pair_neg_real",
+       "statement": "∀ {q : ℕ} [inst : NeZero q] {ι : Type u_1} (D : GradedNear.NearData),\n  D.Valid →\n    GradedNear.Condition2 D.f →\n      ∀ (E : GradedNear.Entries q ι) (Sz : ι → Finset ℂ) (j : ι),\n        E.χ j ≠ 1 →\n          (∀ (a : ZMod q), (starRingEnd ℂ) ((E.χ j) a) = (E.χ j) a) →\n            ∀ {ρ : ℂ} {hi C : ℝ},\n              ρ ≠ (starRingEnd ℂ) ρ →\n                Sz j = {ρ, (starRingEnd ℂ) ρ} →\n                  ρ.im = E.γ j →\n                    (1 - ρ.re) * Real.log ↑q ≤ hi →\n                      DirichletCharacter.LFunction (E.χ j) ((starRingEnd ℂ) ρ) = 0 →\n                        -C ≤ GradedNear.zeroTerm D.f q (D.s - E.δ j) (E.γ j) ((starRingEnd ℂ) ρ) →\n                          (GradedNear.laplace D.f ↑(hi - (D.s - E.δ j))).re - C - D.f 0 / 6 ≤\n                              GradedNear.keptBound D E Sz 0 j ∨\n                            (GradedNear.laplace D.f ↑(hi - (D.s - E.δ j))).re - C - D.f 0 / 6 ≤ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.GradedNear.Conj.3407897707._hygCtx._hyg.5",
+         "type": "NeZero q",
+         "type_truncated": false
+        },
+        {
+         "name": "hD",
+         "type": "D.Valid",
+         "type_truncated": false
+        },
+        {
+         "name": "hf2",
+         "type": "GradedNear.Condition2 D.f",
+         "type_truncated": false
+        },
+        {
+         "name": "hχ",
+         "type": "E.χ j ≠ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hreal",
+         "type": "∀ (a : ZMod q), (starRingEnd ℂ) ((E.χ j) a) = (E.χ j) a",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "ρ ≠ (starRingEnd ℂ) ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "Sz j = {ρ, (starRingEnd ℂ) ρ}",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ",
+         "type": "ρ.im = E.γ j",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "(1 - ρ.re) * Real.log ↑q ≤ hi",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ'",
+         "type": "DirichletCharacter.LFunction (E.χ j) ((starRingEnd ℂ) ρ) = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hC",
+         "type": "-C ≤ GradedNear.zeroTerm D.f q (D.s - E.δ j) (E.γ j) ((starRingEnd ℂ) ρ)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.keptBound_single",
+       "statement": "∀ {q : ℕ} {ι : Type u_1} [inst : NeZero q] (D : GradedNear.NearData),\n  D.Valid →\n    GradedNear.Condition2 D.f →\n      ∀ (E : GradedNear.Entries q ι) (Sz : ι → Finset ℂ) (η : ℝ) (j : ι),\n        E.χ j ≠ 1 →\n          ∀ {ρ : ℂ} {hi : ℝ},\n            Sz j = {ρ} →\n              DirichletCharacter.LFunction (E.χ j) ρ = 0 →\n                ρ.im = E.γ j →\n                  (1 - ρ.re) * Real.log ↑q ≤ hi →\n                    (GradedNear.laplace D.f ↑(hi - (D.s - E.δ j))).re - D.f 0 / 6 - η ≤ GradedNear.keptBound D E Sz η j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.GradedNear.Entry.529240126._hygCtx._hyg.6",
+         "type": "NeZero q",
+         "type_truncated": false
+        },
+        {
+         "name": "hD",
+         "type": "D.Valid",
+         "type_truncated": false
+        },
+        {
+         "name": "hf2",
+         "type": "GradedNear.Condition2 D.f",
+         "type_truncated": false
+        },
+        {
+         "name": "hχ",
+         "type": "E.χ j ≠ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "Sz j = {ρ}",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ",
+         "type": "DirichletCharacter.LFunction (E.χ j) ρ = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ",
+         "type": "ρ.im = E.γ j",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "(1 - ρ.re) * Real.log ↑q ≤ hi",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.pairExcess_eq_zero",
+       "statement": "∀ (D : GradedNear.NearData),\n  D.Valid →\n    0 < D.g 0 →\n      ∃ M,\n        0 < M ∧\n          ∀ {q : ℕ} {ι : Type} [inst : Fintype ι] (E : GradedNear.Entries q ι),\n            (∀ (j : ι), E.δ j ∈ D.Δ) →\n              ∀ (j : ι),\n                (∀ (k : ι), k ≠ j → E.χ k = E.χ j → M ≤ |E.γ j - E.γ k| * Real.log ↑q) → GradedNear.pairExcess D E j = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hD",
+         "type": "D.Valid",
+         "type_truncated": false
+        },
+        {
+         "name": "hg0",
+         "type": "0 < D.g 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.response_lemma",
+       "statement": "GradedNear.XylourisLemma32 →\n  ∀ {f : ℝ → ℝ} {x₀ B : ℝ},\n    GradedNear.Condition1 f x₀ B →\n      GradedNear.Condition2 f →\n        ∀ (σmax : ℝ) (K₀ : ℕ) {η : ℝ},\n          0 < η →\n            ∃ M,\n              0 < M ∧\n                ∃ δ,\n                  0 < δ ∧\n                    δ < 1 ∧\n                      ∃ q₀,\n                        ∀ (q : ℕ) [inst : NeZero q],\n                          q₀ ≤ q →\n                            ∀ (χ : DirichletCharacter ℂ q),\n                              χ ≠ 1 →\n                                ∀ (σ γ : ℝ),\n                                  |σ| ≤ σmax →\n                                    |γ| ≤ Real.log ↑q →\n                                      ∀ (Sz : Finset ℂ),\n                                        (∀ ρ ∈ Sz,\n                                            DirichletCharacter.LFunction χ ρ = 0 ∧ ‖1 + ↑γ * Complex.I - ρ‖ ≤ δ) →\n                                          (∀ (ρ : ℂ),\n                                              DirichletCharacter.LFunction χ ρ = 0 →\n                                                ‖1 + ↑γ * Complex.I - ρ‖ ≤ δ →\n                                                  ρ ∉ Sz →\n                                                    (1 - ρ.re) * Real.log ↑q < σ → M ≤ |γ - ρ.im| * Real.log ↑q) →\n                                            ∑ᶠ (ρ : ℂ) (_ :\n                                                  ρ ∈\n                                                    {ρ |\n                                                      DirichletCharacter.LFunction χ ρ = 0 ∧\n                                                        ‖1 + ↑γ * Complex.I - ρ‖ ≤ δ ∧\n                                                          ρ ∉ Sz ∧ (1 - ρ.re) * Real.log ↑q < σ}),\n                                                  GradedNear.zmult χ ρ ≤\n                                                ↑K₀ →\n                                              ∑ ρ ∈ Sz, GradedNear.zmult χ ρ * GradedNear.zeroTerm f q σ γ ρ - f 0 / 6 -\n                                                  η ≤\n                                                GradedNear.responseAt χ f σ γ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hX32",
+         "type": "GradedNear.XylourisLemma32",
+         "type_truncated": false
+        },
+        {
+         "name": "hf1",
+         "type": "GradedNear.Condition1 f x₀ B",
+         "type_truncated": false
+        },
+        {
+         "name": "hf2",
+         "type": "GradedNear.Condition2 f",
+         "type_truncated": false
+        },
+        {
+         "name": "hη",
+         "type": "0 < η",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.single_zero_threshold",
+       "statement": "GradedNear.XylourisLemma31 →\n  GradedNear.XylourisLemma32 →\n    GradedNear.BurgessPrimitive →\n      GradedNear.GrahamEstimate →\n        ∀ (D : GradedNear.NearData),\n          D.Valid →\n            GradedNear.Condition2 D.f →\n              ∀ (K₀ : ℕ) {η : ℝ},\n                0 < η →\n                  ∃ M,\n                    0 < M ∧\n                      ∃ δ,\n                        0 < δ ∧\n                          δ < 1 ∧\n                            ∃ q₀,\n                              ∀ (q : ℕ) [inst : NeZero q],\n                                q₀ ≤ q →\n                                  ∀ (T : ℝ),\n                                    0 ≤ T →\n                                      T ≤ Real.log ↑q / 3 →\n                                        GradedNear.SafeAnchor q D.s₁ (2 * T + 1) →\n                                          ∀ (ι : Type) [inst_1 : Fintype ι] (E : GradedNear.Entries q ι),\n                                            (∀ (j : ι), E.χ j ≠ 1) →\n                                              (∀ (j : ι), |E.γ j| ≤ T) →\n                                                (∀ (j : ι), E.δ j ∈ D.Δ) →\n                                                  ((∃ k < D.m, D.h k ≠ 0) → Function.Injective E.χ) →\n                                                    ∀ (ρ : ι → ℂ) (hi : ι → ℝ),\n                                                      (∀ (j : ι),\n                                                          DirichletCharacter.LFunction (E.χ j) (ρ j) = 0 ∧\n                                                            (ρ j).im = E.γ j ∧\n                                                              ‖1 + ↑(E.γ j) * Complex.I - ρ j‖ ≤ δ ∧\n                                                                (1 - (ρ j).re) * Real.log ↑q ≤ hi j) →\n                                                        (∀ (j : ι) (ρ' : ℂ),\n                                                            DirichletCharacter.LFunction (E.χ j) ρ' = 0 →\n                                                              ‖1 + ↑(E.γ j) * Complex.I - ρ'‖ ≤ δ →\n                                                                ρ' ≠ ρ j →\n                                                                  (1 - ρ'.re) * Real.log ↑q < D.s - E.δ j →\n                                                                    M ≤ |E.γ j - ρ'.im| * Real.log ↑q) →\n                                                          (∀ (j : ι),\n                                                              ∑ᶠ (ρ' : ℂ) (_ :\n                                                                  ρ' ∈\n                                                                    {ρ' |\n                                                                      DirichletCharacter.LFunction (E.χ j) ρ' = 0 ∧\n                                                                        ‖1 + ↑(E.γ j) * Complex.I - ρ'‖ ≤ δ ∧\n                                                                          ρ' ≠ ρ j ∧\n                                                                            (1 - ρ'.re) * Real.log ↑q < D.s - E.δ j}),\n                                                                  GradedNear.zmult (E.χ j) ρ' ≤\n                                                                ↑K₀) →\n                                                            ∀ (Dn : ℝ),\n                                                              0 < Dn →\n                                                                (∀ (j : ι),\n                                                                    0 <\n                                                                      D.Dδ (E.δ j) - D.d₁ +\n                                                                        GradedNear.pairExcess D E j) →\n                                                                  ∃ τ,\n                                                                    0 ≤ τ ∧\n                                                                      τ ≤ √((D.d₁ + η) / Dn) ∧\n                                                        ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": true,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hX31",
+         "type": "GradedNear.XylourisLemma31",
+         "type_truncated": false
+        },
+        {
+         "name": "hX32",
+         "type": "GradedNear.XylourisLemma32",
+         "type_truncated": false
+        },
+        {
+         "name": "hBur",
+         "type": "GradedNear.BurgessPrimitive",
+         "type_truncated": false
+        },
+        {
+         "name": "hGr",
+         "type": "GradedNear.GrahamEstimate",
+         "type_truncated": false
+        },
+        {
+         "name": "hD",
+         "type": "D.Valid",
+         "type_truncated": false
+        },
+        {
+         "name": "hf2",
+         "type": "GradedNear.Condition2 D.f",
+         "type_truncated": false
+        },
+        {
+         "name": "hη",
+         "type": "0 < η",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.zeroTerm_conj",
+       "statement": "∀ (f : ℝ → ℝ) (q : ℕ) (σ γ : ℝ) (ρ : ℂ),\n  GradedNear.zeroTerm f q σ (-γ) ((starRingEnd ℂ) ρ) = GradedNear.zeroTerm f q σ γ ρ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.zmult_conj",
+       "statement": "∀ {q : ℕ} [inst : NeZero q] {χ : DirichletCharacter ℂ q},\n  χ ≠ 1 →\n    (∀ (a : ZMod q), (starRingEnd ℂ) (χ a) = χ a) →\n      ∀ (ρ : ℂ), GradedNear.zmult χ ((starRingEnd ℂ) ρ) = GradedNear.zmult χ ρ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.GradedNear.Conj.515455544._hygCtx._hyg.5",
+         "type": "NeZero q",
+         "type_truncated": false
+        },
+        {
+         "name": "hχ",
+         "type": "χ ≠ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hreal",
+         "type": "∀ (a : ZMod q), (starRingEnd ℂ) (χ a) = χ a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Admissible.exists_abs_le",
+       "statement": "∀ {f : ℝ → ℝ} {x₀ B : ℝ}, GradedNear.Condition1 f x₀ B → ∃ M, 0 ≤ M ∧ ∀ t ∈ Set.Icc 0 x₀, |f t| ≤ M",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "GradedNear.Condition1 f x₀ B",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Admissible.laplace_differentiable",
+       "statement": "∀ {f : ℝ → ℝ} {x₀ B : ℝ}, GradedNear.Condition1 f x₀ B → Differentiable ℂ (GradedNear.laplace f)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "GradedNear.Condition1 f x₀ B",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Admissible.laplace_eq_intervalIntegral_of",
+       "statement": "∀ {g : ℝ → ℝ} {x₀ : ℝ},\n  0 < x₀ →\n    (∀ (t : ℝ), x₀ ≤ t → g t = 0) →\n      ∀ (z : ℂ), GradedNear.laplace g z = ∫ (t : ℝ) in 0..x₀, ↑(g t) * Complex.exp (-(z * ↑t))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx₀",
+         "type": "0 < x₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hvan",
+         "type": "∀ (t : ℝ), x₀ ≤ t → g t = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Admissible.laplace_hasDerivAt",
+       "statement": "∀ {f : ℝ → ℝ} {x₀ B : ℝ},\n  GradedNear.Condition1 f x₀ B →\n    ∀ (z₀ : ℂ), HasDerivAt (GradedNear.laplace f) (∫ (t : ℝ) in 0..x₀, ↑(f t) * -↑t * Complex.exp (-(z₀ * ↑t))) z₀",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "GradedNear.Condition1 f x₀ B",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Admissible.laplace_hasDerivAt_of",
+       "statement": "∀ {g : ℝ → ℝ} {x₀ : ℝ},\n  0 < x₀ →\n    ContinuousOn g (Set.Icc 0 x₀) →\n      (∀ (t : ℝ), x₀ ≤ t → g t = 0) →\n        ∀ (z₀ : ℂ), HasDerivAt (GradedNear.laplace g) (GradedNear.laplace (fun t => -t * g t) z₀) z₀",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx₀",
+         "type": "0 < x₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hcont",
+         "type": "ContinuousOn g (Set.Icc 0 x₀)",
+         "type_truncated": false
+        },
+        {
+         "name": "hvan",
+         "type": "∀ (t : ℝ), x₀ ≤ t → g t = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Admissible.norm_laplace_le",
+       "statement": "∀ {f : ℝ → ℝ} {x₀ B : ℝ},\n  GradedNear.Condition1 f x₀ B → ∀ {z : ℂ}, 0 ≤ z.re → ‖GradedNear.laplace f z‖ ≤ ∫ (t : ℝ) in 0..x₀, |f t|",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "GradedNear.Condition1 f x₀ B",
+         "type_truncated": false
+        },
+        {
+         "name": "hz",
+         "type": "0 ≤ z.re",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Admissible.norm_laplace_le_of",
+       "statement": "∀ {g : ℝ → ℝ} {x₀ : ℝ},\n  0 < x₀ →\n    ContinuousOn g (Set.Icc 0 x₀) →\n      (∀ (t : ℝ), x₀ ≤ t → g t = 0) →\n        ∀ (z : ℂ), ‖GradedNear.laplace g z‖ ≤ ∫ (t : ℝ) in 0..x₀, |g t| * Real.exp (-(z.re * t))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx₀",
+         "type": "0 < x₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hcont",
+         "type": "ContinuousOn g (Set.Icc 0 x₀)",
+         "type_truncated": false
+        },
+        {
+         "name": "hvan",
+         "type": "∀ (t : ℝ), x₀ ≤ t → g t = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.ColSem.mass_nonneg",
+       "statement": "∀ {w : ℝ → ℝ}, (∀ (x : ℝ), 0 < w x) → ∀ (s : GradedNear.Cert.ColSem) (lam : ℝ), 0 ≤ GradedNear.Cert.ColSem.mass w s lam",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hwpos",
+         "type": "∀ (x : ℝ), 0 < w x",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.addMul_eq",
+       "statement": "∀ (acc x y : ℤ), CertCore.addMul acc x y = acc + x * y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.bind_pure_cast",
+       "statement": "∀ (Z : List ℕ),\n  (do\n      let a ← Z\n      pure ↑a) =\n    List.map Int.ofNat Z",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.budgetAcc_eq",
+       "statement": "∀ (Z : List ℤ) (rows : List GradedNear.Cert.RowHead) (box : List (ℤ × ℤ)) (cs : List ℕ) (acc : ℤ),\n  CertCore.budgetAcc acc Z (List.map GradedNear.Cert.RowHead.toCore rows) box cs =\n    acc +\n      (List.zipWith (fun z b => z * b) Z\n          (List.zipWith3 (fun r ab c => GradedNear.Cert.rowBudget r ab.1 ab.2 c) rows box cs)).sum",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.budgetAcc_toCore",
+       "statement": "∀ (L : GradedNear.Cert.Leaf) (Z : List ℤ) (box : List (ℤ × ℤ)) (cs : List ℕ) (acc : ℤ),\n  CertCore.budgetAcc acc Z L.toCore.rows box cs =\n    acc + (List.zipWith (fun z b => z * b) Z (GradedNear.Cert.budgets L box cs)).sum",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.budgets_toCore",
+       "statement": "∀ (L : GradedNear.Cert.Leaf) (box : List (ℤ × ℤ)) (cs : List ℕ),\n  CertCore.budgets L.toCore box cs = GradedNear.Cert.budgets L box cs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.caseValue_toCore",
+       "statement": "∀ (L : GradedNear.Cert.Leaf) (box : List (ℤ × ℤ)) (cs : List ℕ) (du : GradedNear.Cert.Duals),\n  CertCore.caseValue L.toCore box cs du.toCore = GradedNear.Cert.caseValue L box cs du",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.caseVectors_eq",
+       "statement": "∀ (os : List ℕ), CertCore.caseVectors os = GradedNear.Cert.caseVectors os",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.checkBox_toCore",
+       "statement": "∀ (L : GradedNear.Cert.Leaf) (box : List (ℤ × ℤ)) (orders : List ℕ) (certs : List GradedNear.Cert.CaseCert),\n  CertCore.checkBox L.toCore box orders (List.map GradedNear.Cert.CaseCert.toCore certs) =\n    GradedNear.Cert.checkBox L box orders certs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.colCosts_toCore",
+       "statement": "∀ (col : GradedNear.Cert.Col) (box : List (ℤ × ℤ)) (cs : List ℕ),\n  CertCore.colCosts col.toCore box cs = GradedNear.Cert.colCosts col box cs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.cols_all_toCore",
+       "statement": "∀ (L : GradedNear.Cert.Leaf) (p : CertCore.Col → Bool), L.toCore.cols.all p = L.cols.all fun col => p col.toCore",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.costOf_costPrep",
+       "statement": "∀ (ab : ℤ × ℤ) (c : ℕ) (v D : ℤ), CertCore.costOf (CertCore.costPrep ab c) v D = GradedNear.Cert.colCost v D ab.1 ab.2 c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.dotAcc_eq",
+       "statement": "∀ (Z : List ℤ) (box : List (ℤ × ℤ)) (cs : List ℕ) (v D : List ℤ) (acc : ℤ),\n  CertCore.dotAcc acc Z (List.zipWith CertCore.costPrep box cs) v D =\n    acc +\n      (List.zipWith (fun z c => z * c) Z\n          (List.zipWith3 (fun ab vD c => GradedNear.Cert.colCost vD.1 vD.2 ab.1 ab.2 c) box (v.zip D) cs)).sum",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.dotAcc_toCore",
+       "statement": "∀ (col : GradedNear.Cert.Col) (Z : List ℤ) (box : List (ℤ × ℤ)) (cs : List ℕ) (acc : ℤ),\n  CertCore.dotAcc acc Z (List.zipWith CertCore.costPrep box cs) col.toCore.v col.toCore.D =\n    acc + (List.zipWith (fun z c => z * c) Z (GradedNear.Cert.colCosts col box cs)).sum",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.excludable_toCore",
+       "statement": "∀ (L : GradedNear.Cert.Leaf) (box : List (ℤ × ℤ)) (cs : List ℕ),\n  CertCore.excludable L.toCore box cs = GradedNear.Cert.excludable L box cs",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.foldl_map_congr",
+       "statement": "∀ {α β γ : Type} (f : α → γ → α) (g : α → β → α) (h : β → γ),\n  (∀ (a : α) (b : β), f a (h b) = g a b) → ∀ (l : List β) (a : α), List.foldl f a (List.map h l) = List.foldl g a l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hfg",
+         "type": "∀ (a : α) (b : β), f a (h b) = g a b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.rootBox_toCore",
+       "statement": "∀ (L : GradedNear.Cert.Leaf), CertCore.rootBox L.toCore = GradedNear.Cert.rootBox L",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.rows_all_toCore",
+       "statement": "∀ (L : GradedNear.Cert.Leaf) (p : CertCore.RowHead → Bool), L.toCore.rows.all p = L.rows.all fun r => p r.toCore",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.rows_length_toCore",
+       "statement": "∀ (L : GradedNear.Cert.Leaf), L.toCore.rows.length = L.rows.length",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.toCore_ofCore_certs",
+       "statement": "∀ (l : List CertCore.CaseCert),\n  List.map GradedNear.Cert.CaseCert.toCore (List.map GradedNear.Cert.CaseCert.ofCore l) = l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.toCore_ofCore_cols",
+       "statement": "∀ (l : List CertCore.Col), List.map GradedNear.Cert.Col.toCore (List.map GradedNear.Cert.Col.ofCore l) = l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.toCore_ofCore_rows",
+       "statement": "∀ (l : List CertCore.RowHead), List.map GradedNear.Cert.RowHead.toCore (List.map GradedNear.Cert.RowHead.ofCore l) = l",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.verifyTree_toCore",
+       "statement": "∀ (L : GradedNear.Cert.Leaf) (T : GradedNear.Cert.Tree) (box : List (ℤ × ℤ)),\n  CertCore.verifyTree L.toCore T.toCore box = GradedNear.Cert.verifyTree L T box",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.wellFormed_toCore",
+       "statement": "∀ (L : GradedNear.Cert.Leaf), CertCore.wellFormed L.toCore = GradedNear.Cert.wellFormed L",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "GradedNear.Cert.FastEq.zipWith3_eq",
+       "statement": "∀ {α β γ δ : Type} (f : α → β → γ → δ) (l1 : List α) (l2 : List β) (l3 : List γ),\n  CertCore.zipWith3 f l1 l2 l3 = List.zipWith3 f l1 l2 l3",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 86,
+    "lean_lines": 24213,
+    "build_seconds": 143,
+    "challenge_sorries": 18,
+    "checked_at": "2026-12-29T08:22:54Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52476732406"
+   }
+  }
+ ],
  "enaslund/unit-distance-bound-0.0427": [
   {
    "checked_at": "2026-12-29T08:04:42Z",
