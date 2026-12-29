@@ -56,6 +56,11 @@ jobs:
     permissions:
       contents: write
       actions: write
+    # Hold the slot through publication. A queued automatic retry then
+    # reads the updated result before deciding whether compilation is due.
+    concurrency:
+      group: long-project-${{ matrix.repo }}-${{ matrix.path }}-${{ matrix.revision || 'HEAD' }}
+      cancel-in-progress: false
     uses: ./.github/workflows/check-project.yml
     with:
       project: ${{ toJSON(matrix) }}

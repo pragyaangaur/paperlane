@@ -1214,6 +1214,17 @@ def plan_evidence(results, skip=(), limit=EVIDENCE_PER_RUN):
             for r in old[:max(0, limit)]]
 
 
+def long_retry_due(job, result):
+    """Recheck an automatic long retry against the latest published result."""
+    if not result or result.get("status") != "timeout" or result.get("long_tried"):
+        return False
+    if (result.get("minutes") or FIRST_MINUTES) >= LONG_MINUTES:
+        return False
+    if result.get("path") and result["path"] != job.get("path", ""):
+        return False
+    return result.get("requested_commit") == job.get("revision")
+
+
 def plan_long(days, results, when=None, force=()):
     """New results that ran out of time at the first limit, plus any forced repositories."""
     when = when or now()

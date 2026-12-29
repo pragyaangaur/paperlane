@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-24.04
     permissions: {}
     continue-on-error: true
+    outputs:
+      superseded: ${{ steps.recheck.outputs.superseded }}
     timeout-minutes: ${{ inputs.minutes == 300 && 355 || 150 }}
     steps:
       - uses: actions/checkout@v7
@@ -29,14 +31,34 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check whether an automatic long retry is still due
+        id: recheck
+        if: inputs.minutes == 300 && github.event_name == 'workflow_run' && !fromJSON(inputs.project).scope
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          python - <<'PYTHON'
+          import json, os
+          from paperlane import leancheck
+          job = json.loads(os.environ["PROJECT"])
+          results = leancheck.load("data/lean.json")
+          if not leancheck.long_retry_due(job, results.get(job["repo"])):
+              print("A newer result has superseded this automatic retry.")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("superseded=true", file=out)
+          PYTHON
+
       # Mathlib's compiled files take several gigabytes.
       - name: Free disk space
+        if: steps.recheck.outputs.superseded != 'true'
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
 
       - name: Install elan
+        if: steps.recheck.outputs.superseded != 'true'
         run: bash scripts/install-elan.sh
 
       - name: Build ${{ fromJSON(inputs.project).repo }}
+        if: steps.recheck.outputs.superseded != 'true'
         env:
           REPO: ${{ fromJSON(inputs.project).repo }}
           PROJECT: ${{ fromJSON(inputs.project).path }}
@@ -44,11 +66,11 @@ jobs:
         run: python -m paperlane lean-run --repo "$REPO" --path "$PROJECT" --out result --minutes "${{ inputs.minutes }}" ${REVISION:+--revision "$REVISION"}
 
       - name: Keep the end of the log
-        if: always()
+        if: always() && steps.recheck.outputs.superseded != 'true'
         run: tail -c 200000 result/build.log > result/build-tail.log || true
 
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && steps.recheck.outputs.superseded != 'true'
         with:
           name: lean-${{ inputs.slot }}
           path: |
@@ -59,7 +81,7 @@ jobs:
 
   publish:
     needs: compile
-    if: always() && !cancelled()
+    if: always() && !cancelled() && needs.compile.outputs.superseded != 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: write

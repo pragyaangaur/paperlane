@@ -586,3 +586,15 @@ class CheckpointReportTests(unittest.TestCase):
         self.assertIn("Example.Claim", page)
         self.assertIn("exceeded the module limit", page)
         self.assertNotIn("staged_build", leancheck.clean(result))
+
+
+class LongRetryTests(unittest.TestCase):
+    def test_recheck_pinned_timeout_after_waiting_for_manual_build(self):
+        job = dict(repo="x/y", path="lean", revision="a"*40)
+        old = dict(status="timeout", path="lean", requested_commit=job["revision"], minutes=90)
+        self.assertTrue(leancheck.long_retry_due(job, old))
+        for change in (dict(status="builds"), dict(minutes=300), dict(long_tried=True),
+                       dict(requested_commit="b"*40), dict(path="other")):
+            self.assertFalse(leancheck.long_retry_due(job, dict(old, **change)))
+        self.assertTrue(leancheck.long_retry_due({"repo": "x/y"}, {"status": "timeout"}))
+        self.assertFalse(leancheck.long_retry_due(job, None))
