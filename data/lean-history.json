@@ -874305,6 +874305,1087 @@
    }
   }
  ],
+ "david44hello/paper_polyhedral_billiards_weak_mixing": [
+  {
+   "checked_at": "2026-12-29T14:48:03Z",
+   "commit": "36c270088861bd04d4b83740183d8072bf446f20",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 6812,
+   "declarations": {
+    "theorems": 1801,
+    "definitions": 620,
+    "types": 31,
+    "axioms": 0
+   },
+   "build_seconds": 870,
+   "lean_files": 91,
+   "lean_lines": 102887,
+   "toolchain": "leanprover/lean4:v4.37.1",
+   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "david44hello/paper_polyhedral_billiards_weak_mixing",
+    "path": "lean",
+    "commit": "36c270088861bd04d4b83740183d8072bf446f20",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 964,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [
+     "lean/PolyhedralBilliards/ExternalInputs.lean"
+    ],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 6812,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 1801,
+     "definitions": 620,
+     "types": 31,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 1801,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "PolyhedralBilliards.corollary_1_4_container_filling",
+       "statement": "∀ {d : ℕ} {hd : 2 ≤ d} (Q : PolyhedralBilliards.BoundedPolytope d hd) (ρ : PolyhedralBilliards.BilliardPhase d → ℝ),\n  MeasureTheory.Integrable ρ (PolyhedralBilliards.billiardMeasure Q) →\n    (∀ᵐ (z : PolyhedralBilliards.BilliardPhase d) ∂PolyhedralBilliards.billiardMeasure Q, 0 ≤ ρ z) →\n      ∫ (z : PolyhedralBilliards.EuclideanVec d × ↑(Metric.sphere 0 1)), ρ z ∂PolyhedralBilliards.billiardMeasure Q =\n          1 →\n        ∃ J,\n          PolyhedralBilliards.HasDensityOne J ∧\n            ∀ (A : Set (PolyhedralBilliards.EuclideanVec d)),\n              MeasureTheory.NullMeasurableSet A MeasureTheory.volume →\n                A ⊆ Q.carrier →\n                  Filter.Tendsto\n                    (fun t =>\n                      ∫ (z : PolyhedralBilliards.EuclideanVec d × ↑(Metric.sphere 0 1)),\n                        A.indicator (fun x => 1) (PolyhedralBilliards.billiardFlowMap Q t z).1 *\n                          ρ z ∂PolyhedralBilliards.billiardMeasure Q)\n                    (Filter.atTop ⊓ Filter.principal J)\n                    (nhds ((MeasureTheory.volume A).toReal / (MeasureTheory.volume Q.carrier).toReal))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "2 ≤ d",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ_int",
+         "type": "MeasureTheory.Integrable ρ (PolyhedralBilliards.billiardMeasure Q)",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ_nonneg",
+         "type": "∀ᵐ (z : PolyhedralBilliards.BilliardPhase d) ∂PolyhedralBilliards.billiardMeasure Q, 0 ≤ ρ z",
+         "type_truncated": false
+        },
+        {
+         "name": "hρ_one",
+         "type": "∫ (z : PolyhedralBilliards.EuclideanVec d × ↑(Metric.sphere 0 1)), ρ z ∂PolyhedralBilliards.billiardMeasure Q = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PolyhedralBilliards.corollary_5_5_several_particles",
+       "statement": "∀ {d : ℕ} {hd : 2 ≤ d} (Q : PolyhedralBilliards.BoundedPolytope d hd) (k : ℕ),\n  1 ≤ k →\n    ∀ᵐ (z :\n      Fin k →\n        PolyhedralBilliards.EuclideanVec d ×\n          ↑(Metric.sphere 0 1)) ∂MeasureTheory.Measure.pi fun x => PolyhedralBilliards.billiardMeasure Q,\n      (∀ (i : Fin k), Nonempty (PolyhedralBilliards.BilliardFlightChain Q (z i))) ∧\n        ∀ (φ : (Fin k → PolyhedralBilliards.EuclideanVec d) → ℝ),\n          ContinuousOn φ (Set.univ.pi fun x => Q.carrier) →\n            Filter.Tendsto\n              (fun T => T⁻¹ * ∫ (t : ℝ) in 0..T, φ fun i => (PolyhedralBilliards.billiardFlowMap Q t (z i)).1)\n              Filter.atTop\n              (nhds\n                (((MeasureTheory.volume Q.carrier).toReal ^ k)⁻¹ *\n                  ∫ (y : Fin k → PolyhedralBilliards.EuclideanVec d) in Set.univ.pi fun x => Q.carrier, φ y))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "2 ≤ d",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "1 ≤ k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PolyhedralBilliards.theorem_1_1_uniform_distribution",
+       "statement": "∀ {d : ℕ} {hd : 2 ≤ d} (Q : PolyhedralBilliards.BoundedPolytope d hd),\n  ∀ᵐ (z : PolyhedralBilliards.BilliardPhase d) ∂PolyhedralBilliards.billiardMeasure Q,\n    Nonempty (PolyhedralBilliards.BilliardFlightChain Q z) ∧\n      ∀ (φ : PolyhedralBilliards.EuclideanVec d → ℝ),\n        ContinuousOn φ Q.carrier →\n          Filter.Tendsto (fun T => T⁻¹ * ∫ (t : ℝ) in 0..T, φ (PolyhedralBilliards.billiardFlowMap Q t z).1)\n            Filter.atTop\n            (nhds\n              ((MeasureTheory.volume Q.carrier).toReal⁻¹ *\n                ∫ (y : PolyhedralBilliards.EuclideanVec d) in Q.carrier, φ y))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "2 ≤ d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PolyhedralBilliards.theorem_1_2_polytope_wm",
+       "statement": "∀ {d : ℕ} {hd : 2 ≤ d} (Q : PolyhedralBilliards.BoundedPolytope d hd),\n  ∃ Φ_Q,\n    (∀ (t : ℝ), Φ_Q.flow t =ᵐ[PolyhedralBilliards.billiardMeasure Q] PolyhedralBilliards.billiardFlowMap Q t) ∧\n      (Φ_Q.IsWeaklyMixing ↔ Φ_Q.IsErgodic) ∧\n        (Φ_Q.IsErgodic ↔ Dense ↑(PolyhedralBilliards.facetReflectionGroup Q)) ∧\n          (Dense ↑(PolyhedralBilliards.facetReflectionGroup Q) ↔\n            (↑(PolyhedralBilliards.facetReflectionGroup Q)).Infinite ∧\n              PolyhedralBilliards.ActsIrreducibly (PolyhedralBilliards.facetReflectionGroup Q))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "2 ≤ d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PolyhedralBilliards.theorem_1_3_polytope_spectrum",
+       "statement": "∀ {d : ℕ} {hd : 2 ≤ d} (Q : PolyhedralBilliards.BoundedPolytope d hd),\n  ∃ Φ_Q,\n    (∀ (t : ℝ), Φ_Q.flow t =ᵐ[PolyhedralBilliards.billiardMeasure Q] PolyhedralBilliards.billiardFlowMap Q t) ∧\n      (∀ (lam : ℝ), lam ≠ 0 → Φ_Q.eigenspace lam = ⊥) ∧\n        (∀ (g : ↥(MeasureTheory.Lp ℂ 2 (PolyhedralBilliards.billiardMeasure Q))),\n            g ∈ Φ_Q.eigenspace 0 ↔\n              ∃ c ∈ PolyhedralBilliards.sphereInvariantSubspace d (PolyhedralBilliards.facetReflectionGroup Q),\n                ↑↑g =ᵐ[PolyhedralBilliards.billiardMeasure Q] fun p => ↑↑c p.2) ∧\n          Nonempty\n            (↥(Φ_Q.eigenspace 0) ≃ₗᵢ[ℂ]\n              ↥(PolyhedralBilliards.sphereInvariantSubspace d (PolyhedralBilliards.facetReflectionGroup Q)))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "2 ≤ d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "PolyhedralBilliards.theorem_5_4_reflection_density",
+       "statement": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E],\n  2 ≤ Module.finrank ℝ E →\n    ∀ (S : Set E) (hS : ∀ u ∈ S, ‖u‖ = 1),\n      Dense ↑(PolyhedralBilliards.reflectionSubgroup S hS) ↔\n        (↑(PolyhedralBilliards.reflectionSubgroup S hS)).Infinite ∧\n          PolyhedralBilliards.ActsIrreducibly (PolyhedralBilliards.reflectionSubgroup S hS)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.MainResults.2182590739._hygCtx._hyg.12",
+         "type": "FiniteDimensional ℝ E",
+         "type_truncated": false
+        },
+        {
+         "name": "hdim",
+         "type": "2 ≤ Module.finrank ℝ E",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "∀ u ∈ S, ‖u‖ = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClosedSubgroup.commutator_mem_lieAlgebra",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [inst_1 : NormedAlgebra ℝ 𝔸] [inst_2 : CompleteSpace 𝔸] {H : ClosedSubgroup 𝔸ˣ}\n  {X Y : 𝔸}, X ∈ H.lieAlgebra → Y ∈ H.lieAlgebra → X * Y - Y * X ∈ H.lieAlgebra",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.894522271._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        },
+        {
+         "name": "hX",
+         "type": "X ∈ H.lieAlgebra",
+         "type_truncated": false
+        },
+        {
+         "name": "hY",
+         "type": "Y ∈ H.lieAlgebra",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClosedSubgroup.expUnit_mem_of_mem_lieAlgebra",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [inst_1 : NormedAlgebra ℝ 𝔸] [inst_2 : CompleteSpace 𝔸] {H : ClosedSubgroup 𝔸ˣ}\n  {X : 𝔸}, X ∈ H.lieAlgebra → NormedSpace.expUnit X ∈ H",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.3762150523._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        },
+        {
+         "name": "hX",
+         "type": "X ∈ H.lieAlgebra",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClosedSubgroup.isClosed_lieAlgebra",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [inst_1 : NormedAlgebra ℝ 𝔸] [inst_2 : CompleteSpace 𝔸] (H : ClosedSubgroup 𝔸ˣ),\n  IsClosed ↑H.lieAlgebra",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.3494430853._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClosedSubgroup.lieAlgebra_mono",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [inst_1 : NormedAlgebra ℝ 𝔸] [inst_2 : CompleteSpace 𝔸]\n  {H K : ClosedSubgroup 𝔸ˣ}, H ≤ K → H.lieAlgebra ≤ K.lieAlgebra",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.1786666624._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "H ≤ K",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ H.lieAlgebra",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClosedSubgroup.lieSubalgebra_toSubmodule",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [inst_1 : NormedAlgebra ℝ 𝔸] [inst_2 : CompleteSpace 𝔸] {H : ClosedSubgroup 𝔸ˣ},\n  H.lieSubalgebra.toSubmodule = H.lieAlgebra",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.450922661._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClosedSubgroup.mem_lieAlgebra",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [inst_1 : NormedAlgebra ℝ 𝔸] [inst_2 : CompleteSpace 𝔸] {H : ClosedSubgroup 𝔸ˣ}\n  {X : 𝔸}, X ∈ H.lieAlgebra ↔ ∀ (t : ℝ), NormedSpace.expUnit (t • X) ∈ H",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.2530352197._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClosedSubgroup.mem_lieAlgebra_of_hasDerivAt",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [inst_1 : NormedAlgebra ℝ 𝔸] [inst_2 : CompleteSpace 𝔸] {H : ClosedSubgroup 𝔸ˣ}\n  {γ : ℝ → 𝔸ˣ} {D : 𝔸},\n  γ 0 = 1 → HasDerivAt (fun s => ↑(γ s)) D 0 → (∀ᶠ (s : ℝ) in nhdsWithin 0 {0}ᶜ, γ s ∈ H) → D ∈ H.lieAlgebra",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.91893764._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        },
+        {
+         "name": "h1",
+         "type": "γ 0 = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ",
+         "type": "HasDerivAt (fun s => ↑(γ s)) D 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hmem",
+         "type": "∀ᶠ (s : ℝ) in nhdsWithin 0 {0}ᶜ, γ s ∈ H",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClosedSubgroup.mem_lieAlgebra_of_tendsto",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [inst_1 : NormedAlgebra ℝ 𝔸] [inst_2 : CompleteSpace 𝔸] {H : ClosedSubgroup 𝔸ˣ}\n  {ι : Type u_2} {l : Filter ι} [l.NeBot] {A : ι → 𝔸} {c : ι → ℝ} {Y : 𝔸},\n  Filter.Tendsto A l (nhds 0) →\n    Filter.Tendsto (fun i => c i • A i) l (nhds Y) → (∀ᶠ (i : ι) in l, NormedSpace.expUnit (A i) ∈ H) → Y ∈ H.lieAlgebra",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.1395201031._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.1395201031._hygCtx._hyg.23",
+         "type": "l.NeBot",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "Filter.Tendsto A l (nhds 0)",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "Filter.Tendsto (fun i => c i • A i) l (nhds Y)",
+         "type_truncated": false
+        },
+        {
+         "name": "hmem",
+         "type": "∀ᶠ (i : ι) in l, NormedSpace.expUnit (A i) ∈ H",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClosedSubgroup.mem_lieSubalgebra",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [inst_1 : NormedAlgebra ℝ 𝔸] [inst_2 : CompleteSpace 𝔸] {H : ClosedSubgroup 𝔸ˣ}\n  {X : 𝔸}, X ∈ H.lieSubalgebra ↔ X ∈ H.lieAlgebra",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.2233642132._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClosedSubgroup.units_conj_mem_lieAlgebra",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [inst_1 : NormedAlgebra ℝ 𝔸] [inst_2 : CompleteSpace 𝔸] {H : ClosedSubgroup 𝔸ˣ}\n  {u : 𝔸ˣ}, u ∈ H → ∀ {X : 𝔸}, X ∈ H.lieAlgebra → ↑u * X * ↑u⁻¹ ∈ H.lieAlgebra",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.1173379879._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "u ∈ H",
+         "type_truncated": false
+        },
+        {
+         "name": "hX",
+         "type": "X ∈ H.lieAlgebra",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Filter.Tendsto.expUnit",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸] {α : Type u_2} {l : Filter α} {f : α → 𝔸}\n  {a : 𝔸},\n  Filter.Tendsto f l (nhds a) → Filter.Tendsto (fun x => NormedSpace.expUnit (f x)) l (nhds (NormedSpace.expUnit a))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.403777703._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "Filter.Tendsto f l (nhds a)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (NormedSpace.expUnit a)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.corollary_diatomic_no_H4_exception",
+       "statement": "(HardPointClassification.h4IntervalList.all fun t =>\n    !HardPointClassification.isDiatomicIntervalN4 t.1 t.2.1 t.2.2.1 t.2.2.2) =\n  true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.cryst_step_half",
+       "statement": "∀ (m : ℕ), (2 * (m + 2) - 2 * (m + 1)) * (m + 2) = 1 * (2 * (m + 2))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.cryst_step_quarter",
+       "statement": "∀ (m : ℕ), (4 * (m + 2) - 2 * (m + 1)) * (2 * (m + 2)) = (m + 3) * (4 * (m + 2))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.explicit_H3_ring_N4_embedding_verified",
+       "statement": "have r1 := (HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0);\nhave r2 := (-HardPointClassification.zPhi2, -HardPointClassification.zInvPhi2, -HardPointClassification.z2);\nhave r3 := (HardPointClassification.z0, HardPointClassification.z4, HardPointClassification.z0);\nhave r4 := (-HardPointClassification.zInvPhi2, -HardPointClassification.z2, HardPointClassification.zPhi2);\n(([r1, r2, r3, r4].all fun v =>\n                      HardPointClassification.isH3Root4 v &&\n                        HardPointClassification.dot3 v v == HardPointClassification.Z5.ofInt 16) &&\n                    HardPointClassification.dot3 r1 r2 ==\n                      -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.plus.s4 &&\n                  HardPointClassification.dot3 r2 r3 ==\n                    -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.minus.s4 &&\n                HardPointClassification.dot3 r3 r4 ==\n                  -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.zero.s4 &&\n              HardPointClassification.dot3 r4 r1 ==\n                -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.minus.s4 &&\n            HardPointClassification.dot3 r1 r3 == HardPointClassification.z0 &&\n          HardPointClassification.dot3 r2 r4 == HardPointClassification.z0 &&\n        HardPointClassification.zPhi2 * r1.1 + HardPointClassification.zPhi2 * r2.1 +\n              HardPointClassification.z2 * r3.1 +\n            HardPointClassification.z2 * r4.1 ==\n          HardPointClassification.z0 &&\n      HardPointClassification.zPhi2 * r1.2.1 + HardPointClassification.zPhi2 * r2.2.1 +\n            HardPointClassification.z2 * r3.2.1 +\n          HardPointClassification.z2 * r4.2.1 ==\n        HardPointClassification.z0 &&\n    decide\n      ((HardPointClassification.zPhi2 * r1.2.2 + HardPointClassification.zPhi2 * r2.2.2 +\n              HardPointClassification.z2 * r3.2.2 +\n            HardPointClassification.z2 * r4.2.2 ==\n          HardPointClassification.z0) =\n        true)) =\n  true",
+       "expanded_statement": "(([(HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0),\n                          (-HardPointClassification.zPhi2, -HardPointClassification.zInvPhi2,\n                            -HardPointClassification.z2),\n                          (HardPointClassification.z0, HardPointClassification.z4, HardPointClassification.z0),\n                          (-HardPointClassification.zInvPhi2, -HardPointClassification.z2,\n                            HardPointClassification.zPhi2)].all\n                      fun v =>\n                      HardPointClassification.isH3Root4 v &&\n                        HardPointClassification.dot3 v v == HardPointClassification.Z5.ofInt 16) &&\n                    HardPointClassification.dot3\n                        (HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0)\n                        (-HardPointClassification.zPhi2, -HardPointClassification.zInvPhi2,\n                          -HardPointClassification.z2) ==\n                      -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.plus.s4 &&\n                  HardPointClassification.dot3\n                      (-HardPointClassification.zPhi2, -HardPointClassification.zInvPhi2, -HardPointClassification.z2)\n                      (HardPointClassification.z0, HardPointClassification.z4, HardPointClassification.z0) ==\n                    -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.minus.s4 &&\n                HardPointClassification.dot3\n                    (HardPointClassification.z0, HardPointClassification.z4, HardPointClassification.z0)\n                    (-HardPointClassification.zInvPhi2, -HardPointClassification.z2, HardPointClassification.zPhi2) ==\n                  -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.zero.s4 &&\n              HardPointClassification.dot3\n                  (-HardPointClassification.zInvPhi2, -HardPointClassification.z2, HardPointClassification.zPhi2)\n                  (HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0) ==\n                -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.minus.s4 &&\n            HardPointClassification.dot3\n                (HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0)\n                (HardPointClassification.z0, HardPointClassification.z4, HardPointClassification.z0) ==\n              HardPointClassification.z0 &&\n          HardPointClassification.dot3\n              (-HardPointClassification.zPhi2, -HardPointClassification.zInvPhi2, -HardPointClassification.z2)\n              (-HardPointClassification.zInvPhi2, -HardPointClassification.z2, HardPointClassification.zPhi2) ==\n            HardPointClassification.z0 &&\n        HardPointClassification.zPhi2 *\n                  (HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0).1 +\n                HardPointClassification.zPhi2 *\n                  (-HardPointClassification.zPhi2, -HardPointClassification.zInvPhi2, -HardPointClassification.z2).1 +\n              HardPointClassification.z2 *\n                (HardPointClassification.z0, HardPointClassification.z4, HardPointClassification.z0).1 +\n            HardPointClassification.z2 *\n              (-HardPointClassification.zInvPhi2, -HardPointClassification.z2, HardPointClassification.zPhi2).1 ==\n          HardPointClassification.z0 &&\n      HardPointClassification.zPhi2 *\n                (HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0).2.1 +\n              HardPointClassification.zPhi2 *\n                (-HardPointClassification.zPhi2, -HardPointClassification.zInvPhi2, -HardPointClassification.z2).2.1 +\n            HardPointClassification.z2 *\n              (HardPointClassification.z0, HardPointClassification.z4, HardPointClassification.z0).2.1 +\n          HardPointClassification.z2 *\n            (-HardPointClassification.zInvPhi2, -HardP",
+       "expanded_statement_truncated": true,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.explicit_H4_interval_embeddings_verified",
+       "statement": "(HardPointClassification.checkH4Path\n          [(HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0,\n              HardPointClassification.z0),\n            (-HardPointClassification.z2, HardPointClassification.z0, HardPointClassification.zInvPhi2,\n              -HardPointClassification.zPhi2),\n            (HardPointClassification.z0, HardPointClassification.z0, -HardPointClassification.z4,\n              HardPointClassification.z0),\n            (HardPointClassification.z0, -HardPointClassification.z2, HardPointClassification.zPhi2,\n              HardPointClassification.zInvPhi2),\n            (HardPointClassification.z0, HardPointClassification.z4, HardPointClassification.z0,\n              HardPointClassification.z0)]\n          [HardPointClassification.HVal.zero, HardPointClassification.HVal.minus, HardPointClassification.HVal.plus,\n            HardPointClassification.HVal.zero] &&\n        HardPointClassification.checkH4Path\n          [(HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0,\n              HardPointClassification.z0),\n            (-HardPointClassification.zInvPhi2, HardPointClassification.z2, HardPointClassification.z0,\n              HardPointClassification.zPhi2),\n            (HardPointClassification.z0, -HardPointClassification.z4, HardPointClassification.z0,\n              HardPointClassification.z0),\n            (HardPointClassification.z0, HardPointClassification.zPhi2, -HardPointClassification.zInvPhi2,\n              -HardPointClassification.z2),\n            (HardPointClassification.z0, HardPointClassification.z0, HardPointClassification.z4,\n              HardPointClassification.z0)]\n          [HardPointClassification.HVal.minus, HardPointClassification.HVal.zero, HardPointClassification.HVal.plus,\n            HardPointClassification.HVal.minus] &&\n      HardPointClassification.checkH4Path\n        [(HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0,\n            HardPointClassification.z0),\n          (-HardPointClassification.zInvPhi2, HardPointClassification.z2, HardPointClassification.z0,\n            HardPointClassification.zPhi2),\n          (HardPointClassification.z0, -HardPointClassification.z4, HardPointClassification.z0,\n            HardPointClassification.z0),\n          (HardPointClassification.z0, HardPointClassification.z2, HardPointClassification.zPhi2,\n            -HardPointClassification.zInvPhi2),\n          (HardPointClassification.z0, HardPointClassification.z0, -HardPointClassification.z4,\n            HardPointClassification.z0)]\n        [HardPointClassification.HVal.minus, HardPointClassification.HVal.zero, HardPointClassification.HVal.zero,\n          HardPointClassification.HVal.plus] &&\n    decide\n      (HardPointClassification.checkH4Path\n          [(HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0,\n              HardPointClassification.z0),\n            (-HardPointClassification.zPhi2, -HardPointClassification.z2, -HardPointClassification.zInvPhi2,\n              HardPointClassification.z0),\n            (HardPointClassification.z0, HardPointClassification.z0, HardPointClassification.z4,\n              HardPointClassification.z0),\n            (HardPointClassification.z0, HardPointClassification.z2, -HardPointClassification.zPhi2,\n              -HardPointClassification.zInvPhi2),\n            (HardPointClassification.z0, HardPointClassification.z0, HardPointClassification.z0,\n              HardPointClassification.z4)]\n          [HardPointClassification.HVal.plus, HardPointClassification.HVal.minus, HardPointClassification.HVal.plus,\n            HardPointClassification.HVal.minus] =\n        true)) =\n  true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.explicit_H4_ring_N5_embedding_verified",
+       "statement": "have r1 :=\n  (HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0, HardPointClassification.z0);\nhave r2 :=\n  (-HardPointClassification.zPhi2, -HardPointClassification.z2, -HardPointClassification.zInvPhi2,\n    HardPointClassification.z0);\nhave r3 :=\n  (HardPointClassification.z0, HardPointClassification.z0, HardPointClassification.z4, HardPointClassification.z0);\nhave r4 :=\n  (HardPointClassification.z0, HardPointClassification.zInvPhi2, -HardPointClassification.z2,\n    -HardPointClassification.zPhi2);\nhave r5 :=\n  (-HardPointClassification.zInvPhi2, HardPointClassification.z2, HardPointClassification.z0,\n    HardPointClassification.zPhi2);\n(([r1, r2, r3, r4, r5].all fun v =>\n                                HardPointClassification.isH4Root4 v &&\n                                  HardPointClassification.dot4 v v == HardPointClassification.Z5.ofInt 16) &&\n                              HardPointClassification.dot4 r1 r2 ==\n                                -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.plus.s4 &&\n                            HardPointClassification.dot4 r2 r3 ==\n                              -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.minus.s4 &&\n                          HardPointClassification.dot4 r3 r4 ==\n                            -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.zero.s4 &&\n                        HardPointClassification.dot4 r4 r5 ==\n                          -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.zero.s4 &&\n                      HardPointClassification.dot4 r5 r1 ==\n                        -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.minus.s4 &&\n                    HardPointClassification.dot4 r1 r3 == HardPointClassification.z0 &&\n                  HardPointClassification.dot4 r1 r4 == HardPointClassification.z0 &&\n                HardPointClassification.dot4 r2 r4 == HardPointClassification.z0 &&\n              HardPointClassification.dot4 r2 r5 == HardPointClassification.z0 &&\n            HardPointClassification.dot4 r3 r5 == HardPointClassification.z0 &&\n          HardPointClassification.zPhi2 * r1.1 + HardPointClassification.zPhi2 * r2.1 +\n                  HardPointClassification.z2 * r3.1 +\n                HardPointClassification.z2 * r4.1 +\n              HardPointClassification.z2 * r5.1 ==\n            HardPointClassification.z0 &&\n        HardPointClassification.zPhi2 * r1.2.1 + HardPointClassification.zPhi2 * r2.2.1 +\n                HardPointClassification.z2 * r3.2.1 +\n              HardPointClassification.z2 * r4.2.1 +\n            HardPointClassification.z2 * r5.2.1 ==\n          HardPointClassification.z0 &&\n      HardPointClassification.zPhi2 * r1.2.2.1 + HardPointClassification.zPhi2 * r2.2.2.1 +\n              HardPointClassification.z2 * r3.2.2.1 +\n            HardPointClassification.z2 * r4.2.2.1 +\n          HardPointClassification.z2 * r5.2.2.1 ==\n        HardPointClassification.z0 &&\n    decide\n      ((HardPointClassification.zPhi2 * r1.2.2.2 + HardPointClassification.zPhi2 * r2.2.2.2 +\n                HardPointClassification.z2 * r3.2.2.2 +\n              HardPointClassification.z2 * r4.2.2.2 +\n            HardPointClassification.z2 * r5.2.2.2 ==\n          HardPointClassification.z0) =\n        true)) =\n  true",
+       "expanded_statement": "(([(HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0, HardPointClassification.z0),\n                                    (-HardPointClassification.zPhi2, -HardPointClassification.z2,\n                                      -HardPointClassification.zInvPhi2, HardPointClassification.z0),\n                                    (HardPointClassification.z0, HardPointClassification.z0, HardPointClassification.z4,\n                                      HardPointClassification.z0),\n                                    (HardPointClassification.z0, HardPointClassification.zInvPhi2,\n                                      -HardPointClassification.z2, -HardPointClassification.zPhi2),\n                                    (-HardPointClassification.zInvPhi2, HardPointClassification.z2,\n                                      HardPointClassification.z0, HardPointClassification.zPhi2)].all\n                                fun v =>\n                                HardPointClassification.isH4Root4 v &&\n                                  HardPointClassification.dot4 v v == HardPointClassification.Z5.ofInt 16) &&\n                              HardPointClassification.dot4\n                                  (HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0,\n                                    HardPointClassification.z0)\n                                  (-HardPointClassification.zPhi2, -HardPointClassification.z2,\n                                    -HardPointClassification.zInvPhi2, HardPointClassification.z0) ==\n                                -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.plus.s4 &&\n                            HardPointClassification.dot4\n                                (-HardPointClassification.zPhi2, -HardPointClassification.z2,\n                                  -HardPointClassification.zInvPhi2, HardPointClassification.z0)\n                                (HardPointClassification.z0, HardPointClassification.z0, HardPointClassification.z4,\n                                  HardPointClassification.z0) ==\n                              -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.minus.s4 &&\n                          HardPointClassification.dot4\n                              (HardPointClassification.z0, HardPointClassification.z0, HardPointClassification.z4,\n                                HardPointClassification.z0)\n                              (HardPointClassification.z0, HardPointClassification.zInvPhi2,\n                                -HardPointClassification.z2, -HardPointClassification.zPhi2) ==\n                            -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.zero.s4 &&\n                        HardPointClassification.dot4\n                            (HardPointClassification.z0, HardPointClassification.zInvPhi2, -HardPointClassification.z2,\n                              -HardPointClassification.zPhi2)\n                            (-HardPointClassification.zInvPhi2, HardPointClassification.z2, HardPointClassification.z0,\n                              HardPointClassification.zPhi2) ==\n                          -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.zero.s4 &&\n                      HardPointClassification.dot4\n                          (-HardPointClassification.zInvPhi2, HardPointClassification.z2, HardPointClassification.z0,\n                            HardPointClassification.zPhi2)\n                          (HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0,\n                            HardPointClassification.z0) ==\n                        -HardPointClassification.Z5.scale 4 HardPointClassification.HVal.minus.s4 &&\n                    HardPointClassification.dot4\n                        (HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0,\n                          HardPointClassification.z0)\n                        (HardPoi",
+       "expanded_statement_truncated": true,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.f4_roots_card_nodup",
+       "statement": "HardPointClassification.f4RootsList.length = 48 ∧ HardPointClassification.f4RootsList.Nodup",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.h3_roots_card_nodup",
+       "statement": "HardPointClassification.h3RootsList.length = 30 ∧ HardPointClassification.h3RootsList.Nodup",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.h4IntervalList_card",
+       "statement": "HardPointClassification.h4IntervalList.length = 10",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.h4IntervalList_nodup",
+       "statement": "HardPointClassification.h4IntervalList.Nodup",
+       "expanded_statement": "List.Pairwise (fun x1 x2 => x1 ≠ x2) HardPointClassification.h4IntervalList",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.h4_roots_card_nodup",
+       "statement": "HardPointClassification.h4RootsList.length = 120 ∧ HardPointClassification.h4RootsList.Nodup",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.h4_tau_sigma_invariance",
+       "statement": "(HardPointClassification.h4RootsList.all fun u =>\n    HardPointClassification.isH4Root4 u && HardPointClassification.dot4 u u == HardPointClassification.Z5.ofInt 16 &&\n      HardPointClassification.isH4Root4 (HardPointClassification.tauSigma u)) =\n  true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.hval_s4_sq_matches",
+       "statement": "(HardPointClassification.allHVal.all fun v => (HardPointClassification.Q5.mk' v.c2_16.a v.c2_16.b 16).eqQ v.c2) = true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.interval_N3_H3_empty",
+       "statement": "∀ (a b c : HardPointClassification.HVal), (HardPointClassification.F_val a b).eqQ c.c2 = false",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.interval_N4_H4_classification",
+       "statement": "∀ (c0 c1 c2 c3 : HardPointClassification.HVal),\n  HardPointClassification.isH4IntervalSol c0 c1 c2 c3 = true ↔ (c0, c1, c2, c3) ∈ HardPointClassification.h4IntervalList",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.lemma6_1_F4_complete",
+       "statement": "(HardPointClassification.f4RootsList.all fun u =>\n    HardPointClassification.isF4Root2 u &&\n      HardPointClassification.f4RootsList.all fun v =>\n        have nu := HardPointClassification.idot4 u u;\n        have nv := HardPointClassification.idot4 v v;\n        have d := HardPointClassification.idot4 u v;\n        have lhs := 4 * d * d;\n        have rhs := nu * nv;\n        (lhs == 0 || lhs == rhs || lhs == 2 * rhs || lhs == 4 * rhs) &&\n          match HardPointClassification.reflectF4 u v with\n          | some w => HardPointClassification.isF4Root2 w\n          | none => false) =\n  true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.lemma6_1_H3_complete",
+       "statement": "(HardPointClassification.h3RootsList.all fun u =>\n    HardPointClassification.isH3Root4 u && HardPointClassification.dot3 u u == HardPointClassification.Z5.ofInt 16 &&\n      HardPointClassification.h3RootsList.all fun v =>\n        have d := HardPointClassification.dot3 u v;\n        HardPointClassification.allowedDotSq256.contains d.sq &&\n          match HardPointClassification.reflectH3 u v with\n          | some w => HardPointClassification.isH3Root4 w\n          | none => false) =\n  true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.lemma6_1_H4_dot_e1",
+       "statement": "have e1 :=\n  (HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0, HardPointClassification.z0);\n(HardPointClassification.h4RootsList.all fun v =>\n    HardPointClassification.allowedDotSq256.contains (HardPointClassification.dot4 e1 v).sq) =\n  true",
+       "expanded_statement": "(HardPointClassification.h4RootsList.all fun v =>\n    HardPointClassification.allowedDotSq256.contains\n      (HardPointClassification.dot4\n          (HardPointClassification.z4, HardPointClassification.z0, HardPointClassification.z0,\n            HardPointClassification.z0)\n          v).sq) =\n  true",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.ring_N4_H3_detG_classification",
+       "statement": "∀ (a b c d : HardPointClassification.HVal),\n  HardPointClassification.detG4Scaled a b c d = HardPointClassification.Z5.zero ↔\n    (a, b, c, d) ∈ HardPointClassification.ringN4Allowed",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.ring_N5_H4_detG_classification",
+       "statement": "∀ (a b c d e : HardPointClassification.HVal),\n  HardPointClassification.detG5Scaled a b c d e = HardPointClassification.Z5.zero ↔\n    (a, b, c, d, e) ∈ HardPointClassification.ringN5Allowed",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HardPointClassification.table_F_exact",
+       "statement": "((HardPointClassification.F_val HardPointClassification.HVal.minus HardPointClassification.HVal.minus).eqQ\n                    (HardPointClassification.Q5.mk' 0 2 5) &&\n                  (HardPointClassification.F_val HardPointClassification.HVal.minus\n                        HardPointClassification.HVal.zero).eqQ\n                    (HardPointClassification.Q5.mk' 5 1 10) &&\n                (HardPointClassification.F_val HardPointClassification.HVal.minus HardPointClassification.HVal.plus).eqQ\n                  (HardPointClassification.Q5.mk' 5 (-1) 10) &&\n              (HardPointClassification.F_val HardPointClassification.HVal.zero HardPointClassification.HVal.minus).eqQ\n                (HardPointClassification.Q5.mk' 3 1 6) &&\n            (HardPointClassification.F_val HardPointClassification.HVal.zero HardPointClassification.HVal.zero).eqQ\n              (HardPointClassification.Q5.mk' 2 0 3) &&\n          (HardPointClassification.F_val HardPointClassification.HVal.zero HardPointClassification.HVal.plus).eqQ\n            (HardPointClassification.Q5.mk' 3 (-1) 6) &&\n        (HardPointClassification.F_val HardPointClassification.HVal.plus HardPointClassification.HVal.minus).eqQ\n          (HardPointClassification.Q5.mk' 5 1 10) &&\n      (HardPointClassification.F_val HardPointClassification.HVal.plus HardPointClassification.HVal.zero).eqQ\n        (HardPointClassification.Q5.mk' 5 (-1) 10) &&\n    decide\n      ((HardPointClassification.F_val HardPointClassification.HVal.plus HardPointClassification.HVal.plus).eqQ\n          (HardPointClassification.Q5.mk' 0 (-2) 5) =\n        true)) =\n  true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "NormedSpace.continuous_expUnit",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸], Continuous NormedSpace.expUnit",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.1536395313._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "NormedSpace.exists_hasDerivAt_exp_eq",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [inst_1 : NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] {γ : ℝ → 𝔸} {D : 𝔸},\n  γ 0 = 1 → HasDerivAt γ D 0 → ∃ Z, Z 0 = 0 ∧ HasDerivAt Z D 0 ∧ ∀ᶠ (s : ℝ) in nhds 0, NormedSpace.exp (Z s) = γ s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.3464813579._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        },
+        {
+         "name": "h1",
+         "type": "γ 0 = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ",
+         "type": "HasDerivAt γ D 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "NormedSpace.exists_hasFDerivAt_exp_eq",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [inst_1 : NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] {E : Type u_2}\n  [inst_3 : NormedAddCommGroup E] [inst_4 : NormedSpace ℝ E] {γ : E → 𝔸} {γ' : E →L[ℝ] 𝔸} {a : E},\n  γ a = 1 → HasFDerivAt γ γ' a → ∃ Z, Z a = 0 ∧ HasFDerivAt Z γ' a ∧ ∀ᶠ (x : E) in nhds a, NormedSpace.exp (Z x) = γ x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.742627736._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        },
+        {
+         "name": "h1",
+         "type": "γ a = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ",
+         "type": "HasFDerivAt γ γ' a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "NormedSpace.expUnit_add_of_commute",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸] {x y : 𝔸},\n  Commute x y → NormedSpace.expUnit (x + y) = NormedSpace.expUnit x * NormedSpace.expUnit y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.2504794184._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Commute x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "NormedSpace.expUnit_add_smul",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸] {R : Type u_2} [inst_3 : Ring R]\n  [inst_4 : _root_.Module R 𝔸] [IsScalarTower R 𝔸 𝔸] [SMulCommClass R 𝔸 𝔸] (s t : R) (x : 𝔸),\n  NormedSpace.expUnit ((s + t) • x) = NormedSpace.expUnit (s • x) * NormedSpace.expUnit (t • x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.1160402516._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.1160402516._hygCtx._hyg.23",
+         "type": "IsScalarTower R 𝔸 𝔸",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.1160402516._hygCtx._hyg.28",
+         "type": "SMulCommClass R 𝔸 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "NormedSpace.expUnit_eq_iff",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸] {x : 𝔸} {u : 𝔸ˣ},\n  NormedSpace.expUnit x = u ↔ NormedSpace.exp x = ↑u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.2975793578._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "NormedSpace.expUnit_intCast_smul",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸] {R : Type u_2} [inst_3 : Ring R]\n  [inst_4 : _root_.Module R 𝔸] (n : ℤ) (x : 𝔸), NormedSpace.expUnit (↑n • x) = NormedSpace.expUnit x ^ n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.1276487573._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "NormedSpace.expUnit_neg",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸] (x : 𝔸),\n  NormedSpace.expUnit (-x) = (NormedSpace.expUnit x)⁻¹",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.236000978._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "NormedSpace.expUnit_neg_smul",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸] {R : Type u_2} [inst_3 : Ring R]\n  [inst_4 : _root_.Module R 𝔸] (t : R) (x : 𝔸), NormedSpace.expUnit (-t • x) = (NormedSpace.expUnit (t • x))⁻¹",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.1330572101._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "NormedSpace.expUnit_nsmul",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸] (n : ℕ) (x : 𝔸),\n  NormedSpace.expUnit (n • x) = NormedSpace.expUnit x ^ n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.3033581326._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "NormedSpace.expUnit_units_conj",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸] (u : 𝔸ˣ) (x : 𝔸),\n  NormedSpace.expUnit (↑u * x * ↑u⁻¹) = u * NormedSpace.expUnit x * u⁻¹",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.364074319._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "NormedSpace.expUnit_zero",
+       "statement": "∀ {𝔸 : Type u_1} [inst : NormedRing 𝔸] [NormedAlgebra ℚ 𝔸] [CompleteSpace 𝔸], NormedSpace.expUnit 0 = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.PolyhedralBilliards.LieAlgebraClosed.321323504._hygCtx._hyg.12",
+         "type": "CompleteSpace 𝔸",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 91,
+    "lean_lines": 102887,
+    "build_seconds": 870,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T14:48:03Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52533538334"
+   }
+  }
+ ],
  "david44hello/paper_profinite-rigidity-cocompact-fuchsian-groups": [
   {
    "checked_at": "2026-12-27T21:20:50Z",
