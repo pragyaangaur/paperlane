@@ -986410,6 +986410,1528 @@
   "checked_at": "2026-12-27T02:46:46Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52045285239"
  },
+ "hxypqr/chowla-cosine-one-third-bound-lean4": {
+  "repo": "hxypqr/chowla-cosine-one-third-bound-lean4",
+  "path": "",
+  "commit": "7aca6671a4147c44a3b7b6347931db5df45529f7",
+  "toolchain": "leanprover/lean4:v4.32.1",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 193,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "Verification.txt"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "520045ab14e26149ee970e2e617ca04b09bde5d6",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 635,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 271,
+   "definitions": 60,
+   "types": 0,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 271,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "Chowla.Diagonal.avg_fluxDx_zero",
+     "statement": "\u2200 (A : Finset \u2115) (K t : \u211d),\n  (\u2200 (x : \u211d), 0 < Chowla.heat A K t x) \u2192\n    (Chowla.avg fun x =>\n        Chowla.Diagonal.fluxDx t (Chowla.heat A K t x) (Chowla.grad A t x) (Chowla.lap A t x) (Chowla.third A t x)\n          (Chowla.fourth A t x)) =\n      0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (x : \u211d), 0 < Chowla.heat A K t x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Diagonal.avg_local_estimate",
+     "statement": "\u2200 (A : Finset \u2115) (K t : \u211d),\n  0 < t \u2192\n    (\u2200 (x : \u211d), 0 < Chowla.heat A K t x) \u2192\n      (Chowla.avg fun x => Chowla.heat A K (2 * t) x * Chowla.grad A t x ^ 2 / Chowla.heat A K t x) \u2264\n        (Chowla.avg fun x =>\n            Chowla.Diagonal.quad t (Chowla.grad A t x) (Chowla.third A t x)\n              (Chowla.Diagonal.remainder t (Chowla.heat A K t x) (Chowla.heat A K (2 * t) x) (Chowla.lap A t x)\n                (Chowla.fourth A t x))) -\n          Chowla.avg fun x =>\n            Chowla.Diagonal.correctionDt t (Chowla.heat A K t x) (Chowla.grad A t x) (Chowla.lap A t x)\n              (Chowla.third A t x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (x : \u211d), 0 < Chowla.heat A K t x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Diagonal.avg_quad",
+     "statement": "\u2200 (A : Finset \u2115),\n  (\u2200 a \u2208 A, 0 < a) \u2192\n    \u2200 (K t : \u211d),\n      0 < t \u2192\n        (Chowla.avg fun x =>\n            Chowla.Diagonal.quad t (Chowla.grad A t x) (Chowla.third A t x)\n              (Chowla.Diagonal.remainder t (Chowla.heat A K t x) (Chowla.heat A K (2 * t) x) (Chowla.lap A t x)\n                (Chowla.fourth A t x))) \u2264\n          \u2211 a \u2208 A, 2 * Chowla.Diagonal.cost (t * \u2191a ^ 2) * \u2191a ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Diagonal.correction_deriv",
+     "statement": "\u2200 {f g : \u211d \u2192 \u211d} {t a z : \u211d},\n  HasDerivAt f a t \u2192\n    HasDerivAt g z t \u2192\n      0 < f t \u2192\n        HasDerivAt (fun s => Chowla.Diagonal.correction s (f s) (g s)) (Chowla.Diagonal.correctionDt t (f t) (g t) a z)\n          t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "HasDerivAt f a t",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "HasDerivAt g z t",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 < f t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Diagonal.cost_bound",
+     "statement": "\u2200 {y : \u211d},\n  0 < y \u2192\n    (607 / 486 - 22 / 81 * y + 2 / 27 * y ^ 2 + 81 / 8 / y * Chowla.Diagonal.residual y ^ 2) * Real.exp (-y) ^ 2 \u2264\n      Chowla.Diagonal.cost y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hy",
+       "type": "0 < y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Diagonal.cost_nonneg",
+     "statement": "\u2200 {y : \u211d}, 0 < y \u2192 0 \u2264 Chowla.Diagonal.cost y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hy",
+       "type": "0 < y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Diagonal.flux_deriv",
+     "statement": "\u2200 {f g a z : \u211d \u2192 \u211d} {x d : \u211d} (t : \u211d),\n  HasDerivAt f (g x) x \u2192\n    HasDerivAt g (a x) x \u2192\n      HasDerivAt a (z x) x \u2192\n        HasDerivAt z d x \u2192\n          0 < f x \u2192\n            HasDerivAt (fun y => Chowla.Diagonal.flux t (f y) (g y) (a y) (z y))\n              (Chowla.Diagonal.fluxDx t (f x) (g x) (a x) (z x) d) x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "HasDerivAt f (g x) x",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "HasDerivAt g (a x) x",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "HasDerivAt a (z x) x",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "HasDerivAt z d x",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 < f x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Diagonal.local_estimate",
+     "statement": "\u2200 (t u w X A Z D : \u211d),\n  0 < t \u2192\n    0 < u \u2192\n      w * X ^ 2 / u \u2264\n        Chowla.Diagonal.quad t X Z (Chowla.Diagonal.remainder t u w A D) + Chowla.Diagonal.fluxDx t u X A Z D -\n          Chowla.Diagonal.correctionDt t u X A Z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "0 < u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Diagonal.mode_deriv",
+     "statement": "\u2200 (y : \u211d), HasDerivAt Chowla.Diagonal.mode (-Chowla.Diagonal.cost y) y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Diagonal.mode_limit",
+     "statement": "Filter.Tendsto Chowla.Diagonal.mode Filter.atTop (nhds 0)",
+     "expanded_statement": "\u2200 \u2983U : Set \u211d\u2984, U \u2208 nhds 0 \u2192 U \u2208 Filter.map Chowla.Diagonal.mode Filter.atTop",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Diagonal.mode_nonneg",
+     "statement": "\u2200 {y : \u211d}, 0 \u2264 y \u2192 0 \u2264 Chowla.Diagonal.mode y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hy",
+       "type": "0 \u2264 y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Diagonal.mode_zero",
+     "statement": "Chowla.Diagonal.mode 0 = 316199 / 544320",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.B_hessian",
+     "statement": "\u2200 (x y p q : \u211d),\n  0 < x \u2192\n    max y 0 * p ^ 2 / x \u2264\n      (Chowla.Sharp.Bxx x y * p + Chowla.Sharp.Bxy x y * q) * p +\n        (Chowla.Sharp.Bxy x y * p + Chowla.Sharp.Byy x y * q) * (2 * q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "0 < x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.B_lower",
+     "statement": "\u2200 (x y : \u211d), 0 < x \u2192 x ^ 2 / 2 \u2264 Chowla.Sharp.B x y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "0 < x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.B_upper",
+     "statement": "\u2200 (x y : \u211d), 0 < x \u2192 Chowla.Sharp.B x y \u2264 x ^ 2 / 2 + 7 / 4 * y ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "0 < x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.balance",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d),\n  (\u2200 a \u2208 A, 0 \u2264 d a) \u2192\n    (\u2200 a \u2208 A, 0 < a) \u2192\n      \u2200 (K : \u211d),\n        0 < K \u2192\n          (\u2200 (t : \u211d), 0 \u2264 t \u2192 \u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x) \u2192\n            \u2200 (D C : \u211d \u2192 \u211d),\n              ContinuousOn D (Set.Ici 0) \u2192\n                ContinuousOn C (Set.Ici 0) \u2192\n                  (\u2200 (t : \u211d), 0 \u2264 t \u2192 0 \u2264 D t) \u2192\n                    (\u2200 (t : \u211d), 0 \u2264 t \u2192 0 \u2264 C t) \u2192\n                      (\u2200 (t : \u211d),\n                          0 < t \u2192\n                            DifferentiableAt \u211d D t \u2227\n                              ((Chowla.avg fun x =>\n                                    Chowla.Weighted.heat A d K (2 * t) x * Chowla.Weighted.grad A d t x ^ 2 /\n                                      Chowla.Weighted.heat A d K t x) +\n                                  Chowla.avg fun x =>\n                                    max (Chowla.Weighted.heat A (fun a => d a ^ 2 - d a) 0 (2 * t) x) 0 *\n                                        Chowla.Weighted.grad A d t x ^ 2 /\n                                      Chowla.Weighted.heat A d K t x) \u2264\n                                -deriv D t) \u2192\n                        (\u2200 (t : \u211d),\n                            0 < t \u2192\n                              HasDerivAt C\n                                (-Chowla.avg fun x =>\n                                    (Chowla.test (Chowla.Weighted.heat A d K t) (Chowla.Weighted.grad A d t) (K ^ 2) x -\n                                        Chowla.Weighted.grad A d t x) ^\n                                      2)\n                                t) \u2192\n                          4 / 3 * \u2211 a \u2208 A, d a ^ 3 \u2264\n                            D 0 + 1 / 320 * \u2211 a \u2208 A, d a ^ 2 + 1 / 640 * \u2211 a \u2208 A, d a ^ 4 + 1360 * C 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "\u2200 a \u2208 A, 0 \u2264 d a",
+       "type_truncated": false
+      },
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "0 < K",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (t : \u211d), 0 \u2264 t \u2192 \u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x",
+       "type_truncated": false
+      },
+      {
+       "name": "hDc",
+       "type": "ContinuousOn D (Set.Ici 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "hCc",
+       "type": "ContinuousOn C (Set.Ici 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "hDp",
+       "type": "\u2200 (t : \u211d), 0 \u2264 t \u2192 0 \u2264 D t",
+       "type_truncated": false
+      },
+      {
+       "name": "hCp",
+       "type": "\u2200 (t : \u211d), 0 \u2264 t \u2192 0 \u2264 C t",
+       "type_truncated": false
+      },
+      {
+       "name": "hD",
+       "type": "\u2200 (t : \u211d),\n  0 < t \u2192\n    DifferentiableAt \u211d D t \u2227\n      ((Chowla.avg fun x =>\n            Chowla.Weighted.heat A d K (2 * t) x * Chowla.Weighted.grad A d t x ^ 2 / Chowla.Weighted.heat A d K t x) +\n          Chowla.avg fun x =>\n            max (Chowla.Weighted.heat A (fun a => d a ^ 2 - d a) 0 (2 * t) x) 0 * Chowla.Weighted.grad A d t x ^ 2 /\n              Chowla.Weighted.heat A d K t x) \u2264\n        -deriv D t",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "\u2200 (t : \u211d),\n  0 < t \u2192\n    HasDerivAt C\n      (-Chowla.avg fun x =>\n          (Chowla.test (Chowla.Weighted.heat A d K t) (Chowla.Weighted.grad A d t) (K ^ 2) x -\n              Chowla.Weighted.grad A d t x) ^\n            2)\n      t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.bellmanEnergy_defect",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d),\n  (\u2200 a \u2208 A, 0 < a) \u2192\n    \u2200 (K : \u211d),\n      (\u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K 0 x) \u2192\n        Chowla.Sharp.bellmanEnergy A d K 0 \u2264 1 / 13 * \u2211 a \u2208 A, d a ^ 2 + 91 / 2 * Chowla.Sharp.defectSq A d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K 0 x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.bellmanEnergy_nonneg",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d),\n  (\u2200 a \u2208 A, 0 < a) \u2192\n    \u2200 (K : \u211d),\n      (\u2200 (t : \u211d), 0 \u2264 t \u2192 \u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x) \u2192\n        \u2200 (t : \u211d), 0 \u2264 t \u2192 0 \u2264 Chowla.Sharp.bellmanEnergy A d K t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (t : \u211d), 0 \u2264 t \u2192 \u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.comparison",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d),\n  (\u2200 a \u2208 A, 0 < a) \u2192\n    (\u2200 a \u2208 A, 0 \u2264 d a) \u2192\n      \u2200 (K : \u211d),\n        0 < K \u2192\n          (\u2200 (t : \u211d), 0 \u2264 t \u2192 \u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x) \u2192\n            \u2200 (t : \u211d),\n              0 \u2264 t \u2192\n                (2 *\n                    Chowla.avg fun x =>\n                      Chowla.Weighted.grad A d t x * Chowla.Weighted.grad A (fun a => d a ^ 2) (2 * t) x) \u2264\n                  ((((Chowla.avg fun x =>\n                            Chowla.Weighted.heat A d K (2 * t) x * Chowla.Weighted.grad A d t x ^ 2 /\n                              Chowla.Weighted.heat A d K t x) +\n                          Chowla.avg fun x =>\n                            max (Chowla.Weighted.heat A (fun a => d a ^ 2 - d a) 0 (2 * t) x) 0 *\n                                Chowla.Weighted.grad A d t x ^ 2 /\n                              Chowla.Weighted.heat A d K t x) +\n                        1 / 320 * Chowla.avg fun x => Chowla.Weighted.grad A d t x ^ 2) +\n                      1 / 320 * Chowla.avg fun x => Chowla.Weighted.grad A (fun a => d a ^ 2) (2 * t) x ^ 2) +\n                    1360 *\n                      Chowla.avg fun x =>\n                        (Chowla.test (Chowla.Weighted.heat A d K t) (Chowla.Weighted.grad A d t) (K ^ 2) x -\n                            Chowla.Weighted.grad A d t x) ^\n                          2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u2200 a \u2208 A, 0 \u2264 d a",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "0 < K",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (t : \u211d), 0 \u2264 t \u2192 \u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.continuousAt_B",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : TopologicalSpace \u03b1] {f g : \u03b1 \u2192 \u211d} {a : \u03b1},\n  ContinuousAt f a \u2192 ContinuousAt g a \u2192 0 < f a \u2192 ContinuousAt (fun z => Chowla.Sharp.B (f z) (g z)) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "ContinuousAt f a",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "ContinuousAt g a",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "0 < f a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds ((fun z => Chowla.Sharp.B (f z) (g z)) a)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.continuousAt_BFlux",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : TopologicalSpace \u03b1] {f g p q : \u03b1 \u2192 \u211d} {a : \u03b1},\n  ContinuousAt f a \u2192\n    ContinuousAt g a \u2192\n      ContinuousAt p a \u2192\n        ContinuousAt q a \u2192 0 < f a \u2192 ContinuousAt (fun z => Chowla.Sharp.BFlux (f z) (g z) (p z) (q z)) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "ContinuousAt f a",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "ContinuousAt g a",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "ContinuousAt p a",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "ContinuousAt q a",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "0 < f a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds ((fun z => Chowla.Sharp.BFlux (f z) (g z) (p z) (q z)) a)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.continuousAt_Bx",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : TopologicalSpace \u03b1] {f g : \u03b1 \u2192 \u211d} {a : \u03b1},\n  ContinuousAt f a \u2192 ContinuousAt g a \u2192 0 < f a \u2192 ContinuousAt (fun z => Chowla.Sharp.Bx (f z) (g z)) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "ContinuousAt f a",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "ContinuousAt g a",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "0 < f a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds ((fun z => Chowla.Sharp.Bx (f z) (g z)) a)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.continuousAt_Bxx",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : TopologicalSpace \u03b1] {f g : \u03b1 \u2192 \u211d} {a : \u03b1},\n  ContinuousAt f a \u2192 ContinuousAt g a \u2192 0 < f a \u2192 ContinuousAt (fun z => Chowla.Sharp.Bxx (f z) (g z)) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "ContinuousAt f a",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "ContinuousAt g a",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "0 < f a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds ((fun z => Chowla.Sharp.Bxx (f z) (g z)) a)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.continuousAt_Bxy",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : TopologicalSpace \u03b1] {f g : \u03b1 \u2192 \u211d} {a : \u03b1},\n  ContinuousAt f a \u2192 ContinuousAt g a \u2192 0 < f a \u2192 ContinuousAt (fun z => Chowla.Sharp.Bxy (f z) (g z)) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "ContinuousAt f a",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "ContinuousAt g a",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "0 < f a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds ((fun z => Chowla.Sharp.Bxy (f z) (g z)) a)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.continuousAt_By",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : TopologicalSpace \u03b1] {f g : \u03b1 \u2192 \u211d} {a : \u03b1},\n  ContinuousAt f a \u2192 ContinuousAt g a \u2192 0 < f a \u2192 ContinuousAt (fun z => Chowla.Sharp.By (f z) (g z)) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "ContinuousAt f a",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "ContinuousAt g a",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "0 < f a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds ((fun z => Chowla.Sharp.By (f z) (g z)) a)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.continuousAt_Byy",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : TopologicalSpace \u03b1] {f g : \u03b1 \u2192 \u211d} {a : \u03b1},\n  ContinuousAt f a \u2192 ContinuousAt g a \u2192 0 < f a \u2192 ContinuousAt (fun z => Chowla.Sharp.Byy (f z) (g z)) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "ContinuousAt f a",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "ContinuousAt g a",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "0 < f a",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds ((fun z => Chowla.Sharp.Byy (f z) (g z)) a)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.continuousOn_bellmanEnergy",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d) (K : \u211d),\n  (\u2200 (t : \u211d), 0 \u2264 t \u2192 \u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x) \u2192\n    ContinuousOn (Chowla.Sharp.bellmanEnergy A d K) (Set.Ici 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (t : \u211d), 0 \u2264 t \u2192 \u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x \u2208 Set.Ici 0",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds (Chowla.Sharp.bellmanEnergy A d K x)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.d_B",
+     "statement": "\u2200 {f g : \u211d \u2192 \u211d} {a p q : \u211d},\n  HasDerivAt f p a \u2192\n    HasDerivAt g q a \u2192\n      0 < f a \u2192\n        HasDerivAt (fun z => Chowla.Sharp.B (f z) (g z))\n          (Chowla.Sharp.Bx (f a) (g a) * p + Chowla.Sharp.By (f a) (g a) * q) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "HasDerivAt f p a",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "HasDerivAt g q a",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "0 < f a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.d_Bx",
+     "statement": "\u2200 {f g : \u211d \u2192 \u211d} {a p q : \u211d},\n  HasDerivAt f p a \u2192\n    HasDerivAt g q a \u2192\n      0 < f a \u2192\n        HasDerivAt (fun z => Chowla.Sharp.Bx (f z) (g z))\n          (Chowla.Sharp.Bxx (f a) (g a) * p + Chowla.Sharp.Bxy (f a) (g a) * q) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "HasDerivAt f p a",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "HasDerivAt g q a",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "0 < f a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.d_By",
+     "statement": "\u2200 {f g : \u211d \u2192 \u211d} {a p q : \u211d},\n  HasDerivAt f p a \u2192\n    HasDerivAt g q a \u2192\n      0 < f a \u2192\n        HasDerivAt (fun z => Chowla.Sharp.By (f z) (g z))\n          (Chowla.Sharp.Bxy (f a) (g a) * p + Chowla.Sharp.Byy (f a) (g a) * q) a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "HasDerivAt f p a",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "HasDerivAt g q a",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "0 < f a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.defectSq_eq",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d), Chowla.Sharp.defectSq A d = \u2211 a \u2208 A, d a ^ 4 - 2 * \u2211 a \u2208 A, d a ^ 3 + \u2211 a \u2208 A, d a ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.dt_bellmanEnergy",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d) (K : \u211d),\n  (\u2200 (t : \u211d), 0 \u2264 t \u2192 \u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x) \u2192\n    \u2200 (t : \u211d),\n      0 < t \u2192\n        DifferentiableAt \u211d (Chowla.Sharp.bellmanEnergy A d K) t \u2227\n          (Chowla.avg fun x =>\n              max (Chowla.Weighted.heat A (fun a => d a ^ 2 - d a) 0 (2 * t) x) 0 * Chowla.Weighted.grad A d t x ^ 2 /\n                Chowla.Weighted.heat A d K t x) \u2264\n            -deriv (Chowla.Sharp.bellmanEnergy A d K) t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (t : \u211d), 0 \u2264 t \u2192 \u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 < t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.interval_moments",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d) (l h : \u211d),\n  0 \u2264 l \u2192\n    0 \u2264 h \u2192\n      (\u2200 a \u2208 A, l \u2264 d a \u2227 d a \u2264 h) \u2192\n        4 * l * h * ((\u2211 a \u2208 A, d a ^ 2) * \u2211 a \u2208 A, d a ^ 4) \u2264 (l + h) ^ 2 * (\u2211 a \u2208 A, d a ^ 3) ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hl",
+       "type": "0 \u2264 l",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "0 \u2264 h",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u2200 a \u2208 A, l \u2264 d a \u2227 d a \u2264 h",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.periodic_BFlux",
+     "statement": "\u2200 {f g p q u v : \u211d \u2192 \u211d},\n  (\u2200 (x : \u211d), HasDerivAt f (p x) x) \u2192\n    (\u2200 (x : \u211d), HasDerivAt g (q x) x) \u2192\n      (\u2200 (x : \u211d), HasDerivAt p (u x) x) \u2192\n        (\u2200 (x : \u211d), HasDerivAt q (v x) x) \u2192\n          Continuous u \u2192\n            Continuous v \u2192\n              Function.Periodic f (2 * Real.pi) \u2192\n                Function.Periodic g (2 * Real.pi) \u2192\n                  Function.Periodic p (2 * Real.pi) \u2192\n                    Function.Periodic q (2 * Real.pi) \u2192\n                      (\u2200 (x : \u211d), 0 < f x) \u2192\n                        (Chowla.avg fun x => max (g x) 0 * p x ^ 2 / f x) \u2264\n                          -Chowla.avg fun x => Chowla.Sharp.BFlux (f x) (g x) (u x) (v x)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "\u2200 (x : \u211d), HasDerivAt f (p x) x",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "\u2200 (x : \u211d), HasDerivAt g (q x) x",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (x : \u211d), HasDerivAt p (u x) x",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "\u2200 (x : \u211d), HasDerivAt q (v x) x",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "Continuous u",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "Continuous v",
+       "type_truncated": false
+      },
+      {
+       "name": "hfp",
+       "type": "Function.Periodic f (2 * Real.pi)",
+       "type_truncated": false
+      },
+      {
+       "name": "hgp",
+       "type": "Function.Periodic g (2 * Real.pi)",
+       "type_truncated": false
+      },
+      {
+       "name": "hpp",
+       "type": "Function.Periodic p (2 * Real.pi)",
+       "type_truncated": false
+      },
+      {
+       "name": "hqp",
+       "type": "Function.Periodic q (2 * Real.pi)",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200 (x : \u211d), 0 < f x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.ruzsa_four_percent",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d),\n  (\u2200 a \u2208 A, 0 < a) \u2192\n    (\u2200 a \u2208 A, 96 / 100 \u2264 d a \u2227 d a \u2264 104 / 100) \u2192\n      \u2203 x, \u2211 a \u2208 A, d a * Real.cos (2 * Real.pi * \u2191a * x) \u2264 -(1 / 105) * \u2191A.card ^ (1 / 3)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u2200 a \u2208 A, 96 / 100 \u2264 d a \u2227 d a \u2264 104 / 100",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.ruzsa_moments",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d),\n  (\u2200 a \u2208 A, 0 < a) \u2192\n    (\u2200 a \u2208 A, 0 \u2264 d a) \u2192\n      (\u2211 a \u2208 A, d a ^ 2) * \u2211 a \u2208 A, d a ^ 4 \u2264 625 / 624 * (\u2211 a \u2208 A, d a ^ 3) ^ 2 \u2192\n        \u2203 x, \u2211 a \u2208 A, d a * Real.cos (2 * Real.pi * \u2191a * x) \u2264 -(1 / 100) * (\u2211 a \u2208 A, d a ^ 3) ^ (1 / 3)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u2200 a \u2208 A, 0 \u2264 d a",
+       "type_truncated": false
+      },
+      {
+       "name": "hvar",
+       "type": "(\u2211 a \u2208 A, d a ^ 2) * \u2211 a \u2208 A, d a ^ 4 \u2264 625 / 624 * (\u2211 a \u2208 A, d a ^ 3) ^ 2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.ruzsa_ratio",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d),\n  (\u2200 a \u2208 A, 0 < a) \u2192\n    \u2200 (l : \u211d),\n      0 < l \u2192\n        (\u2200 a \u2208 A, l \u2264 d a \u2227 d a \u2264 13 / 12 * l) \u2192\n          \u2203 x, \u2211 a \u2208 A, d a * Real.cos (2 * Real.pi * \u2191a * x) \u2264 -(1 / 100) * (\u2211 a \u2208 A, d a ^ 3) ^ (1 / 3)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "0 < l",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u2200 a \u2208 A, l \u2264 d a \u2227 d a \u2264 13 / 12 * l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.score_bound",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d),\n  (\u2200 a \u2208 A, 0 < a) \u2192\n    (\u2200 a \u2208 A, 0 \u2264 d a) \u2192\n      \u2200 (K : \u211d), (\u2200 (x : \u211d), 0 \u2264 Chowla.Weighted.heat A d K 0 x) \u2192 Chowla.Sharp.score A d \u2264 1360 * K ^ 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u2200 a \u2208 A, 0 \u2264 d a",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "\u2200 (x : \u211d), 0 \u2264 Chowla.Weighted.heat A d K 0 x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.strict_score_bound",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d),\n  (\u2200 a \u2208 A, 0 < a) \u2192\n    (\u2200 a \u2208 A, 0 \u2264 d a) \u2192\n      \u2200 (K : \u211d),\n        0 < K \u2192\n          (\u2200 (t : \u211d), 0 \u2264 t \u2192 \u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x) \u2192 Chowla.Sharp.score A d \u2264 1360 * K ^ 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u2200 a \u2208 A, 0 \u2264 d a",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "0 < K",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (t : \u211d), 0 \u2264 t \u2192 \u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.upper",
+     "statement": "\u2200 {u X v : \u211d \u2192 \u211d} {h : \u211d},\n  Continuous u \u2192\n    Function.Periodic u (2 * Real.pi) \u2192\n      (\u2200 (x : \u211d), u (-x) = u x) \u2192\n        (\u2200 (x : \u211d), 0 < u x) \u2192\n          Continuous X \u2192\n            Function.Periodic X (2 * Real.pi) \u2192\n              (\u2200 (x : \u211d), X (-x) = -X x) \u2192\n                Continuous v \u2192\n                  (\u2200 (x : \u211d), 0 \u2264 v x) \u2192\n                    0 \u2264 h \u2192\n                      (\u2200 (x : \u211d), Chowla.conv u u x \u2264 v x + h) \u2192\n                        (2 * Chowla.avg fun x => Chowla.test u X h x * Chowla.conv u (Chowla.test u X h) x) \u2264\n                          ((Chowla.avg fun x => v x * X x ^ 2 / u x) + 1 / 320 * Chowla.avg fun x => X x ^ 2) +\n                            80 * Chowla.avg fun x => (Chowla.test u X h x - X x) ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hu",
+       "type": "Continuous u",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "Function.Periodic u (2 * Real.pi)",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "\u2200 (x : \u211d), u (-x) = u x",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200 (x : \u211d), 0 < u x",
+       "type_truncated": false
+      },
+      {
+       "name": "hX",
+       "type": "Continuous X",
+       "type_truncated": false
+      },
+      {
+       "name": "hXp",
+       "type": "Function.Periodic X (2 * Real.pi)",
+       "type_truncated": false
+      },
+      {
+       "name": "hXodd",
+       "type": "\u2200 (x : \u211d), X (-x) = -X x",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "Continuous v",
+       "type_truncated": false
+      },
+      {
+       "name": "hnonnegV",
+       "type": "\u2200 (x : \u211d), 0 \u2264 v x",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "0 \u2264 h",
+       "type_truncated": false
+      },
+      {
+       "name": "hconv",
+       "type": "\u2200 (x : \u211d), Chowla.conv u u x \u2264 v x + h",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Sharp.young_error",
+     "statement": "\u2200 {e g : \u211d \u2192 \u211d},\n  Continuous e \u2192\n    Continuous g \u2192\n      -((1280 * Chowla.avg fun x => e x ^ 2) + 1 / 320 * Chowla.avg fun x => g x ^ 2) \u2264\n        4 * Chowla.avg fun x => e x * g x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "he",
+       "type": "Continuous e",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "Continuous g",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Weighted.B_hessian",
+     "statement": "\u2200 (x y p q : \u211d),\n  0 < x \u2192\n    max y 0 * p ^ 2 / x \u2264\n      (Chowla.Weighted.Bxx x y * p + Chowla.Weighted.Bxy x y * q) * p +\n        (Chowla.Weighted.Bxy x y * p + Chowla.Weighted.Byy x y * q) * (2 * q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "0 < x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Weighted.B_lower",
+     "statement": "\u2200 (x y : \u211d), 0 < x \u2192 x ^ 2 / 2 \u2264 Chowla.Weighted.B x y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "0 < x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Weighted.B_upper",
+     "statement": "\u2200 (x y : \u211d), 0 < x \u2192 Chowla.Weighted.B x y \u2264 x ^ 2 / 2 + 4 * y ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "0 < x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Weighted.avg_defect_sq",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d),\n  (\u2200 a \u2208 A, 0 < a) \u2192\n    (\u2200 a \u2208 A, 99 / 100 \u2264 d a \u2227 d a \u2264 101 / 100) \u2192\n      (Chowla.avg fun x => Chowla.Weighted.heat A (fun a => d a ^ 2 - d a) 0 0 x ^ 2) \u2264\n        2 * (1 / 10000 * \u2211 a \u2208 A, d a ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u2200 a \u2208 A, 99 / 100 \u2264 d a \u2227 d a \u2264 101 / 100",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Weighted.avg_fluxDx_zero",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d) (K t : \u211d),\n  (\u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x) \u2192\n    (Chowla.avg fun x =>\n        Chowla.Diagonal.fluxDx t (Chowla.Weighted.heat A d K t x) (Chowla.Weighted.grad A d t x)\n          (Chowla.Weighted.lap A d t x) (Chowla.Weighted.third A d t x) (Chowla.Weighted.fourth A d t x)) =\n      0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (x : \u211d), 0 < Chowla.Weighted.heat A d K t x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Weighted.avg_grad",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d) (t : \u211d), Chowla.avg (Chowla.Weighted.grad A d t) = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Weighted.avg_grad_mul_grad",
+     "statement": "\u2200 (A : Finset \u2115) (d e : \u2115 \u2192 \u211d),\n  (\u2200 a \u2208 A, 0 < a) \u2192\n    \u2200 (t s : \u211d),\n      (Chowla.avg fun x => Chowla.Weighted.grad A d t x * Chowla.Weighted.grad A e s x) =\n        \u2211 a \u2208 A, 2 * d a * e a * \u2191a ^ 2 * Real.exp (-(t + s) * \u2191a ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Weighted.avg_heat",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d), (\u2200 a \u2208 A, 0 < a) \u2192 \u2200 (K t : \u211d), Chowla.avg (Chowla.Weighted.heat A d K t) = K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "\u2200 a \u2208 A, 0 < a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Chowla.Weighted.avg_heat_half_sq",
+     "statement": "\u2200 (A : Finset \u2115) (d : \u2115 \u2192 \u211d) (K t : \u211d),\n  (Chowla.avg fun x => Chowla.Weighted.heat A d K t x ^ 2 / 2) =\n    (Chowla.avg fun x => Chowla.Weighted.heat A d K t x ^ 2) / 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 67,
+  "lean_lines": 7061,
+  "build_seconds": 69,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-29T22:45:18Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52622079432"
+ },
  "hxypqr/polynomial-prime-factors-lean4": {
   "repo": "hxypqr/polynomial-prime-factors-lean4",
   "path": "",
