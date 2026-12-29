@@ -769918,6 +769918,1126 @@
    }
   }
  ],
+ "david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding": [
+  {
+   "checked_at": "2026-12-29T14:31:38Z",
+   "commit": "fd607122e7ad9b922eb841a0b70ec6e16c3f2d47",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 5681,
+   "declarations": {
+    "theorems": 2910,
+    "definitions": 678,
+    "types": 22,
+    "axioms": 0
+   },
+   "build_seconds": 464,
+   "lean_files": 234,
+   "lean_lines": 60353,
+   "toolchain": "leanprover/lean4:v4.35.0",
+   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding",
+    "path": "lean",
+    "commit": "fd607122e7ad9b922eb841a0b70ec6e16c3f2d47",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 552,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 5681,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 2910,
+     "definitions": 678,
+     "types": 22,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 2910,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "HubbardCoexistence.iterated_limits_exist",
+       "statement": "∀ (d : HubbardCoexistence.Dim) (m : HubbardCoexistence.Model) (c : ℝ),\n  0 < c →\n    ∃ δ U ω ω',\n      (∀ (k : ℕ), 0 < U k ∧ 0 < δ k ∧ HubbardCoexistence.IsThermoLimit d m (δ k) (U k) (ω k)) ∧\n        Filter.Tendsto (fun k => HubbardCoexistence.polaronR d (U k)) Filter.atTop Filter.atTop ∧\n          Filter.Tendsto (fun k => δ k * HubbardCoexistence.polaronR d (U k) ^ d.toReal) Filter.atTop (nhds c) ∧\n            HubbardCoexistence.LocalTendsto ω ω'",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.joint_limits_exist",
+       "statement": "∀ (d : HubbardCoexistence.Dim) (m : HubbardCoexistence.Model) (c : ℝ),\n  0 < c →\n    ∃ S ω,\n      Filter.Tendsto (fun n => HubbardCoexistence.polaronR d (S.U n)) Filter.atTop Filter.atTop ∧\n        Filter.Tendsto (fun n => ↑(S.L n) / HubbardCoexistence.polaronR d (S.U n)) Filter.atTop Filter.atTop ∧\n          Filter.Tendsto\n              (fun n =>\n                HubbardCoexistence.holeDensity d (S.L n) (S.h n) * HubbardCoexistence.polaronR d (S.U n) ^ d.toReal)\n              Filter.atTop (nhds c) ∧\n            HubbardCoexistence.LocalTendsto S.family ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.pinned_ground_state_exists",
+       "statement": "∀ (d : HubbardCoexistence.Dim) (m : HubbardCoexistence.Model) (L : ℕ) [inst : NeZero L],\n  HubbardCoexistence.IsEvenTorusSize L → ∀ (U r lam : ℝ), ∃ ρ, HubbardCoexistence.IsPinnedGroundState d L U m r lam ρ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.HubbardCoexistence.Paper.Satisfiable.2864799777._hygCtx._hyg.7",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "HubbardCoexistence.IsEvenTorusSize L",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.section_1_1_exchange_density",
+       "statement": "∀ (d : HubbardCoexistence.Dim),\n  Filter.Tendsto\n      (fun n =>\n        HubbardCoexistence.undopedMax (HubbardCoexistence.torusGraph d.toNat (2 * n + 4)) / ↑(2 * n + 4) ^ d.toNat)\n      Filter.atTop (nhds (HubbardCoexistence.exchangeDensity d.toNat)) ∧\n    0 < HubbardCoexistence.exchangeDensity d.toNat",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.section_1_4_optimal_radius",
+       "statement": "∀ (d : HubbardCoexistence.Dim),\n  ∃! r, 0 < r ∧ HubbardCoexistence.dropletEnergy d.toNat r = HubbardCoexistence.oneHoleConst d.toNat",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.theorem_1_1_local_coexistence_iterated",
+       "statement": "∀ (d : HubbardCoexistence.Dim),\n  ∃ c₀ cl Ch,\n    0 < c₀ ∧\n      0 < cl ∧\n        0 < Ch ∧\n          ∀ (m : HubbardCoexistence.Model) (c : ℝ) (δ U : ℕ → ℝ) (ω : ℕ → HubbardCoexistence.LocalFamily d.toNat)\n            (ω' : HubbardCoexistence.LocalFamily d.toNat),\n            0 < c →\n              c < c₀ →\n                (∀ (k : ℕ), 0 < U k ∧ 0 < δ k ∧ HubbardCoexistence.IsThermoLimit d m (δ k) (U k) (ω k)) →\n                  Filter.Tendsto (fun k => HubbardCoexistence.polaronR d (U k)) Filter.atTop Filter.atTop →\n                    Filter.Tendsto (fun k => δ k * HubbardCoexistence.polaronR d (U k) ^ d.toReal) Filter.atTop\n                        (nhds c) →\n                      HubbardCoexistence.LocalTendsto ω ω' →\n                        ∃ p, cl * c ≤ p ∧ p ≤ Ch * c ∧ Ch * c < 1 ∧ HubbardCoexistence.IsCoexistenceMixture d p ω'",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.theorem_1_1_local_coexistence_joint",
+       "statement": "∀ (d : HubbardCoexistence.Dim),\n  ∃ c₀ cl Ch,\n    0 < c₀ ∧\n      0 < cl ∧\n        0 < Ch ∧\n          ∀ (m : HubbardCoexistence.Model) (c : ℝ) (S : HubbardCoexistence.GroundSequence d m)\n            (ω : HubbardCoexistence.LocalFamily d.toNat),\n            0 < c →\n              c < c₀ →\n                Filter.Tendsto (fun n => HubbardCoexistence.polaronR d (S.U n)) Filter.atTop Filter.atTop →\n                  Filter.Tendsto (fun n => ↑(S.L n) / HubbardCoexistence.polaronR d (S.U n)) Filter.atTop Filter.atTop →\n                    Filter.Tendsto\n                        (fun n =>\n                          HubbardCoexistence.holeDensity d (S.L n) (S.h n) *\n                            HubbardCoexistence.polaronR d (S.U n) ^ d.toReal)\n                        Filter.atTop (nhds c) →\n                      HubbardCoexistence.LocalTendsto S.family ω →\n                        ∃ p, cl * c ≤ p ∧ p ≤ Ch * c ∧ Ch * c < 1 ∧ HubbardCoexistence.IsCoexistenceMixture d p ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.theorem_1_2_crossover_bounds",
+       "statement": "∀ (d : HubbardCoexistence.Dim),\n  ∃ U₀ C' c C,\n    0 < U₀ ∧\n      0 < C' ∧\n        0 < c ∧\n          0 < C ∧\n            ∀ (L : ℕ) [inst : NeZero L] (U : ℝ) (h : ℕ),\n              HubbardCoexistence.IsEvenTorusSize L →\n                U₀ ≤ U →\n                  C' * HubbardCoexistence.polaronR d U ≤ ↑L →\n                    1 ≤ h →\n                      h ≤ HubbardCoexistence.torusSites d L →\n                        ∀ (Z : ℝ),\n                          Z = HubbardCoexistence.torusX d L U h ∨ Z = HubbardCoexistence.torusY d L U h →\n                            c *\n                                  max (HubbardCoexistence.polaronR d U ^ (-2))\n                                    (HubbardCoexistence.holeDensity d L h ^ (2 / d.toReal)) ≤\n                                Z / ↑h ∧\n                              Z / ↑h ≤\n                                C *\n                                  max (HubbardCoexistence.polaronR d U ^ (-2))\n                                    (HubbardCoexistence.holeDensity d L h ^ (2 / d.toReal))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.theorem_1_2_uniform_comparison",
+       "statement": "∀ (d : HubbardCoexistence.Dim),\n  ∃ U₀ C,\n    0 < U₀ ∧\n      0 < C ∧\n        ∀ (L : ℕ) [inst : NeZero L] (U : ℝ) (h : ℕ),\n          HubbardCoexistence.IsEvenTorusSize L →\n            U₀ ≤ U →\n              1 ≤ h →\n                h ≤ HubbardCoexistence.torusSites d L →\n                  |HubbardCoexistence.torusX d L U h - HubbardCoexistence.torusY d L U h| ≤\n                    C * ↑h * U ^ (-2 / (d.toReal + 1))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.theorem_1_3_binding_fixed_coupling",
+       "statement": "∀ (d : HubbardCoexistence.Dim),\n  ∃ c C U₀,\n    0 < c ∧\n      0 < C ∧\n        0 < U₀ ∧\n          ∀ (U : ℝ),\n            U₀ ≤ U →\n              ∀ᶠ (L : ℕ) in Filter.atTop,\n                ∀ [inst : NeZero L],\n                  HubbardCoexistence.IsEvenTorusSize L →\n                    c * HubbardCoexistence.polaronR d U ^ (-2) ≤\n                        2 * HubbardCoexistence.torusE d L U 1 - HubbardCoexistence.torusE d L U 2 -\n                          HubbardCoexistence.torusE d L U 0 ∧\n                      2 * HubbardCoexistence.torusE d L U 1 - HubbardCoexistence.torusE d L U 2 -\n                            HubbardCoexistence.torusE d L U 0 ≤\n                          C * HubbardCoexistence.polaronR d U ^ (-2) ∧\n                        c * HubbardCoexistence.polaronR d U ^ (-2) ≤\n                            2 * HubbardCoexistence.torusF d L U 1 - HubbardCoexistence.torusF d L U 2 -\n                              HubbardCoexistence.torusF d L U 0 ∧\n                          2 * HubbardCoexistence.torusF d L U 1 - HubbardCoexistence.torusF d L U 2 -\n                              HubbardCoexistence.torusF d L U 0 ≤\n                            C * HubbardCoexistence.polaronR d U ^ (-2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.theorem_1_3_charge_gap",
+       "statement": "∀ (d : HubbardCoexistence.Dim) (ε : ℝ),\n  0 < ε →\n    ∃ R₀ M₀,\n      0 < R₀ ∧\n        0 < M₀ ∧\n          ∀ (L : ℕ) [inst : NeZero L] (U : ℝ),\n            HubbardCoexistence.IsEvenTorusSize L →\n              0 < U →\n                R₀ ≤ HubbardCoexistence.polaronR d U →\n                  M₀ * HubbardCoexistence.polaronR d U ≤ ↑L →\n                    |HubbardCoexistence.polaronR d U ^ 2 *\n                            (HubbardCoexistence.torusE d L U 1 + HubbardCoexistence.torusEPlus d L U -\n                                2 * HubbardCoexistence.torusE d L U 0 -\n                              (U - 4 * d.toReal)) -\n                          2 * HubbardCoexistence.oneHoleConst d.toNat| <\n                      ε",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.theorem_1_3_one_hole_asymptotic",
+       "statement": "∀ (d : HubbardCoexistence.Dim) (ε : ℝ),\n  0 < ε →\n    ∃ R₀ M₀,\n      0 < R₀ ∧\n        0 < M₀ ∧\n          ∀ (L : ℕ) [inst : NeZero L] (U : ℝ),\n            HubbardCoexistence.IsEvenTorusSize L →\n              0 < U →\n                R₀ ≤ HubbardCoexistence.polaronR d U →\n                  M₀ * HubbardCoexistence.polaronR d U ≤ ↑L →\n                    |HubbardCoexistence.polaronR d U ^ 2 * HubbardCoexistence.torusX d L U 1 -\n                            HubbardCoexistence.oneHoleConst d.toNat| <\n                        ε ∧\n                      |HubbardCoexistence.polaronR d U ^ 2 * HubbardCoexistence.torusY d L U 1 -\n                            HubbardCoexistence.oneHoleConst d.toNat| <\n                        ε",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.theorem_1_3_pinned_droplet",
+       "statement": "∀ (d : HubbardCoexistence.Dim) (r : ℝ),\n  0 < r →\n    HubbardCoexistence.dropletEnergy d.toNat r = HubbardCoexistence.oneHoleConst d.toNat →\n      ∀ (lam : ℝ),\n        0 < lam →\n          ∃ φ,\n            HubbardCoexistence.IsGroundMode r φ ∧\n              ∀ (M ε : ℝ),\n                0 < M →\n                  0 < ε →\n                    ∃ R₀ M₀,\n                      0 < R₀ ∧\n                        0 < M₀ ∧\n                          ∀ (m : HubbardCoexistence.Model) (L : ℕ) [inst : NeZero L] (U : ℝ)\n                            (ρ : Module.End ℂ (HubbardCoexistence.Fock (HubbardCoexistence.Site d.toNat L × Fin 2))),\n                            HubbardCoexistence.IsEvenTorusSize L →\n                              0 < U →\n                                R₀ ≤ HubbardCoexistence.polaronR d U →\n                                  M₀ * HubbardCoexistence.polaronR d U ≤ ↑L →\n                                    HubbardCoexistence.IsPinnedGroundState d L U m r lam ρ →\n                                      ∫ (y : HubbardCoexistence.Space d.toNat) in\n                                            HubbardCoexistence.spaceCube d.toNat M,\n                                            |HubbardCoexistence.rescaled (HubbardCoexistence.polaronR d U)\n                                                  (fun x =>\n                                                    HubbardCoexistence.stateExpect (HubbardCoexistence.vacancyOp x) ρ)\n                                                  y -\n                                                φ y ^ 2| <\n                                          ε ∧\n                                        ∫ (y : HubbardCoexistence.Space d.toNat) in\n                                              HubbardCoexistence.spaceCube d.toNat M,\n                                              |HubbardCoexistence.rescaled (HubbardCoexistence.polaronR d U)\n                                                    (fun x =>\n                                                      HubbardCoexistence.stateExpect (HubbardCoexistence.deficitOp {x})\n                                                        ρ)\n                                                    y -\n                                                  φ y ^ 2| <\n                                            ε ∧\n                                          |HubbardCoexistence.stateExpect\n                                                    (HubbardCoexistence.totalSpinSq\n                                                      (HubbardCoexistence.pinRegion d L U r))\n                                                    ρ /\n                                                  ↑(HubbardCoexistence.pinRegion d L U r).card ^ 2 -\n                                                1 / 4| <\n                                            ε",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "0 < r",
+         "type_truncated": false
+        },
+        {
+         "name": "hopt",
+         "type": "HubbardCoexistence.dropletEnergy d.toNat r = HubbardCoexistence.oneHoleConst d.toNat",
+         "type_truncated": false
+        },
+        {
+         "name": "hlam",
+         "type": "0 < lam",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.theorem_1_3_thermodynamic_first",
+       "statement": "∀ (d : HubbardCoexistence.Dim) (ε : ℝ),\n  0 < ε →\n    ∃ R₀,\n      0 < R₀ ∧\n        ∀ (U : ℝ),\n          0 < U →\n            R₀ ≤ HubbardCoexistence.polaronR d U →\n              ∀ᶠ (L : ℕ) in Filter.atTop,\n                ∀ [inst : NeZero L],\n                  HubbardCoexistence.IsEvenTorusSize L →\n                    |HubbardCoexistence.polaronR d U ^ 2 * HubbardCoexistence.torusX d L U 1 -\n                            HubbardCoexistence.oneHoleConst d.toNat| <\n                        ε ∧\n                      |HubbardCoexistence.polaronR d U ^ 2 * HubbardCoexistence.torusY d L U 1 -\n                              HubbardCoexistence.oneHoleConst d.toNat| <\n                          ε ∧\n                        |HubbardCoexistence.polaronR d U ^ 2 *\n                                (HubbardCoexistence.torusE d L U 1 + HubbardCoexistence.torusEPlus d L U -\n                                    2 * HubbardCoexistence.torusE d L U 0 -\n                                  (U - 4 * d.toReal)) -\n                              2 * HubbardCoexistence.oneHoleConst d.toNat| <\n                          ε",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.theorem_1_3_two_hole_binding",
+       "statement": "∀ (d : HubbardCoexistence.Dim),\n  ∃ c C R₀ M₀,\n    0 < c ∧\n      0 < C ∧\n        0 < R₀ ∧\n          0 < M₀ ∧\n            ∀ (L : ℕ) [inst : NeZero L] (U : ℝ),\n              HubbardCoexistence.IsEvenTorusSize L →\n                0 < U →\n                  R₀ ≤ HubbardCoexistence.polaronR d U →\n                    M₀ * HubbardCoexistence.polaronR d U ≤ ↑L →\n                      c * HubbardCoexistence.polaronR d U ^ (-2) ≤\n                          2 * HubbardCoexistence.torusE d L U 1 - HubbardCoexistence.torusE d L U 2 -\n                            HubbardCoexistence.torusE d L U 0 ∧\n                        2 * HubbardCoexistence.torusE d L U 1 - HubbardCoexistence.torusE d L U 2 -\n                              HubbardCoexistence.torusE d L U 0 ≤\n                            C * HubbardCoexistence.polaronR d U ^ (-2) ∧\n                          c * HubbardCoexistence.polaronR d U ^ (-2) ≤\n                              2 * HubbardCoexistence.torusF d L U 1 - HubbardCoexistence.torusF d L U 2 -\n                                HubbardCoexistence.torusF d L U 0 ∧\n                            2 * HubbardCoexistence.torusF d L U 1 - HubbardCoexistence.torusF d L U 2 -\n                                HubbardCoexistence.torusF d L U 0 ≤\n                              C * HubbardCoexistence.polaronR d U ^ (-2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.GroundSequence.U_pos",
+       "statement": "∀ {d : HubbardCoexistence.Dim} {m : HubbardCoexistence.Model} (self : HubbardCoexistence.GroundSequence d m) (n : ℕ),\n  0 < self.U n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.GroundSequence.even_size",
+       "statement": "∀ {d : HubbardCoexistence.Dim} {m : HubbardCoexistence.Model} (self : HubbardCoexistence.GroundSequence d m) (n : ℕ),\n  HubbardCoexistence.IsEvenTorusSize (self.L n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.GroundSequence.ground",
+       "statement": "∀ {d : HubbardCoexistence.Dim} {m : HubbardCoexistence.Model} (self : HubbardCoexistence.GroundSequence d m) (n : ℕ),\n  HubbardCoexistence.IsTorusGround d (self.L n) m (self.U n) (self.h n) (self.ρ n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.GroundSequence.h_le",
+       "statement": "∀ {d : HubbardCoexistence.Dim} {m : HubbardCoexistence.Model} (self : HubbardCoexistence.GroundSequence d m) (n : ℕ),\n  self.h n ≤ HubbardCoexistence.torusSites d (self.L n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.GroundSequence.ne",
+       "statement": "∀ {d : HubbardCoexistence.Dim} {m : HubbardCoexistence.Model} (self : HubbardCoexistence.GroundSequence d m) (n : ℕ),\n  NeZero (self.L n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.abs_sub_lt",
+       "statement": "∀ {d n : ℕ} {c : Fin d → ℤ} {S : Finset (Fin d → ℤ)},\n  (S ⊆ HubbardCoexistence.Phys.latBox c fun x => n) →\n    ∀ {x y : Fin d → ℤ}, x ∈ S → y ∈ S → ∀ (i : Fin d), |x i - y i| < ↑n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hS",
+         "type": "S ⊆ HubbardCoexistence.Phys.latBox c fun x => n",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x ∈ S",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "y ∈ S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.cutSize_region_le",
+       "statement": "∀ {d L : ℕ} [inst : NeZero L] (S : Finset (Fin d → ℤ)),\n  HubbardCoexistence.Phys.cutSize (HubbardCoexistence.torusGraph d L) (HubbardCoexistence.Phys.BallTrial.InRegion L S) ≤\n    2 * HubbardCoexistence.Phys.latBoundary S",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.HubbardCoexistence.Phys.BallTrial.Region.1092080769._hygCtx._hyg.26",
+         "type": "NeZero L",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.eTJ_compl_le",
+       "statement": "∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (G : SimpleGraph W) [inst_2 : DecidableRel G.Adj]\n  (p : W → Prop) [inst_3 : DecidablePred p] {J : ℝ},\n  0 ≤ J →\n    HubbardCoexistence.Phys.eTJ (HubbardCoexistence.Phys.subGraph G fun x => ¬p x) J 0 ≤\n      HubbardCoexistence.Phys.eTJ G J 0 +\n        J *\n          (HubbardCoexistence.Phys.exMax (HubbardCoexistence.Phys.subGraph G p) +\n            ↑(HubbardCoexistence.Phys.cutSize G p))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hJ",
+         "type": "0 ≤ J",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.eTJ_le_upState",
+       "statement": "∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (G : SimpleGraph W) [inst_2 : DecidableRel G.Adj] (J : ℝ)\n  {m : ℕ} {F : Finset W → ℝ},\n  (∀ (A : Finset W), A.card ≠ m → F A = 0) →\n    ∑ A, F A ^ 2 = 1 →\n      m ≤ Fintype.card W ∧\n        HubbardCoexistence.Phys.eTJ G J m ≤\n          HubbardCoexistence.Phys.qf (HubbardCoexistence.Phys.tjHopMat (HubbardCoexistence.Phys.stdSign W) G)\n            (HubbardCoexistence.Phys.BallTrial.upState F)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hF",
+         "type": "∀ (A : Finset W), A.card ≠ m → F A = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "∑ A, F A ^ 2 = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.eTJ_one_le",
+       "statement": "∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (G : SimpleGraph W) [inst_2 : DecidableRel G.Adj] (J : ℝ)\n  (u : W → ℝ),\n  ∑ x, u x ^ 2 = 1 →\n    1 ≤ Fintype.card W ∧ HubbardCoexistence.Phys.eTJ G J 1 ≤ -∑ x, ∑ y, if G.Adj x y then u x * u y else 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "∑ x, u x ^ 2 = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.eTJ_torus_le",
+       "statement": "∀ {d L n : ℕ} [inst : NeZero L] {c : Fin d → ℤ} {S : Finset (Fin d → ℤ)},\n  n + 2 ≤ L →\n    (S ⊆ HubbardCoexistence.Phys.latBox c fun x => n) →\n      ∀ {J : ℝ},\n        0 ≤ J →\n          ∀ {m : ℕ},\n            m ≤ Fintype.card { a // HubbardCoexistence.Phys.BallTrial.InRegion L S a } →\n              HubbardCoexistence.Phys.eTJ (HubbardCoexistence.torusGraph d L) J m ≤\n                HubbardCoexistence.Phys.eTJ\n                      (HubbardCoexistence.Phys.subGraph (HubbardCoexistence.torusGraph d L)\n                        (HubbardCoexistence.Phys.BallTrial.InRegion L S))\n                      J m +\n                    HubbardCoexistence.Phys.eTJ (HubbardCoexistence.torusGraph d L) J 0 +\n                  J *\n                    (HubbardCoexistence.Phys.exMax (HubbardCoexistence.Phys.regionGraph S) +\n                      2 * ↑(HubbardCoexistence.Phys.latBoundary S))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.HubbardCoexistence.Phys.BallTrial.3797766574._hygCtx._hyg.11",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "n + 2 ≤ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "S ⊆ HubbardCoexistence.Phys.latBox c fun x => n",
+         "type_truncated": false
+        },
+        {
+         "name": "hJ",
+         "type": "0 ≤ J",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "m ≤ Fintype.card { a // HubbardCoexistence.Phys.BallTrial.InRegion L S a }",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.eTJ_two_le",
+       "statement": "∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (G : SimpleGraph W) [inst_2 : DecidableRel G.Adj] (J : ℝ)\n  {u₁ u₂ : W → ℝ},\n  ∑ x, u₁ x ^ 2 = 1 →\n    ∑ x, u₂ x ^ 2 = 1 →\n      ∑ x, u₁ x * u₂ x = 0 →\n        2 ≤ Fintype.card W ∧\n          HubbardCoexistence.Phys.eTJ G J 2 ≤\n            (-∑ x, ∑ y, if G.Adj x y then u₁ x * u₁ y else 0) - ∑ x, ∑ y, if G.Adj x y then u₂ x * u₂ y else 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h₁",
+         "type": "∑ x, u₁ x ^ 2 = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "h₂",
+         "type": "∑ x, u₂ x ^ 2 = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "h₁₂",
+         "type": "∑ x, u₁ x * u₂ x = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.eq_zero_of_notMem",
+       "statement": "∀ {d : ℕ} {S : Finset (Fin d → ℤ)} {v : (Fin d → ℤ) →₀ ℝ}, v.support ⊆ S → ∀ {x : Fin d → ℤ}, x ∉ S → v x = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hv",
+         "type": "v.support ⊆ S",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x ∉ S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.exMax_congr",
+       "statement": "∀ {W : Type u_1} {W' : Type u_2} [inst : Fintype W] [inst_1 : DecidableEq W] [inst_2 : Fintype W']\n  [inst_3 : DecidableEq W'] (e : W ≃ W') (G : SimpleGraph W) [inst_4 : DecidableRel G.Adj] (G' : SimpleGraph W')\n  [inst_5 : DecidableRel G'.Adj],\n  (∀ (x y : W), G'.Adj (e x) (e y) ↔ G.Adj x y) → HubbardCoexistence.Phys.exMax G = HubbardCoexistence.Phys.exMax G'",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ (x y : W), G'.Adj (e x) (e y) ↔ G.Adj x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.exMax_region",
+       "statement": "∀ {d L n : ℕ} {c : Fin d → ℤ} {S : Finset (Fin d → ℤ)} [inst : NeZero L],\n  n + 2 ≤ L →\n    (S ⊆ HubbardCoexistence.Phys.latBox c fun x => n) →\n      HubbardCoexistence.Phys.exMax\n          (HubbardCoexistence.Phys.subGraph (HubbardCoexistence.torusGraph d L)\n            (HubbardCoexistence.Phys.BallTrial.InRegion L S)) =\n        HubbardCoexistence.Phys.exMax (HubbardCoexistence.Phys.regionGraph S)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.HubbardCoexistence.Phys.BallTrial.Region.3633584008._hygCtx._hyg.26",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "n + 2 ≤ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "S ⊆ HubbardCoexistence.Phys.latBox c fun x => n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.hasSum_cross",
+       "statement": "∀ {d : ℕ} {S : Finset (Fin d → ℤ)} {v : (Fin d → ℤ) →₀ ℝ},\n  v.support ⊆ S → ∀ (e : Fin d → ℤ), HasSum (fun x => v (x + e) * v x) (∑ x ∈ S, v (x + e) * v x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hv",
+         "type": "v.support ⊆ S",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (∑ x ∈ S, v (x + e) * v x)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.hasSum_sq",
+       "statement": "∀ {d : ℕ} {S : Finset (Fin d → ℤ)} {v : (Fin d → ℤ) →₀ ℝ}, v.support ⊆ S → HasSum (fun x => v x ^ 2) (∑ x ∈ S, v x ^ 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hv",
+         "type": "v.support ⊆ S",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (∑ x ∈ S, v x ^ 2)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.hasSum_sq_shift",
+       "statement": "∀ {d : ℕ} {S : Finset (Fin d → ℤ)} {v : (Fin d → ℤ) →₀ ℝ},\n  v.support ⊆ S → ∀ (e : Fin d → ℤ), HasSum (fun x => v (x + e) ^ 2) (∑ x ∈ S, v x ^ 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hv",
+         "type": "v.support ⊆ S",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (∑ x ∈ S, v x ^ 2)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.holes_upConf",
+       "statement": "∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (A : Finset W),\n  HubbardCoexistence.Phys.holes (HubbardCoexistence.Phys.BallTrial.upConf A) = A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.hop_onRegion",
+       "statement": "∀ {d L n : ℕ} [inst : NeZero L] {c : Fin d → ℤ} {S : Finset (Fin d → ℤ)} (hL : n + 2 ≤ L)\n  (hS : S ⊆ HubbardCoexistence.Phys.latBox c fun x => n) {v : (Fin d → ℤ) →₀ ℝ},\n  v.support ⊆ S →\n    ∑ x ∈ S, v x ^ 2 = 1 →\n      (∑ a,\n          ∑ b,\n            if\n                (HubbardCoexistence.Phys.subGraph (HubbardCoexistence.torusGraph d L)\n                      (HubbardCoexistence.Phys.BallTrial.InRegion L S)).Adj\n                  a b then\n              HubbardCoexistence.Phys.BallTrial.onRegion hL hS (⇑v) a *\n                HubbardCoexistence.Phys.BallTrial.onRegion hL hS (⇑v) b\n            else 0) =\n        2 * ↑d - HubbardCoexistence.Phys.latEnergy v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.HubbardCoexistence.Phys.BallTrial.3767584683._hygCtx._hyg.11",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "n + 2 ≤ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "S ⊆ HubbardCoexistence.Phys.latBox c fun x => n",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "v.support ⊆ S",
+         "type_truncated": false
+        },
+        {
+         "name": "h1",
+         "type": "∑ x ∈ S, v x ^ 2 = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.latBoundary_eq",
+       "statement": "∀ {d : ℕ} (S : Finset (Fin d → ℤ)),\n  HubbardCoexistence.Phys.latBoundary S =\n    {q ∈ S ×ˢ Finset.univ | HubbardCoexistence.Phys.BallTrial.latNbr q.1 q.2 ∉ S}.card",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.latEnergy_eq",
+       "statement": "∀ {d : ℕ} {S : Finset (Fin d → ℤ)} {v : (Fin d → ℤ) →₀ ℝ},\n  v.support ⊆ S →\n    HubbardCoexistence.Phys.latEnergy v =\n      2 * ↑d * ∑ x ∈ S, v x ^ 2 - ∑ x, ∑ y, if (HubbardCoexistence.Phys.regionGraph S).Adj x y then v ↑x * v ↑y else 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hv",
+         "type": "v.support ⊆ S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.lat_adj_ite",
+       "statement": "∀ {d : ℕ} (x y : Fin d → ℤ) (t : ℝ),\n  (if (HubbardCoexistence.Phys.latGraph d).Adj x y then t else 0) =\n    ∑ j, ((if y = x + Pi.single j 1 then t else 0) + if x = y + Pi.single j 1 then t else 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.neg_exMax_le",
+       "statement": "∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (G : SimpleGraph W) [inst_2 : DecidableRel G.Adj] {J : ℝ},\n  0 ≤ J → -(J * HubbardCoexistence.Phys.exMax G) ≤ HubbardCoexistence.Phys.eTJ G J 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hJ",
+         "type": "0 ≤ J",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.nsq_upState",
+       "statement": "∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (F : Finset W → ℝ),\n  HubbardCoexistence.Phys.nsq (HubbardCoexistence.Phys.BallTrial.upState F) = ∑ A, F A ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.oneAmp_singleton",
+       "statement": "∀ {W : Type u_1} (u : W → ℝ) (x : W), HubbardCoexistence.Phys.BallTrial.oneAmp u {x} = u x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.qf_exchange_upState",
+       "statement": "∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (G : SimpleGraph W) [inst_2 : DecidableRel G.Adj]\n  (F : Finset W → ℝ),\n  HubbardCoexistence.Phys.qf (HubbardCoexistence.Phys.exchangeMat G) (HubbardCoexistence.Phys.BallTrial.upState F) = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.qf_hop_upState",
+       "statement": "∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (s : HubbardCoexistence.Phys.SignRule W)\n  (G : SimpleGraph W) [inst_2 : DecidableRel G.Adj] (F : Finset W → ℝ),\n  HubbardCoexistence.Phys.qf (HubbardCoexistence.Phys.tjHopMat s G) (HubbardCoexistence.Phys.BallTrial.upState F) =\n    -∑ A,\n        ∑ x,\n          ∑ y,\n            if G.Adj x y ∧ x ∈ A ∧ y ∉ A then\n              (∏ z ∈ A.erase x, s.sgn z x * s.sgn z y) * (F (insert y (A.erase x)) * F A)\n            else 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.qf_tjMat_upState",
+       "statement": "∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (s : HubbardCoexistence.Phys.SignRule W)\n  (G : SimpleGraph W) [inst_2 : DecidableRel G.Adj] (J : ℝ) (F : Finset W → ℝ),\n  HubbardCoexistence.Phys.qf (HubbardCoexistence.Phys.tjMat s G J) (HubbardCoexistence.Phys.BallTrial.upState F) =\n    HubbardCoexistence.Phys.qf (HubbardCoexistence.Phys.tjHopMat s G) (HubbardCoexistence.Phys.BallTrial.upState F)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.regionEquiv_adj",
+       "statement": "∀ {d L n : ℕ} {c : Fin d → ℤ} {S : Finset (Fin d → ℤ)} (hL : n + 2 ≤ L)\n  (hS : S ⊆ HubbardCoexistence.Phys.latBox c fun x => n) (x y : ↥S),\n  (HubbardCoexistence.Phys.subGraph (HubbardCoexistence.torusGraph d L)\n          (HubbardCoexistence.Phys.BallTrial.InRegion L S)).Adj\n      ((HubbardCoexistence.Phys.BallTrial.regionEquiv hL hS) x)\n      ((HubbardCoexistence.Phys.BallTrial.regionEquiv hL hS) y) ↔\n    (HubbardCoexistence.Phys.regionGraph S).Adj x y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hL",
+         "type": "n + 2 ≤ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "S ⊆ HubbardCoexistence.Phys.latBox c fun x => n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.single_add_single_ne_zero",
+       "statement": "∀ {d : ℕ} (i j : Fin d), Pi.single i 1 + Pi.single j 1 ≠ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Pi.single i 1 + Pi.single j 1 = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.single_injective_int",
+       "statement": "∀ {d : ℕ} {i j : Fin d}, Pi.single i 1 = Pi.single j 1 → i = j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Pi.single i 1 = Pi.single j 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.single_ne_zero_int",
+       "statement": "∀ {d : ℕ} (j : Fin d), Pi.single j 1 ≠ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Pi.single j 1 = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.slater_self",
+       "statement": "∀ {W : Type u_1} (u₁ u₂ : W → ℝ) (x : W), HubbardCoexistence.Phys.BallTrial.slater u₁ u₂ x x = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "HubbardCoexistence.Phys.BallTrial.step_of_torus",
+       "statement": "∀ {d L n : ℕ} {c : Fin d → ℤ} {S : Finset (Fin d → ℤ)},\n  n + 2 ≤ L →\n    (S ⊆ HubbardCoexistence.Phys.latBox c fun x => n) →\n      ∀ {x y : Fin d → ℤ},\n        x ∈ S →\n          y ∈ S →\n            ∀ {j : Fin d},\n              HubbardCoexistence.Phys.BallTrial.toTorus L y =\n                  HubbardCoexistence.Phys.BallTrial.toTorus L x + Pi.single j 1 →\n                y = x + Pi.single j 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hL",
+         "type": "n + 2 ≤ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "S ⊆ HubbardCoexistence.Phys.latBox c fun x => n",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x ∈ S",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "y ∈ S",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "HubbardCoexistence.Phys.BallTrial.toTorus L y = HubbardCoexistence.Phys.BallTrial.toTorus L x + Pi.single j 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 234,
+    "lean_lines": 60353,
+    "build_seconds": 464,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T14:31:38Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52538685234"
+   }
+  }
+ ],
  "david44hello/paper_drinfeld-modules-manin-mumford-mordell-lang": [
   {
    "checked_at": "2026-12-27T04:17:31Z",
