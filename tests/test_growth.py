@@ -572,3 +572,17 @@ class NestedComparatorTests(unittest.TestCase):
                     self.assertEqual("import Entry.Challenge" in script, "Entry.Solution" not in modules)
             (src / "Solution.lean").unlink()
             self.assertEqual(list(leancheck.nested_challenges(root)), [])
+
+
+class CheckpointReportTests(unittest.TestCase):
+    def test_staged_report_separates_named_check_and_build_scope(self):
+        from tests.test_paperlane import build_result
+        result = dict(build_result("builds"), staged_build={
+            "checkpoint_run": "https://example.org/run", "audit": "lean/Audit.lean",
+            "theorem": "Example.main", "type": "Example.Claim", "axioms": ["propext"]})
+        page = render.lean_repo_html(result, [], [], "https://example.org", "2026-12-29")
+        self.assertIn("resumed stage only", page)
+        self.assertIn("Example.main", page)
+        self.assertIn("Example.Claim", page)
+        self.assertIn("exceeded the module limit", page)
+        self.assertNotIn("staged_build", leancheck.clean(result))

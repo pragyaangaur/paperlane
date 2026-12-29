@@ -623,6 +623,16 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None, report=Non
         if hint and hint["path"] == r.get("path"):
             reference = f'https://github.com/{repo}/blob/{r["commit"]}/README.md'
             custom_note = f'<p>{esc(hint["description"])} <a href="{esc(reference)}">Project instructions ↗</a></p>'
+    staged = r.get("staged_build")
+    if staged:
+        audit = f'https://github.com/{repo}/blob/{r["commit"]}/{staged["audit"]}'
+        custom_note = (f'<p>Two hosted runners shared a <a href="{esc(staged["checkpoint_run"])}">build checkpoint</a>. '
+                       'The full project exceeded the module limit for an axiom scan. '
+                       f'Paperlane checked <code>{esc(staged["theorem"])}</code> directly and ran the '
+                       f'<a href="{esc(audit)}">author’s theorem check</a>.</p>'
+                       f'<p>Lean reported <code>{esc(staged["type"])}</code> as the type. '
+                       f'This theorem depends on {esc(", ".join(staged["axioms"]) or "no axioms")}.</p>')
+        rows.append(("timing scope", "The build time and time limit cover the resumed stage only."))
     if r.get("recursive_submodules"):
         rows.append(("checkout", "Included pinned Git submodules recursively"))
     if r.get("build_targets"):
@@ -751,7 +761,7 @@ def lean_index_html(results, papers_of, kept, base, built):
 
 LEAN_FIELDS = ("status", "sorries", "depends_on_sorry", "theorems", "declarations", "axioms", "axiom_note", "reason", "lean_errors", "detail", "reviewed_at",
                "commit", "source", "requested_commit", "toolchain", "mathlib", "path", "assumptions", "reports", "lean_files", "lean_lines",
-               "build_seconds", "checked_at", "run", "theorem_report", "custom_build", "custom_build_requirement", "build_targets", "build_errors")
+               "build_seconds", "checked_at", "run", "theorem_report", "custom_build", "custom_build_requirement", "build_targets", "build_errors", "staged_build")
 
 
 def lean_by_source(results, days, base, built, licences=None, history=None, source="arxiv"):
