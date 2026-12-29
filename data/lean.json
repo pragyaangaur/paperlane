@@ -937792,6 +937792,1384 @@
   "checked_at": "2026-12-29T08:18:35Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52478374543"
  },
+ "king-tero/layered-graph-turan-exponents": {
+  "repo": "king-tero/layered-graph-turan-exponents",
+  "path": "lean",
+  "commit": "b3d623bf20f2a87f0eb6d1b48e810b6f6e17635e",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 318,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 2001,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 45,
+   "definitions": 65,
+   "types": 3,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 45,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "Layered.StructureL_r.adj_pVert_vVert",
+     "statement": "\u2200 {r : \u2115} (H : Layered.StructureL_r r) (j : Fin r) (x : Fin H.l) (v : Fin H.M),\n  H.toLayeredGraph.toSimpleGraph.Adj (H.pVert j x) (H.vVert v) \u2194 H.parentOf v j = x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.StructureL_r.adj_vVert_wVert",
+     "statement": "\u2200 {r : \u2115} (H : Layered.StructureL_r r) (v : Fin H.M) (w : Fin H.Wsz),\n  H.toLayeredGraph.toSimpleGraph.Adj (H.vVert v) (H.wVert w) \u2194 v \u2208 H.wNbrs w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.StructureL_r.wNbrs_card",
+     "statement": "\u2200 {r : \u2115} (self : Layered.StructureL_r r) (w : Fin self.Wsz), (self.wNbrs w).card \u2264 r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.StructureL_r.wNbrs_disj",
+     "statement": "\u2200 {r : \u2115} (self : Layered.StructureL_r r) (w : Fin self.Wsz),\n  \u2200 v\u2081 \u2208 self.wNbrs w, \u2200 v\u2082 \u2208 self.wNbrs w, v\u2081 \u2260 v\u2082 \u2192 \u2200 (j : Fin r), self.parentOf v\u2081 j \u2260 self.parentOf v\u2082 j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "v\u2081 \u2208 self.wNbrs w",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "v\u2082 \u2208 self.wNbrs w",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "v\u2081 \u2260 v\u2082",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "self.parentOf v\u2081 j = self.parentOf v\u2082 j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.azuma_perms",
+     "statement": "\u2200 (j M : \u2115) (F : (Fin j \u2192 Equiv.Perm (Fin M)) \u2192 \u211d) (c u : \u211d),\n  0 < c \u2192\n    0 < u \u2192\n      (\u2200 (\u03c0 : Fin j \u2192 Equiv.Perm (Fin M)) (t : Fin j) (x y : Fin M),\n          |F (Function.update \u03c0 t (\u03c0 t * Equiv.swap x y)) - F \u03c0| \u2264 c) \u2192\n        \u2191{\u03c0 | (\u2211 \u03c1, F \u03c1) / \u2191(Fintype.card (Fin j \u2192 Equiv.Perm (Fin M))) + u \u2264 F \u03c0}.card /\n            \u2191(Fintype.card (Fin j \u2192 Equiv.Perm (Fin M))) \u2264\n          Real.exp (-u ^ 2 / (2 * \u2191j * \u2191M * c ^ 2))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "0 < c",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "0 < u",
+       "type_truncated": false
+      },
+      {
+       "name": "hswap",
+       "type": "\u2200 (\u03c0 : Fin j \u2192 Equiv.Perm (Fin M)) (t : Fin j) (x y : Fin M), |F (Function.update \u03c0 t (\u03c0 t * Equiv.swap x y)) - F \u03c0| \u2264 c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.bernoulliWeight_nonneg",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] {p : \u211d}, 0 \u2264 p \u2192 p \u2264 1 \u2192 \u2200 (S : \u03b1 \u2192 Bool), 0 \u2264 Layered.bernoulliWeight p S",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp0",
+       "type": "0 \u2264 p",
+       "type_truncated": false
+      },
+      {
+       "name": "hp1",
+       "type": "p \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.bernoulli_edge_mean",
+     "statement": "\u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} [inst : Fintype \u03b1] [inst_1 : DecidableEq \u03b1] [inst_2 : Fintype \u03b2]\n  [inst_3 : DecidableEq \u03b2] (adj : \u03b1 \u2192 \u03b2 \u2192 Prop) [inst_4 : DecidableRel adj] (pX pY : \u211d),\n  \u2211 SX,\n      \u2211 SY,\n        Layered.bernoulliWeight pX SX * Layered.bernoulliWeight pY SY *\n          \u2191{e | SX e.1 = true \u2227 SY e.2 = true \u2227 adj e.1 e.2}.card =\n    pX * pY * \u2191{e | adj e.1 e.2}.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.bernoulli_edge_var_le",
+     "statement": "\u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} [inst : Fintype \u03b1] [inst_1 : DecidableEq \u03b1] [inst_2 : Fintype \u03b2]\n  [inst_3 : DecidableEq \u03b2] (adj : \u03b1 \u2192 \u03b2 \u2192 Prop) [inst_4 : DecidableRel adj] (DX DY : \u2115),\n  (\u2200 (a : \u03b1), {b | adj a b}.card = DX) \u2192\n    (\u2200 (b : \u03b2), {a | adj a b}.card = DY) \u2192\n      \u2200 {pX pY : \u211d},\n        0 \u2264 pX \u2192\n          pX \u2264 1 \u2192\n            0 \u2264 pY \u2192\n              pY \u2264 1 \u2192\n                have E := {e | adj e.1 e.2};\n                have \u03bcE := pX * pY * \u2191E.card;\n                \u2211 SX,\n                    \u2211 SY,\n                      Layered.bernoulliWeight pX SX * Layered.bernoulliWeight pY SY *\n                        (\u2191{e | SX e.1 = true \u2227 SY e.2 = true \u2227 adj e.1 e.2}.card - \u03bcE) ^ 2 \u2264\n                  \u03bcE + pX * pY ^ 2 * \u2191E.card * \u2191DX + pX ^ 2 * pY * \u2191E.card * \u2191DY",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hDX",
+       "type": "\u2200 (a : \u03b1), {b | adj a b}.card = DX",
+       "type_truncated": false
+      },
+      {
+       "name": "hDY",
+       "type": "\u2200 (b : \u03b2), {a | adj a b}.card = DY",
+       "type_truncated": false
+      },
+      {
+       "name": "hpX0",
+       "type": "0 \u2264 pX",
+       "type_truncated": false
+      },
+      {
+       "name": "_hpX1",
+       "type": "pX \u2264 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hpY0",
+       "type": "0 \u2264 pY",
+       "type_truncated": false
+      },
+      {
+       "name": "_hpY1",
+       "type": "pY \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.bernoulli_sum_card",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : DecidableEq \u03b1] (p : \u211d),\n  \u2211 S, Layered.bernoulliWeight p S * \u2191{a | S a = true}.card = p * \u2191(Fintype.card \u03b1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.bernoulli_sum_card_var",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : DecidableEq \u03b1] (p : \u211d),\n  \u2211 S, Layered.bernoulliWeight p S * (\u2191{a | S a = true}.card - p * \u2191(Fintype.card \u03b1)) ^ 2 =\n    p * (1 - p) * \u2191(Fintype.card \u03b1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.bernoulli_sum_eq_one",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : DecidableEq \u03b1] (p : \u211d), \u2211 S, Layered.bernoulliWeight p S = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.bernoulli_sum_filter_all_true",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : DecidableEq \u03b1] (S\u2080 : Finset \u03b1) (p : \u211d),\n  \u2211 S with \u2200 a \u2208 S\u2080, S a = true, Layered.bernoulliWeight p S = p ^ S\u2080.card",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.corollary_rectangle",
+     "statement": "\u2200 (r g : \u2115),\n  2 \u2264 r \u2192\n    3 \u2264 g \u2192\n      \u2200 (lam : \u211d),\n        1 \u2264 lam \u2192\n          sSup\n                {x |\n                  \u2203 H v\u2080,\n                    Layered.IsInD r g H v\u2080 \u2227\n                      x =\n                        Filter.liminf\n                          (fun N => Real.logb \u2191N \u2191(Layered.zarankiewicz N \u230a\u2191N ^ lam\u230b\u208a (Layered.doubleJoin H v\u2080)))\n                          Filter.atTop} =\n              lam + 1 - 1 / (\u2191r + 1) \u2227\n            sSup\n                {x |\n                  \u2203 H v\u2080,\n                    Layered.IsInD r g H v\u2080 \u2227\n                      x =\n                        Filter.limsup\n                          (fun N => Real.logb \u2191N \u2191(Layered.zarankiewicz N \u230a\u2191N ^ lam\u230b\u208a (Layered.doubleJoin H v\u2080)))\n                          Filter.atTop} =\n              lam + 1 - 1 / (\u2191r + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "3 \u2264 g",
+       "type_truncated": false
+      },
+      {
+       "name": "hlam",
+       "type": "1 \u2264 lam",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.doubleJoin_props",
+     "statement": "\u2200 {r g : \u2115},\n  2 \u2264 r \u2192\n    3 \u2264 g \u2192\n      \u2200 (H : Layered.StructureL_r r) (v\u2080 : Fin H.M),\n        Layered.IsInD r g H v\u2080 \u2192\n          (Layered.doubleJoin H v\u2080).Connected \u2227\n            Layered.IsBipartite (Layered.doubleJoin H v\u2080) \u2227\n              Layered.GirthAtLeast (Layered.doubleJoin H v\u2080) g \u2227\n                Layered.MinDegEq (Layered.doubleJoin H v\u2080) r \u2227 Layered.DegeneracyEq (Layered.doubleJoin H v\u2080) r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "_hg",
+       "type": "3 \u2264 g",
+       "type_truncated": false
+      },
+      {
+       "name": "hD",
+       "type": "Layered.IsInD r g H v\u2080",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.embed_in_subsetTower",
+     "statement": "\u2200 {r d l : \u2115},\n  2 \u2264 r \u2192\n    \u2200 (H : Layered.LayeredGraph d),\n      Layered.LayeredGraph.InClassExact r H \u2192\n        Layered.GirthAtLeast H.toSimpleGraph 5 \u2192\n          H.sz 0 \u2264 l \u2192 Nonempty (H.toSimpleGraph.Copy (Layered.subsetTower r d l).toSimpleGraph)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hExact",
+       "type": "Layered.LayeredGraph.InClassExact r H",
+       "type_truncated": false
+      },
+      {
+       "name": "hGirth",
+       "type": "Layered.GirthAtLeast H.toSimpleGraph 5",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "H.sz 0 \u2264 l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.exists_clean_thinned_host",
+     "statement": "\u2200 (r k : \u2115),\n  1 \u2264 r \u2192\n    \u2200 (\u03b4 \u03b2 \u03c4 : \u211d),\n      0 < \u03b4 \u2192\n        \u03b4 < 1 / 2 \u2192\n          0 < \u03b2 \u2192\n            \u03b2 < \u2191k + 1 \u2192\n              \u2191r + 1 - \u03b4 < \u2191k + 1 \u2192\n                0 < \u03c4 \u2192\n                  \u03c4 < 1 / 2 \u2192\n                    Layered.binEnt \u03c4 + (\u2191k + 1) * \u03c4 \u2264 \u03b4 / 16 \u2192\n                      (\u2200 (\u03bc : Fin r \u2192 Layered.Alpha k \u2192 \u211d),\n                          (\u2200 (j : Fin r), Layered.IsRegularDist (\u03b4 / (32 * (\u2191r + 1) ^ 2)) (\u03bc j)) \u2192\n                            \u2200 (f : Layered.Selector k),\n                              \u2211 T, (\u220f j, \u03bc j (T j)) * Layered.selectorPhi f T \u2264\n                                \u2191k + 1 - (\u2191r + 1) + \u03b4 / 16 + \u2191r * (\u2191r + 1) * (\u03b4 / (32 * (\u2191r + 1) ^ 2))) \u2192\n                        \u2200 (H : Layered.StructureL_r r),\n                          1 \u2264 H.l \u2192\n                            1 \u2264 H.M \u2192\n                              Filter.Tendsto (Layered.regularFailProb k \u03b2 (\u03b4 / (32 * (\u2191r + 1) ^ 2)) H.l) Filter.atTop\n                                  (nhds 0) \u2192\n                                \u03b2 * \u2191r * \u2191H.l + 2 ^ k \u2264 \u03b4 * \u2191H.M / 8 \u2192\n                                  H.Prop1 k \u03b4 \u2192\n                                    H.Prop2 k \u03c4 \u2192\n                                      \u2203 m\u2080,\n                                        \u2200 (m : \u2115),\n                                          m\u2080 \u2264 m \u2192\n                                            \u2203 SX SY,\n                                              Layered.HostOrderCheck (\u2191r + 1 - \u03b4) \u03b2 SX SY \u2227\n                                                (\u00ac\u2203 \u03c6,\n                                                      Layered.IsOrientedL_rCopy H (Layered.thinnedProductGraph SX SY)\n                                                        \u03c6) \u2227\n                                                  (\u03b2 = \u2191r + 1 - \u03b4 \u2192\n                                                    H.toLayeredGraph.toSimpleGraph.Connected \u2192\n                                                      Layered.IsHFree H.toLayeredGraph.toSimpleGraph\n                                                        (Layered.thinnedProductGraph SX SY).toSimpleGraph)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "1 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b40",
+       "type": "0 < \u03b4",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b41",
+       "type": "\u03b4 < 1 / 2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b20",
+       "type": "0 < \u03b2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b2K",
+       "type": "\u03b2 < \u2191k + 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b1K",
+       "type": "\u2191r + 1 - \u03b4 < \u2191k + 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c40",
+       "type": "0 < \u03c4",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c41",
+       "type": "\u03c4 < 1 / 2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c4",
+       "type": "Layered.binEnt \u03c4 + (\u2191k + 1) * \u03c4 \u2264 \u03b4 / 16",
+       "type_truncated": false
+      },
+      {
+       "name": "hk_alpha",
+       "type": "\u2200 (\u03bc : Fin r \u2192 Layered.Alpha k \u2192 \u211d),\n  (\u2200 (j : Fin r), Layered.IsRegularDist (\u03b4 / (32 * (\u2191r + 1) ^ 2)) (\u03bc j)) \u2192\n    \u2200 (f : Layered.Selector k),\n      \u2211 T, (\u220f j, \u03bc j (T j)) * Layered.selectorPhi f T \u2264\n        \u2191k + 1 - (\u2191r + 1) + \u03b4 / 16 + \u2191r * (\u2191r + 1) * (\u03b4 / (32 * (\u2191r + 1) ^ 2))",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "1 \u2264 H.l",
+       "type_truncated": false
+      },
+      {
+       "name": "hM",
+       "type": "1 \u2264 H.M",
+       "type_truncated": false
+      },
+      {
+       "name": "hreg",
+       "type": "Filter.Tendsto (Layered.regularFailProb k \u03b2 (\u03b4 / (32 * (\u2191r + 1) ^ 2)) H.l) Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "hL7",
+       "type": "\u03b2 * \u2191r * \u2191H.l + 2 ^ k \u2264 \u03b4 * \u2191H.M / 8",
+       "type_truncated": false
+      },
+      {
+       "name": "hp1",
+       "type": "H.Prop1 k \u03b4",
+       "type_truncated": false
+      },
+      {
+       "name": "hp2",
+       "type": "H.Prop2 k \u03c4",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.exists_good_lr_graph",
+     "statement": "\u2200 (r : \u2115),\n  2 \u2264 r \u2192\n    \u2200 (\u03b4 : \u211d),\n      0 < \u03b4 \u2192\n        \u03b4 < 1 / 2 \u2192\n          \u2200 (lam : \u211d),\n            1 \u2264 lam \u2192\n              \u2203 k l\u2080 C \u03c4,\n                1 \u2264 k \u2227\n                  1 \u2264 l\u2080 \u2227\n                    0 < \u03c4 \u2227\n                      \u03c4 < 1 / 2 \u2227\n                        \u2191r + 1 - \u03b4 < \u2191k + 1 \u2227\n                          lam * (\u2191r + 1 - \u03b4) < \u2191k + 1 \u2227\n                            Layered.binEnt \u03c4 + (\u2191k + 1) * \u03c4 \u2264 \u03b4 / 16 \u2227\n                              (\u2200 (\u03bc : Fin r \u2192 Layered.Alpha k \u2192 \u211d),\n                                  (\u2200 (j : Fin r), Layered.IsRegularDist (\u03b4 / (32 * (\u2191r + 1) ^ 2)) (\u03bc j)) \u2192\n                                    \u2200 (f : Layered.Selector k),\n                                      \u2211 T, (\u220f j, \u03bc j (T j)) * Layered.selectorPhi f T \u2264\n                                        \u2191k + 1 - (\u2191r + 1) + \u03b4 / 16 + \u2191r * (\u2191r + 1) * (\u03b4 / (32 * (\u2191r + 1) ^ 2))) \u2227\n                                (\u2200 (l : \u2115),\n                                    l\u2080 \u2264 l \u2192\n                                      Filter.Tendsto\n                                        (Layered.regularFailProb k (lam * (\u2191r + 1 - \u03b4)) (\u03b4 / (32 * (\u2191r + 1) ^ 2)) l)\n                                        Filter.atTop (nhds 0)) \u2227\n                                  \u2200 (g : \u2115),\n                                    3 \u2264 g \u2192\n                                      \u2203 H,\n                                        l\u2080 \u2264 H.l \u2227\n                                          1 \u2264 H.M \u2227\n                                            lam * (\u2191r + 1 - \u03b4) * \u2191r * \u2191H.l + 2 ^ k \u2264 \u03b4 * \u2191H.M / 8 \u2227\n                                              H.Prop1 k \u03b4 \u2227\n                                                H.Prop2 k \u03c4 \u2227\n                                                  Layered.LayeredGraph.InClassExact r H.toLayeredGraph \u2227\n                                                    H.toLayeredGraph.toSimpleGraph.Connected \u2227\n                                                      Layered.MinDegEq H.toLayeredGraph.toSimpleGraph r \u2227\n                                                        Layered.DegeneracyEq H.toLayeredGraph.toSimpleGraph r \u2227\n                                                          Layered.GirthAtLeast H.toLayeredGraph.toSimpleGraph g \u2227\n                                                            Layered.MaxDegLe H.toLayeredGraph.toSimpleGraph C \u2227\n                                                              Fintype.card H.toLayeredGraph.Vert \u2264 C ^ g",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b40",
+       "type": "0 < \u03b4",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b41",
+       "type": "\u03b4 < 1 / 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hlam",
+       "type": "1 \u2264 lam",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.exists_lower_lr_for_rect",
+     "statement": "\u2200 (r : \u2115),\n  2 \u2264 r \u2192\n    \u2200 (\u03b5 : \u211d),\n      0 < \u03b5 \u2192\n        \u2200 (lam : \u211d),\n          1 \u2264 lam \u2192\n            \u2203 C,\n              \u2200 (g : \u2115),\n                3 \u2264 g \u2192\n                  \u2203 H,\n                    1 \u2264 H.M \u2227\n                      Layered.LayeredGraph.InClassExact r H.toLayeredGraph \u2227\n                        H.toLayeredGraph.toSimpleGraph.Connected \u2227\n                          Layered.MinDegEq H.toLayeredGraph.toSimpleGraph r \u2227\n                            Layered.DegeneracyEq H.toLayeredGraph.toSimpleGraph r \u2227\n                              Layered.GirthAtLeast H.toLayeredGraph.toSimpleGraph g \u2227\n                                Layered.MaxDegLe H.toLayeredGraph.toSimpleGraph C \u2227\n                                  Fintype.card H.toLayeredGraph.Vert \u2264 C ^ g \u2227\n                                    \u2203 c,\n                                      0 < c \u2227\n                                        \u2203 N\u2080,\n                                          \u2200 (N : \u2115),\n                                            N\u2080 \u2264 N \u2192\n                                              \u2203 G,\n                                                c * \u2191N ^ (lam + 1 - 1 / (\u2191r + 1) - \u03b5) \u2264 \u2191G.edgeCount \u2227\n                                                  \u00ac\u2203 \u03c6, Layered.IsOrientedL_rCopy H G \u03c6",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      },
+      {
+       "name": "hlam",
+       "type": "1 \u2264 lam",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.extremalNumber_mono_copy",
+     "statement": "\u2200 {W\u2081 : Type u_1} {W\u2082 : Type u_2} {H\u2081 : SimpleGraph W\u2081} {H\u2082 : SimpleGraph W\u2082},\n  Nonempty (H\u2081.Copy H\u2082) \u2192 \u2200 (n : \u2115), Layered.extremalNumber n H\u2081 \u2264 Layered.extremalNumber n H\u2082",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "Nonempty (H\u2081.Copy H\u2082)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.hostOrderCheck_tendsto",
+     "statement": "\u2200 (k : \u2115) (\u03b1 \u03b2 : \u211d),\n  0 < \u03b1 \u2192\n    0 < \u03b2 \u2192\n      1 < \u03b1 + \u03b2 \u2192\n        \u03b1 < \u2191k + 1 \u2192\n          \u03b2 < \u2191k + 1 \u2192\n            Filter.Tendsto\n              (fun m =>\n                \u2211 SX,\n                  \u2211 SY,\n                    if \u00acLayered.HostOrderCheck \u03b1 \u03b2 SX SY then\n                      Layered.bernoulliWeight (2 ^ ((\u03b2 - (\u2191k + 1)) * \u2191m)) SX *\n                        Layered.bernoulliWeight (2 ^ ((\u03b1 - (\u2191k + 1)) * \u2191m)) SY\n                    else 0)\n              Filter.atTop (nhds 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b10",
+       "type": "0 < \u03b1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b20",
+       "type": "0 < \u03b2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b1\u03b2",
+       "type": "1 < \u03b1 + \u03b2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b1K",
+       "type": "\u03b1 < \u2191k + 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b2K",
+       "type": "\u03b2 < \u2191k + 1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.isDegenerate_of_inClass",
+     "statement": "\u2200 {d r : \u2115} (H : Layered.LayeredGraph d), Layered.LayeredGraph.InClass r H \u2192 Layered.IsDegenerate H.toSimpleGraph r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hH",
+       "type": "Layered.LayeredGraph.InClass r H",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "S.Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.lemma_alphabet",
+     "statement": "\u2200 (r : \u2115),\n  1 \u2264 r \u2192\n    \u2200 (\u03b4 : \u211d),\n      0 < \u03b4 \u2192\n        \u03b4 < 1 / 2 \u2192\n          \u2203 k\u2080,\n            \u2200 (k : \u2115),\n              k\u2080 \u2264 k \u2192\n                \u2200 (\u03bc : Fin r \u2192 Layered.Alpha k \u2192 \u211d),\n                  (\u2200 (j : Fin r), Layered.IsRegularDist (\u03b4 / (32 * (\u2191r + 1) ^ 2)) (\u03bc j)) \u2192\n                    \u2200 (f : Layered.Selector k),\n                      \u2211 T, (\u220f j, \u03bc j (T j)) * Layered.selectorPhi f T \u2264\n                        \u2191k + 1 - (\u2191r + 1) + \u03b4 / 16 + \u2191r * (\u2191r + 1) * (\u03b4 / (32 * (\u2191r + 1) ^ 2))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "1 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b40",
+       "type": "0 < \u03b4",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b41",
+       "type": "\u03b4 < 1 / 2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.lemma_criterion",
+     "statement": "\u2200 (r : \u2115),\n  1 \u2264 r \u2192\n    \u2200 (\u03b4 \u03b2 : \u211d),\n      0 < \u03b4 \u2192\n        \u03b4 < 1 / 2 \u2192\n          0 < \u03b2 \u2192\n            \u2203 k\u2080,\n              1 \u2264 k\u2080 \u2227\n                \u2200 (k : \u2115),\n                  k\u2080 \u2264 k \u2192\n                    \u2203 l\u2080,\n                      1 \u2264 l\u2080 \u2227\n                        \u2200 (\u03c4 : \u211d),\n                          0 < \u03c4 \u2192\n                            \u03c4 < 1 / 2 \u2192\n                              Layered.binEnt \u03c4 + (\u2191k + 1) * \u03c4 \u2264 \u03b4 / 16 \u2192\n                                \u2200 (H : Layered.StructureL_r r),\n                                  l\u2080 \u2264 H.l \u2192\n                                    1 \u2264 H.M \u2192\n                                      \u03b2 * \u2191r * \u2191H.l + 2 ^ k \u2264 \u03b4 * \u2191H.M / 8 \u2192\n                                        H.Prop1 k \u03b4 \u2192\n                                          H.Prop2 k \u03c4 \u2192\n                                            Filter.Tendsto\n                                              (fun m =>\n                                                \u2211 SX,\n                                                  \u2211 SY,\n                                                    if\n                                                        \u2203 \u03c6,\n                                                          Layered.IsOrientedL_rCopy H\n                                                            (Layered.thinnedProductGraph SX SY) \u03c6 then\n                                                      Layered.bernoulliWeight (2 ^ ((\u03b2 - (\u2191k + 1)) * \u2191m)) SX *\n                                                        Layered.bernoulliWeight (2 ^ ((\u2191r + 1 - \u03b4 - (\u2191k + 1)) * \u2191m)) SY\n                                                    else 0)\n                                              Filter.atTop (nhds 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "1 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b40",
+       "type": "0 < \u03b4",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b41",
+       "type": "\u03b4 < 1 / 2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b20",
+       "type": "0 < \u03b2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.lemma_criterion_of",
+     "statement": "\u2200 (r k : \u2115),\n  1 \u2264 r \u2192\n    \u2200 (\u03b4 \u03b2 \u03c4 : \u211d),\n      0 < \u03b4 \u2192\n        \u03b4 < 1 / 2 \u2192\n          0 < \u03b2 \u2192\n            \u03b2 < \u2191k + 1 \u2192\n              \u2191r + 1 - \u03b4 < \u2191k + 1 \u2192\n                0 < \u03c4 \u2192\n                  \u03c4 < 1 / 2 \u2192\n                    Layered.binEnt \u03c4 + (\u2191k + 1) * \u03c4 \u2264 \u03b4 / 16 \u2192\n                      (\u2200 (\u03bc : Fin r \u2192 Layered.Alpha k \u2192 \u211d),\n                          (\u2200 (j : Fin r), Layered.IsRegularDist (\u03b4 / (32 * (\u2191r + 1) ^ 2)) (\u03bc j)) \u2192\n                            \u2200 (f : Layered.Selector k),\n                              \u2211 T, (\u220f j, \u03bc j (T j)) * Layered.selectorPhi f T \u2264\n                                \u2191k + 1 - (\u2191r + 1) + \u03b4 / 16 + \u2191r * (\u2191r + 1) * (\u03b4 / (32 * (\u2191r + 1) ^ 2))) \u2192\n                        \u2200 (H : Layered.StructureL_r r),\n                          1 \u2264 H.l \u2192\n                            1 \u2264 H.M \u2192\n                              Filter.Tendsto (Layered.regularFailProb k \u03b2 (\u03b4 / (32 * (\u2191r + 1) ^ 2)) H.l) Filter.atTop\n                                  (nhds 0) \u2192\n                                \u03b2 * \u2191r * \u2191H.l + 2 ^ k \u2264 \u03b4 * \u2191H.M / 8 \u2192\n                                  H.Prop1 k \u03b4 \u2192\n                                    H.Prop2 k \u03c4 \u2192\n                                      Filter.Tendsto\n                                        (fun m =>\n                                          \u2211 SX,\n                                            \u2211 SY,\n                                              if\n                                                  \u2203 \u03c6,\n                                                    Layered.IsOrientedL_rCopy H (Layered.thinnedProductGraph SX SY)\n                                                      \u03c6 then\n                                                Layered.bernoulliWeight (2 ^ ((\u03b2 - (\u2191k + 1)) * \u2191m)) SX *\n                                                  Layered.bernoulliWeight (2 ^ ((\u2191r + 1 - \u03b4 - (\u2191k + 1)) * \u2191m)) SY\n                                              else 0)\n                                        Filter.atTop (nhds 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "1 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b40",
+       "type": "0 < \u03b4",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b41",
+       "type": "\u03b4 < 1 / 2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b20",
+       "type": "0 < \u03b2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b2K",
+       "type": "\u03b2 < \u2191k + 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b1K",
+       "type": "\u2191r + 1 - \u03b4 < \u2191k + 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c40",
+       "type": "0 < \u03c4",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c41",
+       "type": "\u03c4 < 1 / 2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c4",
+       "type": "Layered.binEnt \u03c4 + (\u2191k + 1) * \u03c4 \u2264 \u03b4 / 16",
+       "type_truncated": false
+      },
+      {
+       "name": "hk_alpha",
+       "type": "\u2200 (\u03bc : Fin r \u2192 Layered.Alpha k \u2192 \u211d),\n  (\u2200 (j : Fin r), Layered.IsRegularDist (\u03b4 / (32 * (\u2191r + 1) ^ 2)) (\u03bc j)) \u2192\n    \u2200 (f : Layered.Selector k),\n      \u2211 T, (\u220f j, \u03bc j (T j)) * Layered.selectorPhi f T \u2264\n        \u2191k + 1 - (\u2191r + 1) + \u03b4 / 16 + \u2191r * (\u2191r + 1) * (\u03b4 / (32 * (\u2191r + 1) ^ 2))",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "1 \u2264 H.l",
+       "type_truncated": false
+      },
+      {
+       "name": "hM",
+       "type": "1 \u2264 H.M",
+       "type_truncated": false
+      },
+      {
+       "name": "hreg",
+       "type": "Filter.Tendsto (Layered.regularFailProb k \u03b2 (\u03b4 / (32 * (\u2191r + 1) ^ 2)) H.l) Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "hL7",
+       "type": "\u03b2 * \u2191r * \u2191H.l + 2 ^ k \u2264 \u03b4 * \u2191H.M / 8",
+       "type_truncated": false
+      },
+      {
+       "name": "hp1",
+       "type": "H.Prop1 k \u03b4",
+       "type_truncated": false
+      },
+      {
+       "name": "hp2",
+       "type": "H.Prop2 k \u03c4",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "U \u2208 nhds 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.lemma_regular",
+     "statement": "\u2200 (k : \u2115),\n  1 \u2264 k \u2192\n    \u2200 (\u03b7 : \u211d),\n      0 < \u03b7 \u2192\n        \u03b7 < 1 / 2 \u2192\n          \u2200 (\u03b2 : \u211d),\n            0 < \u03b2 \u2192\n              \u03b2 < \u2191k + 1 \u2192\n                \u03b2 + 4 < \u03b7 ^ 2 * \u2191k / 2 \u2192\n                  \u2203 l\u2080,\n                    1 \u2264 l\u2080 \u2227\n                      \u2200 (l : \u2115),\n                        l\u2080 \u2264 l \u2192\n                          \u2200 (\u03b5' : \u211d),\n                            0 < \u03b5' \u2192\n                              \u2203 m\u2080,\n                                \u2200 (m : \u2115),\n                                  m\u2080 \u2264 m \u2192\n                                    \u2211 SX with\n                                        \u2203 L,\n                                          Function.Injective L \u2227\n                                            (\u2200 (i : Fin l), SX (L i) = true) \u2227 \u00acLayered.IsEmpRegularList \u03b7 L,\n                                        Layered.bernoulliWeight (2 ^ ((\u03b2 - (\u2191k + 1)) * \u2191m)) SX \u2264\n                                      \u03b5'",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b70",
+       "type": "0 < \u03b7",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b71",
+       "type": "\u03b7 < 1 / 2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b20",
+       "type": "0 < \u03b2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b2K",
+       "type": "\u03b2 < \u2191k + 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b7k",
+       "type": "\u03b2 + 4 < \u03b7 ^ 2 * \u2191k / 2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.lemma_regular_tendsto",
+     "statement": "\u2200 (k : \u2115),\n  1 \u2264 k \u2192\n    \u2200 (\u03b7 : \u211d),\n      0 < \u03b7 \u2192\n        \u03b7 < 1 / 2 \u2192\n          \u2200 (\u03b2 : \u211d),\n            0 < \u03b2 \u2192\n              \u03b2 < \u2191k + 1 \u2192\n                \u03b2 + 4 < \u03b7 ^ 2 * \u2191k / 2 \u2192\n                  \u2203 l\u2080,\n                    1 \u2264 l\u2080 \u2227 \u2200 (l : \u2115), l\u2080 \u2264 l \u2192 Filter.Tendsto (Layered.regularFailProb k \u03b2 \u03b7 l) Filter.atTop (nhds 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b70",
+       "type": "0 < \u03b7",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b71",
+       "type": "\u03b7 < 1 / 2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b20",
+       "type": "0 < \u03b2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b2K",
+       "type": "\u03b2 < \u2191k + 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b7k",
+       "type": "\u03b2 + 4 < \u03b7 ^ 2 * \u2191k / 2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.max_cut_bipartite",
+     "statement": "\u2200 {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n  \u2203 G' \u2264 G, Layered.IsBipartite G' \u2227 G.edgeSet.ncard \u2264 2 * G'.edgeSet.ncard",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.non_layered_two_degenerate",
+     "statement": "\u2200 (m : \u2115),\n  2 \u2264 m \u2192\n    (Layered.nonLayeredGraph m).Connected \u2227\n      Layered.IsBipartite (Layered.nonLayeredGraph m) \u2227\n        Layered.MinDegEq (Layered.nonLayeredGraph m) 2 \u2227\n          Layered.DegeneracyEq (Layered.nonLayeredGraph m) 2 \u2227\n            \u2200 (d : \u2115) (H : Layered.LayeredGraph d),\n              Layered.LayeredGraph.InClass m H \u2192 IsEmpty ((Layered.nonLayeredGraph m).Copy H.toSimpleGraph)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "_hm",
+       "type": "2 \u2264 m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.sharp_with_anchors_k_st",
+     "statement": "\u2200 (r t : \u2115),\n  2 \u2264 r \u2192\n    (\u2203 H,\n        Layered.LayeredGraph.InClass r H \u2227 Nonempty ((completeBipartiteGraph (Fin (r + 1)) (Fin t)).Copy H.plusGraph)) \u2227\n      \u2203 H, Layered.LayeredGraph.InClass r H \u2227 Nonempty ((completeBipartiteGraph (Fin (r + 2)) (Fin t)).Copy H.plusGraph)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "_hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.sharp_with_anchors_of_norm_graph",
+     "statement": "(\u2200 (s : \u2115),\n    2 \u2264 s \u2192\n      \u2203 c,\n        0 < c \u2227\n          \u2203 N\u2080,\n            \u2200 (n : \u2115),\n              N\u2080 \u2264 n \u2192\n                c * \u2191n ^ (2 - 1 / \u2191s) \u2264\n                  \u2191(Layered.extremalNumber n (completeBipartiteGraph (Fin s) (Fin ((s - 1).factorial + 1))))) \u2192\n  \u2200 (r : \u2115),\n    2 \u2264 r \u2192\n      (\u2203 H,\n          Layered.LayeredGraph.InClass r H \u2227\n            \u2203 c,\n              0 < c \u2227 \u2203 N\u2080, \u2200 (n : \u2115), N\u2080 \u2264 n \u2192 c * \u2191n ^ (2 - 1 / (\u2191r + 1)) \u2264 \u2191(Layered.extremalNumber n H.plusGraph)) \u2227\n        \u2203 H,\n          Layered.LayeredGraph.InClass r H \u2227\n            \u2203 c, 0 < c \u2227 \u2203 N\u2080, \u2200 (n : \u2115), N\u2080 \u2264 n \u2192 c * \u2191n ^ (2 - 1 / (\u2191r + 2)) \u2264 \u2191(Layered.extremalNumber n H.plusGraph)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hARS",
+       "type": "\u2200 (s : \u2115),\n  2 \u2264 s \u2192\n    \u2203 c,\n      0 < c \u2227\n        \u2203 N\u2080,\n          \u2200 (n : \u2115),\n            N\u2080 \u2264 n \u2192\n              c * \u2191n ^ (2 - 1 / \u2191s) \u2264\n                \u2191(Layered.extremalNumber n (completeBipartiteGraph (Fin s) (Fin ((s - 1).factorial + 1))))",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.subsetTower_inClassExact",
+     "statement": "\u2200 (r d l : \u2115), Layered.LayeredGraph.InClassExact r (Layered.subsetTower r d l)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.subsetTower_mono",
+     "statement": "\u2200 (r d l\u2081 l\u2082 : \u2115),\n  l\u2081 \u2264 l\u2082 \u2192 Nonempty ((Layered.subsetTower r d l\u2081).toSimpleGraph.Copy (Layered.subsetTower r d l\u2082).toSimpleGraph)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hl",
+       "type": "l\u2081 \u2264 l\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.subsetTower_sz",
+     "statement": "\u2200 (r d l : \u2115) (i : Fin (d + 1)), (Layered.subsetTower r d l).sz i = Layered.towerSz r l \u2191i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.subsetTower_two_inClass",
+     "statement": "\u2200 (r l : \u2115), 2 \u2264 r \u2192 Layered.LayeredGraph.InClass r (Layered.subsetTower 2 2 l)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.subset_towers",
+     "statement": "\u2200 (r : \u2115),\n  2 \u2264 r \u2192\n    Filter.Tendsto\n        (fun l => Filter.liminf (fun n => Layered.logEx n (Layered.subsetTower r 2 l).toSimpleGraph) Filter.atTop)\n        Filter.atTop (nhds (2 - 1 / (\u2191r + 1))) \u2227\n      Filter.Tendsto\n        (fun l => Filter.limsup (fun n => Layered.logEx n (Layered.subsetTower r 2 l).toSimpleGraph) Filter.atTop)\n        Filter.atTop (nhds (2 - 1 / (\u2191r + 1)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.subset_towers_high_depth",
+     "statement": "\u2200 (r d : \u2115),\n  2 \u2264 r \u2192\n    3 \u2264 d \u2192\n      (\u2203 L_inf,\n          2 - 1 / (\u2191r + 1) \u2264 L_inf \u2227\n            L_inf \u2264 2 - 1 / (\u2191r + 2) \u2227\n              Filter.Tendsto\n                (fun l =>\n                  Filter.liminf (fun n => Layered.logEx n (Layered.subsetTower r d l).toSimpleGraph) Filter.atTop)\n                Filter.atTop (nhds L_inf)) \u2227\n        (\u2203 L_sup,\n            2 - 1 / (\u2191r + 1) \u2264 L_sup \u2227\n              L_sup \u2264 2 - 1 / (\u2191r + 2) \u2227\n                Filter.Tendsto\n                  (fun l =>\n                    Filter.limsup (fun n => Layered.logEx n (Layered.subsetTower r d l).toSimpleGraph) Filter.atTop)\n                  Filter.atTop (nhds L_sup)) \u2227\n          \u2200 (l : \u2115),\n            Filter.liminf (fun n => Layered.logEx n (Layered.subsetTower r d l).toSimpleGraph) Filter.atTop \u2264\n                2 - 1 / (\u2191r + 2) \u2227\n              Filter.limsup (fun n => Layered.logEx n (Layered.subsetTower r d l).toSimpleGraph) Filter.atTop \u2264\n                2 - 1 / (\u2191r + 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "3 \u2264 d",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.theorem_degree",
+     "statement": "(\u2203 K,\n    1 \u2264 K \u2227\n      \u2200 (r g l : \u2115),\n        2 \u2264 r \u2192\n          3 \u2264 g \u2192\n            1 \u2264 l \u2192\n              l \u2264 r \u2192\n                \u2203 N H,\n                  H.Connected \u2227\n                    Layered.IsBipartite H \u2227\n                      Layered.MinDegEq H r \u2227\n                        Layered.DegeneracyEq H r \u2227\n                          Layered.GirthAtLeast H g \u2227\n                            Layered.MaxDegLe H (2 * r + l) \u2227\n                              N \u2264 (K * r) ^ (K * g) \u2227\n                                \u2203 c\u2080,\n                                  0 < c\u2080 \u2227\n                                    \u2203 N\u2080,\n                                      \u2200 (n : \u2115),\n                                        N\u2080 \u2264 n \u2192\n                                          c\u2080 * \u2191n ^ (2 - 1 / \u2191r + \u2191l / (\u2191r + \u2191l) / (16 * \u2191r ^ 2)) \u2264\n                                            \u2191(Layered.extremalNumber n H)) \u2227\n  \u2200 (\u03b5 : \u211d),\n    0 < \u03b5 \u2192\n      \u03b5 < 1 \u2192\n        \u2203 K r\u2080,\n          1 \u2264 K \u2227\n            2 \u2264 r\u2080 \u2227\n              \u2200 (r g l : \u2115),\n                r\u2080 \u2264 r \u2192\n                  3 \u2264 g \u2192\n                    1 \u2264 l \u2192\n                      l \u2264 r \u2192\n                        \u2203 N H,\n                          H.Connected \u2227\n                            Layered.IsBipartite H \u2227\n                              Layered.MinDegEq H r \u2227\n                                Layered.DegeneracyEq H r \u2227\n                                  Layered.GirthAtLeast H g \u2227\n                                    Layered.MaxDegLe H (2 * r + l) \u2227\n                                      N \u2264 (K * r) ^ (K * g) \u2227\n                                        \u2203 c\u2080,\n                                          0 < c\u2080 \u2227\n                                            \u2203 N\u2080,\n                                              \u2200 (n : \u2115),\n                                                N\u2080 \u2264 n \u2192\n                                                  c\u2080 * \u2191n ^ (2 - 1 / \u2191r + (1 - \u03b5) * (\u2191l / (\u2191r + \u2191l)) / (8 * \u2191r ^ 2)) \u2264\n                                                    \u2191(Layered.extremalNumber n H)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.theorem_degree_core",
+     "statement": "\u2200 (c \u03c4 \u03b4 : \u211d),\n  0 < c \u2192\n    c \u2264 1 / 8 \u2192\n      0 < \u03c4 \u2192\n        \u03c4 \u2264 1 / 1000 \u2192\n          0 < \u03b4 \u2192\n            \u03b4 \u2264 1 / 10 ^ 6 \u2192\n              \u2200 (r\u2080 : \u2115),\n                2 \u2264 r\u2080 \u2192\n                  (\u2200 (r l : \u2115),\n                      r\u2080 \u2264 r \u2192\n                        1 \u2264 l \u2192\n                          l \u2264 r \u2192\n                            have \u03be := \u2191l / (\u2191r + \u2191l);\n                            have B := (\u2191r + \u2191l) / \u2191r;\n                            have \u03b8 := (1 + \u03c4 * \u03be) / B;\n                            have \u03b1 := 1 / \u2191r - c * \u03be / \u2191r ^ 2;\n                            have h := if r = 2 then 11 / 20 else 1 / 2 - \u03c4;\n                            Layered.freeF\u271d r (h / \u2191r) \u03b8 0 0 + 10 * \u03b4 * \u03be / \u2191r ^ 2 \u2264 Layered.logCosh\u271d (\u03b1 * h) / \u03b1) \u2192\n                    \u2203 K,\n                      1 \u2264 K \u2227\n                        \u2200 (r g l : \u2115),\n                          r\u2080 \u2264 r \u2192\n                            3 \u2264 g \u2192\n                              1 \u2264 l \u2192\n                                l \u2264 r \u2192\n                                  \u2203 N H,\n                                    H.Connected \u2227\n                                      Layered.IsBipartite H \u2227\n                                        Layered.MinDegEq H r \u2227\n                                          Layered.DegeneracyEq H r \u2227\n                                            Layered.GirthAtLeast H g \u2227\n                                              Layered.MaxDegLe H (2 * r + l) \u2227\n                                                N \u2264 (K * r) ^ (K * g) \u2227\n                                                  \u2203 c\u2080,\n                                                    0 < c\u2080 \u2227\n                                                      \u2203 N\u2080,\n                                                        \u2200 (n : \u2115),\n                                                          N\u2080 \u2264 n \u2192\n                                                            c\u2080 * \u2191n ^ (2 - 1 / \u2191r + c * (\u2191l / (\u2191r + \u2191l)) / \u2191r ^ 2) \u2264\n                                                              \u2191(Layered.extremalNumber n H)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc0",
+       "type": "0 < c",
+       "type_truncated": false
+      },
+      {
+       "name": "hc1",
+       "type": "c \u2264 1 / 8",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c40",
+       "type": "0 < \u03c4",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c41",
+       "type": "\u03c4 \u2264 1 / 1000",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b40",
+       "type": "0 < \u03b4",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b41",
+       "type": "\u03b4 \u2264 1 / 10 ^ 6",
+       "type_truncated": false
+      },
+      {
+       "name": "hr\u2080",
+       "type": "2 \u2264 r\u2080",
+       "type_truncated": false
+      },
+      {
+       "name": "hgap",
+       "type": "\u2200 (r l : \u2115),\n  r\u2080 \u2264 r \u2192\n    1 \u2264 l \u2192\n      l \u2264 r \u2192\n        have \u03be := \u2191l / (\u2191r + \u2191l);\n        have B := (\u2191r + \u2191l) / \u2191r;\n        have \u03b8 := (1 + \u03c4 * \u03be) / B;\n        have \u03b1 := 1 / \u2191r - c * \u03be / \u2191r ^ 2;\n        have h := if r = 2 then 11 / 20 else 1 / 2 - \u03c4;\n        Layered.freeF\u271d r (h / \u2191r) \u03b8 0 0 + 10 * \u03b4 * \u03be / \u2191r ^ 2 \u2264 Layered.logCosh\u271d (\u03b1 * h) / \u03b1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.theorem_lower",
+     "statement": "\u2200 (r : \u2115),\n  2 \u2264 r \u2192\n    \u2200 (\u03b5 : \u211d),\n      0 < \u03b5 \u2192\n        \u2203 C,\n          \u2200 (g : \u2115),\n            3 \u2264 g \u2192\n              \u2203 H,\n                Layered.LayeredGraph.InClassExact r H \u2227\n                  H.toSimpleGraph.Connected \u2227\n                    Layered.MinDegEq H.toSimpleGraph r \u2227\n                      Layered.DegeneracyEq H.toSimpleGraph r \u2227\n                        Layered.GirthAtLeast H.toSimpleGraph g \u2227\n                          Layered.MaxDegLe H.toSimpleGraph C \u2227\n                            Fintype.card H.Vert \u2264 C ^ g \u2227\n                              \u2203 c,\n                                0 < c \u2227\n                                  \u2203 N\u2080,\n                                    \u2200 (n : \u2115),\n                                      N\u2080 \u2264 n \u2192\n                                        c * \u2191n ^ (2 - 1 / (\u2191r + 1) - \u03b5) \u2264 \u2191(Layered.extremalNumber n H.toSimpleGraph)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b5",
+       "type": "0 < \u03b5",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.theorem_rect",
+     "statement": "\u2200 {d : \u2115},\n  2 \u2264 d \u2192\n    \u2200 (rb : Fin d \u2192 \u2115),\n      (\u2200 (i : Fin d), 1 \u2264 rb i) \u2192\n        \u2200 (H : Layered.LayeredGraph d),\n          Layered.LayeredGraph.HasParentBounds rb H \u2192\n            \u2203 C,\n              0 < C \u2227\n                \u2200 (a b : \u2115) (G : Layered.BipGraph (Fin a) (Fin b)),\n                  (\u00ac\u2203 \u03c6, Layered.IsOrientedPlusCopy H G \u03c6) \u2192\n                    \u2191G.edgeCount \u2264\n                      C * (\u2191b * \u2191a ^ (1 - 1 / \u2191(Layered.evenAdjMax rb)) + \u2191a * \u2191b ^ (1 - 1 / \u2191(Layered.oddAdjMax rb)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "2 \u2264 d",
+       "type_truncated": false
+      },
+      {
+       "name": "hrb",
+       "type": "\u2200 (i : Fin d), 1 \u2264 rb i",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "Layered.LayeredGraph.HasParentBounds rb H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.theorem_rect_orig",
+     "statement": "\u2200 {d : \u2115},\n  2 \u2264 d \u2192\n    \u2200 (rb : Fin d \u2192 \u2115),\n      (\u2200 (i : Fin d), 1 \u2264 rb i) \u2192\n        \u2200 (H : Layered.LayeredGraph d),\n          Layered.LayeredGraph.HasParentBounds rb H \u2192\n            \u2203 C,\n              0 < C \u2227\n                \u2200 (a b : \u2115) (G : Layered.BipGraph (Fin a) (Fin b)),\n                  (\u00ac\u2203 \u03c6, \u2200 (v : H.Vert), if \u2191v.fst % 2 = 0 then \u2203 x, \u03c6 v = Sum.inl x else \u2203 y, \u03c6 v = Sum.inr y) \u2192\n                    \u2191G.edgeCount \u2264\n                      C * (\u2191b * \u2191a ^ (1 - 1 / \u2191(Layered.evenAdjMax rb)) + \u2191a * \u2191b ^ (1 - 1 / \u2191(Layered.oddAdjMax rb)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hd",
+       "type": "2 \u2264 d",
+       "type_truncated": false
+      },
+      {
+       "name": "hrb",
+       "type": "\u2200 (i : Fin d), 1 \u2264 rb i",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "Layered.LayeredGraph.HasParentBounds rb H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.theorem_upper",
+     "statement": "\u2200 (r : \u2115),\n  2 \u2264 r \u2192\n    (\u2200 (H : Layered.LayeredGraph 2),\n        Layered.LayeredGraph.InClass r H \u2192\n          \u2203 C, 0 < C \u2227 \u2200 (n : \u2115), \u2191(Layered.extremalNumber n H.toSimpleGraph) \u2264 C * \u2191n ^ (2 - 1 / (\u2191r + 1))) \u2227\n      \u2200 (d : \u2115),\n        3 \u2264 d \u2192\n          \u2200 (H : Layered.LayeredGraph d),\n            Layered.LayeredGraph.InClass r H \u2192\n              \u2203 C, 0 < C \u2227 \u2200 (n : \u2115), \u2191(Layered.extremalNumber n H.toSimpleGraph) \u2264 C * \u2191n ^ (2 - 1 / (\u2191r + 2))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.three_layer_supremum",
+     "statement": "\u2200 (r g : \u2115),\n  2 \u2264 r \u2192\n    3 \u2264 g \u2192\n      sSup\n            {x |\n              \u2203 H, Layered.inClass3 r g H \u2227 x = Filter.liminf (fun n => Layered.logEx n H.toSimpleGraph) Filter.atTop} =\n          2 - 1 / (\u2191r + 1) \u2227\n        sSup\n            {x |\n              \u2203 H, Layered.inClass3 r g H \u2227 x = Filter.limsup (fun n => Layered.logEx n H.toSimpleGraph) Filter.atTop} =\n          2 - 1 / (\u2191r + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hg",
+       "type": "3 \u2264 g",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.tower_obstruction",
+     "statement": "\u2200 (r' l : \u2115),\n  2 \u2264 r' \u2192\n    2 * r' + 2 < l \u2192\n      \u2200 {V : Type u_1} {\u03b9 : Type u_2} [Fintype V] [Fintype \u03b9] (G : SimpleGraph V) (T : SimpleGraph \u03b9) (root : \u03b9)\n        (block : V \u2192 \u03b9),\n        Layered.HasTreeBlockDecomp G T r' root block \u2192 IsEmpty ((Layered.subsetTower 2 2 l).toSimpleGraph.Copy G)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "_hr'",
+       "type": "2 \u2264 r'",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "2 * r' + 2 < l",
+       "type_truncated": false
+      },
+      {
+       "name": "hD",
+       "type": "Layered.HasTreeBlockDecomp G T r' root block",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Layered.zarankiewicz_doubleJoin_upper",
+     "statement": "\u2200 (r : \u2115),\n  2 \u2264 r \u2192\n    \u2200 (H : Layered.StructureL_r r) (v\u2080 : Fin H.M),\n      \u2203 C,\n        0 < C \u2227\n          \u2200 (lam : \u211d),\n            1 \u2264 lam \u2192\n              \u2200 (N : \u2115),\n                \u2191(Layered.zarankiewicz N \u230a\u2191N ^ lam\u230b\u208a (Layered.doubleJoin H v\u2080)) \u2264\n                  C * \u2191\u230a\u2191N ^ lam\u230b\u208a * \u2191N ^ (1 - 1 / (\u2191r + 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "2 \u2264 r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": true
+  },
+  "paper_mappings": null,
+  "lean_files": 7,
+  "lean_lines": 19847,
+  "build_seconds": 206,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-29T08:19:50Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52478374543"
+ },
  "king-tero/lazebnik-ustimenko-automorphism": {
   "repo": "king-tero/lazebnik-ustimenko-automorphism",
   "path": "lean",
