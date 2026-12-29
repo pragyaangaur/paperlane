@@ -44,6 +44,8 @@ class OverviewTests(unittest.TestCase):
             render.public_overview(root, entries, {"x/y": r}, {"x/y": [r]}, {}, "https://example.org", r["checked_at"][:10])
             stats = json.loads((dataset / "stats.json").read_text())
             self.assertEqual((stats["checked"], stats["with_gaps"], stats["repositories"]), (2, 2, 1))
+            self.assertEqual(stats["checked_after_explicit_links"], 2)
+            self.assertEqual(stats["distinct_receipts"], 1)
             self.assertEqual(sum(stats["repository_checks_by_day"].values()), 1)
             index = json.loads((dataset / "authors.json").read_text())
             self.assertEqual(index["authors"]["A Name"], ["arxiv:2610.00001", "hexagon:2610.00001"])
@@ -51,6 +53,17 @@ class OverviewTests(unittest.TestCase):
                 info = json.loads((dataset / (key.replace(":", "/") + ".json")).read_text())
                 self.assertEqual(info["key"], key)
                 self.assertIn("/lean/records/", info["projects"][0]["record_url"])
+
+            entries[1][0]["arxiv_id"] = "2610.00001v3"
+            entries.append((dict(entries[1][0], id="2610.00002", arxiv_id="2610.00001"), {}))
+            entries.append((dict(entries[1][0], id="2610.00003", arxiv_id="bad-id"), {}))
+            entries.append((dict(entries[1][0], id="2610.00004", signals={"github": []}), {}))
+            render.public_overview(root, entries, {"x/y": r}, {"x/y": [r]}, {}, "https://example.org", r["checked_at"][:10])
+            stats = json.loads((dataset / "stats.json").read_text())
+            self.assertEqual((stats["checked"], stats["checked_after_explicit_links"], stats["distinct_receipts"]), (4, 2, 1))
+            linked = json.loads((dataset / "hexagon/2610.00001.json").read_text())
+            self.assertEqual(linked["arxiv_id"], "2610.00001v3")
+            self.assertNotIn("arxiv_id", json.loads((dataset / "hexagon/2610.00003.json").read_text()))
 
 
 class SimilarityTests(unittest.TestCase):

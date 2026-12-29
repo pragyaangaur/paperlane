@@ -1537,6 +1537,7 @@ def public_overview(out, entries, results, history, archives, base, built):
     first_checks = Counter()
     counts, sources, names, cards = Counter(), {}, {}, {}
     seen = set()
+    checked_ids, receipts = set(), set()
     for p, _ in entries:
         key = f'{p["source"]}:{p["id"]}'
         slug = catalogue_slug(p)
@@ -1567,6 +1568,14 @@ def public_overview(out, entries, results, history, archives, base, built):
             projects.append(item)
         stage = coverage.backlog(projects, p["signals"]["github"])
         checked = stage == "checked"
+        crosslist = p.get("arxiv_id") if p["source"] == "hexagon" else None
+        if not hexagon.ARXIV_RE.fullmatch(crosslist or ""):
+            crosslist = None
+        if checked:
+            # Merge only explicit identifiers. A shared repo, title or numeric
+            # ID across the two namespaces does not identify the same paper.
+            checked_ids.add("arxiv:" + re.sub(r"v[0-9]+$", "", crosslist) if crosslist else key)
+            receipts.update(pr["record_url"] for pr in projects if pr.get("record_url"))
         clean = any(pr["status"] == "builds" for pr in projects)
         counts[stage + "_records"] += 1
         counts["clean"] += int(clean)
@@ -1588,6 +1597,8 @@ def public_overview(out, entries, results, history, archives, base, built):
         page_url = f"p/{slug}.html"
         record = dict(schema=1, key=key, stage=stage, version=p["version"], title=p["title"], authors=p.get("authors", []),
                       source_url=p["links"]["abs"], page=base + "/" + page_url, projects=projects)
+        if crosslist:
+            record["arxiv_id"] = crosslist
         # Multi-project badges can reflect another project's status. Offer the
         # paper-level shortcut only for a single checked repository.
         if len(projects) == 1 and "commit" in projects[0]:
@@ -1616,6 +1627,7 @@ def public_overview(out, entries, results, history, archives, base, built):
     cumulative = {d: sum(n for day, n in first_checks.items() if day <= d) for d in dates}
     stats = dict(schema=1, generated=built, clean=counts["clean"], candidate=counts["candidate_records"],
                  review=counts["review_records"], comparisons=comparisons, current_papers_by_first_check=cumulative, papers=len(entries), checked=counts["checked"], with_gaps=counts["gaps"],
+                 checked_after_explicit_links=len(checked_ids), distinct_receipts=len(receipts),
                  unlocated=counts["unlocated"], sources=sources, repositories=len(latest), projects=len(seen),
                  repository_statuses=Counter(latest.values()), project_statuses=statuses,
                  archive_versions=sum(bool(rows) for rows in archives.values()), repository_checks_by_day=trend)
@@ -1636,9 +1648,10 @@ def public_overview(out, entries, results, history, archives, base, built):
                    for source,label in (("arxiv","arXiv"),("hexagon","Hexagon")) if (g := sources.get(source)))
     rows = "".join(f'<div><dt>{esc(simple_status(state))}</dt><dd>{statuses[state]:,}</dd></div>' for state in leancheck.STATUSES)
     body = f"""<div class="wrap insights"><header class="issue-head"><p class="kicker mono">Updated {esc(built)}</p><h1>Build <em>coverage.</em></h1>
-<p class="lede small">Of {len(entries):,} papers discovered by Paperlane, <strong>{counts['checked']:,}</strong> have a check and <strong>{counts['clean']:,}</strong> have at least one clean build.</p></header>
-<p>We catalogue papers that mention Lean or have evidence of a Lean project. These counts cover our catalogue, not the full archives. Each source ID counts once, even when several versions exist.</p>
+<p class="lede small">Of {len(entries):,} paper records discovered by Paperlane, <strong>{counts['checked']:,}</strong> have a check and <strong>{counts['clean']:,}</strong> have at least one clean build.</p></header>
+<p>We catalogue papers that mention Lean or have evidence of a Lean project. Each source ID counts once, even when several versions exist.</p>
 <section class="source-bars">{bars}</section>
+<p>Grouping checked records by explicit arXiv links leaves <strong>{len(checked_ids):,}</strong> records. Other duplicates may remain. The checks refer to <strong>{len(receipts):,}</strong> distinct build receipts. Several papers can share a build, and one paper can have several builds.</p>
 <p>Checks include failures, timeouts and incomplete attempts. A clean build means the project compiled without detected proof gaps. It does not verify the entire paper. {counts['gaps']:,} papers have at least one build with gaps.</p>
 <p><a href="reproducibility.html">What happened when we rebuilt the code? Read the December study →</a></p>
 <h2>Awaiting a first check</h2>

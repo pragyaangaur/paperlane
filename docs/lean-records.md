@@ -138,3 +138,13 @@ A module named Statements can contain actual proofs. For new checks Paperlane on
 A reviewed entry in `data/lean-documentation.json` can name a project directory and explicit Lake targets for one commit. For example the Brownian images checkout puts its manuscript correspondence in the separate Solution library. Paperlane builds both BrownianImages and Solution at that revision. The receipt preserves the target list.
 
 A completed inspection reporting zero project theorems now gives an incomplete check. The default target may only import dependencies or build a starter file. A missing count instead means that inspection data is unavailable. Paperlane can still report compilation in that case. Where the repository documents the intended targets or a populated directory, the revision-specific check records that scope.
+
+## Cross-listed papers and build receipts
+
+The coverage API counts each checked source ID once in `checked`. To reproduce
+`checked_after_explicit_links`, take each checked record's source-qualified key.
+For a Hexagon record with an explicit `arxiv_id`, substitute `arxiv:` followed
+by that identifier without its version suffix. Count the distinct keys. Unlinked
+duplicates can remain. This grouping never transfers a check to another version.
+`distinct_receipts` counts the different `record_url` values across those paper
+records, including source archives. A receipt can support multiple records.
