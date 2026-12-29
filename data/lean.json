@@ -1069002,6 +1069002,853 @@
   "checked_at": "2026-12-29T08:12:07Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52476732406"
  },
+ "mathdiscoveries/line-graph-perfect-matchings": {
+  "repo": "mathdiscoveries/line-graph-perfect-matchings",
+  "path": "",
+  "commit": "141c37a354e02296f190949c382a43c3636a61cb",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 155,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 2751,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 236,
+   "definitions": 118,
+   "types": 3,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 236,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "LineGraphPerfectMatchings.cor_problems",
+     "statement": "(\u2200 (n : \u2115),\n    14 \u2264 n \u2192\n      \u2203 V x x_1 G x_2,\n        Fintype.card V = n \u2227\n          G.IsRegularOfDegree 4 \u2227\n            G.IsHamiltonian \u2227\n              LineGraphPerfectMatchings.IsEulerianGraph G \u2227\n                G.IsEdgeConnected 4 \u2227 Even G.edgeFinset.card \u2227 \u00acLineGraphPerfectMatchings.HasPMHProperty G.lineGraph) \u2227\n  (\u2200 (r : \u2115),\n      5 \u2264 r \u2192\n        r % 4 \u2260 0 \u2192\n          \u2203 V x x_1 G x_2,\n            G.IsRegularOfDegree r \u2227\n              G.IsHamiltonian \u2227\n                Even G.edgeFinset.card \u2227\n                  (Even r \u2192 LineGraphPerfectMatchings.IsEulerianGraph G) \u2227\n                    \u00acLineGraphPerfectMatchings.HasPMHProperty G.lineGraph) \u2227\n    (\u2200 (kL kR : \u2115),\n        4 \u2264 kL \u2192\n          4 \u2264 kR \u2192\n            (LineGraphPerfectMatchings.familyGraph kL kR).IsHamiltonian \u2227\n              LineGraphPerfectMatchings.IsEulerianGraph (LineGraphPerfectMatchings.familyGraph kL kR) \u2227\n                Even (LineGraphPerfectMatchings.familyGraph kL kR).edgeFinset.card \u2227\n                  \u00acLineGraphPerfectMatchings.HasPMHProperty (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph) \u2227\n      \u2200 (r : \u2115),\n        5 \u2264 r \u2192\n          Even r \u2192\n            r % 4 \u2260 0 \u2192\n              (LineGraphPerfectMatchings.ringGraph r).IsHamiltonian \u2227\n                LineGraphPerfectMatchings.IsEulerianGraph (LineGraphPerfectMatchings.ringGraph r) \u2227\n                  Even (LineGraphPerfectMatchings.ringGraph r).edgeFinset.card \u2227\n                    \u00acLineGraphPerfectMatchings.HasPMHProperty (LineGraphPerfectMatchings.ringGraph r).lineGraph",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.lem_cut",
+     "statement": "\u2200 {V : Type u_1} [Fintype V] [inst : DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (e f : \u2191G.edgeSet),\n  e \u2260 f \u2192\n    \u2200 (X Y : Set V),\n      Disjoint X Y \u2192\n        X \u222a Y = Set.univ \u2192\n          X.Nonempty \u2192\n            Y.Nonempty \u2192\n              (\u2200 (u v : V), (G.deleteEdges {\u2191e, \u2191f}).Reachable u v \u2194 u \u2208 X \u2227 v \u2208 X \u2228 u \u2208 Y \u2227 v \u2208 Y) \u2192\n                (\u2203 u \u2208 X, \u2203 v \u2208 X, G.Adj u v) \u2192\n                  (\u2203 u \u2208 Y, \u2203 v \u2208 Y, G.Adj u v) \u2192\n                    \u2200 (v : \u2191G.edgeSet) (p : G.lineGraph.Walk v v) (hp : p.IsHamiltonianCycle),\n                      have q := p.rotate e \u22ef;\n                      \u2203 q',\n                        (q' = q \u2228 q' = q.reverse) \u2227\n                          \u2203 sX sY,\n                            q'.support.dropLast = [e] ++ sX ++ [f] ++ sY \u2227\n                              (\u2200 (x : \u2191G.edgeSet), x \u2208 sX \u2194 \u2200 u \u2208 \u2191x, u \u2208 X) \u2227\n                                \u2200 (y : \u2191G.edgeSet), y \u2208 sY \u2194 \u2200 u \u2208 \u2191y, u \u2208 Y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hef",
+       "type": "e \u2260 f",
+       "type_truncated": false
+      },
+      {
+       "name": "hdisj",
+       "type": "Disjoint X Y",
+       "type_truncated": false
+      },
+      {
+       "name": "huniv",
+       "type": "X \u222a Y = Set.univ",
+       "type_truncated": false
+      },
+      {
+       "name": "hXne",
+       "type": "X.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hYne",
+       "type": "Y.Nonempty",
+       "type_truncated": false
+      },
+      {
+       "name": "hcomp",
+       "type": "\u2200 (u v : V), (G.deleteEdges {\u2191e, \u2191f}).Reachable u v \u2194 u \u2208 X \u2227 v \u2208 X \u2228 u \u2208 Y \u2227 v \u2208 Y",
+       "type_truncated": false
+      },
+      {
+       "name": "hXe",
+       "type": "\u2203 u \u2208 X, \u2203 v \u2208 X, G.Adj u v",
+       "type_truncated": false
+      },
+      {
+       "name": "hYe",
+       "type": "\u2203 u \u2208 Y, \u2203 v \u2208 Y, G.Adj u v",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "p.IsHamiltonianCycle",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.lem_middle",
+     "statement": "\u2200 (kL kR : \u2115) (hkL : 4 \u2264 kL) (hkR : 4 \u2264 kR) (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph),\n  LineGraphPerfectMatchings.IsCrossedForm kL kR hkL hkR M \u2228 LineGraphPerfectMatchings.IsMirrorForm kL kR hkL hkR M \u2192\n    \u00acLineGraphPerfectMatchings.HamCycleContains M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hkL",
+       "type": "4 \u2264 kL",
+       "type_truncated": false
+      },
+      {
+       "name": "hkR",
+       "type": "4 \u2264 kR",
+       "type_truncated": false
+      },
+      {
+       "name": "hform",
+       "type": "LineGraphPerfectMatchings.IsCrossedForm kL kR hkL hkR M \u2228 LineGraphPerfectMatchings.IsMirrorForm kL kR hkL hkR M",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "LineGraphPerfectMatchings.HamCycleContains M",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.lem_p3",
+     "statement": "\u2200 {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.Connected \u2192 Even G.edgeFinset.card \u2192 \u2203 M, LineGraphPerfectMatchings.IsP3Decomposition G M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hconn",
+       "type": "G.Connected",
+       "type_truncated": false
+      },
+      {
+       "name": "heven",
+       "type": "Even G.edgeFinset.card",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.lem_paths",
+     "statement": "\u2200 (k : \u2115),\n  4 \u2264 k \u2192\n    \u2203 x\u2081 x\u2082 y\u2081 y\u2082 p\u2081 p\u2082,\n      p\u2081.IsHamiltonian \u2227\n        p\u2082.IsHamiltonian \u2227\n          {\u2191x\u2081, \u2191x\u2082} = {0, 1} \u2227\n            {\u2191y\u2081, \u2191y\u2082} = {2, 3} \u2227\n              Disjoint p\u2081.edgeSet p\u2082.edgeSet \u2227\n                p\u2081.edgeSet \u222a p\u2082.edgeSet = (LineGraphPerfectMatchings.blockGraph k).edgeSet",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "4 \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.lem_run",
+     "statement": "\u2200 (kL kR : \u2115) (hkL : 4 \u2264 kL) (hkR : 4 \u2264 kR) (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph),\n  LineGraphPerfectMatchings.IsPortBlockForm kL kR hkL hkR M \u2192\n    \u2200 (v : \u2191(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet)\n      (p : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Walk v v),\n      p.IsHamiltonianCycle \u2192\n        M.edgeSet \u2286 p.edgeSet \u2192\n          (\u2203 u,\n              \u2203 (hu : u \u2208 p.support),\n                \u2203 e\u2081 e\u2082 e\u2083 e\u2084 b a mid rest,\n                  (p.rotate u hu).support.dropLast = [e\u2081, e\u2082] ++ mid ++ [e\u2083, e\u2084] ++ (a :: rest ++ [b]) \u2227\n                    (\u2200 (e : \u2191(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet),\n                        e \u2208 [e\u2081, e\u2082] ++ mid ++ [e\u2083, e\u2084] \u2194 e \u2208 LineGraphPerfectMatchings.leftSideEdges kL kR) \u2227\n                      {s(e\u2081, e\u2082), s(e\u2083, e\u2084)} =\n                          {s(LineGraphPerfectMatchings.leftPortEdge0 kL kR hkL,\n                              LineGraphPerfectMatchings.leftPortEdge1 kL kR hkL),\n                            s(LineGraphPerfectMatchings.leftPortEdge2 kL kR hkL,\n                              LineGraphPerfectMatchings.leftPortEdge3 kL kR hkL)} \u2227\n                        b \u2208 LineGraphPerfectMatchings.middleEdgesSet kL kR \u2227\n                          a \u2208 LineGraphPerfectMatchings.middleEdgesSet kL kR \u2227\n                            (LineGraphPerfectMatchings.FVert.portL0 \u2208 \u2191b \u2227 LineGraphPerfectMatchings.FVert.portL1 \u2208 \u2191a \u2228\n                              LineGraphPerfectMatchings.FVert.portL1 \u2208 \u2191b \u2227\n                                LineGraphPerfectMatchings.FVert.portL0 \u2208 \u2191a)) \u2227\n            \u2203 u,\n              \u2203 (hu : u \u2208 p.support),\n                \u2203 e\u2081 e\u2082 e\u2083 e\u2084 b a mid rest,\n                  (p.rotate u hu).support.dropLast = [e\u2081, e\u2082] ++ mid ++ [e\u2083, e\u2084] ++ (a :: rest ++ [b]) \u2227\n                    (\u2200 (e : \u2191(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet),\n                        e \u2208 [e\u2081, e\u2082] ++ mid ++ [e\u2083, e\u2084] \u2194 e \u2208 LineGraphPerfectMatchings.rightSideEdges kL kR) \u2227\n                      {s(e\u2081, e\u2082), s(e\u2083, e\u2084)} =\n                          {s(LineGraphPerfectMatchings.rightPortEdge0 kL kR hkR,\n                              LineGraphPerfectMatchings.rightPortEdge1 kL kR hkR),\n                            s(LineGraphPerfectMatchings.rightPortEdge2 kL kR hkR,\n                              LineGraphPerfectMatchings.rightPortEdge3 kL kR hkR)} \u2227\n                        b \u2208 LineGraphPerfectMatchings.middleEdgesSet kL kR \u2227\n                          a \u2208 LineGraphPerfectMatchings.middleEdgesSet kL kR \u2227\n                            (LineGraphPerfectMatchings.FVert.portR0 \u2208 \u2191b \u2227 LineGraphPerfectMatchings.FVert.portR1 \u2208 \u2191a \u2228\n                              LineGraphPerfectMatchings.FVert.portR1 \u2208 \u2191b \u2227 LineGraphPerfectMatchings.FVert.portR0 \u2208 \u2191a)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hkL",
+       "type": "4 \u2264 kL",
+       "type_truncated": false
+      },
+      {
+       "name": "hkR",
+       "type": "4 \u2264 kR",
+       "type_truncated": false
+      },
+      {
+       "name": "hform",
+       "type": "LineGraphPerfectMatchings.IsPortBlockForm kL kR hkL hkR M",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "p.IsHamiltonianCycle",
+       "type_truncated": false
+      },
+      {
+       "name": "hM",
+       "type": "M.edgeSet \u2286 p.edgeSet",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.prop_f14count",
+     "statement": "Nat.card { M // M.IsPerfectMatching } = 353280 \u2227\n  Nat.card { M // M.IsPerfectMatching \u2227 \u00acLineGraphPerfectMatchings.HamCycleContains M } = 128 \u2227\n    Nat.card { M // LineGraphPerfectMatchings.IsCrossedForm 4 4 \u22ef \u22ef M } = 64 \u2227\n      Nat.card { M // LineGraphPerfectMatchings.IsMirrorForm 4 4 \u22ef \u22ef M } = 64 \u2227\n        \u2200 (M : (LineGraphPerfectMatchings.familyGraph 4 4).lineGraph.Subgraph),\n          M.IsPerfectMatching \u2192\n            (\u00acLineGraphPerfectMatchings.HamCycleContains M \u2194\n              LineGraphPerfectMatchings.IsCrossedForm 4 4 \u22ef \u22ef M \u2228 LineGraphPerfectMatchings.IsMirrorForm 4 4 \u22ef \u22ef M)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.thm_Fn",
+     "statement": "\u2200 (kL kR : \u2115) (hkL : 4 \u2264 kL) (hkR : 4 \u2264 kR),\n  Fintype.card (LineGraphPerfectMatchings.FVert kL kR) = kL + kR + 6 \u2227\n    (LineGraphPerfectMatchings.familyGraph kL kR).IsRegularOfDegree 4 \u2227\n      (LineGraphPerfectMatchings.familyGraph kL kR).edgeFinset.card = 2 * (kL + kR + 6) \u2227\n        (LineGraphPerfectMatchings.familyGraph kL kR).IsHamiltonian \u2227\n          LineGraphPerfectMatchings.IsEulerianGraph (LineGraphPerfectMatchings.familyGraph kL kR) \u2227\n            (LineGraphPerfectMatchings.familyGraph kL kR).IsEdgeConnected 4 \u2227\n              (\u2203 M, LineGraphPerfectMatchings.IsCrossedForm kL kR hkL hkR M) \u2227\n                (\u2203 M, LineGraphPerfectMatchings.IsMirrorForm kL kR hkL hkR M) \u2227\n                  (\u2200 (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph),\n                      LineGraphPerfectMatchings.IsCrossedForm kL kR hkL hkR M \u2228\n                          LineGraphPerfectMatchings.IsMirrorForm kL kR hkL hkR M \u2192\n                        \u00acLineGraphPerfectMatchings.HamCycleContains M) \u2227\n                    \u00acLineGraphPerfectMatchings.HasPMHProperty (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hkL",
+       "type": "4 \u2264 kL",
+       "type_truncated": false
+      },
+      {
+       "name": "hkR",
+       "type": "4 \u2264 kR",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.thm_ring",
+     "statement": "\u2200 (r : \u2115) (hr5 : 5 \u2264 r),\n  r % 4 \u2260 0 \u2192\n    (LineGraphPerfectMatchings.ringGraph r).IsRegularOfDegree r \u2227\n      (LineGraphPerfectMatchings.ringGraph r).IsHamiltonian \u2227\n        Even (LineGraphPerfectMatchings.ringGraph r).edgeFinset.card \u2227\n          (\u2203 M, LineGraphPerfectMatchings.IsHubForm r hr5 M) \u2227\n            (\u2200 (M : (LineGraphPerfectMatchings.ringGraph r).lineGraph.Subgraph),\n                LineGraphPerfectMatchings.IsHubForm r hr5 M \u2192 \u00acLineGraphPerfectMatchings.HamCycleContains M) \u2227\n              \u00acLineGraphPerfectMatchings.HasPMHProperty (LineGraphPerfectMatchings.ringGraph r).lineGraph \u2227\n                (Even r \u2192 LineGraphPerfectMatchings.IsEulerianGraph (LineGraphPerfectMatchings.ringGraph r))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr5",
+       "type": "5 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hr4",
+       "type": "r % 4 \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.allMidCerts_ok",
+     "statement": "(LineGraphPerfectMatchings.F14.evenSubsets4.all fun sL =>\n    LineGraphPerfectMatchings.F14.evenSubsets4.all fun sR =>\n      LineGraphPerfectMatchings.F14.checkMidBucket sL sR (LineGraphPerfectMatchings.F14.midCerts sL sR)) =\n  true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.allSideCerts_ok",
+     "statement": "(LineGraphPerfectMatchings.F14.evenSubsets4.all fun s =>\n    LineGraphPerfectMatchings.F14.checkSideBucket s (LineGraphPerfectMatchings.F14.sideCerts s)) =\n  true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_0_0_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 0 0 (LineGraphPerfectMatchings.F14.midCerts 0 0) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_0_10_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 0 10 (LineGraphPerfectMatchings.F14.midCerts 0 10) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_0_12_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 0 12 (LineGraphPerfectMatchings.F14.midCerts 0 12) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_0_15_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 0 15 (LineGraphPerfectMatchings.F14.midCerts 0 15) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_0_3_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 0 3 (LineGraphPerfectMatchings.F14.midCerts 0 3) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_0_5_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 0 5 (LineGraphPerfectMatchings.F14.midCerts 0 5) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_0_6_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 0 6 (LineGraphPerfectMatchings.F14.midCerts 0 6) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_0_9_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 0 9 (LineGraphPerfectMatchings.F14.midCerts 0 9) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_10_0_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 10 0 (LineGraphPerfectMatchings.F14.midCerts 10 0) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_10_10_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 10 10 (LineGraphPerfectMatchings.F14.midCerts 10 10) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_10_12_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 10 12 (LineGraphPerfectMatchings.F14.midCerts 10 12) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_10_15_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 10 15 (LineGraphPerfectMatchings.F14.midCerts 10 15) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_10_3_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 10 3 (LineGraphPerfectMatchings.F14.midCerts 10 3) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_10_5_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 10 5 (LineGraphPerfectMatchings.F14.midCerts 10 5) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_10_6_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 10 6 (LineGraphPerfectMatchings.F14.midCerts 10 6) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_10_9_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 10 9 (LineGraphPerfectMatchings.F14.midCerts 10 9) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_12_0_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 12 0 (LineGraphPerfectMatchings.F14.midCerts 12 0) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_12_10_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 12 10 (LineGraphPerfectMatchings.F14.midCerts 12 10) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_12_12_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 12 12 (LineGraphPerfectMatchings.F14.midCerts 12 12) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_12_15_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 12 15 (LineGraphPerfectMatchings.F14.midCerts 12 15) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_12_3_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 12 3 (LineGraphPerfectMatchings.F14.midCerts 12 3) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_12_5_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 12 5 (LineGraphPerfectMatchings.F14.midCerts 12 5) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_12_6_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 12 6 (LineGraphPerfectMatchings.F14.midCerts 12 6) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_12_9_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 12 9 (LineGraphPerfectMatchings.F14.midCerts 12 9) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_15_0_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 15 0 (LineGraphPerfectMatchings.F14.midCerts 15 0) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_15_10_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 15 10 (LineGraphPerfectMatchings.F14.midCerts 15 10) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_15_12_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 15 12 (LineGraphPerfectMatchings.F14.midCerts 15 12) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_15_15_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 15 15 (LineGraphPerfectMatchings.F14.midCerts 15 15) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_15_3_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 15 3 (LineGraphPerfectMatchings.F14.midCerts 15 3) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_15_5_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 15 5 (LineGraphPerfectMatchings.F14.midCerts 15 5) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_15_6_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 15 6 (LineGraphPerfectMatchings.F14.midCerts 15 6) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_15_9_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 15 9 (LineGraphPerfectMatchings.F14.midCerts 15 9) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_3_0_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 3 0 (LineGraphPerfectMatchings.F14.midCerts 3 0) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_3_10_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 3 10 (LineGraphPerfectMatchings.F14.midCerts 3 10) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_3_12_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 3 12 (LineGraphPerfectMatchings.F14.midCerts 3 12) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_3_15_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 3 15 (LineGraphPerfectMatchings.F14.midCerts 3 15) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_3_3_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 3 3 (LineGraphPerfectMatchings.F14.midCerts 3 3) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_3_5_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 3 5 (LineGraphPerfectMatchings.F14.midCerts 3 5) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "LineGraphPerfectMatchings.F14.midCerts_3_6_ok",
+     "statement": "LineGraphPerfectMatchings.F14.checkMidBucket 3 6 (LineGraphPerfectMatchings.F14.midCerts 3 6) = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 14,
+  "lean_lines": 15857,
+  "build_seconds": 70,
+  "challenge_sorries": 9,
+  "checked_at": "2026-12-29T08:32:33Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52478374543"
+ },
  "mathdiscoveries/matching-query-complexity-sharp-constants-converse": {
   "repo": "mathdiscoveries/matching-query-complexity-sharp-constants-converse",
   "path": "",
