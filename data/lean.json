@@ -393106,6 +393106,685 @@
   "checked_at": "2026-12-28T01:31:25Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52193986833"
  },
+ "ZackaryLoevseth/q608-seidel-switching-lean": {
+  "repo": "ZackaryLoevseth/q608-seidel-switching-lean",
+  "path": "",
+  "commit": "68c2c44158d2277610d39004ded0bd5739a37a24",
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 96,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "verification"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "source": "pinned revision",
+  "requested_commit": "68c2c44158d2277610d39004ded0bd5739a37a24",
+  "theorems": 65,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 31,
+   "definitions": 16,
+   "types": 0,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 31,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "Q608.actual_prefix_exclusion",
+     "statement": "\u2200 {\u03b9 : Type u_1} {\u03c4 : Type u_2} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] [inst_2 : Fintype \u03c4] (m : \u2115) (c : \u03b9 \u2192 \u2124)\n  (x : \u03b9 \u2192 ZMod m) (r : ZMod m) (hist : \u03c4 \u2192 \u03b9 \u2192 Bool) (chosen : \u03c4 \u2192 \u03b9) (last : \u03b9 \u2192 Bool) (miss : \u03b9) (b : \u03c4 \u2192 \u2124),\n  (\u2200 (j : Option \u03b9), Q608.coeffForm last c miss j = \u2211 k, b k * Q608.coeffForm (hist k) c (chosen k) j) \u2192\n    (\u2200 (k : \u03c4), Q608.ruleForm (hist k) (fun j => \u2191(c j)) x r (chosen k) = 0) \u2192\n      Q608.ruleForm last (fun j => \u2191(c j)) x r miss \u2260 0 \u2192 False",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "identity",
+       "type": "\u2200 (j : Option \u03b9), Q608.coeffForm last c miss j = \u2211 k, b k * Q608.coeffForm (hist k) c (chosen k) j",
+       "type_truncated": false
+      },
+      {
+       "name": "selected",
+       "type": "\u2200 (k : \u03c4), Q608.ruleForm (hist k) (fun j => \u2191(c j)) x r (chosen k) = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "missed",
+       "type": "Q608.ruleForm last (fun j => \u2191(c j)) x r miss \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.advance_complement",
+     "statement": "\u2200 {\u03b9 : Type u_1} {R : Type u_2} [inst : Fintype \u03b9] [inst_1 : CommRing R] [inst_2 : DecidableEq R] (c x : \u03b9 \u2192 R) (r : R)\n  (s : \u03b9 \u2192 Bool), (Q608.advance c x r fun i => !s i) = fun i => !Q608.advance c x r s i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.coeffForm_evaluates",
+     "statement": "\u2200 {\u03b9 : Type u_1} {R : Type u_2} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] [inst_2 : CommRing R] (s : \u03b9 \u2192 Bool)\n  (c : \u03b9 \u2192 \u2124) (x : \u03b9 \u2192 R) (r : R) (i : \u03b9),\n  Q608.evalForm (Q608.coeffForm s c i) (Q608.residueVars x r) = Q608.ruleForm s (fun j => \u2191(c j)) x r i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.complement_sameAdj",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : DecidableEq \u03b9] (s : \u03b9 \u2192 Bool) (i j : \u03b9), Q608.sameAdj (fun i => !s i) i j = Q608.sameAdj s i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.eliminated_rule_form",
+     "statement": "\u2200 {\u03b9 : Type u_1} {R : Type u_2} [inst : Fintype \u03b9] [inst_1 : CommRing R] (s : \u03b9 \u2192 Bool) (c x : \u03b9 \u2192 R) (i h : \u03b9) (r : R),\n  r = \u2211 j, c j * x j - x h \u2192 Q608.ruleForm s c x r i = -(x i - x h + \u2211 j, if s j \u2260 s i then c j * x j else 0)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "r = \u2211 j, c j * x j - x h",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.equal_residue_cohesion",
+     "statement": "\u2200 {\u03b9 : Type u_1} {R : Type u_2} [inst : Fintype \u03b9] [inst_1 : CommRing R] [inst_2 : DecidableEq R] (s : \u03b9 \u2192 Bool)\n  (c x : \u03b9 \u2192 R) (r : R) (i j : \u03b9),\n  s i = s j \u2192\n    x i = x j \u2192\n      Q608.cutUpdate s (fun i => decide (Q608.ruleForm s c x r i = 0)) i =\n        Q608.cutUpdate s (fun i => decide (Q608.ruleForm s c x r i = 0)) j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "s i = s j",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "x i = x j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.five_witness_0",
+     "statement": "Q608.advance (fun x => 1) Q608.size5 1 (Q608.side5 0) = Q608.side5 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.five_witness_1",
+     "statement": "Q608.advance (fun x => 1) Q608.size5 1 (Q608.side5 1) = Q608.side5 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.five_witness_2",
+     "statement": "Q608.advance (fun x => 1) Q608.size5 1 (Q608.side5 2) = Q608.side5 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.five_witness_3",
+     "statement": "Q608.advance (fun x => 1) Q608.size5 1 (Q608.side5 3) = Q608.side5 4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.five_witness_4",
+     "statement": "Q608.advance (fun x => 1) Q608.size5 1 (Q608.side5 4) = Q608.side5 4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.five_witness_distinct",
+     "statement": "\u2200 (t u : Fin 5), t \u2260 u \u2192 \u2203 i j, Q608.sameAdj (Q608.side5 t) i j \u2260 Q608.sameAdj (Q608.side5 u) i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2260 u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.five_witness_trace",
+     "statement": "(\u2200 (t : Fin 5), Q608.state (fun x => 1) Q608.size5 1 \u2191t = Q608.side5 t) \u2227\n  Q608.state (fun x => 1) Q608.size5 1 5 = Q608.side5 4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.four_witness_0",
+     "statement": "Q608.advance (fun x => 1) Q608.size4 1 (Q608.side4 0) = Q608.side4 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.four_witness_1",
+     "statement": "Q608.advance (fun x => 1) Q608.size4 1 (Q608.side4 1) = Q608.side4 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.four_witness_2",
+     "statement": "Q608.advance (fun x => 1) Q608.size4 1 (Q608.side4 2) = Q608.side4 3",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.four_witness_3",
+     "statement": "Q608.advance (fun x => 1) Q608.size4 1 (Q608.side4 3) = Q608.side4 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.four_witness_distinct",
+     "statement": "\u2200 (t u : Fin 4), t \u2260 u \u2192 \u2203 i j, Q608.sameAdj (Q608.side4 t) i j \u2260 Q608.sameAdj (Q608.side4 u) i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2260 u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.four_witness_trace",
+     "statement": "(\u2200 (t : Fin 4), Q608.state (fun x => 1) Q608.size4 1 \u2191t = Q608.side4 t) \u2227\n  Q608.state (fun x => 1) Q608.size4 1 4 = Q608.side4 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.groupTotal_same",
+     "statement": "\u2200 {\u03b9 : Type u_1} {R : Type u_2} [inst : Fintype \u03b9] [inst_1 : CommRing R] (s : \u03b9 \u2192 Bool) (c x : \u03b9 \u2192 R) (i j : \u03b9),\n  s i = s j \u2192 Q608.groupTotal s c x i = Q608.groupTotal s c x j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "s i = s j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.integer_certificate_sound",
+     "statement": "\u2200 {\u03b9 : Type u_1} {\u03c4 : Type u_2} {R : Type u_3} [inst : Fintype \u03b9] [inst_1 : Fintype \u03c4] [inst_2 : CommRing R]\n  (E : \u03c4 \u2192 \u03b9 \u2192 \u2124) (b : \u03c4 \u2192 \u2124) (g : \u03b9 \u2192 \u2124) (x : \u03b9 \u2192 R),\n  (\u2200 (j : \u03b9), g j = \u2211 k, b k * E k j) \u2192 (\u2200 (k : \u03c4), Q608.evalForm (E k) x = 0) \u2192 Q608.evalForm g x = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "identity",
+       "type": "\u2200 (j : \u03b9), g j = \u2211 k, b k * E k j",
+       "type_truncated": false
+      },
+      {
+       "name": "zeroReq",
+       "type": "\u2200 (k : \u03c4), Q608.evalForm (E k) x = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.labeled_graph_successor",
+     "statement": "\u2200 {\u03b9 : Type u_1} {R : Type u_2} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] [inst_2 : CommRing R]\n  [inst_3 : DecidableEq R] (anchor : \u03b9) (c x : \u03b9 \u2192 R) (r : R) (s t : \u03b9 \u2192 Bool),\n  (\u2200 (i j : \u03b9), Q608.sameAdj s i j = Q608.sameAdj t i j) \u2192\n    \u2200 (i j : \u03b9), Q608.sameAdj (Q608.advance c x r s) i j = Q608.sameAdj (Q608.advance c x r t) i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (i j : \u03b9), Q608.sameAdj s i j = Q608.sameAdj t i j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.labeled_recurrence_forever",
+     "statement": "\u2200 {\u03b9 : Type u_1} {R : Type u_2} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] [inst_2 : CommRing R]\n  [inst_3 : DecidableEq R] (anchor : \u03b9) (c x : \u03b9 \u2192 R) (r : R) (a b : \u2115),\n  (\u2200 (i j : \u03b9), Q608.sameAdj (Q608.state c x r a) i j = Q608.sameAdj (Q608.state c x r b) i j) \u2192\n    \u2200 (k : \u2115) (i j : \u03b9), Q608.sameAdj (Q608.state c x r (a + k)) i j = Q608.sameAdj (Q608.state c x r (b + k)) i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (i j : \u03b9), Q608.sameAdj (Q608.state c x r a) i j = Q608.sameAdj (Q608.state c x r b) i j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.modular_exclusion",
+     "statement": "\u2200 {\u03b9 : Type u_1} {\u03c4 : Type u_2} [inst : Fintype \u03b9] [inst_1 : Fintype \u03c4] (m : \u2115) (E : \u03c4 \u2192 \u03b9 \u2192 \u2124) (b : \u03c4 \u2192 \u2124) (g : \u03b9 \u2192 \u2124)\n  (x : \u03b9 \u2192 ZMod m),\n  (\u2200 (j : \u03b9), g j = \u2211 k, b k * E k j) \u2192 (\u2200 (k : \u03c4), Q608.evalForm (E k) x = 0) \u2192 Q608.evalForm g x \u2260 0 \u2192 False",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "identity",
+       "type": "\u2200 (j : \u03b9), g j = \u2211 k, b k * E k j",
+       "type_truncated": false
+      },
+      {
+       "name": "zeroReq",
+       "type": "\u2200 (k : \u03c4), Q608.evalForm (E k) x = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "nonzeroReq",
+       "type": "Q608.evalForm g x \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.residue_cohesion_forever",
+     "statement": "\u2200 {\u03b9 : Type u_1} {R : Type u_2} [inst : Fintype \u03b9] [inst_1 : CommRing R] [inst_2 : DecidableEq R] (c x : \u03b9 \u2192 R) (r : R)\n  (i j : \u03b9), x i = x j \u2192 \u2200 (t : \u2115), Q608.state c x r t i = Q608.state c x r t j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x i = x j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.same_side_single_selection",
+     "statement": "\u2200 {\u03b9 : Type u_1} {R : Type u_2} [inst : Fintype \u03b9] [inst_1 : CommRing R] (s : \u03b9 \u2192 Bool) (c x : \u03b9 \u2192 R) (r : R) (i j : \u03b9),\n  s i = s j \u2192 x i \u2260 x j \u2192 Q608.ruleForm s c x r i = 0 \u2192 Q608.ruleForm s c x r j = 0 \u2192 False",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "s i = s j",
+       "type_truncated": false
+      },
+      {
+       "name": "distinct",
+       "type": "x i \u2260 x j",
+       "type_truncated": false
+      },
+      {
+       "name": "hi",
+       "type": "Q608.ruleForm s c x r i = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hj",
+       "type": "Q608.ruleForm s c x r j = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.split_adj_injective",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : DecidableEq \u03b9] (anchor : \u03b9) (s t : \u03b9 \u2192 Bool),\n  (\u2200 (i j : \u03b9), Q608.sameAdj s i j = Q608.sameAdj t i j) \u2192 s = t \u2228 s = fun i => !t i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (i j : \u03b9), Q608.sameAdj s i j = Q608.sameAdj t i j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.split_toggle",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : DecidableEq \u03b9] (s selected : \u03b9 \u2192 Bool) (i j : \u03b9),\n  Q608.sameAdj (Q608.cutUpdate s selected) i j =\n    if i \u2260 j then Q608.sameAdj s i j ^^ (selected i ^^ selected j) else false",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.three_class_moves",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] [inst_1 : DecidableEq R] (x : R),\n  x \u2260 0 \u2192\n    3 * x \u2260 0 \u2192\n      4 * x \u2260 0 \u2192\n        Q608.advance Q608.threeMult (Q608.threeResidue x) 0 (Q608.threeSide 0) = Q608.threeSide 1 \u2227\n          Q608.advance Q608.threeMult (Q608.threeResidue x) 0 (Q608.threeSide 1) = Q608.threeSide 2 \u2227\n            Q608.advance Q608.threeMult (Q608.threeResidue x) 0 (Q608.threeSide 2) = fun x => true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "h3",
+       "type": "3 * x \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "h4",
+       "type": "4 * x \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.three_cycle_misses",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] (x : R),\n  x \u2260 0 \u2192 3 * x \u2260 0 \u2192 4 * x \u2260 0 \u2192 x \u2260 -2 * x \u2227 x \u2260 2 * x \u2227 -2 * x \u2260 2 * x \u2227 2 * x \u2260 0 \u2227 -4 * x \u2260 0 \u2227 -2 * x \u2260 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "x \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "h3",
+       "type": "3 * x \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "h4",
+       "type": "4 * x \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Q608.three_cycle_selected_forms",
+     "statement": "\u2200 {R : Type u_1} [inst : CommRing R] (x y z r : R),\n  2 * x + 2 * y + z = r \u2192 y + z = r \u2192 0 = r \u2192 r = 0 \u2227 y = -2 * x \u2227 z = 2 * x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hX",
+       "type": "2 * x + 2 * y + z = r",
+       "type_truncated": false
+      },
+      {
+       "name": "hY",
+       "type": "y + z = r",
+       "type_truncated": false
+      },
+      {
+       "name": "hZ",
+       "type": "0 = r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": true
+  },
+  "paper_mappings": null,
+  "lean_files": 2,
+  "lean_lines": 765,
+  "build_seconds": 4,
+  "challenge_sorries": 31,
+  "checked_at": "2026-12-29T07:20:30Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52469792671"
+ },
  "ZackaryLoevseth/q62-eliahou-profile-lean": {
   "repo": "ZackaryLoevseth/q62-eliahou-profile-lean",
   "path": "",
