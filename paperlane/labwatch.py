@@ -22,6 +22,17 @@ def expected(jobs):
     return {job["topic"]: sum(map(len, job["targets"].values())) for job in jobs}
 
 
+def changed_head(data, get=labs.fetch):
+    """Two reads on a normal deployment. Never run upstream code here."""
+    for repo in (labs.OPENAI, labs.ANTHROPIC):
+        sha = json.loads(get(f"https://api.github.com/repos/{repo}/commits/main"))["sha"]
+        if not labs.SHA.fullmatch(sha):
+            raise ValueError("Invalid upstream revision")
+        if data["current"].get(repo, {}).get("commit") != sha:
+            return True
+    return False
+
+
 def changes(repo, old, get=labs.fetch):
     def api(path):
         return json.loads(get(f"https://api.github.com/repos/{repo}/{path}"))
@@ -79,7 +90,11 @@ def save(data, snapshots):
 if __name__ == "__main__":
     data = load()
     temp = Path(os.environ["RUNNER_TEMP"]) / "lab-scan.json"
-    if sys.argv[1] == "scan":
+    if sys.argv[1] == "heads":
+        changed = changed_head(data)
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            print("changed=" + str(changed).lower(), file=out)
+    elif sys.argv[1] == "scan":
         snapshots = []
         for repo in (labs.OPENAI, labs.ANTHROPIC):
             item = changes(repo, data["current"].get(repo, {}))
@@ -90,5 +105,7 @@ if __name__ == "__main__":
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
             print("changed=" + str(bool(snapshots)).lower(), file=out)
             print("build=" + str(any(s["needs_check"] for s in snapshots)).lower(), file=out)
-    else:
+    elif sys.argv[1] == "save":
         save(data, json.loads(temp.read_text()))
+    else:
+        sys.exit("Expected heads, scan or save")

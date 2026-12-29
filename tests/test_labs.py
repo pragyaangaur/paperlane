@@ -128,3 +128,17 @@ class ReleaseChecks(unittest.TestCase):
         self.assertIn("ricci-flow", folders)
         self.assertNotIn("unreviewed", folders)
         self.assertNotIn("../tiling", folders)
+
+    def test_deployment_only_requests_a_scan_for_changed_heads(self):
+        import json
+        from paperlane import labwatch
+        current = {repo: dict(commit="a"*40) for repo in (labs.OPENAI, labs.ANTHROPIC)}
+        data = {"current": current}
+        def read(url):
+            self.assertTrue(url.endswith("/commits/main"))
+            return json.dumps(dict(sha="a"*40))
+        self.assertFalse(labwatch.changed_head(data, read))
+        current[labs.ANTHROPIC]["commit"] = "b"*40
+        self.assertTrue(labwatch.changed_head(data, read))
+        with self.assertRaises(ValueError):
+            labwatch.changed_head(data, lambda url: '{"sha":"invalid"}')

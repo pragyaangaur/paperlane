@@ -38,6 +38,7 @@ jobs:
     outputs:
       deploy: ${{ steps.gate.outputs.deploy }}
       site: ${{ steps.pages.outputs.base_url }}
+      lab_change: ${{ steps.labs.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -46,6 +47,16 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+
+      # Scheduled Actions can arrive late. Use existing deployments as a second
+      # signal without giving the site builder any write credentials.
+      - name: Compare upstream lab revisions
+        id: labs
+        timeout-minutes: 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m paperlane.labwatch heads
 
       - name: Configure Pages
         id: pages
@@ -90,6 +101,18 @@ jobs:
           path: _site
           # Keeps .nojekyll, which this action drops by default since v4.
           include-hidden-files: true
+
+  refresh-labs:
+    needs: build
+    if: needs.build.outputs.lab_change == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      - name: Request a fresh release scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run lab-watch.yml --repo "$GITHUB_REPOSITORY" --ref main
 
   # A separate job, so the Pages artifact is finished and listed before deploy-pages looks for it.
   deploy:
