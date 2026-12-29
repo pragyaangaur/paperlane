@@ -1584914,6 +1584914,1501 @@
    }
   }
  ],
+ "takkyu2/kitaev-gap-lean": [
+  {
+   "checked_at": "2026-12-29T09:29:21Z",
+   "commit": "394492e58e470e328b7c784cdf43ac21ef6868e3",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 3446,
+   "declarations": {
+    "theorems": 2319,
+    "definitions": 516,
+    "types": 53,
+    "axioms": 0
+   },
+   "build_seconds": 329,
+   "lean_files": 26,
+   "lean_lines": 23298,
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "takkyu2/kitaev-gap-lean",
+    "path": "",
+    "commit": "394492e58e470e328b7c784cdf43ac21ef6868e3",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 431,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [
+     "Axioms.lean"
+    ],
+    "external_inputs": null,
+    "reports": [
+     "docs/Verification.md",
+     "docs/verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 3446,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 2319,
+     "definitions": 516,
+     "types": 53,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 2319,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "Kitaev.dimer_reduction",
+       "statement": "∀ (L : ℕ) [inst : NeZero L],\n  2 ≤ L →\n    have P := Kitaev.locked L;\n    Matrix.IsHermitian P ∧\n      P * P = P ∧\n        Matrix.rank P = 2 ^ L ^ 2 ∧\n          (∀ (K : Kitaev.Triple) (J : ℝ) (h : Kitaev.Triple), P * Kitaev.H K J h L * P = Kitaev.Hτ K J h L * P) ∧\n            ∃ S,\n              Matrix.IsHermitian S ∧\n                S * S = 1 ∧\n                  S * P = P ∧\n                    (∀ (K : Kitaev.Triple) (J : ℝ) (h : Kitaev.Triple),\n                        S * Kitaev.H K J h L = Kitaev.H K J ![-h 0, -h 1, h 2] L * S) ∧\n                      ∀ (U : Kitaev.Op (Kitaev.Space L)),\n                        Commute S U →\n                          ∀ (i : Kitaev.Site L) (a : Kitaev.Axis),\n                            a ≠ 2 → P * (Matrix.conjTranspose U * Kitaev.σ i a * U) * P = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.693771693._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "2 ≤ L",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.flux_conservation_iff",
+       "statement": "∀ (K : Kitaev.Triple) (J : ℝ) (h : Kitaev.Triple) (L : ℕ) [inst : NeZero L],\n  2 ≤ L →\n    ∀ (r : Kitaev.Cell L),\n      Matrix.IsHermitian (Kitaev.hexagon r) ∧\n        Kitaev.hexagon r * Kitaev.hexagon r = 1 ∧ (Commute (Kitaev.H K J h L) (Kitaev.hexagon r) ↔ J = 0 ∧ h = 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.4007938955._hygCtx._hyg.10",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "2 ≤ L",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.kitaev_finite",
+       "statement": "∀ (ρ : ℝ),\n  0 < ρ →\n    ρ < 1 →\n      ∃ c,\n        0 < c ∧\n          ∀ (K : Kitaev.Triple),\n            Kitaev.Region ρ K →\n              ∀ (L : ℕ) [inst : NeZero L],\n                6 ≤ L →\n                  Even L →\n                    have A := Kitaev.H K 0 0 L;\n                    have r := 8 * K 2 * ↑L ^ 2 * Real.exp (-c * ↑L);\n                    have b := if |Kitaev.x K| + |Kitaev.y K| ≤ 2 / 3 then 7 * Kitaev.v K / 40 else Kitaev.v K / 625;\n                    Kitaev.E A 4 - Kitaev.E A 1 ≤ r ∧ K 2 * min (2 * (1 - ρ)) (2 * b) - r ≤ Kitaev.E A 5 - Kitaev.E A 4",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr'",
+         "type": "ρ < 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.kitaev_stability",
+       "statement": "∀ (ρ : ℝ),\n  0 < ρ →\n    ρ < 1 →\n      ∃ c,\n        0 < c ∧\n          ∀ (K : Kitaev.Triple),\n            Kitaev.Region ρ K →\n              have b := if |Kitaev.x K| + |Kitaev.y K| ≤ 2 / 3 then 7 * Kitaev.v K / 40 else Kitaev.v K / 625;\n              ∀ (g : ℝ), 0 < g → g < K 2 * min (2 * (1 - ρ)) (2 * b) → Kitaev.Stable K 0 0 c 1 g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr'",
+         "type": "ρ < 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.model_faithfulness",
+       "statement": "∀ (K : Kitaev.Triple) (J : ℝ) (h : Kitaev.Triple) (L : ℕ) [inst : NeZero L],\n  2 ≤ L →\n    Fintype.card (Kitaev.Site L) = 2 * L ^ 2 ∧\n      Fintype.card (Kitaev.Space L) = 2 ^ (2 * L ^ 2) ∧\n        5 ≤ Fintype.card (Kitaev.Space L) ∧\n          (Function.Injective fun t => Kitaev.bond L t.1 t.2) ∧\n            (∀ (r : Kitaev.Cell L) (a : Kitaev.Axis), (Kitaev.bond L r a).1 ≠ (Kitaev.bond L r a).2) ∧\n              (∀ (i : Kitaev.Site L) (a : Kitaev.Axis),\n                  Matrix.IsHermitian (Kitaev.σ i a) ∧\n                    Kitaev.σ i a * Kitaev.σ i a = 1 ∧\n                      Kitaev.σ i a * Kitaev.σ i (a + 1) = Complex.I • Kitaev.σ i (a + 2) ∧ ‖Kitaev.σ i a‖ = 1) ∧\n                (∀ (i k : Kitaev.Site L), i ≠ k → ∀ (a b : Kitaev.Axis), Commute (Kitaev.σ i a) (Kitaev.σ k b)) ∧\n                  have A := Kitaev.H K J h L;\n                  Matrix.IsHermitian A ∧\n                    (Kitaev.levels A).length = Fintype.card (Kitaev.Space L) ∧\n                      (∀ (k l : ℕ), 1 ≤ k → k ≤ l → l ≤ Fintype.card (Kitaev.Space L) → Kitaev.E A k ≤ Kitaev.E A l) ∧\n                        (∃ B, Kitaev.Diagonalizes A B) ∧\n                          (∀ (B : Kitaev.Frame (Kitaev.Space L)),\n                              Kitaev.Diagonalizes A B →\n                                Matrix.IsHermitian (Kitaev.band B) ∧\n                                  Kitaev.band B * Kitaev.band B = Kitaev.band B ∧\n                                    Matrix.rank (Kitaev.band B) = 4 ∧\n                                      (∃ R, Kitaev.InBand B R) ∧\n                                        ∀ (i : Fin (Fintype.card (Kitaev.Space L))),\n                                          ↑i < 4 → Kitaev.InBand B (Kitaev.pure (B i))) ∧\n                            ∀ (R : Kitaev.Op (Kitaev.Space L)),\n                              Kitaev.State R →\n                                (∀ (O : Kitaev.Op (Kitaev.Space L)), ‖Kitaev.mean R O‖ ≤ ‖O‖) ∧\n                                  (∀ (i : Kitaev.Site L) (a : Kitaev.Axis),\n                                      Kitaev.connected R i i a a = 1 - Kitaev.mean R (Kitaev.σ i a) ^ 2) ∧\n                                    ∀ (i k : Kitaev.Site L) (a b : Kitaev.Axis), ‖Kitaev.connected R i k a b‖ ≤ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.2381597530._hygCtx._hyg.10",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "2 ≤ L",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.nonvacuity",
+       "statement": "∀ (ρ ε : ℝ),\n  0 < ρ →\n    ρ < 1 →\n      0 < ε →\n        (∃ K, Kitaev.Region ρ K) ∧\n          ∀ (K : Kitaev.Triple),\n            Kitaev.Region ρ K →\n              0 < K 2 * Kitaev.v K / 3 ∧\n                0 < K 2 * min ((1 - ρ) / 2) (Kitaev.v K / 1200000) ∧\n                  ∀ (d : Kitaev.Triple),\n                    d ≠ 0 →\n                      ∃ δ,\n                        0 < δ ∧\n                          ∀ (t : ℝ),\n                            0 < t →\n                              t ≤ δ →\n                                t ≠ 0 ∧\n                                  t • d ≠ 0 ∧\n                                    Kitaev.cost K t (t • d) / Kitaev.v K ≤ ε ∧ Kitaev.cost K t (t • d) ≤ ε * Kitaev.v K",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr'",
+         "type": "ρ < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "0 < ε",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.quantitative_stability",
+       "statement": "∀ (ρ : ℝ),\n  0 < ρ →\n    ρ < 1 →\n      ∃ ε c,\n        0 < ε ∧\n          0 < c ∧\n            ∀ (K : Kitaev.Triple) (J : ℝ) (h : Kitaev.Triple),\n              Kitaev.Region ρ K →\n                Kitaev.cost K J h ≤ ε * Kitaev.v K →\n                  have τ := if |Kitaev.x K| + |Kitaev.y K| ≤ 2 / 3 then 7 * Kitaev.v K / 40 else Kitaev.v K / 625;\n                  have m := 99 / 50 * K 2 * min (1 - ρ) τ;\n                  0 < m ∧\n                    ↑m ≤\n                        Filter.liminf\n                          (fun n =>\n                            have A := Kitaev.H K J h (2 * (n + 1));\n                            ↑(Kitaev.E A 5 - Kitaev.E A 4))\n                          Filter.atTop ∧\n                      ∀ (g : ℝ),\n                        0 < g →\n                          g < m →\n                            Kitaev.Stable K J h c 1 g ∧\n                              ∃ N,\n                                ∀ (L : ℕ) [inst : NeZero L],\n                                  2 ≤ L →\n                                    N ≤ L →\n                                      Even L →\n                                        have A := Kitaev.interpolate K J h L;\n                                        have r := K 2 * Real.exp (-c * ↑L);\n                                        Continuous A ∧\n                                          A 0 = K 2 • (Kitaev.penalty L 2 (Kitaev.v K) - ↑L ^ 2 • 1) ∧\n                                            A 1 = Kitaev.H K J h L ∧\n                                              ∀ t ∈ Set.Icc 0 1,\n                                                Matrix.IsHermitian (A t) ∧\n                                                  Kitaev.E (A t) 4 - Kitaev.E (A t) 1 ≤ r ∧\n                                                    max g (m - r) ≤ Kitaev.E (A t) 5 - Kitaev.E (A t) 4",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr'",
+         "type": "ρ < 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.reference_band",
+       "statement": "∀ (L : ℕ) [inst : NeZero L],\n  2 ≤ L →\n    Even L →\n      ∀ (a b : ℝ),\n        0 < b →\n          2 * b ≤ a →\n            have A := Kitaev.penalty L a b;\n            Kitaev.E A 1 = 0 ∧\n              Kitaev.E A 4 = 0 ∧\n                Kitaev.E A 5 = 2 * b ∧\n                  (∃ B, Kitaev.Diagonalizes A B) ∧\n                    ∀ (B : Kitaev.Frame (Kitaev.Space L)),\n                      Kitaev.Diagonalizes A B →\n                        Matrix.rank (Kitaev.band B) = 4 ∧\n                          (∃ R, Kitaev.InBand B R) ∧\n                            (∀ (x y : ZMod L),\n                                ∃ Z X,\n                                  ∀ (p : ZMod 2),\n                                    Matrix.IsHermitian (Z p) ∧\n                                      Matrix.IsHermitian (X p) ∧\n                                        Z p * Z p = 1 ∧\n                                          X p * X p = 1 ∧\n                                            Commute (Z p) (Kitaev.band B) ∧\n                                              Commute (X p) (Kitaev.band B) ∧\n                                                Commute (Z p) A ∧\n                                                  Commute (X p) A ∧\n                                                    (∀ (i : Kitaev.Site L) (a : Kitaev.Axis),\n                                                        i.1.2 ≠ y → Commute (Kitaev.σ i a) (Z p)) ∧\n                                                      (∀ (i : Kitaev.Site L) (a : Kitaev.Axis),\n                                                          i.1.1 ≠ x → Commute (Kitaev.σ i a) (X p)) ∧\n                                                        ∀ (q : ZMod 2),\n                                                          Commute (Z p) (Z q) ∧\n                                                            Commute (X p) (X q) ∧\n                                                              Z p * X q = if p = q then -(X q * Z p) else X q * Z p) ∧\n                              (∀ (i : Kitaev.Site L) (k : ℕ) (O : Kitaev.Op (Kitaev.Space L)),\n                                  2 * k + 3 ≤ L →\n                                    Kitaev.Local i k O → ∃ z, Kitaev.band B * O * Kitaev.band B = z • Kitaev.band B) ∧\n                                (∀ (i : Kitaev.Site L) (a : Kitaev.Axis),\n                                    Kitaev.band B * Kitaev.σ i a * Kitaev.band B = 0) ∧\n                                  ∀ (R : Kitaev.Op (Kitaev.Space L)),\n                                    Kitaev.InBand B R →\n                                      (∀ (i : Kitaev.Site L) (k : ℕ) (X : Kitaev.Op (Kitaev.Space L))\n                                          (j : Kitaev.Site L) (m : ℕ) (Y : Kitaev.Op (Kitaev.Space L)),\n                                          2 * k + 3 ≤ L →\n                                            k + m + 2 < Kitaev.separation i j →\n                                              Kitaev.Local i k X →\n                                                Kitaev.Local j m Y →\n                                                  Kitaev.mean R (X * Y) = Kitaev.mean R X * Kitaev.mean R Y) ∧\n                                        ∀ (i j : Kitaev.Site L),\n                                          2 < Kitaev.separation i j →\n                                            ∀ (a b : Kitaev.Axis), Kitaev.connected R i j a b = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.2760847433._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "2 ≤ L",
+         "type_truncated": false
+        },
+        {
+         "name": "hl",
+         "type": "Even L",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "2 * b ≤ a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.signed_flux_cost",
+       "statement": "∀ (L : ℕ) [inst : NeZero L] (u w : Kitaev.Cell L → Bool) (x y : ℝ),\n  |x| + |y| < 1 →\n    have X := Kitaev.signedShift (1, 0) u;\n    have Y := Kitaev.signedShift (0, 1) w;\n    have D := Kitaev.twistEnergy 1 1 x y - Kitaev.twistEnergy X Y x y;\n    have v := x ^ 2 * y ^ 2 / 8;\n    X ∈ unitary (Kitaev.Op (Kitaev.Cell L)) ∧\n      Y ∈ unitary (Kitaev.Op (Kitaev.Cell L)) ∧\n        (Kitaev.negativeFaces u w = 0 → D = 0) ∧\n          v / 625 * ↑(Kitaev.negativeFaces u w) ≤ D ∧ (|x| + |y| ≤ 2 / 3 → 7 * v / 40 * ↑(Kitaev.negativeFaces u w) ≤ D)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Solution.2229442725._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "|x| + |y| < 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.theorem_A",
+       "statement": "∃ ε c C,\n  0 < ε ∧\n    0 < c ∧\n      0 < C ∧\n        ∀ (K : Kitaev.Triple) (J : ℝ) (h : Kitaev.Triple),\n          Kitaev.Region (2 / 3) K → Kitaev.cost K J h / Kitaev.v K ≤ ε → Kitaev.Stable K J h c C (K 2 * Kitaev.v K / 3)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.theorem_A_strong",
+       "statement": "∃ ε c,\n  0 < ε ∧\n    0 < c ∧\n      ∀ (K : Kitaev.Triple) (J : ℝ) (h : Kitaev.Triple),\n        Kitaev.Region (2 / 3) K →\n          Kitaev.cost K J h / Kitaev.v K ≤ ε → Kitaev.Stable K J h c 1 (173 / 500 * K 2 * Kitaev.v K)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.theorem_E",
+       "statement": "∀ (ρ : ℝ),\n  0 < ρ →\n    ρ < 1 →\n      ∃ ε c C,\n        0 < ε ∧\n          0 < c ∧\n            0 < C ∧\n              ∀ (K : Kitaev.Triple) (J : ℝ) (h : Kitaev.Triple),\n                Kitaev.Region ρ K →\n                  Kitaev.cost K J h ≤ ε * Kitaev.v K →\n                    Kitaev.Stable K J h c C (K 2 * min ((1 - ρ) / 2) (Kitaev.v K / 1200000))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr'",
+         "type": "ρ < 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.theorem_E_strong",
+       "statement": "∀ (ρ : ℝ),\n  0 < ρ →\n    ρ < 1 →\n      ∃ ε c,\n        0 < ε ∧\n          0 < c ∧\n            ∀ (K : Kitaev.Triple) (J : ℝ) (h : Kitaev.Triple),\n              Kitaev.Region ρ K →\n                Kitaev.cost K J h ≤ ε * Kitaev.v K → Kitaev.Stable K J h c 1 (K 2 * min (1 - ρ) (Kitaev.v K / 320))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr'",
+         "type": "ρ < 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.topological_path",
+       "statement": "∀ (ρ : ℝ),\n  0 < ρ →\n    ρ < 1 →\n      ∃ ε c,\n        0 < ε ∧\n          0 < c ∧\n            ∀ (K : Kitaev.Triple) (J : ℝ) (h : Kitaev.Triple),\n              Kitaev.Region ρ K →\n                Kitaev.cost K J h ≤ ε * Kitaev.v K →\n                  have g := if ρ ≤ 2 / 3 then K 2 * Kitaev.v K / 3 else K 2 * min ((1 - ρ) / 2) (Kitaev.v K / 1200000);\n                  0 < g ∧\n                    ∃ N,\n                      ∀ (L : ℕ) [inst : NeZero L],\n                        2 ≤ L →\n                          N ≤ L →\n                            Even L →\n                              have A := Kitaev.interpolate K J h L;\n                              Continuous A ∧\n                                A 0 = K 2 • (Kitaev.penalty L 2 (Kitaev.v K) - ↑L ^ 2 • 1) ∧\n                                  A 1 = Kitaev.H K J h L ∧\n                                    ∀ t ∈ Set.Icc 0 1,\n                                      Matrix.IsHermitian (A t) ∧\n                                        Kitaev.E (A t) 4 - Kitaev.E (A t) 1 ≤ K 2 * ↑L ^ 2 * Real.exp (-c * ↑L) ∧\n                                          g ≤ Kitaev.E (A t) 5 - Kitaev.E (A t) 4",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "0 < ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr'",
+         "type": "ρ < 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.Run.nonneg",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a M : ℝ} {X P : Kitaev.Flow.Family L (Kitaev.Space L)},\n  Kitaev.Batch.Run P μ M X a → 0 ≤ M → 0 ≤ a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.1338264997._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Batch.Run P μ M X a",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "0 ≤ M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.Segment.arc",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ : ℝ} {S : Finset (Kitaev.Cell L)} {n : ℕ} {i j : Kitaev.Cell L}\n  {X : Kitaev.Batch.Spins L} {a : ℝ},\n  Kitaev.Batch.Segment μ S n i j X a → ∀ (r : Kitaev.Cell L), Kitaev.Paths.Arc (r + i) (r + j) (X r)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.2412939427._hygCtx._hyg.83",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Batch.Segment μ S n i j X a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.Segment.attach",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a b : ℝ} {X Y : Kitaev.Flow.Family L (Kitaev.Space L)} {i j k l : Kitaev.Cell L}\n  {S T : Finset (Kitaev.Cell L)} {n m : ℕ},\n  Kitaev.Batch.Segment μ S n i j X a →\n    Kitaev.Batch.Segment μ T m k l Y b →\n      0 ∈ T → i = k ∨ i = l ∨ j = k ∨ j = l → Kitaev.Batch.pieces μ (Kitaev.Batch.bracket X Y) (2 * a * b)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.2496142968._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Batch.Segment μ S n i j X a",
+         "type_truncated": false
+        },
+        {
+         "name": "g",
+         "type": "Kitaev.Batch.Segment μ T m k l Y b",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "0 ∈ T",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "i = k ∨ i = l ∨ j = k ∨ j = l",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.Segment.bound",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ : ℝ} {S : Finset (Kitaev.Cell L)} {n : ℕ} {i j : Kitaev.Cell L}\n  {X : Kitaev.Batch.Spins L} {a : ℝ},\n  Kitaev.Batch.Segment μ S n i j X a → ∀ (r : Kitaev.Cell L), Real.exp (μ * ↑n) * ‖X r‖ ≤ a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.2412939427._hygCtx._hyg.83",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Batch.Segment μ S n i j X a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.Segment.finish",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ : ℝ} {S : Finset (Kitaev.Cell L)} {n : ℕ} {i j : Kitaev.Cell L}\n  {X : Kitaev.Batch.Spins L} {a : ℝ}, Kitaev.Batch.Segment μ S n i j X a → j ∈ S",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.2412939427._hygCtx._hyg.83",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Batch.Segment μ S n i j X a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.Segment.inside",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ : ℝ} {S : Finset (Kitaev.Cell L)} {n : ℕ} {i j : Kitaev.Cell L}\n  {X : Kitaev.Batch.Spins L} {a : ℝ},\n  Kitaev.Batch.Segment μ S n i j X a → ∀ (r : Kitaev.Cell L), Kitaev.On (Kitaev.moveBy r S) (X r)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.2412939427._hygCtx._hyg.83",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Batch.Segment μ S n i✝ j X a✝¹",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "i.1 ∉ Kitaev.moveBy r S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.Segment.join",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a b : ℝ} {X Y : Kitaev.Flow.Family L (Kitaev.Space L)} {i j k : Kitaev.Cell L}\n  {S T : Finset (Kitaev.Cell L)} {n m : ℕ},\n  Kitaev.Batch.Segment μ S n i j X a →\n    Kitaev.Batch.Segment μ T m j k Y b → 0 ∈ T → Kitaev.Batch.pieces μ (Kitaev.Batch.bracket X Y) (2 * a * b)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.274034774._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Batch.Segment μ S n i j X a",
+         "type_truncated": false
+        },
+        {
+         "name": "g",
+         "type": "Kitaev.Batch.Segment μ T m j k Y b",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "0 ∈ T",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.Segment.rev",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a : ℝ} {X : Kitaev.Flow.Family L (Kitaev.Space L)} {i j : Kitaev.Cell L}\n  {S : Finset (Kitaev.Cell L)} {n : ℕ}, Kitaev.Batch.Segment μ S n i j X a → Kitaev.Batch.Segment μ S n j i X a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.4142578641._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Batch.Segment μ S n i j X a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.Segment.shape",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ : ℝ} {S : Finset (Kitaev.Cell L)} {n : ℕ} {i j : Kitaev.Cell L}\n  {X : Kitaev.Batch.Spins L} {a : ℝ}, Kitaev.Batch.Segment μ S n i j X a → Kitaev.Shape S n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.2412939427._hygCtx._hyg.83",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Batch.Segment μ S n i j X a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.Segment.start",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ : ℝ} {S : Finset (Kitaev.Cell L)} {n : ℕ} {i j : Kitaev.Cell L}\n  {X : Kitaev.Batch.Spins L} {a : ℝ}, Kitaev.Batch.Segment μ S n i j X a → i ∈ S",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.2412939427._hygCtx._hyg.83",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Batch.Segment μ S n i j X a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.act_eq",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {V : Kitaev.Paths.Mat L} {u : Kitaev.Cell L} {S : Finset (Kitaev.Cell L)} {n : ℕ},\n  Kitaev.Paths.Strip V n S u →\n    ∀ (X : Kitaev.Batch.Spins L), Kitaev.Batch.act V X = 4⁻¹ • ∑ i, Kitaev.Batch.bracket (Kitaev.Batch.strand V i u) X",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.302085949._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Paths.Strip V n S u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.iterate",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a b : ℝ} {V : Kitaev.Paths.Mat L} {X : Kitaev.Flow.Family L (Kitaev.Space L)},\n  Kitaev.Paths.Thin μ V a →\n    Kitaev.Budget (Kitaev.Batch.pieces μ) X b → Kitaev.Budget (Kitaev.Batch.pieces μ) (Kitaev.Batch.act V X) (8 * a * b)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.1202121004._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Paths.Thin μ V a",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "Kitaev.Budget (Kitaev.Batch.pieces μ) X b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.kick_eq",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {V : Kitaev.Paths.Mat L} {u : Kitaev.Cell L} {S : Finset (Kitaev.Cell L)} {n : ℕ},\n  Kitaev.Paths.Strip V n S u →\n    ∀ (s : Bool) (p : Kitaev.Axis),\n      Kitaev.Batch.kick s p ((Kitaev.Paths.rotor L) V) =\n        4⁻¹ • ∑ i, fun r => Kitaev.Paths.changeAt (r, s) p (Kitaev.Batch.strand V i u r)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.3802895970._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Paths.Strip V n S u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.kick_thin",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a : ℝ} {V : Kitaev.Paths.Mat L},\n  Kitaev.Paths.Thin (2 * μ) V a →\n    0 < μ →\n      ∀ (s : Bool) (p : Kitaev.Axis),\n        Kitaev.Budget (Kitaev.Batch.pieces μ) (Kitaev.Batch.kick s p ((Kitaev.Paths.rotor L) V))\n          (Kitaev.Paths.injCost μ * a)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.2533160216._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Paths.Thin (2 * μ) V a",
+         "type_truncated": false
+        },
+        {
+         "name": "hμ",
+         "type": "0 < μ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.outside",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a : ℝ} {X : Kitaev.Flow.Family L (Kitaev.Space L)} {i j k u : Kitaev.Cell L}\n  {S : Finset (Kitaev.Cell L)} {n : ℕ},\n  Kitaev.Batch.Segment μ S n i j X a →\n    ∀ (V : Kitaev.Paths.Mat L), k ∉ Kitaev.Paths.hit i j u → Kitaev.Batch.bracket (Kitaev.Batch.strand V k u) X = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.2546429649._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Batch.Segment μ S n i j X a",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "k ∉ Kitaev.Paths.hit i j u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.packet_act",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a b : ℝ} {V : Kitaev.Paths.Mat L} {X : Kitaev.Flow.Family L (Kitaev.Space L)},\n  Kitaev.Paths.packet μ V a →\n    0 ≤ a → Kitaev.Batch.pieces μ X b → 0 ≤ b → Kitaev.Budget (Kitaev.Batch.pieces μ) (Kitaev.Batch.act V X) (8 * a * b)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.3084726432._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Paths.packet μ V a",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "0 ≤ a",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "Kitaev.Batch.pieces μ X b",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "0 ≤ b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.packet_kick",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a : ℝ} {V : Kitaev.Paths.Mat L},\n  Kitaev.Paths.packet (2 * μ) V a →\n    0 < μ →\n      ∀ (s : Bool) (p : Kitaev.Axis),\n        Kitaev.Budget (Kitaev.Batch.pieces μ) (Kitaev.Batch.kick s p ((Kitaev.Paths.rotor L) V))\n          (Kitaev.Paths.injCost μ * a)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.1824244556._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Paths.packet (2 * μ) V a",
+         "type_truncated": false
+        },
+        {
+         "name": "hμ",
+         "type": "0 < μ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.pieces.fourth",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a : ℝ} {X : Kitaev.Flow.Family L (Kitaev.Space L)},\n  Kitaev.Budget (Kitaev.Batch.pieces μ) X a → Kitaev.Budget (Kitaev.Batch.pieces μ) (4⁻¹ • X) a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.23453005._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Budget (Kitaev.Batch.pieces μ) X a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.pieces.nonneg",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a : ℝ} {X : Kitaev.Flow.Family L (Kitaev.Space L)}, Kitaev.Batch.pieces μ X a → 0 ≤ a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.1338264996._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Batch.pieces μ X a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.pieces.scale",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a : ℝ} {X : Kitaev.Flow.Family L (Kitaev.Space L)},\n  Kitaev.Batch.pieces μ X a → ∀ (z : ℂ), Kitaev.Batch.pieces μ (z • X) (‖z‖ * a)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.3239802890._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Batch.pieces μ X a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.run_mul",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a b M : ℝ} {X Y P : Kitaev.Flow.Family L (Kitaev.Space L)},\n  Kitaev.Budget (Kitaev.Batch.pieces μ) X a →\n    Kitaev.Budget (Kitaev.Batch.Run P μ M) Y b → 0 ≤ M → Kitaev.Budget (Kitaev.Batch.Run P μ M) (X * Y) (M * a * b)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.960823460._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Budget (Kitaev.Batch.pieces μ) X a",
+         "type_truncated": false
+        },
+        {
+         "name": "k",
+         "type": "Kitaev.Budget (Kitaev.Batch.Run P μ M) Y b",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "0 ≤ M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.run_scale",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a M t : ℝ} {X P : Kitaev.Flow.Family L (Kitaev.Space L)},\n  Kitaev.Budget (Kitaev.Batch.Run P μ M) X a → 0 ≤ t → Kitaev.Budget (Kitaev.Batch.Run P μ M) (t • X) (t * a)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.4075970269._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Budget (Kitaev.Batch.Run P μ M) X a",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "0 ≤ t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.run_terms",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a b M : ℝ} {V : Kitaev.Paths.Mat L} {X P : Kitaev.Flow.Family L (Kitaev.Space L)},\n  Kitaev.Paths.Thin μ V b →\n    Kitaev.Budget (Kitaev.Batch.pieces μ) X a →\n      Kitaev.Batch.act V P = X * P →\n        0 ≤ M →\n          ∀ (n : ℕ),\n            Kitaev.Budget (Kitaev.Batch.Run P μ M) (Kitaev.Batch.terms V P n)\n              (Kitaev.Evolution.cost (2 * M * a * Real.exp (2 * (8 * b))) n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.877448686._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "Kitaev.Paths.Thin μ V b",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Budget (Kitaev.Batch.pieces μ) X a",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "Kitaev.Batch.act V P = X * P",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "0 ≤ M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.runs",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ c M : ℝ} {V : Kitaev.Paths.Mat L},\n  Kitaev.Paths.Thin (2 * μ) V c →\n    0 < μ →\n      star V = -V →\n        0 ≤ M →\n          ∀ (s : Bool) (p : Kitaev.Axis),\n            Kitaev.Budget (Kitaev.Batch.Run (Kitaev.Batch.localSpin s p 0) μ M)\n              (fun r => Kitaev.dress (NormedSpace.exp ((Kitaev.Paths.rotor L) V)) (Kitaev.σ (r, s) p))\n              (Kitaev.Paths.rotCost μ M c)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.513308867._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "Kitaev.Paths.Thin (2 * μ) V c",
+         "type_truncated": false
+        },
+        {
+         "name": "hμ",
+         "type": "0 < μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "star V = -V",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "0 ≤ M",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.segment",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a : ℝ} {V : Kitaev.Paths.Mat L} {u : Kitaev.Cell L} {S : Finset (Kitaev.Cell L)} {n : ℕ},\n  Kitaev.Paths.Strip V n S u →\n    Real.exp (μ * ↑n) * ‖V‖ ≤ a →\n      ∀ (i : Kitaev.Cell L), Kitaev.Batch.Segment μ (Kitaev.moveBy i S) n i (i + u) (Kitaev.Batch.strand V i u) a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.3861075355._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Paths.Strip V n S u",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "Real.exp (μ * ↑n) * ‖V‖ ≤ a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.spins",
+       "statement": "∀ {ρ : ℝ},\n  0 ≤ ρ →\n    ρ < 1 →\n      ∃ μ C,\n        0 < μ ∧\n          1 ≤ C ∧\n            ∀ (L : ℕ) [inst : NeZero L] (x y : ℝ),\n              |x| + |y| ≤ ρ →\n                ∀ (M : ℝ),\n                  0 ≤ M →\n                    ∀ (s : Bool) (p : Kitaev.Axis),\n                      Kitaev.Budget (Kitaev.Batch.Run (Kitaev.Batch.localSpin s p 0) μ M)\n                        (fun r => Kitaev.dress (star (Kitaev.Paths.spinRot L ρ x y)) (Kitaev.σ (r, s) p))\n                        (Kitaev.Paths.rotCost μ M C)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h₀",
+         "type": "0 ≤ ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "ρ < 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.step",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {V : Kitaev.Paths.Mat L} {X P : Kitaev.Flow.Family L (Kitaev.Space L)},\n  Kitaev.Batch.act V P = X * P →\n    ∀ (n : ℕ),\n      Kitaev.Batch.terms V P (n + 1) =\n        (↑n + 1)⁻¹ • ∑ k ∈ Finset.range (n + 1), Kitaev.Batch.terms V X k * Kitaev.Batch.terms V P (n - k)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.2479753423._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "Kitaev.Batch.act V P = X * P",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.strand_sum",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {V : Kitaev.Paths.Mat L} {u : Kitaev.Cell L} {S : Finset (Kitaev.Cell L)} {n : ℕ},\n  Kitaev.Paths.Strip V n S u → ∀ (r : Kitaev.Cell L), (Kitaev.Paths.rotor L) V = 4⁻¹ • ∑ i, Kitaev.Batch.strand V i u r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.1862205427._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Paths.Strip V n S u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Batch.terms_pieces",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {μ a b : ℝ} {V : Kitaev.Paths.Mat L} {X : Kitaev.Flow.Family L (Kitaev.Space L)},\n  Kitaev.Paths.Thin μ V b →\n    Kitaev.Budget (Kitaev.Batch.pieces μ) X a →\n      ∀ (n : ℕ),\n        Kitaev.Budget (Kitaev.Batch.pieces μ) (Kitaev.Batch.terms V X n) (Kitaev.Evolution.weight (8 * b) n * a)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.SpinBounds.3284414421._hygCtx._hyg.5",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "Kitaev.Paths.Thin μ V b",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Kitaev.Budget (Kitaev.Batch.pieces μ) X a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Bridge.Data.balls",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {D : Type} [inst_1 : Fintype D] [inst_2 : DecidableEq D]\n  {S : Kitaev.Sector (Kitaev.Space L) D} {F : Kitaev.Flow.Tests L D} {H₀ : Kitaev.Flow.Family L D} {Φ T R : Kitaev.Op D}\n  {ball : Kitaev.Site L → ℕ → Kitaev.Op D → Prop} {K : Kitaev.Triple} {ρ γ B δ μ α r : ℝ} {G : ℕ → ℝ},\n  Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G → Kitaev.Sector.Balls F.P ball",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.Bridge.3550504848._hygCtx._hyg.94",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Bridge.Data.bg",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {D : Type} [inst_1 : Fintype D] [inst_2 : DecidableEq D]\n  {S : Kitaev.Sector (Kitaev.Space L) D} {F : Kitaev.Flow.Tests L D} {H₀ : Kitaev.Flow.Family L D} {Φ T R : Kitaev.Op D}\n  {ball : Kitaev.Site L → ℕ → Kitaev.Op D → Prop} {K : Kitaev.Triple} {ρ γ B δ μ α r : ℝ} {G : ℕ → ℝ},\n  Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G → Kitaev.Flow.Background F H₀ Φ T γ B δ μ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.Bridge.3550504848._hygCtx._hyg.94",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Bridge.Data.bound",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {D : Type} [inst_1 : Fintype D] [inst_2 : DecidableEq D]\n  {S : Kitaev.Sector (Kitaev.Space L) D} {F : Kitaev.Flow.Tests L D} {H₀ : Kitaev.Flow.Family L D} {Φ T R : Kitaev.Op D}\n  {ball : Kitaev.Site L → ℕ → Kitaev.Op D → Prop} {K : Kitaev.Triple} {ρ γ B δ μ α r : ℝ} {G : ℕ → ℝ},\n  Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G → ‖Kitaev.v K • Kitaev.Flow.base H₀ Φ T - R‖ ≤ r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.Bridge.3550504848._hygCtx._hyg.94",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Bridge.Data.flux",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {D : Type} [inst_1 : Fintype D] [inst_2 : DecidableEq D]\n  {S : Kitaev.Sector (Kitaev.Space L) D} {F : Kitaev.Flow.Tests L D} {H₀ : Kitaev.Flow.Family L D} {Φ T R : Kitaev.Op D}\n  {ball : Kitaev.Site L → ℕ → Kitaev.Op D → Prop} {K : Kitaev.Triple} {ρ γ B δ μ α r : ℝ} {G : ℕ → ℝ},\n  Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G → Matrix.IsHermitian Φ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.Bridge.3550504848._hygCtx._hyg.94",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Bridge.Data.herm",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {D : Type} [inst_1 : Fintype D] [inst_2 : DecidableEq D]\n  {S : Kitaev.Sector (Kitaev.Space L) D} {F : Kitaev.Flow.Tests L D} {H₀ : Kitaev.Flow.Family L D} {Φ T R : Kitaev.Op D}\n  {ball : Kitaev.Site L → ℕ → Kitaev.Op D → Prop} {K : Kitaev.Triple} {ρ γ B δ μ α r : ℝ} {G : ℕ → ℝ},\n  Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G → Matrix.IsHermitian (Kitaev.Flow.base H₀ Φ T)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.Bridge.3550504848._hygCtx._hyg.94",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Bridge.Data.ideal",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {D : Type} [inst_1 : Fintype D] [inst_2 : DecidableEq D]\n  {S : Kitaev.Sector (Kitaev.Space L) D} {F : Kitaev.Flow.Tests L D} {H₀ : Kitaev.Flow.Family L D} {Φ T R : Kitaev.Op D}\n  {ball : Kitaev.Site L → ℕ → Kitaev.Op D → Prop} {K : Kitaev.Triple} {ρ γ B δ μ α r : ℝ} {G : ℕ → ℝ},\n  Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G →\n    Kitaev.Flow.Anchor F R (Kitaev.v K) γ (Kitaev.Paths.gap ρ (Kitaev.x K) (Kitaev.y K))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.Bridge.3550504848._hygCtx._hyg.94",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Kitaev.Bridge.Data.lift",
+       "statement": "∀ {L : ℕ} [inst : NeZero L] {D : Type} [inst_1 : Fintype D] [inst_2 : DecidableEq D]\n  {S : Kitaev.Sector (Kitaev.Space L) D} {F : Kitaev.Flow.Tests L D} {H₀ : Kitaev.Flow.Family L D} {Φ T R : Kitaev.Op D}\n  {ball : Kitaev.Site L → ℕ → Kitaev.Op D → Prop} {K : Kitaev.Triple} {ρ γ B δ μ α r : ℝ} {G : ℕ → ℝ},\n  Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B δ μ α r G → S.Reduces (Kitaev.Bridge.original L ρ K) R",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Kitaev.Bridge.3550504848._hygCtx._hyg.94",
+         "type": "NeZero L",
+         "type_truncated": false
+        },
+        {
+         "name": "self",
+         "type": "Kitaev.Bridge.Data S F H₀ Φ T R ball K ρ γ B✝ δ μ α r G",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 26,
+    "lean_lines": 23298,
+    "build_seconds": 329,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T09:29:21Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52485909511"
+   }
+  }
+ ],
  "takkyu2/kondo-qpt-lean": [
   {
    "checked_at": "2026-12-27T03:55:30Z",
