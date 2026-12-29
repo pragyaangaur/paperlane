@@ -65374,12 +65374,12 @@
  "DavidJWebb/minimal-indices": {
   "repo": "DavidJWebb/minimal-indices",
   "path": "",
-  "commit": "7a5bc829ee7a0d870d0cbceff6245a13168e907a",
+  "commit": "9407fa18e7430d32cc525bbc115e1f2996586f33",
   "toolchain": "leanprover/lean4:v4.37.0",
   "status": "builds",
   "depends_on_sorry": false,
   "sorries": 0,
-  "seconds": 129,
+  "seconds": 141,
   "detail": "",
   "minutes": 90,
   "assumptions": [],
@@ -65391,17 +65391,17 @@
   "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
   "source": "default branch",
   "requested_commit": null,
-  "theorems": 674,
+  "theorems": 708,
   "axioms": [],
   "axiom_note": "",
   "declarations": {
-   "theorems": 309,
-   "definitions": 133,
+   "theorems": 324,
+   "definitions": 139,
    "types": 3,
    "axioms": 0
   },
   "theorem_report": {
-   "total": 309,
+   "total": 324,
    "selection": "alphabetical",
    "rows": [
     {
@@ -65441,6 +65441,27 @@
       {
        "name": "hs",
        "type": "MinimalIndices.Action.acts e s = true",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "MinimalIndices.Action.R_complete",
+     "statement": "\u2200 {A : Set \u2115}, MinimalIndices.CE A \u2192 (fun x => x \u2208 A) \u2264\u2081 fun x => x \u2208 MinimalIndices.Action.R",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hA",
+       "type": "MinimalIndices.CE A",
        "type_truncated": false
       }
      ],
@@ -65706,6 +65727,21 @@
      "hypotheses_truncated": false
     },
     {
+     "name": "MinimalIndices.Action.ce_R",
+     "statement": "MinimalIndices.CE MinimalIndices.Action.R",
+     "expanded_statement": "Nat.Partrec fun n =>\n  (\u2191(Encodable.decode n)).bind fun a =>\n    Part.map Encodable.encode\n      ((fun a => Part.assert ((fun x => x \u2208 MinimalIndices.Action.R) a) fun x => Part.some ()) a)",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
      "name": "MinimalIndices.Action.chosen_computable",
      "statement": "\u2200 {P : MinimalIndices.Action.Before}, Computable\u2082 P \u2192 Computable\u2082 (MinimalIndices.Action.chosen P)",
      "expanded_statement": null,
@@ -65903,6 +65939,32 @@
      ],
      "axioms_truncated": false,
      "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "MinimalIndices.Action.late_action",
+     "statement": "\u2200 {Q : \u2115 \u2192 \u2115 \u2192 Prop},\n  PrimrecRel Q \u2192\n    (\u2200 (j : \u2115), \u2203 t, j \u2264 t \u2227 Q j t) \u2192\n      \u2203 N, \u2200 n \u2265 N, \u2203 i j t s, i \u2264 n \u2227 n \u2264 j \u2227 j \u2264 t \u2227 Q j t \u2227 t \u2264 s \u2227 MinimalIndices.Action.acts i s = true",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "PrimrecRel Q",
+       "type_truncated": false
+      },
+      {
+       "name": "hex",
+       "type": "\u2200 (j : \u2115), \u2203 t, j \u2264 t \u2227 Q j t",
+       "type_truncated": false
+      }
+     ],
      "hypotheses_truncated": false
     },
     {
@@ -66450,80 +66512,18 @@
       }
      ],
      "hypotheses_truncated": false
-    },
-    {
-     "name": "MinimalIndices.Construction.ce_graph",
-     "statement": "MinimalIndices.CE MinimalIndices.Construction.G",
-     "expanded_statement": "Nat.Partrec fun n =>\n  (\u2191(Encodable.decode n)).bind fun a =>\n    Part.map Encodable.encode\n      ((fun a => Part.assert ((fun x => x \u2208 MinimalIndices.Construction.G) a) fun x => Part.some ()) a)",
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "MinimalIndices.Construction.coding",
-     "statement": "\u2200 {\u03c6 : MinimalIndices.Numbering} {T : \u2115 \u2192 MinimalIndices.Triple},\n  MinimalIndices.graph \u03c6 = MinimalIndices.Construction.G \u2192\n    MinimalIndices.Settles MinimalIndices.Schedule.history T \u2192\n      MinimalIndices.OddCoding T MinimalIndices.FIN (MinimalIndices.MIN \u03c6)",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "he",
-       "type": "MinimalIndices.graph \u03c6 = MinimalIndices.Construction.G",
-       "type_truncated": false
-      },
-      {
-       "name": "ht",
-       "type": "MinimalIndices.Settles MinimalIndices.Schedule.history T",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
-    },
-    {
-     "name": "MinimalIndices.Construction.copies_copy",
-     "statement": "\u2200 {n s x : \u2115}, MinimalIndices.Construction.copies n s x = true \u2192 MinimalIndices.Construction.Copy n x",
-     "expanded_statement": null,
-     "expanded_statement_truncated": false,
-     "statement_truncated": false,
-     "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-     ],
-     "axioms_truncated": false,
-     "hypotheses": [
-      {
-       "name": "h",
-       "type": "MinimalIndices.Construction.copies n s x = true",
-       "type_truncated": false
-      }
-     ],
-     "hypotheses_truncated": false
     }
    ],
    "expanded_types_collected": true,
    "complete": false
   },
   "paper_mappings": null,
-  "lean_files": 24,
-  "lean_lines": 4425,
-  "build_seconds": 43,
+  "lean_files": 26,
+  "lean_lines": 4871,
+  "build_seconds": 48,
   "challenge_sorries": 0,
-  "checked_at": "2026-12-26T15:45:32Z",
-  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/51954907195"
+  "checked_at": "2026-12-29T01:24:04Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52424046523"
  },
  "DerekZeyuZeng/SingFoli_Realization": {
   "repo": "DerekZeyuZeng/SingFoli_Realization",
