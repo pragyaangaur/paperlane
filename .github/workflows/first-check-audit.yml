@@ -1,0 +1,62 @@
+name: Inspect first-check candidates
+on:
+  push:
+    branches: [checks/first-check-audit]
+    paths: ['.github/workflows/first-check-audit.yml']
+permissions:
+  contents: read
+jobs:
+  shortlist:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Identify uncovered papers with unambiguous build targets
+        run: |
+          git rev-parse HEAD
+          python - <<'PY'
+          from collections import defaultdict, Counter
+          from paperlane.__main__ import load_days, discovery, leancheck, hexagon, paper_requests
+          import json
+          days = load_days("data/days") + leancheck.registered() + discovery.days(discovery.load()) + paper_requests.days(paper_requests.load()) + hexagon.days(hexagon.load())
+          results = leancheck.load("data/lean.json")
+          leancheck.canonicalize(days, results)
+          seen = defaultdict(set)
+          targets = defaultdict(set)
+          covered = set()
+          for day in days:
+              for p in day["papers"]:
+                  key = p.get("source", "hexagon" if day.get("source") == "hexagon" else "arxiv") + ":" + p["id"]
+                  for g in (p.get("signals") or {}).get("github", []):
+                      if not g.get("lean"):
+                          continue
+                      if leancheck.linked_result(g, results):
+                          covered.add(key)
+                      repo = g["repo"]
+                      if repo in results:
+                          continue
+                      path = leancheck.linked_project(g)
+                      targets[repo].add((path, g.get("linked_revision")))
+                      if path is None:
+                          continue
+                      files = set(g.get("lean_paths", []))
+                      pre = path + "/" if path else ""
+                      if pre+"lean-toolchain" in files and any(pre+f in files for f in ("lakefile.toml", "lakefile.lean")):
+                          seen[repo].add(key)
+          rows = []
+          for repo, ids in seen.items():
+              ids -= covered
+              if ids and len(targets[repo]) == 1:
+                  path, pin = next(iter(targets[repo]))
+                  rows.append([len(ids),repo,path,pin,sorted(ids)])
+          rows.sort(key=lambda row: (-row[0],row[1].lower()))
+          print("SUMMARY", len(rows), Counter(row[0] for row in rows))
+          for row in rows:
+              print("CANDIDATE", json.dumps(row))
+          PY
