@@ -700035,6 +700035,1247 @@
    }
   }
  ],
+ "david44hello/paper_cubic_blue_phases": [
+  {
+   "checked_at": "2026-12-29T10:02:31Z",
+   "commit": "688039c214bc31ee0d54c455c68ce8ef3ee3fde5",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 856,
+   "declarations": {
+    "theorems": 153,
+    "definitions": 116,
+    "types": 3,
+    "axioms": 0
+   },
+   "build_seconds": 100,
+   "lean_files": 12,
+   "lean_lines": 8923,
+   "toolchain": "leanprover/lean4:v4.37.1",
+   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "david44hello/paper_cubic_blue_phases",
+    "path": "lean",
+    "commit": "688039c214bc31ee0d54c455c68ce8ef3ee3fde5",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 196,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 856,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 153,
+     "definitions": 116,
+     "types": 3,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 153,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "CubicBluePhases.Paper.theorem1_a_boundary_and_crossing",
+       "statement": "∀ (L₁ L₂ L₃ q₀ : ℝ),\n  0 < L₁ →\n    0 < q₀ →\n      (L₁ + (L₂ + L₃) / 2 > 0 →\n          (-(L₁ ^ 2 * q₀ ^ 2) / (2 * (L₁ + (L₂ + L₃) / 2)) = -2 * L₁ * q₀ ^ 2 ↔ L₂ + L₃ = -(3 / 2) * L₁) ∧\n            (L₂ + L₃ = -(3 / 2) * L₁ →\n              (∀ (k : ℝ), -2 * L₁ * q₀ ^ 2 ≤ CubicBluePhases.muPlus1 L₁ L₂ L₃ q₀ k) ∧\n                CubicBluePhases.muPlus1 L₁ L₂ L₃ q₀ (4 * q₀) = -2 * L₁ * q₀ ^ 2)) ∧\n        ∀ (k : ℝ),\n          0 < k →\n            L₂ + L₃ < 0 →\n              (CubicBluePhases.muPlus1 L₁ L₂ L₃ q₀ k < CubicBluePhases.muPlus2 L₁ q₀ k ↔ 4 * q₀ * L₁ / |L₂ + L₃| < k)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hL1",
+         "type": "0 < L₁",
+         "type_truncated": false
+        },
+        {
+         "name": "hq0",
+         "type": "0 < q₀",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Paper.theorem1_a_helicity_parseval",
+       "statement": "∀ (L₁ L₂ L₃ q₀ : ℝ) {A : CubicBluePhases.Mat3},\n  Matrix.det A ≠ 0 →\n    ∀ (F : CubicBluePhases.PeriodicQField A) (e₁ e₂ : (Fin 3 → ℤ) → CubicBluePhases.Vec3),\n      (∀ (n : Fin 3 → ℤ),\n          n ≠ 0 →\n            CubicBluePhases.IsRHOrthonormalTriad (e₁ n) (e₂ n) fun i =>\n              (CubicBluePhases.vecNorm (CubicBluePhases.dualWavevec A n))⁻¹ * CubicBluePhases.dualWavevec A n i) →\n        HasSum\n          (fun n =>\n            if n = 0 then 0\n            else\n              (List.map\n                  (fun m =>\n                    CubicBluePhases.muBranch L₁ L₂ L₃ q₀ m (CubicBluePhases.vecNorm (CubicBluePhases.dualWavevec A n)) *\n                      CubicBluePhases.cfrobNormSq\n                        (CubicBluePhases.helicityComponent (e₁ n) (e₂ n)\n                          (fun i =>\n                            (CubicBluePhases.vecNorm (CubicBluePhases.dualWavevec A n))⁻¹ *\n                              CubicBluePhases.dualWavevec A n i)\n                          m (CubicBluePhases.fieldFourierCoeff F n)))\n                  CubicBluePhases.allHelicityModes).sum)\n          (∫ (t : CubicBluePhases.T3), CubicBluePhases.fGradDensity L₁ L₂ L₃ q₀ F.Q F.dQ t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "Matrix.det A ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "htriad",
+         "type": "∀ (n : Fin 3 → ℤ),\n  n ≠ 0 →\n    CubicBluePhases.IsRHOrthonormalTriad (e₁ n) (e₂ n) fun i =>\n      (CubicBluePhases.vecNorm (CubicBluePhases.dualWavevec A n))⁻¹ * CubicBluePhases.dualWavevec A n i",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (∫ (t : CubicBluePhases.T3), CubicBluePhases.fGradDensity L₁ L₂ L₃ q₀ F.Q F.dQ t)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Paper.theorem1_a_m2_dominance",
+       "statement": "∀ (L₁ L₂ L₃ q₀ : ℝ),\n  0 < q₀ →\n    CubicBluePhases.CoerciveCone L₁ L₂ L₃ →\n      (∀ (k : ℝ), -2 * L₁ * q₀ ^ 2 ≤ CubicBluePhases.muPlus2 L₁ q₀ k) ∧\n        CubicBluePhases.muPlus2 L₁ q₀ (2 * q₀) = -2 * L₁ * q₀ ^ 2 ∧\n          (∀ (k : ℝ), -(L₁ ^ 2 * q₀ ^ 2) / (2 * (L₁ + (L₂ + L₃) / 2)) ≤ CubicBluePhases.muPlus1 L₁ L₂ L₃ q₀ k) ∧\n            CubicBluePhases.muPlus1 L₁ L₂ L₃ q₀ (q₀ * L₁ / (L₁ + (L₂ + L₃) / 2)) =\n                -(L₁ ^ 2 * q₀ ^ 2) / (2 * (L₁ + (L₂ + L₃) / 2)) ∧\n              (∀ (k : ℝ), 0 ≤ CubicBluePhases.muZero L₁ L₂ L₃ k) ∧\n                CubicBluePhases.muZero L₁ L₂ L₃ 0 = 0 ∧\n                  (∀ (k : ℝ), 0 ≤ k → 0 ≤ CubicBluePhases.muMinus1 L₁ L₂ L₃ q₀ k) ∧\n                    CubicBluePhases.muMinus1 L₁ L₂ L₃ q₀ 0 = 0 ∧\n                      (∀ (k : ℝ), 0 ≤ k → 0 ≤ CubicBluePhases.muMinus2 L₁ q₀ k) ∧\n                        CubicBluePhases.muMinus2 L₁ q₀ 0 = 0 ∧\n                          -2 * L₁ * q₀ ^ 2 < -(L₁ ^ 2 * q₀ ^ 2) / (2 * (L₁ + (L₂ + L₃) / 2)) ∧\n                            -(L₁ ^ 2 * q₀ ^ 2) / (2 * (L₁ + (L₂ + L₃) / 2)) < 0 ∧\n                              0 < CubicBluePhases.gammaRatio L₁ L₂ L₃ ∧\n                                CubicBluePhases.gammaRatio L₁ L₂ L₃ < 1 ∧\n                                  -(L₁ ^ 2 * q₀ ^ 2) / (2 * (L₁ + (L₂ + L₃) / 2)) / (-2 * L₁ * q₀ ^ 2) =\n                                    CubicBluePhases.gammaRatio L₁ L₂ L₃",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq0",
+         "type": "0 < q₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hcone",
+         "type": "CubicBluePhases.CoerciveCone L₁ L₂ L₃",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Paper.theorem1_b_global_lower_bound_and_isotropic",
+       "statement": "∀ (L₁ L₂ L₃ q₀ a b c : ℝ),\n  0 < q₀ →\n    0 < b →\n      0 < c →\n        CubicBluePhases.CoerciveCone L₁ L₂ L₃ →\n          ∀ {A : CubicBluePhases.Mat3},\n            Matrix.det A ≠ 0 →\n              (∃ qStar,\n                  0 ≤ qStar ∧\n                    (∀ (q : ℝ),\n                        0 ≤ q →\n                          (a - 4 * L₁ * q₀ ^ 2) / 2 * qStar ^ 2 - b / (3 * √6) * qStar ^ 3 + c / 4 * qStar ^ 4 ≤\n                            (a - 4 * L₁ * q₀ ^ 2) / 2 * q ^ 2 - b / (3 * √6) * q ^ 3 + c / 4 * q ^ 4) ∧\n                      ∀ (F : CubicBluePhases.PeriodicQField A),\n                        (a - 4 * L₁ * q₀ ^ 2) / 2 * qStar ^ 2 - b / (3 * √6) * qStar ^ 3 + c / 4 * qStar ^ 4 ≤\n                          CubicBluePhases.fLdG L₁ L₂ L₃ q₀ a b c F) ∧\n                (4 * L₁ * q₀ ^ 2 + b ^ 2 / (27 * c) < a ↔ 1 / 27 < CubicBluePhases.reducedTemp a b c q₀ L₁) ∧\n                  (1 / 27 < CubicBluePhases.reducedTemp a b c q₀ L₁ →\n                    ∀ (F : CubicBluePhases.PeriodicQField A),\n                      0 ≤ CubicBluePhases.fLdG L₁ L₂ L₃ q₀ a b c F ∧\n                        (CubicBluePhases.fLdG L₁ L₂ L₃ q₀ a b c F = 0 ↔ F.Q =ᵐ[MeasureTheory.volume] 0))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq0",
+         "type": "0 < q₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        },
+        {
+         "name": "hcone",
+         "type": "CubicBluePhases.CoerciveCone L₁ L₂ L₃",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "Matrix.det A ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Paper.theorem2_a_cubic_trace_and_1D_bound",
+       "statement": "∀ (L₁ L₂ L₃ q₀ a b c : ℝ),\n  0 < q₀ →\n    0 < b →\n      0 < c →\n        CubicBluePhases.CoerciveCone L₁ L₂ L₃ →\n          (∀ (Q : CubicBluePhases.Mat3),\n              CubicBluePhases.IsTracelessSymm Q →\n                CubicBluePhases.trCube Q ≤\n                    CubicBluePhases.s_z Q ^ 3 / √6 + √6 / 4 * CubicBluePhases.s_z Q * CubicBluePhases.r1_z Q ^ 2 -\n                        √6 / 2 * CubicBluePhases.s_z Q * CubicBluePhases.r2_z Q ^ 2 +\n                      3 / (2 * √2) * CubicBluePhases.r1_z Q ^ 2 * CubicBluePhases.r2_z Q ∧\n                  CubicBluePhases.s_z Q ^ 3 / √6 + √6 / 4 * CubicBluePhases.s_z Q * CubicBluePhases.r1_z Q ^ 2 -\n                          √6 / 2 * CubicBluePhases.s_z Q * CubicBluePhases.r2_z Q ^ 2 +\n                        3 / (2 * √2) * CubicBluePhases.r1_z Q ^ 2 * CubicBluePhases.r2_z Q ≤\n                      √(3 / 2) * CubicBluePhases.rho_z Q * CubicBluePhases.frobNormSq Q ∧\n                    (0 < CubicBluePhases.rho_z Q →\n                        CubicBluePhases.trCube Q < √(3 / 2) * CubicBluePhases.rho_z Q * CubicBluePhases.frobNormSq Q) ∧\n                      (CubicBluePhases.rho_z Q = 0 → CubicBluePhases.trCube Q = 0)) ∧\n            (∀ (ε : ℝ),\n                0 < ε →\n                  ∃ Q,\n                    CubicBluePhases.IsTracelessSymm Q ∧\n                      0 < CubicBluePhases.rho_z Q ∧\n                        0 < CubicBluePhases.frobNormSq Q ∧\n                          √(3 / 2) - ε <\n                            CubicBluePhases.trCube Q / (CubicBluePhases.rho_z Q * CubicBluePhases.frobNormSq Q)) ∧\n              (∀ (P : ℝ),\n                  0 < P →\n                    ∀ (F1D : CubicBluePhases.Periodic1DQField P),\n                      ∃ F3D,\n                        (∀ (t : CubicBluePhases.T3), F3D.Q t = F1D.Q fun x => t 2) ∧\n                          CubicBluePhases.fTilde L₁ L₂ L₃ q₀ a b c F3D =\n                            CubicBluePhases.fTilde1D L₁ L₂ L₃ q₀ a b c F1D) ∧\n                (1 / 3 <\n                    (1 - CubicBluePhases.gammaRatio L₁ L₂ L₃) * CubicBluePhases.kappa q₀ L₁ b c ^ 2 +\n                      CubicBluePhases.reducedTemp a b c q₀ L₁ →\n                  0 <\n                      CubicBluePhases.theta1D (CubicBluePhases.kappa q₀ L₁ b c)\n                        (CubicBluePhases.reducedTemp a b c q₀ L₁) (CubicBluePhases.gammaRatio L₁ L₂ L₃) ∧\n                    CubicBluePhases.theta1D (CubicBluePhases.kappa q₀ L₁ b c) (CubicBluePhases.reducedTemp a b c q₀ L₁)\n                          (CubicBluePhases.gammaRatio L₁ L₂ L₃) <\n                        1 ∧\n                      ∀ (P : ℝ),\n                        0 < P →\n                          ∀ (F1D : CubicBluePhases.Periodic1DQField P),\n                            (0 ≤ CubicBluePhases.reducedTemp a b c q₀ L₁ →\n                                0 ≤ CubicBluePhases.fTilde1D L₁ L₂ L₃ q₀ a b c F1D) ∧\n                              (CubicBluePhases.reducedTemp a b c q₀ L₁ < 0 →\n                                -CubicBluePhases.reducedTemp a b c q₀ L₁ ^ 2 /\n                                    (4 *\n                                      CubicBluePhases.theta1D (CubicBluePhases.kappa q₀ L₁ b c)\n                                        (CubicBluePhases.reducedTemp a b c q₀ L₁)\n                                        (CubicBluePhases.gammaRatio L₁ L₂ L₃)) ≤\n                                  CubicBluePhases.fTilde1D L₁ L₂ L₃ q₀ a b c F1D))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq0",
+         "type": "0 < q₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        },
+        {
+         "name": "hcone",
+         "type": "CubicBluePhases.CoerciveCone L₁ L₂ L₃",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Paper.theorem2_b_cubic_blue_phases",
+       "statement": "∀ (L₁ L₂ L₃ q₀ a b c : ℝ),\n  0 < q₀ →\n    0 < b →\n      0 < c →\n        CubicBluePhases.CoerciveCone L₁ L₂ L₃ →\n          (∀ (x : CubicBluePhases.Vec3),\n              CubicBluePhases.IsTracelessSymm (CubicBluePhases.Q_O5 q₀ x) ∧\n                CubicBluePhases.IsTracelessSymm (CubicBluePhases.Q_O8 q₀ x)) ∧\n            (∀ (x : CubicBluePhases.Vec3) (bIdx : Fin 3),\n                ∑ i, CubicBluePhases.partialDeriv3 i (fun y => CubicBluePhases.Q_O5 q₀ y i bIdx) x = 0 ∧\n                  ∑ i, CubicBluePhases.partialDeriv3 i (fun y => CubicBluePhases.Q_O8 q₀ y i bIdx) x = 0) ∧\n              (∀ (x : CubicBluePhases.Vec3) (aIdx bIdx : Fin 3),\n                  CubicBluePhases.curlAt (CubicBluePhases.Q_O5 q₀) x aIdx bIdx =\n                      -2 * q₀ * CubicBluePhases.Q_O5 q₀ x aIdx bIdx ∧\n                    CubicBluePhases.curlAt (CubicBluePhases.Q_O8 q₀) x aIdx bIdx =\n                      -2 * q₀ * CubicBluePhases.Q_O8 q₀ x aIdx bIdx) ∧\n                (∫ (t : CubicBluePhases.T3),\n                        CubicBluePhases.frobNormSq\n                          (CubicBluePhases.Q_O5 q₀\n                            (Matrix.mulVec (CubicBluePhases.cubicLattice q₀) (CubicBluePhases.torusRep t))) =\n                      CubicBluePhases.I2_O5 ∧\n                    ∫ (t : CubicBluePhases.T3),\n                          CubicBluePhases.trCube\n                            (CubicBluePhases.Q_O5 q₀\n                              (Matrix.mulVec (CubicBluePhases.cubicLattice q₀) (CubicBluePhases.torusRep t))) =\n                        CubicBluePhases.I3_O5 ∧\n                      ∫ (t : CubicBluePhases.T3),\n                          CubicBluePhases.frobNormSq\n                              (CubicBluePhases.Q_O5 q₀\n                                (Matrix.mulVec (CubicBluePhases.cubicLattice q₀) (CubicBluePhases.torusRep t))) ^\n                            2 =\n                        CubicBluePhases.I4_O5) ∧\n                  (∫ (t : CubicBluePhases.T3),\n                          CubicBluePhases.frobNormSq\n                            (CubicBluePhases.Q_O8 q₀\n                              (Matrix.mulVec (CubicBluePhases.cubicLattice q₀) (CubicBluePhases.torusRep t))) =\n                        CubicBluePhases.I2_O8 ∧\n                      ∫ (t : CubicBluePhases.T3),\n                            CubicBluePhases.trCube\n                              (CubicBluePhases.Q_O8 q₀\n                                (Matrix.mulVec (CubicBluePhases.cubicLattice q₀) (CubicBluePhases.torusRep t))) =\n                          CubicBluePhases.I3_O8 ∧\n                        ∫ (t : CubicBluePhases.T3),\n                            CubicBluePhases.frobNormSq\n                                (CubicBluePhases.Q_O8 q₀\n                                  (Matrix.mulVec (CubicBluePhases.cubicLattice q₀) (CubicBluePhases.torusRep t))) ^\n                              2 =\n                          CubicBluePhases.I4_O8) ∧\n                    (∀ (d : ℝ),\n                        (CubicBluePhases.fTildeMinO5 d < 0 ↔ d < CubicBluePhases.dCritO5) ∧\n                          (CubicBluePhases.fTildeMinO8 d < 0 ↔ d < CubicBluePhases.dCritO8)) ∧\n                      (∀ (d A : ℝ),\n                          0 ≤ A →\n                            CubicBluePhases.fTildeMinO5 d ≤\n                                CubicBluePhases.cubicTrialEnergy CubicBluePhases.I2_O5 CubicBluePhases.I3_O5\n                                  CubicBluePhases.I4_O5 d A ∧\n                              CubicBluePhases.fTildeMinO8 d ≤\n                                CubicBluePhases.cubicTrialEnergy CubicBluePhases.I2_O8 CubicBluePhases.I3_O8\n                                  CubicBluePhases.I4_O8 d A) ∧\n                        (∀ (A : ℝ),\n                            (∃ F,\n                                (∀ (t : CubicBluePhases.T3),\n                                    F.Q t =\n                                      (b / c * A) •\n                                        CubicBluePhases.Q_O5 q₀\n                                          ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": true,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq0",
+         "type": "0 < q₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        },
+        {
+         "name": "hcone",
+         "type": "CubicBluePhases.CoerciveCone L₁ L₂ L₃",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.O5_beats_isotropic_and_1D",
+       "statement": "∀ {L₁ L₂ L₃ q₀ a b c : ℝ} (hq0 : 0 < q₀),\n  0 < b →\n    0 < c →\n      CubicBluePhases.CoerciveCone L₁ L₂ L₃ →\n        (CubicBluePhases.kappa q₀ L₁ b c, CubicBluePhases.reducedTemp a b c q₀ L₁) ∈\n            CubicBluePhases.regionBP_O5 (CubicBluePhases.gammaRatio L₁ L₂ L₃) →\n          have A :=\n            CubicBluePhases.cubicBestAmp CubicBluePhases.I2_O5 CubicBluePhases.I3_O5 CubicBluePhases.I4_O5\n              (CubicBluePhases.reducedTemp a b c q₀ L₁);\n          have F_O5 := CubicBluePhases.trialO5Field hq0 b c A;\n          CubicBluePhases.fTilde L₁ L₂ L₃ q₀ a b c F_O5 =\n              CubicBluePhases.fTildeMinO5 (CubicBluePhases.reducedTemp a b c q₀ L₁) ∧\n            CubicBluePhases.fTilde L₁ L₂ L₃ q₀ a b c F_O5 < 0 ∧\n              ∀ (P : ℝ),\n                0 < P →\n                  ∀ (F1D : CubicBluePhases.Periodic1DQField P),\n                    CubicBluePhases.fTilde L₁ L₂ L₃ q₀ a b c F_O5 < CubicBluePhases.fTilde1D L₁ L₂ L₃ q₀ a b c F1D",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq0",
+         "type": "0 < q₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        },
+        {
+         "name": "hcone",
+         "type": "CubicBluePhases.CoerciveCone L₁ L₂ L₃",
+         "type_truncated": false
+        },
+        {
+         "name": "hreg",
+         "type": "(CubicBluePhases.kappa q₀ L₁ b c, CubicBluePhases.reducedTemp a b c q₀ L₁) ∈\n  CubicBluePhases.regionBP_O5 (CubicBluePhases.gammaRatio L₁ L₂ L₃)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.O8_beats_isotropic_and_1D",
+       "statement": "∀ {L₁ L₂ L₃ q₀ a b c : ℝ} (hq0 : 0 < q₀),\n  0 < b →\n    0 < c →\n      CubicBluePhases.CoerciveCone L₁ L₂ L₃ →\n        (CubicBluePhases.kappa q₀ L₁ b c, CubicBluePhases.reducedTemp a b c q₀ L₁) ∈\n            CubicBluePhases.regionBP_O8 (CubicBluePhases.gammaRatio L₁ L₂ L₃) →\n          have A :=\n            CubicBluePhases.cubicBestAmp CubicBluePhases.I2_O8 CubicBluePhases.I3_O8 CubicBluePhases.I4_O8\n              (CubicBluePhases.reducedTemp a b c q₀ L₁);\n          have F_O8 := CubicBluePhases.trialO8Field hq0 b c A;\n          CubicBluePhases.fTilde L₁ L₂ L₃ q₀ a b c F_O8 =\n              CubicBluePhases.fTildeMinO8 (CubicBluePhases.reducedTemp a b c q₀ L₁) ∧\n            CubicBluePhases.fTilde L₁ L₂ L₃ q₀ a b c F_O8 < 0 ∧\n              ∀ (P : ℝ),\n                0 < P →\n                  ∀ (F1D : CubicBluePhases.Periodic1DQField P),\n                    CubicBluePhases.fTilde L₁ L₂ L₃ q₀ a b c F_O8 < CubicBluePhases.fTilde1D L₁ L₂ L₃ q₀ a b c F1D",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq0",
+         "type": "0 < q₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        },
+        {
+         "name": "hcone",
+         "type": "CubicBluePhases.CoerciveCone L₁ L₂ L₃",
+         "type_truncated": false
+        },
+        {
+         "name": "hreg",
+         "type": "(CubicBluePhases.kappa q₀ L₁ b c, CubicBluePhases.reducedTemp a b c q₀ L₁) ∈\n  CubicBluePhases.regionBP_O8 (CubicBluePhases.gammaRatio L₁ L₂ L₃)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Periodic1DQField.hS0",
+       "statement": "∀ {P : ℝ} (self : CubicBluePhases.Periodic1DQField P) (t : CubicBluePhases.T1),\n  CubicBluePhases.IsTracelessSymm (self.Q t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Periodic1DQField.hWeak",
+       "statement": "∀ {P : ℝ} (self : CubicBluePhases.Periodic1DQField P) (j k : Fin 3),\n  CubicBluePhases.HasPeriodic1DWeakDeriv P (fun t => self.Q t j k) fun t => self.dQ t j k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.PeriodicQField.hS0",
+       "statement": "∀ {A : CubicBluePhases.Mat3} (self : CubicBluePhases.PeriodicQField A) (t : CubicBluePhases.T3),\n  CubicBluePhases.IsTracelessSymm (self.Q t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.PeriodicQField.hWeak",
+       "statement": "∀ {A : CubicBluePhases.Mat3} (self : CubicBluePhases.PeriodicQField A) (j k : Fin 3),\n  CubicBluePhases.HasPeriodicWeakGrad A (fun t => self.Q t j k) fun i t => self.dQ i t j k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Q_phi_contDiff",
+       "statement": "∀ (ϕ : Fin 6 → ℝ) (q₀ : ℝ) (a b : Fin 3), ContDiff ℝ 1 fun x => CubicBluePhases.Q_phi ϕ q₀ x a b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Q_phi_isLatticePeriodic",
+       "statement": "∀ {q₀ : ℝ},\n  0 < q₀ →\n    ∀ (ϕ : Fin 6 → ℝ) (a b : Fin 3),\n      CubicBluePhases.IsLatticePeriodic (CubicBluePhases.cubicLattice q₀) fun x => CubicBluePhases.Q_phi ϕ q₀ x a b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq0",
+         "type": "0 < q₀",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Q_phi_isTracelessSymm",
+       "statement": "∀ (ϕ : Fin 6 → ℝ) (q₀ : ℝ) (x : CubicBluePhases.Vec3), CubicBluePhases.IsTracelessSymm (CubicBluePhases.Q_phi ϕ q₀ x)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Q_phi_partialDeriv",
+       "statement": "∀ (ϕ : Fin 6 → ℝ) (q₀ : ℝ) (i a b : Fin 3) (x : CubicBluePhases.Vec3),\n  CubicBluePhases.partialDeriv3 i (fun y => CubicBluePhases.Q_phi ϕ q₀ y a b) x = CubicBluePhases.dQ_phi ϕ q₀ i x a b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Witness.witness_BP_beats_helix1D",
+       "statement": "∃ F_O5 F_O8,\n  (∀ (t : CubicBluePhases.T3),\n      F_O5.Q t =\n        (1 / 1 *\n            CubicBluePhases.cubicBestAmp CubicBluePhases.I2_O5 CubicBluePhases.I3_O5 CubicBluePhases.I4_O5\n              (CubicBluePhases.reducedTemp (101 / 100) 1 1 (1 / 2) 1)) •\n          CubicBluePhases.Q_O5 (1 / 2)\n            (Matrix.mulVec (CubicBluePhases.cubicLattice (1 / 2)) (CubicBluePhases.torusRep t))) ∧\n    (∀ (t : CubicBluePhases.T3),\n        F_O8.Q t =\n          (1 / 1 *\n              CubicBluePhases.cubicBestAmp CubicBluePhases.I2_O8 CubicBluePhases.I3_O8 CubicBluePhases.I4_O8\n                (CubicBluePhases.reducedTemp (101 / 100) 1 1 (1 / 2) 1)) •\n            CubicBluePhases.Q_O8 (1 / 2)\n              (Matrix.mulVec (CubicBluePhases.cubicLattice (1 / 2)) (CubicBluePhases.torusRep t))) ∧\n      CubicBluePhases.fTilde 1 0 0 (1 / 2) (101 / 100) 1 1 F_O5 < 0 ∧\n        CubicBluePhases.fTilde 1 0 0 (1 / 2) (101 / 100) 1 1 F_O8 < 0 ∧\n          0 ≤ CubicBluePhases.fTilde1D 1 0 0 (1 / 2) (101 / 100) 1 1 CubicBluePhases.Witness.witnessHelix1D ∧\n            CubicBluePhases.fTilde 1 0 0 (1 / 2) (101 / 100) 1 1 F_O5 <\n                CubicBluePhases.fTilde1D 1 0 0 (1 / 2) (101 / 100) 1 1 CubicBluePhases.Witness.witnessHelix1D ∧\n              CubicBluePhases.fTilde 1 0 0 (1 / 2) (101 / 100) 1 1 F_O8 <\n                CubicBluePhases.fTilde1D 1 0 0 (1 / 2) (101 / 100) 1 1 CubicBluePhases.Witness.witnessHelix1D",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Witness.witness_coerciveCone",
+       "statement": "CubicBluePhases.CoerciveCone 1 0 0",
+       "expanded_statement": "0 < 1 ∧ -(3 / 2) * 1 < 0 + 0",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Witness.witness_gammaRatio",
+       "statement": "CubicBluePhases.gammaRatio 1 0 0 = 1 / 4",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Witness.witness_in_both_BP_regions",
+       "statement": "(CubicBluePhases.kappa (1 / 2) 1 1 1, CubicBluePhases.reducedTemp (101 / 100) 1 1 (1 / 2) 1) ∈\n    CubicBluePhases.regionBP_O5 (CubicBluePhases.gammaRatio 1 0 0) ∧\n  (CubicBluePhases.kappa (1 / 2) 1 1 1, CubicBluePhases.reducedTemp (101 / 100) 1 1 (1 / 2) 1) ∈\n    CubicBluePhases.regionBP_O8 (CubicBluePhases.gammaRatio 1 0 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Witness.witness_isotropic_minimality",
+       "statement": "0 < CubicBluePhases.fLdG 1 0 0 (1 / 2) (26 / 25) 1 1 CubicBluePhases.Witness.witnessConst3D",
+       "expanded_statement": "Quot.lift ((fun x1 x2 => x1 < x2) (CauSeq.const abs 0)) ⋯\n  (Bool.rec (motive := fun x => x.Reflects (CompleteSpace ℝ) → ℝ) (fun x => 0)\n      (fun x =>\n        if hf :\n            MeasureTheory.Integrable\n              (fun t =>\n                CubicBluePhases.fGradDensity 1 0 0 (1 / 2) CubicBluePhases.Witness.witnessConst3D.Q\n                    CubicBluePhases.Witness.witnessConst3D.dQ t +\n                  CubicBluePhases.fBulkDensity (26 / 25) 1 1 (CubicBluePhases.Witness.witnessConst3D.Q t))\n              MeasureTheory.volume then\n          MeasureTheory.L1.integral\n            (MeasureTheory.Integrable.toL1\n              (fun t =>\n                CubicBluePhases.fGradDensity 1 0 0 (1 / 2) CubicBluePhases.Witness.witnessConst3D.Q\n                    CubicBluePhases.Witness.witnessConst3D.dQ t +\n                  CubicBluePhases.fBulkDensity (26 / 25) 1 1 (CubicBluePhases.Witness.witnessConst3D.Q t))\n              hf)\n        else 0)\n      (decide (CompleteSpace ℝ)) ⋯).cauchy",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Witness.witness_kappa",
+       "statement": "CubicBluePhases.kappa (1 / 2) 1 1 1 = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Witness.witness_reducedTemp_BP",
+       "statement": "CubicBluePhases.reducedTemp (101 / 100) 1 1 (1 / 2) 1 = 1 / 100",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.Witness.witness_reducedTemp_iso",
+       "statement": "CubicBluePhases.reducedTemp (26 / 25) 1 1 (1 / 2) 1 = 1 / 25",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.axis_z_splitting_sum",
+       "statement": "∀ (Q : CubicBluePhases.Mat3),\n  CubicBluePhases.IsTracelessSymm Q → CubicBluePhases.Q0_z Q + CubicBluePhases.Q1_z Q + CubicBluePhases.Q2_z Q = Q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hQ",
+         "type": "CubicBluePhases.IsTracelessSymm Q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.cholesteric_1d_lower_bound_neg_d",
+       "statement": "∀ (κ d γ s r₁ r₂ : ℝ),\n  0 ≤ γ →\n    1 / 3 < (1 - γ) * κ ^ 2 + d →\n      have ρ := √(s ^ 2 + r₁ ^ 2);\n      have q2 := s ^ 2 + r₁ ^ 2 + r₂ ^ 2;\n      have θ := CubicBluePhases.theta1D κ d γ;\n      -d ^ 2 / (4 * θ) ≤\n        (κ ^ 2 + d) / 2 * s ^ 2 + ((1 - γ) * κ ^ 2 + d) / 2 * r₁ ^ 2 + d / 2 * r₂ ^ 2 - 1 / √6 * ρ * q2 + 1 / 4 * q2 ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hγ0",
+         "type": "0 ≤ γ",
+         "type_truncated": false
+        },
+        {
+         "name": "hwin",
+         "type": "1 / 3 < (1 - γ) * κ ^ 2 + d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.cholesteric_1d_lower_bound_nonneg_d",
+       "statement": "∀ (κ d γ s r₁ r₂ : ℝ),\n  0 ≤ γ →\n    0 ≤ d →\n      1 / 3 ≤ (1 - γ) * κ ^ 2 + d →\n        have ρ := √(s ^ 2 + r₁ ^ 2);\n        have q2 := s ^ 2 + r₁ ^ 2 + r₂ ^ 2;\n        0 ≤\n          (κ ^ 2 + d) / 2 * s ^ 2 + ((1 - γ) * κ ^ 2 + d) / 2 * r₁ ^ 2 + d / 2 * r₂ ^ 2 - 1 / √6 * ρ * q2 +\n            1 / 4 * q2 ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hγ0",
+         "type": "0 ≤ γ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "0 ≤ d",
+         "type_truncated": false
+        },
+        {
+         "name": "hwin",
+         "type": "1 / 3 ≤ (1 - γ) * κ ^ 2 + d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.continuous_cubicMinEnergy",
+       "statement": "∀ (I₂ I₃ I₄ : ℝ), 0 < I₂ → 0 < I₃ → 0 < I₄ → Continuous (CubicBluePhases.cubicMinEnergy I₂ I₃ I₄)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hI₂",
+         "type": "0 < I₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hI₃",
+         "type": "0 < I₃",
+         "type_truncated": false
+        },
+        {
+         "name": "hI₄",
+         "type": "0 < I₄",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.continuous_liftPeriodic1",
+       "statement": "∀ {P : ℝ} {φ : ℝ → ℝ},\n  Continuous φ → (∀ (z : ℝ), φ (z + P) = φ z) → Continuous fun t => φ (P * CubicBluePhases.torus1Rep t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hcont",
+         "type": "Continuous φ",
+         "type_truncated": false
+        },
+        {
+         "name": "hper",
+         "type": "∀ (z : ℝ), φ (z + P) = φ z",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.continuous_liftPeriodic3",
+       "statement": "∀ {A : CubicBluePhases.Mat3} {φ : CubicBluePhases.Vec3 → ℝ},\n  Continuous φ →\n    CubicBluePhases.IsLatticePeriodic A φ → Continuous fun t => φ (Matrix.mulVec A (CubicBluePhases.torusRep t))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hcont",
+         "type": "Continuous φ",
+         "type_truncated": false
+        },
+        {
+         "name": "hper",
+         "type": "CubicBluePhases.IsLatticePeriodic A φ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.continuous_parametric_integral_circle",
+       "statement": "∀ {β : Type u_1} [inst : TopologicalSpace β] [CompactSpace β] [FirstCountableTopology β] {f : β × UnitAddCircle → ℝ},\n  Continuous f → Continuous fun x => ∫ (y : UnitAddCircle), f (x, y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.CubicBluePhases.Analysis.SobolevEmbedding.2372848410._hygCtx._hyg.6",
+         "type": "CompactSpace β",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.CubicBluePhases.Analysis.SobolevEmbedding.2372848410._hygCtx._hyg.9",
+         "type": "FirstCountableTopology β",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "Continuous f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.cubicBestAmp_nonneg",
+       "statement": "∀ (I₂ I₃ I₄ d : ℝ), 0 < I₂ → 0 < I₃ → 0 < I₄ → 0 ≤ CubicBluePhases.cubicBestAmp I₂ I₃ I₄ d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "_hI₂",
+         "type": "0 < I₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hI₃",
+         "type": "0 < I₃",
+         "type_truncated": false
+        },
+        {
+         "name": "hI₄",
+         "type": "0 < I₄",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.cubicLattice_det_ne_zero",
+       "statement": "∀ {q₀ : ℝ}, 0 < q₀ → Matrix.det (CubicBluePhases.cubicLattice q₀) ≠ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq0",
+         "type": "0 < q₀",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Matrix.det (CubicBluePhases.cubicLattice q₀) = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.cubicMinEnergy_lt_zero_iff",
+       "statement": "∀ (I₂ I₃ I₄ d : ℝ),\n  0 < I₂ → 0 < I₃ → 0 < I₄ → (CubicBluePhases.cubicMinEnergy I₂ I₃ I₄ d < 0 ↔ d < 2 * I₃ ^ 2 / (9 * I₂ * I₄))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hI₂",
+         "type": "0 < I₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hI₃",
+         "type": "0 < I₃",
+         "type_truncated": false
+        },
+        {
+         "name": "hI₄",
+         "type": "0 < I₄",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.cubicTrialEnergy_ge_min",
+       "statement": "∀ (I₂ I₃ I₄ d A : ℝ),\n  0 < I₂ →\n    0 < I₃ → 0 < I₄ → 0 ≤ A → CubicBluePhases.cubicMinEnergy I₂ I₃ I₄ d ≤ CubicBluePhases.cubicTrialEnergy I₂ I₃ I₄ d A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hI₂",
+         "type": "0 < I₂",
+         "type_truncated": false
+        },
+        {
+         "name": "hI₃",
+         "type": "0 < I₃",
+         "type_truncated": false
+        },
+        {
+         "name": "hI₄",
+         "type": "0 < I₄",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "0 ≤ A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.dCritO5_eq",
+       "statement": "2 * CubicBluePhases.I3_O5 ^ 2 / (9 * CubicBluePhases.I2_O5 * CubicBluePhases.I4_O5) = CubicBluePhases.dCritO5",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.dCritO8_eq",
+       "statement": "2 * CubicBluePhases.I3_O8 ^ 2 / (9 * CubicBluePhases.I2_O8 * CubicBluePhases.I4_O8) = CubicBluePhases.dCritO8",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.dQ_phi_curl_eq",
+       "statement": "∀ (ϕ : Fin 6 → ℝ) (q₀ : ℝ) (x : CubicBluePhases.Vec3) (a b : Fin 3),\n  (match a with\n    | ⟨0, isLt⟩ => CubicBluePhases.dQ_phi ϕ q₀ 1 x 2 b - CubicBluePhases.dQ_phi ϕ q₀ 2 x 1 b\n    | ⟨1, isLt⟩ => CubicBluePhases.dQ_phi ϕ q₀ 2 x 0 b - CubicBluePhases.dQ_phi ϕ q₀ 0 x 2 b\n    | ⟨2, isLt⟩ => CubicBluePhases.dQ_phi ϕ q₀ 0 x 1 b - CubicBluePhases.dQ_phi ϕ q₀ 1 x 0 b) =\n    -2 * q₀ * CubicBluePhases.Q_phi ϕ q₀ x a b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.dQ_phi_div_zero",
+       "statement": "∀ (ϕ : Fin 6 → ℝ) (q₀ : ℝ) (x : CubicBluePhases.Vec3) (b : Fin 3), ∑ i, CubicBluePhases.dQ_phi ϕ q₀ i x i b = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.discriminant_quartic_negative",
+       "statement": "∀ (c : ℝ),\n  -1 ≤ c →\n    c ≤ 1 →\n      3 / 4 * (1 - c ^ 2) ^ 2 - 2 / 3 * (1 + c) * (c ^ 3 - 3 * c + 6) =\n          (1 + c) / 12 * (c ^ 3 - 9 * c ^ 2 + 15 * c - 39) ∧\n        (1 + c) / 12 * (c ^ 3 - 9 * c ^ 2 + 15 * c - 39) ≤ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hc1",
+         "type": "-1 ≤ c",
+         "type_truncated": false
+        },
+        {
+         "name": "hc2",
+         "type": "c ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.dispersion_m0_min",
+       "statement": "∀ (L₁ L₂ L₃ k : ℝ),\n  CubicBluePhases.CoerciveCone L₁ L₂ L₃ → 0 ≤ CubicBluePhases.muZero L₁ L₂ L₃ k ∧ CubicBluePhases.muZero L₁ L₂ L₃ 0 = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hcone",
+         "type": "CubicBluePhases.CoerciveCone L₁ L₂ L₃",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.dispersion_m1_min",
+       "statement": "∀ (L₁ L₂ L₃ q₀ k : ℝ),\n  CubicBluePhases.CoerciveCone L₁ L₂ L₃ →\n    -(L₁ ^ 2 * q₀ ^ 2) / (2 * (L₁ + (L₂ + L₃) / 2)) ≤ CubicBluePhases.muPlus1 L₁ L₂ L₃ q₀ k ∧\n      CubicBluePhases.muPlus1 L₁ L₂ L₃ q₀ (q₀ * L₁ / (L₁ + (L₂ + L₃) / 2)) =\n        -(L₁ ^ 2 * q₀ ^ 2) / (2 * (L₁ + (L₂ + L₃) / 2))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hcone",
+         "type": "CubicBluePhases.CoerciveCone L₁ L₂ L₃",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.dispersion_m2_min",
+       "statement": "∀ (L₁ q₀ k : ℝ),\n  0 < L₁ →\n    -2 * L₁ * q₀ ^ 2 ≤ CubicBluePhases.muPlus2 L₁ q₀ k ∧ CubicBluePhases.muPlus2 L₁ q₀ (2 * q₀) = -2 * L₁ * q₀ ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hL1",
+         "type": "0 < L₁",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.dispersion_mNeg1_min",
+       "statement": "∀ (L₁ L₂ L₃ q₀ k : ℝ),\n  CubicBluePhases.CoerciveCone L₁ L₂ L₃ →\n    0 < q₀ → 0 ≤ k → 0 ≤ CubicBluePhases.muMinus1 L₁ L₂ L₃ q₀ k ∧ CubicBluePhases.muMinus1 L₁ L₂ L₃ q₀ 0 = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hcone",
+         "type": "CubicBluePhases.CoerciveCone L₁ L₂ L₃",
+         "type_truncated": false
+        },
+        {
+         "name": "hq0",
+         "type": "0 < q₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "0 ≤ k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.dispersion_mNeg2_min",
+       "statement": "∀ (L₁ q₀ k : ℝ), 0 < L₁ → 0 < q₀ → 0 ≤ k → 0 ≤ CubicBluePhases.muMinus2 L₁ q₀ k ∧ CubicBluePhases.muMinus2 L₁ q₀ 0 = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hL1",
+         "type": "0 < L₁",
+         "type_truncated": false
+        },
+        {
+         "name": "hq0",
+         "type": "0 < q₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "0 ≤ k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.dualWavevec_ne_zero",
+       "statement": "∀ {A : CubicBluePhases.Mat3}, Matrix.det A ≠ 0 → ∀ {n : Fin 3 → ℤ}, n ≠ 0 → CubicBluePhases.dualWavevec A n ≠ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "Matrix.det A ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "n ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "CubicBluePhases.dualWavevec A n = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.dualWavevec_zero",
+       "statement": "∀ (A : CubicBluePhases.Mat3), CubicBluePhases.dualWavevec A 0 = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.effBulkMinArg_nonneg",
+       "statement": "∀ {a L₁ q₀ b c : ℝ}, 0 < b → 0 < c → 0 ≤ CubicBluePhases.effBulkMinArg a L₁ q₀ b c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hb",
+         "type": "0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.effBulkPoly_ge_min",
+       "statement": "∀ {a L₁ q₀ b c q : ℝ},\n  0 < L₁ →\n    0 < b →\n      0 < c →\n        0 ≤ q →\n          CubicBluePhases.effBulkPoly a L₁ q₀ b c (CubicBluePhases.effBulkMinArg a L₁ q₀ b c) ≤\n            CubicBluePhases.effBulkPoly a L₁ q₀ b c q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hL1",
+         "type": "0 < L₁",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "0 < c",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "0 ≤ q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "CubicBluePhases.equivT3Triple_symm_apply",
+       "statement": "∀ (x y z : UnitAddCircle), CubicBluePhases.equivT3Triple.symm (x, y, z) = ![x, y, z]",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 12,
+    "lean_lines": 8923,
+    "build_seconds": 100,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T10:02:31Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52486856093"
+   }
+  }
+ ],
  "david44hello/paper_d4-crystallization-steep-forces": [
   {
    "checked_at": "2026-12-28T13:54:22Z",
