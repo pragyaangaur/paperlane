@@ -55,6 +55,13 @@ class OverviewTests(unittest.TestCase):
                 self.assertEqual(info["key"], key)
                 self.assertIn("/lean/records/", info["projects"][0]["record_url"])
 
+            stopped = dict(r, status="error", detail="the build machine stopped before the build finished")
+            render.public_overview(root, entries, {"x/y": stopped}, {}, {}, "https://example.org", r["checked_at"][:10])
+            incomplete = json.loads((dataset / "stats.json").read_text())
+            self.assertEqual(incomplete["incomplete_project_reasons"], {"runner": 1})
+            self.assertEqual(incomplete["paper_outcomes"]["error"], 2)
+            self.assertIn("Build machine stopped", (root / "stats.html").read_text())
+
             entries[1][0]["arxiv_id"] = "2610.00001v3"
             entries.append((dict(entries[1][0], id="2610.00002", arxiv_id="2610.00001"), {}))
             entries.append((dict(entries[1][0], id="2610.00003", arxiv_id="bad-id"), {}))

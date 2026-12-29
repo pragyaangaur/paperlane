@@ -9,6 +9,36 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from . import leancheck
 
 
+INCOMPLETE_REASONS = {
+    "runner": "Build machine stopped",
+    "modules": "No compiled project modules",
+    "sources": "No Lean sources in selected directory",
+    "revision": "Checkout revision unavailable",
+    "toolchain": "Toolchain missing or unavailable",
+    "replay": "Independent replay tool unavailable",
+    "other": "Other incomplete checks",
+}
+
+
+def incomplete_reason(result):
+    """Group only diagnostics emitted by Paperlane, preserving unfamiliar cases."""
+    detail = (result.get("detail") or "").lower()
+    if detail == "the build machine stopped before the build finished":
+        return "runner"
+    if detail == "lake build did not compile any project lean modules":
+        return "modules"
+    if detail.startswith("no lean source files in the selected lake project"):
+        return "sources"
+    if detail in ("could not identify the checked-out git commit",
+                  "compilation was reported but the checked-out git commit could not be identified"):
+        return "revision"
+    if detail.startswith("no lean-toolchain in ") or detail == "the lean toolchain could not be installed":
+        return "toolchain"
+    if detail == leancheck.REPLAY_UNAVAILABLE.lower():
+        return "replay"
+    return "other"
+
+
 def comparison(result, history):
     """Compare with the last clean observation, preserving uncertainty about scope."""
     if result["status"] == "builds":
@@ -30,6 +60,8 @@ def comparison(result, history):
                   "fails": {"dependencies": "Dependency resolution failed.",
                             "setup": "The build reported a project setup issue.",
                             "lean": "The Lean compiler reported errors."}.get(result.get("reason"), "The build failed.")}[status]
+        if status == "error" and (group := incomplete_reason(result)) != "other":
+            reason = INCOMPLETE_REASONS[group] + "."
         return dict(last_clean=old, checked_at=previous["checked_at"], current=current,
                     changed=changed, comparable=known, explanation=reason,
                     possible_regression=known and changed and status in ("fails", "sorry"))
