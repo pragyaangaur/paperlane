@@ -1567415,6 +1567415,1443 @@
    }
   }
  ],
+ "takkyu2/bh-density-response-lean": [
+  {
+   "checked_at": "2026-12-29T09:28:14Z",
+   "commit": "602fdd22aac5eeaa3ddc70d7e14b21d14fed4c79",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 6358,
+   "declarations": {
+    "theorems": 3599,
+    "definitions": 1183,
+    "types": 56,
+    "axioms": 0
+   },
+   "build_seconds": 421,
+   "lean_files": 40,
+   "lean_lines": 50847,
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "takkyu2/bh-density-response-lean",
+    "path": "",
+    "commit": "602fdd22aac5eeaa3ddc70d7e14b21d14fed4c79",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 518,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [
+     "Axioms.lean",
+     "checks/axioms.txt"
+    ],
+    "external_inputs": null,
+    "reports": [
+     "docs/Verification.md",
+     "docs/verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 6358,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 3599,
+     "definitions": 1183,
+     "types": 56,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 3599,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "BH.Response.arbitrary_window",
+       "statement": "∀ (L N : ℕ) (g T : ℝ),\n  0 < N →\n    BH.rho L N ≤ 2 →\n      0 < g →\n        g ≤ 1 / 2 ^ 26 →\n          0 ≤ T →\n            T ≤ g * BH.rho L N / 2 ^ 18 →\n              ∀ (p : BH.Site L),\n                p ≠ 0 →\n                  ∀ (ω : ℝ),\n                    0 < ω →\n                      (33 / 50) ^ 2 / (33 / 100 * BH.Response.epsilon p + (3 + 4 * g) * g * BH.Response.partners L N) -\n                            2 * BH.Response.epsilon p / ω ^ 2 ≤\n                          BH.Response.susceptibility N g T p ω ∧\n                        (√(2 * BH.Response.epsilon p * BH.Response.scale N g p) ≤ ω →\n                          8 / (25 * BH.Response.scale N g p) < BH.Response.susceptibility N g T p ω ∧\n                            (0 < T → 8 * T / (25 * BH.Response.scale N g p) < BH.Response.structureFactor N g T p ω))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "0 < N",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "BH.rho L N ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "g ≤ 1 / 2 ^ 26",
+         "type_truncated": false
+        },
+        {
+         "name": "hT",
+         "type": "0 ≤ T",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "T ≤ g * BH.rho L N / 2 ^ 18",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "p ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hω",
+         "type": "0 < ω",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.basis_independence",
+       "statement": "∀ (L N : ℕ) (g T : ℝ) (p : BH.Site L) (E : BH.Fock L N → ℝ) (U : BH.COp L N),\n  Matrix.conjTranspose U * U = 1 →\n    (Matrix.conjTranspose U * Matrix.map (BH.H L N g) Complex.ofReal * U = Matrix.diagonal fun i => ↑(E i)) →\n      ∀ (f : ℝ → ℝ → ℝ → ℝ → ℝ),\n        have C := BH.Response.densityMatrix p U;\n        have F := BH.energies L N g;\n        ∑ i, ∑ k, f (E i) (E k) (BH.prob E T i) (BH.prob E T k) * Complex.normSq (C i k) =\n          ∑ i, ∑ k, f (F i) (F k) (BH.prob F T i) (BH.prob F T k) * Complex.normSq (BH.Response.amplitude g p i k)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu",
+         "type": "Matrix.conjTranspose U * U = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "Matrix.conjTranspose U * Matrix.map (BH.H L N g) Complex.ofReal * U = Matrix.diagonal fun i => ↑(E i)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.canonical_state",
+       "statement": "∀ (L N : ℕ) (g T : ℝ),\n  Matrix.transpose (BH.modes L N g) * BH.modes L N g = 1 ∧\n    Matrix.transpose (BH.modes L N g) * BH.H L N g * BH.modes L N g = Matrix.diagonal (BH.energies L N g) ∧\n      (∃! i, ∀ (k : BH.Fock L N), BH.energies L N g i ≤ BH.energies L N g k) ∧\n        ∑ i, BH.prob (BH.energies L N g) T i = 1 ∧\n          Matrix.PosSemidef (BH.state L N g T) ∧\n            Matrix.trace (BH.state L N g T) = 1 ∧\n              (0 < T →\n                BH.state L N g T =\n                  have R := NormedSpace.exp (-T⁻¹ • BH.H L N g);\n                  (Matrix.trace R)⁻¹ • R)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.contact_and_order",
+       "statement": "∀ (L N : ℕ) (g T : ℝ),\n  0 < N →\n    BH.rho L N ≤ 2 →\n      0 < g →\n        g ≤ 1 / 2 ^ 26 →\n          0 ≤ T →\n            T ≤ g * BH.rho L N / 2 ^ 18 →\n              BH.volume L * (2 * BH.avg g T (Matrix.diagonal BH.pairs)) ≤ (1 + 8 * g) * (↑N - 1) * ↑N ∧\n                83 / 100 ≤ BH.q L N g T",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "0 < N",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "BH.rho L N ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "g ≤ 1 / 2 ^ 26",
+         "type_truncated": false
+        },
+        {
+         "name": "hT",
+         "type": "0 ≤ T",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "T ≤ g * BH.rho L N / 2 ^ 18",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.density_mode",
+       "statement": "∀ (L N : ℕ) (g : ℝ) (p : BH.Site L) (i k : BH.Fock L N),\n  BH.Response.epsilon p = ∑ j, 2 * (1 - Real.cos (2 * Real.pi * (↑(p j).val / ↑(L + 3)))) ∧\n    (p ≠ 0 → 0 < BH.Response.epsilon p) ∧\n      BH.Response.amplitude g p i k =\n          ∑ m,\n            ↑(BH.modes L N g m i) *\n              ((∑ x, (starRingEnd ℂ) (BH.Response.phase p x) * ↑(BH.occ m x)) * ↑(BH.modes L N g m k)) ∧\n        BH.Response.intensity g p i k = 2 * Complex.normSq (BH.Response.amplitude g p i k) ∧\n          (-p = p →\n            (BH.Response.amplitude g p i k).im = 0 ∧\n              BH.Response.intensity g p i k = 2 * (BH.Response.amplitude g p i k).re ^ 2)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.density_response",
+       "statement": "∀ (L N : ℕ) (g T : ℝ),\n  0 < N →\n    BH.rho L N ≤ 2 →\n      0 < g →\n        g ≤ 1 / 2 ^ 26 →\n          0 ≤ T →\n            T ≤ g * BH.rho L N / 2 ^ 18 →\n              ∀ (p : BH.Site L),\n                p ≠ 0 →\n                  3 / (10 * BH.Response.scale N g p) ≤ BH.Response.susceptibility N g T p (BH.Response.cutoff N g p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "0 < N",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "BH.rho L N ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "g ≤ 1 / 2 ^ 26",
+         "type_truncated": false
+        },
+        {
+         "name": "hT",
+         "type": "0 ≤ T",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "T ≤ g * BH.rho L N / 2 ^ 18",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "p ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.full_sector",
+       "statement": "∀ (L N : ℕ),\n  Fintype.card (BH.Site L) = (L + 3) ^ 3 ∧\n    Fintype.card (BH.Fock L N) = ((L + 3) ^ 3 + N - 1).choose N ∧\n      (∀ (m : BH.Fock L N), ∑ x, BH.occ m x = N) ∧\n        (∀ (x : BH.Site L), ∃ m, BH.occ m x = N) ∧\n          (BH.B L N).transpose * BH.B L N = 1 ∧\n            (∀ (f : BH.Labels L N → ℝ),\n                (∃ v, (BH.B L N).mulVec v = f) ↔ ∀ (σ : Equiv.Perm (Fin N)) (X : Fin N → BH.Site L), f (X ∘ ⇑σ) = f X) ∧\n              (∀ (x : BH.Site L), BH.hop N x x = Matrix.diagonal fun m => ↑(BH.occ m x)) ∧\n                (∀ (x y : BH.Site L), (BH.ann N x).transpose * BH.ann N y = BH.hop (N + 1) x y) ∧\n                  ∀ (x y : BH.Site L) (m : BH.Fock L N),\n                    BH.hop (N + 1) x y (x ::ₛ m) (y ::ₛ m) = √((↑(BH.occ m x) + 1) * (↑(BH.occ m y) + 1))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.fundamental",
+       "statement": "∀ (g r : ℝ),\n  0 < g →\n    g ≤ 1 / 2 ^ 26 →\n      0 < r →\n        r ≤ 2 →\n          ∀ (j : ℕ → BH.Axis) (δ : ℝ),\n            0 < δ →\n              have n := fun L => ⌈r * BH.volume L⌉₊;\n              have p := fun L => BH.step L (j L);\n              (∀ (L : ℕ), p L ≠ 0) ∧\n                Filter.Tendsto (fun L => BH.Response.epsilon (p L)) Filter.atTop (nhds 0) ∧\n                  ∀ᶠ (L : ℕ) in Filter.atTop,\n                    ∃ i k,\n                      (∀ (a : BH.Fock L (n L)), BH.energies L (n L) g i ≤ BH.energies L (n L) g a) ∧\n                        0 < BH.energies L (n L) g k - BH.energies L (n L) g i ∧\n                          BH.energies L (n L) g k - BH.energies L (n L) g i < δ ∧\n                            0 < Complex.normSq (BH.Response.amplitude g (p L) i k)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hg",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "g ≤ 1 / 2 ^ 26",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < r",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "r ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.general_response",
+       "statement": "∀ (L N : ℕ) (g T ω : ℝ) (p : BH.Site L),\n  0 < N →\n    0 < g →\n      0 ≤ T →\n        p ≠ 0 →\n          0 < ω →\n            have a := (∑ x, ∑ y, (1 - (BH.Response.phase p (x - y)).re) * BH.gamma N g T x y) / (BH.volume L * ↑N);\n            0 < a ∧\n              a ^ 2 /\n                    (a * (BH.Response.epsilon p + 2 * (g * BH.Response.partners L N)) +\n                      4 * (g * BH.Response.partners L N)) -\n                  2 * BH.Response.epsilon p / ω ^ 2 ≤\n                BH.Response.susceptibility N g T p ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "0 < N",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "hT",
+         "type": "0 ≤ T",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "p ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hω",
+         "type": "0 < ω",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.ground_excitation",
+       "statement": "∀ (L N : ℕ) (g : ℝ),\n  0 < N →\n    BH.rho L N ≤ 2 →\n      0 < g →\n        g ≤ 1 / 2 ^ 26 →\n          ∀ (p : BH.Site L),\n            p ≠ 0 →\n              ∃ i k,\n                (∀ (j : BH.Fock L N), BH.energies L N g i ≤ BH.energies L N g j) ∧\n                  0 < BH.energies L N g k - BH.energies L N g i ∧\n                    BH.energies L N g k - BH.energies L N g i ≤\n                        √(50 / 33 * BH.Response.epsilon p * BH.Response.scale N g p) ∧\n                      0 < Complex.normSq (BH.Response.amplitude g p i k)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "0 < N",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "BH.rho L N ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "g ≤ 1 / 2 ^ 26",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "p ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.infrared_response",
+       "statement": "∀ (g T r : ℝ),\n  0 < g →\n    g ≤ 1 / 2 ^ 26 →\n      0 < r →\n        r ≤ 2 →\n          0 ≤ T →\n            T ≤ g * r / 2 ^ 18 →\n              ∀ (p : (L : ℕ) → BH.Site L),\n                (∀ (L : ℕ), p L ≠ 0) →\n                  Filter.Tendsto (fun L => BH.Response.epsilon (p L)) Filter.atTop (nhds 0) →\n                    have n := fun L => ⌈r * BH.volume L⌉₊;\n                    have ω := fun L => BH.Response.cutoff (n L) g (p L);\n                    Filter.Tendsto (fun L => BH.rho L (n L)) Filter.atTop (nhds r) ∧\n                      Filter.Tendsto ω Filter.atTop (nhds 0) ∧\n                        ∀ c < (33 / 50) ^ 2 / ((3 + 4 * g) * g * r) - 1 / (80 * g * r),\n                          ∀ᶠ (L : ℕ) in Filter.atTop,\n                            c < BH.Response.susceptibility (n L) g T (p L) (ω L) ∧\n                              (0 < T → T * c < BH.Response.structureFactor (n L) g T (p L) (ω L))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hg",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "g ≤ 1 / 2 ^ 26",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < r",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "r ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hT",
+         "type": "0 ≤ T",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "T ≤ g * r / 2 ^ 18",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "∀ (L : ℕ), p L ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "Filter.Tendsto (fun L => BH.Response.epsilon (p L)) Filter.atTop (nhds 0)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.physical_model",
+       "statement": "∀ (L N : ℕ) (t U : ℝ),\n  0 < t →\n    ((BH.B L N).map Complex.ofReal).conjTranspose * (BH.B L N).map Complex.ofReal = 1 ∧\n      (∀ (f : BH.Labels L N → ℂ),\n          (∃ v, ((BH.B L N).map Complex.ofReal).mulVec v = f) ↔\n            ∀ (σ : Equiv.Perm (Fin N)) (X : Fin N → BH.Site L), f (X ∘ ⇑σ) = f X) ∧\n        (∀ (x y : BH.Site L) (j k : BH.Axis),\n            x = y ∧ x + BH.step L j = y + BH.step L k ∨ x = y + BH.step L k ∧ x + BH.step L j = y ↔ x = y ∧ j = k) ∧\n          t • BH.H L N (U / t) =\n            -(t • ∑ j, BH.dia L N j) + Matrix.diagonal fun m => U / 2 * ∑ x, ↑(BH.occ m x) * (↑(BH.occ m x) - 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ht",
+         "type": "0 < t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.positive_frequency",
+       "statement": "∀ (L N : ℕ) (g T : ℝ),\n  0 < N →\n    BH.rho L N ≤ 2 →\n      0 < g →\n        g ≤ 1 / 2 ^ 26 →\n          0 < T →\n            T ≤ g * BH.rho L N / 2 ^ 18 →\n              ∀ (p : BH.Site L),\n                p ≠ 0 →\n                  3 * T / (10 * BH.Response.scale N g p) ≤\n                    BH.Response.structureFactor N g T p (BH.Response.cutoff N g p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "0 < N",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "BH.rho L N ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "g ≤ 1 / 2 ^ 26",
+         "type_truncated": false
+        },
+        {
+         "name": "hT",
+         "type": "0 < T",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "T ≤ g * BH.rho L N / 2 ^ 18",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "p ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.sharpened",
+       "statement": "∀ (L N : ℕ) (g T : ℝ),\n  0 < N →\n    BH.rho L N ≤ 2 →\n      0 < g →\n        g ≤ 1 / 2 ^ 26 →\n          0 ≤ T →\n            T ≤ g * BH.rho L N / 2 ^ 18 →\n              ∀ (p : BH.Site L),\n                p ≠ 0 →\n                  239 / (200 * BH.Response.scale N g p) ≤\n                      BH.Response.susceptibility N g T p (BH.Response.cutoff N g p) ∧\n                    (0 < T →\n                      239 * T / (200 * BH.Response.scale N g p) ≤\n                        BH.Response.structureFactor N g T p (BH.Response.cutoff N g p))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "0 < N",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "BH.rho L N ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "g ≤ 1 / 2 ^ 26",
+         "type_truncated": false
+        },
+        {
+         "name": "hT",
+         "type": "0 ≤ T",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "T ≤ g * BH.rho L N / 2 ^ 18",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "p ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.single_channel",
+       "statement": "∀ (L N : ℕ) (g T : ℝ),\n  0 < N →\n    BH.rho L N ≤ 2 →\n      0 < g →\n        g ≤ 1 / 2 ^ 26 →\n          0 ≤ T →\n            T ≤ g * BH.rho L N / 2 ^ 18 →\n              ∀ (p : BH.Site L),\n                p ≠ 0 →\n                  ∀ (E : BH.Fock L N → ℝ) (U : BH.COp L N),\n                    Matrix.conjTranspose U * U = 1 →\n                      (Matrix.conjTranspose U * Matrix.map (BH.H L N g) Complex.ofReal * U =\n                          Matrix.diagonal fun i => ↑(E i)) →\n                        have C := BH.Response.densityMatrix p U;\n                        have ω := BH.Response.cutoff N g p;\n                        (239 / (400 * BH.Response.scale N g p) ≤ BH.Response.channel T ω E C fun a b d => (a - b) / d) ∧\n                          (0 < T →\n                            239 * T / (400 * BH.Response.scale N g p) ≤ BH.Response.channel T ω E C fun a x x_1 => a)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "0 < N",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "BH.rho L N ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "g ≤ 1 / 2 ^ 26",
+         "type_truncated": false
+        },
+        {
+         "name": "hT",
+         "type": "0 ≤ T",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "T ≤ g * BH.rho L N / 2 ^ 18",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "p ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "Matrix.conjTranspose U * U = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "Matrix.conjTranspose U * Matrix.map (BH.H L N g) Complex.ofReal * U = Matrix.diagonal fun i => ↑(E i)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.sum_rule",
+       "statement": "∀ (L N : ℕ) (g T : ℝ) (p : BH.Site L),\n  have E := BH.energies L N g;\n  have w := BH.prob E T;\n  (∑ i, ∑ k, if 0 < E k - E i then (w i - w k) * (E k - E i) * BH.Response.intensity g p i k else 0) =\n      ∑ j, 2 * (1 - (ZMod.stdAddChar (p j)).re) * BH.avg g T (BH.dia L N j) ∧\n    ∑ j, 2 * (1 - (ZMod.stdAddChar (p j)).re) * BH.avg g T (BH.dia L N j) ≤ 2 * ↑N * BH.Response.epsilon p ∧\n      ∀ (ω : ℝ), 0 < T → T * BH.Response.susceptibility N g T p ω ≤ BH.Response.structureFactor N g T p ω",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Response.unit_filling",
+       "statement": "∀ (L : ℕ) (j : BH.Axis) (g : ℝ),\n  0 < g →\n    g ≤ 1 / 2 ^ 26 →\n      have n := (L + 3) ^ 3;\n      have p := BH.step L j;\n      have T := g / 2 ^ 18;\n      have s := 2 * Real.pi / (↑L + 3);\n      BH.rho L n = 1 ∧\n        p ≠ 0 ∧\n          0 < T ∧\n            0 < BH.Response.cutoff n g p ∧\n              BH.Response.cutoff n g p ≤ 4 * |s| * √(s ^ 2 + 10 * g) ∧\n                239 * T / (200 * BH.Response.scale n g p) ≤\n                  BH.Response.structureFactor n g T p (BH.Response.cutoff n g p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hg",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "g ≤ 1 / 2 ^ 26",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Acts.comm",
+       "statement": "∀ {L N : ℕ} {R S : BH.Raw L N} {A D : BH.Op L N}, BH.Acts R A → BH.Acts S D → BH.Acts (BH.ad R S) (BH.ad A D)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "BH.Acts R A",
+         "type_truncated": false
+        },
+        {
+         "name": "k",
+         "type": "BH.Acts S D",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Acts.half",
+       "statement": "∀ {L N : ℕ} {R : BH.Raw L N} {A : BH.Op L N},\n  BH.Acts R A →\n    ∀ (g β : ℝ) (w : BH.Landscape L),\n      ∑ m, BH.halfCol g β w m ⬝ᵥ Matrix.mulVec R (BH.halfCol g β w m) = (BH.thermal (BH.extH N g w) β * A).trace",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "BH.Acts R A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Acts.pair",
+       "statement": "∀ {L N : ℕ} {R : BH.Raw L N} {A : BH.Op L N},\n  BH.Acts R A →\n    ∀ (v : BH.Fock L N → ℝ), (BH.B L N).mulVec v ⬝ᵥ Matrix.mulVec R ((BH.B L N).mulVec v) = v ⬝ᵥ Matrix.mulVec A v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "BH.Acts R A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Acts.product",
+       "statement": "∀ {L N : ℕ} {R S : BH.Raw L N} {A D : BH.Op L N}, BH.Acts R A → BH.Acts S D → BH.Acts (R * S) (A * D)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "BH.Acts R A",
+         "type_truncated": false
+        },
+        {
+         "name": "k",
+         "type": "BH.Acts S D",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Acts.stamp",
+       "statement": "∀ {L N : ℕ} {R : BH.Raw L N} {A : BH.Op L N}, BH.Acts R A → BH.stamped R = A",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "BH.Acts R A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Approaches.controls",
+       "statement": "∀ {L : ℕ} {Ω : ℕ → Type} [inst : (n : ℕ) → Fintype (Ω n)] {S : (n : ℕ) → BH.Segment L (Ω n)} {g r c : ℝ},\n  BH.Approaches S g r → 0 < r → ∀ (N : ℕ), 1 < c → ∀ᶠ (n : ℕ) in Filter.atTop, (S n).controlled N g r c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "BH.Approaches S g r",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < r",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "1 < c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Approaches.link",
+       "statement": "∀ {L : ℕ} {Ω T : ℕ → Type} [inst : (n : ℕ) → Fintype (Ω n)] [inst_1 : (n : ℕ) → Fintype (T n)]\n  {S : (n : ℕ) → BH.Segment L (Ω n)} {D : (n : ℕ) → BH.Segment L (T n)} {g r t : ℝ},\n  BH.Approaches S g r → BH.Approaches D g t → BH.Approaches (fun n => (S n).link (D n)) g (r + t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "BH.Approaches S g r",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "BH.Approaches D g t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (BH.paths L k g (r + t) x y)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Approaches.reverse",
+       "statement": "∀ {L : ℕ} {Ω : ℕ → Type} [inst : (n : ℕ) → Fintype (Ω n)] {S : (n : ℕ) → BH.Segment L (Ω n)} {g t : ℝ},\n  BH.Approaches S g t → BH.Approaches (fun n => (S n).reverse) g t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "BH.Approaches S g t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (BH.paths L k g t x y)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.Safe.far",
+       "statement": "∀ {L N n : ℕ} {h g : ℝ} {R : BH.Arc L n h g} {c : BH.Site L} {d : ℝ} {m : ℕ} {B : BH.Family (BH.Film L n) N},\n  R.Safe d c m B →\n    ∀ (i : Fin N) {b : BH.Film L n},\n      ↑R.r ≤ 181 / 10 * h →\n        ∀ {c' : BH.Site L},\n          ¬BH.Zone c (BH.safetySize h + BH.safetySize h) c' →\n            (∀ (j : BH.MomentPair n), BH.Zone c' (BH.fenceSize h) (BH.readAt L j b)) →\n              R.Safe d c m (Function.update B i b)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "R.Safe d c m B",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "↑R.r ≤ 181 / 10 * h",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "¬BH.Zone c (BH.safetySize h + BH.safetySize h) c'",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "∀ (j : BH.MomentPair n), BH.Zone c' (BH.fenceSize h) (BH.readAt L j b)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "R.Probe c x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.Safe.step",
+       "statement": "∀ {L N n : ℕ} {h g : ℝ} {R : BH.Arc L n h g} {c : BH.Site L} {d : ℝ} {m : ℕ} {B : BH.Family (BH.Film L n) N},\n  R.Safe d c m B → ∀ (i : Fin N) (b : BH.Film L n), R.Safe d c (m + 1) (Function.update B i b)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "R.Safe d c m B",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "R.Probe c x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.against_nn",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) (x y : BH.Site L) (b : BH.Film L n), 0 ≤ R.against x y b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.against_total",
+       "statement": "∀ {L N n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) (x y : BH.Site L) (B : BH.Family (BH.Film L n) N),\n  ∑ j, R.against x y (B j) = g * BH.integralObs (fun x => R.δ / 2) (BH.exposure (R.fly x y)) (BH.observe B)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.avoids",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) {c c' x y : BH.Site L},\n  R.Probe c x y →\n    ↑R.r ≤ 181 / 10 * h →\n      ¬BH.Zone c (BH.safetySize h + BH.safetySize h) c' →\n        ∀ {b : BH.Film L n},\n          (∀ (j : BH.MomentPair n), BH.Zone c' (BH.fenceSize h) (BH.readAt L j b)) → R.against x y b = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hq",
+         "type": "R.Probe c x y",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "↑R.r ≤ 181 / 10 * h",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "¬BH.Zone c (BH.safetySize h + BH.safetySize h) c'",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "∀ (j : BH.MomentPair n), BH.Zone c' (BH.fenceSize h) (BH.readAt L j b)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.base_lower",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) {x y : BH.Site L},\n  BH.Buffered R.t R.r x y → 999 / 1000 * BH.walk L R.t x y ≤ R.base x y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "he",
+         "type": "BH.Buffered R.t R.r x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.base_nn",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) (x y : BH.Site L), 0 ≤ R.base x y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.base_pos",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) {x y : BH.Site L}, BH.Buffered R.t R.r x y → 0 < R.base x y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "he",
+         "type": "BH.Buffered R.t R.r x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.cost_symm",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) (a b : BH.Film L n), R.seg.cost a b = R.seg.cost b a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.coupl",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (self : BH.Arc L n h g), 0 ≤ g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.duration",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (self : BH.Arc L n h g), 500000 ≤ self.t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.extent",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (self : BH.Arc L n h g), self.t ≤ 4 * h ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.fail_safe",
+       "statement": "∀ {L N n : ℕ} {h g : ℝ} {ι Ω : Type} [Fintype ι] [inst : Fintype Ω] {I : Finset ι} {c : ι → BH.Site L} {β d C : ℝ},\n  BH.Scale L N g h →\n    ∀ (R : BH.Arc L n h g) (p : Ω → ℝ) (B : Ω → BH.Family (BH.Film L n) N),\n      2 ^ 18 * h ^ 2 ≤ β →\n        ↑R.r ≤ 181 / 10 * h →\n          R.t = d * h ^ 2 →\n            BH.Separated I c (BH.safetySize h) →\n              I.Nonempty →\n                (∀ (a : Ω), 0 ≤ p a) →\n                  0 ≤ C →\n                    (∀ (i : BH.MomentPair n), BH.Dominated p (fun a => BH.observe (B a) i) g β C) →\n                      (BH.chance p fun a => ∀ k ∈ I, ¬R.Safe d (c k) 0 (B a)) ≤ C * Real.exp (-3800 * ↑I.card)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "s",
+         "type": "BH.Scale L N g h",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "2 ^ 18 * h ^ 2 ≤ β",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "↑R.r ≤ 181 / 10 * h",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "R.t = d * h ^ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "BH.Separated I c (BH.safetySize h)",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "I.Nonempty",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "∀ (a : Ω), 0 ≤ p a",
+         "type_truncated": false
+        },
+        {
+         "name": "hC",
+         "type": "0 ≤ C",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "∀ (i : BH.MomentPair n), BH.Dominated p (fun a => BH.observe (B a) i) g β C",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.fare_pos",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g), 0 < R.fare",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.fine",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (self : BH.Arc L n h g), self.t / ↑n ≤ 1 / 4",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.fly_arch",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) {x y : BH.Site L},\n  R.Fit x y →\n    ∀ (i : BH.MomentPair n) (z : BH.Site L),\n      BH.exposure (R.fly x y) i z ≤ 1000 / 999 * BH.arch (↑(BH.instant i) * R.δ) (↑(n - BH.instant i) * R.δ) x y z",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "R.Fit x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.fly_cap",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) {x y : BH.Site L},\n  R.Fit x y → ∀ (i : BH.MomentPair n) (z : BH.Site L), BH.exposure (R.fly x y) i z ≤ BH.returnCap R.δ i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "R.Fit x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.fly_fixed",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) {x y : BH.Site L},\n  R.Fit x y → ∀ (b : BH.Film L n), ∑ a, R.fly x y a * R.seg.cost a b ≤ 49 * g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "R.Fit x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.fly_le",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) {x y : BH.Site L},\n  R.Fit x y → ∀ (a : BH.Film L n), R.fly x y a ≤ 1000 / 999 * BH.track ⋯ ⋯ R.r x y a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "R.Fit x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.fly_nn",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) (x y : BH.Site L) (a : BH.Film L n), 0 ≤ R.fly x y a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.fly_peak",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) {x y : BH.Site L},\n  R.Fit x y →\n    ∀ (i : BH.MomentPair n) (z : BH.Site L), BH.exposure (R.fly x y) i z ≤ 1000 / 999 * BH.peakCap (BH.markTime R.δ i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hf",
+         "type": "R.Fit x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.fly_stays",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) {x y : BH.Site L} {a : BH.Film L n},\n  0 < R.fly x y a → R.seg.src a = x ∧ R.seg.dst a = y ∧ ∀ (i : BH.MomentPair n), BH.Zone y R.r (BH.readAt L i a)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "0 < R.fly x y a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.fly_total",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) {x y : BH.Site L}, BH.Buffered R.t R.r x y → ∑ a, R.fly x y a = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "he",
+         "type": "BH.Buffered R.t R.r x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.hsize",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (self : BH.Arc L n h g), 5000 ≤ h",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BH.Arc.path_eq",
+       "statement": "∀ {L n : ℕ} {h g : ℝ} (R : BH.Arc L n h g) (x y : BH.Site L) (a : BH.Film L n),\n  R.openPath x y a = BH.track ⋯ ⋯ R.r x y a * BH.walk L R.t x y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 40,
+    "lean_lines": 50847,
+    "build_seconds": 421,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T09:28:14Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52485909511"
+   }
+  }
+ ],
  "takkyu2/bilayer-heisenberg-lean": [
   {
    "checked_at": "2026-12-27T02:08:47Z",
