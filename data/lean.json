@@ -1147890,6 +1147890,1481 @@
   "checked_at": "2026-12-22T16:27:00Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/51082422464"
  },
+ "philipphungerlaender-coder/k-page-crossing-number": {
+  "repo": "philipphungerlaender-coder/k-page-crossing-number",
+  "path": "",
+  "commit": "4006a8823cc8c2d5735b5413b7587df02f8629ce",
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 308,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": null,
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 12630,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 1734,
+   "definitions": 314,
+   "types": 37,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 1734,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "KPageCrossing.book_constant",
+     "statement": "\u2200 (k B : Nat),\n  1 \u2264 k \u2192\n    \u2203 n D,\n      0 < n \u2227\n        B * n \u2264 D.edges \u2227\n          B * D.edges \u2264 n * n \u2227\n            3 * k * ((k + 1) * (k + 1)) * (n * n) * D.crossings \u2264 (2 * k + 1) * (D.edges * D.edges * D.edges)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.complete_bipartite",
+     "statement": "\u2200 {a b k : Nat},\n  2 \u2264 k \u2192\n    \u2200 (D : KPageCrossing.GraphDrawing (a + b) k),\n      (\u2200 (i j : Fin (a + b)), D.page i j \u2260 none \u2194 \u00ac(\u2191i < a \u2194 \u2191j < a)) \u2192\n        (4 * k - 1) * (a * b * (a * b)) \u2264 6 * (k * k * k) * (4 * D.crossings + a * b * (a + b - 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "2 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 (i j : Fin (a + b)), D.page i j \u2260 none \u2194 \u00ac(\u2191i < a \u2194 \u2191j < a)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.complete_few_crossings",
+     "statement": "\u2200 {n k q r d s L : Nat},\n  1 \u2264 s \u2192\n    2 * q * (d * d) \u2264 r * r \u2192\n      2 * (s * s * L) \u2264 n \u2192\n        \u2200 (D : KPageCrossing.GraphDrawing n k),\n          (\u2200 (u v : Fin n), u \u2260 v \u2192 D.page u v \u2260 none) \u2192\n            (\u2200 (u v : Fin n), D.pos u < D.pos v \u2192 D.edgeCrossings u v \u2264 q) \u2192\n              d * ((s * s + (s - 1) * (s - 1)) * (L * L)) \u2264 k * ((r + 3 * d) * (L + 1) + 2 * (d * q))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "1 \u2264 s",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "2 * q * (d * d) \u2264 r * r",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "2 * (s * s * L) \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "\u2200 (u v : Fin n), u \u2260 v \u2192 D.page u v \u2260 none",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "\u2200 (u v : Fin n), D.pos u < D.pos v \u2192 D.edgeCrossings u v \u2264 q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.complete_few_crossings_total",
+     "statement": "\u2200 {n k q c : Nat},\n  1 \u2264 k \u2192\n    KPageCrossing.IsCrossingNumber n k c \u2192\n      \u2200 (D : KPageCrossing.GraphDrawing n k),\n        (\u2200 (u v : Fin n), u \u2260 v \u2192 D.page u v \u2260 none) \u2192\n          (\u2200 (u v : Fin n), D.pos u < D.pos v \u2192 D.edgeCrossings u v \u2264 q) \u2192 4 * c \u2264 q * (n * (n - 3))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "KPageCrossing.IsCrossingNumber n k c",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "\u2200 (u v : Fin n), u \u2260 v \u2192 D.page u v \u2260 none",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "\u2200 (u v : Fin n), D.pos u < D.pos v \u2192 D.edgeCrossings u v \u2264 q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.complete_few_nestings",
+     "statement": "\u2200 {n k q r d s L : Nat},\n  1 \u2264 s \u2192\n    2 * q * (d * d) \u2264 r * r \u2192\n      2 * (s * s * L) \u2264 n \u2192\n        \u2200 (D : KPageCrossing.GraphDrawing n k),\n          (\u2200 (u v : Fin n), u \u2260 v \u2192 D.page u v \u2260 none) \u2192\n            (\u2200 (u v : Fin n), D.pos u < D.pos v \u2192 D.edgeNestings u v \u2264 q) \u2192\n              d * ((s * s + (s - 1) * (s - 1)) * (L * L)) \u2264 k * ((r + 3 * d) * (L + 1) + 2 * (d * q))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "1 \u2264 s",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "2 * q * (d * d) \u2264 r * r",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "2 * (s * s * L) \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "\u2200 (u v : Fin n), u \u2260 v \u2192 D.page u v \u2260 none",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "\u2200 (u v : Fin n), D.pos u < D.pos v \u2192 D.edgeNestings u v \u2264 q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.crossing_lemma",
+     "statement": "\u2200 {n k : Nat},\n  1 \u2264 k \u2192\n    \u2200 (D : KPageCrossing.GraphDrawing n k),\n      (k + 1) * n \u2264 D.edges \u2192\n        D.edges * (D.edges - (k + 1) * n) * (2 * D.edges - (k + 1) * n) \u2264\n          3 * ((k + 1) * n * ((k + 1) * n)) * D.crossings",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "(k + 1) * n \u2264 D.edges",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.crossing_number",
+     "statement": "\u2200 (n k c : Nat), 1 \u2264 k \u2192 (KPageCrossing.IsCrossingNumber n k c \u2194 \u2191c = KPageCrossing.Z k n)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.crossing_number_sum",
+     "statement": "\u2200 (n k c : Nat),\n  1 \u2264 k \u2192\n    (KPageCrossing.IsCrossingNumber n k c \u2194\n      2 * c = KPageCrossing.sumFin (n / k) fun i => \u2191i * (n - 2 - \u2191i) * (n - k * (\u2191i + 1)))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.crossing_number_two",
+     "statement": "\u2200 (n c : Nat), KPageCrossing.IsCrossingNumber n 2 c \u2194 4 * c = n / 2 * ((n - 1) / 2) * ((n - 2) / 2) * ((n - 3) / 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.dense_graphs",
+     "statement": "\u2200 {n k c t m : Nat},\n  2 \u2264 k \u2192\n    KPageCrossing.IsCrossingNumber n k c \u2192\n      m = (n - 1) / k \u2192\n        \u2200 (D : KPageCrossing.GraphDrawing n k),\n          2 * (D.edges + t) = n * (n - 1) \u2192 2 * c \u2264 2 * D.crossings + t * (m * (m - 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "2 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "KPageCrossing.IsCrossingNumber n k c",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "m = (n - 1) / k",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "2 * (D.edges + t) = n * (n - 1)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.dense_graphs_sharp",
+     "statement": "\u2200 {n k c t m : Nat},\n  2 \u2264 k \u2192\n    k < n \u2192\n      KPageCrossing.IsCrossingNumber n k c \u2192\n        m = (n - 1) / k \u2192\n          2 * t \u2264 (n - k * m) * (n - 2 * m + 1) \u2228 n % 2 = 0 \u2227 m % 2 = 1 \u2227 2 * t \u2264 (n - k * m) * (n - 2 * m + 2) \u2192\n            \u2203 D, 2 * (D.edges + t) = n * (n - 1) \u2227 2 * c = 2 * D.crossings + t * (m * (m - 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "2 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "k < n",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "KPageCrossing.IsCrossingNumber n k c",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "m = (n - 1) / k",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "2 * t \u2264 (n - k * m) * (n - 2 * m + 1) \u2228 n % 2 = 0 \u2227 m % 2 = 1 \u2227 2 * t \u2264 (n - k * m) * (n - 2 * m + 2)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.exists_crossing_number",
+     "statement": "\u2200 (n k : Nat), 1 \u2264 k \u2192 \u2203 c, KPageCrossing.IsCrossingNumber n k c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.one_page_chordal",
+     "statement": "\u2200 {n d : Nat},\n  d < n \u2192\n    \u2203 P,\n      (\u2200 (u v : Fin n), P.page u v \u2260 none \u2194 u \u2260 v \u2227 \u2191u \u2264 \u2191v + d \u2227 \u2191v \u2264 \u2191u + d) \u2227\n        P.Chordal \u2227\n          P.Connected d \u2227\n            (\u2200 (D : KPageCrossing.GraphDrawing n 1), D.Chordal \u2192 D.Connected d \u2192 P.crossings \u2264 D.crossings) \u2227\n              (d * (d - 2) * (2 * d - 1) + 7) / 8 * (n - 2 * d) \u2264 P.crossings \u2227\n                P.crossings \u2264 (d * (d - 2) * (2 * d - 1) + 7) / 8 * n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "d < n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.one_page_degree",
+     "statement": "\u2200 {n : Nat} (w : Nat),\n  w \u2264 n \u2192\n    \u2200 (D : KPageCrossing.GraphDrawing n 1),\n      (\u2200 (v : Fin n), D.degree v \u2264 4 * w + 1) \u2192\n        16 * (w * w) * D.edges + w * (w + 1) * ((2 * w + 1) * (2 * w + 1)) \u2264\n          4 * D.crossings + 2 * w * (12 * (w * w) + 6 * w + 1) * n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "w \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 (v : Fin n), D.degree v \u2264 4 * w + 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.one_page_degree_sharp",
+     "statement": "\u2200 (w M : Nat),\n  \u2203 D,\n    (\u2200 (v : Fin (2 * M)), D.degree v \u2264 4 * w + 1) \u2227\n      M * (4 * w + 1) \u2264 D.edges + 2 * (w * (w + 1)) \u2227\n        4 * D.crossings + 2 * w * (12 * (w * w) + 6 * w + 1) * (2 * M) \u2264\n          16 * (w * w) * D.edges + 32 * (w * w * w) * (w + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.one_page_interval",
+     "statement": "\u2200 {n : Nat} (D : KPageCrossing.GraphDrawing n 1) (l r : Fin n \u2192 Nat),\n  (\u2200 (v : Fin n), l v \u2264 r v) \u2192\n    (\u2200 (u v : Fin n), u \u2260 v \u2192 (D.page u v \u2260 none \u2194 l u \u2264 r v \u2227 l v \u2264 r u)) \u2192\n      D.edges * D.edges * D.edges \u2264 4 * (n * n) * D.crossings + 12 * n * (D.edges * D.edges)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hlr",
+       "type": "\u2200 (v : Fin n), l v \u2264 r v",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 (u v : Fin n), u \u2260 v \u2192 (D.page u v \u2260 none \u2194 l u \u2264 r v \u2227 l v \u2264 r u)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.one_page_midrange",
+     "statement": "\u2200 {n : Nat} (D : KPageCrossing.GraphDrawing n 1),\n  24 * (D.edges * D.edges * D.edges) \u2264 100 * (n * n) * D.crossings + 200 * n * (D.edges * D.edges)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.one_page_nestings",
+     "statement": "\u2200 {n : Nat} (D : KPageCrossing.GraphDrawing n 1),\n  D.edges * D.edges * D.edges \u2264 2 * (n * n) * (D.crossings + D.nestings) + 12 * n * (D.edges * D.edges)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.one_page_weights",
+     "statement": "\u2200 {n m : Nat} (D : KPageCrossing.GraphDrawing n 1),\n  1 \u2264 m \u2192\n    2 * m + 1 \u2264 n \u2192\n      24 * D.weight m + 3 * ((m + 2) * (m + 1) * m * (m - 1)) \u2264 24 * D.crossings + 4 * n * ((m + 1) * m * (m - 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h1",
+       "type": "1 \u2264 m",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "2 * m + 1 \u2264 n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.one_page_weights_sharp",
+     "statement": "\u2200 {n m r t : Nat},\n  1 \u2264 m \u2192\n    2 * m + 1 \u2264 n \u2192\n      r = m \u2228 r = m + 1 \u2192\n        \u2200 (D : KPageCrossing.GraphDrawing n 1),\n          (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n            (\u2200 (i j : Fin n), i \u2260 j \u2192 (D.page i j \u2260 none \u2194 (\u2191i + \u2191j + t) % n < r)) \u2192\n              24 * D.weight m + 3 * ((m + 2) * (m + 1) * m * (m - 1)) =\n                24 * D.crossings + 4 * n * ((m + 1) * m * (m - 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h1",
+       "type": "1 \u2264 m",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "2 * m + 1 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "r = m \u2228 r = m + 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200 (i : Fin n), D.pos i = \u2191i",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 (i j : Fin n), i \u2260 j \u2192 (D.page i j \u2260 none \u2194 (\u2191i + \u2191j + t) % n < r)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.optimal_drawings",
+     "statement": "\u2200 {n k : Nat},\n  2 \u2264 k \u2192\n    k \u2223 n \u2192\n      3 * k \u2264 n \u2192\n        \u2200 (D : KPageCrossing.BookDrawing n k) (r : Fin n \u2192 Fin n),\n          (\u2200 (i j : Fin n), D.pos i < D.pos j \u2194 r i < r j) \u2192\n            (KPageCrossing.IsCrossingNumber n k (KPageCrossing.crossings D) \u2194\n              \u2203 t \u03c0,\n                (\u2200 (p q : Fin k), \u03c0 p = \u03c0 q \u2192 p = q) \u2227\n                  \u2200 (i j : Fin n) (p : Fin k),\n                    \u2191(r i) + 2 \u2264 \u2191(r j) \u2192\n                      \u2191(r j) + 2 \u2264 \u2191(r i) + n \u2192 (\u2191(r i) + \u2191(r j) + t) % n / (n / k) = \u2191p \u2192 D.page i j = \u03c0 p)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "2 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "k \u2223 n",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "3 * k \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "\u2200 (i j : Fin n), D.pos i < D.pos j \u2194 r i < r j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.optimal_drawings_growth",
+     "statement": "\u2200 {k : Nat},\n  3 \u2264 k \u2192\n    \u2203 C,\n      \u2200 (n r : Nat),\n        2 * k < n \u2192\n          r = min (n % k) (k - n % k) \u2192\n            \u2200 (S : KPageCrossing.BookDrawing n k \u2192 KPageCrossing.BookDrawing n k \u2192 Prop),\n              (\u2200 (D D' : KPageCrossing.BookDrawing n k),\n                  S D D' \u2194\n                    \u2203 \u03c0,\n                      (\u2200 (p q : Fin k), \u03c0 p = \u03c0 q \u2192 p = q) \u2227\n                        \u2200 (i j : Fin n), \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 D'.page i j = \u03c0 (D.page i j)) \u2192\n                \u2203 N f,\n                  (\u2200 (a : Fin N),\n                      (\u2200 (i : Fin n), (f a).pos i = \u2191i) \u2227\n                        KPageCrossing.IsCrossingNumber n k (KPageCrossing.crossings (f a))) \u2227\n                    (\u2200 (a b : Fin N), S (f a) (f b) \u2192 a = b) \u2227\n                      (\u2200 (D : KPageCrossing.BookDrawing n k),\n                          (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n                            KPageCrossing.IsCrossingNumber n k (KPageCrossing.crossings D) \u2192 \u2203 a, S (f a) D) \u2227\n                        n ^ 2 * 2 ^ (r * n) \u2264 C * N ^ 2 \u2227 N ^ 2 \u2264 C * (n ^ 2 * 2 ^ (r * n))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "3 \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.optimal_drawings_moves",
+     "statement": "\u2200 {n k : Nat},\n  2 \u2264 k \u2192\n    2 * k < n \u2192\n      \u2200 (deg : KPageCrossing.BookDrawing n k \u2192 Fin n \u2192 Fin k \u2192 Nat),\n        (\u2200 (D : KPageCrossing.BookDrawing n k) (v : Fin n) (p : Fin k),\n            deg D v p =\n              KPageCrossing.sumFin n fun x =>\n                if x \u2260 v \u2227 (\u2191v + 1) % n \u2260 \u2191x \u2227 (\u2191x + 1) % n \u2260 \u2191v \u2227 D.page v x = p then 1 else 0) \u2192\n          \u2200 (M : KPageCrossing.BookDrawing n k \u2192 KPageCrossing.BookDrawing n k \u2192 Prop),\n            (\u2200 (D D' : KPageCrossing.BookDrawing n k),\n                M D D' \u2194\n                  \u2203 u v w,\n                    (\u2191u + 1) % n = \u2191v \u2227\n                      (\u2191v + 1) % n = \u2191w \u2227\n                        D'.page u w \u2260 D.page u w \u2227\n                          deg D v (D.page u w) = deg D v (D'.page u w) \u2227\n                            \u2200 (i j : Fin n),\n                              \u2191i + 2 \u2264 \u2191j \u2192\n                                \u2191j + 2 \u2264 \u2191i + n \u2192 \u00ac(i = u \u2227 j = w) \u2192 \u00ac(i = w \u2227 j = u) \u2192 D'.page i j = D.page i j) \u2192\n              (\u2200 (D D' : KPageCrossing.BookDrawing n k),\n                  (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n                    (\u2200 (i : Fin n), D'.pos i = \u2191i) \u2192\n                      M D D' \u2192\n                        KPageCrossing.IsCrossingNumber n k (KPageCrossing.crossings D) \u2192\n                          KPageCrossing.IsCrossingNumber n k (KPageCrossing.crossings D')) \u2227\n                (3 * k \u2264 n \u2192\n                  \u2200 (D : KPageCrossing.BookDrawing n k),\n                    (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n                      KPageCrossing.IsCrossingNumber n k (KPageCrossing.crossings D) \u2192\n                        \u2203 N E P,\n                          N \u2264 n \u2227\n                            E 0 = D \u2227\n                              (\u2200 (t : Nat) (i : Fin n), (E t).pos i = \u2191i) \u2227\n                                (\u2200 (t : Nat), t < N \u2192 M (E t) (E (t + 1))) \u2227\n                                  (\u2200 (a b : Nat), a + 2 \u2264 b \u2192 b + 2 \u2264 a + n \u2192 P b (a + n) = P a b + k) \u2227\n                                    (\u2200 (a b a' b' : Nat),\n                                        a + 2 \u2264 b \u2192\n                                          b + 2 \u2264 a + n \u2192\n                                            a' + 2 \u2264 b' \u2192 b' + 2 \u2264 a' + n \u2192 a \u2264 a' \u2192 b \u2264 b' \u2192 P a b \u2264 P a' b') \u2227\n                                      \u2200 (i j i' j' : Fin n),\n                                        \u2191i + 2 \u2264 \u2191j \u2192\n                                          \u2191j + 2 \u2264 \u2191i + n \u2192\n                                            \u2191i' + 2 \u2264 \u2191j' \u2192\n                                              \u2191j' + 2 \u2264 \u2191i' + n \u2192\n                                                ((E N).page i j = (E N).page i' j' \u2194 P \u2191i \u2191j % k = P \u2191i' \u2191j' % k))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "2 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "2 * k < n",
+       "type_truncated": false
+      },
+      {
+       "name": "hdeg",
+       "type": "\u2200 (D : KPageCrossing.BookDrawing n k) (v : Fin n) (p : Fin k),\n  deg D v p =\n    KPageCrossing.sumFin n fun x => if x \u2260 v \u2227 (\u2191v + 1) % n \u2260 \u2191x \u2227 (\u2191x + 1) % n \u2260 \u2191v \u2227 D.page v x = p then 1 else 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hM",
+       "type": "\u2200 (D D' : KPageCrossing.BookDrawing n k),\n  M D D' \u2194\n    \u2203 u v w,\n      (\u2191u + 1) % n = \u2191v \u2227\n        (\u2191v + 1) % n = \u2191w \u2227\n          D'.page u w \u2260 D.page u w \u2227\n            deg D v (D.page u w) = deg D v (D'.page u w) \u2227\n              \u2200 (i j : Fin n),\n                \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 \u00ac(i = u \u2227 j = w) \u2192 \u00ac(i = w \u2227 j = u) \u2192 D'.page i j = D.page i j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.optimal_drawings_split",
+     "statement": "\u2200 {n k : Nat},\n  1 \u2264 k \u2192\n    k < n \u2192\n      \u00ack \u2223 n \u2192\n        \u2203 c p q \u03c0,\n          c < n \u2227\n            p \u2260 q \u2227\n              \u2200 (D : KPageCrossing.BookDrawing n k),\n                (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n                  (\u2200 (i j : Fin n), i \u2260 j \u2192 (\u2191i + \u2191j) % n \u2260 c \u2192 D.page i j = \u03c0 ((\u2191i + \u2191j) % n)) \u2192\n                    (\u2200 (i j : Fin n), i \u2260 j \u2192 (\u2191i + \u2191j) % n = c \u2192 D.page i j = p \u2228 D.page i j = q) \u2192\n                      KPageCrossing.IsCrossingNumber n k (KPageCrossing.crossings D)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "k < n",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u00ack \u2223 n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.optimal_drawings_three_pages_count",
+     "statement": "\u2200 {n m N : Nat},\n  7 \u2264 n \u2192\n    \u00ac3 \u2223 n \u2192\n      m = (n - 1) / 3 \u2192\n        (N + (if n % 3 = 1 then 2 * m + 13 else 5 * m + 17) * 2 ^ (m - 2) =\n            if n % 2 = 1 then 3 * 2 ^ ((n - 1) / 2) else 17 * 2 ^ ((n - 6) / 2)) \u2192\n          \u2200 (S : KPageCrossing.BookDrawing n 3 \u2192 KPageCrossing.BookDrawing n 3 \u2192 Prop),\n            (\u2200 (D D' : KPageCrossing.BookDrawing n 3),\n                S D D' \u2194\n                  \u2203 \u03c0,\n                    (\u2200 (p q : Fin 3), \u03c0 p = \u03c0 q \u2192 p = q) \u2227\n                      \u2200 (i j : Fin n), \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 D'.page i j = \u03c0 (D.page i j)) \u2192\n              \u2203 f,\n                (\u2200 (a : Fin (n * N)),\n                    (\u2200 (i : Fin n), (f a).pos i = \u2191i) \u2227\n                      KPageCrossing.IsCrossingNumber n 3 (KPageCrossing.crossings (f a))) \u2227\n                  (\u2200 (a b : Fin (n * N)), S (f a) (f b) \u2192 a = b) \u2227\n                    \u2200 (D : KPageCrossing.BookDrawing n 3),\n                      (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n                        KPageCrossing.IsCrossingNumber n 3 (KPageCrossing.crossings D) \u2192 \u2203 a, S (f a) D",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hn",
+       "type": "7 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u00ac3 \u2223 n",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "m = (n - 1) / 3",
+       "type_truncated": false
+      },
+      {
+       "name": "hN",
+       "type": "N + (if n % 3 = 1 then 2 * m + 13 else 5 * m + 17) * 2 ^ (m - 2) =\n  if n % 2 = 1 then 3 * 2 ^ ((n - 1) / 2) else 17 * 2 ^ ((n - 6) / 2)",
+       "type_truncated": false
+      },
+      {
+       "name": "hS",
+       "type": "\u2200 (D D' : KPageCrossing.BookDrawing n 3),\n  S D D' \u2194\n    \u2203 \u03c0,\n      (\u2200 (p q : Fin 3), \u03c0 p = \u03c0 q \u2192 p = q) \u2227\n        \u2200 (i j : Fin n), \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 D'.page i j = \u03c0 (D.page i j)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.optimal_drawings_three_pages_count_symmetry",
+     "statement": "\u2200 {n m N N' M : Nat},\n  7 \u2264 n \u2192\n    \u00ac3 \u2223 n \u2192\n      m = (n - 1) / 3 \u2192\n        (N + (if n % 3 = 1 then 2 * m + 13 else 5 * m + 17) * 2 ^ (m - 2) =\n            if n % 2 = 1 then 3 * 2 ^ ((n - 1) / 2) else 17 * 2 ^ ((n - 6) / 2)) \u2192\n          (if n % 2 = 1 then N' = 2 ^ ((m - 1) / 2)\n            else 2 * N' + (if n % 3 = 1 then 8 else 7) * 2 ^ (m / 2) = 3 * 2 ^ (n / 4) + 4 * 2 ^ ((n - 2) / 4)) \u2192\n            2 * M = N + N' \u2192\n              \u2200 (S : KPageCrossing.BookDrawing n 3 \u2192 KPageCrossing.BookDrawing n 3 \u2192 Prop),\n                (\u2200 (D D' : KPageCrossing.BookDrawing n 3),\n                    S D D' \u2194\n                      \u2203 \u03c3 \u03c0,\n                        ((\u2203 s, \u2200 (i : Fin n), \u2191(\u03c3 i) = (\u2191i + s) % n) \u2228 \u2203 s, \u2200 (i : Fin n), (\u2191(\u03c3 i) + \u2191i) % n = s) \u2227\n                          (\u2200 (p q : Fin 3), \u03c0 p = \u03c0 q \u2192 p = q) \u2227\n                            \u2200 (i j : Fin n), \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 D'.page (\u03c3 i) (\u03c3 j) = \u03c0 (D.page i j)) \u2192\n                  \u2203 f,\n                    (\u2200 (a : Fin M),\n                        (\u2200 (i : Fin n), (f a).pos i = \u2191i) \u2227\n                          KPageCrossing.IsCrossingNumber n 3 (KPageCrossing.crossings (f a))) \u2227\n                      (\u2200 (a b : Fin M), S (f a) (f b) \u2192 a = b) \u2227\n                        \u2200 (D : KPageCrossing.BookDrawing n 3),\n                          (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n                            KPageCrossing.IsCrossingNumber n 3 (KPageCrossing.crossings D) \u2192 \u2203 a, S (f a) D",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hn",
+       "type": "7 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "\u00ac3 \u2223 n",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "m = (n - 1) / 3",
+       "type_truncated": false
+      },
+      {
+       "name": "hN",
+       "type": "N + (if n % 3 = 1 then 2 * m + 13 else 5 * m + 17) * 2 ^ (m - 2) =\n  if n % 2 = 1 then 3 * 2 ^ ((n - 1) / 2) else 17 * 2 ^ ((n - 6) / 2)",
+       "type_truncated": false
+      },
+      {
+       "name": "hN'",
+       "type": "if n % 2 = 1 then N' = 2 ^ ((m - 1) / 2)\nelse 2 * N' + (if n % 3 = 1 then 8 else 7) * 2 ^ (m / 2) = 3 * 2 ^ (n / 4) + 4 * 2 ^ ((n - 2) / 4)",
+       "type_truncated": false
+      },
+      {
+       "name": "hM",
+       "type": "2 * M = N + N'",
+       "type_truncated": false
+      },
+      {
+       "name": "hS",
+       "type": "\u2200 (D D' : KPageCrossing.BookDrawing n 3),\n  S D D' \u2194\n    \u2203 \u03c3 \u03c0,\n      ((\u2203 s, \u2200 (i : Fin n), \u2191(\u03c3 i) = (\u2191i + s) % n) \u2228 \u2203 s, \u2200 (i : Fin n), (\u2191(\u03c3 i) + \u2191i) % n = s) \u2227\n        (\u2200 (p q : Fin 3), \u03c0 p = \u03c0 q \u2192 p = q) \u2227\n          \u2200 (i j : Fin n), \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 D'.page (\u03c3 i) (\u03c3 j) = \u03c0 (D.page i j)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.optimal_drawings_triangulations",
+     "statement": "\u2200 {n k : Nat},\n  2 \u2264 k \u2192\n    2 * k < n \u2192\n      n \u2264 3 * k \u2192\n        \u2200 (D : KPageCrossing.BookDrawing n k),\n          (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n            \u2200 (C : Fin n \u2192 Fin n \u2192 Fin n \u2192 Fin n \u2192 Prop),\n              (\u2200 (i j x y : Fin n), C i j x y \u2194 i < x \u2227 x < j \u2227 j < y \u2228 x < i \u2227 i < y \u2227 y < j) \u2192\n                (KPageCrossing.IsCrossingNumber n k (KPageCrossing.crossings D) \u2194\n                  \u2200 (p : Fin k),\n                    \u2203 T,\n                      (\u2200 (i j : Fin n), T i j = true \u2192 \u2191i + 2 \u2264 \u2191j \u2227 \u2191j + 2 \u2264 \u2191i + n \u2227 D.page i j = p) \u2227\n                        (KPageCrossing.sumFin n fun i =>\n                              KPageCrossing.sumFin n fun j => if T i j = true then 1 else 0) =\n                            n - 3 \u2227\n                          (\u2200 (i j x y : Fin n), T i j = true \u2192 T x y = true \u2192 \u00acC i j x y) \u2227\n                            \u2200 (i j : Fin n),\n                              \u2191i + 2 \u2264 \u2191j \u2192\n                                \u2191j + 2 \u2264 \u2191i + n \u2192\n                                  D.page i j = p \u2192\n                                    T i j = false \u2192\n                                      \u2203 x y,\n                                        C i j x y \u2227\n                                          D.page x y = p \u2227\n                                            \u2200 (x' y' : Fin n), C i j x' y' \u2192 D.page x' y' = p \u2192 x' = x \u2227 y' = y)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "2 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "2 * k < n",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "n \u2264 3 * k",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200 (i : Fin n), D.pos i = \u2191i",
+       "type_truncated": false
+      },
+      {
+       "name": "hC",
+       "type": "\u2200 (i j x y : Fin n), C i j x y \u2194 i < x \u2227 x < j \u2227 j < y \u2228 x < i \u2227 i < y \u2227 y < j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.optimal_drawings_two_pages",
+     "statement": "\u2200 {n m : Nat},\n  3 \u2264 m \u2192\n    n = 2 * m + 1 \u2192\n      \u2200 (D : KPageCrossing.BookDrawing n 2),\n        (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n          (KPageCrossing.IsCrossingNumber n 2 (KPageCrossing.crossings D) \u2194\n            \u2203 t p,\n              (\u2200 (i j : Fin n), \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 m + 2 \u2264 (\u2191i + \u2191j + t) % n \u2192 D.page i j \u2260 p) \u2227\n                (\u2200 (i j : Fin n),\n                    \u2191i + 2 \u2264 \u2191j \u2192\n                      \u2191j + 2 \u2264 \u2191i + n \u2192\n                        1 \u2264 (\u2191i + \u2191j + t) % n \u2192\n                          (\u2191i + \u2191j + t) % n \u2264 m \u2192\n                            D.page i j = p \u2228\n                              2 \u2264 (\u2191i + \u2191j + t) % n \u2227\n                                (\u2191i + \u2191j + t) % n + 1 \u2264 m \u2227\n                                  \u2203 v u w,\n                                    ((\u2191i + 1) % n = \u2191v \u2227 (\u2191v + 1) % n = \u2191j \u2228 (\u2191j + 1) % n = \u2191v \u2227 (\u2191v + 1) % n = \u2191i) \u2227\n                                      (\u2191v + \u2191u + t) % n = 0 \u2227\n                                        (\u2191v + \u2191w + t) % n = m + 1 \u2227 D.page v u = p \u2227 D.page v w = p) \u2227\n                  \u2200 (i i' j j' : Fin n),\n                    i < i' \u2192\n                      i' < j \u2192\n                        j < j' \u2192\n                          (\u2191i + \u2191j + t) % n = 0 \u2227 (\u2191i' + \u2191j' + t) % n = m + 1 \u2228\n                              (\u2191i + \u2191j + t) % n = m + 1 \u2227 (\u2191i' + \u2191j' + t) % n = 0 \u2192\n                            D.page i j \u2260 p \u2228 D.page i' j' \u2260 p)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "3 \u2264 m",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "n = 2 * m + 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200 (i : Fin n), D.pos i = \u2191i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.optimal_drawings_two_pages_count",
+     "statement": "\u2200 {n m : Nat},\n  3 \u2264 m \u2192\n    n = 2 * m + 1 \u2192\n      \u2203 f,\n        (\u2200 (a : Fin (n * ((3 * m - 4) * 2 ^ (m - 3)))),\n            (\u2200 (i : Fin n), (f a).pos i = \u2191i) \u2227 KPageCrossing.IsCrossingNumber n 2 (KPageCrossing.crossings (f a))) \u2227\n          (\u2200 (a b : Fin (n * ((3 * m - 4) * 2 ^ (m - 3)))),\n              ((\u2200 (i j : Fin n), \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 (f a).page i j = (f b).page i j) \u2228\n                  \u2200 (i j : Fin n), \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 (f a).page i j \u2260 (f b).page i j) \u2192\n                a = b) \u2227\n            \u2200 (D : KPageCrossing.BookDrawing n 2),\n              (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n                KPageCrossing.IsCrossingNumber n 2 (KPageCrossing.crossings D) \u2192\n                  \u2203 a,\n                    (\u2200 (i j : Fin n), \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 D.page i j = (f a).page i j) \u2228\n                      \u2200 (i j : Fin n), \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 D.page i j \u2260 (f a).page i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "3 \u2264 m",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "n = 2 * m + 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.optimal_drawings_two_pages_count_symmetry",
+     "statement": "\u2200 {n m N : Nat},\n  3 \u2264 m \u2192\n    n = 2 * m + 1 \u2192\n      (2 * N = (3 * m - 4) * 2 ^ (m - 3) + if m % 2 = 0 then 2 ^ ((m - 2) / 2) else 3 * 2 ^ ((m - 3) / 2)) \u2192\n        \u2200 (S : KPageCrossing.BookDrawing n 2 \u2192 KPageCrossing.BookDrawing n 2 \u2192 Prop),\n          (\u2200 (D D' : KPageCrossing.BookDrawing n 2),\n              S D D' \u2194\n                \u2203 \u03c3 \u03c0,\n                  ((\u2203 s, \u2200 (i : Fin n), \u2191(\u03c3 i) = (\u2191i + s) % n) \u2228 \u2203 s, \u2200 (i : Fin n), (\u2191(\u03c3 i) + \u2191i) % n = s) \u2227\n                    (\u2200 (p q : Fin 2), \u03c0 p = \u03c0 q \u2192 p = q) \u2227\n                      \u2200 (i j : Fin n), \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 D'.page (\u03c3 i) (\u03c3 j) = \u03c0 (D.page i j)) \u2192\n            \u2203 f,\n              (\u2200 (a : Fin N),\n                  (\u2200 (i : Fin n), (f a).pos i = \u2191i) \u2227\n                    KPageCrossing.IsCrossingNumber n 2 (KPageCrossing.crossings (f a))) \u2227\n                (\u2200 (a b : Fin N), S (f a) (f b) \u2192 a = b) \u2227\n                  \u2200 (D : KPageCrossing.BookDrawing n 2),\n                    (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n                      KPageCrossing.IsCrossingNumber n 2 (KPageCrossing.crossings D) \u2192 \u2203 a, S (f a) D",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "3 \u2264 m",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "n = 2 * m + 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hN",
+       "type": "2 * N = (3 * m - 4) * 2 ^ (m - 3) + if m % 2 = 0 then 2 ^ ((m - 2) / 2) else 3 * 2 ^ ((m - 3) / 2)",
+       "type_truncated": false
+      },
+      {
+       "name": "hS",
+       "type": "\u2200 (D D' : KPageCrossing.BookDrawing n 2),\n  S D D' \u2194\n    \u2203 \u03c3 \u03c0,\n      ((\u2203 s, \u2200 (i : Fin n), \u2191(\u03c3 i) = (\u2191i + s) % n) \u2228 \u2203 s, \u2200 (i : Fin n), (\u2191(\u03c3 i) + \u2191i) % n = s) \u2227\n        (\u2200 (p q : Fin 2), \u03c0 p = \u03c0 q \u2192 p = q) \u2227\n          \u2200 (i j : Fin n), \u2191i + 2 \u2264 \u2191j \u2192 \u2191j + 2 \u2264 \u2191i + n \u2192 D'.page (\u03c3 i) (\u03c3 j) = \u03c0 (D.page i j)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.outer_planar_density",
+     "statement": "\u2200 (w M : Nat),\n  \u2203 D,\n    M * (4 * w + 1) \u2264 D.edges + 2 * (w * (w + 1)) \u2227\n      \u2200 (u v : Fin (2 * M)), D.pos u < D.pos v \u2192 D.page u v \u2260 none \u2192 D.edgeCrossings u v \u2264 w * (3 * w - 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.outer_planar_edges",
+     "statement": "\u2200 {n q s : Nat},\n  1 \u2264 s \u2192\n    q \u2264 20 * s * (20 * s) \u2192\n      \u2200 (D : KPageCrossing.GraphDrawing n 1),\n        (\u2200 (u v : Fin n), D.pos u < D.pos v \u2192 D.page u v \u2260 none \u2192 D.edgeCrossings u v \u2264 q) \u2192 D.edges \u2264 (28 * s + 3) * n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "1 \u2264 s",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "q \u2264 20 * s * (20 * s)",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 (u v : Fin n), D.pos u < D.pos v \u2192 D.page u v \u2260 none \u2192 D.edgeCrossings u v \u2264 q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.parallel_edges_iff",
+     "statement": "\u2200 {n k : Nat},\n  1 \u2264 k \u2192\n    2 * k < n \u2192\n      \u00ac(n = 5 \u2227 k = 2) \u2192\n        (k \u2223 n \u2194\n          \u2200 (D : KPageCrossing.BookDrawing n k),\n            (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n              KPageCrossing.IsCrossingNumber n k (KPageCrossing.crossings D) \u2192\n                \u2200 (i j i' j' : Fin n),\n                  \u2191i + 2 \u2264 \u2191j \u2192\n                    \u2191j + 2 \u2264 \u2191i + n \u2192\n                      \u2191i' + 2 \u2264 \u2191j' \u2192 \u2191j' + 2 \u2264 \u2191i' + n \u2192 (\u2191i + \u2191j) % n = (\u2191i' + \u2191j') % n \u2192 D.page i j = D.page i' j')",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "2 * k < n",
+       "type_truncated": false
+      },
+      {
+       "name": "h5",
+       "type": "\u00ac(n = 5 \u2227 k = 2)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.sorted_drawings",
+     "statement": "\u2200 {n k : Nat},\n  2 \u2264 k \u2192\n    2 * k < n \u2192\n      \u2200 (D : KPageCrossing.BookDrawing n k),\n        (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n          \u2200 (P : Nat \u2192 Nat \u2192 Nat),\n            (\u2200 (a b : Nat), a + 2 \u2264 b \u2192 b + 2 \u2264 a + n \u2192 P b (a + n) = P a b + k) \u2192\n              (\u2200 (a b a' b' : Nat),\n                  a + 2 \u2264 b \u2192 b + 2 \u2264 a + n \u2192 a' + 2 \u2264 b' \u2192 b' + 2 \u2264 a' + n \u2192 a \u2264 a' \u2192 b \u2264 b' \u2192 P a b \u2264 P a' b') \u2192\n                (\u2200 (i j i' j' : Fin n),\n                    \u2191i + 2 \u2264 \u2191j \u2192\n                      \u2191j + 2 \u2264 \u2191i + n \u2192\n                        \u2191i' + 2 \u2264 \u2191j' \u2192 \u2191j' + 2 \u2264 \u2191i' + n \u2192 (D.page i j = D.page i' j' \u2194 P \u2191i \u2191j % k = P \u2191i' \u2191j' % k)) \u2192\n                  (KPageCrossing.IsCrossingNumber n k (KPageCrossing.crossings D) \u2194\n                    \u2200 (a a' b b' : Nat),\n                      a < a' \u2192\n                        a' < b \u2192\n                          b < b' \u2192\n                            b' < a + n \u2192\n                              (a' - a + (b' - b) \u2264 (n - 1) / k \u2192 P a' b' \u2264 P a b + 1) \u2227\n                                ((n - 1) / k < a' - a + (b' - b) \u2192 P a b + 1 \u2264 P a' b'))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "2 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "2 * k < n",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200 (i : Fin n), D.pos i = \u2191i",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "\u2200 (a b : Nat), a + 2 \u2264 b \u2192 b + 2 \u2264 a + n \u2192 P b (a + n) = P a b + k",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "\u2200 (a b a' b' : Nat), a + 2 \u2264 b \u2192 b + 2 \u2264 a + n \u2192 a' + 2 \u2264 b' \u2192 b' + 2 \u2264 a' + n \u2192 a \u2264 a' \u2192 b \u2264 b' \u2192 P a b \u2264 P a' b'",
+       "type_truncated": false
+      },
+      {
+       "name": "h3",
+       "type": "\u2200 (i j i' j' : Fin n),\n  \u2191i + 2 \u2264 \u2191j \u2192\n    \u2191j + 2 \u2264 \u2191i + n \u2192 \u2191i' + 2 \u2264 \u2191j' \u2192 \u2191j' + 2 \u2264 \u2191i' + n \u2192 (D.page i j = D.page i' j' \u2194 P \u2191i \u2191j % k = P \u2191i' \u2191j' % k)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.sorted_drawings_three",
+     "statement": "\u2200 {n m : Nat},\n  6 < n \u2192\n    m = (n - 1) / 3 \u2192\n      \u2200 (D : KPageCrossing.BookDrawing n 3),\n        (\u2200 (i : Fin n), D.pos i = \u2191i) \u2192\n          ((KPageCrossing.IsCrossingNumber n 3 (KPageCrossing.crossings D) \u2227\n              \u2203 P,\n                (\u2200 (a b : Nat), a + 2 \u2264 b \u2192 b + 2 \u2264 a + n \u2192 P b (a + n) = P a b + 3) \u2227\n                  (\u2200 (a b a' b' : Nat),\n                      a + 2 \u2264 b \u2192 b + 2 \u2264 a + n \u2192 a' + 2 \u2264 b' \u2192 b' + 2 \u2264 a' + n \u2192 a \u2264 a' \u2192 b \u2264 b' \u2192 P a b \u2264 P a' b') \u2227\n                    \u2200 (i j i' j' : Fin n),\n                      \u2191i + 2 \u2264 \u2191j \u2192\n                        \u2191j + 2 \u2264 \u2191i + n \u2192\n                          \u2191i' + 2 \u2264 \u2191j' \u2192\n                            \u2191j' + 2 \u2264 \u2191i' + n \u2192 (D.page i j = D.page i' j' \u2194 P \u2191i \u2191j % 3 = P \u2191i' \u2191j' % 3)) \u2194\n            \u2203 t c p,\n              c 0 = 0 \u2227\n                c 3 = n \u2227\n                  (\u2200 (l : Nat), l < 3 \u2192 c l + m \u2264 c (l + 1) \u2227 c (l + 1) \u2264 c l + m + 1) \u2227\n                    (\u2200 (l l' : Fin 3), p l = p l' \u2192 l = l') \u2227\n                      (\u2200 (l : Fin 3) (i j : Fin n),\n                          \u2191i + 2 \u2264 \u2191j \u2192\n                            \u2191j + 2 \u2264 \u2191i + n \u2192\n                              c \u2191l < (\u2191i + \u2191j + t) % n \u2192 (\u2191i + \u2191j + t) % n < c (\u2191l + 1) \u2192 D.page i j = p l) \u2227\n                        (\u2200 (l : Fin 3) (i j : Fin n),\n                            \u2191i + 2 \u2264 \u2191j \u2192\n                              \u2191j + 2 \u2264 \u2191i + n \u2192 (\u2191i + \u2191j + t) % n = c \u2191l \u2192 D.page i j = p l \u2228 D.page i j = p (l + 2)) \u2227\n                          \u2200 (l : Fin 3) (i i' j j' : Fin n),\n                            i < i' \u2192\n                              i' < j \u2192\n                                j < j' \u2192\n                                  (\u2191i + \u2191j + t) % n = c \u2191l \u2227 (\u2191i' + \u2191j' + t) % n = c (\u2191l + 1) % n \u2228\n                                      (\u2191i + \u2191j + t) % n = c (\u2191l + 1) % n \u2227 (\u2191i' + \u2191j' + t) % n = c \u2191l \u2192\n                                    (c (\u2191l + 1) = c \u2191l + m + 1 \u2192 D.page i j \u2260 p l \u2228 D.page i' j' \u2260 p l) \u2227\n                                      (c (\u2191l + 1) = c \u2191l + m \u2192 D.page i j = p l \u2228 D.page i' j' = p l))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hn",
+       "type": "6 < n",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "m = (n - 1) / 3",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200 (i : Fin n), D.pos i = \u2191i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.triangle_free",
+     "statement": "\u2200 {n k m : Nat} (D : KPageCrossing.GraphDrawing n k),\n  (\u2200 (u v w : Fin n), u \u2260 v \u2192 v \u2260 w \u2192 u \u2260 w \u2192 D.page u v = none \u2228 D.page v w = none \u2228 D.page u w = none) \u2192\n    1 \u2264 m \u2192\n      2 * m + 1 \u2264 n \u2192\n        12 * (m * (m - 1)) * D.edges + 3 * k * ((m + 2) * (m + 1) * m * (m - 1)) \u2264\n          24 * D.crossings + n * (m * (m + 1) * (2 * m + 1)) + 4 * k * n * ((m + 1) * m * (m - 1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (u v w : Fin n), u \u2260 v \u2192 v \u2260 w \u2192 u \u2260 w \u2192 D.page u v = none \u2228 D.page v w = none \u2228 D.page u w = none",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "1 \u2264 m",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "2 * m + 1 \u2264 n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.two_layer",
+     "statement": "\u2200 {n : Nat} (d : Nat) (D : KPageCrossing.GraphDrawing n 1),\n  (\u2200 (a b c : Fin n), D.pos a < D.pos b \u2192 D.pos b < D.pos c \u2192 D.page a b = none \u2228 D.page b c = none) \u2192\n    6 * (d * d) * D.edges \u2264 12 * D.crossings + d * (d + 1) * (2 * d + 1) * n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "\u2200 (a b c : Fin n), D.pos a < D.pos b \u2192 D.pos b < D.pos c \u2192 D.page a b = none \u2228 D.page b c = none",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.two_layer_edges",
+     "statement": "\u2200 {a b q r : Nat} (D : KPageCrossing.GraphDrawing (a + b) 1),\n  (\u2200 (u v : Fin (a + b)), \u2191u < a \u2192 a \u2264 \u2191v \u2192 D.pos u < D.pos v) \u2192\n    (\u2200 (u v : Fin (a + b)), D.pos u < D.pos v \u2192 D.page u v \u2260 none \u2192 \u2191u < a \u2227 a \u2264 \u2191v) \u2192\n      (\u2200 (u v : Fin (a + b)), D.pos u < D.pos v \u2192 D.page u v \u2260 none \u2192 D.edgeCrossings u v \u2264 q) \u2192\n        D.edges = a + b + min a b + r \u2192 r * r \u2264 2 * q * (a * b)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h1",
+       "type": "\u2200 (u v : Fin (a + b)), \u2191u < a \u2192 a \u2264 \u2191v \u2192 D.pos u < D.pos v",
+       "type_truncated": false
+      },
+      {
+       "name": "h2",
+       "type": "\u2200 (u v : Fin (a + b)), D.pos u < D.pos v \u2192 D.page u v \u2260 none \u2192 \u2191u < a \u2227 a \u2264 \u2191v",
+       "type_truncated": false
+      },
+      {
+       "name": "h3",
+       "type": "\u2200 (u v : Fin (a + b)), D.pos u < D.pos v \u2192 D.page u v \u2260 none \u2192 D.edgeCrossings u v \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "D.edges = a + b + min a b + r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.two_page_midrange",
+     "statement": "\u2200 {n : Nat} (D : KPageCrossing.GraphDrawing n 2),\n  8 * (D.edges * D.edges * D.edges) \u2264 100 * (n * n) * D.crossings + 50 * n * (D.edges * D.edges)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.Agree.w",
+     "statement": "\u2200 {n \u03b4 t : Nat} {X Y W X' Y' W' : Nat \u2192 Bool},\n  KPageCrossing.Agree n \u03b4 t X Y W X' Y' W' \u2192 \u2200 (w : Nat), 2 \u2264 w \u2192 w + 2 \u2264 n \u2192 (w + t + \u03b4) % 2 = 0 \u2192 W w = W' w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "KPageCrossing.Agree n \u03b4 t X Y W X' Y' W'",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "2 \u2264 w",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "w + 2 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(w + t + \u03b4) % 2 = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.Agree.x",
+     "statement": "\u2200 {n \u03b4 t : Nat} {X Y W X' Y' W' : Nat \u2192 Bool},\n  KPageCrossing.Agree n \u03b4 t X Y W X' Y' W' \u2192 \u2200 (x : Nat), 2 \u2264 x \u2192 x + 2 \u2264 n \u2192 (x + t) % 2 = 0 \u2192 X x = X' x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "KPageCrossing.Agree n \u03b4 t X Y W X' Y' W'",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "2 \u2264 x",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "x + 2 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(x + t) % 2 = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.Agree.y",
+     "statement": "\u2200 {n \u03b4 t : Nat} {X Y W X' Y' W' : Nat \u2192 Bool},\n  KPageCrossing.Agree n \u03b4 t X Y W X' Y' W' \u2192 \u2200 (y : Nat), 2 \u2264 y \u2192 y + 2 \u2264 n \u2192 (y + t + \u03b4) % 2 = 0 \u2192 Y y = Y' y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "KPageCrossing.Agree n \u03b4 t X Y W X' Y' W'",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "2 \u2264 y",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "y + 2 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(y + t + \u03b4) % 2 = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.Axis.blue",
+     "statement": "\u2200 {h h' : Nat \u2192 Nat \u2192 Nat} {n m : Nat},\n  KPageCrossing.Axis h h' n m \u2192 \u2200 (i t : Nat), 1 \u2264 i \u2192 i < t \u2192 t \u2264 m \u2192 h' i (n - t) = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "KPageCrossing.Axis h h' n m",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "1 \u2264 i",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i < t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2264 m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.Axis.blue0",
+     "statement": "\u2200 {h h' : Nat \u2192 Nat \u2192 Nat} {n m : Nat}, KPageCrossing.Axis h h' n m \u2192 \u2200 (t : Nat), 3 \u2264 t \u2192 t \u2264 m \u2192 h' 0 (n - t) = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "KPageCrossing.Axis h h' n m",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "3 \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t \u2264 m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.Axis.red",
+     "statement": "\u2200 {h h' : Nat \u2192 Nat \u2192 Nat} {n m : Nat},\n  KPageCrossing.Axis h h' n m \u2192 \u2200 (i t : Nat), 1 \u2264 t \u2192 t < i \u2192 i \u2264 m \u2192 h i (n - t) = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "KPageCrossing.Axis h h' n m",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "1 \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t < i",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i \u2264 m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.Axis.red0",
+     "statement": "\u2200 {h h' : Nat \u2192 Nat \u2192 Nat} {n m : Nat}, KPageCrossing.Axis h h' n m \u2192 \u2200 (i : Nat), 3 \u2264 i \u2192 i \u2264 m \u2192 h 0 i = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "KPageCrossing.Axis h h' n m",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "3 \u2264 i",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "i \u2264 m",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.Bad.ab",
+     "statement": "\u2200 {h : Nat \u2192 Nat \u2192 Nat} {n a b c : Nat}, KPageCrossing.Bad h n a b c \u2192 a + 3 \u2264 b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "KPageCrossing.Bad h n a b c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.Bad.bc",
+     "statement": "\u2200 {h : Nat \u2192 Nat \u2192 Nat} {n a b c : Nat}, KPageCrossing.Bad h n a b c \u2192 b + 2 \u2264 c",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "KPageCrossing.Bad h n a b c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.Bad.ca",
+     "statement": "\u2200 {h : Nat \u2192 Nat \u2192 Nat} {n a b c : Nat}, KPageCrossing.Bad h n a b c \u2192 c + 3 \u2264 a + n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "KPageCrossing.Bad h n a b c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "KPageCrossing.Bad.gap",
+     "statement": "\u2200 {h : Nat \u2192 Nat \u2192 Nat} {n a b c : Nat}, KPageCrossing.Bad h n a b c \u2192 \u2200 (t : Nat), b < t \u2192 t < c \u2192 h a t = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "self",
+       "type": "KPageCrossing.Bad h n a b c",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "b < t",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t < c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 134,
+  "lean_lines": 28284,
+  "build_seconds": 286,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-29T08:17:43Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52476732406"
+ },
  "pidzso/hp17": {
   "repo": "pidzso/hp17",
   "path": "lean",
