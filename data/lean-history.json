@@ -143993,6 +143993,1756 @@
    }
   }
  ],
+ "Hu-Mingyuan/cluster-skeleton": [
+  {
+   "checked_at": "2026-12-29T03:16:45Z",
+   "commit": "8a696bd58cf2300323c765289c42cb17a53aed62",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 1509,
+   "declarations": {
+    "theorems": 1027,
+    "definitions": 250,
+    "types": 4,
+    "axioms": 0
+   },
+   "build_seconds": 236,
+   "lean_files": 68,
+   "lean_lines": 16170,
+   "toolchain": "leanprover/lean4:v4.34.1",
+   "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "Hu-Mingyuan/cluster-skeleton",
+    "path": "",
+    "commit": "8a696bd58cf2300323c765289c42cb17a53aed62",
+    "toolchain": "leanprover/lean4:v4.34.1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 364,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 1509,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 1027,
+     "definitions": 250,
+     "types": 4,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 1027,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.R_eq_sum",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (p : S.Point),\n  ClusterSkeleton.AllStrataGrowth.R S p = ∑ j ∈ p.zeroSetᶜ, |ClusterSkeleton.GlobalLiouvilleField.A S p j|",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.R_nonneg",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (p : S.Point), 0 ≤ ClusterSkeleton.AllStrataGrowth.R S p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.angularRhs_center",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (ε κ δ : ℝ) (p : S.Point) (j : Fin d),\n  ClusterSkeleton.LocalAngularDynamics.angularRhs S ε κ δ p p j =\n    ∑ i,\n      ↑(S.D ↑i) *\n        if i ∈ ClusterSkeleton.RegularCorrection.surviving S p.zeroSet then\n          ClusterSkeleton.TorusCorrection.angular S δ p ↑i *\n            (fderiv ℝ (ClusterSkeleton.TorusLiouvilleDynamics.amplitude S ε κ ↑i)\n                (ClusterSkeleton.LocalAngularDynamics.maskedLogs S p.zeroSet p))\n              (Pi.single j 1)\n        else 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.angularRhs_center_bound",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε < κ →\n      0 < δ →\n        ∃ C,\n          0 ≤ C ∧\n            ∀ (p : S.Point) (j : Fin d),\n              |ClusterSkeleton.LocalAngularDynamics.angularRhs S ε κ δ p p j| ≤\n                C * (1 + ClusterSkeleton.AllStrataGrowth.R S p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.complex_growth",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ),\n        ∃ C,\n          0 ≤ C ∧\n            ∀ (p : S.Point),\n              ∑ j ∈ p.zeroSetᶜ,\n                  (|(ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ p j).re| +\n                    |(ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ p j).im|) ≤\n                C * (1 + ClusterSkeleton.AllStrataGrowth.R S p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.coordinate_ne_zero_of_mem_compl",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (p : S.Point), ∀ j ∈ p.zeroSetᶜ, p.a j ≠ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hj",
+         "type": "j ∈ p.zeroSetᶜ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "p.a j = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.fixed_mask_hasDerivWithinAt",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ) {γ : ℝ → S.Point} {J : Set ℝ} {t₀ t : ℝ},\n        IsMIntegralCurveOn γ (ClusterSkeleton.GlobalLiouvilleField.Z S hdet ε κ hδ) J →\n          IsPreconnected J →\n            t₀ ∈ J →\n              t ∈ J →\n                ∀ j ∈ (γ t₀).zeroSetᶜ,\n                  HasDerivWithinAt (fun u => ClusterSkeleton.LocalAngularDynamics.maskedLogs S (γ t₀).zeroSet (γ u) j)\n                    (ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ (γ t) j).re J t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ",
+         "type": "IsMIntegralCurveOn γ (ClusterSkeleton.GlobalLiouvilleField.Z S hdet ε κ hδ) J",
+         "type_truncated": false
+        },
+        {
+         "name": "hJ",
+         "type": "IsPreconnected J",
+         "type_truncated": false
+        },
+        {
+         "name": "ht₀",
+         "type": "t₀ ∈ J",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "t ∈ J",
+         "type_truncated": false
+        },
+        {
+         "name": "hj",
+         "type": "j ∈ (γ t₀).zeroSetᶜ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.frozen_mem_compl",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (p : S.Point), ∀ j ∉ S.mutable, j ∈ p.zeroSetᶜ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hj",
+         "type": "j ∉ S.mutable",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.full_matrix_nu_equation",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d),\n  S.Unimodular →\n    ∀ (ε κ δ : ℝ) (p q : S.Point) (j : Fin d),\n      ∑ k, ↑(S.K j k) * ClusterSkeleton.LocalAngularDynamics.nu S ε κ δ p q k =\n        -ClusterSkeleton.LocalAngularDynamics.angularRhs S ε κ δ p q j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.integralCurve_growth",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ),\n        ∃ C,\n          0 < C ∧\n            ∀ (γ : ℝ → S.Point) (J : Set ℝ) (t₀ : ℝ),\n              IsMIntegralCurveOn γ (ClusterSkeleton.GlobalLiouvilleField.Z S hdet ε κ hδ) J →\n                IsPreconnected J →\n                  t₀ ∈ J →\n                    ∀ t ∈ J,\n                      have I := (γ t₀).zeroSet;\n                      have r := ∑ j, |ClusterSkeleton.LocalAngularDynamics.maskedLogs S I (γ t) j|;\n                      (γ t).zeroSet = I ∧\n                        (∀ j ∈ Iᶜ,\n                            HasDerivWithinAt (fun u => ClusterSkeleton.LocalAngularDynamics.maskedLogs S I (γ u) j)\n                                (ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ (γ t) j).re J\n                                t ∧\n                              HasDerivWithinAt (fun u => Complex.log ((γ u).a j / (γ t).a j))\n                                (ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ (γ t) j) J\n                                t) ∧\n                          ∑ j ∈ Iᶜ,\n                                |(ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ (γ t)\n                                      j).re| ≤\n                              C * r ∧\n                            ∑ j, |ClusterSkeleton.LocalAngularDynamics.nu S ε κ δ (γ t) (γ t) j| ≤ C * (1 + r) ∧\n                              ∑ j ∈ Iᶜ,\n                                    (|(ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ (γ t)\n                                            j).re| +\n                                      |(ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ (γ t)\n                                            j).im|) ≤\n                                  C * (1 + r) ∧\n                                ∀ (i : S.Mutable),\n                                  ↑i ∈ I →\n                                    HasDerivWithinAt (fun u => ClusterSkeleton.normalizedPartner (γ u) i)\n                                        (ClusterSkeleton.BoundaryTangency.drift S hdet ε κ hδ\n                                          (fun q => ClusterSkeleton.normalizedPartner q i) (γ t))\n                                        J t ∧\n                                      ‖ClusterSkeleton.BoundaryTangency.drift S hdet ε κ hδ\n                                            (fun q => ClusterSkeleton.normalizedPartner q i) (γ t)‖ ≤\n                                        C * (1 + r) * ‖ClusterSkeleton.normalizedPartner (γ t) i‖",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.nodeLog_center_zero",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (p : S.Point) (i : S.Mutable),\n  ↑i ∈ p.zeroSet → ClusterSkeleton.PrimitiveLocalization.nodeLog p i = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.normalizedLog_hasDerivWithinAt",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) (ε κ : ℝ) {δ : ℝ} (hδ : 0 < δ) {γ : ℝ → S.Point}\n  {J : Set ℝ} {t : ℝ},\n  IsMIntegralCurveOn γ (ClusterSkeleton.GlobalLiouvilleField.Z S hdet ε κ hδ) J →\n    t ∈ J →\n      ∀ (j : Fin d),\n        (γ t).a j ≠ 0 →\n          HasDerivWithinAt (fun u => Complex.log ((γ u).a j / (γ t).a j))\n            (ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ (γ t) j) J t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ",
+         "type": "IsMIntegralCurveOn γ (ClusterSkeleton.GlobalLiouvilleField.Z S hdet ε κ hδ) J",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "t ∈ J",
+         "type_truncated": false
+        },
+        {
+         "name": "hj",
+         "type": "(γ t).a j ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.nu_center_growth",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d),\n  S.Unimodular →\n    ∀ {ε κ δ : ℝ},\n      0 < ε →\n        2 * ε < κ →\n          0 < δ →\n            ∃ C,\n              0 ≤ C ∧\n                ∀ (p : S.Point),\n                  ∑ j, |ClusterSkeleton.LocalAngularDynamics.nu S ε κ δ p p j| ≤\n                    C * (1 + ClusterSkeleton.AllStrataGrowth.R S p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.partner_center_hasDerivWithinAt",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ) {γ : ℝ → S.Point} {J : Set ℝ} {t : ℝ},\n        IsMIntegralCurveOn γ (ClusterSkeleton.GlobalLiouvilleField.Z S hdet ε κ hδ) J →\n          t ∈ J →\n            ∀ (i : S.Mutable),\n              ↑i ∈ (γ t).zeroSet →\n                HasDerivWithinAt (fun u => ClusterSkeleton.normalizedPartner (γ u) i)\n                  (ClusterSkeleton.BoundaryTangency.drift S hdet ε κ hδ (fun q => ClusterSkeleton.normalizedPartner q i)\n                    (γ t))\n                  J t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hγ",
+         "type": "IsMIntegralCurveOn γ (ClusterSkeleton.GlobalLiouvilleField.Z S hdet ε κ hδ) J",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "t ∈ J",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ (γ t).zeroSet",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.partner_coefficient_norm_le",
+       "statement": "∀ (κ ν : ℝ), ‖1 + ↑κ - Complex.I * ↑ν‖ ≤ 1 + |κ| + |ν|",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.partner_drift_growth",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ),\n        ∃ C,\n          0 ≤ C ∧\n            ∀ (p : S.Point) (i : S.Mutable),\n              p.a ↑i = 0 →\n                ‖ClusterSkeleton.BoundaryTangency.drift S hdet ε κ hδ (fun q => ClusterSkeleton.normalizedPartner q i)\n                      p‖ ≤\n                  C * (1 + ClusterSkeleton.AllStrataGrowth.R S p) * ‖ClusterSkeleton.normalizedPartner p i‖",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.radial_growth",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ),\n        ∃ C,\n          0 ≤ C ∧\n            ∀ (p : S.Point),\n              ∑ j ∈ p.zeroSetᶜ, |(ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ p j).re| ≤\n                C * ClusterSkeleton.AllStrataGrowth.R S p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.row_nu_equation",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d),\n  S.Unimodular →\n    ∀ (ε κ δ : ℝ) (p q : S.Point) (j : Fin d),\n      ↑(S.D j) * ∑ k, ↑(S.B j k) * ClusterSkeleton.LocalAngularDynamics.nu S ε κ δ p q k =\n        ClusterSkeleton.LocalAngularDynamics.angularRhs S ε κ δ p q j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.AllStrataGrowth.uniform_growth",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ),\n        ∃ C,\n          0 < C ∧\n            ∀ (p : S.Point),\n              ∑ j ∈ p.zeroSetᶜ, |(ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ p j).re| ≤\n                  C * ClusterSkeleton.AllStrataGrowth.R S p ∧\n                ∑ j, |ClusterSkeleton.LocalAngularDynamics.nu S ε κ δ p p j| ≤\n                    C * (1 + ClusterSkeleton.AllStrataGrowth.R S p) ∧\n                  ∑ j ∈ p.zeroSetᶜ,\n                        (|(ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ p j).re| +\n                          |(ClusterSkeleton.GlobalLiouvilleField.logarithmicComponents S hdet ε κ hδ p j).im|) ≤\n                      C * (1 + ClusterSkeleton.AllStrataGrowth.R S p) ∧\n                    ∀ (i : S.Mutable),\n                      ↑i ∈ p.zeroSet →\n                        ‖ClusterSkeleton.BoundaryTangency.drift S hdet ε κ hδ\n                              (fun q => ClusterSkeleton.normalizedPartner q i) p‖ ≤\n                          C * (1 + ClusterSkeleton.AllStrataGrowth.R S p) * ‖ClusterSkeleton.normalizedPartner p i‖",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.amplitude_partial_adjacent",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d),\n  S.Unimodular →\n    ∀ {ε κ δ : ℝ},\n      0 < ε →\n        ∀ {p q : S.Point},\n          q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p →\n            q ∈ ClusterSkeleton.initialTorus S →\n              ∀ (i : Fin d) (j : S.Mutable),\n                (∃ k ∈ p.zeroSet, S.B k ↑j ≠ 0) →\n                  (fderiv ℝ (ClusterSkeleton.TorusLiouvilleDynamics.amplitude S ε κ ↑j)\n                        (ClusterSkeleton.TorusCorrection.A S q))\n                      (Pi.single i 1) =\n                    0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "q ∈ ClusterSkeleton.initialTorus S",
+         "type_truncated": false
+        },
+        {
+         "name": "hj",
+         "type": "∃ k ∈ p.zeroSet, S.B k ↑j ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.amplitude_partial_nonadjacent",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (ε κ : ℝ) (a : Fin d → ℝ) (i j : Fin d),\n  j ≠ i → S.B j i = 0 → (fderiv ℝ (ClusterSkeleton.TorusLiouvilleDynamics.amplitude S ε κ j) a) (Pi.single i 1) = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hji",
+         "type": "j ≠ i",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "S.B j i = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.amplitude_partial_self",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d),\n  S.Unimodular →\n    ∀ {ε κ δ : ℝ},\n      0 < ε →\n        2 * ε + 1 ≤ κ →\n          0 < δ →\n            ∀ {p q : S.Point},\n              q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p →\n                q ∈ ClusterSkeleton.initialTorus S →\n                  ∀ (i : S.Mutable),\n                    ↑i ∈ p.zeroSet →\n                      (fderiv ℝ (ClusterSkeleton.TorusLiouvilleDynamics.amplitude S ε κ ↑i)\n                            (ClusterSkeleton.TorusCorrection.A S q))\n                          (Pi.single (↑i) 1) =\n                        1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "q ∈ ClusterSkeleton.initialTorus S",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.boundaryPerturb_a",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (p : S.Point) (i : S.Mutable) (ha : p.a ↑i = 0) (t : ℂ),\n  (ClusterSkeleton.BoundaryTangency.boundaryPerturb S p i ha t).a = p.a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "p.a ↑i = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.boundaryPerturb_eventually_mem",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (ε κ : ℝ) {δ : ℝ},\n  0 < δ →\n    ∀ (p : S.Point) (i : S.Mutable) (ha : p.a ↑i = 0),\n      ∀ᶠ (t : ℂ) in nhds 0,\n        ClusterSkeleton.BoundaryTangency.boundaryPerturb S p i ha t ∈\n          ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "p.a ↑i = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.boundaryPerturb_partner",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (p : S.Point) (i : S.Mutable) (ha : p.a ↑i = 0) (t : ℂ),\n  ClusterSkeleton.normalizedPartner (ClusterSkeleton.BoundaryTangency.boundaryPerturb S p i ha t) i =\n    ClusterSkeleton.normalizedPartner p i + t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "p.a ↑i = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.boundaryPerturb_zero",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (p : S.Point) (i : S.Mutable) (ha : p.a ↑i = 0),\n  ClusterSkeleton.BoundaryTangency.boundaryPerturb S p i ha 0 = p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "p.a ↑i = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.boundaryPerturb_zeroSet",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (p : S.Point) (i : S.Mutable) (ha : p.a ↑i = 0) (t : ℂ),\n  (ClusterSkeleton.BoundaryTangency.boundaryPerturb S p i ha t).zeroSet = p.zeroSet",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "p.a ↑i = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.contMDiffOn_complexDerivative",
+       "statement": "∀ {n : ℕ} (M : FsFltz.Geometry.SmoothManifold n) {W : (q : M.Point) → M.Tangent q},\n  M.IsSmoothVectorField W →\n    ∀ {U : Set M.Point},\n      IsOpen U →\n        ∀ {f : M.Point → ℂ},\n          ContMDiffOn (modelWithCornersSelf ℝ (FsFltz.Geometry.Model n)) (modelWithCornersSelf ℝ ℂ) (↑⊤) f U →\n            ContMDiffOn (modelWithCornersSelf ℝ (FsFltz.Geometry.Model n)) (modelWithCornersSelf ℝ ℂ) (↑⊤)\n              (fun q => (FsFltz.Geometry.complexDifferential M f q) (W q)) U",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hW",
+         "type": "M.IsSmoothVectorField W",
+         "type_truncated": false
+        },
+        {
+         "name": "hU",
+         "type": "IsOpen U",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "ContMDiffOn (modelWithCornersSelf ℝ (FsFltz.Geometry.Model n)) (modelWithCornersSelf ℝ ℂ) (↑⊤) f U",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ U",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.continuous_boundaryPerturb",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (p : S.Point) (i : S.Mutable) (ha : p.a ↑i = 0),\n  Continuous (ClusterSkeleton.BoundaryTangency.boundaryPerturb S p i ha)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "p.a ↑i = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.continuous_coordinate_drift",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ) (i : Fin d),\n        Continuous fun q =>\n          ((ClusterSkeleton.SmoothAtlas.presentation S hdet).coordinateDifferential i q)\n            (ClusterSkeleton.GlobalLiouvilleField.Z S hdet ε κ hδ q)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.coordinate_tangent",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ) (p : S.Point) (i : Fin d),\n        p.a i = 0 →\n          ((ClusterSkeleton.SmoothAtlas.presentation S hdet).coordinateDifferential i p)\n              (ClusterSkeleton.GlobalLiouvilleField.Z S hdet ε κ hδ p) =\n            0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "p.a i = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.deep_radius",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ) (p q : S.Point),\n        q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p →\n          ∀ (i : S.Mutable),\n            ↑i ∈ p.zeroSet → q.a ↑i ≠ 0 → ClusterSkeleton.GlobalLiouvilleField.L S hdet ε κ hδ q ↑i = -κ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "q.a ↑i ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.deep_radius_torus",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ) {p q : S.Point},\n        q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p →\n          q ∈ ClusterSkeleton.initialTorus S →\n            ∀ (i : S.Mutable), ↑i ∈ p.zeroSet → ClusterSkeleton.GlobalLiouvilleField.L S hdet ε κ hδ q ↑i = -κ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "q ∈ ClusterSkeleton.initialTorus S",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.differential_amplitude_radial",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) (ε κ : ℝ) (q : S.Point)\n  (ht : q ∈ ClusterSkeleton.initialTorus S) (i j : Fin d),\n  (FsFltz.Geometry.differentialCovector (ClusterSkeleton.SmoothAtlas.presentation S hdet).manifold\n        (fun r => ClusterSkeleton.TorusLiouvilleDynamics.amplitude S ε κ j (ClusterSkeleton.TorusCorrection.A S r)) q)\n      (ClusterSkeleton.TorusLiouvilleDynamics.radialTangent S hdet q ht i) =\n    (fderiv ℝ (ClusterSkeleton.TorusLiouvilleDynamics.amplitude S ε κ j) (ClusterSkeleton.TorusCorrection.A S q))\n      (Pi.single i 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "q ∈ ClusterSkeleton.initialTorus S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.differential_nodeLog",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ} (p : S.Point) (i : S.Mutable),\n  ↑i ∈ p.zeroSet →\n    ∀ q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p,\n      ∀ (v : (ClusterSkeleton.SmoothAtlas.presentation S hdet).manifold.Tangent q),\n        (FsFltz.Geometry.complexDifferential (ClusterSkeleton.SmoothAtlas.presentation S hdet).manifold\n              (fun r => ClusterSkeleton.PrimitiveLocalization.nodeLog r i) q)\n            v =\n          (FsFltz.Geometry.complexDifferential (ClusterSkeleton.SmoothAtlas.presentation S hdet).manifold\n                (ClusterSkeleton.BoundaryTangency.nodeProduct S i) q)\n              v /\n            (ClusterSkeleton.BoundaryTangency.nodeProduct S i q - 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.differential_nodeLog_torus",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ} (p : S.Point) (i : S.Mutable),\n  ↑i ∈ p.zeroSet →\n    ∀ q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p,\n      q ∈ ClusterSkeleton.initialTorus S →\n        ∀ (v : (ClusterSkeleton.SmoothAtlas.presentation S hdet).manifold.Tangent q),\n          (FsFltz.Geometry.complexDifferential (ClusterSkeleton.SmoothAtlas.presentation S hdet).manifold\n                (fun r => ClusterSkeleton.PrimitiveLocalization.nodeLog r i) q)\n              v =\n            ∑ j,\n              ↑(S.B (↑i) j) * (((ClusterSkeleton.SmoothAtlas.presentation S hdet).coordinateDifferential j q) v / q.a j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "q ∈ ClusterSkeleton.initialTorus S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.differential_nodeProduct",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {I : Finset (Fin d)},\n  S.Independent I →\n    ∀ (i : S.Mutable),\n      ↑i ∈ I →\n        ∀ q ∈ ClusterSkeleton.candidateChartLocus S I,\n          ∀ (v : (ClusterSkeleton.SmoothAtlas.presentation S hdet).manifold.Tangent q),\n            (FsFltz.Geometry.complexDifferential (ClusterSkeleton.SmoothAtlas.presentation S hdet).manifold\n                  (ClusterSkeleton.BoundaryTangency.nodeProduct S i) q)\n                v =\n              ClusterSkeleton.normalizedPartner q i *\n                  ((ClusterSkeleton.SmoothAtlas.presentation S hdet).coordinateDifferential (↑i) q) v +\n                q.a ↑i * ((ClusterSkeleton.NativeNodePrimitive.nodeDifferential S hdet i q) v).2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hI",
+         "type": "S.Independent I",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ I",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.candidateChartLocus S I",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.local_H_radial",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      0 < δ →\n        ∀ {p q : S.Point},\n          q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p →\n            ∀ (ht : q ∈ ClusterSkeleton.initialTorus S) (i : S.Mutable),\n              ↑i ∈ p.zeroSet →\n                (FsFltz.Geometry.differentialCovector (ClusterSkeleton.SmoothAtlas.presentation S hdet).manifold\n                      (ClusterSkeleton.TorusCorrection.H S ε κ δ) q)\n                    (ClusterSkeleton.TorusLiouvilleDynamics.radialTangent S hdet q ht ↑i) =\n                  ↑(S.D ↑i) * (ClusterSkeleton.PrimitiveLocalization.nodeLog q i).im",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "q ∈ ClusterSkeleton.initialTorus S",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.local_vartheta_deriv",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) {ε κ δ : ℝ},\n  0 < δ →\n    ∀ {p q : S.Point},\n      q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p →\n        ∀ (i : S.Mutable),\n          ↑i ∈ p.zeroSet →\n            deriv (ClusterSkeleton.PrimitiveCutoffs.vartheta δ) (-ClusterSkeleton.exchangeCharacter q ↑i).arg = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.nodeLog_drift",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ) (p q : S.Point),\n        q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p →\n          ∀ (i : S.Mutable),\n            ↑i ∈ p.zeroSet →\n              ClusterSkeleton.BoundaryTangency.drift S hdet ε κ hδ\n                  (fun r => ClusterSkeleton.PrimitiveLocalization.nodeLog r i) q =\n                ClusterSkeleton.PrimitiveLocalization.nodeLog q i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.nodeLog_drift_torus",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ) (p q : S.Point),\n        q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p →\n          q ∈ ClusterSkeleton.initialTorus S →\n            ∀ (i : S.Mutable),\n              ↑i ∈ p.zeroSet →\n                ClusterSkeleton.BoundaryTangency.drift S hdet ε κ hδ\n                    (fun r => ClusterSkeleton.PrimitiveLocalization.nodeLog r i) q =\n                  ClusterSkeleton.PrimitiveLocalization.nodeLog q i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "q ∈ ClusterSkeleton.initialTorus S",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.nodeLog_smooth",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ} (p : S.Point) (i : S.Mutable),\n  ↑i ∈ p.zeroSet →\n    ∀ q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p,\n      ContMDiffAt (modelWithCornersSelf ℝ (FsFltz.Geometry.Model (2 * d))) (modelWithCornersSelf ℝ ℂ) (↑⊤)\n        (fun r => ClusterSkeleton.PrimitiveLocalization.nodeLog r i) q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.nodeProduct_drift",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ) (p q : S.Point),\n        q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p →\n          ∀ (i : S.Mutable),\n            ↑i ∈ p.zeroSet →\n              ClusterSkeleton.BoundaryTangency.drift S hdet ε κ hδ (ClusterSkeleton.BoundaryTangency.nodeProduct S i)\n                  q =\n                (ClusterSkeleton.BoundaryTangency.nodeProduct S i q - 1) *\n                  ClusterSkeleton.PrimitiveLocalization.nodeLog q i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.nodeProduct_smooth",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {I : Finset (Fin d)},\n  S.Independent I →\n    ∀ (i : S.Mutable),\n      ↑i ∈ I →\n        ∀ q ∈ ClusterSkeleton.candidateChartLocus S I,\n          ContMDiffAt (modelWithCornersSelf ℝ (FsFltz.Geometry.Model (2 * d))) (modelWithCornersSelf ℝ ℂ) (↑⊤)\n            (ClusterSkeleton.BoundaryTangency.nodeProduct S i) q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hI",
+         "type": "S.Independent I",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ I",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.candidateChartLocus S I",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.row_real_drift_torus",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      0 < δ →\n        ∀ {p q : S.Point},\n          q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p →\n            q ∈ ClusterSkeleton.initialTorus S →\n              ∀ (i : S.Mutable),\n                ↑i ∈ p.zeroSet →\n                  ∑ j,\n                      ↑(S.B (↑i) j) *\n                        (ClusterSkeleton.TorusLiouvilleDynamics.logarithmicComponents S hdet ε κ δ q j).re =\n                    (ClusterSkeleton.PrimitiveLocalization.nodeLog q i).re",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "_hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "q ∈ ClusterSkeleton.LocalPrimitive.neighborhood S ε κ δ p",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "q ∈ ClusterSkeleton.initialTorus S",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "↑i ∈ p.zeroSet",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.vartheta_deriv_one",
+       "statement": "∀ {δ t : ℝ},\n  0 < δ →\n    |t| < ClusterSkeleton.PrimitiveCutoffs.angularRadius δ / 2 →\n      deriv (ClusterSkeleton.PrimitiveCutoffs.vartheta δ) t = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "|t| < ClusterSkeleton.PrimitiveCutoffs.angularRadius δ / 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.zero_coordinate_tangent",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ) (p : S.Point) (i : S.Mutable),\n        p.a ↑i = 0 →\n          ((ClusterSkeleton.SmoothAtlas.presentation S hdet).coordinateDifferential (↑i) p)\n              (ClusterSkeleton.GlobalLiouvilleField.Z S hdet ε κ hδ p) =\n            0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "p.a ↑i = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.BoundaryTangency.zero_coordinate_tangent_of_partner_ne_zero",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) (hdet : S.Unimodular) {ε κ δ : ℝ},\n  0 < ε →\n    2 * ε + 1 ≤ κ →\n      ∀ (hδ : 0 < δ) (p : S.Point) (i : S.Mutable),\n        p.a ↑i = 0 →\n          ClusterSkeleton.normalizedPartner p i ≠ 0 →\n            ((ClusterSkeleton.SmoothAtlas.presentation S hdet).coordinateDifferential (↑i) p)\n                (ClusterSkeleton.GlobalLiouvilleField.Z S hdet ε κ hδ p) =\n              0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hdet",
+         "type": "S.Unimodular",
+         "type_truncated": false
+        },
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε + 1 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hδ",
+         "type": "0 < δ",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "p.a ↑i = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "ClusterSkeleton.normalizedPartner p i ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.CapAngularTangency.amplitude_fderiv_zero_of_unit",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) {ε κ : ℝ},\n  0 < ε →\n    2 * ε < κ →\n      ∀ (p : S.Point) (i : Fin d),\n        ‖p.a i‖ = 1 →\n          ∀ (u : Fin d → ℝ),\n            (fderiv ℝ (ClusterSkeleton.TorusLiouvilleDynamics.amplitude S ε κ i)\n                  (ClusterSkeleton.LocalAngularDynamics.maskedLogs S p.zeroSet p))\n                u =\n              0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "‖p.a i‖ = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ClusterSkeleton.CapAngularTangency.angularRhs_eq_zero",
+       "statement": "∀ {d : ℕ} (S : ClusterSkeleton.Seed d) {ε κ : ℝ},\n  0 < ε →\n    2 * ε < κ →\n      ∀ (δ : ℝ) {p : S.Point},\n        p ∈ ClusterSkeleton.coordinateCap S →\n          ∀ (j : Fin d), ClusterSkeleton.LocalAngularDynamics.angularRhs S ε κ δ p p j = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hε",
+         "type": "0 < ε",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "2 * ε < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "p ∈ ClusterSkeleton.coordinateCap S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 68,
+    "lean_lines": 16170,
+    "build_seconds": 236,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T03:16:45Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52438516985"
+   }
+  }
+ ],
  "IOLIBRI/mo337612-lean": [
   {
    "checked_at": "2026-12-27T20:52:03Z",
