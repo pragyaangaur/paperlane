@@ -1525,6 +1525,32 @@ def declaration_summary(mappings):
     return f"{found} of {len(rows)} mapped {noun} found in the compiled report."
 
 
+def incomplete_panel(groups, results):
+    """Link each incomplete project to its own evidence, including pinned scopes."""
+    if not groups:
+        return ""
+    sections = []
+    for reason, label in coverage.INCOMPLETE_REASONS.items():
+        keys = groups.get(reason, [])
+        if not keys:
+            continue
+        links = []
+        for key in keys:
+            result = results[key]
+            name = result["repo"]
+            if result.get("path"):
+                name += " / " + result["path"]
+            if revision := result.get("commit") or result.get("requested_commit"):
+                name += " · " + revision[:8]
+            links.append(f'<li><a href="lean/{esc(key)}.html">{esc(name)}</a></li>')
+        sections.append(f'<details><summary>{esc(label)} · {len(keys):,}</summary>'
+                        f'<ul>{"".join(links)}</ul></details>')
+    count = sum(map(len, groups.values()))
+    title = "Why was one project check incomplete?" if count == 1 else f"Why were {count:,} project checks incomplete?"
+    return (f'<details class="technical-panel incomplete-projects" id="incomplete-projects">'
+            f'<summary>{title}</summary>{"".join(sections)}</details>')
+
+
 def comparison_panel(comparisons):
     """Group changed outcomes without treating inconclusive checks as regressions."""
     if not comparisons:
@@ -1820,7 +1846,10 @@ def public_overview(out, entries, results, history, archives, base, built):
         times = {h.get("checked_at") for h in history.get(repo, [])} | {result.get("checked_at")}
         daily.update(t[:10] for t in times if t)
     statuses = Counter(results[r]["status"] for r in seen)
-    incomplete = Counter(coverage.incomplete_reason(results[key]) for key in seen if results[key]["status"] == "error")
+    incomplete = {}
+    for key in sorted(seen, key=lambda key: (results[key]["repo"].lower(), key)):
+        if results[key]["status"] == "error":
+            incomplete.setdefault(coverage.incomplete_reason(results[key]), []).append(key)
     latest = {}
     for key in sorted(seen, key=lambda k: (results[k]["checked_at"], k)):
         latest[results[key]["repo"].lower()] = results[key]["status"]
@@ -1831,7 +1860,7 @@ def public_overview(out, entries, results, history, archives, base, built):
                  review=counts["review_records"], comparisons=comparisons, current_papers_by_first_check=cumulative, papers=len(entries), checked=counts["checked"], with_gaps=counts["gaps"],
                  checked_after_explicit_links=len(checked_ids), distinct_receipts=len(receipts), paper_outcomes=paper_outcomes,
                  unlocated=counts["unlocated"], sources=sources, repositories=len(latest), projects=len(seen),
-                 repository_statuses=Counter(latest.values()), project_statuses=statuses, incomplete_project_reasons=incomplete,
+                 repository_statuses=Counter(latest.values()), project_statuses=statuses, incomplete_project_reasons={reason: len(keys) for reason, keys in incomplete.items()},
                  archive_versions=sum(bool(rows) for rows in archives.values()), repository_checks_by_day=trend)
     past = leancheck.load("data/coverage-history.json")
     history_rows = {d: past[d] for d in dates[:-1] if d in past}
@@ -1849,10 +1878,6 @@ def public_overview(out, entries, results, history, archives, base, built):
     bars = "".join(f'<div><strong>{esc(label)}</strong><span>{g["listed"]:,} discovered · {g["checked"]:,} checked ({g["checked"]/g["listed"]:.1%}) · {g["clean"]:,} with a clean build</span><progress value="{g["checked"]}" max="{g["listed"]}"></progress></div>'
                    for source,label in (("arxiv","arXiv"),("hexagon","Hexagon")) if (g := sources.get(source)))
     rows = "".join(f'<div><dt>{esc(simple_status(state))}</dt><dd>{statuses[state]:,}</dd></div>' for state in leancheck.STATUSES)
-    incomplete_rows = "".join(f'<div><dt>{label}</dt><dd>{incomplete[key]:,}</dd></div>'
-                              for key, label in coverage.INCOMPLETE_REASONS.items() if incomplete[key])
-    incomplete_panel = (f'<details class="technical-panel"><summary>Why were {sum(incomplete.values()):,} project checks incomplete?</summary>'
-                        f'<dl class="status-counts">{incomplete_rows}</dl></details>') if incomplete else ""
     outcome_labels = ("Clean build", "Build with gaps", "Build failed", "Timed out", "Incomplete")
     outcome_rows = "".join(f"<div><dt>{label}</dt><dd>{n:,}</dd></div>"
                            for label, n in zip(outcome_labels, paper_outcomes.values()))
@@ -1877,7 +1902,7 @@ def public_overview(out, entries, results, history, archives, base, built):
 <div class="check-trend mono">{columns}</div>
 <h2>{len(seen):,} projects in {stats["repositories"]:,} repositories</h2><dl class="status-counts">{rows}</dl>
 <p>A shared repository can contain independent projects. Each pinned directory and revision has its own result. The chart includes historical repository checks, including projects no longer linked. We track {stats['archive_versions']:,} source archive versions separately.</p>
-{incomplete_panel}
+{incomplete_panel(incomplete, results)}
 {comparison_panel(comparisons)}
 <h2>Download the research dataset</h2>
 <p>One row per paper and matched repository. Includes toolchains, proof gaps and links to build receipts. Source archives are separate.</p>

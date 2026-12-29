@@ -60,7 +60,9 @@ class OverviewTests(unittest.TestCase):
             incomplete = json.loads((dataset / "stats.json").read_text())
             self.assertEqual(incomplete["incomplete_project_reasons"], {"runner": 1})
             self.assertEqual(incomplete["paper_outcomes"]["error"], 2)
-            self.assertIn("Build machine stopped", (root / "stats.html").read_text())
+            page = (root / "stats.html").read_text()
+            self.assertIn("Build machine stopped · 1", page)
+            self.assertIn('href="lean/x/y.html"', page.split('id="incomplete-projects"', 1)[1].split("</ul>", 1)[0])
 
             entries[1][0]["arxiv_id"] = "2610.00001v3"
             entries.append((dict(entries[1][0], id="2610.00002", arxiv_id="2610.00001"), {}))

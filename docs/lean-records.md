@@ -129,7 +129,7 @@ Use the report and badge URLs supplied by the paper API. A repository can host s
 
 The reviewed links in `data/project-links.json` specify a source ID, paper version, citation URL, commit, directory and Lake configuration. The manual **Pinned paper projects** workflow checks up to 12 missing targets per run. Each result and its history are published independently under `data/scoped/`. The renderer checks the project identity and paper version before displaying a badge. A checkout without the requested commit cannot establish a match. A green badge covers the project at that revision. Assessing which statements correspond to the paper requires separate evidence.
 
-In `lean/v1/stats.json`, `projects` and `project_statuses` count linked project reports. The repository totals group by repository name and use its most recent linked check. Downloadable build rows retain the real repository name, project directory, commit and immutable receipt.
+In `lean/v1/stats.json`, `projects` and `project_statuses` count linked project reports. The counts in `incomplete_project_reasons` divide linked project reports with status `error` by the recorded diagnostic. The coverage page links each group to its project reports. The repository totals group by repository name and use its most recent linked check. Downloadable build rows retain the real repository name, project directory, commit and immutable receipt.
 
 ## Statement files and additional targets
 
