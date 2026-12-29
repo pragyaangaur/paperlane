@@ -1225,7 +1225,7 @@ def home_html(cards, base, built):
 def catalogue_html(entries, results, base, built, cards=None):
     cards = catalogue_cards(entries, results) if cards is None else cards
     checked = [row for row in cards if row["checked_at"]]
-    body = f"""<div class="wrap catalog"><header class="issue-head"><h1>Recent <em>checks.</em></h1><p class="lede small">New results from arXiv and Hexagon, updated every day.</p></header>
+    body = f"""<div class="wrap catalog"><header class="issue-head"><h1>Recent <em>checks.</em></h1><p class="lede small">New results from arXiv and Hexagon. <a href="labs.html">OpenAI and Anthropic checks →</a></p></header>
 <div class="catalog-controls"><label class="catalog-search"><span class="sr">Search papers</span><input id="catalog-q" type="search" placeholder="Search by title, author, paper ID or repository" autocomplete="off"></label>
 <div class="catalog-filters mono"><label><span class="sr">Source</span><select id="catalog-source"><option value="">Both sources</option><option value="arxiv">arXiv</option><option value="hexagon">Hexagon</option></select></label><label><span class="sr">Result</span><select id="catalog-status"><option value="checked">Checked papers</option><option value="">All discovered papers</option><option value="builds">Builds</option><option value="sorry">Builds with gaps</option><option value="fails">Does not build</option><option value="timeout">Timed out</option><option value="error">Check incomplete</option><option value="queued">Waiting to check</option><option value="unmatched">No matching check</option><option value="source-only">Lean source files</option><option value="unlocated">Code not found</option></select></label><label><span class="sr">Sort</span><select id="catalog-sort"><option value="checks">Latest checks</option><option value="papers">Newest papers</option></select></label></div></div>
 <div class="catalog-heading mono"><span id="catalog-count" aria-live="polite">{len(checked):,} papers</span><a href="index.html">Check a paper →</a></div>
@@ -1343,7 +1343,7 @@ def catalogue_about(base, built):
 <p>Open the report and use <strong>Cite this check</strong> for a dated observation. Include the project directory, commit or archive checksum and the outcome. A README badge follows the latest result and can change.</p>
 <h2>What if Paperlane finds no code?</h2>
 <p>The search may have missed a repository or a nested project. Send the paper link, exact revision and folder through the correction link on the report. Missing code leaves the build question open.</p>
-<p><a href="stats.html">Coverage and downloads</a> · <a href="reproducibility.html">December study</a> · <a href="llms.txt">Machine-readable guide</a></p>
+<p><a href="stats.html">Coverage and downloads</a> · <a href="labs.html">Lab releases</a> · <a href="reproducibility.html">December study</a> · <a href="llms.txt">Machine-readable guide</a></p>
 <h2 id="feedback">Report feedback</h2>
 <p>When analytics is available, you can rate a public build report and choose what needs improvement. GoatCounter counts these actions by outcome. The feedback buttons send no free text. To share details, review the suggested GitHub issue before posting. Issues are public, so leave out credentials and private links.</p>
 <h2 id="submit">Have a paper?</h2><p><a href="index.html">Enter its link</a> and follow the check as we find the code, run Lean and prepare your result. No account needed. Bookmark the result to return for up to a day after it finishes. You can also <a href="{REPO}/issues/new?title=Lean%20project%20submission">suggest a paper for the public catalogue or report a correction on GitHub</a>.</p>
@@ -1527,6 +1527,86 @@ def comparison_panel(comparisons):
             f' · {len(rows) - flagged} inconclusive</summary>'
             '<p>We flag failures or proof gaps on a different commit in the same project directory. '
             'Open a report to compare the evidence.</p><ul>' + "".join(rows) + '</ul></details>')
+
+
+def lab_reports(out, base, built):
+    """List only inspected declarations in theorem counts. Keep earlier receipts linkable."""
+    from collections import Counter
+    from . import labs
+
+    dataset = out / "lean/v1"
+    folder = dataset / "labs"
+    folder.mkdir(parents=True, exist_ok=True)
+    data = labs.load()
+    latest, past, known = {}, [], {}
+    for check in data["checks"]:
+        key = check["repo"], check["topic"]
+        previously = known.get(key)
+        declarations = [n for group in check["targets"].values() for n in group]
+        new = [] if previously is None else [n for n in declarations if n not in previously]
+        known.setdefault(key, set()).update(declarations)
+        if key in latest:
+            past.append(latest[key])
+        raw = json.dumps(check, ensure_ascii=False, indent=2) + "\n"
+        path = f'lean/v1/labs/{check["id"]}.json'
+        (out / path).write_text(raw)
+        latest[key] = {**check, "baseline": previously is None, "new_names": new,
+                       "receipt": base + "/" + path}
+    current = sorted(latest.values(), key=lambda c: c["checked_at"], reverse=True)
+    counts = Counter(r["status"] for c in current for r in c["rows"])
+    target_count = sum(len(names) for c in current for names in c["targets"].values())
+    totals = dict(targeted=target_count, inspected=sum(counts.values()), standard=counts["standard"],
+                  extra_axioms=counts["extra_axioms"], gaps=counts["gap"])
+    (dataset / "labs.json").write_text(json.dumps(dict(schema=1, generated=built, totals=totals,
+        latest=current, earlier_receipts=[c["receipt"] for c in reversed(past)]), indent=2) + "\n")
+    labels = {"standard": "Standard axioms only", "gap": "Uses sorryAx", "extra_axioms": "Additional axioms"}
+    outcomes = {"setup": "Setup incomplete", "build_failed": "Module build failed",
+                "inspection_failed": "Theorem inspection incomplete", "timeout": "Timed out"}
+
+    def project(c):
+        name = "OpenAI" if c["repo"] == labs.OPENAI else "Anthropic"
+        revision = c["commit"]
+        url = f'https://github.com/{c["repo"]}/tree/{revision}/{c["path"]}'
+        by_name = {r["name"]: r for r in c["rows"]}
+        total = sum(len(names) for names in c["targets"].values())
+        status = outcomes.get(c["outcome"], f"{len(by_name)} of {total} inspected")
+        changes = "First observation" if c["baseline"] else f'{len(c["new_names"])} newly listed here'
+        details = []
+        for module, names in c["targets"].items():
+            details.append(f'<p><a href="{url}/{module.replace(".", "/")}.lean">{esc(module)}</a></p>')
+            for n in names:
+                row = by_name.get(n)
+                label = labels[row["status"]] if row else "Not inspected"
+                axioms = (" · " + esc(", ".join(row["axioms"]) or "No axioms")) if row else ""
+                flag = " · New in this topic" if n in c["new_names"] else ""
+                details.append(f'<p><code>{esc(n)}</code><br>{label}{axioms}{flag}</p>')
+        return f"""<article id="check-{c['id']}" class="lab-check">
+<p class="kicker mono">{name} · {esc(c['checked_at'][:16].replace('T',' '))} UTC</p>
+<h2>{esc(c['title'])}</h2>
+<p><strong>{status}</strong> · {changes}</p>
+<p><a href="{url}">{revision[:8]}</a> · {esc(c.get('toolchain', 'Toolchain unavailable'))} · <a href="{esc(c['run'])}">Build log</a> · <a href="{esc(c['receipt'])}">Receipt</a></p>
+<details class="technical-panel"><summary>Target modules and theorem names ({total})</summary>{''.join(details)}</details></article>"""
+
+    available = {(c["repo"], c["topic"]) for c in current}
+    waiting = [title for repo, topics in ((labs.OPENAI, labs.AREAS), (labs.ANTHROPIC, labs.FOLDERS))
+               for topic, title in topics.items() if (repo, topic) not in available]
+    pending = f'<p>Awaiting a first result for {esc(", ".join(waiting))}.</p>' if waiting else ""
+    earlier = "".join(f'<li><a href="{esc(c["receipt"])}">{esc(c["title"])} · {c["commit"][:8]} · {esc(c["checked_at"][:10])}</a></li>'
+                      for c in reversed(past))
+    archive = f'<details class="technical-panel"><summary>Earlier receipts</summary><ul>{earlier}</ul></details>' if earlier else ""
+    body = f"""<div class="wrap insights"><header class="issue-head">
+<p class="kicker mono">Independent checks · {esc(built)}</p><h1>Lab <em>releases.</em></h1>
+<p class="lede small">Paperlane builds selected Lean modules from <a href="https://github.com/openai/math">OpenAI</a> and <a href="https://github.com/anthropics/formal-math">Anthropic</a> and asks Lean which axioms each named theorem uses.</p></header>
+<dl class="status-counts"><div><dt>Theorems inspected in the latest results</dt><dd>{totals['inspected']} of {target_count}</dd></div>
+<div><dt>Standard axioms only</dt><dd>{counts['standard']}</dd></div>
+<div><dt>Depend on sorryAx</dt><dd>{counts['gap']}</dd></div>
+<div><dt>Other additional axioms</dt><dd>{counts['extra_axioms']}</dd></div></dl>
+<p>A theorem can use any subset of propext, Classical.choice and Quot.sound in the standard group. A build failure leaves the theorem unassessed. These checks do not compare the theorem with the paper or independently replay the kernel.</p>
+<p>Counts cover the latest recorded check per topic, separate from the paper catalogue. A new name can reflect a rename. <a href="lean/v1/labs.json">Download the results</a></p>
+{pending}{''.join(project(c) for c in current)}{archive}</div>"""
+    (out / "labs.html").write_text(page("Lab releases · Paperlane", body, "", built,
+        "Independent checks of named Lean theorems from OpenAI and Anthropic, with pinned commits and axiom lists.",
+        base, path="labs.html", active="checks"))
 
 
 def public_overview(out, entries, results, history, archives, base, built):
@@ -1728,12 +1808,13 @@ def build(days, out, base, built_dt=None, goatcounter=None, lean=None, licences=
     (out / "lean" / "catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, indent=1) + "\n")
     write_build_dataset(out, entries, lean, licences, base)
     public_overview(out, entries, lean, history or {}, source_builds, base, built)
+    lab_reports(out, base, built)
     from . import reproduction
     study = reproduction.article(reproduction.load())
     (out / "reproducibility.html").write_text(page("Can we rebuild the Lean code behind a paper? · Paperlane",
         study, "", built, "A dated analysis of Lean checks across arXiv and Hexagon.", base, path="reproducibility.html"))
     paths += check_directory(out, cards, base, built)
-    paths += ["stats.html", "authors.html", "reproducibility.html"]
+    paths += ["stats.html", "authors.html", "reproducibility.html", "labs.html"]
     # Keep a small ingestion freshness endpoint for the scheduled deploy check.
     (out / "latest.json").write_text(json.dumps({"date": days[0]["date"] if days else None, "catalogue": f"{base}/lean/catalogue.json"}) + "\n")
     (out / "llms.txt").write_text(f"# Paperlane\n\nIndependent Lean build checks for arXiv and Hexagon papers. A passing build records compilation at a specific commit or source archive. It cannot establish that every paper claim was formalized.\n\n## Look up a paper\n\nUse the source and unversioned identifier together. Replace a slash in legacy arXiv IDs with a hyphen. Compare the returned version and project directory to the intended source. Cite the public report, checked date, exact commit or archive checksum and record_url. Report gaps, partial results and missing evidence explicitly. Never infer that unlocated code failed to compile.\n\n- [Example paper JSON]({base}/lean/v1/hexagon/2612.08245.json)\n- [Example Markdown]({base}/p/hexagon-2612.08245.md)\n- [arXiv reports]({base}/arxiv-checks-1.html)\n- [Hexagon reports]({base}/hexagon-checks-1.html)\n- [Coverage and denominators]({base}/stats.html)\n- [Fixed December study]({base}/reproducibility.html)\n\n## Data\n\n- [Compact repository builds, v1]({base}/lean/v1/manifest.json)\n- [All tracked papers]({base}/lean/catalogue.json)\n- [arXiv checks]({base}/lean/papers.json)\n- [Hexagon checks]({base}/lean/hexagon-papers.json)\n- [Source archive checks]({base}/lean/source-builds.json)\n- [Latest checks RSS]({base}/feed.xml)\n- [Method and submission]({base}/about.html)\n")

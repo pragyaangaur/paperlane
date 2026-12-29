@@ -53,3 +53,24 @@ class ReleaseChecks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 labs.validate(self.job, dict(data, rows=rows))
         self.assertEqual(labs.validate(self.job, dict(data, outcome="timeout", rows=[row]))["rows"], [])
+
+    def test_page_counts_theorems_once_and_preserves_failed_history(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import json
+        from paperlane import render
+
+        job = dict(self.job, title="Topic", path="lean", checked_at="2026-12-29T10:00:00+00:00",
+                   run="https://github.com/pragyaangaur/paperlane/actions/runs/123/attempts/1",
+                   outcome="timeout", rows=[], id="a"*64)
+        second = dict(job, id="b"*64, outcome="inspected", targets={"OAI.Geometry.A": ["OAI.a", "OAI.b"]},
+                      rows=[dict(name="OAI.a", status="standard", axioms=[]),
+                            dict(name="OAI.b", status="gap", axioms=["sorryAx"])])
+        with TemporaryDirectory() as tmp, patch.object(labs, "load", return_value={"checks": [job, second]}):
+            root = Path(tmp)
+            render.lab_reports(root, "https://example.org", "2026-12-29")
+            data = json.loads((root / "lean/v1/labs.json").read_text())
+            self.assertEqual(data["totals"], dict(targeted=2, inspected=2, standard=1, extra_axioms=0, gaps=1))
+            self.assertEqual(data["latest"][0]["new_names"], ["OAI.b"])
+            self.assertTrue((root / "lean/v1/labs" / (job["id"] + ".json")).is_file())
+            self.assertIn("Uses sorryAx", (root / "labs.html").read_text())
