@@ -20,6 +20,12 @@ LEAN_FILES = {"lean-toolchain", "lakefile.lean", "lakefile.toml"}
 # Reviewed corrections across versions. A README citation alone can be related work.
 # https://github.com/pragyaangaur/paperlane/issues/1
 UNRELATED_REPOS = {
+    # The sunflower project explicitly excludes the cited orthogoval theorem.
+    ("arxiv", "2210.11961"): {"sproutseeds/sunflower-lean"},
+    # The flow proof borrows a discrete-time argument for a different result.
+    ("arxiv", "2407.00314"): {"giorgiomb/lly-flow-lean"},
+    # The frame experiments compare their result to Faulhuber and Petersen.
+    ("arxiv", "2609.02610"): {"josiahpark/set-of-frames-experiments"},
     # Method citation only, confirmed by the maintainer in issue #2.
     ("arxiv", "2609.22077"): {"alejandrozarco/thomson-n7-log"},
     # Earlier Hexagon metadata included the registry checker or the problem

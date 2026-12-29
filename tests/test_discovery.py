@@ -27,6 +27,17 @@ class DiscoveryTest(unittest.TestCase):
         self.assertFalse(signals.unrelated({"id": "2601.12345"}, repo))
 
 
+    def test_reviewed_related_work_never_enters_the_build_queue(self):
+        for pid, repo in [("2210.11961", "SproutSeeds/sunflower-lean"),
+                          ("2407.00314", "GiorgioMB/LLY-Flow-Lean"),
+                          ("2609.02610", "JosiahPark/Set-of-Frames-Experiments")]:
+            link = {"repo": repo, "lean": True, "lean_paths": ["lean-toolchain", "lakefile.toml"]}
+            paper = {"id": pid, "signals": {"github": [link, {**link, "repo": "author/proof"}]}}
+            days = [{"date": "2026-12-29", "papers": [paper]}]
+            leancheck.canonicalize(days, {})
+            self.assertEqual([j["repo"] for j in leancheck.plan(days, {})], ["author/proof"])
+            self.assertFalse(signals.unrelated({"id": pid, "source": "hexagon"}, repo))
+
     def test_compact_ingestion_preserves_announcement_ids(self):
         day = sample_day()
         compact = signals.compact_announcement(day)
