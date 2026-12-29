@@ -450781,6 +450781,849 @@
    }
   }
  ],
+ "ZackaryLoevseth/q53-smooth-binomial-reduction-lean": [
+  {
+   "checked_at": "2026-12-29T07:19:20Z",
+   "commit": "6706c14501fbaadba1682d77ed943e57129e7f4b",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 69,
+   "declarations": {
+    "theorems": 22,
+    "definitions": 5,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 2,
+   "lean_files": 2,
+   "lean_lines": 554,
+   "toolchain": "leanprover/lean4:v4.37.0-rc1",
+   "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "ZackaryLoevseth/q53-smooth-binomial-reduction-lean",
+    "path": "",
+    "commit": "6706c14501fbaadba1682d77ed943e57129e7f4b",
+    "toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 98,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "source": "pinned revision",
+    "requested_commit": "6706c14501fbaadba1682d77ed943e57129e7f4b",
+    "theorems": 69,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 22,
+     "definitions": 5,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 22,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "Smooth301.Dfactorial",
+       "statement": "∀ {k r s : ℕ}, k = r + s + 1 → Smooth301.D k r * r.factorial * s.factorial = k.factorial",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "k = r + s + 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.candidateComplete",
+       "statement": "∀ {n k r t : ℕ}, k ≤ n → r < k → n = t + r → Smooth301.Smooth k t → Smooth301.Good n k → (r, t) ∈ Smooth301.candidates k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "r < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hnt",
+         "type": "n = t + r",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "Smooth301.Smooth k t",
+         "type_truncated": false
+        },
+        {
+         "name": "good",
+         "type": "Smooth301.Good n k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.certificateSuffices",
+       "statement": "∀ {k : ℕ},\n  (∀ (r t : ℕ), (r, t) ∈ Smooth301.candidates k → 2 * k ≤ t + r → ∃ p, Nat.Prime p ∧ p ≤ k ∧ p ∣ (t + r).choose k) →\n    ∀ {n r t : ℕ}, 2 * k ≤ n → r < k → n = t + r → Smooth301.Smooth k t → ¬Smooth301.Good n k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "cert",
+         "type": "∀ (r t : ℕ), (r, t) ∈ Smooth301.candidates k → 2 * k ≤ t + r → ∃ p, Nat.Prime p ∧ p ≤ k ∧ p ∣ (t + r).choose k",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "2 * k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "r < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hnt",
+         "type": "n = t + r",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "Smooth301.Smooth k t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Smooth301.Good n k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.chooseExactDigit",
+       "statement": "∀ {n p k r t a : ℕ},\n  Nat.Prime p →\n    k ≤ n →\n      n = t + r →\n        p ^ a ∣ t →\n          ¬p ^ (a + 1) ∣ t → ¬p ∣ n.choose k → ∃ j, 0 < j ∧ j < p ∧ k % p ^ (a + 1) ≤ (r + j * p ^ a) % p ^ (a + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "n = t + r",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "p ^ a ∣ t",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "¬p ^ (a + 1) ∣ t",
+         "type_truncated": false
+        },
+        {
+         "name": "good",
+         "type": "¬p ∣ n.choose k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.chooseNoCarry",
+       "statement": "∀ {p n k : ℕ}, Nat.Prime p → k ≤ n → ¬p ∣ n.choose k → ∀ (j : ℕ), 0 < j → n / p ^ j = k / p ^ j + (n - k) / p ^ j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "good",
+         "type": "¬p ∣ n.choose k",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.exactDigit",
+       "statement": "∀ {n p k r t a : ℕ},\n  0 < p →\n    k ≤ n →\n      n = t + r →\n        p ^ a ∣ t →\n          ¬p ^ (a + 1) ∣ t →\n            (∀ (j : ℕ), 0 < j → n / p ^ j = k / p ^ j + (n - k) / p ^ j) →\n              ∃ j, 0 < j ∧ j < p ∧ k % p ^ (a + 1) ≤ (r + j * p ^ a) % p ^ (a + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "nt",
+         "type": "n = t + r",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "p ^ a ∣ t",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "¬p ^ (a + 1) ∣ t",
+         "type_truncated": false
+        },
+        {
+         "name": "no",
+         "type": "∀ (j : ℕ), 0 < j → n / p ^ j = k / p ^ j + (n - k) / p ^ j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.exponentBound",
+       "statement": "∀ {p n k r t : ℕ},\n  Nat.Prime p →\n    k ≤ n → r < k → n = t + r → t ≠ 0 → ¬p ∣ n.choose k → t.factorization p ≤ (Smooth301.D k r).factorization p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "r < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "n = t + r",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "t ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "good",
+         "type": "¬p ∣ n.choose k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.filteredCertificateSuffices",
+       "statement": "∀ {k : ℕ} (F : ℕ × ℕ → Prop) [inst : DecidablePred F],\n  (∀ (r t : ℕ), r < k → 2 * k ≤ t + r → Smooth301.Smooth k t → Smooth301.Good (t + r) k → F (r, t)) →\n    (∀ (r t : ℕ),\n        (r, t) ∈ Finset.filter F (Smooth301.candidates k) →\n          2 * k ≤ t + r → ∃ p, Nat.Prime p ∧ p ≤ k ∧ p ∣ (t + r).choose k) →\n      ∀ {n r t : ℕ}, 2 * k ≤ n → r < k → n = t + r → Smooth301.Smooth k t → ¬Smooth301.Good n k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "necessary",
+         "type": "∀ (r t : ℕ), r < k → 2 * k ≤ t + r → Smooth301.Smooth k t → Smooth301.Good (t + r) k → F (r, t)",
+         "type_truncated": false
+        },
+        {
+         "name": "cert",
+         "type": "∀ (r t : ℕ),\n  (r, t) ∈ Finset.filter F (Smooth301.candidates k) → 2 * k ≤ t + r → ∃ p, Nat.Prime p ∧ p ≤ k ∧ p ∣ (t + r).choose k",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "2 * k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "r < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hnt",
+         "type": "n = t + r",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "Smooth301.Smooth k t",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Smooth301.Good n k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.full",
+       "statement": "∀ {n p k r t s a N : ℕ},\n  0 < p →\n    k ≤ n →\n      k = r + s + 1 →\n        n = t + r →\n          p ^ a ∣ t →\n            a ≤ N →\n              (∀ (j : ℕ), 0 < j → n / p ^ j = k / p ^ j + (n - k) / p ^ j) →\n                Smooth301.V p r N + Smooth301.V p s N + a ≤ Smooth301.V p k N",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "kr",
+         "type": "k = r + s + 1",
+         "type_truncated": false
+        },
+        {
+         "name": "nt",
+         "type": "n = t + r",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "p ^ a ∣ t",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "a ≤ N",
+         "type_truncated": false
+        },
+        {
+         "name": "no",
+         "type": "∀ (j : ℕ), 0 < j → n / p ^ j = k / p ^ j + (n - k) / p ^ j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.goodResidue",
+       "statement": "∀ {n k p j : ℕ}, Nat.Prime p → k ≤ n → 0 < j → Smooth301.Good n k → p ≤ k → k % p ^ j ≤ n % p ^ j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "Nat.Prime p",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hj",
+         "type": "0 < j",
+         "type_truncated": false
+        },
+        {
+         "name": "hgood",
+         "type": "Smooth301.Good n k",
+         "type_truncated": false
+        },
+        {
+         "name": "hpk",
+         "type": "p ≤ k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.no301Quotient",
+       "statement": "∀ {r : ℕ}, r ≤ 300 → ¬301 ∣ Nat.choose 300 r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "r ≤ 300",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "301 ∣ Nat.choose 300 r",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.no43",
+       "statement": "∀ {r : ℕ}, r ≤ 300 → ¬43 ∣ Nat.choose 300 r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "r ≤ 300",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "43 ∣ Nat.choose 300 r",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.primeBound",
+       "statement": "∀ {n k : ℕ},\n  2 ≤ k →\n    2 * k ≤ n →\n      (∀ (r t : ℕ), r < k → n = t + r → Smooth301.Smooth k t → ¬Smooth301.Good n k) →\n        ∃ p, Nat.Prime p ∧ p ≤ max k (n / k) ∧ p ∣ n.choose k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "2 ≤ k",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "2 * k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "row",
+         "type": "∀ (r t : ℕ), r < k → n = t + r → Smooth301.Smooth k t → ¬Smooth301.Good n k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.smoothDvd",
+       "statement": "∀ {n k r t : ℕ}, k ≤ n → r < k → n = t + r → Smooth301.Smooth k t → Smooth301.Good n k → t ∣ Smooth301.D k r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "r < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "n = t + r",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "Smooth301.Smooth k t",
+         "type_truncated": false
+        },
+        {
+         "name": "good",
+         "type": "Smooth301.Good n k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.smoothPartDvd",
+       "statement": "∀ {n k r t u : ℕ},\n  k ≤ n → r < k → n = t + r → t ≠ 0 → Smooth301.Smooth k u → u ∣ t → Smooth301.Good n k → u ∣ Smooth301.D k r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "r < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hnt",
+         "type": "n = t + r",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "t ≠ 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "Smooth301.Smooth k u",
+         "type_truncated": false
+        },
+        {
+         "name": "hut",
+         "type": "u ∣ t",
+         "type_truncated": false
+        },
+        {
+         "name": "good",
+         "type": "Smooth301.Good n k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.Dpos",
+       "statement": "∀ {k r : ℕ}, 0 < k → r < k → 0 < Smooth301.D k r",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "0 < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "r < k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.Vsum",
+       "statement": "∀ (p x N : ℕ), Smooth301.V p x N = ∑ j ∈ Finset.Ico 1 (N + 1), x / p ^ j",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.loseOne",
+       "statement": "∀ {k r s m : ℕ}, k = r + s + 1 → k % m ≤ r % m → r / m + s / m + 1 ≤ k / m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "kr",
+         "type": "k = r + s + 1",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "k % m ≤ r % m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.noCarry",
+       "statement": "∀ {n k m : ℕ}, k ≤ n → n / m = k / m + (n - k) / m → k % m ≤ n % m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "e",
+         "type": "n / m = k / m + (n - k) / m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.pieces",
+       "statement": "∀ {a b m : ℕ}, 0 < m → a / m + b / m ≤ (a + b) / m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "0 < m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.residue",
+       "statement": "∀ {r t m : ℕ}, m ∣ t → (t + r) % m = r % m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "m ∣ t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Smooth301.truncated",
+       "statement": "∀ {n p k r t s a : ℕ},\n  k ≤ n →\n    k = r + s + 1 →\n      n = t + r →\n        p ^ a ∣ t →\n          (∀ (j : ℕ), 0 < j → n / p ^ j = k / p ^ j + (n - k) / p ^ j) →\n            Smooth301.V p r a + Smooth301.V p s a + a ≤ Smooth301.V p k a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "k ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "kr",
+         "type": "k = r + s + 1",
+         "type_truncated": false
+        },
+        {
+         "name": "nt",
+         "type": "n = t + r",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "p ^ a ∣ t",
+         "type_truncated": false
+        },
+        {
+         "name": "no",
+         "type": "∀ (j : ℕ), 0 < j → n / p ^ j = k / p ^ j + (n - k) / p ^ j",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": true
+    },
+    "paper_mappings": null,
+    "lean_files": 2,
+    "lean_lines": 554,
+    "build_seconds": 2,
+    "challenge_sorries": 15,
+    "checked_at": "2026-12-29T07:19:20Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52469792671"
+   }
+  }
+ ],
  "ZackaryLoevseth/q548-chordal-edge-disks-lean": [
   {
    "checked_at": "2026-12-28T01:34:06Z",
