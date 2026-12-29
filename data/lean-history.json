@@ -440238,6 +440238,780 @@
    }
   }
  ],
+ "ZackaryLoevseth/q115-strong-edge-coloring-lean": [
+  {
+   "checked_at": "2026-12-29T07:11:47Z",
+   "commit": "6f7590d9b31f4ec01b3e58cac66eedec796dfa9e",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 59,
+   "declarations": {
+    "theorems": 27,
+    "definitions": 22,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 7,
+   "lean_files": 2,
+   "lean_lines": 917,
+   "toolchain": "leanprover/lean4:v4.37.0-rc1",
+   "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "ZackaryLoevseth/q115-strong-edge-coloring-lean",
+    "path": "",
+    "commit": "6f7590d9b31f4ec01b3e58cac66eedec796dfa9e",
+    "toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 94,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "source": "pinned revision",
+    "requested_commit": "6f7590d9b31f4ec01b3e58cac66eedec796dfa9e",
+    "theorems": 59,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 27,
+     "definitions": 22,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 27,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "Columns.bipartite",
+       "statement": "∀ {V : Type} (E : V → V → Prop) (S side : V → Prop),\n  (∀ (x y : V), S x → S y → E x y → (side x ↔ ¬side y)) → ∃ K, Columns.Kernel E S K",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "bip",
+         "type": "∀ (x y : V), S x → S y → E x y → (side x ↔ ¬side y)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Columns.colour",
+       "statement": "∀ {V : Type} (E : V → V → Prop),\n  (∀ (S : V → Prop), ∃ K, Columns.Kernel E S K) →\n    ∀ (S : V → Prop) (n : ℕ),\n      (∀ (y : V), S y → Columns.AtMost n fun x => S x ∧ E x y) →\n        ∃ c, (∀ (x : V), S x → c x ≤ n) ∧ ∀ (x y : V), S x → S y → E x y → c x ≠ c y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "kernels",
+         "type": "∀ (S : V → Prop), ∃ K, Columns.Kernel E S K",
+         "type_truncated": false
+        },
+        {
+         "name": "degree",
+         "type": "∀ (y : V), S y → Columns.AtMost n fun x => S x ∧ E x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Columns.layers",
+       "statement": "∀ {V : Type} (E : V → V → Prop) (rank : V → ℕ) (side S : V → Prop) (height : ℕ),\n  (∀ (x : V), S x → rank x < height) →\n    (∀ (x y : V), S x → S y → E x y → rank y < rank x ∨ rank x = rank y ∧ (side x ↔ ¬side y)) →\n      ∃ K, Columns.Kernel E S K",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "bound",
+         "type": "∀ (x : V), S x → rank x < height",
+         "type_truncated": false
+        },
+        {
+         "name": "down",
+         "type": "∀ (x y : V), S x → S y → E x y → rank y < rank x ∨ rank x = rank y ∧ (side x ↔ ¬side y)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Columns.preferred_column",
+       "statement": "∀ {V W : Type} (row : V → W) (E : V → V → Prop) (r u v : V → ℕ),\n  (∀ (x : V), 1 ≤ r x ∧ r x + u x + v x ≤ 4) →\n    (∀ (x : V), ¬E x x) →\n      (∀ (x y : V), row x = row y → x ≠ y → E x y) →\n        (∀ (x y z : V), row x ≠ row y → row y = row z → E x y → E x z) →\n          (∀ (y : V), Columns.AtMost 3 fun x => E x y) →\n            (∀ (x y : V), row x ≠ row y → E x y → r x ≤ r y → r y + u x + 2 ≤ r x + u y ∨ r y + v x + 2 ≤ r x + v y) →\n              ∃ c, (∀ (x : V), c x ≤ 3) ∧ ∀ (x y : V), E x y → c x ≠ c y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "size",
+         "type": "∀ (x : V), 1 ≤ r x ∧ r x + u x + v x ≤ 4",
+         "type_truncated": false
+        },
+        {
+         "name": "loopless",
+         "type": "∀ (x : V), ¬E x x",
+         "type_truncated": false
+        },
+        {
+         "name": "clique",
+         "type": "∀ (x y : V), row x = row y → x ≠ y → E x y",
+         "type_truncated": false
+        },
+        {
+         "name": "whole",
+         "type": "∀ (x y z : V), row x ≠ row y → row y = row z → E x y → E x z",
+         "type_truncated": false
+        },
+        {
+         "name": "degree",
+         "type": "∀ (y : V), Columns.AtMost 3 fun x => E x y",
+         "type_truncated": false
+        },
+        {
+         "name": "exchange",
+         "type": "∀ (x y : V), row x ≠ row y → E x y → r x ≤ r y → r y + u x + 2 ≤ r x + u y ∨ r y + v x + 2 ≤ r x + v y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Columns.rows",
+       "statement": "∀ {V W : Type} (row : V → W) (E : V → V → Prop) (rank : V → ℕ) (side : V → Prop) (height : ℕ),\n  (∀ (x : V), rank x < height) →\n    (∀ (x : V), ¬E x x) →\n      (∀ (x y : V), row x = row y → x ≠ y → E x y) →\n        (∀ (x y z : V), row x ≠ row y → row y = row z → E x y → E x z) →\n          (∀ (x y : V), row x ≠ row y → E x y → rank y < rank x ∨ rank x = rank y ∧ (side x ↔ ¬side y)) →\n            ∀ (S : V → Prop), ∃ K, Columns.Kernel E S K",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "bound",
+         "type": "∀ (x : V), rank x < height",
+         "type_truncated": false
+        },
+        {
+         "name": "loopless",
+         "type": "∀ (x : V), ¬E x x",
+         "type_truncated": false
+        },
+        {
+         "name": "clique",
+         "type": "∀ (x y : V), row x = row y → x ≠ y → E x y",
+         "type_truncated": false
+        },
+        {
+         "name": "whole",
+         "type": "∀ (x y z : V), row x ≠ row y → row y = row z → E x y → E x z",
+         "type_truncated": false
+        },
+        {
+         "name": "down",
+         "type": "∀ (x y : V), row x ≠ row y → E x y → rank y < rank x ∨ rank x = rank y ∧ (side x ↔ ¬side y)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.actual_preferred_column_four_colors",
+       "statement": "∀ {A B : Type} [inst : Fintype B] [DecidableEq B] (adj : A → B → Prop) [inst_2 : DecidableRel adj] (slot : B → A),\n  (∀ (b : B), adj (slot b) b) →\n    (∀ (a : A), (Finset.filter (adj a) Finset.univ).card = 4) →\n      ∀ (r u v : B → ℕ),\n        (∀ (b : B), 1 ≤ r b ∧ r b + u b + v b ≤ 4) →\n          (∀ (b d : B),\n              slot b ≠ slot d →\n                Q115.arc adj slot b d → r b ≤ r d → r d + u b + 2 ≤ r b + u d ∨ r d + v b + 2 ≤ r b + v d) →\n            ∃ c,\n              (∀ (b : B), c b ≤ 3) ∧ ∀ (b d : B), b ≠ d → slot b = slot d ∨ adj (slot b) d ∨ adj (slot d) b → c b ≠ c d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hslot",
+         "type": "∀ (b : B), adj (slot b) b",
+         "type_truncated": false
+        },
+        {
+         "name": "degree",
+         "type": "∀ (a : A), (Finset.filter (adj a) Finset.univ).card = 4",
+         "type_truncated": false
+        },
+        {
+         "name": "size",
+         "type": "∀ (b : B), 1 ≤ r b ∧ r b + u b + v b ≤ 4",
+         "type_truncated": false
+        },
+        {
+         "name": "exchange",
+         "type": "∀ (b d : B), slot b ≠ slot d → Q115.arc adj slot b d → r b ≤ r d → r d + u b + 2 ≤ r b + u d ∨ r d + v b + 2 ≤ r b + v d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.arc_loopless",
+       "statement": "∀ {A : Type u_1} {B : Type u_2} [Fintype B] [DecidableEq B] (adj : A → B → Prop) [DecidableRel adj] (slot : B → A)\n  (b : B), ¬Q115.arc adj slot b b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Q115.arc adj slot b b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.arc_row_clique",
+       "statement": "∀ {A : Type u_1} {B : Type u_2} [Fintype B] [DecidableEq B] (adj : A → B → Prop) [DecidableRel adj] (slot : B → A),\n  (∀ (b : B), adj (slot b) b) → ∀ (b d : B), slot b = slot d → b ≠ d → Q115.arc adj slot b d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hslot",
+         "type": "∀ (b : B), adj (slot b) b",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "slot b = slot d",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "b ≠ d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.arc_whole_row",
+       "statement": "∀ {A : Type u_1} {B : Type u_2} [Fintype B] [DecidableEq B] (adj : A → B → Prop) [DecidableRel adj] (slot : B → A)\n  (b d e : B), slot b ≠ slot d → slot d = slot e → Q115.arc adj slot b d → Q115.arc adj slot b e",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hne",
+         "type": "slot b ≠ slot d",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "slot d = slot e",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Q115.arc adj slot b d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.atMost_of_finset_card",
+       "statement": "∀ {V : Type} [DecidableEq V] (s : Finset V) (n : ℕ), s.card ≤ n → Columns.AtMost n fun x => x ∈ s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "s.card ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.atMost_three_actual",
+       "statement": "∀ {A B : Type} [inst : Fintype B] [DecidableEq B] (adj : A → B → Prop) [inst_2 : DecidableRel adj] (slot : B → A),\n  (∀ (b : B), adj (slot b) b) →\n    (∀ (a : A), (Finset.filter (adj a) Finset.univ).card = 4) →\n      ∀ (d : B), Columns.AtMost 3 fun b => Q115.arc adj slot b d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hslot",
+         "type": "∀ (b : B), adj (slot b) b",
+         "type_truncated": false
+        },
+        {
+         "name": "degree",
+         "type": "∀ (a : A), (Finset.filter (adj a) Finset.univ).card = 4",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(fun b => Q115.arc adj slot b d) x✝²",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(fun y => (fun b => Q115.arc adj slot b d) y ∧ y ≠ x✝²) x✝¹",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(fun y => (fun y => (fun b => Q115.arc adj slot b d) y ∧ y ≠ x✝²) y ∧ y ≠ x✝¹) x✝",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(fun y => (fun y => (fun y => (fun b => Q115.arc adj slot b d) y ∧ y ≠ x✝²) y ∧ y ≠ x✝¹) y ∧ y ≠ x✝) x",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.blowup_family_16_colors",
+       "statement": "∀ (a b : Fin 2),\n  (∀ (e : Q115.blowupEdge (Q115.familySize a b)), Q115.familyColor a b e < 16) ∧\n    ∀ (e f : Q115.blowupEdge (Q115.familySize a b)),\n      e ≠ f →\n        Q115.endpointClash (Q115.familySize a b) e f ∨\n            (Q115.blowupEndpoints (Q115.familySize a b) e).1 = (Q115.blowupEndpoints (Q115.familySize a b) f).1 ∨\n              (Q115.blowupEndpoints (Q115.familySize a b) e).1 = (Q115.blowupEndpoints (Q115.familySize a b) f).2 ∨\n                (Q115.blowupEndpoints (Q115.familySize a b) e).2 = (Q115.blowupEndpoints (Q115.familySize a b) f).1 ∨\n                  (Q115.blowupEndpoints (Q115.familySize a b) e).2 = (Q115.blowupEndpoints (Q115.familySize a b) f).2 →\n          Q115.familyColor a b e ≠ Q115.familyColor a b f",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.blowup_family_no_15",
+       "statement": "∀ (a b : Fin 2) (c : Q115.blowupEdge (Q115.familySize a b) → Fin 15),\n  ¬∀ (e f : Q115.blowupEdge (Q115.familySize a b)), e ≠ f → Q115.endpointClash (Q115.familySize a b) e f → c e ≠ c f",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (e f : Q115.blowupEdge (Q115.familySize a b)), e ≠ f → Q115.endpointClash (Q115.familySize a b) e f → c e ≠ c f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.blowup_no_induced_triple",
+       "statement": "∀ (sz : Fin 8 → ℕ) (e f g : Q115.blowupEdge sz),\n  Q115.endpointClash sz e f ∨ Q115.endpointClash sz e g ∨ Q115.endpointClash sz f g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.blowup_opposite_nonconflict",
+       "statement": "∀ (sz : Fin 8 → ℕ) (e f : Q115.blowupEdge sz),\n  f.fst = e.fst + 4 →\n    ¬Q115.endpointClash sz e f ∧\n      (Q115.blowupEndpoints sz e).1 ≠ (Q115.blowupEndpoints sz f).1 ∧\n        (Q115.blowupEndpoints sz e).1 ≠ (Q115.blowupEndpoints sz f).2 ∧\n          (Q115.blowupEndpoints sz e).2 ≠ (Q115.blowupEndpoints sz f).1 ∧\n            (Q115.blowupEndpoints sz e).2 ≠ (Q115.blowupEndpoints sz f).2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "f.fst = e.fst + 4",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.complete44_no_15",
+       "statement": "∀ (c : Fin 4 × Fin 4 → Fin 15), ¬∀ (e f : Fin 4 × Fin 4), e ≠ f → c e ≠ c f",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (e f : Fin 4 × Fin 4), e ≠ f → c e ≠ c f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.conflict_iff_arc",
+       "statement": "∀ {A : Type u_1} {B : Type u_2} [Fintype B] [DecidableEq B] (adj : A → B → Prop) [DecidableRel adj] (slot : B → A),\n  (∀ (b : B), adj (slot b) b) →\n    ∀ (b d : B),\n      b ≠ d → (slot b = slot d ∨ adj (slot b) d ∨ adj (slot d) b ↔ Q115.arc adj slot b d ∨ Q115.arc adj slot d b)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hslot",
+         "type": "∀ (b : B), adj (slot b) b",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "b ≠ d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.cycle_bundle_no_induced_triple",
+       "statement": "∀ (i j k : Fin 8), Q115.bundleClash i j ∨ Q115.bundleClash i k ∨ Q115.bundleClash j k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.cycle_opposite_bundle_compatible",
+       "statement": "∀ (i : Fin 8), ¬Q115.bundleClash i (i + 4) ∧ i ≠ i + 4 ∧ i ≠ i + 5 ∧ i + 1 ≠ i + 4 ∧ i + 1 ≠ i + 5",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.distinct_full_rows_nonconflicting",
+       "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : DecidableEq A] [inst_1 : Fintype B] [DecidableEq B] (adj : A → B → Prop)\n  [inst_3 : DecidableRel adj] (slot : B → A),\n  (∀ (b : B), adj (slot b) b) →\n    (∀ (a : A), (Finset.filter (adj a) Finset.univ).card = 4) →\n      ∀ (b d : B),\n        (Q115.rowSlots slot (slot b)).card = 4 →\n          (Q115.rowSlots slot (slot d)).card = 4 →\n            slot b ≠ slot d → ¬(slot b = slot d ∨ adj (slot b) d ∨ adj (slot d) b)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hslot",
+         "type": "∀ (b : B), adj (slot b) b",
+         "type_truncated": false
+        },
+        {
+         "name": "degree",
+         "type": "∀ (a : A), (Finset.filter (adj a) Finset.univ).card = 4",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "(Q115.rowSlots slot (slot b)).card = 4",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "(Q115.rowSlots slot (slot d)).card = 4",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "slot b ≠ slot d",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "slot b = slot d ∨ adj (slot b) d ∨ adj (slot d) b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.family_edge_count",
+       "statement": "∀ (a b : Fin 2), Fintype.card (Q115.blowupEdge (Q115.familySize a b)) = 32",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.full_row_no_outside_arc",
+       "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : DecidableEq A] [inst_1 : Fintype B] [DecidableEq B] (adj : A → B → Prop)\n  [inst_3 : DecidableRel adj] (slot : B → A),\n  (∀ (b : B), adj (slot b) b) →\n    (∀ (a : A), (Finset.filter (adj a) Finset.univ).card = 4) →\n      ∀ (d : B), (Q115.rowSlots slot (slot d)).card = 4 → ∀ (b : B), slot b ≠ slot d → ¬Q115.arc adj slot b d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hslot",
+         "type": "∀ (b : B), adj (slot b) b",
+         "type_truncated": false
+        },
+        {
+         "name": "degree",
+         "type": "∀ (a : A), (Finset.filter (adj a) Finset.univ).card = 4",
+         "type_truncated": false
+        },
+        {
+         "name": "hfull",
+         "type": "(Q115.rowSlots slot (slot d)).card = 4",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "slot b ≠ slot d",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Q115.arc adj slot b d",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.incoming_erase_neighbors",
+       "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : Fintype B] [inst_1 : DecidableEq B] (adj : A → B → Prop)\n  [inst_2 : DecidableRel adj] (slot : B → A) (d : B),\n  {b | Q115.arc adj slot b d} = (Finset.filter (adj (slot d)) Finset.univ).erase d",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.indegree_exact_three",
+       "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : Fintype B] [inst_1 : DecidableEq B] (adj : A → B → Prop)\n  [inst_2 : DecidableRel adj] (slot : B → A),\n  (∀ (b : B), adj (slot b) b) →\n    (∀ (a : A), (Finset.filter (adj a) Finset.univ).card = 4) → ∀ (d : B), {b | Q115.arc adj slot b d}.card = 3",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hslot",
+         "type": "∀ (b : B), adj (slot b) b",
+         "type_truncated": false
+        },
+        {
+         "name": "degree",
+         "type": "∀ (a : A), (Finset.filter (adj a) Finset.univ).card = 4",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.outside_incoming_count",
+       "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : DecidableEq A] [inst_1 : Fintype B] [inst_2 : DecidableEq B]\n  (adj : A → B → Prop) [inst_3 : DecidableRel adj] (slot : B → A),\n  (∀ (b : B), adj (slot b) b) →\n    (∀ (a : A), (Finset.filter (adj a) Finset.univ).card = 4) →\n      ∀ (d : B), {b | Q115.arc adj slot b d ∧ slot b ≠ slot d}.card = 4 - (Q115.rowSlots slot (slot d)).card",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hslot",
+         "type": "∀ (b : B), adj (slot b) b",
+         "type_truncated": false
+        },
+        {
+         "name": "degree",
+         "type": "∀ (a : A), (Finset.filter (adj a) Finset.univ).card = 4",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Q115.rowSlots_subset_neighbors",
+       "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : DecidableEq A] [inst_1 : Fintype B] [DecidableEq B] (adj : A → B → Prop)\n  [inst_3 : DecidableRel adj] (slot : B → A),\n  (∀ (b : B), adj (slot b) b) → ∀ (a : A), Q115.rowSlots slot a ⊆ Finset.filter (adj a) Finset.univ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hslot",
+         "type": "∀ (b : B), adj (slot b) b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ Q115.rowSlots slot a",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Columns.shrink",
+       "statement": "∀ {V : Type} (A B : V → Prop) (n : ℕ), Columns.AtMost n A → (∀ (x : V), B x → A x) → Columns.AtMost n B",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Columns.AtMost n A",
+         "type_truncated": false
+        },
+        {
+         "name": "sub",
+         "type": "∀ (x : V), B x → A x",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": true
+    },
+    "paper_mappings": null,
+    "lean_files": 2,
+    "lean_lines": 917,
+    "build_seconds": 7,
+    "challenge_sorries": 26,
+    "checked_at": "2026-12-29T07:11:47Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52469792671"
+   }
+  }
+ ],
  "ZackaryLoevseth/q127-elephant-half-moment-transition-lean": [
   {
    "checked_at": "2026-12-29T07:11:23Z",
