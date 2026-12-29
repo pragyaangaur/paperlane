@@ -1110521,6 +1110521,1274 @@
    }
   }
  ],
+ "king-tero/balanced-tree-powers": [
+  {
+   "checked_at": "2026-12-29T08:58:11Z",
+   "commit": "2decedbd63dc8ffb0d23c3cb369e0a99a1cb4ea1",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 2902,
+   "declarations": {
+    "theorems": 933,
+    "definitions": 436,
+    "types": 15,
+    "axioms": 0
+   },
+   "build_seconds": 218,
+   "lean_files": 14,
+   "lean_lines": 55352,
+   "toolchain": "leanprover/lean4:v4.34.1",
+   "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "king-tero/balanced-tree-powers",
+    "path": "",
+    "commit": "2decedbd63dc8ffb0d23c3cb369e0a99a1cb4ea1",
+    "toolchain": "leanprover/lean4:v4.34.1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 306,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 2902,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 933,
+     "definitions": 436,
+     "types": 15,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 933,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "BalancedTreePowers.ArbitrarilySmallLoss.comp_marginal",
+       "statement": "∀ {Ω₁ Ω₂ : BalancedTreePowers.ProbSeq} (π : (j : ℕ) → Ω₁.Ω j → Ω₂.Ω j),\n  (∀ (j : ℕ), BalancedTreePowers.marginal (Ω₁.law j) (π j) = Ω₂.law j) →\n    ∀ {E : (j : ℕ) → Ω₂.Ω j → Prop} {f g : (j : ℕ) → Ω₂.Ω j → ℝ},\n      BalancedTreePowers.ArbitrarilySmallLoss Ω₂ E f g →\n        BalancedTreePowers.ArbitrarilySmallLoss Ω₁ (fun j a => E j (π j a)) (fun j a => f j (π j a)) fun j a =>\n          g j (π j a)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hmarg",
+         "type": "∀ (j : ℕ), BalancedTreePowers.marginal (Ω₁.law j) (π j) = Ω₂.law j",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "BalancedTreePowers.ArbitrarilySmallLoss Ω₂ E f g",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < η",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ArbitrarilySmallLoss.mono_event",
+       "statement": "∀ {S : BalancedTreePowers.ProbSeq} {E' E : (j : ℕ) → S.Ω j → Prop} {f g : (j : ℕ) → S.Ω j → ℝ},\n  BalancedTreePowers.ArbitrarilySmallLoss S E f g →\n    (∀ (j : ℕ) (a : S.Ω j), E' j a → E j a) → BalancedTreePowers.ArbitrarilySmallLoss S E' f g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "BalancedTreePowers.ArbitrarilySmallLoss S E f g",
+         "type_truncated": false
+        },
+        {
+         "name": "hsub",
+         "type": "∀ (j : ℕ) (a : S.Ω j), E' j a → E j a",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < η",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ArbitrarilySmallLoss.of_bounded_expect",
+       "statement": "∀ {S : BalancedTreePowers.ProbSeq} {E : (j : ℕ) → S.Ω j → Prop} {f g : (j : ℕ) → S.Ω j → ℝ} {B : ℝ},\n  0 ≤ B →\n    (∀ (j : ℕ) (a : S.Ω j), E j a → 0 ≤ f j a) →\n      (∀ (j : ℕ) (a : S.Ω j), E j a → 0 < g j a) →\n        (∀ (j : ℕ),\n            (BalancedTreePowers.expect (BalancedTreePowers.restrict (S.law j) (E j)) fun a => f j a / g j a) ≤ B) →\n          BalancedTreePowers.ArbitrarilySmallLoss S E f g",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hB",
+         "type": "0 ≤ B",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "∀ (j : ℕ) (a : S.Ω j), E j a → 0 ≤ f j a",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "∀ (j : ℕ) (a : S.Ω j), E j a → 0 < g j a",
+         "type_truncated": false
+        },
+        {
+         "name": "hexp",
+         "type": "∀ (j : ℕ), (BalancedTreePowers.expect (BalancedTreePowers.restrict (S.law j) (E j)) fun a => f j a / g j a) ≤ B",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < η",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ArbitrarilySmallLoss.subseq",
+       "statement": "∀ {S : BalancedTreePowers.ProbSeq} {E : (j : ℕ) → S.Ω j → Prop} {f g : (j : ℕ) → S.Ω j → ℝ},\n  BalancedTreePowers.ArbitrarilySmallLoss S E f g →\n    ∀ {φ : ℕ → ℕ},\n      StrictMono φ →\n        BalancedTreePowers.ArbitrarilySmallLoss (S.subseq φ) (fun j => E (φ j)) (fun j => f (φ j)) fun j => g (φ j)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "BalancedTreePowers.ArbitrarilySmallLoss S E f g",
+         "type_truncated": false
+        },
+        {
+         "name": "hφ",
+         "type": "StrictMono φ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < η",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.BipartiteGraph.edgeCount_induceFin",
+       "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (H : BalancedTreePowers.BipartiteGraph V) (S : Finset V),\n  BalancedTreePowers.edgeCount (H.induceFin S).graph = BalancedTreePowers.edgeCount (SimpleGraph.induce (↑S) H.graph)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.BipartiteGraph.hasPrescribedCopy_of_induceFin",
+       "statement": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] {H : BalancedTreePowers.BipartiteGraph V}\n  {F : BalancedTreePowers.BipartiteGraph W} {flip : Bool} {S : Finset V},\n  BalancedTreePowers.HasPrescribedCopy (H.induceFin S) F flip → BalancedTreePowers.HasPrescribedCopy H F flip",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hc",
+         "type": "BalancedTreePowers.HasPrescribedCopy (H.induceFin S) F flip",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.BipartiteGraph.isBipartiteWith_sides",
+       "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (H : BalancedTreePowers.BipartiteGraph V) (b : Bool),\n  H.graph.IsBipartiteWith ↑(H.sideFinset b) ↑(H.sideFinset !b)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.BipartiteGraph.proper",
+       "statement": "∀ {V : Type u_1} (self : BalancedTreePowers.BipartiteGraph V) ⦃u v : V⦄, self.graph.Adj u v → self.side u ≠ self.side v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "self.graph.Adj u v",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "self.side u = self.side v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.BipartiteGraph.sum_deg_side_eq_edgeCount",
+       "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (H : BalancedTreePowers.BipartiteGraph V) (b : Bool),\n  ∑ v ∈ H.sideFinset b, H.graph.degree v = BalancedTreePowers.edgeCount H.graph",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ComparisonCfg.hL_d",
+       "statement": "∀ {n q r₀ m t k_d k_u : ℕ} (self : BalancedTreePowers.ComparisonCfg n q r₀ m t k_d k_u) (i : Fin k_d) (v : Fin n),\n  BalancedTreePowers.IsProb (self.L_d i v)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ComparisonCfg.hL_u",
+       "statement": "∀ {n q r₀ m t k_d k_u : ℕ} (self : BalancedTreePowers.ComparisonCfg n q r₀ m t k_d k_u) (i : Fin k_u) (v : Fin n),\n  BalancedTreePowers.IsProb (self.L_u i v)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ComparisonCfg.hm_le_t",
+       "statement": "∀ {n q r₀ m t k_d k_u : ℕ} (self : BalancedTreePowers.ComparisonCfg n q r₀ m t k_d k_u), m ≤ t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ComparisonCfg.hm_pos",
+       "statement": "∀ {n q r₀ m t k_d k_u : ℕ} (self : BalancedTreePowers.ComparisonCfg n q r₀ m t k_d k_u), 1 ≤ m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ComparisonCfg.hr_t",
+       "statement": "∀ {n q r₀ m t k_d k_u : ℕ} (self : BalancedTreePowers.ComparisonCfg n q r₀ m t k_d k_u), r₀ + t = q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.adj_downSubtree_exit",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {u y w z : I},\n  P.tree.Adj u y → w ∈ P.downSubtree u y → P.tree.Adj w z → z ∉ P.downSubtree u y → w = y ∧ z = u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "huy",
+         "type": "P.tree.Adj u y",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "w ∈ P.downSubtree u y",
+         "type_truncated": false
+        },
+        {
+         "name": "hwz",
+         "type": "P.tree.Adj w z",
+         "type_truncated": false
+        },
+        {
+         "name": "hz",
+         "type": "z ∉ P.downSubtree u y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.adj_mem_connComp_of_mem_U",
+       "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {U : Finset I}\n  {u₀ : I}, u₀ ∈ U → ∀ {x w : I}, x ∈ P.connComp U u₀ → P.tree.Adj x w → w ∈ U → w ∈ P.connComp U u₀",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu₀",
+         "type": "u₀ ∈ U",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x ∈ P.connComp U u₀",
+         "type_truncated": false
+        },
+        {
+         "name": "hadj",
+         "type": "P.tree.Adj x w",
+         "type_truncated": false
+        },
+        {
+         "name": "hwU",
+         "type": "w ∈ U",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.bSet_downSubtree_eq",
+       "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) (origin u : I)\n  (q : ℕ),\n  P.bSet q (P.downSubtree origin u) = P.bVert q u + ∑ c ∈ P.children origin u, P.bSet q (P.downSubtree origin c)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.biUnion_compsOf",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) (S : Finset I),\n  (P.compsOf S).biUnion id = S",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.boundaryExt_mem_newComp",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I)\n  {D D' U : Finset I},\n  D' ⊆ D →\n    U ∈ P.compsOf (Finset.univ \\ D) →\n      ∀ {u y : I}, u ∈ U → y ∈ P.boundaryExt U → y ∉ D' → y ∈ P.compOf (Finset.univ \\ D') u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hsub",
+         "type": "D' ⊆ D",
+         "type_truncated": false
+        },
+        {
+         "name": "hU",
+         "type": "U ∈ P.compsOf (Finset.univ \\ D)",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "u ∈ U",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "y ∈ P.boundaryExt U",
+         "type_truncated": false
+        },
+        {
+         "name": "hy_notD'",
+         "type": "y ∉ D'",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.boundaryExt_subset_of_oldComp",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {D U : Finset I},\n  U ∈ P.compsOf (Finset.univ \\ D) → ∀ {y : I}, y ∈ P.boundaryExt U → y ∈ D",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hU",
+         "type": "U ∈ P.compsOf (Finset.univ \\ D)",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "y ∈ P.boundaryExt U",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.boundaryNbr_adj",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {U : Finset I}\n  (hU : P.IsConnectedSub U) (y : ↥(P.boundaryExt U)), P.tree.Adj ↑(P.boundaryNbr hU y) ↑y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hU",
+         "type": "P.IsConnectedSub U",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.boundaryNbr_injective_of_not_hasTwoExtNbrs",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {U : Finset I}\n  (hU : P.IsConnectedSub U), ¬P.HasTwoExtNbrs U → Function.Injective (P.boundaryNbr hU)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hU",
+         "type": "P.IsConnectedSub U",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬P.HasTwoExtNbrs U",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "P.boundaryNbr hU a₁ = P.boundaryNbr hU a₂",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.boundaryNbr_notMem_compAt",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {U : Finset I}\n  (hU : P.IsConnectedSub U) (y : ↥(P.boundaryExt U)), ↑(P.boundaryNbr hU y) ∉ P.compAt hU y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hU",
+         "type": "P.IsConnectedSub U",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "↑(P.boundaryNbr hU y) ∈ P.compAt hU y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.card_downSubtree_child_lt",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {origin u c : I},\n  c ∈ P.children origin u → (P.downSubtree origin c).card < (P.downSubtree origin u).card",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hc",
+         "type": "c ∈ P.children origin u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.card_nbrs_eq_degree",
+       "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) (x : I)\n  [inst_2 : Fintype ↑(P.tree.neighborSet x)], (P.nbrs x).card = P.tree.degree x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.child_notMem_descendant_of_ne",
+       "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I)\n  {origin x x' y c : I},\n  x' ∈ P.downSubtree origin x → x' ≠ x → y ∈ P.children origin x → c ∈ P.children origin x' → y ∉ P.downSubtree origin c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx'",
+         "type": "x' ∈ P.downSubtree origin x",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "x' ≠ x",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "y ∈ P.children origin x",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "c ∈ P.children origin x'",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "y ∈ P.downSubtree origin c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.children_subset_nbrs",
+       "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) (origin x : I),\n  P.children origin x ⊆ P.nbrs x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ P.children origin x✝",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.compAt_card_lt",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {U : Finset I}\n  (hU : P.IsConnectedSub U) (y : ↥(P.boundaryExt U)), (P.compAt hU y).card < Fintype.card I",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hU",
+         "type": "P.IsConnectedSub U",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.compAt_isConnectedSub",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {U : Finset I}\n  (hU : P.IsConnectedSub U) (y : ↥(P.boundaryExt U)), P.IsConnectedSub (P.compAt hU y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hU",
+         "type": "P.IsConnectedSub U",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.compOf_eq_of_mem",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {S : Finset I}\n  {v w : I}, w ∈ P.compOf S v → P.compOf S w = P.compOf S v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "w ∈ P.compOf S v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.compOf_eq_of_mem_compsOf",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {S C : Finset I},\n  C ∈ P.compsOf S → ∀ {v : I}, v ∈ C → P.compOf S v = C",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hC",
+         "type": "C ∈ P.compsOf S",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "v ∈ C",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.compOf_isConnectedSub",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {S : Finset I}\n  {v : I}, v ∈ S → P.IsConnectedSub (P.compOf S v)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hv",
+         "type": "v ∈ S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.compOf_mem_compsOf",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {S : Finset I}\n  {v : I}, v ∈ S → P.compOf S v ∈ P.compsOf S",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hv",
+         "type": "v ∈ S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.compOf_subset",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) (S : Finset I)\n  (v : I), P.compOf S v ⊆ S",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ P.compOf S v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.compl_downSubtree_isAncestorClosed",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {origin v : I},\n  v ≠ origin →\n    P.IsAncestorClosed origin (Finset.univ \\ P.downSubtree origin v) ∧\n      P.parent origin v ∈ Finset.univ \\ P.downSubtree origin v ∧ v ∉ Finset.univ \\ P.downSubtree origin v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hne",
+         "type": "v ≠ origin",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.compsOf_disjoint",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I)\n  {S C₁ C₂ : Finset I}, C₁ ∈ P.compsOf S → C₂ ∈ P.compsOf S → C₁ ≠ C₂ → Disjoint C₁ C₂",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h1",
+         "type": "C₁ ∈ P.compsOf S",
+         "type_truncated": false
+        },
+        {
+         "name": "h2",
+         "type": "C₂ ∈ P.compsOf S",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "C₁ ≠ C₂",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x✝ ⊆ C₁",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x✝ ⊆ C₂",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ x✝",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.compsOf_isConnectedSub",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {S C : Finset I},\n  C ∈ P.compsOf S → P.IsConnectedSub C",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hC",
+         "type": "C ∈ P.compsOf S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.connComp_isConnectedSub",
+       "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {U : Finset I}\n  {u₀ : I}, u₀ ∈ U → P.IsConnectedSub (P.connComp U u₀)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu₀",
+         "type": "u₀ ∈ U",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.connComp_subset",
+       "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {U : Finset I}\n  {u₀ : I}, u₀ ∈ U → P.connComp U u₀ ⊆ U",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hu₀",
+         "type": "u₀ ∈ U",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ P.connComp U u₀",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.depth_topVert_le",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) (root : I)\n  {U : Finset I} (hU : P.IsConnectedSub U) {u : I}, u ∈ U → P.tree.dist root ↑(P.topVert root hU) ≤ P.tree.dist root u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hU",
+         "type": "P.IsConnectedSub U",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "u ∈ U",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.disjoint_compAt",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {U : Finset I}\n  (hU : P.IsConnectedSub U) {y₁ y₂ : ↥(P.boundaryExt U)}, y₁ ≠ y₂ → Disjoint (P.compAt hU y₁) (P.compAt hU y₂)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hU",
+         "type": "P.IsConnectedSub U",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "y₁ ≠ y₂",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x✝ ⊆ P.compAt hU y₁",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x✝ ⊆ P.compAt hU y₂",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ x✝",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.disjoint_compAt_left",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {U : Finset I}\n  (hU : P.IsConnectedSub U) (y : ↥(P.boundaryExt U)), Disjoint U (P.compAt hU y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hU",
+         "type": "P.IsConnectedSub U",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x✝ ⊆ U",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x✝ ⊆ P.compAt hU y",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ x✝",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.dist_adj",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {u v : I},\n  P.tree.Adj u v → P.tree.dist u v = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "P.tree.Adj u v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.dist_eq_zero_iff",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) (u v : I),\n  P.tree.dist u v = 0 ↔ u = v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.dist_parent_add_one",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) (origin : I)\n  {v : I}, v ≠ origin → P.tree.dist origin v = P.tree.dist origin (P.parent origin v) + 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hv",
+         "type": "v ≠ origin",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.dist_triangle",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) (u v w : I),\n  P.tree.dist u w ≤ P.tree.dist u v + P.tree.dist v w",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.downSubtree_card_eq",
+       "statement": "∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) (origin u : I),\n  (P.downSubtree origin u).card = 1 + ∑ c ∈ P.children origin u, (P.downSubtree origin c).card",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.downSubtree_child_ssubset",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) {origin u c : I},\n  c ∈ P.children origin u → P.downSubtree origin c ⊂ P.downSubtree origin u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hc",
+         "type": "c ∈ P.children origin u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.downSubtree_disjoint_children",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I)\n  {origin u c₁ c₂ : I},\n  c₁ ∈ P.children origin u →\n    c₂ ∈ P.children origin u → c₁ ≠ c₂ → Disjoint (P.downSubtree origin c₁) (P.downSubtree origin c₂)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h1",
+         "type": "c₁ ∈ P.children origin u",
+         "type_truncated": false
+        },
+        {
+         "name": "h2",
+         "type": "c₂ ∈ P.children origin u",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "c₁ ≠ c₂",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x✝ ⊆ P.downSubtree origin c₁",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x✝ ⊆ P.downSubtree origin c₂",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ x✝",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "BalancedTreePowers.ConnectedPiece.downSubtree_eq_insert_biUnion_children",
+       "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : BalancedTreePowers.ConnectedPiece I) (origin u : I),\n  P.downSubtree origin u = insert u ((P.children origin u).biUnion fun c => P.downSubtree origin c)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 14,
+    "lean_lines": 55352,
+    "build_seconds": 218,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T08:58:11Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52478374543"
+   }
+  }
+ ],
  "king-tero/box-free-grid-colorings": [
   {
    "checked_at": "2026-12-27T21:49:08Z",
