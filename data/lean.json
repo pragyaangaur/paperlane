@@ -681207,6 +681207,1648 @@
   "checked_at": "2026-12-29T03:28:13Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52438516985"
  },
+ "david44hello/paper_jwst-transmission-exclusion-cones": {
+  "repo": "david44hello/paper_jwst-transmission-exclusion-cones",
+  "path": "lean",
+  "commit": "afef0b977328010f1cde465499212daea09c09e5",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 152,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source": "default branch",
+  "requested_commit": null,
+  "theorems": 562,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 281,
+   "definitions": 36,
+   "types": 0,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 281,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "JwstCone.eq1_brightness_example",
+     "statement": "JwstCone.depthModel ![![1, 4]] ![0, 1 / 10] ![9 / 10, 0] 0 = 4 / 13 \u2227\n  JwstCone.depthModel ![![1, 1]] ![0, 1 / 10] ![9 / 10, 0] 0 = 1 / 10",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.eq1_containment_iff",
+     "statement": "\u2200 {Q : \u2115} (D0min D0max : \u211d) (\u03bcocc \u03bcout : Fin Q \u2192 \u211d),\n  (\u2200 (q : Fin Q), 0 \u2264 \u03bcocc q \u2227 \u03bcocc q \u2264 \u03bcout q) \u2227 \u2211 q, \u03bcout q = 1 \u2227 D0min \u2264 \u2211 q, \u03bcocc q \u2227 \u2211 q, \u03bcocc q \u2264 D0max \u2194\n    JwstCone.IsContainment D0min D0max \u03bcocc (\u03bcout - \u03bcocc)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.eq7_ein_identity",
+     "statement": "\u2200 (\u03c4 : \u211d), 0 < \u03c4 \u2192 JwstCone.ein \u03c4 = Real.log \u03c4 + Real.eulerMascheroniConstant + JwstCone.expIntE1 \u03c4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03c4",
+       "type": "0 < \u03c4",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.eq7_isothermal",
+     "statement": "\u2200 (H \u03c40 R : \u211d),\n  0 < H \u2192\n    0 < \u03c40 \u2192\n      MeasureTheory.IntegrableOn (fun z => 1 - Real.exp (-(\u03c40 * Real.exp (-(z - R) / H)))) (Set.Ioi R)\n          MeasureTheory.volume \u2227\n        \u222b (z : \u211d) in Set.Ioi R, 1 - Real.exp (-(\u03c40 * Real.exp (-(z - R) / H))) = H * JwstCone.ein \u03c40",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hH",
+       "type": "0 < H",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c40",
+       "type": "0 < \u03c40",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.instrument_slab",
+     "statement": "\u2200 {a x r d cloud ref h : \u211d},\n  0 < a \u2192\n    Real.exp a = 1 + Real.exp Real.eulerMascheroniConstant * a \u2192\n      0 \u2264 x \u2192\n        0 < h \u2192\n          r + d = cloud + h * JwstCone.ein x \u2192\n            have \u03ba := Real.exp ((cloud - ref) / h);\n            have \u03c4 := \u03ba * x;\n            have raw := Real.exp ((r - ref) / h);\n            have \u03b1 := Real.exp (d / h);\n            Real.exp (-(a - JwstCone.ein a)) * (\u03ba + Real.exp Real.eulerMascheroniConstant * \u03c4) \u2264 \u03b1 * raw \u2227\n              \u03b1 * raw \u2264 \u03ba + Real.exp Real.eulerMascheroniConstant * \u03c4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "he",
+       "type": "Real.exp a = 1 + Real.exp Real.eulerMascheroniConstant * a",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "0 \u2264 x",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "0 < h",
+       "type_truncated": false
+      },
+      {
+       "name": "hmodel",
+       "type": "r + d = cloud + h * JwstCone.ein x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.remark_L2_nonconvex",
+     "statement": "(\u2200 x \u2208 Set.Icc 0 1, JwstCone.depthModel ![![1, 2]] ![1 / 2, 0] ![(1 - x) / 2, x / 2] 0 = 1 / (2 + x)) \u2227\n  (\u2200 x \u2208 Set.Icc 0 1,\n      HasDerivAt (deriv fun y => (1 - 1 / (2 + y)) ^ 2) ((-2 - 4 * x) / (2 + x) ^ 4) x \u2227\n        (-2 - 4 * x) / (2 + x) ^ 4 < 0) \u2227\n    \u00acConvexOn \u211d (Set.Icc 0 1) fun x => (1 - 1 / (2 + x)) ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.rms_integral",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure \u03a9} [MeasureTheory.IsProbabilityMeasure \u03bc]\n  (R : \u03a9 \u2192 \u211d) (b : \u211d),\n  0 < b \u2192\n    (\u2200\u1d50 (z : \u03a9) \u2202\u03bc, b \u2264 R z) \u2192\n      MeasureTheory.AEStronglyMeasurable R \u03bc \u2192\n        MeasureTheory.Integrable (fun z => R z ^ 2) \u03bc \u2192\n          have m := \u222b (z : \u03a9), R z \u2202\u03bc;\n          have q := \u222b (z : \u03a9), R z ^ 2 \u2202\u03bc;\n          m \u2264 \u221aq \u2227 \u221aq - m \u2264 (\u222b (z : \u03a9), (R z - m) ^ 2 \u2202\u03bc) / (2 * b)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.JwstCone.Proofs.Consequences.2482560324._hygCtx._hyg.8",
+       "type": "MeasureTheory.IsProbabilityMeasure \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 < b",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200\u1d50 (z : \u03a9) \u2202\u03bc, b \u2264 R z",
+       "type_truncated": false
+      },
+      {
+       "name": "hmeas",
+       "type": "MeasureTheory.AEStronglyMeasurable R \u03bc",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "MeasureTheory.Integrable (fun z => R z ^ 2) \u03bc",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.slab_contacts",
+     "statement": "\u2200 {a : \u211d},\n  Real.exp a = 1 + Real.exp Real.eulerMascheroniConstant * a \u2192\n    JwstCone.phi 0 = 1 \u2227\n      JwstCone.phi a = Real.exp (-(a - JwstCone.ein a)) * (1 + Real.exp Real.eulerMascheroniConstant * a)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "he",
+       "type": "Real.exp a = 1 + Real.exp Real.eulerMascheroniConstant * a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm1_charnes_cooper",
+     "statement": "\u2200 {N Q : \u2115} (I : Fin N \u2192 Fin Q \u2192 \u211d) (Dobs \u03c3 : Fin N \u2192 \u211d) (D0min D0max t : \u211d) (\u03bcocc \u03bcunocc : Fin Q \u2192 \u211d),\n  (\u2200 (i : Fin N) (q : Fin Q), 0 < I i q) \u2192\n    JwstCone.IsContainment D0min D0max \u03bcocc \u03bcunocc \u2192\n      \u2200 (i : Fin N),\n        |Dobs i - JwstCone.depthModel I \u03bcocc \u03bcunocc i| \u2264 t * \u03c3 i \u2194\n          (Dobs i - 1 - t * \u03c3 i) * JwstCone.flux I \u03bcocc i + (Dobs i - t * \u03c3 i) * JwstCone.flux I \u03bcunocc i \u2264 0 \u2227\n            -(Dobs i - 1 + t * \u03c3 i) * JwstCone.flux I \u03bcocc i - (Dobs i + t * \u03c3 i) * JwstCone.flux I \u03bcunocc i \u2264 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hI",
+       "type": "\u2200 (i : Fin N) (q : Fin Q), 0 < I i q",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bc",
+       "type": "JwstCone.IsContainment D0min D0max \u03bcocc \u03bcunocc",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm1_farkas",
+     "statement": "\u2200 {N Q : \u2115} (I : Fin N \u2192 Fin Q \u2192 \u211d) (Dobs \u03c3 : Fin N \u2192 \u211d) (D0min D0max t : \u211d),\n  (\u2200 (i : Fin N) (q : Fin Q), 0 < I i q) \u2192\n    \u2200 (yp ym : Fin N \u2192 \u211d) (yhi ylo v : \u211d),\n      (\u2200 (i : Fin N), 0 \u2264 yp i) \u2192\n        (\u2200 (i : Fin N), 0 \u2264 ym i) \u2192\n          0 \u2264 yhi \u2192\n            0 \u2264 ylo \u2192\n              (\u2200 (q : Fin Q),\n                  0 \u2264 \u2211 i, (yp i * (Dobs i - 1 - t * \u03c3 i) - ym i * (Dobs i - 1 + t * \u03c3 i)) * I i q + yhi - ylo + v) \u2192\n                (\u2200 (q : Fin Q), 0 \u2264 \u2211 i, (yp i * (Dobs i - t * \u03c3 i) - ym i * (Dobs i + t * \u03c3 i)) * I i q + v) \u2192\n                  yhi * D0max - ylo * D0min + v < 0 \u2192\n                    \u00ac\u2203 \u03bcocc \u03bcunocc,\n                        JwstCone.IsContainment D0min D0max \u03bcocc \u03bcunocc \u2227\n                          \u2200 (i : Fin N), |Dobs i - JwstCone.depthModel I \u03bcocc \u03bcunocc i| \u2264 t * \u03c3 i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hI",
+       "type": "\u2200 (i : Fin N) (q : Fin Q), 0 < I i q",
+       "type_truncated": false
+      },
+      {
+       "name": "hyp",
+       "type": "\u2200 (i : Fin N), 0 \u2264 yp i",
+       "type_truncated": false
+      },
+      {
+       "name": "hym",
+       "type": "\u2200 (i : Fin N), 0 \u2264 ym i",
+       "type_truncated": false
+      },
+      {
+       "name": "hyhi",
+       "type": "0 \u2264 yhi",
+       "type_truncated": false
+      },
+      {
+       "name": "hylo",
+       "type": "0 \u2264 ylo",
+       "type_truncated": false
+      },
+      {
+       "name": "hocc",
+       "type": "\u2200 (q : Fin Q), 0 \u2264 \u2211 i, (yp i * (Dobs i - 1 - t * \u03c3 i) - ym i * (Dobs i - 1 + t * \u03c3 i)) * I i q + yhi - ylo + v",
+       "type_truncated": false
+      },
+      {
+       "name": "hunocc",
+       "type": "\u2200 (q : Fin Q), 0 \u2264 \u2211 i, (yp i * (Dobs i - t * \u03c3 i) - ym i * (Dobs i + t * \u03c3 i)) * I i q + v",
+       "type_truncated": false
+      },
+      {
+       "name": "hneg",
+       "type": "yhi * D0max - ylo * D0min + v < 0",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2203 \u03bcocc \u03bcunocc,\n  JwstCone.IsContainment D0min D0max \u03bcocc \u03bcunocc \u2227\n    \u2200 (i : Fin N), |Dobs i - JwstCone.depthModel I \u03bcocc \u03bcunocc i| \u2264 t * \u03c3 i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm1_farkas_of_pos",
+     "statement": "\u2200 {N Q : \u2115} (I : Fin N \u2192 Fin Q \u2192 \u211d) (Dobs \u03c3 : Fin N \u2192 \u211d) (D0min D0max t : \u211d),\n  0 < Q \u2192\n    (\u2200 (i : Fin N) (q : Fin Q), 0 < I i q) \u2192\n      (\u2200 (i : Fin N), 0 < \u03c3 i) \u2192\n        0 < D0min \u2192\n          D0min \u2264 D0max \u2192\n            D0max < 1 \u2192\n              0 \u2264 t \u2192\n                0 < JwstCone.sStar I Dobs \u03c3 D0min D0max t \u2192\n                  \u2203 yp ym yhi ylo v,\n                    (\u2200 (i : Fin N), 0 \u2264 yp i) \u2227\n                      (\u2200 (i : Fin N), 0 \u2264 ym i) \u2227\n                        0 \u2264 yhi \u2227\n                          0 \u2264 ylo \u2227\n                            (\u2200 (q : Fin Q),\n                                0 \u2264\n                                  \u2211 i, (yp i * (Dobs i - 1 - t * \u03c3 i) - ym i * (Dobs i - 1 + t * \u03c3 i)) * I i q + yhi -\n                                      ylo +\n                                    v) \u2227\n                              (\u2200 (q : Fin Q),\n                                  0 \u2264 \u2211 i, (yp i * (Dobs i - t * \u03c3 i) - ym i * (Dobs i + t * \u03c3 i)) * I i q + v) \u2227\n                                yhi * D0max - ylo * D0min + v < 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hQ",
+       "type": "0 < Q",
+       "type_truncated": false
+      },
+      {
+       "name": "hI",
+       "type": "\u2200 (i : Fin N) (q : Fin Q), 0 < I i q",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c3",
+       "type": "\u2200 (i : Fin N), 0 < \u03c3 i",
+       "type_truncated": false
+      },
+      {
+       "name": "h0",
+       "type": "0 < D0min",
+       "type_truncated": false
+      },
+      {
+       "name": "h01",
+       "type": "D0min \u2264 D0max",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "D0max < 1",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "0 < JwstCone.sStar I Dobs \u03c3 D0min D0max t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm1_feasible",
+     "statement": "\u2200 {N Q : \u2115} (I : Fin N \u2192 Fin Q \u2192 \u211d) (Dobs \u03c3 : Fin N \u2192 \u211d) (D0min D0max t : \u211d),\n  0 < Q \u2192\n    (\u2200 (i : Fin N) (q : Fin Q), 0 < I i q) \u2192\n      (\u2200 (i : Fin N), 0 < \u03c3 i) \u2192\n        0 < D0min \u2192\n          D0min \u2264 D0max \u2192\n            D0max < 1 \u2192\n              0 \u2264 t \u2192\n                (\u2203 \u03bcocc \u03bcunocc s, JwstCone.SlackFeasible I Dobs \u03c3 D0min D0max t \u03bcocc \u03bcunocc s) \u2227\n                  (\u2200 (\u03bcocc \u03bcunocc : Fin Q \u2192 \u211d) (s : \u211d),\n                      JwstCone.SlackFeasible I Dobs \u03c3 D0min D0max t \u03bcocc \u03bcunocc s \u2192 0 \u2264 s) \u2227\n                    \u2203 \u03bcocc \u03bcunocc,\n                      JwstCone.SlackFeasible I Dobs \u03c3 D0min D0max t \u03bcocc \u03bcunocc (JwstCone.sStar I Dobs \u03c3 D0min D0max t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hQ",
+       "type": "0 < Q",
+       "type_truncated": false
+      },
+      {
+       "name": "hI",
+       "type": "\u2200 (i : Fin N) (q : Fin Q), 0 < I i q",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c3",
+       "type": "\u2200 (i : Fin N), 0 < \u03c3 i",
+       "type_truncated": false
+      },
+      {
+       "name": "h0",
+       "type": "0 < D0min",
+       "type_truncated": false
+      },
+      {
+       "name": "h01",
+       "type": "D0min \u2264 D0max",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "D0max < 1",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm1_strong_duality",
+     "statement": "\u2200 {N Q : \u2115} (I : Fin N \u2192 Fin Q \u2192 \u211d) (Dobs \u03c3 : Fin N \u2192 \u211d) (D0min D0max t : \u211d),\n  0 < Q \u2192\n    (\u2200 (i : Fin N) (q : Fin Q), 0 < I i q) \u2192\n      (\u2200 (i : Fin N), 0 < \u03c3 i) \u2192\n        0 < D0min \u2192\n          D0min \u2264 D0max \u2192\n            D0max < 1 \u2192\n              0 \u2264 t \u2192\n                (\u2203 yp ym yhi ylo w,\n                    JwstCone.SlackDualFeasible I Dobs \u03c3 t yp ym yhi ylo w \u2227\n                      JwstCone.slackDualObjective D0min D0max yhi ylo w = JwstCone.sStar I Dobs \u03c3 D0min D0max t) \u2227\n                  \u2200 (yp ym : Fin N \u2192 \u211d) (yhi ylo w : \u211d),\n                    JwstCone.SlackDualFeasible I Dobs \u03c3 t yp ym yhi ylo w \u2192\n                      JwstCone.slackDualObjective D0min D0max yhi ylo w \u2264 JwstCone.sStar I Dobs \u03c3 D0min D0max t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hQ",
+       "type": "0 < Q",
+       "type_truncated": false
+      },
+      {
+       "name": "hI",
+       "type": "\u2200 (i : Fin N) (q : Fin Q), 0 < I i q",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c3",
+       "type": "\u2200 (i : Fin N), 0 < \u03c3 i",
+       "type_truncated": false
+      },
+      {
+       "name": "h0",
+       "type": "0 < D0min",
+       "type_truncated": false
+      },
+      {
+       "name": "h01",
+       "type": "D0min \u2264 D0max",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "D0max < 1",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm1_tStar_attained",
+     "statement": "\u2200 {N Q : \u2115} (I : Fin N \u2192 Fin Q \u2192 \u211d) (Dobs \u03c3 : Fin N \u2192 \u211d) (D0min D0max : \u211d),\n  0 < Q \u2192\n    (\u2200 (i : Fin N) (q : Fin Q), 0 < I i q) \u2192\n      (\u2200 (i : Fin N), 0 < \u03c3 i) \u2192\n        0 < D0min \u2192\n          D0min \u2264 D0max \u2192\n            D0max < 1 \u2192\n              0 \u2264 JwstCone.tStarTLSE I Dobs \u03c3 D0min D0max \u2227\n                JwstCone.sStar I Dobs \u03c3 D0min D0max (JwstCone.tStarTLSE I Dobs \u03c3 D0min D0max) = 0 \u2227\n                  \u2200 (t : \u211d),\n                    0 \u2264 t \u2192 (JwstCone.sStar I Dobs \u03c3 D0min D0max t = 0 \u2194 JwstCone.tStarTLSE I Dobs \u03c3 D0min D0max \u2264 t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hQ",
+       "type": "0 < Q",
+       "type_truncated": false
+      },
+      {
+       "name": "hI",
+       "type": "\u2200 (i : Fin N) (q : Fin Q), 0 < I i q",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c3",
+       "type": "\u2200 (i : Fin N), 0 < \u03c3 i",
+       "type_truncated": false
+      },
+      {
+       "name": "h0",
+       "type": "0 < D0min",
+       "type_truncated": false
+      },
+      {
+       "name": "h01",
+       "type": "D0min \u2264 D0max",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "D0max < 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm1_within_iff",
+     "statement": "\u2200 {N Q : \u2115} (I : Fin N \u2192 Fin Q \u2192 \u211d) (Dobs \u03c3 : Fin N \u2192 \u211d) (D0min D0max t : \u211d),\n  0 < Q \u2192\n    (\u2200 (i : Fin N) (q : Fin Q), 0 < I i q) \u2192\n      (\u2200 (i : Fin N), 0 < \u03c3 i) \u2192\n        0 < D0min \u2192\n          D0min \u2264 D0max \u2192\n            D0max < 1 \u2192\n              0 \u2264 t \u2192\n                (JwstCone.sStar I Dobs \u03c3 D0min D0max t = 0 \u2194\n                  \u2203 \u03bcocc \u03bcunocc,\n                    JwstCone.IsContainment D0min D0max \u03bcocc \u03bcunocc \u2227\n                      \u2200 (i : Fin N), |Dobs i - JwstCone.depthModel I \u03bcocc \u03bcunocc i| \u2264 t * \u03c3 i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hQ",
+       "type": "0 < Q",
+       "type_truncated": false
+      },
+      {
+       "name": "hI",
+       "type": "\u2200 (i : Fin N) (q : Fin Q), 0 < I i q",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c3",
+       "type": "\u2200 (i : Fin N), 0 < \u03c3 i",
+       "type_truncated": false
+      },
+      {
+       "name": "h0",
+       "type": "0 < D0min",
+       "type_truncated": false
+      },
+      {
+       "name": "h01",
+       "type": "D0min \u2264 D0max",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "D0max < 1",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm2A_gauge",
+     "statement": "\u2200 {N Q : \u2115} (h r0 \u0394r : \u211d),\n  0 < h \u2192\n    \u2200 (K : Fin N \u2192 Fin Q \u2192 \u211d) (c : Fin Q \u2192 \u211d),\n      (\u2200 (i : Fin N), 0 < \u2211 j, K i j * c j) \u2192\n        (\u2200 (i : Fin N),\n            JwstCone.logOpacityRadius h (r0 + \u0394r) K (Real.exp (-\u0394r / h) \u2022 c) i = JwstCone.logOpacityRadius h r0 K c i) \u2227\n          (\u2200 (j : Fin Q), 0 \u2264 c j \u2192 0 \u2264 (Real.exp (-\u0394r / h) \u2022 c) j) \u2227\n            (\u2200 (j j' : Fin Q), c j' \u2260 0 \u2192 (Real.exp (-\u0394r / h) \u2022 c) j / (Real.exp (-\u0394r / h) \u2022 c) j' = c j / c j') \u2227\n              \u2200 (j : Fin Q), (Real.exp (-\u0394r / h) \u2022 c) j = 0 \u2194 c j = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hh",
+       "type": "0 < h",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200 (i : Fin N), 0 < \u2211 j, K i j * c j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm2B_additive_box",
+     "statement": "\u2200 (Dobs Dbase \u0394D \u0394Dmax t \u03c3 : \u211d),\n  |\u0394D| \u2264 \u0394Dmax \u2192 |Dobs - (Dbase + \u0394D)| \u2264 t * \u03c3 \u2192 Dbase \u2208 Set.Icc (Dobs - t * \u03c3 - \u0394Dmax) (Dobs + t * \u03c3 + \u0394Dmax)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u0394",
+       "type": "|\u0394D| \u2264 \u0394Dmax",
+       "type_truncated": false
+      },
+      {
+       "name": "hfit",
+       "type": "|Dobs - (Dbase + \u0394D)| \u2264 t * \u03c3",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm2B_lifting",
+     "statement": "\u2200 {N Q M : \u2115} (K : Fin N \u2192 Fin Q \u2192 \u211d) (allowed : Fin Q \u2192 Prop) (ch : Fin N \u2192 Fin (M + 1)) (robs : Fin N \u2192 \u211d)\n  (\u03b4 : Fin (M + 1) \u2192 \u211d) (h rbar : \u211d),\n  0 < h \u2192\n    ((\u2203 \u0394r,\n        \u0394r 0 = 0 \u2227\n          (\u2200 (m : Fin (M + 1)), |\u0394r m| \u2264 \u03b4 m) \u2227\n            \u2203 r0 c,\n              (\u2200 (j : Fin Q), 0 \u2264 c j) \u2227\n                (\u2200 (j : Fin Q), \u00acallowed j \u2192 c j = 0) \u2227\n                  \u2200 (i : Fin N), 0 < \u2211 j, K i j * c j \u2227 robs i + \u0394r (ch i) = JwstCone.logOpacityRadius h r0 K c i) \u2194\n      \u2203 \u03b1,\n        \u03b1 0 = 1 \u2227\n          (\u2200 (m : Fin (M + 1)), Real.exp (-\u03b4 m / h) \u2264 \u03b1 m \u2227 \u03b1 m \u2264 Real.exp (\u03b4 m / h)) \u2227\n            \u2203 c,\n              (\u2200 (j : Fin Q), 0 \u2264 c j) \u2227\n                (\u2200 (j : Fin Q), \u00acallowed j \u2192 c j = 0) \u2227\n                  \u2200 (i : Fin N), \u03b1 (ch i) * Real.exp ((robs i - rbar) / h) = \u2211 j, K i j * c j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hh",
+       "type": "0 < h",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3A_digits",
+     "statement": "\u2200 (\u03c4s : \u211d),\n  JwstCone.IsKneeRoot \u03c4s \u2192\n    1.0614139952784975 \u2264 \u03c4s \u2227\n      \u03c4s < 1.0614139952784985 \u2227\n        0.2264855299997705 \u2264 \u03c4s - JwstCone.ein \u03c4s \u2227\n          \u03c4s - JwstCone.ein \u03c4s < 0.2264855299997715 \u2227\n            0.7973308796075245 \u2264 Real.exp (-(\u03c4s - JwstCone.ein \u03c4s)) \u2227\n              Real.exp (-(\u03c4s - JwstCone.ein \u03c4s)) < 0.7973308796075255 \u2227\n                0.11324276495 \u2264 (\u03c4s - JwstCone.ein \u03c4s) / 2 \u2227 (\u03c4s - JwstCone.ein \u03c4s) / 2 < 0.11324276505",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03c4s",
+       "type": "JwstCone.IsKneeRoot \u03c4s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3A_kneeGap",
+     "statement": "\u2200 (\u03c4s : \u211d),\n  JwstCone.IsKneeRoot \u03c4s \u2192\n    JwstCone.kneeGap 0 = 0 \u2227\n      Filter.Tendsto JwstCone.kneeGap Filter.atTop (nhds 0) \u2227\n        (\u2200 (\u03c4 : \u211d), 0 \u2264 \u03c4 \u2192 0 \u2264 JwstCone.kneeGap \u03c4) \u2227\n          (\u2200 (\u03c4 : \u211d), 0 \u2264 \u03c4 \u2192 \u03c4 \u2260 \u03c4s \u2192 JwstCone.kneeGap \u03c4 < JwstCone.kneeGap \u03c4s) \u2227\n            JwstCone.kneeGap \u03c4s = \u03c4s - JwstCone.ein \u03c4s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03c4s",
+       "type": "JwstCone.IsKneeRoot \u03c4s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3A_lambertW",
+     "statement": "\u2200 (\u03c4s : \u211d),\n  JwstCone.IsKneeRoot \u03c4s \u2192\n    -\u03c4s - Real.exp (-Real.eulerMascheroniConstant) < -1 \u2227\n      (-\u03c4s - Real.exp (-Real.eulerMascheroniConstant)) * Real.exp (-\u03c4s - Real.exp (-Real.eulerMascheroniConstant)) =\n          -Real.exp (-Real.eulerMascheroniConstant) * Real.exp (-Real.exp (-Real.eulerMascheroniConstant)) \u2227\n        \u2200 w \u2264 -1,\n          w * Real.exp w =\n              -Real.exp (-Real.eulerMascheroniConstant) * Real.exp (-Real.exp (-Real.eulerMascheroniConstant)) \u2192\n            w = -\u03c4s - Real.exp (-Real.eulerMascheroniConstant)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03c4s",
+       "type": "JwstCone.IsKneeRoot \u03c4s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3A_lower_factor",
+     "statement": "\u2200 (\u03c4s : \u211d), JwstCone.IsKneeRoot \u03c4s \u2192 0.7973308796 < Real.exp (-(\u03c4s - JwstCone.ein \u03c4s))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03c4s",
+       "type": "JwstCone.IsKneeRoot \u03c4s",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3A_perspective",
+     "statement": "\u2200 (\u03ba \u03c4l : \u211d),\n  0 < \u03ba \u2192\n    0 \u2264 \u03c4l \u2192\n      IsGreatest {v | \u2203 u, 0 \u2264 u \u2227 v = (JwstCone.phi u - u * JwstCone.phiSlope u) * \u03ba + JwstCone.phiSlope u * \u03c4l}\n          (\u03ba * JwstCone.phi (\u03c4l / \u03ba)) \u2227\n        \u2200 (u : \u211d),\n          0 \u2264 u \u2192\n            u \u2260 \u03c4l / \u03ba \u2192\n              (JwstCone.phi u - u * JwstCone.phiSlope u) * \u03ba + JwstCone.phiSlope u * \u03c4l < \u03ba * JwstCone.phi (\u03c4l / \u03ba)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03ba",
+       "type": "0 < \u03ba",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c4l",
+       "type": "0 \u2264 \u03c4l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3A_phi_deriv",
+     "statement": "\u2200 (\u03c4 : \u211d),\n  0 < \u03c4 \u2192\n    HasDerivAt JwstCone.phi (JwstCone.phi \u03c4 * ((1 - Real.exp (-\u03c4)) / \u03c4)) \u03c4 \u2227\n      0 < JwstCone.phi \u03c4 * ((1 - Real.exp (-\u03c4)) / \u03c4) \u2227\n        HasDerivAt (deriv JwstCone.phi) (JwstCone.phi \u03c4 * Real.exp (-\u03c4) / \u03c4 ^ 2 * (\u03c4 - 1 + Real.exp (-\u03c4))) \u03c4 \u2227\n          0 < JwstCone.phi \u03c4 * Real.exp (-\u03c4) / \u03c4 ^ 2 * (\u03c4 - 1 + Real.exp (-\u03c4))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03c4",
+       "type": "0 < \u03c4",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3A_phi_slope_zero",
+     "statement": "HasDerivAt JwstCone.phi (JwstCone.phiSlope 0) 0",
+     "expanded_statement": "HasFDerivAtFilter JwstCone.phi (ContinuousLinearMap.toSpanSingleton \u211d (JwstCone.phiSlope 0)) (nhds 0 \u00d7\u02e2 pure 0)",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3A_phi_strict",
+     "statement": "StrictMonoOn JwstCone.phi (Set.Ioi 0) \u2227 StrictConvexOn \u211d (Set.Ioi 0) JwstCone.phi",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3A_root_unique",
+     "statement": "\u2203! \u03c4, JwstCone.IsKneeRoot \u03c4",
+     "expanded_statement": "\u2203 x, (fun \u03c4 => JwstCone.IsKneeRoot \u03c4) x \u2227 \u2200 (y : \u211d), (fun \u03c4 => JwstCone.IsKneeRoot \u03c4) y \u2192 y = x",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3A_slab",
+     "statement": "\u2200 (\u03c4s : \u211d),\n  JwstCone.IsKneeRoot \u03c4s \u2192\n    \u2200 (\u03ba \u03c4l : \u211d),\n      0 < \u03ba \u2192\n        0 \u2264 \u03c4l \u2192\n          Real.exp (-(\u03c4s - JwstCone.ein \u03c4s)) * (\u03ba + Real.exp Real.eulerMascheroniConstant * \u03c4l) \u2264\n              \u03ba * JwstCone.phi (\u03c4l / \u03ba) \u2227\n            \u03ba * JwstCone.phi (\u03c4l / \u03ba) \u2264 \u03ba + Real.exp Real.eulerMascheroniConstant * \u03c4l \u2227\n              Real.exp (-(\u03c4s - JwstCone.ein \u03c4s)) * (\u03ba + Real.exp Real.eulerMascheroniConstant * (\u03ba * \u03c4s)) =\n                \u03ba * JwstCone.phi (\u03ba * \u03c4s / \u03ba)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03c4s",
+       "type": "JwstCone.IsKneeRoot \u03c4s",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03ba",
+       "type": "0 < \u03ba",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c4l",
+       "type": "0 \u2264 \u03c4l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3B1_nonisothermal",
+     "statement": "\u2200 (\u03c4 : \u211d \u2192 \u211d) (Rbot Hmin Hmax : \u211d),\n  (\u2200 (z : \u211d), Rbot \u2264 z \u2192 DifferentiableAt \u211d \u03c4 z) \u2192\n    (\u2200 (z : \u211d), Rbot \u2264 z \u2192 0 < \u03c4 z) \u2192\n      StrictAntiOn \u03c4 (Set.Ici Rbot) \u2192\n        Filter.Tendsto \u03c4 Filter.atTop (nhds 0) \u2192\n          0 < Hmin \u2192\n            (\u2200 (z : \u211d), Rbot \u2264 z \u2192 Hmin \u2264 JwstCone.opticalScaleHeight \u03c4 z \u2227 JwstCone.opticalScaleHeight \u03c4 z \u2264 Hmax) \u2192\n              MeasureTheory.IntegrableOn (fun z => 1 - Real.exp (-\u03c4 z)) (Set.Ioi Rbot) MeasureTheory.volume \u2227\n                Hmin * JwstCone.ein (\u03c4 Rbot) \u2264 \u222b (z : \u211d) in Set.Ioi Rbot, 1 - Real.exp (-\u03c4 z) \u2227\n                  \u222b (z : \u211d) in Set.Ioi Rbot, 1 - Real.exp (-\u03c4 z) \u2264 Hmax * JwstCone.ein (\u03c4 Rbot)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hdiff",
+       "type": "\u2200 (z : \u211d), Rbot \u2264 z \u2192 DifferentiableAt \u211d \u03c4 z",
+       "type_truncated": false
+      },
+      {
+       "name": "hpos",
+       "type": "\u2200 (z : \u211d), Rbot \u2264 z \u2192 0 < \u03c4 z",
+       "type_truncated": false
+      },
+      {
+       "name": "hanti",
+       "type": "StrictAntiOn \u03c4 (Set.Ici Rbot)",
+       "type_truncated": false
+      },
+      {
+       "name": "hlim",
+       "type": "Filter.Tendsto \u03c4 Filter.atTop (nhds 0)",
+       "type_truncated": false
+      },
+      {
+       "name": "hHmin",
+       "type": "0 < Hmin",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "\u2200 (z : \u211d), Rbot \u2264 z \u2192 Hmin \u2264 JwstCone.opticalScaleHeight \u03c4 z \u2227 JwstCone.opticalScaleHeight \u03c4 z \u2264 Hmax",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3B2_lifted",
+     "statement": "\u2200 {M : \u2115} (w \u03c4 : Fin M \u2192 \u211d),\n  (\u2200 (\u2113 : Fin M), 0 \u2264 w \u2113) \u2192\n    \u2211 \u2113, w \u2113 = 1 \u2192\n      (\u2200 (\u2113 : Fin M), 0 < \u03c4 \u2113) \u2192\n        \u2200 (Rbot H : \u211d),\n          0 < H \u2192\n            Real.exp ((\u2211 \u2113, w \u2113 * (Rbot + H * JwstCone.ein (\u03c4 \u2113)) - Rbot) / H) = \u220f \u2113, JwstCone.phi (\u03c4 \u2113) ^ w \u2113 \u2227\n              \u220f \u2113, JwstCone.phi (\u03c4 \u2113) ^ w \u2113 \u2264 \u2211 \u2113, w \u2113 * JwstCone.phi (\u03c4 \u2113) \u2227\n                \u2211 \u2113, w \u2113 * JwstCone.phi (\u03c4 \u2113) \u2264 1 + Real.exp Real.eulerMascheroniConstant * \u2211 \u2113, w \u2113 * \u03c4 \u2113",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "\u2200 (\u2113 : Fin M), 0 \u2264 w \u2113",
+       "type_truncated": false
+      },
+      {
+       "name": "hw1",
+       "type": "\u2211 \u2113, w \u2113 = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c4",
+       "type": "\u2200 (\u2113 : Fin M), 0 < \u03c4 \u2113",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "0 < H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3B2_measure",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] (P : MeasureTheory.Measure \u03a9) [MeasureTheory.IsProbabilityMeasure P]\n  (\u03c4 : \u03a9 \u2192 \u211d),\n  Measurable \u03c4 \u2192\n    (\u2200 (\u03c9 : \u03a9), 0 < \u03c4 \u03c9) \u2192\n      MeasureTheory.Integrable \u03c4 P \u2192\n        MeasureTheory.Integrable (fun \u03c9 => Real.log (\u03c4 \u03c9)) P \u2192\n          JwstCone.ein (Real.exp (\u222b (\u03c9 : \u03a9), Real.log (\u03c4 \u03c9) \u2202P)) \u2264 \u222b (\u03c9 : \u03a9), JwstCone.ein (\u03c4 \u03c9) \u2202P \u2227\n            \u222b (\u03c9 : \u03a9), JwstCone.ein (\u03c4 \u03c9) \u2202P \u2264 JwstCone.ein (\u222b (\u03c9 : \u03a9), \u03c4 \u03c9 \u2202P) \u2227\n              Real.exp (\u222b (\u03c9 : \u03a9), JwstCone.ein (\u03c4 \u03c9) \u2202P) \u2264 \u222b (\u03c9 : \u03a9), JwstCone.phi (\u03c4 \u03c9) \u2202P \u2227\n                \u222b (\u03c9 : \u03a9), JwstCone.phi (\u03c4 \u03c9) \u2202P \u2264 1 + Real.exp Real.eulerMascheroniConstant * \u222b (\u03c9 : \u03a9), \u03c4 \u03c9 \u2202P",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.JwstCone.Paper.Statements.2961599118._hygCtx._hyg.14",
+       "type": "MeasureTheory.IsProbabilityMeasure P",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c4m",
+       "type": "Measurable \u03c4",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c4",
+       "type": "\u2200 (\u03c9 : \u03a9), 0 < \u03c4 \u03c9",
+       "type_truncated": false
+      },
+      {
+       "name": "hint",
+       "type": "MeasureTheory.Integrable \u03c4 P",
+       "type_truncated": false
+      },
+      {
+       "name": "hlog",
+       "type": "MeasureTheory.Integrable (fun \u03c9 => Real.log (\u03c4 \u03c9)) P",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3B2_measure_rms",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] (P : MeasureTheory.Measure \u03a9) [MeasureTheory.IsProbabilityMeasure P]\n  (\u03c4 : \u03a9 \u2192 \u211d),\n  Measurable \u03c4 \u2192\n    (\u2200 (\u03c9 : \u03a9), 0 < \u03c4 \u03c9) \u2192\n      MeasureTheory.Integrable \u03c4 P \u2192\n        MeasureTheory.Integrable (fun \u03c9 => Real.log (\u03c4 \u03c9)) P \u2192\n          \u2200 (Rbot H Rstar : \u211d),\n            0 < Rbot \u2192\n              0 < H \u2192\n                0 < Rstar \u2192\n                  MeasureTheory.Integrable (fun \u03c9 => (Rbot + H * JwstCone.ein (\u03c4 \u03c9)) ^ 2) P \u2192\n                    have R := fun \u03c9 => Rbot + H * JwstCone.ein (\u03c4 \u03c9);\n                    have m := \u222b (\u03c9 : \u03a9), R \u03c9 \u2202P;\n                    have q := \u222b (\u03c9 : \u03a9), R \u03c9 ^ 2 \u2202P;\n                    m \u2264 \u221aq \u2227\n                      \u221aq \u2264 m + (\u222b (\u03c9 : \u03a9), (R \u03c9 - m) ^ 2 \u2202P) / (2 * Rbot) \u2227\n                        (Rbot + H * JwstCone.ein (Real.exp (\u222b (\u03c9 : \u03a9), Real.log (\u03c4 \u03c9) \u2202P))) ^ 2 / Rstar ^ 2 \u2264\n                            q / Rstar ^ 2 \u2227\n                          \u221aq \u2264 Rbot + H * JwstCone.ein (\u222b (\u03c9 : \u03a9), \u03c4 \u03c9 \u2202P) + (\u222b (\u03c9 : \u03a9), (R \u03c9 - m) ^ 2 \u2202P) / (2 * Rbot)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.JwstCone.Paper.Statements.706145933._hygCtx._hyg.14",
+       "type": "MeasureTheory.IsProbabilityMeasure P",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c4m",
+       "type": "Measurable \u03c4",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c4",
+       "type": "\u2200 (\u03c9 : \u03a9), 0 < \u03c4 \u03c9",
+       "type_truncated": false
+      },
+      {
+       "name": "hint",
+       "type": "MeasureTheory.Integrable \u03c4 P",
+       "type_truncated": false
+      },
+      {
+       "name": "hlog",
+       "type": "MeasureTheory.Integrable (fun \u03c9 => Real.log (\u03c4 \u03c9)) P",
+       "type_truncated": false
+      },
+      {
+       "name": "hRbot",
+       "type": "0 < Rbot",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "0 < H",
+       "type_truncated": false
+      },
+      {
+       "name": "hRstar",
+       "type": "0 < Rstar",
+       "type_truncated": false
+      },
+      {
+       "name": "hR2",
+       "type": "MeasureTheory.Integrable (fun \u03c9 => (Rbot + H * JwstCone.ein (\u03c4 \u03c9)) ^ 2) P",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3B2_rms",
+     "statement": "\u2200 {M : \u2115} (w \u03c4 : Fin M \u2192 \u211d),\n  (\u2200 (\u2113 : Fin M), 0 \u2264 w \u2113) \u2192\n    \u2211 \u2113, w \u2113 = 1 \u2192\n      (\u2200 (\u2113 : Fin M), 0 < \u03c4 \u2113) \u2192\n        \u2200 (Rbot H Rstar : \u211d),\n          0 < Rbot \u2192\n            0 < H \u2192\n              0 < Rstar \u2192\n                \u2211 \u2113, w \u2113 * (Rbot + H * JwstCone.ein (\u03c4 \u2113)) \u2264 \u221a(\u2211 \u2113, w \u2113 * (Rbot + H * JwstCone.ein (\u03c4 \u2113)) ^ 2) \u2227\n                  \u221a(\u2211 \u2113, w \u2113 * (Rbot + H * JwstCone.ein (\u03c4 \u2113)) ^ 2) \u2264\n                      \u2211 \u2113, w \u2113 * (Rbot + H * JwstCone.ein (\u03c4 \u2113)) +\n                        (\u2211 \u2113, w \u2113 * (H * JwstCone.ein (\u03c4 \u2113)) ^ 2 - (\u2211 \u2113, w \u2113 * (H * JwstCone.ein (\u03c4 \u2113))) ^ 2) /\n                          (2 * Rbot) \u2227\n                    (Rbot + H * JwstCone.ein (\u220f \u2113, \u03c4 \u2113 ^ w \u2113)) ^ 2 / Rstar ^ 2 \u2264\n                        (\u2211 \u2113, w \u2113 * (Rbot + H * JwstCone.ein (\u03c4 \u2113)) ^ 2) / Rstar ^ 2 \u2227\n                      \u221a(\u2211 \u2113, w \u2113 * (Rbot + H * JwstCone.ein (\u03c4 \u2113)) ^ 2) \u2264\n                        Rbot + H * JwstCone.ein (\u2211 \u2113, w \u2113 * \u03c4 \u2113) +\n                          (\u2211 \u2113, w \u2113 * (H * JwstCone.ein (\u03c4 \u2113)) ^ 2 - (\u2211 \u2113, w \u2113 * (H * JwstCone.ein (\u03c4 \u2113))) ^ 2) /\n                            (2 * Rbot)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "\u2200 (\u2113 : Fin M), 0 \u2264 w \u2113",
+       "type_truncated": false
+      },
+      {
+       "name": "hw1",
+       "type": "\u2211 \u2113, w \u2113 = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c4",
+       "type": "\u2200 (\u2113 : Fin M), 0 < \u03c4 \u2113",
+       "type_truncated": false
+      },
+      {
+       "name": "hRbot",
+       "type": "0 < Rbot",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "0 < H",
+       "type_truncated": false
+      },
+      {
+       "name": "hRstar",
+       "type": "0 < Rstar",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3B2_sandwich",
+     "statement": "\u2200 {M : \u2115} (w \u03c4 : Fin M \u2192 \u211d),\n  (\u2200 (\u2113 : Fin M), 0 \u2264 w \u2113) \u2192\n    \u2211 \u2113, w \u2113 = 1 \u2192\n      (\u2200 (\u2113 : Fin M), 0 < \u03c4 \u2113) \u2192\n        JwstCone.ein (\u220f \u2113, \u03c4 \u2113 ^ w \u2113) \u2264 \u2211 \u2113, w \u2113 * JwstCone.ein (\u03c4 \u2113) \u2227\n          \u2211 \u2113, w \u2113 * JwstCone.ein (\u03c4 \u2113) \u2264 JwstCone.ein (\u2211 \u2113, w \u2113 * \u03c4 \u2113)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "\u2200 (\u2113 : Fin M), 0 \u2264 w \u2113",
+       "type_truncated": false
+      },
+      {
+       "name": "hw1",
+       "type": "\u2211 \u2113, w \u2113 = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c4",
+       "type": "\u2200 (\u2113 : Fin M), 0 < \u03c4 \u2113",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3C_cloud_exclusion",
+     "statement": "\u2200 {N Q : \u2115} (\u03c4s h rbar cl : \u211d),\n  JwstCone.IsKneeRoot \u03c4s \u2192\n    0 < h \u2192\n      0 < cl \u2192\n        cl \u2264 Real.exp (-(\u03c4s - JwstCone.ein \u03c4s)) \u2192\n          \u2200 (S : Fin N \u2192 Fin Q \u2192 \u211d),\n            (\u2200 (i : Fin N) (j : Fin Q), 0 \u2264 S i j) \u2192\n              \u2200 (Dminus Dplus : Fin N \u2192 \u211d),\n                (\u2200 (i : Fin N), 0 < Dplus i) \u2192\n                  \u2200 (u v : Fin N \u2192 \u211d),\n                    (\u2200 (i : Fin N), 0 \u2264 u i) \u2192\n                      (\u2200 (i : Fin N), 0 \u2264 v i) \u2192\n                        (\u2200 (j : Fin (Q + 1)),\n                            \u2211 i, Fin.cases 1 (fun k => Real.exp Real.eulerMascheroniConstant * S i k) j * v i \u2264\n                              cl * \u2211 i, Fin.cases 1 (fun k => Real.exp Real.eulerMascheroniConstant * S i k) j * u i) \u2192\n                          \u2211 i, u i * Real.exp ((\u221a(Dplus i) - rbar) / h) <\n                              \u2211 i, v i * Real.exp ((\u221a(max (Dminus i) 0) - rbar) / h) \u2192\n                            \u00ac\u2203 rcloud w r,\n                                (\u2200 (j : Fin Q), 0 \u2264 w j) \u2227\n                                  (\u2200 (i : Fin N), 0 \u2264 r i) \u2227\n                                    (\u2200 (i : Fin N), r i = rcloud + h * JwstCone.ein (\u2211 j, S i j * w j)) \u2227\n                                      \u2200 (i : Fin N), r i ^ 2 \u2208 Set.Icc (max (Dminus i) 0) (Dplus i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03c4s",
+       "type": "JwstCone.IsKneeRoot \u03c4s",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "0 < h",
+       "type_truncated": false
+      },
+      {
+       "name": "hcl",
+       "type": "0 < cl",
+       "type_truncated": false
+      },
+      {
+       "name": "hcl_le",
+       "type": "cl \u2264 Real.exp (-(\u03c4s - JwstCone.ein \u03c4s))",
+       "type_truncated": false
+      },
+      {
+       "name": "hS",
+       "type": "\u2200 (i : Fin N) (j : Fin Q), 0 \u2264 S i j",
+       "type_truncated": false
+      },
+      {
+       "name": "hDp",
+       "type": "\u2200 (i : Fin N), 0 < Dplus i",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "\u2200 (i : Fin N), 0 \u2264 u i",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "\u2200 (i : Fin N), 0 \u2264 v i",
+       "type_truncated": false
+      },
+      {
+       "name": "hcol",
+       "type": "\u2200 (j : Fin (Q + 1)),\n  \u2211 i, Fin.cases 1 (fun k => Real.exp Real.eulerMascheroniConstant * S i k) j * v i \u2264\n    cl * \u2211 i, Fin.cases 1 (fun k => Real.exp Real.eulerMascheroniConstant * S i k) j * u i",
+       "type_truncated": false
+      },
+      {
+       "name": "hgap",
+       "type": "\u2211 i, u i * Real.exp ((\u221a(Dplus i) - rbar) / h) < \u2211 i, v i * Real.exp ((\u221a(max (Dminus i) 0) - rbar) / h)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2203 rcloud w r,\n  (\u2200 (j : Fin Q), 0 \u2264 w j) \u2227\n    (\u2200 (i : Fin N), 0 \u2264 r i) \u2227\n      (\u2200 (i : Fin N), r i = rcloud + h * JwstCone.ein (\u2211 j, S i j * w j)) \u2227\n        \u2200 (i : Fin N), r i ^ 2 \u2208 Set.Icc (max (Dminus i) 0) (Dplus i)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3C_equilibration",
+     "statement": "\u2200 {N Q : \u2115} (K : Fin N \u2192 Fin Q \u2192 \u211d),\n  (\u2200 (i : Fin N) (j : Fin Q), 0 \u2264 K i j) \u2192\n    \u2200 (eplus eminus rlo : Fin N \u2192 \u211d) (s : Fin Q \u2192 \u211d) (cl : \u211d),\n      0 < cl \u2192\n        \u2200 (c : Fin Q \u2192 \u211d),\n          (\u2200 (j : Fin Q), 0 \u2264 c j) \u2192\n            ((\u2200 (i : Fin N),\n                cl * \u2211 j, JwstCone.eqMatHi K eplus s i j * (Real.exp (s j) * c j) \u2264 1 \u2227\n                  -\u2211 j, JwstCone.eqMatLo K rlo s i j * (Real.exp (s j) * c j) \u2264 -Real.exp (eminus i - rlo i)) \u2194\n              \u2200 (i : Fin N), Real.exp (eminus i) \u2264 \u2211 j, K i j * c j \u2227 cl * \u2211 j, K i j * c j \u2264 Real.exp (eplus i))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "\u2200 (i : Fin N) (j : Fin Q), 0 \u2264 K i j",
+       "type_truncated": false
+      },
+      {
+       "name": "hcl",
+       "type": "0 < cl",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "\u2200 (j : Fin Q), 0 \u2264 c j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3C_equilibration_bounds",
+     "statement": "\u2200 {N Q : \u2115} (K : Fin N \u2192 Fin Q \u2192 \u211d),\n  (\u2200 (i : Fin N) (j : Fin Q), 0 \u2264 K i j) \u2192\n    \u2200 (eplus eminus rlo : Fin N \u2192 \u211d) (s : Fin Q \u2192 \u211d),\n      (\u2200 (i : Fin N) (j : Fin Q), 0 < K i j \u2192 Real.log (K i j) - eplus i \u2264 s j) \u2192\n        (\u2200 (i : Fin N), eminus i \u2264 rlo i) \u2192\n          (\u2200 (i : Fin N) (j : Fin Q), 0 < K i j \u2192 Real.log (K i j) - s j \u2264 rlo i) \u2192\n            (\u2200 (i : Fin N) (j : Fin Q), JwstCone.eqMatHi K eplus s i j \u2208 Set.Icc 0 1) \u2227\n              (\u2200 (i : Fin N) (j : Fin Q), JwstCone.eqMatLo K rlo s i j \u2208 Set.Icc 0 1) \u2227\n                \u2200 (i : Fin N), -Real.exp (eminus i - rlo i) \u2208 Set.Icc (-1) 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "\u2200 (i : Fin N) (j : Fin Q), 0 \u2264 K i j",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "\u2200 (i : Fin N) (j : Fin Q), 0 < K i j \u2192 Real.log (K i j) - eplus i \u2264 s j",
+       "type_truncated": false
+      },
+      {
+       "name": "hr",
+       "type": "\u2200 (i : Fin N), eminus i \u2264 rlo i",
+       "type_truncated": false
+      },
+      {
+       "name": "hr'",
+       "type": "\u2200 (i : Fin N) (j : Fin Q), 0 < K i j \u2192 Real.log (K i j) - s j \u2264 rlo i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3C_lift",
+     "statement": "\u2200 (h rbar Dminus Dplus : \u211d),\n  0 < h \u2192\n    0 < Dplus \u2192\n      StrictMonoOn (fun D => Real.exp ((\u221aD - rbar) / h)) (Set.Ici 0) \u2227\n        (\u2200 (D : \u211d),\n            0 \u2264 D \u2192\n              (D \u2208 Set.Icc (max Dminus 0) Dplus \u2194\n                Real.exp ((\u221aD - rbar) / h) \u2208\n                  Set.Icc (Real.exp ((\u221a(max Dminus 0) - rbar) / h)) (Real.exp ((\u221aDplus - rbar) / h)))) \u2227\n          (Dminus \u2264 0 \u2192 Set.Ioc 0 Dplus \u2286 Set.Icc (max Dminus 0) Dplus)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hh",
+       "type": "0 < h",
+       "type_truncated": false
+      },
+      {
+       "name": "hDp",
+       "type": "0 < Dplus",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3C_printed_shifts",
+     "statement": "\u2200 {N Q : \u2115} (K : Fin N \u2192 Fin Q \u2192 \u211d) (eplus eminus : Fin N \u2192 \u211d),\n  (\u2200 (j : Fin Q), \u2203 i, 0 < K i j) \u2192\n    \u2203 s,\n      (\u2200 (i : Fin N) (j : Fin Q), 0 < K i j \u2192 Real.log (K i j) - eplus i \u2264 s j) \u2227\n        (\u2200 (j : Fin Q), \u2203 i, 0 < K i j \u2227 s j = Real.log (K i j) - eplus i) \u2227\n          \u2203 rlo,\n            (\u2200 (i : Fin N), eminus i \u2264 rlo i) \u2227\n              (\u2200 (i : Fin N) (j : Fin Q), 0 < K i j \u2192 Real.log (K i j) - s j \u2264 rlo i) \u2227\n                \u2200 (i : Fin N), rlo i = eminus i \u2228 \u2203 j, 0 < K i j \u2227 rlo i = Real.log (K i j) - s j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hcol",
+       "type": "\u2200 (j : Fin Q), \u2203 i, 0 < K i j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3C_sign",
+     "statement": "\u2200 (Dminus Dplus : \u211d),\n  (Dplus < 0 \u2192 Set.Icc Dminus Dplus \u2229 Set.Ici 0 = \u2205) \u2227\n    (Dplus = 0 \u2192 Dminus \u2264 0 \u2192 Set.Icc Dminus Dplus \u2229 Set.Ici 0 = {0}) \u2227 (Dplus \u2264 0 \u2192 \u2200 D \u2208 Set.Icc Dminus Dplus, \u00ac0 < D)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3C_slab_farkas",
+     "statement": "\u2200 {N Q : \u2115} (K : Fin N \u2192 Fin Q \u2192 \u211d) (eplus eminus : Fin N \u2192 \u211d) (cl : \u211d) (u v : Fin N \u2192 \u211d),\n  (\u2200 (i : Fin N), 0 \u2264 u i) \u2192\n    (\u2200 (i : Fin N), 0 \u2264 v i) \u2192\n      (\u2200 (j : Fin Q), \u2211 i, K i j * v i \u2264 cl * \u2211 i, K i j * u i) \u2192\n        \u2211 i, u i * Real.exp (eplus i) < \u2211 i, v i * Real.exp (eminus i) \u2192\n          \u00ac\u2203 c,\n              (\u2200 (j : Fin Q), 0 \u2264 c j) \u2227\n                \u2200 (i : Fin N), Real.exp (eminus i) \u2264 \u2211 j, K i j * c j \u2227 cl * \u2211 j, K i j * c j \u2264 Real.exp (eplus i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hu",
+       "type": "\u2200 (i : Fin N), 0 \u2264 u i",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "\u2200 (i : Fin N), 0 \u2264 v i",
+       "type_truncated": false
+      },
+      {
+       "name": "hcol",
+       "type": "\u2200 (j : Fin Q), \u2211 i, K i j * v i \u2264 cl * \u2211 i, K i j * u i",
+       "type_truncated": false
+      },
+      {
+       "name": "hgap",
+       "type": "\u2211 i, u i * Real.exp (eplus i) < \u2211 i, v i * Real.exp (eminus i)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2203 c,\n  (\u2200 (j : Fin Q), 0 \u2264 c j) \u2227\n    \u2200 (i : Fin N), Real.exp (eminus i) \u2264 \u2211 j, K i j * c j \u2227 cl * \u2211 j, K i j * c j \u2264 Real.exp (eplus i)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm3C_slab_necessary",
+     "statement": "\u2200 (h rbar Dminus Dplus D k cl : \u211d),\n  0 < h \u2192\n    0 < cl \u2192\n      0 \u2264 D \u2192\n        D \u2208 Set.Icc (max Dminus 0) Dplus \u2192\n          cl * k \u2264 Real.exp ((\u221aD - rbar) / h) \u2227 Real.exp ((\u221aD - rbar) / h) \u2264 k \u2192\n            Real.exp ((\u221a(max Dminus 0) - rbar) / h) \u2264 k \u2227 k \u2264 Real.exp ((\u221aDplus - rbar) / h) / cl",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hh",
+       "type": "0 < h",
+       "type_truncated": false
+      },
+      {
+       "name": "hcl",
+       "type": "0 < cl",
+       "type_truncated": false
+      },
+      {
+       "name": "hD0",
+       "type": "0 \u2264 D",
+       "type_truncated": false
+      },
+      {
+       "name": "hD",
+       "type": "D \u2208 Set.Icc (max Dminus 0) Dplus",
+       "type_truncated": false
+      },
+      {
+       "name": "hslab",
+       "type": "cl * k \u2264 Real.exp ((\u221aD - rbar) / h) \u2227 Real.exp ((\u221aD - rbar) / h) \u2264 k",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm4_ar1",
+     "statement": "\u2200 (N : \u2115) [inst : NeZero N] (\u03c1 : \u211d),\n  0 \u2264 \u03c1 \u2192 \u03c1 < 1 \u2192 \u2200 (hR : (JwstCone.ar1 N \u03c1).IsHermitian), \u221a(JwstCone.lambdaMax hR) \u2264 \u221a((1 + \u03c1) / (1 - \u03c1))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.JwstCone.Paper.Statements.820795647._hygCtx._hyg.11",
+       "type": "NeZero N",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c10",
+       "type": "0 \u2264 \u03c1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c11",
+       "type": "\u03c1 < 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hR",
+       "type": "(JwstCone.ar1 N \u03c1).IsHermitian",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm4_ar1_eigenvalue",
+     "statement": "\u2200 (N : \u2115) (\u03c1 : \u211d),\n  0 \u2264 \u03c1 \u2192 \u03c1 < 1 \u2192 \u2200 (\u03bc : \u211d), Module.End.HasEigenvalue (Matrix.toLin' (JwstCone.ar1 N \u03c1)) \u03bc \u2192 \u03bc \u2264 (1 + \u03c1) / (1 - \u03c1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03c10",
+       "type": "0 \u2264 \u03c1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c11",
+       "type": "\u03c1 < 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bc",
+       "type": "Module.End.HasEigenvalue (Matrix.toLin' (JwstCone.ar1 N \u03c1)) \u03bc",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm4_concentration",
+     "statement": "\u2200 {N : \u2115} [inst : NeZero N] (R A : Matrix (Fin N) (Fin N) \u211d) (hR : R.IsHermitian),\n  R.PosDef \u2192\n    A * A.transpose = R \u2192\n      \u2200 (K : ConvexCone \u211d (EuclideanSpace \u211d (Fin N))),\n        \u2200 \u03bc0 \u2208 K,\n          \u2200 (t : \u211d),\n            0 \u2264 t \u2192\n              (ProbabilityTheory.stdGaussian (EuclideanSpace \u211d (Fin N))).real\n                  {z |\n                    \u222b (x : EuclideanSpace \u211d (Fin N)),\n                          Metric.infDist ((Matrix.toEuclideanLin A) x)\n                            \u2191K \u2202ProbabilityTheory.stdGaussian (EuclideanSpace \u211d (Fin N)) +\n                        t \u2264\n                      Metric.infDist (\u03bc0 + (Matrix.toEuclideanLin A) z) \u2191K} \u2264\n                Real.exp (-t ^ 2 / (2 * JwstCone.lambdaMax hR))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.JwstCone.Paper.Statements.3432828444._hygCtx._hyg.11",
+       "type": "NeZero N",
+       "type_truncated": false
+      },
+      {
+       "name": "hR",
+       "type": "R.IsHermitian",
+       "type_truncated": false
+      },
+      {
+       "name": "hRpd",
+       "type": "R.PosDef",
+       "type_truncated": false
+      },
+      {
+       "name": "hA",
+       "type": "A * A.transpose = R",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bc0",
+       "type": "\u03bc0 \u2208 K",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm4_cone_shift",
+     "statement": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace \u211d E] (K : ConvexCone \u211d E) (\u03bc0 \u03b5 : E),\n  \u03bc0 \u2208 K \u2192 Metric.infDist (\u03bc0 + \u03b5) \u2191K \u2264 Metric.infDist \u03b5 \u2191K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03bc0",
+       "type": "\u03bc0 \u2208 K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm4_from_covariance",
+     "statement": "\u2200 {N : \u2115} [inst : NeZero N] (R : Matrix (Fin N) (Fin N) \u211d) (hR : R.PosDef)\n  (K : ConvexCone \u211d (EuclideanSpace \u211d (Fin N))),\n  \u2200 \u03bc0 \u2208 K,\n    (\u2203 A,\n        A.PosSemidef \u2227\n          A * A.transpose = R \u2227\n            MeasureTheory.Measure.map (\u21d1(Matrix.toEuclideanLin A))\n                  (ProbabilityTheory.stdGaussian (EuclideanSpace \u211d (Fin N))) =\n                ProbabilityTheory.multivariateGaussian 0 R \u2227\n              LipschitzWith (\u221a(JwstCone.lambdaMax \u22ef)).toNNReal fun z =>\n                Metric.infDist ((Matrix.toEuclideanLin A) z) \u2191K) \u2227\n      \u2200 (t : \u211d),\n        0 \u2264 t \u2192\n          (ProbabilityTheory.multivariateGaussian 0 R).real\n              {\u03b5 |\n                \u222b (x : EuclideanSpace \u211d (Fin N)), Metric.infDist x \u2191K \u2202ProbabilityTheory.multivariateGaussian 0 R + t \u2264\n                  Metric.infDist (\u03bc0 + \u03b5) \u2191K} \u2264\n            Real.exp (-t ^ 2 / (2 * JwstCone.lambdaMax \u22ef))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.JwstCone.Paper.Statements.3951246754._hygCtx._hyg.11",
+       "type": "NeZero N",
+       "type_truncated": false
+      },
+      {
+       "name": "hR",
+       "type": "R.PosDef",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bc0",
+       "type": "\u03bc0 \u2208 K",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm4_iid_mean",
+     "statement": "\u2200 {N : \u2115} (K : ConvexCone \u211d (EuclideanSpace \u211d (Fin N))),\n  (\u2191K).Nonempty \u2192\n    \u222b (z : EuclideanSpace \u211d (Fin N)), Metric.infDist z \u2191K \u2202ProbabilityTheory.stdGaussian (EuclideanSpace \u211d (Fin N)) \u2264\n      \u221a\u2191N",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "(\u2191K).Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm4_lipschitz",
+     "statement": "\u2200 {N : \u2115} [inst : NeZero N] (R A : Matrix (Fin N) (Fin N) \u211d) (hR : R.IsHermitian),\n  A * A.transpose = R \u2192\n    \u2200 (K : Set (EuclideanSpace \u211d (Fin N))),\n      K.Nonempty \u2192\n        LipschitzWith (\u221a(JwstCone.lambdaMax hR)).toNNReal fun z => Metric.infDist ((Matrix.toEuclideanLin A) z) K",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.JwstCone.Paper.Statements.4198354193._hygCtx._hyg.11",
+       "type": "NeZero N",
+       "type_truncated": false
+      },
+      {
+       "name": "hR",
+       "type": "R.IsHermitian",
+       "type_truncated": false
+      },
+      {
+       "name": "hA",
+       "type": "A * A.transpose = R",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "K.Nonempty",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "JwstCone.thm4_numbers",
+     "statement": "-5 ^ 2 / (2 * 1) = -12.5 \u2227\n  3725e-9 \u2264 Real.exp (-12.5) \u2227\n    Real.exp (-12.5) < 3735e-9 \u2227\n      (1 + 0.25) / (1 - 0.25) = 5 / 3 \u2227\n        1.2905 \u2264 \u221a(5 / 3) \u2227\n          \u221a(5 / 3) < 1.2915 \u2227\n            15.675 \u2264 \u221a114 + 5 \u2227 \u221a114 + 5 < 15.685 \u2227 17.125 \u2264 \u221a114 + 5 * \u221a(5 / 3) \u2227 \u221a114 + 5 * \u221a(5 / 3) < 17.135",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 74,
+  "lean_lines": 9618,
+  "build_seconds": 77,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-29T13:38:49Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52528153895"
+ },
  "david44hello/paper_k3-sato-tate-calabi-yau-threefolds": {
   "repo": "david44hello/paper_k3-sato-tate-calabi-yau-threefolds",
   "path": "lean",
