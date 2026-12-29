@@ -1761427,6 +1761427,1587 @@
    }
   }
  ],
+ "x-jn/log-euler-growth": [
+  {
+   "checked_at": "2026-12-29T10:53:18Z",
+   "commit": "0547c580639c6a34e62bfc3538c216bff63da4e8",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 2693,
+   "declarations": {
+    "theorems": 1163,
+    "definitions": 302,
+    "types": 5,
+    "axioms": 0
+   },
+   "build_seconds": 122,
+   "lean_files": 268,
+   "lean_lines": 34950,
+   "toolchain": "leanprover/lean4:v4.37.1",
+   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "x-jn/log-euler-growth",
+    "path": "",
+    "commit": "0547c580639c6a34e62bfc3538c216bff63da4e8",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 205,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [
+     "verification/axioms.txt"
+    ],
+    "external_inputs": null,
+    "reports": [
+     "VERIFICATION.md",
+     "verification"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 2693,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 1163,
+     "definitions": 302,
+     "types": 5,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 1163,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "LogEuler.Plane.Verified.amplification",
+       "statement": "∃ c C τ,\n  0 < c ∧\n    1 ≤ C ∧\n      0 < τ ∧\n        ∀ (B : ℝ),\n          ∃ f,\n            LogEuler.Plane.UnitDatum f ∧\n              B < LogEuler.Plane.slope f ∧\n                ∀ T ∈ Set.Ioc 0 τ,\n                  LogEuler.Plane.GrowthAt LogEuler.single f T\n                    (LogEuler.Plane.slope f / C * Real.exp (c * Real.log (LogEuler.Plane.slope f) ^ 2 * T))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.approximate_equilibrium",
+       "statement": "∀ {A f : LogEuler.Plane.Field} {S K a b t : ℝ} {θ : LogEuler.Plane.History}\n  {u : ℝ → LogEuler.Plane.Point → LogEuler.Plane.Point},\n  0 < K →\n    0 ≤ a →\n      0 ≤ b →\n        LogEuler.Plane.Rapid A →\n          LogEuler.Plane.slope A ≤ K →\n            (∀ (x : LogEuler.Plane.Point), |(fderiv ℝ A x) (LogEuler.Plane.Steady.vel A x)| ≤ b) →\n              (∀ (x : LogEuler.Plane.Point), |f x - A x| ≤ a) →\n                LogEuler.Plane.Closed LogEuler.single f S θ u →\n                  t ∈ Set.Icc 0 S →\n                    ∀ (x : LogEuler.Plane.Point), |θ t x - A x| ≤ Real.exp (K * (↑4 * √Real.pi) * t) * (a + b * t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hK",
+         "type": "0 < K",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "0 ≤ a",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "0 ≤ b",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "LogEuler.Plane.Rapid A",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "LogEuler.Plane.slope A ≤ K",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "∀ (x : LogEuler.Plane.Point), |(fderiv ℝ A x) (LogEuler.Plane.Steady.vel A x)| ≤ b",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "∀ (x : LogEuler.Plane.Point), |f x - A x| ≤ a",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.Closed LogEuler.single f S θ u",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "t ∈ Set.Icc 0 S",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.compression_bound",
+       "statement": "∀ {f : LogEuler.Plane.Field} {u : LogEuler.Plane.Point → LogEuler.Plane.Point},\n  LogEuler.Plane.Velocity LogEuler.single f u →\n    LogEuler.Plane.Rapid f →\n      LogEuler.Plane.agrees f →\n        ∀ (n : ℕ),\n          Real.exp (-1) * (Real.exp (-2) / (1024 * Real.pi)) *\n              ∑ j ∈ Finset.range n, (↑j + 1) * LogEuler.Plane.content f j ≤\n            -((fderiv ℝ u 0) (1, 0)).1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hv",
+         "type": "LogEuler.Plane.Velocity LogEuler.single f u",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "LogEuler.Plane.Rapid f",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "LogEuler.Plane.agrees f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.conservation",
+       "statement": "∀ {m : ℝ → ℝ} {f : LogEuler.Plane.Field} {θ : LogEuler.Plane.History}\n  {u : ℝ → LogEuler.Plane.Point → LogEuler.Plane.Point} {T t p : ℝ},\n  (∃ a, 0 ≤ a ∧ (m = LogEuler.logPower a ∨ m = LogEuler.doublePower a)) →\n    LogEuler.Plane.Closed m f T θ u →\n      t ∈ Set.Icc 0 T →\n        0 < p →\n          MeasureTheory.Integrable (fun z => |f z| ^ p) MeasureTheory.volume ∧\n            MeasureTheory.Integrable (fun z => |θ t z| ^ p) MeasureTheory.volume ∧\n              ∫ (z : LogEuler.Plane.Point), |θ t z| ^ p = ∫ (z : LogEuler.Plane.Point), |f z| ^ p ∧\n                ∀ (b : ℝ), 0 ≤ b → MeasureTheory.volume {z | b < |θ t z|} = MeasureTheory.volume {z | b < |f z|}",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hm",
+         "type": "∃ a, 0 ≤ a ∧ (m = LogEuler.logPower a ∨ m = LogEuler.doublePower a)",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.Closed m f T θ u",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "t ∈ Set.Icc 0 T",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.distortion",
+       "statement": "∀ {p : ℝ},\n  0 < p →\n    LogEuler.Plane.LipEstimate (LogEuler.logPower p) (LogEuler.Plane.logScale p) ∧\n      LogEuler.Plane.LipEstimate (LogEuler.doublePower p) (LogEuler.Plane.Higher.doubleLevel p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.double_lifespan",
+       "statement": "∀ {p : ℝ}, 1 < p → LogEuler.Plane.TimeScale (LogEuler.doublePower p) fun x => (1 + Real.log x) ^ (1 - p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "1 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.double_regular",
+       "statement": "∀ {p : ℝ},\n  0 ≤ p → p ≤ 1 → LogEuler.Plane.Local (LogEuler.doublePower p) ∧ LogEuler.Plane.Regular (LogEuler.doublePower p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 ≤ p",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "p ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.heat_order",
+       "statement": "∀ {p : ℝ},\n  0 < p →\n    IsLeast {n | ∃ μ, MeasureTheory.SFinite μ ∧ LogEuler.Plane.Higher.Law n (LogEuler.logPower p) μ} (⌈p⌉₊ - 1) ∧\n      IsLeast {n | ∃ μ, MeasureTheory.SFinite μ ∧ LogEuler.Plane.Higher.Law n (LogEuler.doublePower p) μ} (⌈p⌉₊ - 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.hitting_time",
+       "statement": "∃ C,\n  0 < C ∧\n    ∀ (p : ℝ),\n      1 < p →\n        ∀ (B : ℝ),\n          ∃ f T θ u,\n            LogEuler.Plane.UnitDatum f ∧\n              max B 1 < LogEuler.Plane.slope f ∧\n                LogEuler.Plane.Closed LogEuler.single f T θ u ∧\n                  (p - 1) / (2 * (1 + p) * (400 * Real.exp 1)) ≤ T * Real.log (LogEuler.Plane.slope f) ∧\n                    T * Real.log (LogEuler.Plane.slope f) ≤ C * p ∧\n                      LogEuler.Plane.slope (θ T) = LogEuler.Plane.slope f ^ p ∧\n                        ∀ t ∈ Set.Ico 0 T, LogEuler.Plane.slope (θ t) < LogEuler.Plane.slope f ^ p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.local_theory",
+       "statement": "∀ {p : ℝ},\n  0 < p →\n    (LogEuler.Plane.Local (LogEuler.logPower p) ∧ LogEuler.Plane.Continues (LogEuler.logPower p)) ∧\n      LogEuler.Plane.Local (LogEuler.doublePower p) ∧ LogEuler.Plane.Continues (LogEuler.doublePower p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.log_lifespan",
+       "statement": "∀ {p : ℝ}, 0 < p → LogEuler.Plane.TimeScale (LogEuler.logPower p) fun x => x ^ (-p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.marker_persistence",
+       "statement": "∀ {p : ℝ},\n  0 < p →\n    LogEuler.Plane.BlockPersistence (LogEuler.logPower p) ∧ LogEuler.Plane.BlockPersistence (LogEuler.doublePower p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.mixed_strain",
+       "statement": "∀ {p : ℝ},\n  0 < p → LogEuler.Plane.MixedEstimate (LogEuler.logPower p) ∧ LogEuler.Plane.MixedEstimate (LogEuler.doublePower p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.moving_box",
+       "statement": "∀ {f : LogEuler.Plane.Field} {θ : LogEuler.Plane.History} {u : ℝ → LogEuler.Plane.Point → LogEuler.Plane.Point}\n  {T t r R : ℝ},\n  LogEuler.Plane.Closed LogEuler.single f T θ u →\n    LogEuler.Plane.OddOdd f →\n      (∀ (z : LogEuler.Plane.Point), |f z| ≤ 1) →\n        t ∈ Set.Icc 0 T →\n          0 < r →\n            r + 4 * √Real.pi * t ≤ R →\n              ∫ (z : ℝ × ℝ) in Set.Icc 0 r ×ˢ Set.Icc 0 r, 1 - θ t z ≤\n                ∫ (z : ℝ × ℝ) in Set.Icc 0 R ×ˢ Set.Icc 0 R, 1 - f z",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.Closed LogEuler.single f T θ u",
+         "type_truncated": false
+        },
+        {
+         "name": "ho",
+         "type": "LogEuler.Plane.OddOdd f",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (z : LogEuler.Plane.Point), |f z| ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "t ∈ Set.Icc 0 T",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "0 < r",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "r + 4 * √Real.pi * t ≤ R",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.power_passage",
+       "statement": "∀ {p : ℝ},\n  0 < p →\n    LogEuler.Plane.Passage (LogEuler.logPower p) (LogEuler.Plane.logScale p) ∧\n      LogEuler.Plane.Passage (LogEuler.doublePower p) (LogEuler.Plane.Higher.doubleLevel p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.power_records",
+       "statement": "∀ {p : ℝ},\n  0 < p →\n    LogEuler.Plane.Amplifies (LogEuler.logPower p) (LogEuler.Plane.logScale p) ∧\n      LogEuler.Plane.Amplifies (LogEuler.doublePower p) (LogEuler.Plane.Higher.doubleLevel p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.reciprocal_test",
+       "statement": "∀ {p : ℝ},\n  0 ≤ p →\n    (MeasureTheory.IntegrableOn (fun L => (LogEuler.clock (LogEuler.logPower p) L)⁻¹) (Set.Ioi 4) MeasureTheory.volume ↔\n        0 < p) ∧\n      (MeasureTheory.IntegrableOn (fun L => (LogEuler.clock (LogEuler.doublePower p) L)⁻¹) (Set.Ioi 4)\n          MeasureTheory.volume ↔\n        1 < p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 ≤ p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.regular_growth",
+       "statement": "∀ {p : ℝ}, 0 < p → p ≤ 1 → LogEuler.Plane.Sustains (LogEuler.doublePower p) (LogEuler.Plane.Higher.doubleLevel p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hle",
+         "type": "p ≤ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_ancestry",
+       "statement": "LogEuler.Plane.Feed.Ancestry",
+       "expanded_statement": "∀ (A : ℝ),\n  1 ≤ A →\n    ∃ c,\n      0 < c ∧\n        ∀ {f : LogEuler.Plane.Field} {T : ℝ} {θ : LogEuler.Plane.History}\n          {u : ℝ → LogEuler.Plane.Point → LogEuler.Plane.Point},\n          0 < T →\n            LogEuler.Plane.OddOdd f →\n              (∀ (z : LogEuler.Plane.Point), |f z| ≤ A) →\n                (∀ S ∈ Set.Ioo 0 T, LogEuler.Plane.Closed LogEuler.single f S θ u) →\n                  ∀ t₀ ∈ Set.Ico 0 T,\n                    ∀ (n : ℕ),\n                      ∃ a ∈ Set.Ioo t₀ T,\n                        (∀ s ∈ Set.Ioo a T, ↑n + 1 ≤ c / (↑8 * (T - s))) ∧\n                          ∃ B,\n                            ∀ (j : ℕ),\n                              A ≤ B j ∧\n                                B j + 1 ≤ B (j + 1) ∧\n                                  (∃ C,\n                                      0 ≤ C ∧\n                                        ∀ t ∈ Set.Ioo a T,\n                                          LogEuler.Plane.Feed.Represents (θ t) (u t) (B j) C ∧\n                                            (C < |(-((fderiv ℝ (u t) 0) (1, 0)).1)| →\n                                                ∃ x, LogEuler.Plane.Feed.Incoming (θ t) (B j) x) ∧\n                                              ∀ (x : LogEuler.Plane.Point),\n                                                0 < x.1 →\n                                                  0 < x.2 →\n                                                    LogEuler.Plane.Feed.deep (θ t) (B j) x ≠ 0 →\n                                                      LogEuler.Plane.Feed.Incoming (θ t) (B j) x) ∧\n                                    LogEuler.Plane.Feed.Link θ u T a A c (B j) (B (j + 1))",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "1 ≤ A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_crossing",
+       "statement": "LogEuler.Plane.Feed.Crossing LogEuler.single",
+       "expanded_statement": "∀ (A : ℝ),\n  1 ≤ A →\n    ∀ (n : ℕ),\n      ∃ c,\n        0 < c ∧\n          ∀ {f : LogEuler.Plane.Field} {t : ℝ} {θ : LogEuler.Plane.History}\n            {u : ℝ → LogEuler.Plane.Point → LogEuler.Plane.Point},\n            LogEuler.Plane.Closed LogEuler.single f t θ u →\n              LogEuler.Plane.OddOdd f →\n                (∀ (z : LogEuler.Plane.Point), |f z| ≤ A) →\n                  ∀ {X : ℝ → LogEuler.Plane.Point},\n                    LogEuler.Plane.Characteristic u t X →\n                      (∀ s ∈ Set.Icc 0 t, 0 < (X s).1 ∧ 0 < (X s).2) →\n                        ∀ {a T : ℝ},\n                          0 ≤ a →\n                            a < t →\n                              t ≤ T →\n                                T - a ≤ c →\n                                  LogEuler.Plane.Feed.budgetValue n c T a (LogEuler.Plane.Feed.depth (X a)) <\n                                      LogEuler.Plane.Feed.budgetValue n c T t (LogEuler.Plane.Feed.depth (X t)) →\n                                    ∃ s ∈ Set.Ioo a t, ¬LogEuler.Plane.Feed.Probe (θ s) (X s) (Real.exp (c / (T - s)))",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "1 ≤ A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_curve",
+       "statement": "LogEuler.Plane.Precision.ExactSlabs",
+       "expanded_statement": "∃ c C M₀,\n  0 < c ∧\n    1 ≤ C ∧\n      Real.exp 1 ≤ M₀ ∧\n        ∀ (M : ℝ),\n          M₀ ≤ M →\n            ∃ d ∈ Set.Icc (c * Real.log M ^ 2) (C * Real.log M ^ 2),\n              ∀ (S ε : ℝ),\n                0 < S →\n                  0 < ε →\n                    ∃ f θ u,\n                      LogEuler.Plane.Steady.Datum f ∧\n                        LogEuler.Plane.slope f = M ∧\n                          LogEuler.Plane.Closed LogEuler.single f S θ u ∧\n                            LogEuler.Plane.Steady.Quiet ε S θ u ∧\n                              ∀ t ∈ Set.Icc 0 S,\n                                |-((fderiv ℝ (u t) 0) (1, 0)).1 - d| ≤ ε ∧\n                                  M * Real.exp ((d - ε) * t) ≤ LogEuler.Plane.slope (θ t) ∧\n                                    LogEuler.Plane.slope (θ t) ≤ M * Real.exp ((d + ε) * t)",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_delivery",
+       "statement": "LogEuler.Plane.Transfer.Delivery LogEuler.single",
+       "expanded_statement": "∀ {f : LogEuler.Plane.Field} {θ : LogEuler.Plane.History} {u : LogEuler.Plane.Saddle.Wind} {T a b v : ℝ},\n  LogEuler.Plane.Closed LogEuler.single f T θ u →\n    LogEuler.Plane.OddOdd f →\n      0 ≤ a →\n        a ≤ b →\n          b ≤ T →\n            0 < v →\n              ∀ {n : ℕ} (F : Fin n → ℝ × LogEuler.Plane.Point → ℝ),\n                LogEuler.Plane.Transfer.Outflow F u a b →\n                  ∀ (k r : ℕ),\n                    0 < r →\n                      (∀ j < r, LogEuler.Plane.square (k + j) ⊆ LogEuler.Plane.Transfer.interiorAt F b) →\n                        MeasureTheory.volume (LogEuler.Plane.Transfer.regionAt F a ∩ θ a ⁻¹' Set.Iio v) ≤\n                            ENNReal.ofReal (LogEuler.Plane.width (k + (r - 1)) ^ 2 / ↑2) →\n                          have g := LogEuler.Plane.Transfer.selection (θ b) v k r;\n                          LogEuler.Plane.Transfer.Split (θ b) g (u b) ∧\n                            (∀ j < r, v / ↑2 ≤ LogEuler.Plane.content g (k + j)) ∧\n                              LogEuler.Plane.gain * (v / ↑2) * (↑k + 1) * ↑r ≤\n                                ∫ (p : LogEuler.Plane.Point) in LogEuler.Plane.mixDomain,\n                                  LogEuler.Plane.mixtureValue g p",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.Closed LogEuler.single f T θ u",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.OddOdd f",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 ≤ a",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a ≤ b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "b ≤ T",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < v",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.Transfer.Outflow F u a b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < r",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ j < r, LogEuler.Plane.square (k + j) ⊆ LogEuler.Plane.Transfer.interiorAt F b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasureTheory.volume (LogEuler.Plane.Transfer.regionAt F a ∩ θ a ⁻¹' Set.Iio v) ≤\n  ENNReal.ofReal (LogEuler.Plane.width (k + (r - 1)) ^ 2 / ↑2)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_depletion",
+       "statement": "LogEuler.Plane.Feed.NoFeed LogEuler.single",
+       "expanded_statement": "∀ {f : LogEuler.Plane.Field} {T : ℝ} {θ : LogEuler.Plane.History} {u : ℝ → LogEuler.Plane.Point → LogEuler.Plane.Point},\n  0 < T →\n    LogEuler.Plane.OddOdd f →\n      (∀ S ∈ Set.Ioo 0 T, LogEuler.Plane.Closed LogEuler.single f S θ u) →\n        ∀ (G : ℝ → ℝ),\n          LogEuler.Plane.Feed.Budget T G →\n            (∀ t ∈ Set.Ico 0 T, LogEuler.Plane.Feed.Tangent (θ t) (Real.exp (G t))) →\n              ∃ B b, 1 ≤ B ∧ 0 < b ∧ ∀ t ∈ Set.Ico 0 T, LogEuler.Plane.Feed.Depleted (θ t) B b",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < T",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.OddOdd f",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ S ∈ Set.Ioo 0 T, LogEuler.Plane.Closed LogEuler.single f S θ u",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.Feed.Budget T G",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ t ∈ Set.Ico 0 T, LogEuler.Plane.Feed.Tangent (θ t) (Real.exp (G t))",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_equilibria",
+       "statement": "LogEuler.Plane.Steady.Equilibria",
+       "expanded_statement": "∃ C,\n  1 ≤ C ∧\n    ∀ r ∈ Set.Ioc 0 1,\n      ∃ g,\n        LogEuler.Plane.Steady.Profile g ∧\n          ContDiff ℝ (↑⊤) g ∧\n            (∀ (x : LogEuler.Plane.Point), ‖fderiv ℝ g x‖ ≤ C / r ^ 2) ∧\n              (∀ (x : LogEuler.Plane.Point),\n                  MeasureTheory.Integrable (fun z => g (x - z) • LogEuler.Plane.singleKernel z) MeasureTheory.volume ∧\n                    (fderiv ℝ g x) (LogEuler.Plane.Steady.vel g x) = 0) ∧\n                ∀ (z : LogEuler.Plane.Point), r ≤ z.1 → r ≤ z.2 → g z = 1",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_expense",
+       "statement": "LogEuler.Plane.Feed.Expense LogEuler.single",
+       "expanded_statement": "∀ (f : LogEuler.Plane.Field),\n  LogEuler.Plane.Rapid f →\n    LogEuler.Plane.OddOdd f →\n      ∃ C,\n        1 ≤ C ∧\n          ∀ {T : ℝ} {θ : LogEuler.Plane.History} {u : ℝ → LogEuler.Plane.Point → LogEuler.Plane.Point},\n            LogEuler.Plane.Closed LogEuler.single f T θ u →\n              ∀ (G : ℝ → ℝ),\n                ContinuousOn G (Set.Icc 0 T) →\n                  (∀ s ∈ Set.Icc 0 T, 1 ≤ G s) →\n                    (∀ s ∈ Set.Icc 0 T, LogEuler.Plane.Feed.Relative (θ s) (Real.exp (G s))) →\n                      LogEuler.Plane.level 1 (θ T) ≤ C * Real.exp (C * ∫ (s : ℝ) in 0..T, G s)",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.Rapid f",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.OddOdd f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_filling",
+       "statement": "LogEuler.Plane.Transfer.Filling LogEuler.single",
+       "expanded_statement": "∃ K D,\n  1 ≤ K ∧\n    K < D ∧\n      ∃ C c,\n        1 ≤ C ∧\n          0 < c ∧\n            ∀ (r : ℕ),\n              0 < r →\n                ∃ f θ u T,\n                  T * ↑r = c ∧\n                    LogEuler.Plane.Transfer.Edge f ((1 / ↑2) ^ (K * r)) ((1 / ↑2) ^ (D * r)) ∧\n                      ↑2 ^ (D * r) ≤ LogEuler.Plane.slope f ∧\n                        LogEuler.Plane.slope f ≤ C * ↑2 ^ (D * r) ∧\n                          LogEuler.Plane.Closed LogEuler.single f T θ u ∧\n                            ∀ t ∈ Set.Icc (T / ↑2) T,\n                              (∀ j < r, LogEuler.Plane.Transfer.Active (θ t) (K * r + j) ((1 / ↑2) ^ (D * r + r))) ∧\n                                ↑2 ^ (D * r + r) ≤ LogEuler.Plane.slope (θ t) ∧\n                                  have g := LogEuler.Plane.Transfer.selection (θ t) 1 (K * r) r;\n                                  LogEuler.Plane.Transfer.Split (θ t) g (u t) ∧\n                                    LogEuler.Plane.gain * ↑r ^ 2 ≤\n                                        ∫ (p : LogEuler.Plane.Point) in LogEuler.Plane.mixDomain,\n                                          LogEuler.Plane.mixtureValue g p ∧\n                                      ∫ (p : LogEuler.Plane.Point) in LogEuler.Plane.mixDomain,\n                                          LogEuler.Plane.mixtureValue g p ≤\n                                        -((fderiv ℝ (u t) 0) (1, 0)).1",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_relative",
+       "statement": "LogEuler.Plane.Feed.Continue LogEuler.single",
+       "expanded_statement": "∀ {f : LogEuler.Plane.Field} {T : ℝ} {θ : LogEuler.Plane.History} {u : ℝ → LogEuler.Plane.Point → LogEuler.Plane.Point},\n  0 < T →\n    LogEuler.Plane.OddOdd f →\n      (∀ S ∈ Set.Ioo 0 T, LogEuler.Plane.Closed LogEuler.single f S θ u) →\n        ∀ (G : ℝ → ℝ),\n          LogEuler.Plane.Feed.Budget T G →\n            (∀ t ∈ Set.Ico 0 T, LogEuler.Plane.Feed.Relative (θ t) (Real.exp (G t))) →\n              ∃ E > T, ∃ ψ w, LogEuler.Plane.Closed LogEuler.single f E ψ w ∧ ∀ r ∈ Set.Ico 0 T, ψ r = θ r ∧ w r = u r",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < T",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.OddOdd f",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ S ∈ Set.Ioo 0 T, LogEuler.Plane.Closed LogEuler.single f S θ u",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.Feed.Budget T G",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ t ∈ Set.Ico 0 T, LogEuler.Plane.Feed.Relative (θ t) (Real.exp (G t))",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_renewal",
+       "statement": "LogEuler.Plane.Feed.Renewal",
+       "expanded_statement": "∀ (A : ℝ),\n  1 ≤ A →\n    ∃ c,\n      0 < c ∧\n        ∀ {f : LogEuler.Plane.Field} {T : ℝ} {θ : LogEuler.Plane.History}\n          {u : ℝ → LogEuler.Plane.Point → LogEuler.Plane.Point},\n          0 < T →\n            LogEuler.Plane.OddOdd f →\n              (∀ (z : LogEuler.Plane.Point), |f z| ≤ A) →\n                (∀ S ∈ Set.Ioo 0 T, LogEuler.Plane.Closed LogEuler.single f S θ u) →\n                  ∀ t₀ ∈ Set.Ico 0 T,\n                    ∃ a ∈ Set.Ioo t₀ T,\n                      ∃ B C,\n                        1 ≤ B ∧\n                          0 ≤ C ∧\n                            ∀ t ∈ Set.Ioo a T,\n                              LogEuler.Plane.Feed.Represents (θ t) (u t) B C ∧\n                                ∀ (x : LogEuler.Plane.Point),\n                                  0 < x.1 →\n                                    0 < x.2 →\n                                      LogEuler.Plane.Feed.deep (θ t) B x ≠ 0 →\n                                        (1 + Real.log (B / |θ t x|)) ^ 2 < -Real.log ‖x‖ ∧\n                                          ∃ X,\n                                            LogEuler.Plane.Characteristic u t X ∧\n                                              X t = x ∧\n                                                (∀ s ∈ Set.Icc 0 t, 0 < (X s).1 ∧ 0 < (X s).2 ∧ θ s (X s) = θ t x) ∧\n                                                  LogEuler.Plane.Feed.PassageTest T a t c B θ X",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "1 ≤ A",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_retention",
+       "statement": "LogEuler.Plane.Transfer.Retention LogEuler.single",
+       "expanded_statement": "∀ {f : LogEuler.Plane.Field} {θ : LogEuler.Plane.History} {u : LogEuler.Plane.Saddle.Wind} {T a b : ℝ},\n  LogEuler.Plane.Closed LogEuler.single f T θ u →\n    LogEuler.Plane.OddOdd f →\n      0 ≤ a →\n        a ≤ b →\n          b ≤ T →\n            ∀ {n : ℕ} (F : Fin n → ℝ × LogEuler.Plane.Point → ℝ),\n              LogEuler.Plane.Transfer.Outflow F u a b →\n                ∀ (D : Set ℝ),\n                  MeasurableSet D →\n                    MeasureTheory.volume (LogEuler.Plane.Transfer.interiorAt F b ∩ θ b ⁻¹' D) ≤\n                      MeasureTheory.volume (LogEuler.Plane.Transfer.regionAt F a ∩ θ a ⁻¹' D)",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.Closed LogEuler.single f T θ u",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.OddOdd f",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 ≤ a",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a ≤ b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "b ≤ T",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.Transfer.Outflow F u a b",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasurableSet D",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_sustained",
+       "statement": "LogEuler.Plane.Steady.FullSlabs",
+       "expanded_statement": "∃ c C,\n  0 < c ∧\n    1 ≤ C ∧\n      ∀ (S B ε : ℝ),\n        0 < S →\n          Real.exp 1 ≤ B →\n            0 < ε →\n              ∃ f θ u,\n                LogEuler.Plane.Steady.Datum f ∧\n                  B < LogEuler.Plane.slope f ∧\n                    LogEuler.Plane.slope f ≤ C * B ∧\n                      LogEuler.Plane.Closed LogEuler.single f S θ u ∧\n                        LogEuler.Plane.Steady.Quiet ε S θ u ∧\n                          ∀ t ∈ Set.Icc 0 S,\n                            c * Real.log (LogEuler.Plane.slope f) ^ 2 ≤ -((fderiv ℝ (u t) 0) (1, 0)).1 ∧\n                              LogEuler.Plane.slope f / C * Real.exp (c * Real.log (LogEuler.Plane.slope f) ^ 2 * t) ≤\n                                LogEuler.Plane.slope (θ t)",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.single_travel",
+       "statement": "LogEuler.Plane.Feed.Travel LogEuler.single",
+       "expanded_statement": "∀ (f : LogEuler.Plane.Field),\n  LogEuler.Plane.Rapid f →\n    LogEuler.Plane.OddOdd f →\n      ∃ C,\n        1 ≤ C ∧\n          ∀ {T : ℝ} {θ : LogEuler.Plane.History} {u : ℝ → LogEuler.Plane.Point → LogEuler.Plane.Point},\n            LogEuler.Plane.Closed LogEuler.single f T θ u →\n              ∀ (x : LogEuler.Plane.Point),\n                0 < x.1 →\n                  0 < x.2 →\n                    θ T x ≠ 0 →\n                      ∃ X,\n                        LogEuler.Plane.Characteristic u T X ∧\n                          X T = x ∧\n                            (∀ s ∈ Set.Icc 0 T, 0 < (X s).1 ∧ 0 < (X s).2 ∧ θ s (X s) = θ T x) ∧\n                              ∀ (G : ℝ → ℝ),\n                                ContinuousOn G (Set.Icc 0 T) →\n                                  (∀ s ∈ Set.Icc 0 T, 1 ≤ G s) →\n                                    (∀ s ∈ Set.Icc 0 T, LogEuler.Plane.Feed.Probe (θ s) (X s) (Real.exp (G s))) →\n                                      |θ T x| ≤\n                                        C *\n                                          Real.exp\n                                            (-Real.exp (-C * ∫ (s : ℝ) in 0..T, G s) * LogEuler.Plane.Feed.depth x)",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.Rapid f",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.OddOdd f",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.slab_alternative",
+       "statement": "∀ {p : ℝ},\n  0 < p →\n    (LogEuler.Plane.Sustains (LogEuler.logPower p) (LogEuler.Plane.logScale p) ∨\n        LogEuler.Plane.Fine.CoarseBreakdown (LogEuler.logPower p)) ∧\n      (LogEuler.Plane.Sustains (LogEuler.doublePower p) (LogEuler.Plane.Higher.doubleLevel p) ∨\n        LogEuler.Plane.Fine.CoarseBreakdown (LogEuler.doublePower p))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.stable_slab",
+       "statement": "∀ {p : ℝ}, 0 < p → LogEuler.Plane.StableSlab (LogEuler.logPower p) ∧ LogEuler.Plane.StableSlab (LogEuler.doublePower p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.strip_limit",
+       "statement": "∀ {L a R : ℕ → ℝ},\n  Filter.Tendsto L Filter.atTop Filter.atTop →\n    ∀ {A C p d g : ℝ},\n      0 < d →\n        0 < g →\n          (∀ᶠ (i : ℕ) in Filter.atTop, |a i| ≤ A * LogEuler.Strip.width (L i)) →\n            (∀ᶠ (i : ℕ) in Filter.atTop, 0 < R i ∧ Real.log (R i) ≤ C * L i) →\n              Filter.Tendsto (fun i => L i ^ p * (a i * LogEuler.single (R i / LogEuler.Strip.width (L i))))\n                  Filter.atTop (nhds 0) ∧\n                Filter.Tendsto (fun i => L i ^ p * (a i * LogEuler.logPower d (R i / LogEuler.Strip.width (L i))))\n                    Filter.atTop (nhds 0) ∧\n                  Filter.Tendsto (fun i => L i ^ p * (a i * LogEuler.doublePower g (R i / LogEuler.Strip.width (L i))))\n                    Filter.atTop (nhds 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hL",
+         "type": "Filter.Tendsto L Filter.atTop Filter.atTop",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "0 < d",
+         "type_truncated": false
+        },
+        {
+         "name": "hg",
+         "type": "0 < g",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ᶠ (i : ℕ) in Filter.atTop, |a i| ≤ A * LogEuler.Strip.width (L i)",
+         "type_truncated": false
+        },
+        {
+         "name": "hR",
+         "type": "∀ᶠ (i : ℕ) in Filter.atTop, 0 < R i ∧ Real.log (R i) ≤ C * L i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Verified.uniform_comparison",
+       "statement": "∀ {p : ℝ},\n  0 < p →\n    LogEuler.Plane.UniformComparison (LogEuler.logPower p) ∧ LogEuler.Plane.UniformComparison (LogEuler.doublePower p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockCells.integral_lower",
+       "statement": "∀ {m : ℝ → ℝ} {f K : LogEuler.Plane.Field} {n : ℕ} {Q B : ℝ},\n  LogEuler.Plane.Higher.Slowly m →\n    0 < Q →\n      0 ≤ B →\n        (∀ (z : LogEuler.Plane.Point), LogEuler.Plane.Higher.scale z < Q → |K z| ≤ B) →\n          (∀ (z : LogEuler.Plane.Point) (a : ℝ),\n              Q ≤ LogEuler.Plane.Higher.scale z →\n                0 ≤ z.1 * z.2 * a →\n                  z.1 * z.2 * a * LogEuler.Plane.Higher.scale z ^ 2 / (32 * Real.pi) *\n                      m √(LogEuler.Plane.Higher.scale z) ≤\n                    a * K z) →\n            1 ≤ n →\n              Q ≤ (2 ^ n) ^ 2 →\n                LogEuler.Plane.Rapid f →\n                  LogEuler.Plane.agrees f →\n                    (∀ (z : LogEuler.Plane.Point), f z ≤ 1) →\n                      MeasureTheory.Integrable (fun z => f z * K z) MeasureTheory.volume →\n                        ∫ (z : ℝ × ℝ) in Set.Icc 0 (1 / 2) ×ˢ Set.Icc 0 (1 / 2), 1 - f z ≤ 1 / 2 ^ (4 * n + 1) →\n                          ↑n * m (2 ^ n) / (256 * Real.pi) ≤\n                            (∫ (z : LogEuler.Plane.Point), f z * K z) + B * ∫ (z : LogEuler.Plane.Point), |f z|",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "LogEuler.Plane.Higher.Slowly m",
+         "type_truncated": false
+        },
+        {
+         "name": "hQ",
+         "type": "0 < Q",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "0 ≤ B",
+         "type_truncated": false
+        },
+        {
+         "name": "hfar",
+         "type": "∀ (z : LogEuler.Plane.Point), LogEuler.Plane.Higher.scale z < Q → |K z| ≤ B",
+         "type_truncated": false
+        },
+        {
+         "name": "hnear",
+         "type": "∀ (z : LogEuler.Plane.Point) (a : ℝ),\n  Q ≤ LogEuler.Plane.Higher.scale z →\n    0 ≤ z.1 * z.2 * a →\n      z.1 * z.2 * a * LogEuler.Plane.Higher.scale z ^ 2 / (32 * Real.pi) * m √(LogEuler.Plane.Higher.scale z) ≤ a * K z",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "1 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hQn",
+         "type": "Q ≤ (2 ^ n) ^ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "hf",
+         "type": "LogEuler.Plane.Rapid f",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "LogEuler.Plane.agrees f",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "∀ (z : LogEuler.Plane.Point), f z ≤ 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "MeasureTheory.Integrable (fun z => f z * K z) MeasureTheory.volume",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∫ (z : ℝ × ℝ) in Set.Icc 0 (1 / 2) ×ˢ Set.Icc 0 (1 / 2), 1 - f z ≤ 1 / 2 ^ (4 * n + 1)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockGrowth.amplifies_of_profile",
+       "statement": "∀ {m P : ℝ → ℝ},\n  LogEuler.Plane.BlockGrowth m →\n    ∀ (Q : ℝ → ℝ),\n      (∀ (L : ℝ), 1 ≤ L → P L = L * Q L) →\n        (∀ (L : ℝ), 1 ≤ L → 0 < Q L) →\n          (∀ (a b : ℝ), 1 ≤ a → a ≤ b → Q a ≤ Q b) →\n            (∀ (a b : ℝ), 1 ≤ a → 1 ≤ b → Q (a * b) ≤ Q a * Q b) →\n              (∃ d, 0 < d ∧ ∀ (n : ℕ), 1 ≤ n → d * Q ↑n ≤ m (2 ^ n)) → LogEuler.Plane.Amplifies m P",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.BlockGrowth m",
+         "type_truncated": false
+        },
+        {
+         "name": "hP",
+         "type": "∀ (L : ℝ), 1 ≤ L → P L = L * Q L",
+         "type_truncated": false
+        },
+        {
+         "name": "hQ",
+         "type": "∀ (L : ℝ), 1 ≤ L → 0 < Q L",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "∀ (a b : ℝ), 1 ≤ a → a ≤ b → Q a ≤ Q b",
+         "type_truncated": false
+        },
+        {
+         "name": "hmul",
+         "type": "∀ (a b : ℝ), 1 ≤ a → 1 ≤ b → Q (a * b) ≤ Q a * Q b",
+         "type_truncated": false
+        },
+        {
+         "name": "hdy",
+         "type": "∃ d, 0 < d ∧ ∀ (n : ℕ), 1 ≤ n → d * Q ↑n ≤ m (2 ^ n)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockGrowth.double_amplifies",
+       "statement": "∀ {p : ℝ},\n  LogEuler.Plane.BlockGrowth (LogEuler.doublePower p) →\n    0 < p → LogEuler.Plane.Amplifies (LogEuler.doublePower p) (LogEuler.Plane.Higher.doubleLevel p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.BlockGrowth (LogEuler.doublePower p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockGrowth.log_amplifies",
+       "statement": "∀ {p : ℝ},\n  LogEuler.Plane.BlockGrowth (LogEuler.logPower p) →\n    0 < p → LogEuler.Plane.Amplifies (LogEuler.logPower p) (LogEuler.Plane.logScale p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.BlockGrowth (LogEuler.logPower p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockPersistence.double_sustains",
+       "statement": "∀ {p : ℝ},\n  LogEuler.Plane.BlockPersistence (LogEuler.doublePower p) →\n    LogEuler.Plane.Regular (LogEuler.doublePower p) →\n      0 < p → LogEuler.Plane.Sustains (LogEuler.doublePower p) (LogEuler.Plane.Higher.doubleLevel p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.BlockPersistence (LogEuler.doublePower p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "LogEuler.Plane.Regular (LogEuler.doublePower p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockPersistence.double_sustains_of_slabs",
+       "statement": "∀ {p : ℝ},\n  LogEuler.Plane.BlockPersistence (LogEuler.doublePower p) →\n    (∃ T,\n        0 < T ∧\n          ∀ (N : ℕ),\n            ∃ n ≥ N,\n              ∃ θ u,\n                LogEuler.Plane.Closed (LogEuler.doublePower p)\n                  (LogEuler.Plane.plateauField (LogEuler.Plane.Fine.outer n)) T θ u) →\n      0 < p → LogEuler.Plane.Sustains (LogEuler.doublePower p) (LogEuler.Plane.Higher.doubleLevel p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.BlockPersistence (LogEuler.doublePower p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "∃ T,\n  0 < T ∧\n    ∀ (N : ℕ),\n      ∃ n ≥ N,\n        ∃ θ u,\n          LogEuler.Plane.Closed (LogEuler.doublePower p) (LogEuler.Plane.plateauField (LogEuler.Plane.Fine.outer n)) T θ\n            u",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockPersistence.double_sustains_or_coarse_breakdown",
+       "statement": "∀ {p : ℝ},\n  LogEuler.Plane.BlockPersistence (LogEuler.doublePower p) →\n    0 < p →\n      LogEuler.Plane.Sustains (LogEuler.doublePower p) (LogEuler.Plane.Higher.doubleLevel p) ∨\n        LogEuler.Plane.Fine.CoarseBreakdown (LogEuler.doublePower p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.BlockPersistence (LogEuler.doublePower p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockPersistence.log_sustains",
+       "statement": "∀ {p : ℝ},\n  LogEuler.Plane.BlockPersistence (LogEuler.logPower p) →\n    LogEuler.Plane.Regular (LogEuler.logPower p) →\n      0 < p → LogEuler.Plane.Sustains (LogEuler.logPower p) (LogEuler.Plane.logScale p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.BlockPersistence (LogEuler.logPower p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "LogEuler.Plane.Regular (LogEuler.logPower p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockPersistence.log_sustains_of_slabs",
+       "statement": "∀ {p : ℝ},\n  LogEuler.Plane.BlockPersistence (LogEuler.logPower p) →\n    (∃ T,\n        0 < T ∧\n          ∀ (N : ℕ),\n            ∃ n ≥ N,\n              ∃ θ u,\n                LogEuler.Plane.Closed (LogEuler.logPower p) (LogEuler.Plane.plateauField (LogEuler.Plane.Fine.outer n))\n                  T θ u) →\n      0 < p → LogEuler.Plane.Sustains (LogEuler.logPower p) (LogEuler.Plane.logScale p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.BlockPersistence (LogEuler.logPower p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "∃ T,\n  0 < T ∧\n    ∀ (N : ℕ),\n      ∃ n ≥ N,\n        ∃ θ u,\n          LogEuler.Plane.Closed (LogEuler.logPower p) (LogEuler.Plane.plateauField (LogEuler.Plane.Fine.outer n)) T θ u",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockPersistence.log_sustains_or_coarse_breakdown",
+       "statement": "∀ {p : ℝ},\n  LogEuler.Plane.BlockPersistence (LogEuler.logPower p) →\n    0 < p →\n      LogEuler.Plane.Sustains (LogEuler.logPower p) (LogEuler.Plane.logScale p) ∨\n        LogEuler.Plane.Fine.CoarseBreakdown (LogEuler.logPower p)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.BlockPersistence (LogEuler.logPower p)",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockPersistence.sustains_of_profile",
+       "statement": "∀ {m P : ℝ → ℝ},\n  LogEuler.Plane.BlockPersistence m →\n    (∃ T,\n        0 < T ∧\n          ∀ (N : ℕ),\n            ∃ n ≥ N, ∃ θ u, LogEuler.Plane.Closed m (LogEuler.Plane.plateauField (LogEuler.Plane.Fine.outer n)) T θ u) →\n      ∀ (Q : ℝ → ℝ),\n        (∀ (L : ℝ), 1 ≤ L → P L = L * Q L) →\n          (∀ (L : ℝ), 1 ≤ L → 0 < Q L) →\n            (∀ (a b : ℝ), 1 ≤ a → a ≤ b → Q a ≤ Q b) →\n              (∀ (a b : ℝ), 1 ≤ a → 1 ≤ b → Q (a * b) ≤ Q a * Q b) →\n                (∃ d, 0 < d ∧ ∀ (n : ℕ), 1 ≤ n → d * Q ↑n ≤ m (2 ^ n)) → LogEuler.Plane.Sustains m P",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.BlockPersistence m",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "∃ T,\n  0 < T ∧\n    ∀ (N : ℕ), ∃ n ≥ N, ∃ θ u, LogEuler.Plane.Closed m (LogEuler.Plane.plateauField (LogEuler.Plane.Fine.outer n)) T θ u",
+         "type_truncated": false
+        },
+        {
+         "name": "hP",
+         "type": "∀ (L : ℝ), 1 ≤ L → P L = L * Q L",
+         "type_truncated": false
+        },
+        {
+         "name": "hQ",
+         "type": "∀ (L : ℝ), 1 ≤ L → 0 < Q L",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "∀ (a b : ℝ), 1 ≤ a → a ≤ b → Q a ≤ Q b",
+         "type_truncated": false
+        },
+        {
+         "name": "hmul",
+         "type": "∀ (a b : ℝ), 1 ≤ a → 1 ≤ b → Q (a * b) ≤ Q a * Q b",
+         "type_truncated": false
+        },
+        {
+         "name": "hdy",
+         "type": "∃ d, 0 < d ∧ ∀ (n : ℕ), 1 ≤ n → d * Q ↑n ≤ m (2 ^ n)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockRate.growth",
+       "statement": "∀ {m P : ℝ → ℝ},\n  LogEuler.Plane.BlockRate m →\n    LogEuler.Plane.SymbolBound m →\n      LogEuler.Plane.Higher.Slowly m →\n        LogEuler.Plane.Local m →\n          LogEuler.Plane.Continues m →\n            LogEuler.Plane.LipEstimate m P →\n              LogEuler.Plane.UniformStrain m →\n                (∃ U,\n                    0 < U ∧\n                      ∀ {f : LogEuler.Plane.Field} {u : LogEuler.Plane.Point → LogEuler.Plane.Point},\n                        LogEuler.Plane.Velocity m f u →\n                          LogEuler.Plane.Rapid f →\n                            (∀ (z : LogEuler.Plane.Point), |f z| ≤ 1) →\n                              ∫ (z : LogEuler.Plane.Point), |f z| ≤ 16 → ∀ (x : LogEuler.Plane.Point), ‖u x‖ ≤ U) →\n                  LogEuler.Plane.BlockGrowth m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "LogEuler.Plane.BlockRate m",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "LogEuler.Plane.SymbolBound m",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "LogEuler.Plane.Higher.Slowly m",
+         "type_truncated": false
+        },
+        {
+         "name": "hl",
+         "type": "LogEuler.Plane.Local m",
+         "type_truncated": false
+        },
+        {
+         "name": "hc",
+         "type": "LogEuler.Plane.Continues m",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "LogEuler.Plane.LipEstimate m P",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "LogEuler.Plane.UniformStrain m",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "∃ U,\n  0 < U ∧\n    ∀ {f : LogEuler.Plane.Field} {u : LogEuler.Plane.Point → LogEuler.Plane.Point},\n      LogEuler.Plane.Velocity m f u →\n        LogEuler.Plane.Rapid f →\n          (∀ (z : LogEuler.Plane.Point), |f z| ≤ 1) →\n            ∫ (z : LogEuler.Plane.Point), |f z| ≤ 16 → ∀ (x : LogEuler.Plane.Point), ‖u x‖ ≤ U",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.BlockRate.persistence",
+       "statement": "∀ {m P : ℝ → ℝ},\n  LogEuler.Plane.BlockRate m →\n    LogEuler.Plane.SymbolBound m →\n      LogEuler.Plane.Higher.Slowly m →\n        LogEuler.Plane.Local m →\n          LogEuler.Plane.StableSlab m →\n            LogEuler.Plane.LipEstimate m P →\n              LogEuler.Plane.UniformStrain m →\n                (∃ U,\n                    0 < U ∧\n                      ∀ {f : LogEuler.Plane.Field} {u : LogEuler.Plane.Point → LogEuler.Plane.Point},\n                        LogEuler.Plane.Velocity m f u →\n                          LogEuler.Plane.Rapid f →\n                            (∀ (z : LogEuler.Plane.Point), |f z| ≤ 1) →\n                              ∫ (z : LogEuler.Plane.Point), |f z| ≤ 16 → ∀ (x : LogEuler.Plane.Point), ‖u x‖ ≤ U) →\n                  LogEuler.Plane.BlockPersistence m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hr",
+         "type": "LogEuler.Plane.BlockRate m",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "LogEuler.Plane.SymbolBound m",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "LogEuler.Plane.Higher.Slowly m",
+         "type_truncated": false
+        },
+        {
+         "name": "hl",
+         "type": "LogEuler.Plane.Local m",
+         "type_truncated": false
+        },
+        {
+         "name": "hst",
+         "type": "LogEuler.Plane.StableSlab m",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "LogEuler.Plane.LipEstimate m P",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "LogEuler.Plane.UniformStrain m",
+         "type_truncated": false
+        },
+        {
+         "name": "hv",
+         "type": "∃ U,\n  0 < U ∧\n    ∀ {f : LogEuler.Plane.Field} {u : LogEuler.Plane.Point → LogEuler.Plane.Point},\n      LogEuler.Plane.Velocity m f u →\n        LogEuler.Plane.Rapid f →\n          (∀ (z : LogEuler.Plane.Point), |f z| ≤ 1) →\n            ∫ (z : LogEuler.Plane.Point), |f z| ≤ 16 → ∀ (x : LogEuler.Plane.Point), ‖u x‖ ≤ U",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Breakdown.not_regular",
+       "statement": "∀ {m : ℝ → ℝ}, LogEuler.Plane.Breakdown m → ¬LogEuler.Plane.Regular m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "LogEuler.Plane.Breakdown m",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LogEuler.Plane.Regular m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LogEuler.Plane.Characteristic.first_derivative",
+       "statement": "∀ {T : ℝ} {u : ℝ → LogEuler.Plane.Point → LogEuler.Plane.Point} {X : ℝ → LogEuler.Plane.Point},\n  LogEuler.Plane.Characteristic u T X → ∀ s ∈ Set.Ioo 0 T, HasDerivAt (fun r => (X r).1) (u s (X s)).1 s",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx",
+         "type": "LogEuler.Plane.Characteristic u T X",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "s ∈ Set.Ioo 0 T",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 268,
+    "lean_lines": 34950,
+    "build_seconds": 122,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T10:53:18Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52499080215"
+   }
+  }
+ ],
  "x-jn/sqg-moving-cylinders": [
   {
    "checked_at": "2026-12-29T10:17:19Z",
