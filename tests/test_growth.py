@@ -533,6 +533,12 @@ class PublicEvidenceTests(unittest.TestCase):
             (api / "arxiv/2612.00001.json").write_text(json.dumps(paper))
             (root / "lean/catalogue.json").write_text(json.dumps({"papers": {key: paper}}))
             (root / "check-index.json").write_text(json.dumps({"papers": {key: dict(paper, page="paper.html")}}))
+            stats = dict(checked=1, clean=1, distinct_receipts=1, checked_after_explicit_links=1,
+                         paper_outcomes=dict(builds=1, sorry=0, fails=0, timeout=0, error=0))
+            (api / "stats.json").write_text(json.dumps(dict(stats, checked=2)))
+            with self.assertRaisesRegex(ValueError, "Coverage totals"):
+                verify_papers(root)
+            (api / "stats.json").write_text(json.dumps(stats))
             self.assertEqual(verify_papers(root), 1)
             (root / "citation.html").write_text(base + "other.json")
             with self.assertRaisesRegex(ValueError, "wrong receipt"):
