@@ -1254788,6 +1254788,2083 @@
    }
   }
  ],
+ "jjtripodo-lgtm/rare-excursion-lean": [
+  {
+   "checked_at": "2026-12-29T15:57:28Z",
+   "commit": "7a4387f793c27c21f8ee4944fed01f296f56baaf",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 3577,
+   "declarations": {
+    "theorems": 1805,
+    "definitions": 525,
+    "types": 5,
+    "axioms": 0
+   },
+   "build_seconds": 302,
+   "lean_files": 425,
+   "lean_lines": 59604,
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "jjtripodo-lgtm/rare-excursion-lean",
+    "path": "",
+    "commit": "7a4387f793c27c21f8ee4944fed01f296f56baaf",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 420,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 3577,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 1805,
+     "definitions": 525,
+     "types": 5,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 1805,
+     "selection": "author-prioritised",
+     "rows": [
+      {
+       "name": "RareExcursionDetectorPublished.detection_critical",
+       "statement": "RareExcursionDetectorSpec.CriticalStatement",
+       "expanded_statement": "∀ {Y : Type u} [inst : MeasurableSpace Y] (μ ν : MeasureTheory.Measure Y) [MeasureTheory.IsProbabilityMeasure μ]\n  [MeasureTheory.IsProbabilityMeasure ν] (r : Y → ℝ) (q : ℝ),\n  RareExcursionDetectorSpec.IsLikelihoodRatio μ ν r →\n    0 < q →\n      q < 1 →\n        RareExcursionDetectorSpec.MomentRoot μ r q 2 →\n          RareExcursionDetectorSpec.GaussianLimit μ ν q (fun a => a ^ 2 * Real.log a⁻¹)\n            (RareExcursionDetectorSpec.criticalInformation μ r q)",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.RareExcursionStatements.3730481047._hygCtx._hyg.13",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.RareExcursionStatements.3730481047._hygCtx._hyg.16",
+         "type": "MeasureTheory.IsProbabilityMeasure ν",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RareExcursionDetectorSpec.IsLikelihoodRatio μ ν r",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < q",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "q < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RareExcursionDetectorSpec.MomentRoot μ r q 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RareExcursionDetectorPublished.detection_heavy",
+       "statement": "RareExcursionDetectorSpec.HeavyStatement",
+       "expanded_statement": "∀ {Y : Type u} [inst : MeasurableSpace Y] (μ ν : MeasureTheory.Measure Y) [MeasureTheory.IsProbabilityMeasure μ]\n  [MeasureTheory.IsProbabilityMeasure ν] (r : Y → ℝ) (q k : ℝ),\n  RareExcursionDetectorSpec.IsLikelihoodRatio μ ν r →\n    0 < q →\n      q < 1 →\n        1 < k →\n          k < 2 →\n            RareExcursionDetectorSpec.MomentRoot μ r q k →\n              (∀ (n : ℝ → ℕ) (τ H : ℝ),\n                  0 < τ →\n                    0 < H →\n                      RareExcursionDetectorSpec.Exposure (fun a => a ^ k) n τ →\n                        ∃ Q,\n                          (∀ h ∈ Set.Icc 0 H,\n                              RareExcursionDetectorSpec.IsPoissonLaw (Q h)\n                                ((RareExcursionDetectorSpec.powerIntensity k\n                                      (τ *\n                                        (((1 - q) / q) ^ k * RareExcursionDetectorSpec.increment μ r q k ^ 2 /\n                                          RareExcursionDetectorSpec.tiltedMean μ r q k))).withDensity\n                                  fun x => ENNReal.ofReal (1 + h * x))) ∧\n                            (∀ δ > 0,\n                                ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),\n                                  RareExcursionDetectorSpec.withinLeCam\n                                    (RareExcursionDetectorSpec.observationLaw μ ν q a (n a)) Q (Set.Icc 0 H) δ) ∧\n                              ∀ (b c : ℝ),\n                                0 < b →\n                                  b ≤ c →\n                                    c ≤ H →\n                                      Filter.Tendsto (fun a => RareExcursionDetectorSpec.testingError μ ν q a (n a) b c)\n                                        (nhdsWithin 0 (Set.Ioi 0))\n                                        (nhds (RareExcursionDetectorSpec.minimaxError (Q 0) fun x => Q b))) ∧\n                RareExcursionDetectorSpec.SharpBoundary μ ν q fun a => a ^ k",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.RareExcursionStatements.3576701881._hygCtx._hyg.13",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.RareExcursionStatements.3576701881._hygCtx._hyg.16",
+         "type": "MeasureTheory.IsProbabilityMeasure ν",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RareExcursionDetectorSpec.IsLikelihoodRatio μ ν r",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < q",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "q < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "1 < k",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "k < 2",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RareExcursionDetectorSpec.MomentRoot μ r q k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RareExcursionDetectorPublished.detection_regular",
+       "statement": "RareExcursionDetectorSpec.RegularStatement",
+       "expanded_statement": "∀ {Y : Type u} [inst : MeasurableSpace Y] (μ ν : MeasureTheory.Measure Y) [MeasureTheory.IsProbabilityMeasure μ]\n  [MeasureTheory.IsProbabilityMeasure ν] (r : Y → ℝ) (q : ℝ),\n  RareExcursionDetectorSpec.IsLikelihoodRatio μ ν r →\n    ν ≠ μ →\n      0 < q →\n        q < 1 →\n          MeasureTheory.Integrable (fun y => (q * r y) ^ 2) μ →\n            ∫ (y : Y), (q * r y) ^ 2 ∂μ < 1 →\n              RareExcursionDetectorSpec.GaussianLimit μ ν q (fun a => a ^ 2)\n                (RareExcursionDetectorSpec.regularInformation μ r q)",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.RareExcursionStatements.1755919778._hygCtx._hyg.13",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.RareExcursionStatements.1755919778._hygCtx._hyg.16",
+         "type": "MeasureTheory.IsProbabilityMeasure ν",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RareExcursionDetectorSpec.IsLikelihoodRatio μ ν r",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "ν ≠ μ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "0 < q",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "q < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasureTheory.Integrable (fun y => (q * r y) ^ 2) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∫ (y : Y), (q * r y) ^ 2 ∂μ < 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RareExcursionDetectorPublished.poisson_law_unique",
+       "statement": "RareExcursionDetectorSpec.PoissonLawUnique",
+       "expanded_statement": "∀ (Λ : MeasureTheory.Measure ℝ) (N N' : MeasureTheory.Measure (MeasureTheory.Measure ℝ)),\n  Λ (Set.Iic 0) = 0 →\n    (∀ s > 0, Λ (Set.Ioi s) < ⊤) →\n      RareExcursionDetectorSpec.IsPoissonLaw N Λ → RareExcursionDetectorSpec.IsPoissonLaw N' Λ → N = N'",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "Λ (Set.Iic 0) = 0",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ s > 0, Λ (Set.Ioi s) < ⊤",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RareExcursionDetectorSpec.IsPoissonLaw N Λ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "RareExcursionDetectorSpec.IsPoissonLaw N' Λ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RareExcursionKLPublished.reverse_entropy_critical",
+       "statement": "∀ {Y : Type u_1} [inst : MeasurableSpace Y], RareExcursionKLSpec.CriticalStatement",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.RareExcursionStatements.3730481048._hygCtx._hyg.13",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.RareExcursionStatements.3730481048._hygCtx._hyg.16",
+         "type": "MeasureTheory.IsProbabilityMeasure ν",
+         "type_truncated": false
+        },
+        {
+         "name": "_hAC",
+         "type": "ν.AbsolutelyContinuous μ",
+         "type_truncated": false
+        },
+        {
+         "name": "_hq",
+         "type": "0 < q",
+         "type_truncated": false
+        },
+        {
+         "name": "_hq1",
+         "type": "q < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "_hroot",
+         "type": "RareExcursionKLSpec.RootAssumptions μ ν q 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RareExcursionKLPublished.reverse_entropy_heavy",
+       "statement": "∀ {Y : Type u_1} [inst : MeasurableSpace Y], RareExcursionKLSpec.HeavyStatement",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.RareExcursionStatements.3576701882._hygCtx._hyg.13",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.RareExcursionStatements.3576701882._hygCtx._hyg.16",
+         "type": "MeasureTheory.IsProbabilityMeasure ν",
+         "type_truncated": false
+        },
+        {
+         "name": "_hAC",
+         "type": "ν.AbsolutelyContinuous μ",
+         "type_truncated": false
+        },
+        {
+         "name": "_hq",
+         "type": "0 < q",
+         "type_truncated": false
+        },
+        {
+         "name": "_hq1",
+         "type": "q < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "_hk1",
+         "type": "1 < k",
+         "type_truncated": false
+        },
+        {
+         "name": "_hk2",
+         "type": "k < 2",
+         "type_truncated": false
+        },
+        {
+         "name": "_hroot",
+         "type": "RareExcursionKLSpec.RootAssumptions μ ν q k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RareExcursionKLPublished.reverse_entropy_regular",
+       "statement": "∀ {Y : Type u_1} [inst : MeasurableSpace Y], RareExcursionKLSpec.RegularStatement",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.RareExcursionStatements.1755919779._hygCtx._hyg.13",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "inst._@.RareExcursionStatements.1755919779._hygCtx._hyg.16",
+         "type": "MeasureTheory.IsProbabilityMeasure ν",
+         "type_truncated": false
+        },
+        {
+         "name": "_hAC",
+         "type": "ν.AbsolutelyContinuous μ",
+         "type_truncated": false
+        },
+        {
+         "name": "_hq",
+         "type": "0 < q",
+         "type_truncated": false
+        },
+        {
+         "name": "_hq1",
+         "type": "q < 1",
+         "type_truncated": false
+        },
+        {
+         "name": "_hI",
+         "type": "MeasureTheory.Integrable (fun y => RareExcursionKLSpec.multiplier μ ν q y ^ 2) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "_hM",
+         "type": "∫ (y : Y), RareExcursionKLSpec.multiplier μ ν q y ^ 2 ∂μ < 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RareExcursionMatrixPublished.matrix_coefficient",
+       "statement": "RareExcursionMatrixSpec.MatrixCoefficientStatement",
+       "expanded_statement": "∀ (κ : ℝ),\n  0 < κ →\n    ∃ ell,\n      (∀ j < RareExcursionMatrixSpec.degree κ, ExcursionActualRational.RationalPrefix (j + 1) (ell (j + 1))) ∧\n        ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n          (A : ℕ → Ω → ℝ),\n          (∀ (i : ℕ), Measurable (A i)) →\n            (∀ (i : ℕ) (x : Ω), 0 ≤ A i x) →\n              ProbabilityTheory.iIndepFun A μ →\n                (∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ) →\n                  (¬A 0 =ᵐ[μ] fun x => 1) →\n                    MeasureTheory.Integrable (fun x => A 0 x ^ κ) μ →\n                      ∫ (x : Ω), A 0 x ^ κ ∂μ = 1 →\n                        (∀ (c : ℝ), 0 < c → ¬∀ᵐ (x : Ω) ∂μ, 0 < A 0 x → Real.log (A 0 x) ∈ AddSubgroup.zmultiples c) →\n                          ∃ rate,\n                            (∀ t ∈ Set.Ioc 0 1,\n                                ∀ᵐ (x : Ω) ∂μ,\n                                  Filter.Tendsto (fun n => RareExcursionMatrixSpec.growth (√t) (fun i => A i x) n)\n                                    Filter.atTop (nhds (rate t))) ∧\n                              (∀ j < RareExcursionMatrixSpec.degree κ,\n                                  0 < ell (j + 1) (RareExcursionMatrixSpec.moments μ (A 0))) ∧\n                                Filter.Tendsto\n                                    (fun t =>\n                                      (rate t -\n                                          RareExcursionMatrixSpec.polynomial (RareExcursionMatrixSpec.degree κ) ell\n                                            (RareExcursionMatrixSpec.moments μ (A 0)) t) /\n                                        RareExcursionMatrixSpec.scale κ t)\n                                    (nhdsWithin 0 (Set.Ioi 0)) (nhds (RareExcursionMatrixSpec.coefficient μ A κ)) ∧\n                                  (RareExcursionMatrixSpec.coefficient μ A κ ≠ 0 ↔\n                                      MeasureTheory.Integrable (RareExcursionMatrixSpec.logTilt A κ) μ) ∧\n                                    (MeasureTheory.Integrable (RareExcursionMatrixSpec.increment A κ) μ ∧\n                                        0 < ∫ (x : Ω), RareExcursionMatrixSpec.increment A κ x ∂μ) ∧\n                                      (MeasureTheory.Integrable (RareExcursionMatrixSpec.logTilt A κ) μ →\n                                          0 < ∫ (x : Ω), RareExcursionMatrixSpec.logTilt A κ x ∂μ) ∧\n                                        (¬MeasureTheory.Integrable (RareExcursionMatrixSpec.logTilt A κ) μ →\n                                          ∫⁻ (s : ℝ), ENNReal.ofReal s ∂RareExcursionMatrixSpec.tiltedLaw μ A κ = ⊤)",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "_hk",
+         "type": "0 < κ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RareExcursionRenewalPublished.example_law_exists",
+       "statement": "RareExcursionRenewalSpec.ExampleLawExistsStatement",
+       "expanded_statement": "∀ (n : ℕ),\n  ∃ μ A,\n    MeasureTheory.IsProbabilityMeasure μ ∧\n      RareExcursionRenewalSpec.Multipliers μ A (n + 1) ∧\n        MeasureTheory.Measure.map (A 0) μ = RareExcursionRenewalSpec.exampleLaw (n + 1)",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RareExcursionRenewalPublished.renewal_law",
+       "statement": "RareExcursionRenewalSpec.RenewalLawStatement",
+       "expanded_statement": "∀ (n : ℕ),\n  ∃ ell,\n    (∀ j < n, ExcursionActualRational.RationalPrefix (j + 1) (ell (j + 1))) ∧\n      ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n        (A : ℕ → Ω → ℝ),\n        (∀ (i : ℕ), Measurable (A i)) →\n          (∀ (i : ℕ) (x : Ω), 0 ≤ A i x) →\n            ProbabilityTheory.iIndepFun A μ →\n              (∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ) →\n                (¬A 0 =ᵐ[μ] fun x => 1) →\n                  MeasureTheory.Integrable (fun x => A 0 x ^ (n + 1)) μ →\n                    ∫ (x : Ω), A 0 x ^ (n + 1) ∂μ = 1 →\n                      ∃ rate,\n                        (∀ t ∈ Set.Ioc 0 1,\n                            ∀ᵐ (x : Ω) ∂μ,\n                              Filter.Tendsto (fun N => RareExcursionMatrixSpec.growth (√t) (fun i => A i x) N)\n                                Filter.atTop (nhds (rate t))) ∧\n                          (∀ j < n, 0 < ell (j + 1) (RareExcursionMatrixSpec.moments μ (A 0))) ∧\n                            MeasureTheory.Integrable\n                                (fun x =>\n                                  (1 + RareExcursionRenewalSpec.excursion A x) ^ (n + 1) -\n                                    RareExcursionRenewalSpec.excursion A x ^ (n + 1))\n                                μ ∧\n                              1 ≤ RareExcursionRenewalSpec.increment μ A (n + 1) ∧\n                                (∀ (t : ℝ), 0 < t → Summable (RareExcursionRenewalSpec.visit μ A (n + 1) t)) ∧\n                                  (∃ C,\n                                      ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),\n                                        |rate t -\n                                                RareExcursionMatrixSpec.polynomial n ell\n                                                  (RareExcursionMatrixSpec.moments μ (A 0)) t -\n                                              (-1) ^ n *\n                                                    (RareExcursionRenewalSpec.increment μ A (n + 1) ^ 2 / ↑(n + 1)) *\n                                                  t ^ (n + 1) *\n                                                RareExcursionRenewalSpec.renewal μ A (n + 1) t| ≤\n                                          C * t ^ (n + 1)) ∧\n                                    Filter.Tendsto (RareExcursionRenewalSpec.renewal μ A (n + 1))\n                                        (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop ∧\n                                      Filter.Tendsto\n                                        (fun t =>\n                                          (-1) ^ n *\n                                              (rate t -\n                                                RareExcursionMatrixSpec.polynomial n ell\n                                                  (RareExcursionMatrixSpec.moments μ (A 0)) t) /\n                                            t ^ (n + 1))\n                                        (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "RareExcursionRenewalPublished.renewal_size",
+       "statement": "RareExcursionRenewalSpec.RenewalSizeStatement",
+       "expanded_statement": "∀ (n : ℕ),\n  ∃ ell,\n    (∀ j < n, ExcursionActualRational.RationalPrefix (j + 1) (ell (j + 1))) ∧\n      ∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n        (A : ℕ → Ω → ℝ),\n        RareExcursionRenewalSpec.Multipliers μ A (n + 1) →\n          ∃ rate,\n            (∀ t ∈ Set.Ioc 0 1,\n                ∀ᵐ (x : Ω) ∂μ,\n                  Filter.Tendsto (fun N => RareExcursionMatrixSpec.growth (√t) (fun i => A i x) N) Filter.atTop\n                    (nhds (rate t))) ∧\n              MeasureTheory.Integrable\n                  (fun x =>\n                    (1 + RareExcursionRenewalSpec.excursion A x) ^ (n + 1) -\n                      RareExcursionRenewalSpec.excursion A x ^ (n + 1))\n                  μ ∧\n                1 ≤ RareExcursionRenewalSpec.increment μ A (n + 1) ∧\n                  (MeasureTheory.Integrable (RareExcursionRenewalSpec.logTilt A (n + 1)) μ →\n                      0 < ∫ (x : Ω), RareExcursionRenewalSpec.logTilt A (n + 1) x ∂μ) ∧\n                    Filter.Tendsto\n                        (fun t =>\n                          (rate t -\n                              RareExcursionMatrixSpec.polynomial n ell (RareExcursionMatrixSpec.moments μ (A 0)) t) /\n                            (t ^ (n + 1) * Real.log t⁻¹))\n                        (nhdsWithin 0 (Set.Ioi 0))\n                        (nhds\n                          (if MeasureTheory.Integrable (RareExcursionRenewalSpec.logTilt A (n + 1)) μ then\n                            (-1) ^ n * RareExcursionRenewalSpec.increment μ A (n + 1) ^ 2 /\n                              (↑(n + 1) * ∫ (x : Ω), RareExcursionRenewalSpec.logTilt A (n + 1) x ∂μ)\n                          else 0)) ∧\n                      (MeasureTheory.Measure.map (A 0) μ = RareExcursionRenewalSpec.exampleLaw (n + 1) →\n                        ¬MeasureTheory.Integrable (RareExcursionRenewalSpec.logTilt A (n + 1)) μ ∧\n                          0 < RareExcursionRenewalSpec.tailWeight (n + 1) / RareExcursionRenewalSpec.tailMass (n + 1) ∧\n                            Filter.Tendsto\n                              (fun t =>\n                                (rate t -\n                                    RareExcursionMatrixSpec.polynomial n ell (RareExcursionMatrixSpec.moments μ (A 0))\n                                      t) /\n                                  (t ^ (n + 1) * (Real.log t⁻¹ / Real.log (Real.log t⁻¹))))\n                              (nhdsWithin 0 (Set.Ioi 0))\n                              (nhds\n                                ((-1) ^ n * RareExcursionRenewalSpec.increment μ A (n + 1) ^ 2 /\n                                  (↑(n + 1) *\n                                    (RareExcursionRenewalSpec.tailWeight (n + 1) /\n                                      RareExcursionRenewalSpec.tailMass (n + 1))))))",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualInfiniteTilt.actual_infinite_residual_zero",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (A : ℕ → Ω → ℝ),\n  (∀ (i : ℕ), Measurable (A i)) →\n    (∀ (i : ℕ) (x : Ω), 0 ≤ A i x) →\n      ProbabilityTheory.iIndepFun A μ →\n        (∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ) →\n          (¬A 0 =ᵐ[μ] fun x => 1) →\n            ∀ (n : ℕ) {κ : ℝ},\n              ↑n < κ →\n                κ < ↑n + 1 →\n                  MeasureTheory.Integrable (fun x => A 0 x ^ κ) μ →\n                    ∫ (x : Ω), A 0 x ^ κ ∂μ = 1 →\n                      (∀ (c : ℝ), 0 < c → ¬∀ᵐ (x : Ω) ∂μ, 0 < A 0 x → Real.log (A 0 x) ∈ AddSubgroup.zmultiples c) →\n                        ¬MeasureTheory.Integrable (fun x => A 0 x ^ κ * Real.log (A 0 x)) μ →\n                          Filter.Tendsto\n                            (fun t =>\n                              (∫ (x : Ω),\n                                  ExcursionPhysicalCorrector.R μ (A 0) n t\n                                    (ExcursionManuscriptCoupling.stationaryY A t x) ∂μ) /\n                                t ^ κ)\n                            (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionActualInfiniteTilt.223730285._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "∀ (i : ℕ), Measurable (A i)",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (i : ℕ) (x : Ω), 0 ≤ A i x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬A 0 =ᵐ[μ] fun x => 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hlo",
+         "type": "↑n < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "κ < ↑n + 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hki",
+         "type": "MeasureTheory.Integrable (fun x => A 0 x ^ κ) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "∫ (x : Ω), A 0 x ^ κ ∂μ = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hna",
+         "type": "∀ (c : ℝ), 0 < c → ¬∀ᵐ (x : Ω) ∂μ, 0 < A 0 x → Real.log (A 0 x) ∈ AddSubgroup.zmultiples c",
+         "type_truncated": false
+        },
+        {
+         "name": "hInf",
+         "type": "¬MeasureTheory.Integrable (fun x => A 0 x ^ κ * Real.log (A 0 x)) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualInfiniteTilt.tailX_zero",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (A : ℕ → Ω → ℝ),\n  (∀ (i : ℕ), Measurable (A i)) →\n    (∀ (i : ℕ) (x : Ω), 0 ≤ A i x) →\n      ProbabilityTheory.iIndepFun A μ →\n        (∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ) →\n          (¬A 0 =ᵐ[μ] fun x => 1) →\n            ∀ {κ : ℝ},\n              0 < κ →\n                MeasureTheory.Integrable (fun x => A 0 x ^ κ) μ →\n                  ∫ (x : Ω), A 0 x ^ κ ∂μ = 1 →\n                    (∀ (c : ℝ), 0 < c → ¬∀ᵐ (x : Ω) ∂μ, 0 < A 0 x → Real.log (A 0 x) ∈ AddSubgroup.zmultiples c) →\n                      ¬MeasureTheory.Integrable (fun x => A 0 x ^ κ * Real.log (A 0 x)) μ →\n                        Filter.Tendsto (fun y => y ^ κ * (μ {x | y < ExcursionManuscriptCoupling.tailX A x}).toReal)\n                          Filter.atTop (nhds 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionActualInfiniteTilt.1823752073._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "∀ (i : ℕ), Measurable (A i)",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (i : ℕ) (x : Ω), 0 ≤ A i x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬A 0 =ᵐ[μ] fun x => 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "0 < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hki",
+         "type": "MeasureTheory.Integrable (fun x => A 0 x ^ κ) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "∫ (x : Ω), A 0 x ^ κ ∂μ = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hna",
+         "type": "∀ (c : ℝ), 0 < c → ¬∀ᵐ (x : Ω) ∂μ, 0 < A 0 x → Real.log (A 0 x) ∈ AddSubgroup.zmultiples c",
+         "type_truncated": false
+        },
+        {
+         "name": "hInf",
+         "type": "¬MeasureTheory.Integrable (fun x => A 0 x ^ κ * Real.log (A 0 x)) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualIntegerCap.actual_cap_limit",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (A : ℕ → Ω → ℝ),\n  (∀ (i : ℕ), Measurable (A i)) →\n    (∀ (i : ℕ) (x : Ω), 0 ≤ A i x) →\n      ProbabilityTheory.iIndepFun A μ →\n        (∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ) →\n          (¬A 0 =ᵐ[μ] fun x => 1) →\n            ∀ {k : ℕ},\n              0 < k →\n                MeasureTheory.Integrable (fun x => A 0 x ^ ↑k) μ →\n                  ∫ (x : Ω), A 0 x ^ ↑k ∂μ = 1 →\n                    (∀ (c : ℝ), 0 < c → ¬∀ᵐ (x : Ω) ∂μ, 0 < A 0 x → Real.log (A 0 x) ∈ AddSubgroup.zmultiples c) →\n                      have Δ :=\n                        ∫ (x : Ω), ExcursionIncrement.inc (↑k) (ExcursionPerpetuityAtRoot.perpetuity A x - 1) ∂μ;\n                      have L := fun x => A 0 x ^ ↑k * Real.log (A 0 x);\n                      Filter.Tendsto\n                        (fun t =>\n                          (∫ (x : Ω), min (ExcursionManuscriptCoupling.stationaryY A t x) 1 ^ k ∂μ) /\n                            (t ^ ↑k * Real.log t⁻¹))\n                        (nhdsWithin 0 (Set.Ioi 0))\n                        (nhds (↑k * if MeasureTheory.Integrable L μ then Δ / (↑k * ∫ (x : Ω), L x ∂μ) else 0))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionActualIntegerCap.3780245834._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "∀ (i : ℕ), Measurable (A i)",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (i : ℕ) (x : Ω), 0 ≤ A i x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬A 0 =ᵐ[μ] fun x => 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "0 < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hki",
+         "type": "MeasureTheory.Integrable (fun x => A 0 x ^ ↑k) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hroot",
+         "type": "∫ (x : Ω), A 0 x ^ ↑k ∂μ = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hna",
+         "type": "∀ (c : ℝ), 0 < c → ¬∀ᵐ (x : Ω) ∂μ, 0 < A 0 x → Real.log (A 0 x) ∈ AddSubgroup.zmultiples c",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈\n  nhds\n    (↑k *\n      if MeasureTheory.Integrable (fun x => A 0 x ^ ↑k * Real.log (A 0 x)) μ then\n        (∫ (x : Ω), ExcursionIncrement.inc (↑k) (ExcursionPerpetuityAtRoot.perpetuity A x - 1) ∂μ) /\n          (↑k * ∫ (x : Ω), (fun x => A 0 x ^ ↑k * Real.log (A 0 x)) x ∂μ)\n      else 0)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualMellinTransfer.actual_profile_mellin",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (A : ℕ → Ω → ℝ),\n  (∀ (i : ℕ), Measurable (A i)) →\n    (∀ (i : ℕ) (x : Ω), 0 ≤ A i x) →\n      ProbabilityTheory.iIndepFun A μ →\n        (∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ) →\n          (¬A 0 =ᵐ[μ] fun x => 1) →\n            ∀ (n : ℕ) {κ : ℝ},\n              ↑n < κ →\n                κ < ↑n + 1 →\n                  MeasureTheory.Integrable (fun x => A 0 x ^ κ) μ →\n                    ∫ (x : Ω), A 0 x ^ κ ∂μ = 1 →\n                      ∀ (d : ℕ),\n                        ∫ (x : ℝ), ExcursionResidualDerivative.g μ (A 0) n 0 x * ExcursionNF.profile μ A κ d x =\n                          ExcursionNF.tailConst μ A κ * κ *\n                            ∫ (y : ℝ) in Set.Ioi 0,\n                              (∫ (a : Ω),\n                                  ExcursionPhysicalCorrector.R μ (A 0) n 0\n                                    (RareExcursionComposition.iter (fun j => A j a) y d) ∂μ) *\n                                y ^ (-1 - κ)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionActualMellinTransfer.2796176395._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "∀ (i : ℕ), Measurable (A i)",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (i : ℕ) (x : Ω), 0 ≤ A i x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬A 0 =ᵐ[μ] fun x => 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hlo",
+         "type": "↑n < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "κ < ↑n + 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hki",
+         "type": "MeasureTheory.Integrable (fun x => A 0 x ^ κ) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "∫ (x : Ω), A 0 x ^ κ ∂μ = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualProfile.Z_eq",
+       "statement": "∀ {Ω : Type u_1} (a : Ω → ℝ) (n : ℕ) (w : ℕ → Ω),\n  ExcursionActualProfile.Z a n w = ExcursionPrefixReversal.inversePrefixSum fun i => a (w ↑i)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualProfile.Z_measurable",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (a : Ω → ℝ),\n  Measurable a → ∀ (n : ℕ), Measurable (ExcursionActualProfile.Z a n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ma",
+         "type": "Measurable a",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasurableSet t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualProfile.Z_monotone",
+       "statement": "∀ {Ω : Type u_1} (a : Ω → ℝ), (∀ (w : Ω), 0 ≤ a w) → ∀ (w : ℕ → Ω), Monotone fun n => ExcursionActualProfile.Z a n w",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "∀ (w : Ω), 0 ≤ a✝¹ w",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a ≤ b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualProfile.Z_nonneg",
+       "statement": "∀ {Ω : Type u_1} (a : Ω → ℝ), (∀ (w : Ω), 0 ≤ a w) → ∀ (n : ℕ) (w : ℕ → Ω), 0 ≤ ExcursionActualProfile.Z a n w",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "∀ (w : Ω), 0 ≤ a w",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualProfile.actual_profile_limit",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (ρ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure ρ]\n  (A : ℕ → Ω → ℝ),\n  (∀ (j : ℕ), Measurable (A j)) →\n    (∀ (j : ℕ) (w : Ω), 0 ≤ A j w) →\n      ProbabilityTheory.iIndepFun A ρ →\n        (∀ (j : ℕ), MeasureTheory.Measure.map (A j) ρ = MeasureTheory.Measure.map (A 0) ρ) →\n          ∀ {κ C x : ℝ},\n            0 < κ →\n              0 ≤ C →\n                0 < x →\n                  MeasureTheory.Integrable (fun w => A 0 w ^ κ) ρ →\n                    ∫ (w : Ω), A 0 w ^ κ ∂ρ = 1 →\n                      Filter.Tendsto\n                        (fun n =>\n                          ∫ (w : Ω),\n                            C * x ^ (-κ) *\n                              max\n                                  (RareExcursionComposition.prod (fun j => A j w) n -\n                                    x * RareExcursionComposition.sum (fun j => A j w) n)\n                                  0 ^\n                                κ ∂ρ)\n                        Filter.atTop\n                        (nhds\n                          (ExcursionActualProfile.kernelLimit (ExcursionTiltedFiniteProfile.tilt ρ (A 0) κ) (A 0) κ C\n                            x))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionActualProfile.2594356067._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "mA",
+         "type": "∀ (j : ℕ), Measurable (A j)",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (j : ℕ) (w : Ω), 0 ≤ A j w",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (j : ℕ), MeasureTheory.Measure.map (A j) ρ = MeasureTheory.Measure.map (A 0) ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "0 < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hC",
+         "type": "0 ≤ C",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "0 < x",
+         "type_truncated": false
+        },
+        {
+         "name": "hI",
+         "type": "MeasureTheory.Integrable (fun w => A 0 w ^ κ) ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hroot",
+         "type": "∫ (w : Ω), A 0 w ^ κ ∂ρ = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (ExcursionActualProfile.kernelLimit (ExcursionTiltedFiniteProfile.tilt ρ (A 0) κ) (A 0) κ C x)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualProfile.finite_to_infinite",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure ν]\n  (a : Ω → ℝ),\n  Measurable a →\n    ∀ (n : ℕ) {κ C x : ℝ},\n      0 ≤ κ →\n        (C *\n            ∫ (w : Fin n → Ω),\n              max (x⁻¹ - ExcursionPrefixReversal.inversePrefixSum fun j => a (w j)) 0 ^\n                κ ∂MeasureTheory.Measure.pi fun x => ν) =\n          ExcursionInverseProfile.integralProfile (MeasureTheory.Measure.infinitePi fun x => ν)\n            (ExcursionActualProfile.Z a) κ C n x⁻¹",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionActualProfile.665650361._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure ν",
+         "type_truncated": false
+        },
+        {
+         "name": "ma",
+         "type": "Measurable a",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "0 ≤ κ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualProfile.kernelLimit_cont",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure ν]\n  (a : Ω → ℝ),\n  Measurable a →\n    (∀ (w : Ω), 0 ≤ a w) →\n      ∀ {κ C x : ℝ}, 0 ≤ κ → 0 ≤ C → 0 < x → ContinuousAt (ExcursionActualProfile.kernelLimit ν a κ C) x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionActualProfile.2619614802._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure ν",
+         "type_truncated": false
+        },
+        {
+         "name": "ma",
+         "type": "Measurable a",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (w : Ω), 0 ≤ a w",
+         "type_truncated": false
+        },
+        {
+         "name": "hκ",
+         "type": "0 ≤ κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hC",
+         "type": "0 ≤ C",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "0 < x",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds (ExcursionActualProfile.kernelLimit ν a κ C x)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualProfile.tilt_prefix_map",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure ν]\n  (n : ℕ),\n  MeasureTheory.Measure.map (fun w i => w ↑i) (MeasureTheory.Measure.infinitePi fun x => ν) =\n    MeasureTheory.Measure.pi fun x => ν",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionActualProfile.1010554060._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure ν",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualRatioFactor.iid_mixed_moment",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (A : ℕ → Ω → ℝ),\n  (∀ (n : ℕ), Measurable (A n)) →\n    (∀ (n : ℕ) (x : Ω), 0 ≤ A n x) →\n      ProbabilityTheory.iIndepFun A μ →\n        (∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ) →\n          (¬A 0 =ᵐ[μ] fun x => 1) →\n            ∀ (j : ℕ) {k : ℝ},\n              0 < j →\n                ↑j < k →\n                  MeasureTheory.Integrable (fun x => A 0 x ^ k) μ →\n                    ∫ (x : Ω), A 0 x ^ k ∂μ = 1 →\n                      (∀ (n : ℕ),\n                          MeasureTheory.Integrable\n                            (fun x =>\n                              ExcursionActualRatioFactor.Q A n x ^ j *\n                                ExcursionPerpetuityAtRoot.partialSum A n x ^ (k - ↑j))\n                            μ) ∧\n                        ∃ L,\n                          Filter.Tendsto\n                            (fun n =>\n                              ∫ (x : Ω),\n                                ExcursionActualRatioFactor.Q A n x ^ j *\n                                  ExcursionPerpetuityAtRoot.partialSum A n x ^ (k - ↑j) ∂μ)\n                            Filter.atTop (nhds L)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionActualRatioFactor.2129065027._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hma",
+         "type": "∀ (n : ℕ), Measurable (A n)",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (n : ℕ) (x : Ω), 0 ≤ A n x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬A 0 =ᵐ[μ] fun x => 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hj",
+         "type": "0 < j",
+         "type_truncated": false
+        },
+        {
+         "name": "hjk",
+         "type": "↑j < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hkI",
+         "type": "MeasureTheory.Integrable (fun x => A 0 x ^ k) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hkMom",
+         "type": "∫ (x : Ω), A 0 x ^ k ∂μ = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualRatioFactor.prefix_next_expect",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (A : ℕ → Ω → ℝ),\n  (∀ (n : ℕ), Measurable (A n)) →\n    ProbabilityTheory.iIndepFun A μ →\n      (∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ) →\n        ∀ (n j : ℕ) (k : ℝ),\n          (∫ (x : Ω), A 0 x ^ j ∂μ) *\n              ∫ (x : Ω),\n                ExcursionActualRatioFactor.Q A n x ^ j *\n                  ExcursionPerpetuityAtRoot.partialSum A (n + 1) x ^ (k - ↑j) ∂μ =\n            ∫ (x : Ω),\n              ExcursionActualRatioFactor.Q A (n + 1) x ^ j *\n                ExcursionPerpetuityAtRoot.partialSum A (n + 1) x ^ (k - ↑j) ∂μ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hma",
+         "type": "∀ (n : ℕ), Measurable (A n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualRatioFactor.prefix_next_integrable",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (A : ℕ → Ω → ℝ),\n  (∀ (n : ℕ), Measurable (A n)) →\n    (∀ (n : ℕ) (x : Ω), 0 ≤ A n x) →\n      ProbabilityTheory.iIndepFun A μ →\n        (∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ) →\n          ∀ (j : ℕ) {k : ℝ},\n            0 < k →\n              ↑j < k →\n                MeasureTheory.Integrable (fun x => A 0 x ^ k) μ →\n                  ∫ (x : Ω), A 0 x ^ k ∂μ = 1 →\n                    ∀ (n : ℕ),\n                      MeasureTheory.Integrable\n                        (fun x =>\n                          ExcursionActualRatioFactor.Q A n x ^ j *\n                            ExcursionPerpetuityAtRoot.partialSum A (n + 1) x ^ (k - ↑j))\n                        μ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hma",
+         "type": "∀ (n : ℕ), Measurable (A n)",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (n : ℕ) (x : Ω), 0 ≤ A n x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "0 < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hjk",
+         "type": "↑j < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hkI",
+         "type": "MeasureTheory.Integrable (fun x => A 0 x ^ k) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hkMom",
+         "type": "∫ (x : Ω), A 0 x ^ k ∂μ = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualRational.RationalPrefix.nat",
+       "statement": "∀ {b : ℕ} (k : ℕ), ExcursionActualRational.RationalPrefix b fun x => ↑k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualRational.RationalPrefix.oneDivNat",
+       "statement": "∀ {b : ℕ} (k : ℕ), ExcursionActualRational.RationalPrefix b fun x => 1 / ↑k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualRational.RationalPrefix.sum",
+       "statement": "∀ {ι : Type u_1} {b : ℕ} (s : Finset ι) (f : ι → (ℕ → ℝ) → ℝ),\n  (∀ i ∈ s, ExcursionActualRational.RationalPrefix b (f i)) →\n    ExcursionActualRational.RationalPrefix b fun m => ∑ i ∈ s, f i m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "∀ i ∈ s, ExcursionActualRational.RationalPrefix b (f i)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualRational.actual_regular_rational",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (ρ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure ρ]\n  (A : Ω → ℝ),\n  Measurable A →\n    (∀ (x : Ω), 0 ≤ A x) →\n      (¬A =ᵐ[ρ] fun x => 1) →\n        ∀ {κ : ℝ},\n          0 < κ →\n            MeasureTheory.Integrable (fun x => A x ^ κ) ρ →\n              ∫ (x : Ω), A x ^ κ ∂ρ = 1 →\n                ∀ (n : ℕ),\n                  ↑n < κ →\n                    ∀ r < n,\n                      have l := ExcursionActualRational.regularExpr n (r + 1);\n                      ExcursionActualRational.RationalPrefix (r + 1) l ∧\n                        0 < l (ExcursionTaylorBridge.moments ρ A) ∧\n                          ExcursionTaylorBridge.jet (ExcursionPhysicalCorrector.B ρ A n) (r + 1) =\n                            (-1) ^ (r + 2) * l (ExcursionTaylorBridge.moments ρ A)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionActualRational.3020810175._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "Measurable A",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (x : Ω), 0 ≤ A x",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬A =ᵐ[ρ] fun x => 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "0 < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hkI",
+         "type": "MeasureTheory.Integrable (fun x => A x ^ κ) ρ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "∫ (x : Ω), A x ^ κ ∂ρ = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "↑n < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "r < n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualRational.explicit_masked_rational",
+       "statement": "∀ (n b r : ℕ) (i : Fin n),\n  ExcursionActualRational.RationalPrefix b fun m =>\n    ExcursionTaylorBridge.explicitCoefficient n (ExcursionActualRational.masked b m) r i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualRational.masked_coord",
+       "statement": "∀ (b i : ℕ), ExcursionActualRational.RationalPrefix b fun m => ExcursionActualRational.masked b m i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualRational.masked_inv",
+       "statement": "∀ (b i : ℕ), ExcursionActualRational.RationalPrefix b fun m => (1 - ExcursionActualRational.masked b m i)⁻¹",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualRational.regularExpr_eq",
+       "statement": "∀ (n r : ℕ) (m : ℕ → ℝ),\n  (∀ (i : Fin n), m ↑i ≠ 1) →\n    ExcursionTaylorBridge.jet (ExcursionTaylorBridge.signedB n m) r = ExcursionActualRational.regularExpr n r m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hm",
+         "type": "∀ (i : Fin n), m ↑i ≠ 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualRational.regularExpr_rational",
+       "statement": "∀ (n r : ℕ), ExcursionActualRational.RationalPrefix r (ExcursionActualRational.regularExpr n r)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionActualResidualProfiles.actual_residual_profiles",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (A : ℕ → Ω → ℝ),\n  (∀ (i : ℕ), Measurable (A i)) →\n    (∀ (i : ℕ) (x : Ω), 0 ≤ A i x) →\n      ProbabilityTheory.iIndepFun A μ →\n        (∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ) →\n          (¬A 0 =ᵐ[μ] fun x => 1) →\n            ∀ (n : ℕ) {κ : ℝ},\n              ↑n < κ →\n                κ < ↑n + 1 →\n                  MeasureTheory.Integrable (fun x => A 0 x ^ κ) μ →\n                    ∫ (x : Ω), A 0 x ^ κ ∂μ = 1 →\n                      (∀ (c : ℝ), 0 < c → ¬∀ᵐ (x : Ω) ∂μ, 0 < A 0 x → Real.log (A 0 x) ∈ AddSubgroup.zmultiples c) →\n                        have F :=\n                          ExcursionActualProfile.kernelLimit (ExcursionTiltedFiniteProfile.tilt μ (A 0) κ) (A 0) κ\n                            (ExcursionNF.tailConst μ A κ);\n                        have J := ∫ (x : ℝ), ExcursionResidualDerivative.g μ (A 0) n 0 x * F x;\n                        (∀ (d : ℕ),\n                            Filter.Tendsto\n                              (fun t =>\n                                (∫ (z : Ω × Ω),\n                                    ExcursionPhysicalCorrector.R μ (A 0) n t (ExcursionNF.W A t d z) ∂μ.prod μ) /\n                                  t ^ κ)\n                              (nhdsWithin 0 (Set.Ioi 0))\n                              (nhds\n                                (∫ (x : ℝ),\n                                  ExcursionResidualDerivative.g μ (A 0) n 0 x * ExcursionNF.profile μ A κ d x))) ∧\n                          Filter.Tendsto\n                              (fun d =>\n                                ∫ (x : ℝ), ExcursionResidualDerivative.g μ (A 0) n 0 x * ExcursionNF.profile μ A κ d x)\n                              Filter.atTop (nhds J) ∧\n                            Filter.Tendsto\n                              (fun t =>\n                                (∫ (z : Ω),\n                                    ExcursionPhysicalCorrector.R μ (A 0) n t\n                                      (ExcursionManuscriptCoupling.stationaryY A t z) ∂μ) /\n                                  t ^ κ)\n                              (nhdsWithin 0 (Set.Ioi 0)) (nhds J)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionActualResidualProfiles.3672362005._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "∀ (i : ℕ), Measurable (A i)",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (i : ℕ) (x : Ω), 0 ≤ A i x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬A 0 =ᵐ[μ] fun x => 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hlo",
+         "type": "↑n < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hhi",
+         "type": "κ < ↑n + 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hki",
+         "type": "MeasureTheory.Integrable (fun x => A 0 x ^ κ) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hr",
+         "type": "∫ (x : Ω), A 0 x ^ κ ∂μ = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hna",
+         "type": "∀ (c : ℝ), 0 < c → ¬∀ᵐ (x : Ω) ∂μ, 0 < A 0 x → Real.log (A 0 x) ∈ AddSubgroup.zmultiples c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAffine.ae_affine_identity",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]\n  (A : ℕ → Ω → ℝ),\n  (∀ (n : ℕ), Measurable (A n)) →\n    (∀ (n : ℕ) (x : Ω), 0 ≤ A n x) →\n      ProbabilityTheory.iIndepFun A μ →\n        (∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ) →\n          (¬A 0 =ᵐ[μ] fun x => 1) →\n            ∀ {k : ℝ},\n              0 < k →\n                MeasureTheory.Integrable (fun x => A 0 x ^ k) μ →\n                  ∫ (x : Ω), A 0 x ^ k ∂μ = 1 →\n                    ExcursionPerpetuityAtRoot.perpetuity A =ᵐ[μ] fun x =>\n                      1 + A 0 x * ExcursionPerpetuityAtRoot.perpetuity (fun i => A (i + 1)) x",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionAffineDistribution.2575802406._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "∀ (n : ℕ), Measurable (A n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "∀ (n : ℕ) (x : Ω), 0 ≤ A n x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬A 0 =ᵐ[μ] fun x => 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "0 < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hkI",
+         "type": "MeasureTheory.Integrable (fun x => A 0 x ^ k) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hroot",
+         "type": "∫ (x : Ω), A 0 x ^ k ∂μ = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAffine.affine_distribution",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]\n  (A : ℕ → Ω → ℝ),\n  (∀ (n : ℕ), Measurable (A n)) →\n    (∀ (n : ℕ) (x : Ω), 0 ≤ A n x) →\n      ProbabilityTheory.iIndepFun A μ →\n        (∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ) →\n          (¬A 0 =ᵐ[μ] fun x => 1) →\n            ∀ {k : ℝ},\n              0 < k →\n                MeasureTheory.Integrable (fun x => A 0 x ^ k) μ →\n                  ∫ (x : Ω), A 0 x ^ k ∂μ = 1 →\n                    MeasureTheory.Measure.map (ExcursionPerpetuityAtRoot.perpetuity A) μ =\n                      MeasureTheory.Measure.map (fun z => 1 + z.1 * z.2)\n                        ((MeasureTheory.Measure.map (A 0) μ).prod\n                          (MeasureTheory.Measure.map (ExcursionPerpetuityAtRoot.perpetuity A) μ))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionAffineDistribution.4276664877._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "∀ (n : ℕ), Measurable (A n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "∀ (n : ℕ) (x : Ω), 0 ≤ A n x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬A 0 =ᵐ[μ] fun x => 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "0 < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hkI",
+         "type": "MeasureTheory.Integrable (fun x => A 0 x ^ k) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hroot",
+         "type": "∫ (x : Ω), A 0 x ^ k ∂μ = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAffine.head_indep_perpetuity_tail",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} (A : ℕ → Ω → ℝ),\n  (∀ (n : ℕ), Measurable (A n)) →\n    ProbabilityTheory.iIndepFun A μ →\n      ProbabilityTheory.IndepFun (A 0) (ExcursionPerpetuityAtRoot.perpetuity fun i => A (i + 1)) μ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "∀ (n : ℕ), Measurable (A n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t1 ∈ {s | MeasurableSet s}",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "t2 ∈ {s | MeasurableSet s}",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAffine.map_le_limit_cdf",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ]\n  (S : ℕ → Ω → ℝ) (L : Ω → ℝ),\n  (∀ (n : ℕ), Measurable (S n)) →\n    Measurable L →\n      (∀ (x : Ω), Monotone fun n => S n x) →\n        (∀ᵐ (x : Ω) ∂μ, Filter.Tendsto (fun n => S n x) Filter.atTop (nhds (L x))) →\n          ∀ (t : ℝ),\n            Filter.Tendsto (fun n => (MeasureTheory.Measure.map (S n) μ) (Set.Iic t)) Filter.atTop\n              (nhds ((MeasureTheory.Measure.map L μ) (Set.Iic t)))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionAffineDistribution.3045470435._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsFiniteMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "∀ (n : ℕ), Measurable (S n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "Measurable L",
+         "type_truncated": false
+        },
+        {
+         "name": "hm",
+         "type": "∀ (x : Ω), Monotone fun n => S n x",
+         "type_truncated": false
+        },
+        {
+         "name": "hl",
+         "type": "∀ᵐ (x : Ω) ∂μ, Filter.Tendsto (fun n => S n x) Filter.atTop (nhds (L x))",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "U ∈ nhds ((MeasureTheory.Measure.map L μ) (Set.Iic t))",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAffine.map_limits_eq_of_same_prefix_laws",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ]\n  (S T : ℕ → Ω → ℝ) (L M : Ω → ℝ),\n  (∀ (n : ℕ), Measurable (S n)) →\n    (∀ (n : ℕ), Measurable (T n)) →\n      Measurable L →\n        Measurable M →\n          (∀ (x : Ω), Monotone fun n => S n x) →\n            (∀ (x : Ω), Monotone fun n => T n x) →\n              (∀ᵐ (x : Ω) ∂μ, Filter.Tendsto (fun n => S n x) Filter.atTop (nhds (L x))) →\n                (∀ᵐ (x : Ω) ∂μ, Filter.Tendsto (fun n => T n x) Filter.atTop (nhds (M x))) →\n                  (∀ (n : ℕ), MeasureTheory.Measure.map (S n) μ = MeasureTheory.Measure.map (T n) μ) →\n                    MeasureTheory.Measure.map L μ = MeasureTheory.Measure.map M μ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionAffineDistribution.2369278231._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsFiniteMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hS",
+         "type": "∀ (n : ℕ), Measurable (S n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hT",
+         "type": "∀ (n : ℕ), Measurable (T n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hL",
+         "type": "Measurable L",
+         "type_truncated": false
+        },
+        {
+         "name": "hM",
+         "type": "Measurable M",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "∀ (x : Ω), Monotone fun n => S n x",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "∀ (x : Ω), Monotone fun n => T n x",
+         "type_truncated": false
+        },
+        {
+         "name": "hsl",
+         "type": "∀ᵐ (x : Ω) ∂μ, Filter.Tendsto (fun n => S n x) Filter.atTop (nhds (L x))",
+         "type_truncated": false
+        },
+        {
+         "name": "htl",
+         "type": "∀ᵐ (x : Ω) ∂μ, Filter.Tendsto (fun n => T n x) Filter.atTop (nhds (M x))",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "∀ (n : ℕ), MeasureTheory.Measure.map (S n) μ = MeasureTheory.Measure.map (T n) μ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAffine.measurable_partialSum",
+       "statement": "∀ {Ω : Type u_1} (A : ℕ → Ω → ℝ) [inst : MeasurableSpace Ω],\n  (∀ (n : ℕ), Measurable (A n)) → ∀ (n : ℕ), Measurable (ExcursionPerpetuityAtRoot.partialSum A n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "∀ (n : ℕ), Measurable (A n)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasurableSet t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAffine.measurable_perpetuity",
+       "statement": "Measurable (ExcursionPerpetuityAtRoot.perpetuity fun i a => a i)",
+       "expanded_statement": "∀ ⦃t : Set ℝ⦄, MeasurableSet t → MeasurableSet ((ExcursionPerpetuityAtRoot.perpetuity fun i a => a i) ⁻¹' t)",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "MeasurableSet t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAffine.partialSum_map_eq_of_same_marginals",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} (A B : ℕ → Ω → ℝ),\n  (∀ (n : ℕ), Measurable (A n)) →\n    (∀ (n : ℕ), Measurable (B n)) →\n      ProbabilityTheory.iIndepFun A μ →\n        ProbabilityTheory.iIndepFun B μ →\n          (∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (B n) μ) →\n            ∀ (n : ℕ),\n              MeasureTheory.Measure.map (ExcursionPerpetuityAtRoot.partialSum A n) μ =\n                MeasureTheory.Measure.map (ExcursionPerpetuityAtRoot.partialSum B n) μ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hA",
+         "type": "∀ (n : ℕ), Measurable (A n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hB",
+         "type": "∀ (n : ℕ), Measurable (B n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hiA",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hiB",
+         "type": "ProbabilityTheory.iIndepFun B μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hmap",
+         "type": "∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (B n) μ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAffine.shift_law",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]\n  (A : ℕ → Ω → ℝ),\n  (∀ (n : ℕ), Measurable (A n)) →\n    (∀ (n : ℕ) (x : Ω), 0 ≤ A n x) →\n      ProbabilityTheory.iIndepFun A μ →\n        (∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ) →\n          (¬A 0 =ᵐ[μ] fun x => 1) →\n            ∀ {k : ℝ},\n              0 < k →\n                MeasureTheory.Integrable (fun x => A 0 x ^ k) μ →\n                  ∫ (x : Ω), A 0 x ^ k ∂μ = 1 →\n                    MeasureTheory.Measure.map (ExcursionPerpetuityAtRoot.perpetuity A) μ =\n                      MeasureTheory.Measure.map (ExcursionPerpetuityAtRoot.perpetuity fun i => A (i + 1)) μ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionAffineDistribution.79307030._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "∀ (n : ℕ), Measurable (A n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "∀ (n : ℕ) (x : Ω), 0 ≤ A n x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬A 0 =ᵐ[μ] fun x => 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "0 < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hkI",
+         "type": "MeasureTheory.Integrable (fun x => A 0 x ^ k) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hroot",
+         "type": "∫ (x : Ω), A 0 x ^ k ∂μ = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAffine.stationary_lower_moment",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]\n  (A : ℕ → Ω → ℝ),\n  (∀ (n : ℕ), Measurable (A n)) →\n    (∀ (n : ℕ) (x : Ω), 0 ≤ A n x) →\n      ProbabilityTheory.iIndepFun A μ →\n        (∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ) →\n          (¬A 0 =ᵐ[μ] fun x => 1) →\n            ∀ {k p : ℝ},\n              0 < p →\n                p < k →\n                  MeasureTheory.Integrable (fun x => A 0 x ^ k) μ →\n                    ∫ (x : Ω), A 0 x ^ k ∂μ = 1 →\n                      MeasureTheory.Integrable (fun x => (ExcursionPerpetuityAtRoot.perpetuity A x - 1) ^ p) μ ∧\n                        ∫ (x : Ω), (ExcursionPerpetuityAtRoot.perpetuity A x - 1) ^ p ∂μ =\n                          (∫ (x : Ω), A 0 x ^ p ∂μ) * ∫ (x : Ω), ExcursionPerpetuityAtRoot.perpetuity A x ^ p ∂μ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionAffineDistribution.2374898903._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "∀ (n : ℕ), Measurable (A n)",
+         "type_truncated": false
+        },
+        {
+         "name": "hn",
+         "type": "∀ (n : ℕ) (x : Ω), 0 ≤ A n x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (n : ℕ), MeasureTheory.Measure.map (A n) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬A 0 =ᵐ[μ] fun x => 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "0 < p",
+         "type_truncated": false
+        },
+        {
+         "name": "hpk",
+         "type": "p < k",
+         "type_truncated": false
+        },
+        {
+         "name": "hkI",
+         "type": "MeasureTheory.Integrable (fun x => A 0 x ^ k) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hroot",
+         "type": "∫ (x : Ω), A 0 x ^ k ∂μ = 1",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAllRoots.actual_all_positive_roots",
+       "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (A : ℕ → Ω → ℝ),\n  (∀ (i : ℕ), Measurable (A i)) →\n    (∀ (i : ℕ) (x : Ω), 0 ≤ A i x) →\n      ProbabilityTheory.iIndepFun A μ →\n        (∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ) →\n          (¬A 0 =ᵐ[μ] fun x => 1) →\n            ∀ {κ : ℝ},\n              0 < κ →\n                MeasureTheory.Integrable (fun x => A 0 x ^ κ) μ →\n                  ∫ (x : Ω), A 0 x ^ κ ∂μ = 1 →\n                    (∀ (c : ℝ), 0 < c → ¬∀ᵐ (x : Ω) ∂μ, 0 < A 0 x → Real.log (A 0 x) ∈ AddSubgroup.zmultiples c) →\n                      (∀ t ∈ Set.Ioc 0 1,\n                          ∀ᵐ (x : Ω) ∂μ,\n                            Filter.Tendsto (fun m => ExcursionTerminalCorrection.growth (√t) (fun i => A i x) m)\n                              Filter.atTop (nhds (ExcursionPhysicalLambda.stationaryRate μ A t))) ∧\n                        Filter.Tendsto\n                            (fun t =>\n                              (ExcursionPhysicalLambda.stationaryRate μ A t - ExcursionAllRoots.polynomial μ A κ t) /\n                                ExcursionAllRoots.scale κ t)\n                            (nhdsWithin 0 (Set.Ioi 0)) (nhds (ExcursionAllRoots.coefficient μ A κ)) ∧\n                          (ExcursionAllRoots.coefficient μ A κ ≠ 0 ↔\n                              MeasureTheory.Integrable (ExcursionAllRoots.logTilt A κ) μ) ∧\n                            (MeasureTheory.Integrable (ExcursionAllRoots.increment A κ) μ ∧\n                                0 < ∫ (x : Ω), ExcursionAllRoots.increment A κ x ∂μ) ∧\n                              (MeasureTheory.Integrable (ExcursionAllRoots.logTilt A κ) μ →\n                                  0 < ∫ (x : Ω), ExcursionAllRoots.logTilt A κ x ∂μ) ∧\n                                (¬MeasureTheory.Integrable (ExcursionAllRoots.logTilt A κ) μ →\n                                    ∫⁻ (w : ℝ),\n                                        ENNReal.ofReal\n                                          w ∂ExcursionRenewalEquation.tiltedLog\n                                          (ExcursionRenewalEquation.actualMultiplier μ A) κ =\n                                      ⊤) ∧\n                                  ∀ r < ExcursionAllRoots.degree κ,\n                                    have l := ExcursionActualRational.regularExpr (ExcursionAllRoots.degree κ) (r + 1);\n                                    ExcursionActualRational.RationalPrefix (r + 1) l ∧\n                                      0 < l (ExcursionTaylorBridge.moments μ (A 0)) ∧\n                                        ExcursionTaylorBridge.jet\n                                            (ExcursionPhysicalCorrector.B μ (A 0) (ExcursionAllRoots.degree κ))\n                                            (r + 1) =\n                                          (-1) ^ (r + 2) * l (ExcursionTaylorBridge.moments μ (A 0))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.ExcursionAllRoots.3936901790._hygCtx._hyg.8",
+         "type": "MeasureTheory.IsProbabilityMeasure μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hA",
+         "type": "∀ (i : ℕ), Measurable (A i)",
+         "type_truncated": false
+        },
+        {
+         "name": "ha",
+         "type": "∀ (i : ℕ) (x : Ω), 0 ≤ A i x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "ProbabilityTheory.iIndepFun A μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hd",
+         "type": "∀ (i : ℕ), MeasureTheory.Measure.map (A i) μ = MeasureTheory.Measure.map (A 0) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hnot",
+         "type": "¬A 0 =ᵐ[μ] fun x => 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hk",
+         "type": "0 < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "hki",
+         "type": "MeasureTheory.Integrable (fun x => A 0 x ^ κ) μ",
+         "type_truncated": false
+        },
+        {
+         "name": "hroot",
+         "type": "∫ (x : Ω), A 0 x ^ κ ∂μ = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hna",
+         "type": "∀ (c : ℝ), 0 < c → ¬∀ᵐ (x : Ω) ∂μ, 0 < A 0 x → Real.log (A 0 x) ∈ AddSubgroup.zmultiples c",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAllRoots.classified_noninteger",
+       "statement": "∀ {κ : ℝ},\n  0 < κ → ¬ExcursionAllRoots.integerRoot κ → ↑(ExcursionAllRoots.degree κ) < κ ∧ κ < ↑(ExcursionAllRoots.degree κ) + 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "0 < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "¬ExcursionAllRoots.integerRoot κ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAllRoots.degree_lt",
+       "statement": "∀ {κ : ℝ}, 0 < κ → ↑(ExcursionAllRoots.degree κ) < κ",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "0 < κ",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "ExcursionAllRoots.prefactor_ne_zero",
+       "statement": "∀ {κ : ℝ}, 0 < κ → ExcursionAllRoots.prefactor κ ≠ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hk",
+         "type": "0 < κ",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "ExcursionAllRoots.prefactor κ = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 425,
+    "lean_lines": 59604,
+    "build_seconds": 302,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T15:57:28Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52556383717"
+   }
+  }
+ ],
  "jjtripodo-lgtm/sharp-qudit-tails": [
   {
    "checked_at": "2026-12-29T08:32:54Z",
