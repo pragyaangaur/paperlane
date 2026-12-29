@@ -809076,6 +809076,1474 @@
   "checked_at": "2026-12-28T23:31:45Z",
   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52404411189"
  },
+ "jjtripodo-lgtm/clockwork-qubit-memory-lean": {
+  "repo": "jjtripodo-lgtm/clockwork-qubit-memory-lean",
+  "path": "",
+  "commit": "24be8b80ca7d7429cffa9b9f5d40c5e132951bcd",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 180,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source": "pinned revision",
+  "requested_commit": "24be8b80ca7d7429cffa9b9f5d40c5e132951bcd",
+  "theorems": 935,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 420,
+   "definitions": 171,
+   "types": 0,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 420,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "ClockworkHeadline.physical_record",
+     "statement": "\u2211 a, ClockworkPhysical.effect ClockworkHeadline.q ClockworkHeadline.\u03b1 a = 1 \u2227\n  Matrix.PosSemidef (ClockworkPhysical.bloch (ClockworkUpper.v3 1 0 0)) \u2227\n    Matrix.trace (ClockworkPhysical.bloch (ClockworkUpper.v3 1 0 0)) = 1 \u2227\n      \u2211 a,\n            ClockworkPhysical.physicalMap ClockworkHeadline.q ClockworkHeadline.\u03b1 a\n              (ClockworkPhysical.bloch (ClockworkUpper.v3 1 0 0)) =\n          ClockworkPhysical.bloch (ClockworkUpper.v3 1 0 0) \u2227\n        (\u2200 (X : ClockworkPhysical.Q),\n            \u2211 a, Matrix.trace (ClockworkPhysical.physicalMap ClockworkHeadline.q ClockworkHeadline.\u03b1 a X) =\n              Matrix.trace X) \u2227\n          (\u2200 (N : \u2115) (w : Fin N \u2192 ClockworkUpper.Symbol),\n              Matrix.trace\n                  (ClockworkPhysical.quantumWord ClockworkHeadline.q ClockworkHeadline.\u03b1 (List.ofFn w)\n                    (ClockworkPhysical.bloch (ClockworkUpper.v3 1 0 0))) =\n                \u2191(ClockworkHeadline.P N w)) \u2227\n            \u2200 (A : Type) [inst : Fintype A] [inst_1 : DecidableEq A] (a : ClockworkUpper.Symbol)\n              (X : Matrix (Fin 2 \u00d7 A) (Fin 2 \u00d7 A) \u2102),\n              X.PosSemidef \u2192\n                (ClockworkPhysical.liftK (ClockworkPhysical.kraus ClockworkHeadline.q ClockworkHeadline.\u03b1 a false) * X *\n                      (ClockworkPhysical.liftK\n                          (ClockworkPhysical.kraus ClockworkHeadline.q ClockworkHeadline.\u03b1 a false)).conjTranspose +\n                    ClockworkPhysical.liftK (ClockworkPhysical.kraus ClockworkHeadline.q ClockworkHeadline.\u03b1 a true) *\n                        X *\n                      (ClockworkPhysical.liftK\n                          (ClockworkPhysical.kraus ClockworkHeadline.q ClockworkHeadline.\u03b1 a\n                            true)).conjTranspose).PosSemidef",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkHeadline.sharp_clocked_memory",
+     "statement": "ClockworkHeadline.CutRankThree \u2227 ClockworkHeadline.ExactRate \u2227 ClockworkHeadline.FixedRate",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkAffinity.iterate_affinity",
+     "statement": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] (p q : (n : \u2115) \u2192 (Fin n \u2192 \u03b1) \u2192 \u211d) (P Q : (n : \u2115) \u2192 (Fin n \u2192 \u03b1) \u2192 \u03b1 \u2192 \u211d) (c : \u211d),\n  0 \u2264 c \u2192\n    (\u2200 (n : \u2115) (w : Fin n \u2192 \u03b1), 0 \u2264 p n w) \u2192\n      (\u2200 (n : \u2115) (w : Fin n \u2192 \u03b1), 0 \u2264 q n w) \u2192\n        (\u2200 (w : Fin 0 \u2192 \u03b1), p 0 w = 1) \u2192\n          (\u2200 (w : Fin 0 \u2192 \u03b1), q 0 w = 1) \u2192\n            (\u2200 (n : \u2115) (w : Fin n \u2192 \u03b1) (x : \u03b1), p (n + 1) (Fin.snoc w x) = p n w * P n w x) \u2192\n              (\u2200 (n : \u2115) (w : Fin n \u2192 \u03b1) (x : \u03b1), q (n + 1) (Fin.snoc w x) = q n w * Q n w x) \u2192\n                (\u2200 (n : \u2115) (w : Fin n \u2192 \u03b1), p n w * q n w \u2260 0 \u2192 \u2211 x, \u221a(P n w x * Q n w x) \u2264 c) \u2192\n                  \u2200 (n : \u2115), \u2211 w, \u221a(p n w * q n w) \u2264 c ^ n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc0",
+       "type": "0 \u2264 c",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "\u2200 (n : \u2115) (w : Fin n \u2192 \u03b1), 0 \u2264 p n w",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "\u2200 (n : \u2115) (w : Fin n \u2192 \u03b1), 0 \u2264 q n w",
+       "type_truncated": false
+      },
+      {
+       "name": "hp0",
+       "type": "\u2200 (w : Fin 0 \u2192 \u03b1), p 0 w = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hq0",
+       "type": "\u2200 (w : Fin 0 \u2192 \u03b1), q 0 w = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hP",
+       "type": "\u2200 (n : \u2115) (w : Fin n \u2192 \u03b1) (x : \u03b1), p (n + 1) (Fin.snoc w x) = p n w * P n w x",
+       "type_truncated": false
+      },
+      {
+       "name": "hQ",
+       "type": "\u2200 (n : \u2115) (w : Fin n \u2192 \u03b1) (x : \u03b1), q (n + 1) (Fin.snoc w x) = q n w * Q n w x",
+       "type_truncated": false
+      },
+      {
+       "name": "hcond",
+       "type": "\u2200 (n : \u2115) (w : Fin n \u2192 \u03b1), p n w * q n w \u2260 0 \u2192 \u2211 x, \u221a(P n w x * Q n w x) \u2264 c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkAffinity.joint_affinity_bound",
+     "statement": "\u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} [inst : Fintype \u03b1] [inst_1 : Fintype \u03b2] (p q : \u03b1 \u2192 \u211d) (P Q : \u03b1 \u2192 \u03b2 \u2192 \u211d) (c : \u211d),\n  (\u2200 (i : \u03b1), 0 \u2264 p i) \u2192\n    (\u2200 (i : \u03b1), 0 \u2264 q i) \u2192\n      (\u2200 (i : \u03b1), p i * q i \u2260 0 \u2192 \u2211 j, \u221a(P i j * Q i j) \u2264 c) \u2192\n        \u2211 ij, \u221a(p ij.1 * P ij.1 ij.2 * (q ij.1 * Q ij.1 ij.2)) \u2264 c * \u2211 i, \u221a(p i * q i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : \u03b1), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "\u2200 (i : \u03b1), 0 \u2264 q i",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "\u2200 (i : \u03b1), p i * q i \u2260 0 \u2192 \u2211 j, \u221a(P i j * Q i j) \u2264 c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkAffinity.selector_affinity_bound",
+     "statement": "\u2200 (g h a : \u211d),\n  0 \u2264 g \u2192 g \u2264 1 \u2192 0 \u2264 h \u2192 h \u2264 1 \u2192 0 \u2264 a \u2192 a \u2264 1 \u2192 \u221a(g * h) * a + \u221a((1 - g) * (1 - h)) \u2264 \u221a(1 - g * (1 - a ^ 2))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hg",
+       "type": "0 \u2264 g",
+       "type_truncated": false
+      },
+      {
+       "name": "hg1",
+       "type": "g \u2264 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "0 \u2264 h",
+       "type_truncated": false
+      },
+      {
+       "name": "hh1",
+       "type": "h \u2264 1",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "0 \u2264 a",
+       "type_truncated": false
+      },
+      {
+       "name": "_ha1",
+       "type": "a \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkAffinity.split_affinity_bound",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : Fintype \u03a9] [DecidableEq \u03a9] (p q : \u03a9 \u2192 \u211d) (A : Finset \u03a9) (a : \u211d),\n  (\u2200 (i : \u03a9), 0 \u2264 p i) \u2192\n    (\u2200 (i : \u03a9), 0 \u2264 q i) \u2192\n      \u2211 i, p i = 1 \u2192\n        \u2211 i, q i = 1 \u2192\n          0 \u2264 a \u2192\n            a \u2264 1 \u2192\n              \u2211 i \u2208 A, \u221a(p i * q i) \u2264 \u221a((\u2211 i \u2208 A, p i) * \u2211 i \u2208 A, q i) * a \u2192\n                \u2211 i, \u221a(p i * q i) \u2264 \u221a(1 - (\u2211 i \u2208 A, p i) * (1 - a ^ 2))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : \u03a9), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "\u2200 (i : \u03a9), 0 \u2264 q i",
+       "type_truncated": false
+      },
+      {
+       "name": "hpn",
+       "type": "\u2211 i, p i = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hqn",
+       "type": "\u2211 i, q i = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "0 \u2264 a",
+       "type_truncated": false
+      },
+      {
+       "name": "ha1",
+       "type": "a \u2264 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hselected",
+       "type": "\u2211 i \u2208 A, \u221a(p i * q i) \u2264 \u221a((\u2211 i \u2208 A, p i) * \u2211 i \u2208 A, q i) * a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkAffinity.tv_affinity",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : Fintype \u03a9] (p q : \u03a9 \u2192 \u211d),\n  (\u2200 (i : \u03a9), 0 \u2264 p i) \u2192\n    (\u2200 (i : \u03a9), 0 \u2264 q i) \u2192\n      \u2211 i, p i = 1 \u2192\n        \u2211 i, q i = 1 \u2192\n          have tv := (\u2211 i, |p i - q i|) / 2;\n          have aff := \u2211 i, \u221a(p i * q i);\n          1 - tv \u2264 aff \u2227 tv \u2264 \u221a(1 - aff ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : \u03a9), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "\u2200 (i : \u03a9), 0 \u2264 q i",
+       "type_truncated": false
+      },
+      {
+       "name": "hpn",
+       "type": "\u2211 i, p i = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hqn",
+       "type": "\u2211 i, q i = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkArc.abs_rep_le",
+     "statement": "\u2200 (t : \u211d), |ClockworkArc.rep t| \u2264 1 / 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkArc.chord_lower",
+     "statement": "\u2200 (\u03b8 \u03c6 x y a : \u211d),\n  0 \u2264 a \u2192\n    a ^ 2 \u2264 x ^ 2 + y ^ 2 \u2192\n      16 * a ^ 2 * ClockworkArc.rep ((\u03b8 - \u03c6) / (2 * Real.pi)) ^ 2 \u2264\n        (ClockworkArc.rotX \u03b8 x y - ClockworkArc.rotX \u03c6 x y) ^ 2 +\n          (ClockworkArc.rotY \u03b8 x y - ClockworkArc.rotY \u03c6 x y) ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "_ha",
+       "type": "0 \u2264 a",
+       "type_truncated": false
+      },
+      {
+       "name": "hxy",
+       "type": "a ^ 2 \u2264 x ^ 2 + y ^ 2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkArc.cos_rep",
+     "statement": "\u2200 (t : \u211d), Real.cos (2 * Real.pi * t) = Real.cos (2 * Real.pi * ClockworkArc.rep t)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkArc.rep_sep",
+     "statement": "\u2200 (\u03b1 \u03b3 : \u211d) (B : \u2115),\n  0 < \u03b3 \u2192\n    0 < B \u2192\n      (\u2200 (n : \u2115), 0 < n \u2192 \u2200 (k : \u2124), \u03b3 / \u2191n \u2264 |\u2191n * \u03b1 - \u2191k|) \u2192\n        \u2200 (j l j0 : Fin (B + 1)),\n          j \u2260 l \u2192 \u03b3 / \u2191B \u2264 |ClockworkArc.rep ((\u2191\u2191j - \u2191\u2191j0) * \u03b1) - ClockworkArc.rep ((\u2191\u2191l - \u2191\u2191j0) * \u03b1)|",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b3",
+       "type": "0 < \u03b3",
+       "type_truncated": false
+      },
+      {
+       "name": "_hB",
+       "type": "0 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "hBA",
+       "type": "\u2200 (n : \u2115), 0 < n \u2192 \u2200 (k : \u2124), \u03b3 / \u2191n \u2264 |\u2191n * \u03b1 - \u2191k|",
+       "type_truncated": false
+      },
+      {
+       "name": "hne",
+       "type": "j \u2260 l",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkArc.rot_difference_sq",
+     "statement": "\u2200 (\u03b8 \u03c6 x y : \u211d),\n  (ClockworkArc.rotX \u03b8 x y - ClockworkArc.rotX \u03c6 x y) ^ 2 + (ClockworkArc.rotY \u03b8 x y - ClockworkArc.rotY \u03c6 x y) ^ 2 =\n    2 * (x ^ 2 + y ^ 2) * (1 - Real.cos (\u03b8 - \u03c6))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkArc.rotation_ball_count",
+     "statement": "\u2200 (\u03b1 \u03b3 a u x y X Y : \u211d) (B : \u2115),\n  0 < \u03b3 \u2192\n    0 < B \u2192\n      0 < a \u2192\n        0 \u2264 u \u2192\n          a ^ 2 \u2264 x ^ 2 + y ^ 2 \u2192\n            (\u2200 (n : \u2115), 0 < n \u2192 \u2200 (k : \u2124), \u03b3 / \u2191n \u2264 |\u2191n * \u03b1 - \u2191k|) \u2192\n              have good :=\n                {j |\n                  (ClockworkArc.rotX (2 * Real.pi * (\u2191\u2191j * \u03b1)) x y - X) ^ 2 +\n                      (ClockworkArc.rotY (2 * Real.pi * (\u2191\u2191j * \u03b1)) x y - Y) ^ 2 \u2264\n                    u ^ 2};\n              \u2191good.card / \u2191(B + 1) \u2264 1 / \u2191B + u / (a * \u03b3)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b3",
+       "type": "0 < \u03b3",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "0 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "0 \u2264 u",
+       "type_truncated": false
+      },
+      {
+       "name": "hxy",
+       "type": "a ^ 2 \u2264 x ^ 2 + y ^ 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hBA",
+       "type": "\u2200 (n : \u2115), 0 < n \u2192 \u2200 (k : \u2124), \u03b3 / \u2191n \u2264 |\u2191n * \u03b1 - \u2191k|",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkArc.spaced_count",
+     "statement": "\u2200 {I : Type u_1} [DecidableEq I] (s : Finset I) (x : I \u2192 \u211d) (\u03b4 : \u211d),\n  0 < \u03b4 \u2192\n    (\u2200 i \u2208 s, \u2200 j \u2208 s, i \u2260 j \u2192 \u03b4 \u2264 |x i - x j|) \u2192\n      \u2200 (l u : \u211d), l \u2264 u \u2192 (\u2200 i \u2208 s, l \u2264 x i \u2227 x i \u2264 u) \u2192 (\u2191s.card - 1) * \u03b4 \u2264 u - l",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b4",
+       "type": "0 < \u03b4",
+       "type_truncated": false
+      },
+      {
+       "name": "hsep",
+       "type": "\u2200 i \u2208 s, \u2200 j \u2208 s, i \u2260 j \u2192 \u03b4 \u2264 |x i - x j|",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "l \u2264 u",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u2200 i \u2208 s, l \u2264 x i \u2227 x i \u2264 u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkArcShell.avg_ind_card",
+     "statement": "\u2200 {J : Type u_1} [inst : Fintype J] (p : J \u2192 Prop) [inst_1 : DecidablePred p],\n  (ClockworkShell.avg fun j => ClockworkShell.ind (p j)) = \u2191(Finset.filter p Finset.univ).card / \u2191(Fintype.card J)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkArcShell.driftSq_nonneg",
+     "statement": "\u2200 (\u03b1 x y X Y : \u211d) {B : \u2115} (j : Fin (B + 1)), 0 \u2264 ClockworkArcShell.driftSq \u03b1 x y X Y j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkArcShell.eligible_average",
+     "statement": "\u2200 (\u03b1 \u03b3 a \u03c1 x y X Y : \u211d) (B : \u2115),\n  0 < \u03b3 \u2192\n    0 < B \u2192\n      0 < a \u2192\n        0 < \u03c1 \u2192\n          (\u2200 (n : \u2115), 0 < n \u2192 \u2200 (k : \u2124), \u03b3 / \u2191n \u2264 |\u2191n * \u03b1 - \u2191k|) \u2192\n            (\u2211 j, ClockworkArcShell.eligibleWeight \u03b1 \u03c1 a x y X Y j) / \u2191(B + 1) \u2264 3 / \u2191B + 5 * \u03c1 / (a * \u03b3)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b3",
+       "type": "0 < \u03b3",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "0 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c1",
+       "type": "0 < \u03c1",
+       "type_truncated": false
+      },
+      {
+       "name": "hBA",
+       "type": "\u2200 (n : \u2115), 0 < n \u2192 \u2200 (k : \u2124), \u03b3 / \u2191n \u2264 |\u2191n * \u03b1 - \u2191k|",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkArcShell.reverse_row_quarter",
+     "statement": "\u2200 (\u03b1 \u03b3 a X Y : \u211d) (m : \u2115),\n  0 < m \u2192\n    0 < \u03b3 \u2192\n      0 < a \u2192\n        \u2200 (x y : Fin m \u2192 \u211d),\n          (\u2200 (n : \u2115), 0 < n \u2192 \u2200 (k : \u2124), \u03b3 / \u2191n \u2264 |\u2191n * \u03b1 - \u2191k|) \u2192\n            have B := 24 * m;\n            have \u03c1 := a * \u03b3 / (48 * \u2191m);\n            \u2211 i, (\u2211 j, ClockworkArcShell.eligibleWeight \u03b1 \u03c1 a (x i) (y i) X Y j) / \u2191(B + 1) \u2264 1 / 4",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03b3",
+       "type": "0 < \u03b3",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hBA",
+       "type": "\u2200 (n : \u2115), 0 < n \u2192 \u2200 (k : \u2124), \u03b3 / \u2191n \u2264 |\u2191n * \u03b1 - \u2191k|",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkArcShell.rotation_weight_average",
+     "statement": "\u2200 (\u03b1 \u03b3 a \u03c1 x y X Y : \u211d) (B : \u2115),\n  0 < \u03b3 \u2192\n    0 < B \u2192\n      0 < a \u2192\n        0 < \u03c1 \u2192\n          a ^ 2 \u2264 x ^ 2 + y ^ 2 \u2192\n            (\u2200 (n : \u2115), 0 < n \u2192 \u2200 (k : \u2124), \u03b3 / \u2191n \u2264 |\u2191n * \u03b1 - \u2191k|) \u2192\n              (\u2211 j, 1 / (1 + ClockworkArcShell.driftSq \u03b1 x y X Y j / \u03c1 ^ 2)) / \u2191(B + 1) \u2264 3 / \u2191B + 5 * \u03c1 / (a * \u03b3)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u03b3",
+       "type": "0 < \u03b3",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "0 < B",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03c1",
+       "type": "0 < \u03c1",
+       "type_truncated": false
+      },
+      {
+       "name": "hxy",
+       "type": "a ^ 2 \u2264 x ^ 2 + y ^ 2",
+       "type_truncated": false
+      },
+      {
+       "name": "hBA",
+       "type": "\u2200 (n : \u2115), 0 < n \u2192 \u2200 (k : \u2124), \u03b3 / \u2191n \u2264 |\u2191n * \u03b1 - \u2191k|",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.age_lt",
+     "statement": "\u2200 (L t : \u2115) (b : Bool), 0 < L \u2192 ClockworkCohorts.age L t b < 2 * L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.age_succ",
+     "statement": "\u2200 (L t : \u2115) (b : Bool), 0 < L \u2192 ClockworkCohorts.age L (t + 1) b = (ClockworkCohorts.age L t b + 1) % (2 * L)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.age_succ_no_wrap",
+     "statement": "\u2200 (L t : \u2115) (b : Bool),\n  0 < L \u2192 ClockworkCohorts.age L t b + 1 < 2 * L \u2192 ClockworkCohorts.age L (t + 1) b = ClockworkCohorts.age L t b + 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "ClockworkCohorts.age L t b + 1 < 2 * L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.badRun_mass_le",
+     "statement": "\u2200 {B : Type u_1} {I : Type u_2} [inst : Fintype B] [inst_1 : Fintype I] (K : \u2115 \u2192 I \u2192 Bool \u2295 B \u2192 I \u2192 \u211d) (q : \u211d),\n  0 \u2264 q \u2192\n    \u2200 (L : \u2115),\n      0 < L \u2192\n        (\u2200 (t : \u2115) (i : I) (a : Bool \u2295 B) (j : I), 0 \u2264 K t i a j) \u2192\n          (\u2200 (t : \u2115) (i : I), \u2211 a, \u2211 j, K t i a j = 1) \u2192\n            (\u2200 (t : \u2115) (i : I) (b : Bool), \u2211 j, K t i (Sum.inl b) j = q / 2) \u2192\n              \u2200 (n t : \u2115) (i : I), ClockworkCohorts.eventMass K (ClockworkCohorts.badRun L) n t i \u2264 \u2191n * q ^ L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "0 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "hK0",
+       "type": "\u2200 (t : \u2115) (i : I) (a : Bool \u2295 B) (j : I), 0 \u2264 K t i a j",
+       "type_truncated": false
+      },
+      {
+       "name": "hK1",
+       "type": "\u2200 (t : \u2115) (i : I), \u2211 a, \u2211 j, K t i a j = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hOrd",
+       "type": "\u2200 (t : \u2115) (i : I) (b : Bool), \u2211 j, K t i (Sum.inl b) j = q / 2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.clockedLaw_finite_nonneg",
+     "statement": "\u2200 {A : Type u_1} {I : Type u_2} [inst : Fintype I] (K : \u2115 \u2192 I \u2192 A \u2192 I \u2192 \u211d) (N : \u2115),\n  (\u2200 t < N, \u2200 (i : I) (a : A) (j : I), 0 \u2264 K t i a j) \u2192\n    \u2200 (w : List A) (t : \u2115) (i : I), t + w.length \u2264 N \u2192 0 \u2264 ClockworkTransport.clockedLaw K w t i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "\u2200 t < N, \u2200 (i : I) (a : A) (j : I), 0 \u2264 K t i a j",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t + w.length \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.clockedLaw_nonneg",
+     "statement": "\u2200 {A : Type u_1} {I : Type u_2} [inst : Fintype I] (K : \u2115 \u2192 I \u2192 A \u2192 I \u2192 \u211d),\n  (\u2200 (t : \u2115) (i : I) (a : A) (j : I), 0 \u2264 K t i a j) \u2192\n    \u2200 (w : List A) (t : \u2115) (i : I), 0 \u2264 ClockworkTransport.clockedLaw K w t i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "\u2200 (t : \u2115) (i : I) (a : A) (j : I), 0 \u2264 K t i a j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.eventMass_congr",
+     "statement": "\u2200 {A : Type u_1} {I : Type u_2} [inst : Fintype A] [inst_1 : Fintype I] (K : \u2115 \u2192 I \u2192 A \u2192 I \u2192 \u211d) (P Q : List A \u2192 Prop)\n  (n t : \u2115) (i : I),\n  (\u2200 (w : List A), P w \u2194 Q w) \u2192 ClockworkCohorts.eventMass K P n t i = ClockworkCohorts.eventMass K Q n t i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hPQ",
+       "type": "\u2200 (w : List A), P w \u2194 Q w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.eventMass_false",
+     "statement": "\u2200 {A : Type u_1} {I : Type u_2} [inst : Fintype A] [inst_1 : Fintype I] (K : \u2115 \u2192 I \u2192 A \u2192 I \u2192 \u211d) (n t : \u2115) (i : I),\n  ClockworkCohorts.eventMass K (fun x => False) n t i = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.eventMass_finite_true",
+     "statement": "\u2200 {A : Type u_1} {I : Type u_2} [inst : Fintype A] [inst_1 : Fintype I] (K : \u2115 \u2192 I \u2192 A \u2192 I \u2192 \u211d) (N : \u2115),\n  (\u2200 t < N, \u2200 (i : I), \u2211 a, \u2211 j, K t i a j = 1) \u2192\n    \u2200 (n t : \u2115) (i : I), t + n \u2264 N \u2192 ClockworkCohorts.eventMass K (fun x => True) n t i = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "\u2200 t < N, \u2200 (i : I), \u2211 a, \u2211 j, K t i a j = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "t + n \u2264 N",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.eventMass_succ",
+     "statement": "\u2200 {A : Type u_1} {I : Type u_2} [inst : Fintype A] [inst_1 : Fintype I] (K : \u2115 \u2192 I \u2192 A \u2192 I \u2192 \u211d) (P : List A \u2192 Prop)\n  (n t : \u2115) (i : I),\n  ClockworkCohorts.eventMass K P (n + 1) t i =\n    \u2211 a, \u2211 j, K t i a j * ClockworkCohorts.eventMass K (fun w => P (a :: w)) n (t + 1) j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.eventMass_true",
+     "statement": "\u2200 {A : Type u_1} {I : Type u_2} [inst : Fintype A] [inst_1 : Fintype I] (K : \u2115 \u2192 I \u2192 A \u2192 I \u2192 \u211d),\n  (\u2200 (t : \u2115) (i : I), \u2211 a, \u2211 j, K t i a j = 1) \u2192\n    \u2200 (n t : \u2115) (i : I), ClockworkCohorts.eventMass K (fun x => True) n t i = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "\u2200 (t : \u2115) (i : I), \u2211 a, \u2211 j, K t i a j = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.eventMass_union",
+     "statement": "\u2200 {A : Type u_1} {I : Type u_2} [inst : Fintype A] [inst_1 : Fintype I] (K : \u2115 \u2192 I \u2192 A \u2192 I \u2192 \u211d) (P Q : List A \u2192 Prop),\n  (\u2200 (t : \u2115) (i : I) (a : A) (j : I), 0 \u2264 K t i a j) \u2192\n    \u2200 (n t : \u2115) (i : I),\n      ClockworkCohorts.eventMass K (fun w => P w \u2228 Q w) n t i \u2264\n        ClockworkCohorts.eventMass K P n t i + ClockworkCohorts.eventMass K Q n t i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "\u2200 (t : \u2115) (i : I) (a : A) (j : I), 0 \u2264 K t i a j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.eventMass_zero",
+     "statement": "\u2200 {A : Type u_1} {I : Type u_2} [inst : Fintype A] [inst_1 : Fintype I] (K : \u2115 \u2192 I \u2192 A \u2192 I \u2192 \u211d) (P : List A \u2192 Prop)\n  (t : \u2115) (i : I), ClockworkCohorts.eventMass K P 0 t i = if P [] then 1 else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.good_record_transport",
+     "statement": "\u2200 {B : Type u_1} {I : Type u_2} {V : Type u_3} [inst : Fintype I] [inst_1 : AddCommGroup V] [inst_2 : _root_.Module \u211d V]\n  (L : \u2115),\n  0 < L \u2192\n    \u2200 (M : Bool \u2295 B \u2192 V \u2192\u2097[\u211d] V) (mass : V \u2192\u2097[\u211d] \u211d) (state : \u2115 \u2192 Bool \u00d7 I \u2192 V)\n      (K : \u2115 \u2192 Bool \u00d7 I \u2192 Bool \u2295 B \u2192 Bool \u00d7 I \u2192 \u211d) (\u03bc : Bool \u00d7 I \u2192 \u211d) (initial : V),\n      (\u2200 (t : \u2115) (i : Bool \u00d7 I), mass (state t i) = 1) \u2192\n        (\u2200 (t : \u2115) (i : Bool \u00d7 I) (a : Bool \u2295 B) (j : Bool \u00d7 I),\n            j.1 \u2260 ClockworkCohorts.cohortNext L t i.1 a \u2192 K t i a j = 0) \u2192\n          (\u2200 (t : \u2115) (i : Bool \u00d7 I) (a : Bool \u2295 B),\n              (ClockworkCohorts.ordinary a \u2192 ClockworkCohorts.age L t i.1 + 1 < 2 * L) \u2192\n                \u2211 j, K t i a j \u2022 state (t + 1) j = (M a) (state t i)) \u2192\n            (\u2200 (j : Bool \u00d7 I), j.1 \u2260 ClockworkCohorts.young L 0 \u2192 \u03bc j = 0) \u2192\n              \u2211 j, \u03bc j \u2022 state 0 j = initial \u2192\n                \u2200 (w : List (Bool \u2295 B)),\n                  ClockworkCohorts.runFree L w 0 \u2192\n                    \u2211 j, \u03bc j * ClockworkTransport.clockedLaw K w 0 j =\n                      (ClockworkTransport.suffixFunctional M mass w) initial",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "hnorm",
+       "type": "\u2200 (t : \u2115) (i : Bool \u00d7 I), mass (state t i) = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hSupp",
+       "type": "\u2200 (t : \u2115) (i : Bool \u00d7 I) (a : Bool \u2295 B) (j : Bool \u00d7 I), j.1 \u2260 ClockworkCohorts.cohortNext L t i.1 a \u2192 K t i a j = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hTrans",
+       "type": "\u2200 (t : \u2115) (i : Bool \u00d7 I) (a : Bool \u2295 B),\n  (ClockworkCohorts.ordinary a \u2192 ClockworkCohorts.age L t i.1 + 1 < 2 * L) \u2192\n    \u2211 j, K t i a j \u2022 state (t + 1) j = (M a) (state t i)",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bcSupp",
+       "type": "\u2200 (j : Bool \u00d7 I), j.1 \u2260 ClockworkCohorts.young L 0 \u2192 \u03bc j = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hInit",
+       "type": "\u2211 j, \u03bc j \u2022 state 0 j = initial",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "ClockworkCohorts.runFree L w 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.mixtureLaw_nonneg",
+     "statement": "\u2200 {A : Type u_1} {I : Type u_2} [inst : Fintype I] (K : \u2115 \u2192 I \u2192 A \u2192 I \u2192 \u211d) (\u03bc : I \u2192 \u211d) (N : \u2115),\n  (\u2200 t < N, \u2200 (i : I) (a : A) (j : I), 0 \u2264 K t i a j) \u2192\n    (\u2200 (i : I), 0 \u2264 \u03bc i) \u2192 \u2200 (w : Fin N \u2192 A), 0 \u2264 ClockworkCohorts.mixtureLaw K \u03bc N w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "\u2200 t < N, \u2200 (i : I) (a : A) (j : I), 0 \u2264 K t i a j",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bc",
+       "type": "\u2200 (i : I), 0 \u2264 \u03bc i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.mixtureLaw_normalized",
+     "statement": "\u2200 {A : Type u_1} {I : Type u_2} [inst : Fintype A] [inst_1 : Fintype I] (K : \u2115 \u2192 I \u2192 A \u2192 I \u2192 \u211d) (\u03bc : I \u2192 \u211d) (N : \u2115),\n  (\u2200 t < N, \u2200 (i : I), \u2211 a, \u2211 j, K t i a j = 1) \u2192 \u2211 i, \u03bc i = 1 \u2192 \u2211 w, ClockworkCohorts.mixtureLaw K \u03bc N w = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "\u2200 t < N, \u2200 (i : I), \u2211 a, \u2211 j, K t i a j = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bc",
+       "type": "\u2211 i, \u03bc i = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.mixture_bad_le",
+     "statement": "\u2200 {B : Type u_1} {I : Type u_2} [inst : Fintype B] [inst_1 : Fintype I] (K : \u2115 \u2192 I \u2192 Bool \u2295 B \u2192 I \u2192 \u211d) (\u03bc : I \u2192 \u211d)\n  (q : \u211d),\n  0 \u2264 q \u2192\n    \u2200 (N L : \u2115),\n      0 < L \u2192\n        (\u2200 (t : \u2115) (i : I) (a : Bool \u2295 B) (j : I), 0 \u2264 K t i a j) \u2192\n          (\u2200 (t : \u2115) (i : I), \u2211 a, \u2211 j, K t i a j = 1) \u2192\n            (\u2200 (t : \u2115) (i : I) (b : Bool), \u2211 j, K t i (Sum.inl b) j = q / 2) \u2192\n              (\u2200 (i : I), 0 \u2264 \u03bc i) \u2192\n                \u2211 i, \u03bc i = 1 \u2192\n                  (\u2211 w, if ClockworkCohorts.badRun L (List.ofFn w) then ClockworkCohorts.mixtureLaw K \u03bc N w else 0) \u2264\n                    \u2191N * q ^ L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "0 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "hK0",
+       "type": "\u2200 (t : \u2115) (i : I) (a : Bool \u2295 B) (j : I), 0 \u2264 K t i a j",
+       "type_truncated": false
+      },
+      {
+       "name": "hK1",
+       "type": "\u2200 (t : \u2115) (i : I), \u2211 a, \u2211 j, K t i a j = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hOrd",
+       "type": "\u2200 (t : \u2115) (i : I) (b : Bool), \u2211 j, K t i (Sum.inl b) j = q / 2",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bc0",
+       "type": "\u2200 (i : I), 0 \u2264 \u03bc i",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bc1",
+       "type": "\u2211 i, \u03bc i = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.prefixOrd_mass_le",
+     "statement": "\u2200 {B : Type u_1} {I : Type u_2} [inst : Fintype B] [inst_1 : Fintype I] (K : \u2115 \u2192 I \u2192 Bool \u2295 B \u2192 I \u2192 \u211d) (q : \u211d),\n  0 \u2264 q \u2192\n    (\u2200 (t : \u2115) (i : I) (a : Bool \u2295 B) (j : I), 0 \u2264 K t i a j) \u2192\n      (\u2200 (t : \u2115) (i : I), \u2211 a, \u2211 j, K t i a j = 1) \u2192\n        (\u2200 (t : \u2115) (i : I) (b : Bool), \u2211 j, K t i (Sum.inl b) j = q / 2) \u2192\n          \u2200 (L n t : \u2115) (i : I), ClockworkCohorts.eventMass K (ClockworkCohorts.prefixOrd L) n t i \u2264 q ^ L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "0 \u2264 q",
+       "type_truncated": false
+      },
+      {
+       "name": "hK0",
+       "type": "\u2200 (t : \u2115) (i : I) (a : Bool \u2295 B) (j : I), 0 \u2264 K t i a j",
+       "type_truncated": false
+      },
+      {
+       "name": "hK1",
+       "type": "\u2200 (t : \u2115) (i : I), \u2211 a, \u2211 j, K t i a j = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hOrd",
+       "type": "\u2200 (t : \u2115) (i : I) (b : Bool), \u2211 j, K t i (Sum.inl b) j = q / 2",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.prefixOrd_of_bad_false",
+     "statement": "\u2200 {B : Type u_1} (L : \u2115),\n  0 < L \u2192 \u2200 (w : List (Bool \u2295 B)), \u00acClockworkCohorts.badRun L w \u2192 \u00acClockworkCohorts.prefixOrd L w",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u00acClockworkCohorts.badRun L w",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "ClockworkCohorts.prefixOrd L w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.runfree_of_no_bad",
+     "statement": "\u2200 {B : Type u_1} (L : \u2115),\n  0 < L \u2192\n    \u2200 (w : List (Bool \u2295 B)),\n      \u2200 r < L, \u00acClockworkCohorts.badRun L w \u2192 \u00acClockworkCohorts.prefixOrd (L - r) w \u2192 ClockworkCohorts.runFree L w r",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "r < L",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u00acClockworkCohorts.badRun L w",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "\u00acClockworkCohorts.prefixOrd (L - r) w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.runfree_of_no_bad_start",
+     "statement": "\u2200 {B : Type u_1} (L : \u2115), 0 < L \u2192 \u2200 (w : List (Bool \u2295 B)), \u00acClockworkCohorts.badRun L w \u2192 ClockworkCohorts.runFree L w 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "\u00acClockworkCohorts.badRun L w",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.runfree_safe",
+     "statement": "\u2200 {B : Type u_1} (L : \u2115),\n  0 < L \u2192\n    \u2200 (w : List (Bool \u2295 B)) (t : \u2115) (b : Bool),\n      \u2200 r < L, ClockworkCohorts.age L t b < L + r \u2192 ClockworkCohorts.runFree L w r \u2192 ClockworkCohorts.safe L w t b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "r < L",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "ClockworkCohorts.age L t b < L + r",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "ClockworkCohorts.runFree L w r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.safe_suffix_transport",
+     "statement": "\u2200 {B : Type u_1} {I : Type u_2} {V : Type u_3} [inst : Fintype I] [inst_1 : AddCommGroup V] [inst_2 : _root_.Module \u211d V]\n  (L : \u2115) (M : Bool \u2295 B \u2192 V \u2192\u2097[\u211d] V) (mass : V \u2192\u2097[\u211d] \u211d) (state : \u2115 \u2192 Bool \u00d7 I \u2192 V)\n  (K : \u2115 \u2192 Bool \u00d7 I \u2192 Bool \u2295 B \u2192 Bool \u00d7 I \u2192 \u211d),\n  (\u2200 (t : \u2115) (i : Bool \u00d7 I), mass (state t i) = 1) \u2192\n    (\u2200 (t : \u2115) (i : Bool \u00d7 I) (a : Bool \u2295 B) (j : Bool \u00d7 I),\n        j.1 \u2260 ClockworkCohorts.cohortNext L t i.1 a \u2192 K t i a j = 0) \u2192\n      (\u2200 (t : \u2115) (i : Bool \u00d7 I) (a : Bool \u2295 B),\n          (ClockworkCohorts.ordinary a \u2192 ClockworkCohorts.age L t i.1 + 1 < 2 * L) \u2192\n            \u2211 j, K t i a j \u2022 state (t + 1) j = (M a) (state t i)) \u2192\n        \u2200 (w : List (Bool \u2295 B)) (t : \u2115) (i : Bool \u00d7 I),\n          ClockworkCohorts.safe L w t i.1 \u2192\n            ClockworkTransport.clockedLaw K w t i = (ClockworkTransport.suffixFunctional M mass w) (state t i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hnorm",
+       "type": "\u2200 (t : \u2115) (i : Bool \u00d7 I), mass (state t i) = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hSupp",
+       "type": "\u2200 (t : \u2115) (i : Bool \u00d7 I) (a : Bool \u2295 B) (j : Bool \u00d7 I), j.1 \u2260 ClockworkCohorts.cohortNext L t i.1 a \u2192 K t i a j = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hTrans",
+       "type": "\u2200 (t : \u2115) (i : Bool \u00d7 I) (a : Bool \u2295 B),\n  (ClockworkCohorts.ordinary a \u2192 ClockworkCohorts.age L t i.1 + 1 < 2 * L) \u2192\n    \u2211 j, K t i a j \u2022 state (t + 1) j = (M a) (state t i)",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "ClockworkCohorts.safe L w t i.1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.tv_of_agreement_off_event",
+     "statement": "\u2200 {\u03a9 : Type u_1} [inst : Fintype \u03a9] (p q : \u03a9 \u2192 \u211d) (B : \u03a9 \u2192 Prop) [inst_1 : DecidablePred B],\n  (\u2200 (x : \u03a9), 0 \u2264 p x) \u2192\n    (\u2200 (x : \u03a9), 0 \u2264 q x) \u2192\n      \u2211 x, p x = 1 \u2192\n        \u2211 x, q x = 1 \u2192 (\u2200 (x : \u03a9), \u00acB x \u2192 p x = q x) \u2192 1 / 2 * \u2211 x, |p x - q x| \u2264 \u2211 x, if B x then q x else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp0",
+       "type": "\u2200 (x : \u03a9), 0 \u2264 p x",
+       "type_truncated": false
+      },
+      {
+       "name": "hq0",
+       "type": "\u2200 (x : \u03a9), 0 \u2264 q x",
+       "type_truncated": false
+      },
+      {
+       "name": "hp1",
+       "type": "\u2211 x, p x = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hq1",
+       "type": "\u2211 x, q x = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hEq",
+       "type": "\u2200 (x : \u03a9), \u00acB x \u2192 p x = q x",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCohorts.young_age",
+     "statement": "\u2200 (L t : \u2115), 0 < L \u2192 ClockworkCohorts.age L t (ClockworkCohorts.young L t) < L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hL",
+       "type": "0 < L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCutMinor.markMinor_det",
+     "statement": "\u2200 (r : \u211d), (ClockworkCutMinor.markMinor r).det = 4 * r ^ 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCutMinor.physical_mark_minor_nonsingular",
+     "statement": "(ClockworkCutMinor.markMinor (2 / 5)).det \u2260 0",
+     "expanded_statement": "(ClockworkCutMinor.markMinor (2 / 5)).det = 0 \u2192 False",
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(ClockworkCutMinor.markMinor (2 / 5)).det = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkCutMinor.weighted_minor_nonsingular",
+     "statement": "\u2200 (a : Fin 3 \u2192 \u211d),\n  (\u2200 (i : Fin 3), 0 < a i) \u2192\n    \u2200 (b : \u211d), 0 < b \u2192 (Matrix.diagonal a * ClockworkCutMinor.markMinor (2 / 5) * Matrix.diagonal fun x => b).det \u2260 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "ha",
+       "type": "\u2200 (i : Fin 3), 0 < a i",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 < b",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "(Matrix.diagonal a * ClockworkCutMinor.markMinor (2 / 5) * Matrix.diagonal fun x => b).det = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkDoob.block_nonneg",
+     "statement": "\u2200 {S : Type u_1} {A : Type u_2} [inst : Fintype S] [Fintype A] (K : \u2115 \u2192 S \u2192 A \u2192 S \u2192 \u211d),\n  (\u2200 (t : \u2115) (i : S) (a : A) (j : S), 0 \u2264 K t i a j) \u2192\n    \u2200 (w : List A) (t : \u2115) (i j : S), 0 \u2264 ClockworkDoob.block K w t i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "\u2200 (t : \u2115) (i : S) (a : A) (j : S), 0 \u2264 K t i a j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkDoob.clockKernel_stochastic",
+     "statement": "\u2200 {S : Type u_1} {A : Type u_2} {Z : Type u_3} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype Z]\n  (K : \u2115 \u2192 S \u2192 A \u2192 S \u2192 \u211d) (H : S \u2192 Z \u2192 \u211d),\n  (\u2200 (t : \u2115) (i : S) (a : A) (j : S), 0 \u2264 K t i a j) \u2192\n    (\u2200 (i : S) (z : Z), 0 \u2264 H i z) \u2192\n      \u2200 (a\u2080 : A) (s\u2080 : S) (N t : \u2115) (i : S),\n        (\u2200 (a : A) (j : S), 0 \u2264 ClockworkDoob.clockKernel K H a\u2080 s\u2080 N t i a j) \u2227\n          \u2211 a, \u2211 j, ClockworkDoob.clockKernel K H a\u2080 s\u2080 N t i a j = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hK",
+       "type": "\u2200 (t : \u2115) (i : S) (a : A) (j : S), 0 \u2264 K t i a j",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "\u2200 (i : S) (z : Z), 0 \u2264 H i z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "ClockworkDoob.flattened_macro_length",
+     "statement": "\u2200 {A : Type u_2} {J : Type u_4} (f : J \u2192 List A) (B : \u2115),\n  (\u2200 (a : J), (f a).length = B) \u2192 \u2200 (w : List J), (List.map f w).flatten.length = B * w.length",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hlen",
+       "type": "\u2200 (a : J), (f a).length = B",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
+  "lean_files": 61,
+  "lean_lines": 9152,
+  "build_seconds": 85,
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-29T07:24:10Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52469377764"
+ },
  "jjtripodo-lgtm/dugue-power-domains-lean": {
   "repo": "jjtripodo-lgtm/dugue-power-domains-lean",
   "path": "",
