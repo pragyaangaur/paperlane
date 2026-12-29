@@ -1,0 +1,117 @@
+name: Publish reviewed staged evidence
+on:
+  push:
+    branches: [checks/publish-leray-hopf-03a2ab58]
+    paths: ['.github/workflows/release-leray.yml']
+permissions:
+  actions: write
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v8
+        with:
+          name: initial-log
+          github-token: ${{ github.token }}
+          run-id: '52466299529'
+          path: review
+      - uses: actions/download-artifact@v8
+        with:
+          name: staged-evidence
+          github-token: ${{ github.token }}
+          run-id: '52515864184'
+          path: review
+      - name: Verify evidence and preserve the previous timeout
+        run: |
+          cat > expected.json <<'HASHES'
+          {"first.log": "cdb608778535d0fd7598f6ea3af9a179fc7dd59f6e1c6c378fe146d0b059a2d8", "jobs.json": "ef3cad31196e0af33749d35e5bd7b8f0a1e2aaf42696a1dbbebc529e08b1e598", "result.json": "f1b0b25aafdcd443ea4957df2fe07b772047a5ee0ae36b4ba874dffa2766ff96", "build.log": "1f59bc75f30e626a6320f20c6585d5a06fb80e86cfe2c33cbf5cd92a14d0bb96", "theorem.log": "985e8e98fad8fb4268d2d96ed129ce68486ae8750175f9db44ea7c9481593788", "main.log": "9612c0907d3c8d38013a8733e0906b3413ecebfa022c1e5b757556bb4aeaeb63"}
+          HASHES
+          cat > review/jobs.json <<'JOBS'
+          [{"check_run_url": "https://api.github.com/repos/pragyaangaur/paperlane/check-runs/162307010652", "completed_at": "2026-12-29T10:46:06Z", "conclusion": "success", "created_at": "2026-12-29T06:40:39Z", "head_branch": "checks/leray-hopf-03a2ab58", "head_sha": "52010cf6dd9339d09958a686082d416d399b96fa", "html_url": "https://github.com/pragyaangaur/paperlane/actions/runs/52466299529/job/162307010652", "id": 162307010652, "labels": ["ubuntu-24.04"], "name": "checkpoint", "node_id": "CR_kwDOVVpO2c8AAAAlykBwXA", "run_attempt": 1, "run_id": 52466299529, "run_url": "https://api.github.com/repos/pragyaangaur/paperlane/actions/runs/52466299529", "runner_group_id": 0, "runner_group_name": "GitHub Actions", "runner_id": 1000018106, "runner_name": "GitHub Actions 1000018106", "started_at": "2026-12-29T06:40:41Z", "status": "completed", "steps": [{"completed_at": "2026-12-29T06:40:42Z", "conclusion": "success", "name": "Set up job", "number": 1, "started_at": "2026-12-29T06:40:41Z", "status": "completed"}, {"completed_at": "2026-12-29T06:40:49Z", "conclusion": "success", "name": "Run actions/checkout@v7", "number": 2, "started_at": "2026-12-29T06:40:42Z", "status": "completed"}, {"completed_at": "2026-12-29T06:42:13Z", "conclusion": "success", "name": "Prepare hosted runner", "number": 3, "started_at": "2026-12-29T06:40:49Z", "status": "completed"}, {"completed_at": "2026-12-29T10:45:53Z", "conclusion": "success", "name": "Build from clean pinned sources", "number": 4, "started_at": "2026-12-29T06:42:13Z", "status": "completed"}, {"completed_at": "2026-12-29T10:46:04Z", "conclusion": "success", "name": "Run actions/upload-artifact@v7", "number": 5, "started_at": "2026-12-29T10:45:53Z", "status": "completed"}, {"completed_at": "2026-12-29T10:46:05Z", "conclusion": "success", "name": "Run actions/upload-artifact@v7", "number": 6, "started_at": "2026-12-29T10:46:04Z", "status": "completed"}, {"completed_at": "2026-12-29T10:46:05Z", "conclusion": "success", "name": "Post Run actions/checkout@v7", "number": 12, "started_at": "2026-12-29T10:46:05Z", "status": "completed"}, {"completed_at": "2026-12-29T10:46:05Z", "conclusion": "success", "name": "Complete job", "number": 13, "started_at": "2026-12-29T10:46:05Z", "status": "completed"}], "url": "https://api.github.com/repos/pragyaangaur/paperlane/actions/jobs/162307010652", "workflow_name": "Staged Leray-Hopf verification"}, {"check_run_url": "https://api.github.com/repos/pragyaangaur/paperlane/check-runs/162472823722", "completed_at": "2026-12-29T12:52:34Z", "conclusion": "success", "created_at": "2026-12-29T11:59:47Z", "head_branch": "checks/leray-hopf-03a2ab58", "head_sha": "a0c04546d55045b74a3f41295c945f24ad28e784", "html_url": "https://github.com/pragyaangaur/paperlane/actions/runs/52515864184/job/162472823722", "id": 162472823722, "labels": ["ubuntu-24.04"], "name": "verify", "node_id": "CR_kwDOVVpO2c8AAAAl1CKLqg", "run_attempt": 1, "run_id": 52515864184, "run_url": "https://api.github.com/repos/pragyaangaur/paperlane/actions/runs/52515864184", "runner_group_id": 0, "runner_group_name": "GitHub Actions", "runner_id": 1000019128, "runner_name": "GitHub Actions 1000019128", "started_at": "2026-12-29T11:59:48Z", "status": "completed", "steps": [{"completed_at": "2026-12-29T11:59:51Z", "conclusion": "success", "name": "Set up job", "number": 1, "started_at": "2026-12-29T11:59:49Z", "status": "completed"}, {"completed_at": "2026-12-29T12:00:03Z", "conclusion": "success", "name": "Run actions/checkout@v7", "number": 2, "started_at": "2026-12-29T11:59:51Z", "status": "completed"}, {"completed_at": "2026-12-29T12:01:47Z", "conclusion": "success", "name": "Prepare hosted runner", "number": 3, "started_at": "2026-12-29T12:00:03Z", "status": "completed"}, {"completed_at": "2026-12-29T12:02:14Z", "conclusion": "success", "name": "Run actions/download-artifact@v8", "number": 4, "started_at": "2026-12-29T12:01:47Z", "status": "completed"}, {"completed_at": "2026-12-29T12:52:21Z", "conclusion": "success", "name": "Resume all three targets from the pinned checkpoint", "number": 5, "started_at": "2026-12-29T12:02:14Z", "status": "completed"}, {"completed_at": "2026-12-29T12:52:27Z", "conclusion": "success", "name": "Check the main theorem and its axioms", "number": 6, "started_at": "2026-12-29T12:52:21Z", "status": "completed"}, {"completed_at": "2026-12-29T12:52:31Z", "conclusion": "success", "name": "Inspect the root declaration independently", "number": 7, "started_at": "2026-12-29T12:52:27Z", "status": "completed"}, {"completed_at": "2026-12-29T12:52:33Z", "conclusion": "success", "name": "Run actions/upload-artifact@v7", "number": 8, "started_at": "2026-12-29T12:52:31Z", "status": "completed"}, {"completed_at": "2026-12-29T12:52:33Z", "conclusion": "success", "name": "Post Run actions/checkout@v7", "number": 16, "started_at": "2026-12-29T12:52:33Z", "status": "completed"}, {"completed_at": "2026-12-29T12:52:33Z", "conclusion": "success", "name": "Complete job", "number": 17, "started_at": "2026-12-29T12:52:33Z", "status": "completed"}], "url": "https://api.github.com/repos/pragyaangaur/paperlane/actions/jobs/162472823722", "workflow_name": "Leray-Hopf main theorem verification"}]
+          JOBS
+          truncate -s -1 review/jobs.json
+          cat > publish_staged.py <<'PYTHON'
+          """Publish only reviewed evidence from the two jobs at the pinned commit."""
+          import hashlib
+          import json
+          from pathlib import Path
+          import re
+          from paperlane import leancheck as lc
+
+          repo = "mcoiculescu/unforced-leray-hopf-public"
+          commit = "03a2ab5823bb20ddc415c4313a6090bf8fc3469a"
+          url = "https://github.com/pragyaangaur/paperlane/actions/runs/52515864184"
+          prior = "36dcb86667011c8bf4836a7435c395886f8c8a7dab5c4e6566dc995a33e0ceb4"
+          targets = ["UnforcedLeray", "NonUniqueEuler", "NavierStokes"]
+
+          def prepare(raw, theorem, direct, jobs):
+              if [(j["id"],j["conclusion"]) for j in jobs] != [(162307010652,"success"),(162472823722,"success")]:
+                  raise ValueError("Expected both successful jobs")
+              step = next(s for s in jobs[1]["steps"] if s["name"] == "Check the main theorem and its axioms")
+              second = next(s for s in jobs[1]["steps"] if s["name"]=="Inspect the root declaration independently")
+              if step["conclusion"] != "success" or second["conclusion"] != "success":
+                  raise ValueError("Theorem check did not succeed")
+              r = lc.clean(raw)
+              if (not r or r["repo"] != repo or r["commit"] != commit or r["requested_commit"] != commit
+                      or r["path"] != "lean" or r.get("build_targets") != targets or r["minutes"] != 270
+                      or r["status"] != "builds" or r["theorems"] is not None or r["sorries"] or r["depends_on_sorry"]
+                      or r["axioms"] is not None or raw["axiom_note"] != "Inspection skipped. 10134 modules exceed the limit of 3000." or not r["build_seconds"]):
+                  raise ValueError("Not the reviewed clean result")
+              match = re.findall(r"UnforcedLeray\.main_theorem:\s*#?\[([^\]]*)\]",theorem)
+              if len(match)!=1:
+                  raise ValueError("Missing unique main theorem report")
+              axioms = sorted(a.strip() for a in match[0].split(',') if a.strip())
+              if not set(axioms) <= lc.STANDARD_AXIOMS:
+                  raise ValueError("Unexpected main theorem dependencies")
+              report = re.findall(r"'UnforcedLeray\.main_theorem' depends on axioms: \[([^\]]+)\]",direct)
+              if (len(report) != 1 or sorted(a.strip() for a in report[0].split(",")) != axioms
+                      or not re.search(r"UnforcedLeray\.main_theorem\s*:\s*UnforcedLeray\.MainClaim",direct)):
+                  raise ValueError("Independent Lean output did not agree")
+              r.update(run=url, checked_at=second["completed_at"],
+                       detail="Two hosted runners shared a clean build checkpoint. Timings and limit refer to the resumed stage.",
+                       staged_build=dict(checkpoint_run="https://github.com/pragyaangaur/paperlane/actions/runs/52466299529", checkpoint_job=jobs[0]["id"], verify_job=jobs[1]["id"],
+                                         checkpoint_limit_minutes=240, timing_scope="second runner",
+                                         theorem="UnforcedLeray.main_theorem", type="UnforcedLeray.MainClaim",
+                                         axioms=axioms, audit="lean/verification/MainTheorem.lean"))
+              return r
+
+          def publish():
+              folder = Path("review")
+              hashes = json.loads(Path("expected.json").read_text())
+              def checked(name):
+                  f = folder/name
+                  if not f.is_file() or f.is_symlink() or f.stat().st_size>32000000:
+                      raise ValueError(name)
+                  content = f.read_bytes()
+                  if hashlib.sha256(content).hexdigest() != hashes[name]:
+                      raise ValueError("Different evidence from reviewed file")
+                  return content.decode()
+              for name in ("first.log","build.log"):
+                  text = checked(name)
+                  if not text or lc.SORRY_RE.search(text) or "error:" in text:
+                      raise ValueError("Review compiler diagnostics")
+              r = prepare(json.loads(checked("result.json")), checked("theorem.log"),checked("main.log"), json.loads(checked("jobs.json")))
+              store=Path("data/lean.json")
+              results=lc.load(store)
+              last=results[repo]
+              if last.get("run")==url:
+                  return
+              if not lc.evidence_record(repo,last)[0].endswith(prior+".json"):
+                  raise ValueError("Current result changed")
+              results[repo]=r
+              lc.add_history("data/lean-history.json", results, {repo}, {repo:last})
+              store.write_text(json.dumps(dict(sorted(results.items())), indent=1)+"\n")
+
+          if __name__=="__main__":
+              publish()
+          PYTHON
+          bash scripts/publish-build-data.sh long python3 publish_staged.py
+      - name: Deploy the updated catalogue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main -f incremental=true
