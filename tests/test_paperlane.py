@@ -473,6 +473,18 @@ class LeanCheckTest(unittest.TestCase):
         self.assertEqual(leancheck.reviewed_setup("weartem13/lean-pep", "c155e3c6ee6d950fe1125fe8b682f958e389bf6d", ""),
                          (None, ["env", "LEAN_NUM_THREADS=1"]))
 
+    def test_companion_dependency_setup_is_scoped(self):
+        folder = "companion/formal/project"
+        for repo, sha, script in [
+            ("eiwoqu/arrow-wilf-bijection", "c2e580b969ac61767fb09eb0526bb6d1db815ba9", "prepare-arrow-wilf.sh"),
+            ("eiwoqu/schett-polynomials", "97557e422bb9210a8f7d562da721ec82a7b0d58e", "prepare_dependencies.py"),
+        ]:
+            command, prefix = leancheck.reviewed_setup(repo, sha, folder)
+            self.assertTrue(command[-1].endswith(script))
+            self.assertEqual(prefix, [])
+            self.assertEqual(leancheck.reviewed_setup(repo, sha, ""), (None, []))
+            self.assertEqual(leancheck.reviewed_setup(repo, "a" * 40, folder), (None, []))
+
     def test_documented_setup_is_revision_specific(self):
         repo = "alejandrozarco/kissing-number-5"
         commit = "022f0441db273266fd15e4ec5d6ee3464c8e3a23"

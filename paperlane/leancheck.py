@@ -1512,6 +1512,8 @@ def reviewed_setup(repo, commit, path):
         return None, []
     command = {"fetch_deps": ["bash", "scripts/fetch_deps.sh"],
                "fetch_vitali": ["python3", "fetch_vitali.py"],
+               "prepare_companion": ["python3", "../../prepare_dependencies.py"],
+               "prepare_arrow_wilf": ["bash", str(Path(__file__).resolve().parents[1] / "scripts/prepare-arrow-wilf.sh")],
                "prepare_boolean": ["python3", "scripts/prepare_dependencies.py"],
                "lake_update": ["lake", "update"]}.get(entry.get("setup"))
     prefix = ["env", "LEAN_NUM_THREADS=1"] if entry.get("serial_build") is True else []
