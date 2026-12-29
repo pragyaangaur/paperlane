@@ -10,7 +10,7 @@ from . import leancheck
 
 
 INCOMPLETE_REASONS = {
-    "runner": "Build machine stopped",
+    "runner": "No usable build result received",
     "modules": "No compiled project modules",
     "sources": "No Lean sources in selected directory",
     "revision": "Checkout revision unavailable",
@@ -22,8 +22,8 @@ INCOMPLETE_REASONS = {
 
 def incomplete_reason(result):
     """Group only diagnostics emitted by Paperlane, preserving unfamiliar cases."""
-    detail = (result.get("detail") or "").lower()
-    if detail == "the build machine stopped before the build finished":
+    detail = (leancheck.reported_detail(result) or "").lower()
+    if detail == leancheck.MISSING_BUILD_RESULT.lower():
         return "runner"
     if detail == "lake build did not compile any project lean modules":
         return "modules"

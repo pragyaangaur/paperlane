@@ -1819,7 +1819,7 @@ def record(folder, store, run_url=None, expect=None, keep_missing=False, history
                 results[repo]["long_tried"] = True
     for repo in [] if keep_missing else sorted((expect or set()) - seen):
         results[repo] = {"repo": repo, "path": (expected_paths or {}).get(repo, ""), "commit": None, "toolchain": None, "status": "error", "sorries": 0,
-                         "seconds": 0, "detail": "the build machine stopped before the build finished",
+                         "seconds": 0, "detail": MISSING_BUILD_RESULT,
                          "checked_at": iso(now()), "tries": previous_tries(results, repo) + 1,
                          **({"run": run_url} if run_url else {})}
         if (expected_revisions or {}).get(repo):
@@ -1829,6 +1829,17 @@ def record(folder, store, run_url=None, expect=None, keep_missing=False, history
     if history:
         add_history(history, results, seen | (set() if keep_missing else (expect or set()) - seen), previous)
     return n
+
+
+MISSING_BUILD_RESULT = "Paperlane received no usable build result."
+
+
+def reported_detail(result):
+    """Display legacy publisher fallbacks without guessing why evidence was missing."""
+    detail = result.get("detail")
+    if isinstance(detail, str) and detail.lower() == "the build machine stopped before the build finished":
+        return MISSING_BUILD_RESULT
+    return detail
 
 
 def previous_tries(results, repo):

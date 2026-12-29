@@ -61,7 +61,9 @@ class OverviewTests(unittest.TestCase):
             self.assertEqual(incomplete["incomplete_project_reasons"], {"runner": 1})
             self.assertEqual(incomplete["paper_outcomes"]["error"], 2)
             page = (root / "stats.html").read_text()
-            self.assertIn("Build machine stopped · 1", page)
+            self.assertEqual(leancheck.reported_detail(stopped), leancheck.MISSING_BUILD_RESULT)
+            self.assertEqual(stopped["detail"], "the build machine stopped before the build finished")
+            self.assertIn("No usable build result received · 1", page)
             self.assertIn('href="lean/x/y.html"', page.split('id="incomplete-projects"', 1)[1].split("</ul>", 1)[0])
 
             entries[1][0]["arxiv_id"] = "2610.00001v3"

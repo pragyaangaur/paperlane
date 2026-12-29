@@ -464,7 +464,7 @@ def build_errors_html(result):
 
 def next_step(result):
     """Explain the next useful check without inferring that a theorem is false."""
-    detail = result.get("detail", "")
+    detail = leancheck.reported_detail(result) or ""
     errors = result.get("build_errors") or []
     status = result["status"]
     if status == "builds":
@@ -475,8 +475,8 @@ def next_step(result):
         text = "Review the theorem dependencies below to see which results may rely on unfinished proofs."
     elif result.get("custom_build") and leancheck.missing_replay_tool(errors):
         text = "The replay tool was unavailable. This check gives no verdict on the compiled proofs."
-    elif "machine stopped" in detail:
-        text = "The runner stopped before it returned evidence. Check the workflow log for a setup failure or a resource limit."
+    elif detail == leancheck.MISSING_BUILD_RESULT:
+        text = "Open the workflow log to see how far the build ran and whether its result was uploaded."
     elif "no lakefile" in detail or "no lean-toolchain" in detail:
         text = "Check that the linked directory contains the intended toolchain and Lake configuration. Some projects use a separate verification script."
     elif "compile any project" in detail or "no Lean source" in detail:
@@ -591,7 +591,7 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None, report=Non
     page_url = f"{base}/lean/{report}.html"
     md = f"[![{badge.LEFT}: {badge.value(r)}]({img})]({page_url})"
     html_snip = f'<a href="{page_url}"><img src="{img}" alt="{badge.LEFT}: {badge.value(r)}"></a>'
-    detail = (r.get("custom_build_requirement") or {}).get("description") or r.get("detail")
+    detail = (r.get("custom_build_requirement") or {}).get("description") or leancheck.reported_detail(r)
     if r.get("custom_build") and leancheck.missing_replay_tool(r.get("build_errors") or []):
         detail = leancheck.REPLAY_UNAVAILABLE
     comparison = coverage.comparison(r, hist)
@@ -904,7 +904,7 @@ def write_citation(out, record, result, name, report, base, built):
     if result.get("run"):
         rows.append(("log", f'<a href="{esc(result["run"])}">Build run</a>'))
     facts = "".join(f'<div><dt class="mono">{k}</dt><dd>{v}</dd></div>' for k, v in rows)
-    detail = f'<p>{esc(result["detail"])}</p>' if result.get("detail") else ""
+    detail = f'<p>{esc(leancheck.reported_detail(result))}</p>' if result.get("detail") else ""
     body = f"""<div class="wrap prose lean-page simple-report">
 <header class="issue-head"><p class="kicker mono">Recorded Lean check · {esc(checked[:10])}</p>
 <h1>{esc(status)}.</h1><p class="repo-name">{esc(name)}</p></header>
@@ -1085,11 +1085,11 @@ def paper_project_cards(p, results, prefix=""):
                       else leancheck.evidence_record(name, result))
             actions += citation_link(record[0], result, prefix)
         date = f'<span class="mono faint">Checked {esc(result["checked_at"][:10])}</span>' if result else ""
-        detail = f'<p class="result-error">{esc(leancheck.label(result))}. {esc(result.get("detail") or "")}</p>' if result and status in ("fails", "error", "timeout") else ""
+        detail = f'<p class="result-error">{esc(leancheck.label(result))}. {esc(leancheck.reported_detail(result) or "")}</p>' if result and status in ("fails", "error", "timeout") else ""
         if status == "unmatched":
             detail = '<p class="result-note">We could not match a check to this paper’s revision and project folder.</p>'
         if result and result_status(result) == "Partial check passed":
-            detail = f'<p class="progress-return">{esc(result.get("detail") or "")}</p>'
+            detail = f'<p class="progress-return">{esc(leancheck.reported_detail(result) or "")}</p>'
         if result:
             detail += build_errors_html(result)
             if not result.get("artifact_id") and p.get("id"):
@@ -1262,7 +1262,7 @@ def public_check_index(entries, results, requested):
             mappings = leancheck.paper_mapping(r, p["source"], p["id"], p.get("version")) if r else []
             scope = next((m["scope"] for m in mappings if m["current_version"] and m.get("scope")), None)
             projects.append({"name": repo, "status": project_status(repo, r, results, g), "scope": scope, "report": f"lean/{report_key(g)}.html" if r else f"https://github.com/{repo}", "badge": f"lean/{report_key(g)}.svg" if r else None,
-                             "label": result_status(r) if r else None, "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None,
+                             "label": result_status(r) if r else None, "detail": leancheck.reported_detail(r) if r else None, "checked_at": r.get("checked_at") if r else None,
                              "custom_build": r.get("custom_build") if r else None, "project_path": r.get("path") if r else None,
                              "build_targets": r.get("build_targets") if r else None, "build_errors": r.get("build_errors") if r else None})
         if p.get("source_artifact"):
@@ -1270,7 +1270,7 @@ def public_check_index(entries, results, requested):
             r = artifact.get("result")
             report = artifacts.report_path(r["artifact_id"]) if r else artifact["url"]
             projects.append({"name": "Paper source files", "status": r["status"] if r else "source-only", "report": report,
-                             "badge": report.removesuffix(".html") + ".svg" if r else None, "detail": r.get("detail") if r else None, "checked_at": r.get("checked_at") if r else None})
+                             "badge": report.removesuffix(".html") + ".svg" if r else None, "detail": leancheck.reported_detail(r) if r else None, "checked_at": r.get("checked_at") if r else None})
         papers[ident] = {"title": p["title"], "version": p.get("version", 1), "page": f"p/{catalogue_slug(p)}.html", "url": p["links"]["abs"], "projects": projects, "statuses": catalogue_status(p, results)}
     return {"papers": papers, **paper_requests.public_data(requested)}
 
@@ -1393,14 +1393,14 @@ def artifact_site(out, source_builds, base, built):
         if result.get("run"):
             facts.append(("run", f'<a href="{esc(result["run"])}">build run</a>'))
         if result.get("detail"):
-            facts.append(("detail", esc(result["detail"])))
+            facts.append(("detail", esc(leancheck.reported_detail(result))))
         if result["status"] in ("builds", "sorry"):
             facts.append(("axioms", axioms_html(result)))
         summary = "".join(f'<div><dt class="mono">{k}</dt><dd>{v}</dd></div>' for k, v in facts)
         history_links = "".join(f'<li>{esc(r["checked_at"])} · {esc(leancheck.label(r))} · <a href="{r["record_url"]}">record</a></li>' for r in reversed(records))
         badge_url = f"{base}/lean/artifacts/{source}/{slug}.svg"
         markdown = f"[![Paperlane Lean: {badge.value(result)}]({badge_url})]({base}/{report})"
-        body = f"""<div class="wrap prose lean-page simple-report"><header class="issue-head"><p class="kicker mono">{label} source files · {esc(versioned_id)}</p><h1>{esc(simple_status(result["status"]))}.</h1><p class="lede small">{esc(status_sentence(result["status"]))}</p></header><section class="simple-result">{f'<p class="result-error">{esc(result["detail"])}</p>' if result.get("detail") else ""}<div class="badge-actions"><img src="{slug}.svg" alt="{esc(badge.value(result))}"><button type="button" class="btn ghost" data-copy-from="#source-snippet">Copy badge</button>{citation_link(path, result, prefix)}<button type="button" class="link mono" data-share="source-build">Share</button></div><pre id="source-snippet" hidden>{esc(markdown)}</pre><p class="faint mono">Checked {esc(result["checked_at"][:10])} · <a href="{esc(result["source_url"])}">Source files ↗</a>{f' · <a href="{esc(result["run"])}">Build log ↗</a>' if result.get("run") else ""}</p></section><details class="technical-panel" data-panel="details"><summary>Full check details</summary><dl class="facts">{summary}</dl>{theorem_count_html(result)}{theorem_report_html(result)}<h2>Check history</h2><ul>{history_links}</ul><p>The recorded SHA-256 identifies the exact archive used for the check.</p></details></div>"""
+        body = f"""<div class="wrap prose lean-page simple-report"><header class="issue-head"><p class="kicker mono">{label} source files · {esc(versioned_id)}</p><h1>{esc(simple_status(result["status"]))}.</h1><p class="lede small">{esc(status_sentence(result["status"]))}</p></header><section class="simple-result">{f'<p class="result-error">{esc(leancheck.reported_detail(result))}</p>' if result.get("detail") else ""}<div class="badge-actions"><img src="{slug}.svg" alt="{esc(badge.value(result))}"><button type="button" class="btn ghost" data-copy-from="#source-snippet">Copy badge</button>{citation_link(path, result, prefix)}<button type="button" class="link mono" data-share="source-build">Share</button></div><pre id="source-snippet" hidden>{esc(markdown)}</pre><p class="faint mono">Checked {esc(result["checked_at"][:10])} · <a href="{esc(result["source_url"])}">Source files ↗</a>{f' · <a href="{esc(result["run"])}">Build log ↗</a>' if result.get("run") else ""}</p></section><details class="technical-panel" data-panel="details"><summary>Full check details</summary><dl class="facts">{summary}</dl>{theorem_count_html(result)}{theorem_report_html(result)}<h2>Check history</h2><ul>{history_links}</ul><p>The recorded SHA-256 identifies the exact archive used for the check.</p></details></div>"""
 
         page_path.write_text(page(f"{label} source build {versioned_id} · Paperlane", body, prefix, built, description=f"Lean build of {label} {versioned_id} source files · {result_status(result)}. Inspect the archive checksum and build evidence.", base=base, kind="lean-repo", path=report, metadata=structured_data("WebPage", name=f"{label} source build {versioned_id}", url=f"{base}/{report}", citation=records[-1]["record_url"]) + alternate(records[-1]["record_url"])))
         (page_path.parent / f"{slug}.svg").write_text(badge.svg(result))

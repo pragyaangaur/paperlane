@@ -231,7 +231,7 @@ def record(folder, store, planned, run_url=None):
     for identifier, path in expected.items():
         result = observed.get(identifier) or {"artifact_id": identifier, "source": f"{source_name(identifier)} source archive",
             "source_url": source_url(identifier), "archive_sha256": None, "path": path, "status": "error", "sorries": 0,
-            "detail": "The build machine stopped before the build finished", "checked_at": leancheck.iso(leancheck.now())}
+            "detail": leancheck.MISSING_BUILD_RESULT, "checked_at": leancheck.iso(leancheck.now())}
         if run_url:
             result["run"] = run_url
         results.setdefault(identifier, []).append(result)
