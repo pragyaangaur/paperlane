@@ -26,6 +26,8 @@ UNRELATED_REPOS = {
     ("arxiv", "2407.00314"): {"giorgiomb/lly-flow-lean"},
     # The frame experiments compare their result to Faulhuber and Petersen.
     ("arxiv", "2609.02610"): {"josiahpark/set-of-frames-experiments"},
+    # The Chern-band README credits earlier work by Rupflin and Woodward.
+    ("arxiv", "2603.25361"): {"canerganis/chern-band-ideality"},
     # Method citation only, confirmed by the maintainer in issue #2.
     ("arxiv", "2609.22077"): {"alejandrozarco/thomson-n7-log"},
     # Earlier Hexagon metadata included the registry checker or the problem

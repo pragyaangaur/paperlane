@@ -30,7 +30,8 @@ class DiscoveryTest(unittest.TestCase):
     def test_reviewed_related_work_never_enters_the_build_queue(self):
         for pid, repo in [("2210.11961", "SproutSeeds/sunflower-lean"),
                           ("2407.00314", "GiorgioMB/LLY-Flow-Lean"),
-                          ("2609.02610", "JosiahPark/Set-of-Frames-Experiments")]:
+                          ("2609.02610", "JosiahPark/Set-of-Frames-Experiments"),
+                          ("2603.25361", "canerganis/chern-band-ideality")]:
             link = {"repo": repo, "lean": True, "lean_paths": ["lean-toolchain", "lakefile.toml"]}
             paper = {"id": pid, "signals": {"github": [link, {**link, "repo": "author/proof"}]}}
             days = [{"date": "2026-12-29", "papers": [paper]}]
