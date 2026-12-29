@@ -1119234,6 +1119234,1241 @@
    }
   }
  ],
+ "joshnunley/recombination-entropy": [
+  {
+   "checked_at": "2026-12-29T09:55:43Z",
+   "commit": "224170cfb05d4050579bafa0933f3ff1a4a262ac",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 1293,
+   "declarations": {
+    "theorems": 692,
+    "definitions": 211,
+    "types": 9,
+    "axioms": 0
+   },
+   "build_seconds": 1316,
+   "lean_files": 82,
+   "lean_lines": 10782,
+   "toolchain": "leanprover/lean4:v4.33.1",
+   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "joshnunley/recombination-entropy",
+    "path": "lean",
+    "commit": "224170cfb05d4050579bafa0933f3ff1a4a262ac",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 1420,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 1293,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 692,
+     "definitions": 211,
+     "types": 9,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 692,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "Recomb.Controls.bound",
+       "statement": "∀ {I V J : Type} [inst : Fintype I] [inst_1 : Fintype V] [inst_2 : Fintype J] [inst_3 : DecidableEq V]\n  [inst_4 : DecidableEq J] {w : Recomb.Law I} {f : I → V → J} {q : ℝ},\n  Recomb.Controls w f q →\n    ∀ {h : Finset V → ℝ}, Recomb.Submod h → Monotone h → Recomb.singles h - Recomb.blockSum w f h ≤ q * Recomb.total h",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "test",
+         "type": "Recomb.Controls w f q",
+         "type_truncated": false
+        },
+        {
+         "name": "sub",
+         "type": "Recomb.Submod h",
+         "type_truncated": false
+        },
+        {
+         "name": "inc",
+         "type": "Monotone h",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Controls.test",
+       "statement": "∀ {I V J : Type} [inst : Fintype I] [inst_1 : Fintype V] [inst_2 : Fintype J] [inst_3 : DecidableEq V]\n  [inst_4 : DecidableEq J] {w : Recomb.Law I} {f : I → V → J} {q : ℝ},\n  Recomb.Controls w f q → Recomb.Test (Recomb.slack w f q)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Recomb.Controls w f q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Dominates.later",
+       "statement": "∀ {B : Finset ℝ} {c : ℝ → ℝ} {β : ℝ},\n  (∀ b ∈ B, 0 < b) → β ∈ B → (∀ b ∈ B, b ≤ β) → ∀ {m n : ℕ}, Recomb.Dominates B c β m → m ≤ n → Recomb.Dominates B c β n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "pos",
+         "type": "∀ b ∈ B, 0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "hβ",
+         "type": "β ∈ B",
+         "type_truncated": false
+        },
+        {
+         "name": "top",
+         "type": "∀ b ∈ B, b ≤ β",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Recomb.Dominates B c β m",
+         "type_truncated": false
+        },
+        {
+         "name": "mn",
+         "type": "m ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Dominates.sign",
+       "statement": "∀ {B : Finset ℝ} {c : ℝ → ℝ} {β : ℝ},\n  β ∈ B →\n    0 < β →\n      ∀ {m : ℕ},\n        (∀ b ∈ B, 0 < b) →\n          Recomb.Dominates B c β m → (0 < ∑ b ∈ B, c b * b ^ m ↔ 0 < c β) ∧ (∑ b ∈ B, c b * b ^ m < 0 ↔ c β < 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hβ",
+         "type": "β ∈ B",
+         "type_truncated": false
+        },
+        {
+         "name": "bp",
+         "type": "0 < β",
+         "type_truncated": false
+        },
+        {
+         "name": "pos",
+         "type": "∀ b ∈ B, 0 < b",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Recomb.Dominates B c β m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Family.integrable",
+       "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {T : Type} [inst_2 : MeasurableSpace T]\n  {ν : MeasureTheory.Measure T} [MeasureTheory.IsProbabilityMeasure ν] {u : T → Recomb.Partition V → ℝ},\n  Recomb.Family ν u → ∀ (P : Recomb.Partition V), MeasureTheory.Integrable (fun t => u t P) ν",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "inst._@.Observation.774964950._hygCtx._hyg.15",
+         "type": "MeasureTheory.IsProbabilityMeasure ν",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Recomb.Family ν u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Family.measurable",
+       "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {T : Type} [inst_2 : MeasurableSpace T]\n  {ν : MeasureTheory.Measure T} {u : T → Recomb.Partition V → ℝ},\n  Recomb.Family ν u → ∀ (P : Recomb.Partition V), MeasureTheory.AEStronglyMeasurable (fun t => u t P) ν",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Recomb.Family ν u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Family.prob",
+       "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {T : Type} [inst_2 : MeasurableSpace T]\n  {ν : MeasureTheory.Measure T} {u : T → Recomb.Partition V → ℝ}, Recomb.Family ν u → ∀ᵐ (t : T) ∂ν, Recomb.Prob (u t)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Recomb.Family ν u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.across",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (L : Recomb.Law Ω) (X : V → Ω → Y) {S : Finset V} {u v : Ω},\n  v ∈ Recomb.Law.cell X S u → L.mass X S u = L.mass X S v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "v ∈ Recomb.Law.cell X S u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.at_observed",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (L : Recomb.Law Ω) (X : V → Ω → Y) (S : Finset V) (u : Ω),\n  (L.atValue X S fun i => X i u) = L.mass X S u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.block",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] [DecidableEq Ω] (L : Recomb.Law Ω) (X : V → Ω → Y) [inst_2 : DecidableEq V]\n  (S T : Finset V) (u : Ω), ∑ w ∈ Recomb.Law.cell X S u, L.p w / L.mass X (S ∪ T) w * L.mass X T w ≤ L.mass X (S ∩ T) u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.copies_proj",
+       "statement": "∀ {Ω : Type} [inst : Fintype Ω] (L : Recomb.Law Ω) {J : Type} [inst_1 : Fintype J] [inst_2 : DecidableEq J] (j : J)\n  (g : Ω → ℝ), ∑ x, (L.copies J).p x * g (x j) = ∑ u, L.p u * g u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.cross",
+       "statement": "∀ {Ω Z V Y : Type} [inst : Fintype Ω] [inst_1 : Fintype Z] (L : Recomb.Law Ω) (X : V → Ω → Y) (M : Recomb.Law Z)\n  (Y' : V → Z → Y) (S : Finset V) (Zval : Ω → ℝ),\n  (∀ (u : Ω), Zval u = M.atValue Y' S fun i => X i u) → ∑ u, L.p u * (Zval u / L.mass X S u) ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "eq",
+         "type": "∀ (u : Ω), Zval u = M.atValue Y' S fun i => X i u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.cross_entropy",
+       "statement": "∀ {Ω Z V Y : Type} [inst : Fintype Ω] [inst_1 : Fintype Z] (L : Recomb.Law Ω) (X : V → Ω → Y) (M : Recomb.Law Z)\n  (Y' : V → Z → Y) (S : Finset V) (Zval : Ω → ℝ),\n  (∀ (u : Ω), Zval u = M.atValue Y' S fun i => X i u) →\n    (∀ (u : Ω), 0 < Zval u) → L.H X S ≤ ∑ u, L.p u * -Real.log (Zval u)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "eq",
+         "type": "∀ (u : Ω), Zval u = M.atValue Y' S fun i => X i u",
+         "type_truncated": false
+        },
+        {
+         "name": "pos",
+         "type": "∀ (u : Ω), 0 < Zval u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.empty",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (L : Recomb.Law Ω) (X : V → Ω → Y), L.H X ∅ = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.exchange",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] (L : Recomb.Law Ω) (X : V → Ω → Y) (S : Finset V)\n  (U : Finset Ω) (k : Ω → ℝ), ∑ w ∈ U, k w * L.mass X S w = ∑ v, L.p v * ∑ w ∈ U ∩ Recomb.Law.cell X S v, k w",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.flip",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (X : V → Ω → Y) {S : Finset V} {u v : Ω},\n  v ∈ Recomb.Law.cell X S u ↔ u ∈ Recomb.Law.cell X S v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.increase",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (L : Recomb.Law Ω) (X : V → Ω → Y), Monotone (L.H X)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "a ⊆ b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.log_budget",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (L : Recomb.Law Ω) (X : V → Ω → Y) [inst_1 : DecidableEq V] (S T : Finset V),\n  ∑ w, L.p w * (L.mass X S w * L.mass X T w / (L.mass X (S ∪ T) w * L.mass X (S ∩ T) w)) ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.nest",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (X : V → Ω → Y) {S T : Finset V} {u : Ω},\n  T ⊆ S → Recomb.Law.cell X S u ⊆ Recomb.Law.cell X T u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "st",
+         "type": "T ⊆ S",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "x ∈ Recomb.Law.cell X S u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.normalize",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (L : Recomb.Law Ω) (X : V → Ω → Y) (S : Finset V) (u : Ω),\n  ∑ v ∈ Recomb.Law.cell X S u, L.p v / L.mass X S v = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.obs",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (X : V → Ω → Y) {S : Finset V} {u v : Ω},\n  v ∈ Recomb.Law.cell X S u ↔ ∀ i ∈ S, X i u = X i v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.one_atom",
+       "statement": "∀ {Ω Z V Y : Type} [inst : Fintype Ω] (L : Recomb.Law Ω) (X : V → Ω → Y) (Y' : V → Z → Y) (S : Finset V) (z : Z),\n  (∑ u, if ∀ i ∈ S, X i u = Y' i z then L.p u / L.mass X S u else 0) ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.pos",
+       "statement": "∀ {Ω : Type} [inst : Fintype Ω] (self : Recomb.Law Ω) (u : Ω), 0 < self.p u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.positive",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (L : Recomb.Law Ω) (X : V → Ω → Y) (S : Finset V) (u : Ω), 0 < L.mass X S u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.rectangle",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (X : V → Ω → Y) [inst_1 : DecidableEq V] [inst_2 : DecidableEq Ω] {S T : Finset V}\n  {u v w : Ω},\n  w ∈ Recomb.Law.cell X S u →\n    w ∈ Recomb.Law.cell X T v →\n      Recomb.Law.cell X S u ∩ Recomb.Law.cell X T v = Recomb.Law.cell X (S ∪ T) w ∧ v ∈ Recomb.Law.cell X (S ∩ T) u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hs",
+         "type": "w ∈ Recomb.Law.cell X S u",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "w ∈ Recomb.Law.cell X T v",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.same",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (X : V → Ω → Y) {S : Finset V} {u v : Ω},\n  v ∈ Recomb.Law.cell X S u → Recomb.Law.cell X S u = Recomb.Law.cell X S v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "v ∈ Recomb.Law.cell X S u",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.self",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (X : V → Ω → Y) (S : Finset V) (u : Ω), u ∈ Recomb.Law.cell X S u",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.shannon",
+       "statement": "∀ {Ω V Y : Type} [inst : Fintype Ω] (L : Recomb.Law Ω) (X : V → Ω → Y) [inst_1 : DecidableEq V], Recomb.Submod (L.H X)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.small",
+       "statement": "∀ {Ω : Type} [inst : Fintype Ω] (L : Recomb.Law Ω) (u : Ω), L.p u ≤ 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.split",
+       "statement": "∀ {I Ω : Type} [inst : Fintype I] [inst_1 : Fintype Ω] (L : Recomb.Law Ω) (K : Recomb.Law I) (g : I × Ω → ℝ),\n  ∑ x, (L.joint K).p x * g x = ∑ r, K.p r * ∑ u, L.p u * g (r, u)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Law.total",
+       "statement": "∀ {Ω : Type} [inst : Fintype Ω] (self : Recomb.Law Ω), ∑ u, self.p u = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Local.extend",
+       "statement": "∀ {V I : Type} [inst : DecidableEq V] [inst_1 : Fintype I] {D : Finset V} {K : Recomb.Law I} {f : I → V → V} {c : ℝ},\n  Recomb.Local D K f c → Recomb.Controls K (fun r => Recomb.separate D (f r)) c",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Recomb.Local D K f c",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "2 ≤ S.card",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Plan.generation",
+       "statement": "∀ {V : Type} (a : Recomb.Plan V) [inst : Fintype V] [inst_1 : DecidableEq V] (n : ℕ) (q : ℝ),\n  (a.history n).Bound q ↔ Recomb.Profile (fun A => a.collisionProb A ^ n) q",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Plan.trace_chance",
+       "statement": "∀ {V : Type} (a : Recomb.Plan V) [inst : Fintype V] [inst_1 : DecidableEq V] (n : ℕ) {A : Finset V},\n  A.Nonempty → (a.history n).collisionProb A = a.collisionProb A ^ n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "A.Nonempty",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Plan.trace_kernel",
+       "statement": "∀ {V : Type} (a : Recomb.Plan V) [inst : Fintype V] [inst_1 : DecidableEq V] (n : ℕ) (p : Finset V → ℝ),\n  (a.history n).update p = a.update^[n] p",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Prob.nn",
+       "statement": "∀ {X : Type} [inst : Fintype X] {p : X → ℝ}, Recomb.Prob p → ∀ (i : X), 0 ≤ p i",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Recomb.Prob p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Prob.sum",
+       "statement": "∀ {X : Type} [inst : Fintype X] {p : X → ℝ}, Recomb.Prob p → ∑ i, p i = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Recomb.Prob p",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Profile.block",
+       "statement": "∀ {V : Type} [inst : DecidableEq V] {q : ℝ} {z : Finset V → ℝ},\n  Recomb.Profile z q →\n    ∀ (S U : Finset V),\n      (∑ A ∈ S.powerset, Recomb.sign A * z A * if A ⊆ U then 1 else 0) ≤ q * (↑(S ∩ U).card - Recomb.hit S U)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Recomb.Profile z q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Profile.branch",
+       "statement": "∀ {J V : Type} [inst : Fintype J] [inst_1 : Fintype V] [inst_2 : DecidableEq J] [inst_3 : DecidableEq V] {q : ℝ}\n  {z : Finset V → ℝ},\n  Recomb.Profile z q →\n    ∀ (g : V → J) (S : Finset V),\n      ∑ A ∈ S.powerset, Recomb.sign A * z A * Recomb.together g A ≤ q * (↑S.card - ↑(Recomb.occupied g S))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Recomb.Profile z q",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Profile.step",
+       "statement": "∀ {I J V : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : Fintype V] [inst_3 : DecidableEq J]\n  [inst_4 : DecidableEq V] {K : Recomb.Law I} {f : I → V → J} {c q : ℝ} {z : Finset V → ℝ},\n  Recomb.Profile z q → 0 ≤ q → Recomb.Controls K f c → Recomb.Profile (fun A => z A * Recomb.chance K f A) (q * c)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "p",
+         "type": "Recomb.Profile z q",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "0 ≤ q",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "Recomb.Controls K f c",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "2 ≤ S.card",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Quantum.State.pos",
+       "statement": "∀ {n : Type} [inst : Fintype n] {r : Matrix n n ℂ}, Recomb.Quantum.State r → r.PosSemidef",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Recomb.Quantum.State r",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Quantum.State.some",
+       "statement": "∀ {n : Type} [inst : Fintype n] {r : Matrix n n ℂ}, Recomb.Quantum.State r → Nonempty n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Recomb.Quantum.State r",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Quantum.State.unit",
+       "statement": "∀ {n : Type} [inst : Fintype n] {r : Matrix n n ℂ}, Recomb.Quantum.State r → r.trace = 1",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Recomb.Quantum.State r",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Quantum.StateSolves.equation",
+       "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {Y : V → Type} [inst_2 : (i : V) → Fintype (Y i)]\n  {w : Recomb.Partition V → ℝ} {r : ℝ → Matrix ((i : V) → Y i) ((i : V) → Y i) ℂ},\n  Recomb.Quantum.StateSolves w r →\n    ∀ (t : ℝ),\n      0 ≤ t →\n        ∀ (x y : (i : V) → Y i),\n          HasDerivWithinAt (fun t => r t x y) (Recomb.Quantum.recombState w (r t) x y - r t x y) (Set.Ici 0) t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Recomb.Quantum.StateSolves w r",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "0 ≤ t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Quantum.StateSolves.start",
+       "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {Y : V → Type} [inst_2 : (i : V) → Fintype (Y i)]\n  {w : Recomb.Partition V → ℝ} {r : ℝ → Matrix ((i : V) → Y i) ((i : V) → Y i) ℂ},\n  Recomb.Quantum.StateSolves w r → Recomb.Quantum.State (r 0)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "self",
+         "type": "Recomb.Quantum.StateSolves w r",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Quantum.best_mono",
+       "statement": "∀ {n c : Type} [inst : Fintype n] [inst_1 : DecidableEq n] [inst_2 : Fintype c] [inst_3 : DecidableEq c]\n  {U W : Matrix (n × c) (n × c) ℂ} {u w : Matrix n n ℂ} {p q : n × c → ℝ} {p' q' : n → ℝ},\n  U * U.conjTranspose = 1 →\n    W * W.conjTranspose = 1 →\n      u * u.conjTranspose = 1 →\n        w * w.conjTranspose = 1 →\n          (∀ (i : n × c), 0 ≤ p i) →\n            (∀ (i : n × c), 0 < q i) →\n              (∀ (i : n), 0 ≤ p' i) →\n                (∀ (i : n), 0 < q' i) →\n                  Recomb.Quantum.ptr (Recomb.Quantum.turn U p) = Recomb.Quantum.turn u p' →\n                    Recomb.Quantum.ptr (Recomb.Quantum.turn W q) = Recomb.Quantum.turn w q' →\n                      ∀ {t : ℝ}, 0 ≤ t → Recomb.Quantum.best u w p' q' t ≤ Recomb.Quantum.best U W p q t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hU",
+         "type": "U * U.conjTranspose = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hW",
+         "type": "W * W.conjTranspose = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hu",
+         "type": "u * u.conjTranspose = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hw",
+         "type": "w * w.conjTranspose = 1",
+         "type_truncated": false
+        },
+        {
+         "name": "hp",
+         "type": "∀ (i : n × c), 0 ≤ p i",
+         "type_truncated": false
+        },
+        {
+         "name": "hq",
+         "type": "∀ (i : n × c), 0 < q i",
+         "type_truncated": false
+        },
+        {
+         "name": "hp'",
+         "type": "∀ (i : n), 0 ≤ p' i",
+         "type_truncated": false
+        },
+        {
+         "name": "hq'",
+         "type": "∀ (i : n), 0 < q' i",
+         "type_truncated": false
+        },
+        {
+         "name": "state",
+         "type": "Recomb.Quantum.ptr (Recomb.Quantum.turn U p) = Recomb.Quantum.turn u p'",
+         "type_truncated": false
+        },
+        {
+         "name": "weight",
+         "type": "Recomb.Quantum.ptr (Recomb.Quantum.turn W q) = Recomb.Quantum.turn w q'",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "0 ≤ t",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Quantum.choices",
+       "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {w : Recomb.Partition V → ℝ},\n  Recomb.Prob w →\n    ∀ (T : Finset (Finset V)) (g : Finset V → Recomb.Partition V → ℂ),\n      ∑ c, (∏ B, ↑(w (c B))) * ∏ B ∈ T, g B (c B) = ∏ B ∈ T, ∑ C, ↑(w C) * g B C",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hw",
+         "type": "Recomb.Prob w",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Quantum.composed",
+       "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (u w : Recomb.Partition V → ℝ) (F : Recomb.Partition V → ℂ),\n  ∑ R, ↑(Recomb.comp u w R) * F R = ∑ P, ↑(u P) * ∑ c, (∏ B, ↑(w (c B))) * F (Recomb.refine P c)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Quantum.diag_nonneg",
+       "statement": "∀ {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] {U W : Matrix n n ℂ} {p : n → ℝ},\n  (∀ (i : n), 0 ≤ p i) → ∀ (j : n), 0 ≤ ((W.conjTranspose * Recomb.Quantum.turn U p * W) j j).re",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hp",
+         "type": "∀ (i : n), 0 ≤ p i",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "Recomb.Quantum.entropy_empty",
+       "statement": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {Y : V → Type} [inst_2 : (i : V) → Fintype (Y i)]\n  [inst_3 : (i : V) → DecidableEq (Y i)] {r : Matrix ((i : V) → Y i) ((i : V) → Y i) ℂ},\n  Recomb.Quantum.State r → Recomb.Quantum.entropyOn r ∅ = 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "Recomb.Quantum.State r",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 82,
+    "lean_lines": 10782,
+    "build_seconds": 1316,
+    "custom_build": {
+     "scope": "full",
+     "outcome": "passed",
+     "description": "Run the verifier and independently compile and replay the 82 Lean modules listed in lean/modules.txt.",
+     "reference": "verify.py",
+     "commands": [
+      [
+       "python3",
+       "-B",
+       "../verify.py"
+      ]
+     ],
+     "verified_modules": [
+      "CoreSplit",
+      "Layers",
+      "Minorant",
+      "Fibre",
+      "Average",
+      "Shannon",
+      "Surplus",
+      "Copies",
+      "Offspring",
+      "Likelihood",
+      "Mixture",
+      "Contraction",
+      "Flag",
+      "Rare",
+      "Error",
+      "Sharp",
+      "Alternating",
+      "Collision",
+      "Cylinder",
+      "Refinement",
+      "Ancestry",
+      "Reverse",
+      "Divergence",
+      "Hellinger",
+      "Tensor",
+      "Patterns",
+      "Relabel",
+      "Prefix",
+      "Selector",
+      "Stability",
+      "Attach",
+      "Marginal",
+      "Arrays",
+      "Charge",
+      "Subset",
+      "Restricted",
+      "Regular",
+      "Quantitative",
+      "Occupancy",
+      "FullSet",
+      "Tagged",
+      "Subdivision",
+      "Lazy",
+      "Exponential",
+      "Blocks",
+      "Coefficient",
+      "Words",
+      "Balance",
+      "Hide",
+      "Channel",
+      "Bits",
+      "Static",
+      "Exact",
+      "Halves",
+      "Limits",
+      "Floors",
+      "Refine",
+      "Generations",
+      "Generator",
+      "Branching",
+      "Evolution",
+      "Rates",
+      "Production",
+      "LargeTimes",
+      "Parents",
+      "Observation",
+      "Square",
+      "Changes",
+      "Transition",
+      "Lineage",
+      "Triangular",
+      "Fragmentation",
+      "Spectral",
+      "Relative",
+      "Strong",
+      "Reduce",
+      "Traces",
+      "Concave",
+      "Additive",
+      "States",
+      "StateTime",
+      "StateLoss"
+     ],
+     "expected_modules": 82
+    },
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T09:55:43Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52490159225"
+   }
+  }
+ ],
  "joshnunley/zero-error-capacity": [
   {
    "checked_at": "2026-12-27T04:32:15Z",
