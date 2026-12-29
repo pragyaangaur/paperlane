@@ -1552,14 +1552,24 @@ def lab_reports(out, base, built):
         (out / path).write_text(raw)
         latest[key] = {**check, "baseline": previously is None, "new_names": new,
                        "receipt": base + "/" + path}
-    releases = labwatch.load()["history"]
+    inventory_data = labwatch.load()
+    releases = inventory_data["history"]
+    pending_targets = {}
+    for repo, release in inventory_data["current"].items():
+        for topic, size in release.get("targets", {}).items():
+            key = (repo, topic)
+            row = latest.get(key)
+            if row and row["tree"] != release["tracked"].get(row["path"]):
+                past.append(latest.pop(key))
+            if key not in latest:
+                pending_targets[topic] = size
     current = sorted(latest.values(), key=lambda c: c["checked_at"], reverse=True)
     counts = Counter(r["status"] for c in current for r in c["rows"])
     target_count = sum(len(names) for c in current for names in c["targets"].values())
-    totals = dict(targeted=target_count, inspected=sum(counts.values()), standard=counts["standard"],
+    totals = dict(targeted=target_count + sum(pending_targets.values()), inspected=sum(counts.values()), standard=counts["standard"],
                   extra_axioms=counts["extra_axioms"], gaps=counts["gap"])
     (dataset / "labs.json").write_text(json.dumps(dict(schema=1, generated=built, totals=totals,
-        releases=releases, latest=current, earlier_receipts=[c["receipt"] for c in reversed(past)]), indent=2) + "\n")
+        releases=releases, pending=pending_targets, latest=current, earlier_receipts=[c["receipt"] for c in reversed(past)]), indent=2) + "\n")
     labels = {"standard": "Standard axioms only", "gap": "Uses sorryAx", "extra_axioms": "Additional axioms"}
     outcomes = {"setup": "Setup incomplete", "build_failed": "Module build failed",
                 "inspection_failed": "Theorem inspection incomplete", "timeout": "Timed out"}
@@ -1597,17 +1607,17 @@ def lab_reports(out, base, built):
     available = {(c["repo"], c["topic"]) for c in current}
     waiting = [title for repo, topics in ((labs.OPENAI, labs.AREAS), (labs.ANTHROPIC, labs.FOLDERS))
                for topic, title in topics.items() if (repo, topic) not in available]
-    pending = f'<p>Awaiting a first result for {esc(", ".join(waiting))}.</p>' if waiting else ""
+    pending = f'<p>Awaiting current results for {esc(", ".join(waiting))}.</p>' if waiting else ""
     earlier = "".join(f'<li><a href="{esc(c["receipt"])}">{esc(c["title"])} · {c["commit"][:8]} · {esc(c["checked_at"][:10])}</a></li>'
                       for c in reversed(past))
     archive = f'<details class="technical-panel"><summary>Earlier receipts</summary><ul>{earlier}</ul></details>' if earlier else ""
-    summary = f"""<dl class="status-counts"><div><dt>Theorems inspected in the latest results</dt><dd>{totals['inspected']} of {target_count}</dd></div>
+    summary = f"""<dl class="status-counts"><div><dt>Theorems inspected in the latest results</dt><dd>{totals['inspected']} of {totals['targeted']}</dd></div>
 <div><dt>Standard axioms only</dt><dd>{counts['standard']}</dd></div>
 <div><dt>Depend on sorryAx</dt><dd>{counts['gap']}</dd></div>
 <div><dt>Other additional axioms</dt><dd>{counts['extra_axioms']}</dd></div></dl>
 <p>A theorem can use any subset of propext, Classical.choice and Quot.sound in the standard group. A build failure leaves the theorem unassessed. These checks do not compare the theorem with the paper or independently replay the kernel.</p>
 <p>Counts cover the latest recorded check per topic, separate from the paper catalogue. A new name can reflect a rename. <a href="lean/v1/labs.json">Download the results</a></p>
-""" if current else '<p>First checks pending. <a href="lean/v1/labs.json">Results JSON</a></p>'
+""" if current or pending_targets else '<p>First checks pending. <a href="lean/v1/labs.json">Results JSON</a></p>'
     body = f"""<div class="wrap insights"><header class="issue-head">
 <p class="kicker mono">Independent checks · {esc(built)}</p><h1>Lab <em>releases.</em></h1>
 <p class="lede small">Paperlane builds selected Lean modules from <a href="https://github.com/openai/math">OpenAI</a> and <a href="https://github.com/anthropics/formal-math">Anthropic</a> and asks Lean which axioms each named theorem uses.</p></header>

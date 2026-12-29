@@ -54,7 +54,8 @@ class ReleaseChecks(unittest.TestCase):
                 labs.validate(self.job, dict(data, rows=rows))
         self.assertEqual(labs.validate(self.job, dict(data, outcome="timeout", rows=[row]))["rows"], [])
 
-    def test_page_counts_theorems_once_and_preserves_failed_history(self):
+    @patch("paperlane.labwatch.load", return_value={"current": {}, "history": []})
+    def test_page_counts_theorems_once_and_preserves_failed_history(self, inventory):
         from pathlib import Path
         from tempfile import TemporaryDirectory
         import json
@@ -74,8 +75,17 @@ class ReleaseChecks(unittest.TestCase):
             self.assertEqual(data["latest"][0]["new_names"], ["OAI.b"])
             self.assertTrue((root / "lean/v1/labs" / (job["id"] + ".json")).is_file())
             self.assertIn("Uses sorryAx", (root / "labs.html").read_text())
+            inventory.return_value["current"] = {
+                labs.OPENAI: {"targets": {"A": 3}, "tracked": {"lean": "f"*40}}}
+            render.lab_reports(root, "https://example.org", "2026-12-30")
+            updated = json.loads((root / "lean/v1/labs.json").read_text())
+            self.assertEqual(updated["latest"], [])
+            self.assertEqual(updated["pending"], {"A": 3})
+            self.assertEqual((updated["totals"]["inspected"], updated["totals"]["targeted"]), (0, 3))
+            self.assertEqual(len(updated["earlier_receipts"]), 2)
 
-    def test_watch_does_not_announce_the_baseline_or_rebuild_docs(self):
+    @patch("paperlane.labs.discover", return_value=[])
+    def test_watch_does_not_announce_the_baseline_or_rebuild_docs(self, discover):
         from paperlane import labwatch
         import json
         commit = "a" * 40

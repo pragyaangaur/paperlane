@@ -18,6 +18,10 @@ def load():
     return json.loads(STORE.read_text())
 
 
+def expected(jobs):
+    return {job["topic"]: sum(map(len, job["targets"].values())) for job in jobs}
+
+
 def changes(repo, old, get=labs.fetch):
     def api(path):
         return json.loads(get(f"https://api.github.com/repos/{repo}/{path}"))
@@ -49,10 +53,12 @@ def changes(repo, old, get=labs.fetch):
     ids = sorted(hashlib.sha256(k.encode()).hexdigest() for k in keys)
     before = set(old.get("ids", []))
     baseline = not old
-    return dict(repo=repo, commit=sha, tracked=tracked, ids=ids, unit=unit, total=len(ids),
+    needs_check = tracked != old.get("tracked")
+    targets = expected(labs.discover(repo, get=get, commit=sha)) if needs_check else old["targets"]
+    return dict(repo=repo, commit=sha, tracked=tracked, ids=ids, unit=unit, total=len(ids), targets=targets,
                 baseline=baseline, added=0 if baseline else len(set(ids)-before),
                 removed=0 if baseline else len(before-set(ids)),
-                needs_check=tracked != old.get("tracked"),
+                needs_check=needs_check,
                 observed_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
 
 

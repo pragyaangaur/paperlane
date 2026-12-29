@@ -78,10 +78,10 @@ def load():
     return json.loads(STORE.read_text()) if STORE.exists() else {"schema": SCHEMA, "checks": []}
 
 
-def discover(repo, get=fetch):
+def discover(repo, get=fetch, commit=None):
     def api(path):
         return json.loads(get(f"https://api.github.com/repos/{repo}/{path}"))
-    sha = api("commits/main")["sha"]
+    sha = commit or api("commits/main")["sha"]
     if not SHA.fullmatch(sha):
         raise ValueError("Invalid release commit")
     def tree(ref):
