@@ -1,0 +1,55 @@
+import unittest
+from unittest.mock import patch
+
+from paperlane import labs
+
+
+class ReleaseChecks(unittest.TestCase):
+    def setUp(self):
+        self.job = dict(repo=labs.OPENAI, topic="A", tree="1"*40, commit="2"*40, schema=1,
+                        targets={"OAI.Geometry.A": ["OAI.a"]})
+
+    @patch.dict(labs.AREAS, {"OAI/Geometry/A": "A"}, clear=True)
+    def test_only_reviewed_modules_and_named_declarations(self):
+        text = """
+  main_results:
+    - comparator_config: ComparatorChallenges/A.json
+      declaration: OAI.a
+      file: OAI/Geometry/A/Main.lean
+
+    - comparator_config: ComparatorChallenges/Other.json
+      declaration: OAI.b
+      file: OAI/Other/Main.lean
+"""
+        self.assertEqual(labs.openai_targets(text), {"OAI/Geometry/A": {"OAI.Geometry.A.Main": ["OAI.a"]}})
+        with self.assertRaises(ValueError):
+            labs.openai_targets(text.replace("OAI.a", "OAI.a;bad"))
+
+    def test_anthropic_configs_and_safe_names(self):
+        config = dict(solution_module="Solution", theorem_names=["Solution.a"])
+        self.assertEqual(labs.anthropic_targets([config]), {"Solution": ["Solution.a"]})
+        for name in ("x\n#eval", "x;exit", "", "../x"):
+            with self.assertRaises(ValueError):
+                labs.anthropic_targets([{**config, "theorem_names": [name]}])
+
+    def test_skip_unchanged_tree_and_retry_only_incomplete(self):
+        prior = {**self.job, "outcome": "inspected"}
+        docs = {**self.job, "commit": "4"*40}
+        self.assertEqual(labs.plan([docs], [prior], True), [])
+        updated = {**docs, "tree": "5"*40}
+        self.assertEqual(labs.plan([updated], [prior]), [updated])
+        failed = {**prior, "outcome": "timeout"}
+        self.assertEqual(labs.plan([docs], [failed]), [])
+        self.assertEqual(labs.plan([docs], [failed], True), [docs])
+
+    def test_runner_cannot_supply_a_status_or_swap_declarations(self):
+        data = {"outcome": "inspected", "toolchain": "leanprover/lean4:v4.34.1"}
+        for axioms, expected in [([], "standard"), (["Classical.choice"], "standard"),
+                                 (["sorryAx"], "gap"), (["OAI.assumption"], "extra_axioms")]:
+            row = dict(name="OAI.a", axioms=axioms, status="standard")
+            result = labs.validate(self.job, dict(data, rows=[row]))
+            self.assertEqual(result["rows"][0]["status"], expected)
+        for rows in [[], [row, row], [dict(row, name="OAI.other")], [dict(row, axioms=["<b>"])]]:
+            with self.assertRaises(ValueError):
+                labs.validate(self.job, dict(data, rows=rows))
+        self.assertEqual(labs.validate(self.job, dict(data, outcome="timeout", rows=[row]))["rows"], [])

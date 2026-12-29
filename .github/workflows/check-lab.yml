@@ -1,0 +1,68 @@
+name: Check named lab theorems
+on:
+  workflow_call:
+    inputs:
+      project:
+        type: string
+        required: true
+      slot:
+        type: number
+        required: true
+permissions: {}
+jobs:
+  compile:
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            paperlane
+            scripts
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Prepare isolated build runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          bash scripts/install-elan.sh
+      - name: Build named modules and inspect theorem dependencies
+        env:
+          JOB: ${{ inputs.project }}
+        run: python -m paperlane.labs build
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lab-${{ inputs.slot }}
+          path: observation.json
+          retention-days: 14
+          if-no-files-found: error
+  publish:
+    needs: compile
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        with:
+          name: lab-${{ inputs.slot }}
+          path: observations
+      - name: Validate this result and preserve earlier observations
+        env:
+          JOB: ${{ inputs.project }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
+        run: bash scripts/publish-build-data.sh labs python -m paperlane.labs record
+      - name: Publish the latest results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main -f incremental=true
