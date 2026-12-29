@@ -341536,6 +341536,1093 @@
    }
   }
  ],
+ "QingCaiA/conway-guy-two-swaps": [
+  {
+   "checked_at": "2026-12-29T13:52:56Z",
+   "commit": "fe2d5f2650e4616383eaff452e2a3a44b48837ab",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 229,
+   "declarations": {
+    "theorems": 60,
+    "definitions": 43,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 92,
+   "lean_files": 10,
+   "lean_lines": 850,
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "mathlib": null,
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "QingCaiA/conway-guy-two-swaps",
+    "path": "",
+    "commit": "fe2d5f2650e4616383eaff452e2a3a44b48837ab",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 105,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [],
+    "external_inputs": null,
+    "reports": [
+     "verification.txt"
+    ],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": null,
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 229,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 60,
+     "definitions": 43,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 60,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "TwoSwaps.T_step",
+       "statement": "∀ (s : Nat), 2 ≤ s → TwoSwaps.T (s + 1) = TwoSwaps.T s + (s - 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "2 ≤ s",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.Witness.below",
+       "statement": "∀ {n a b x y : Nat}, TwoSwaps.Witness n a b x y → ¬TwoSwaps.Minimum n (TwoSwaps.bound n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "TwoSwaps.Witness n a b x y",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "TwoSwaps.Minimum n (TwoSwaps.bound n)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.Witness.feasible",
+       "statement": "∀ {n a b x y : Nat}, TwoSwaps.Witness n a b x y → TwoSwaps.Feasible n y",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "TwoSwaps.Witness n a b x y",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.add_back",
+       "statement": "∀ (m : Nat) (L : List Nat), (∀ (t : Nat), t ∈ L → t ≤ m) → (TwoSwaps.reflected m L).sum + L.sum = L.length * m",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "le",
+         "type": "∀ (t : Nat), t ∈ L → t ≤ m",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.bit_diff",
+       "statement": "∀ (L : List Nat) (k : Nat), (TwoSwaps.diffs L).testBit k = true ↔ TwoSwaps.Diff L k",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.bit_exceptions",
+       "statement": "∀ {a b x y : Nat} {E : List TwoSwaps.Entry}, (TwoSwaps.exceptions a b x E).testBit y = true ↔ (a, b, x, y) ∈ E",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.canonical",
+       "statement": "∀ (n : Nat) (L : List Nat),\n  TwoSwaps.TwoReplacements n L ∧ ¬L.Perm (TwoSwaps.seed n) ∧ TwoSwaps.SSD L ↔\n    ∃ a b x y, TwoSwaps.Move n a b x y ∧ L.Perm (TwoSwaps.extension n a b x y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.centered",
+       "statement": "∀ (L : List Nat) (k : Nat),\n  (TwoSwaps.spectrum L).testBit k = true ↔ ∃ a, a ∈ TwoSwaps.sums L ∧ ∃ b, b ∈ TwoSwaps.sums L ∧ k + b = L.sum + a",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.certificate13",
+       "statement": "TwoSwaps.certify 13 12 TwoSwaps.entries13 = true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.certificate14",
+       "statement": "TwoSwaps.certify 14 13 TwoSwaps.entries14 = true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.certificate15",
+       "statement": "TwoSwaps.certify 15 14 TwoSwaps.entries15 = true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.certificate16",
+       "statement": "TwoSwaps.certify 16 15 TwoSwaps.entries16 = true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.checkSSD_iff",
+       "statement": "∀ (L : List Nat), TwoSwaps.checkSSD L = true ↔ TwoSwaps.SSD L",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.classification",
+       "statement": "∀ {n B H : Nat} {E : List TwoSwaps.Entry},\n  TwoSwaps.Profile n B H E →\n    ∀ (L : List Nat),\n      (TwoSwaps.TwoReplacements n L ∧ ¬L.Perm (TwoSwaps.seed n) ∧ TwoSwaps.SSD L ∧ ∀ (z : Nat), z ∈ L → z < B) ↔\n        ∃ a b x y, (a, b, x, y) ∈ E ∧ L.Perm (TwoSwaps.extension n a b x y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "TwoSwaps.Profile n B H E",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.covered",
+       "statement": "∀ {w k i : Nat}, TwoSwaps.covers w k = true → i < k → w.testBit i = true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "TwoSwaps.covers w k = true",
+         "type_truncated": false
+        },
+        {
+         "name": "lt",
+         "type": "i < k",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.different13",
+       "statement": "¬(TwoSwaps.extension 13 2282 2284 1999 2567).Perm (TwoSwaps.extension 13 2282 2284 1997 2569)",
+       "expanded_statement": "(TwoSwaps.extension 13 2282 2284 1999 2567).Perm (TwoSwaps.extension 13 2282 2284 1997 2569) → False",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "(TwoSwaps.extension 13 2282 2284 1999 2567).Perm (TwoSwaps.extension 13 2282 2284 1997 2569)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.earlier",
+       "statement": "∀ (n : Nat), 7 ≤ n → n < 13 → TwoSwaps.NonStep n → TwoSwaps.Minimum n (TwoSwaps.bound n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "lo",
+         "type": "7 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "n < 13",
+         "type_truncated": false
+        },
+        {
+         "name": "ns",
+         "type": "TwoSwaps.NonStep n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.erase_pair",
+       "statement": "∀ (n a b : Nat), ((TwoSwaps.seed n).erase a).erase b = TwoSwaps.core n a b",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.exhaustive",
+       "statement": "∀ {n q a b x y : Nat} {E : List TwoSwaps.Entry},\n  TwoSwaps.bound n ≤ 1 <<< q →\n    TwoSwaps.certify n q E = true → TwoSwaps.Move n a b x y → y < TwoSwaps.bound n → (a, b, x, y) ∈ E",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "cap",
+         "type": "TwoSwaps.bound n ≤ 1 <<< q",
+         "type_truncated": false
+        },
+        {
+         "name": "ok",
+         "type": "TwoSwaps.certify n q E = true",
+         "type_truncated": false
+        },
+        {
+         "name": "mv",
+         "type": "TwoSwaps.Move n a b x y",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "y < TwoSwaps.bound n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.first13",
+       "statement": "TwoSwaps.Witness 13 2282 2284 1999 2567",
+       "expanded_statement": "TwoSwaps.Move 13 2282 2284 1999 2567 ∧\n  TwoSwaps.AtMost 2567 (TwoSwaps.extension 13 2282 2284 1999 2567) ∧\n    2567 < TwoSwaps.bound 13 ∧ ¬1999 ∈ TwoSwaps.seed 13 ∧ ¬2567 ∈ TwoSwaps.seed 13",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.fresh",
+       "statement": "∀ {z : Nat} {L : List Nat}, TwoSwaps.SSD (z :: L) → ¬z ∈ L",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "TwoSwaps.SSD (z :: L)",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "z ∈ L",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.least_failure",
+       "statement": "7 ≤ 13 ∧\n  TwoSwaps.NonStep 13 ∧\n    ¬TwoSwaps.Minimum 13 (TwoSwaps.bound 13) ∧\n      ∀ (n : Nat), 7 ≤ n → TwoSwaps.NonStep n → ¬TwoSwaps.Minimum n (TwoSwaps.bound n) → 13 ≤ n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.mem_sums",
+       "statement": "∀ {x t : Nat} {L : List Nat}, t ∈ TwoSwaps.sums (x :: L) ↔ t ∈ TwoSwaps.sums L ∨ ∃ u, u ∈ TwoSwaps.sums L ∧ x + u = t",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.metadata13",
+       "statement": "TwoSwaps.seed 13 = [2284, 2283, 2282, 2280, 2277, 2271, 2260, 2240, 2200, 2123, 1975, 1690, 1120] ∧\n  TwoSwaps.p 12 = 6 ∧\n    TwoSwaps.p 13 = 7 ∧\n      TwoSwaps.bound 13 = 2810 ∧\n        TwoSwaps.core 13 2282 2284 = [2283, 2280, 2277, 2271, 2260, 2240, 2200, 2123, 1975, 1690, 1120] ∧\n          (TwoSwaps.seed 13).length = 13 ∧\n            (TwoSwaps.core 13 2282 2284).length = 11 ∧\n              (TwoSwaps.seed 13).Nodup ∧\n                ((TwoSwaps.seed 13).all fun z => decide (0 < z)) = true ∧ TwoSwaps.checkSSD (TwoSwaps.seed 13) = true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.negativeAnswer",
+       "statement": "¬TwoSwaps.Question",
+       "expanded_statement": "TwoSwaps.Question → False",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "TwoSwaps.Question",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.no_exception",
+       "statement": "∀ {n q a b : Nat},\n  TwoSwaps.bound n ≤ 1 <<< q →\n    TwoSwaps.certify n q [] = true →\n      TwoSwaps.verify n a b a (TwoSwaps.bound n) = true → TwoSwaps.Minimum n (TwoSwaps.bound n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "cap",
+         "type": "TwoSwaps.bound n ≤ 1 <<< q",
+         "type_truncated": false
+        },
+        {
+         "name": "cert",
+         "type": "TwoSwaps.certify n q [] = true",
+         "type_truncated": false
+        },
+        {
+         "name": "achieve",
+         "type": "TwoSwaps.verify n a b a (TwoSwaps.bound n) = true",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.obstructions",
+       "statement": "∀ {x y : Nat} {L : List Nat},\n  x < y →\n    TwoSwaps.SSD (y :: x :: L) →\n      ¬TwoSwaps.Diff L x ∧ ¬TwoSwaps.Diff L y ∧ ¬TwoSwaps.Diff L (y - x) ∧ ¬TwoSwaps.Diff L (x + y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "xy",
+         "type": "x < y",
+         "type_truncated": false
+        },
+        {
+         "name": "h",
+         "type": "TwoSwaps.SSD (y :: x :: L)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.offsetData",
+       "statement": "TwoSwaps.leftOffsets.Sublist (List.map TwoSwaps.u (List.range 21)) ∧\n  TwoSwaps.rightOffsets.Sublist (List.map TwoSwaps.u (List.range 21)) ∧\n    TwoSwaps.leftOffsets.sum = 270215 ∧ TwoSwaps.rightOffsets.sum = 269647 ∧ TwoSwaps.u 20 = 267420",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.original_iff",
+       "statement": "∀ (n H : Nat), TwoSwaps.OriginalFeasible n H ↔ TwoSwaps.Feasible n H",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.original_minima",
+       "statement": "TwoSwaps.OriginalMinimum 13 2567 ∧\n  TwoSwaps.OriginalMinimum 14 4767 ∧ TwoSwaps.OriginalMinimum 15 9090 ∧ TwoSwaps.OriginalMinimum 16 17588",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.original_minimum_iff",
+       "statement": "∀ (n H : Nat), TwoSwaps.OriginalMinimum n H ↔ TwoSwaps.Minimum n H",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.original_negative",
+       "statement": "¬∀ (n : Nat), 7 ≤ n → TwoSwaps.p n ≠ TwoSwaps.p (n - 1) → TwoSwaps.OriginalMinimum n (TwoSwaps.bound n)",
+       "expanded_statement": "(∀ (n : Nat), 7 ≤ n → TwoSwaps.p n ≠ TwoSwaps.p (n - 1) → TwoSwaps.OriginalMinimum n (TwoSwaps.bound n)) → False",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "∀ (n : Nat), 7 ≤ n → TwoSwaps.p n ≠ TwoSwaps.p (n - 1) → TwoSwaps.OriginalMinimum n (TwoSwaps.bound n)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.p_lt",
+       "statement": "∀ {n : Nat}, 0 < n → TwoSwaps.p n < n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "0 < n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.permanent_obstruction",
+       "statement": "∀ (n : Nat), 21 ≤ n → TwoSwaps.Diff (TwoSwaps.core n (TwoSwaps.u n - 2) (TwoSwaps.u n)) 568",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "21 ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.profile13",
+       "statement": "TwoSwaps.Profile 13 2810 2567 TwoSwaps.entries13",
+       "expanded_statement": "TwoSwaps.NonStep 13 ∧\n  TwoSwaps.bound 13 = 2810 ∧\n    TwoSwaps.Minimum 13 2567 ∧\n      (∀ (a b x y : Nat), TwoSwaps.Move 13 a b x y ∧ y < 2810 ↔ (a, b, x, y) ∈ TwoSwaps.entries13) ∧\n        ∀ (a b x y : Nat), (a, b, x, y) ∈ TwoSwaps.entries13 → TwoSwaps.Witness 13 a b x y",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.profile14",
+       "statement": "TwoSwaps.Profile 14 5520 4767 TwoSwaps.entries14",
+       "expanded_statement": "TwoSwaps.NonStep 14 ∧\n  TwoSwaps.bound 14 = 5520 ∧\n    TwoSwaps.Minimum 14 4767 ∧\n      (∀ (a b x y : Nat), TwoSwaps.Move 14 a b x y ∧ y < 5520 ↔ (a, b, x, y) ∈ TwoSwaps.entries14) ∧\n        ∀ (a b x y : Nat), (a, b, x, y) ∈ TwoSwaps.entries14 → TwoSwaps.Witness 14 a b x y",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.profile15",
+       "statement": "TwoSwaps.Profile 15 10846 9090 TwoSwaps.entries15",
+       "expanded_statement": "TwoSwaps.NonStep 15 ∧\n  TwoSwaps.bound 15 = 10846 ∧\n    TwoSwaps.Minimum 15 9090 ∧\n      (∀ (a b x y : Nat), TwoSwaps.Move 15 a b x y ∧ y < 10846 ↔ (a, b, x, y) ∈ TwoSwaps.entries15) ∧\n        ∀ (a b x y : Nat), (a, b, x, y) ∈ TwoSwaps.entries15 → TwoSwaps.Witness 15 a b x y",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.profile16",
+       "statement": "TwoSwaps.Profile 16 21319 17588 TwoSwaps.entries16",
+       "expanded_statement": "TwoSwaps.NonStep 16 ∧\n  TwoSwaps.bound 16 = 21319 ∧\n    TwoSwaps.Minimum 16 17588 ∧\n      (∀ (a b x y : Nat), TwoSwaps.Move 16 a b x y ∧ y < 21319 ↔ (a, b, x, y) ∈ TwoSwaps.entries16) ∧\n        ∀ (a b x y : Nat), (a, b, x, y) ∈ TwoSwaps.entries16 → TwoSwaps.Witness 16 a b x y",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.profile_of_check",
+       "statement": "∀ {n B H q a b x : Nat} {E : List TwoSwaps.Entry},\n  TwoSwaps.NonStep n →\n    TwoSwaps.bound n = B →\n      TwoSwaps.bound n ≤ 1 <<< q →\n        TwoSwaps.certify n q E = true →\n          (a, b, x, H) ∈ E →\n            (E.all fun x =>\n                  match x with\n                  | (i, j, k, t) => TwoSwaps.witnessTest n i j k t && decide (H ≤ t)) =\n                true →\n              TwoSwaps.Profile n B H E",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ns",
+         "type": "TwoSwaps.NonStep n",
+         "type_truncated": false
+        },
+        {
+         "name": "be",
+         "type": "TwoSwaps.bound n = B",
+         "type_truncated": false
+        },
+        {
+         "name": "cap",
+         "type": "TwoSwaps.bound n ≤ 1 <<< q",
+         "type_truncated": false
+        },
+        {
+         "name": "cert",
+         "type": "TwoSwaps.certify n q E = true",
+         "type_truncated": false
+        },
+        {
+         "name": "att",
+         "type": "(a, b, x, H) ∈ E",
+         "type_truncated": false
+        },
+        {
+         "name": "ok",
+         "type": "(E.all fun x =>\n    match x with\n    | (i, j, k, t) => TwoSwaps.witnessTest n i j k t && decide (H ≤ t)) =\n  true",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.r_interval",
+       "statement": "∀ (n : Nat), 2 ≤ n → 2 ≤ TwoSwaps.r n ∧ TwoSwaps.T (TwoSwaps.r n) ≤ n ∧ n < TwoSwaps.T (TwoSwaps.r n + 1)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "2 ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.r_pos",
+       "statement": "∀ (n : Nat), 0 < TwoSwaps.r n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.restored",
+       "statement": "∀ {n a b : Nat},\n  a ∈ TwoSwaps.seed n → b ∈ TwoSwaps.seed n → a < b → (TwoSwaps.extension n a b a b).Perm (TwoSwaps.seed n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "ha",
+         "type": "a ∈ TwoSwaps.seed n",
+         "type_truncated": false
+        },
+        {
+         "name": "hb",
+         "type": "b ∈ TwoSwaps.seed n",
+         "type_truncated": false
+        },
+        {
+         "name": "ab",
+         "type": "a < b",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.retained",
+       "statement": "∀ {n : Nat},\n  21 ≤ n →\n    ∀ {L : List Nat},\n      L.Sublist (List.map TwoSwaps.u (List.range 21)) →\n        (∀ (t : Nat), t ∈ L → t ≠ 0 ∧ t ≠ 2) →\n          (TwoSwaps.reflected (TwoSwaps.u n) L).Sublist (TwoSwaps.core n (TwoSwaps.u n - 2) (TwoSwaps.u n))",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "21 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "sub",
+         "type": "L.Sublist (List.map TwoSwaps.u (List.range 21))",
+         "type_truncated": false
+        },
+        {
+         "name": "good",
+         "type": "∀ (t : Nat), t ∈ L → t ≠ 0 ∧ t ≠ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.scanned",
+       "statement": "∀ {d a b B i q x : Nat} {E : List TwoSwaps.Entry},\n  TwoSwaps.scan d a b B E q i = true →\n    i ≤ x → x < i + 1 <<< q → x < B → ¬d.testBit x = true → TwoSwaps.row d a b B E x = true",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "h",
+         "type": "TwoSwaps.scan d a b B E q i = true",
+         "type_truncated": false
+        },
+        {
+         "name": "lo",
+         "type": "i ≤ x",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "x < i + 1 <<< q",
+         "type_truncated": false
+        },
+        {
+         "name": "hx",
+         "type": "x < B",
+         "type_truncated": false
+        },
+        {
+         "name": "miss",
+         "type": "¬d.testBit x = true",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.second13",
+       "statement": "TwoSwaps.Witness 13 2282 2284 1997 2569",
+       "expanded_statement": "TwoSwaps.Move 13 2282 2284 1997 2569 ∧\n  TwoSwaps.AtMost 2569 (TwoSwaps.extension 13 2282 2284 1997 2569) ∧\n    2569 < TwoSwaps.bound 13 ∧ ¬1997 ∈ TwoSwaps.seed 13 ∧ ¬2569 ∈ TwoSwaps.seed 13",
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.seed_nodup",
+       "statement": "∀ (n : Nat), (TwoSwaps.seed n).Nodup",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.shift_failure",
+       "statement": "∀ (n : Nat), 20 ≤ n → ¬TwoSwaps.SSD (TwoSwaps.shifted n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "20 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "TwoSwaps.SSD (TwoSwaps.shifted n)",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.shift_nonsteps",
+       "statement": "∀ (n : Nat), 13 ≤ n → n ≤ 19 → (TwoSwaps.NonStep n ↔ n ≠ 17) ∧ ¬TwoSwaps.Minimum n (TwoSwaps.bound n)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "lo",
+         "type": "13 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "n ≤ 19",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.shift_range",
+       "statement": "∀ (n : Nat), 13 ≤ n → (TwoSwaps.SSD (TwoSwaps.shifted n) ↔ n ≤ 19) ∧ (TwoSwaps.ShiftWorks n ↔ n ≤ 19)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hn",
+         "type": "13 ≤ n",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "TwoSwaps.shift_success",
+       "statement": "∀ (n : Nat), 13 ≤ n → n ≤ 19 → TwoSwaps.ShiftWorks n",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "lo",
+         "type": "13 ≤ n",
+         "type_truncated": false
+        },
+        {
+         "name": "hi",
+         "type": "n ≤ 19",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": false
+    },
+    "paper_mappings": null,
+    "lean_files": 10,
+    "lean_lines": 850,
+    "build_seconds": 92,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-29T13:52:56Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52533827727"
+   }
+  }
+ ],
  "QuantQJ/a166944-lean": [
   {
    "checked_at": "2026-12-26T11:38:58Z",
