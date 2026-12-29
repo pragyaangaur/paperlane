@@ -180,6 +180,7 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
     <nav class="mono">
       {nav("index.html", "check", "home")}
       {nav("checks.html", "results", "checks")}
+      {nav("labs.html", "labs", "labs")}
       {nav("authors.html", "authors", "authors")}
       {nav("stats.html", "stats", "stats")}
       {nav("about.html", "about", "about")}
@@ -196,7 +197,7 @@ def page(title, body, prefix, built, description="", base="", kind="page", activ
 <footer class="site">
   <div class="foot mono">
     <a class="brand small" href="{prefix}index.html">{LOGO}<span>Paperlane</span></a>
-    <nav><a href="{prefix}checks.html">recent checks</a><a href="{prefix}authors.html">authors</a><a href="{prefix}stats.html">stats</a><a href="{prefix}about.html">about</a><a href="{prefix}feed.xml">RSS</a><a href="{REPO}" target="_blank" rel="noopener">GitHub</a></nav>
+    <nav><a href="{prefix}checks.html">recent checks</a><a href="{prefix}labs.html">labs</a><a href="{prefix}authors.html">authors</a><a href="{prefix}stats.html">stats</a><a href="{prefix}about.html">about</a><a href="{prefix}feed.xml">RSS</a><a href="{REPO}" target="_blank" rel="noopener">GitHub</a></nav>
     <span class="built">updated {esc(built)}</span>
   </div>
 </footer>
@@ -1658,7 +1659,7 @@ def lab_reports(out, base, built):
 <p><a href="https://github.com/pragyaangaur/paperlane/actions/workflows/lab-releases.yml">Follow the builds on GitHub</a></p></div>"""
     (out / "labs.html").write_text(page("Lab releases · Paperlane", body, "", built,
         "Independent checks of named Lean theorems from OpenAI and Anthropic, with pinned commits and axiom lists.",
-        base, path="labs.html", active="checks"))
+        base, path="labs.html", active="labs"))
 
 
 def public_overview(out, entries, results, history, archives, base, built):

@@ -74,7 +74,13 @@ class ReleaseChecks(unittest.TestCase):
             self.assertEqual(data["totals"], dict(targeted=2, inspected=2, standard=1, extra_axioms=0, gaps=1))
             self.assertEqual(data["latest"][0]["new_names"], ["OAI.b"])
             self.assertTrue((root / "lean/v1/labs" / (job["id"] + ".json")).is_file())
-            self.assertIn("Uses sorryAx", (root / "labs.html").read_text())
+            page = (root / "labs.html").read_text()
+            self.assertIn("Uses sorryAx", page)
+            header = page.split("</header>", 1)[0]
+            self.assertIn('<a href="labs.html" aria-current="page">labs</a>', header)
+            self.assertEqual(header.count('aria-current="page"'), 1)
+            nested = render.page("Check", "", "../../", "test", active="checks")
+            self.assertEqual(nested.count('<a href="../../labs.html">labs</a>'), 2)
             inventory.return_value["current"] = {
                 labs.OPENAI: {"repo": labs.OPENAI, "commit": "e"*40, "targets": {"A": 3}, "tracked": {"lean": "f"*40}}}
             render.lab_reports(root, "https://example.org", "2026-12-30")
