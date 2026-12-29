@@ -35689,5 +35689,3274 @@
    "source_url": "https://hexagonmath.org/src/2612.11000v1",
    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52523427770"
   }
+ ],
+ "hexagon:2612.11110v1": [
+  {
+   "path": "anc",
+   "toolchain": "leanprover/lean4:v4.19.0",
+   "status": "builds",
+   "depends_on_sorry": false,
+   "sorries": 0,
+   "seconds": 259,
+   "detail": "",
+   "minutes": 90,
+   "assumptions": [],
+   "axiom_files": [],
+   "external_inputs": null,
+   "reports": [],
+   "reason": null,
+   "lean_errors": 0,
+   "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+   "source": "Hexagon source archive",
+   "theorems": 3954,
+   "axioms": [],
+   "axiom_note": "",
+   "declarations": {
+    "theorems": 2321,
+    "definitions": 1001,
+    "types": 34,
+    "axioms": 0
+   },
+   "theorem_report": {
+    "total": 2321,
+    "selection": "alphabetical",
+    "rows": [
+     {
+      "name": "PrivatePAC.Agnostic.bayes",
+      "statement": "∀ {x y : ℝ}, 0 ≤ x → 0 ≤ y → (x + y) * PrivatePAC.Agnostic.shortfall x y = max (y - 9 * x) 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hx",
+        "type": "0 ≤ x",
+        "type_truncated": false
+       },
+       {
+        "name": "hy",
+        "type": "0 ≤ y",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Agnostic.deficit_bound",
+      "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] {p q : Ω → ℝ},\n  (∀ (z : Ω), 0 ≤ p z) →\n    (∀ (z : Ω), 0 ≤ q z) →\n      ∀ {δ : ℝ},\n        ∑ z, max (p z - 9 * q z) 0 ≤ δ →\n          ∑ z, max (q z - 9 * p z) 0 ≤ δ → ∑ z, (p z + q z) / 2 * PrivatePAC.Agnostic.deficit (p z) (q z) ≤ δ",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hp",
+        "type": "∀ (z : Ω), 0 ≤ p z",
+        "type_truncated": false
+       },
+       {
+        "name": "hq",
+        "type": "∀ (z : Ω), 0 ≤ q z",
+        "type_truncated": false
+       },
+       {
+        "name": "h1",
+        "type": "∑ z, max (p z - 9 * q z) 0 ≤ δ",
+        "type_truncated": false
+       },
+       {
+        "name": "h2",
+        "type": "∑ z, max (q z - 9 * p z) 0 ≤ δ",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Agnostic.mgf",
+      "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] {μ : Ω → ℝ},\n  PrivatePAC.Extension.Prob μ →\n    ∀ {p x : ℕ → Ω → ℝ} {m : ℕ},\n      PrivatePAC.Agnostic.Conditional μ p x m →\n        (∀ i < m, ∀ (ω : Ω), x i ω = 0 ∨ x i ω = 1) → ∑ ω, μ ω * Real.exp (PrivatePAC.Agnostic.score p x m ω) ≤ 1",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hμ",
+        "type": "PrivatePAC.Extension.Prob μ",
+        "type_truncated": false
+       },
+       {
+        "name": "hc",
+        "type": "PrivatePAC.Agnostic.Conditional μ p x m",
+        "type_truncated": false
+       },
+       {
+        "name": "hx",
+        "type": "∀ i < m, ∀ (ω : Ω), x i ω = 0 ∨ x i ω = 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Agnostic.mgf_step",
+      "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] {μ : Ω → ℝ},\n  PrivatePAC.Extension.Prob μ →\n    ∀ {p x : ℕ → Ω → ℝ} {m i : ℕ},\n      PrivatePAC.Agnostic.Conditional μ p x m →\n        (∀ (ω : Ω), x i ω = 0 ∨ x i ω = 1) →\n          i < m →\n            ∑ ω, μ ω * Real.exp (PrivatePAC.Agnostic.score p x (i + 1) ω) ≤\n              ∑ ω, μ ω * Real.exp (PrivatePAC.Agnostic.score p x i ω)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hμ",
+        "type": "PrivatePAC.Extension.Prob μ",
+        "type_truncated": false
+       },
+       {
+        "name": "hc",
+        "type": "PrivatePAC.Agnostic.Conditional μ p x m",
+        "type_truncated": false
+       },
+       {
+        "name": "hx",
+        "type": "∀ (ω : Ω), x i ω = 0 ∨ x i ω = 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hi",
+        "type": "i < m",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Agnostic.score_large",
+      "statement": "∀ {Ω : Type u_1} {p x : ℕ → Ω → ℝ} {m : ℕ} {ω : Ω},\n  ↑m / 800 ≤ ∑ i ∈ Finset.range m, p i ω →\n    ∑ i ∈ Finset.range m, x i ω ≤ ↑m / 10000 → 3 / 5000 * ↑m ≤ PrivatePAC.Agnostic.score p x m ω",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hp",
+        "type": "↑m / 800 ≤ ∑ i ∈ Finset.range m, p i ω",
+        "type_truncated": false
+       },
+       {
+        "name": "hx",
+        "type": "∑ i ∈ Finset.range m, x i ω ≤ ↑m / 10000",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Agnostic.simultaneous",
+      "statement": "∀ {Ω : Type u_1} {T : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype T] {μ D : Ω → ℝ} {m : ℕ} {δ : ℝ}\n  {p x : T → ℕ → Ω → ℝ} {K : T → Ω → ℝ} {bad : Ω → Prop},\n  0 < m →\n    PrivatePAC.Extension.Prob μ →\n      (∀ (ω : Ω), 0 ≤ D ω) →\n        ∑ ω, μ ω * D ω ≤ ↑m * δ →\n          (∀ (t : T), PrivatePAC.Agnostic.Conditional μ (p t) (x t) m) →\n            (∀ (t : T), ∀ i < m, ∀ (ω : Ω), x t i ω = 0 ∨ x t i ω = 1) →\n              (∀ (t : T) (ω : Ω), K t ω - D ω ≤ 10 * ∑ i ∈ Finset.range m, p t i ω) →\n                (∀ (ω : Ω), bad ω → ∃ t, ↑m / 40 < K t ω ∧ ∑ i ∈ Finset.range m, x t i ω ≤ ↑m / 10000) →\n                  (∑ ω, μ ω * if bad ω then 1 else 0) ≤ 80 * δ + ↑(Fintype.card T) * Real.exp (-(3 / 5000 * ↑m))",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "0 < m",
+        "type_truncated": false
+       },
+       {
+        "name": "hμ",
+        "type": "PrivatePAC.Extension.Prob μ",
+        "type_truncated": false
+       },
+       {
+        "name": "hD",
+        "type": "∀ (ω : Ω), 0 ≤ D ω",
+        "type_truncated": false
+       },
+       {
+        "name": "hd",
+        "type": "∑ ω, μ ω * D ω ≤ ↑m * δ",
+        "type_truncated": false
+       },
+       {
+        "name": "hc",
+        "type": "∀ (t : T), PrivatePAC.Agnostic.Conditional μ (p t) (x t) m",
+        "type_truncated": false
+       },
+       {
+        "name": "hx",
+        "type": "∀ (t : T), ∀ i < m, ∀ (ω : Ω), x t i ω = 0 ∨ x t i ω = 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "∀ (t : T) (ω : Ω), K t ω - D ω ≤ 10 * ∑ i ∈ Finset.range m, p t i ω",
+        "type_truncated": false
+       },
+       {
+        "name": "hb",
+        "type": "∀ (ω : Ω), bad ω → ∃ t, ↑m / 40 < K t ω ∧ ∑ i ∈ Finset.range m, x t i ω ≤ ↑m / 10000",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.AgnosticModel.accept",
+      "statement": "∀ {X : Type} [inst : Fintype X] {H : PrivatePAC.Class X} {n : ℕ} {P : X × Bool → ℝ} (hH : Set.Nonempty H),\n  0 < n →\n    PrivatePAC.Stability.Law P →\n      ∀ (s : PrivatePAC.Data X n) (q : PrivatePAC.Generalization.Pred X → ℝ),\n        PrivatePAC.Stability.Law q →\n          ∑ g ∈ {g | ¬PrivatePAC.Relabel.Base.witness hH s (1 / 50) (1 / 10000) g}, q g ≤ 1 / 50 →\n            1 ≤\n              (∑ g ∈ PrivatePAC.AgnosticModel.ok H P, q g + 1 / 50 +\n                  if PrivatePAC.Relabel.deviation H P s then 1 else 0) +\n                ∑ g ∈ Finset.filter (PrivatePAC.Disagreement.Bad H P s) Finset.univ, q g",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hH",
+        "type": "Set.Nonempty H",
+        "type_truncated": false
+       },
+       {
+        "name": "hn",
+        "type": "0 < n",
+        "type_truncated": false
+       },
+       {
+        "name": "hP",
+        "type": "PrivatePAC.Stability.Law P",
+        "type_truncated": false
+       },
+       {
+        "name": "hq",
+        "type": "PrivatePAC.Stability.Law q",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "∑ g ∈ {g | ¬PrivatePAC.Relabel.Base.witness hH s (1 / 50) (1 / 10000) g}, q g ≤ 1 / 50",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.AgnosticModel.accurate_of_bounds",
+      "statement": "∀ {X : Type} [inst : Fintype X] {H : PrivatePAC.Class X} {n : ℕ} {A : PrivatePAC.Generalization.Algorithm X n},\n  0 < n →\n    ∀ (hH : Set.Nonempty H),\n      (∀ (s : PrivatePAC.Data X n), PrivatePAC.Stability.Law (A s)) →\n        (∀ (s : PrivatePAC.Data X n),\n            ∑ g ∈ {g | ¬PrivatePAC.Relabel.Base.witness hH s (1 / 50) (1 / 10000) g}, A s g ≤ 1 / 50) →\n          (∀ (P : X × Bool → ℝ),\n              PrivatePAC.Stability.Law P →\n                (∑ s, PrivatePAC.Generalization.iid P s * if PrivatePAC.Relabel.deviation H P s then 1 else 0) ≤\n                  1 / 50) →\n            (∀ (P : X × Bool → ℝ),\n                PrivatePAC.Stability.Law P →\n                  ∑ s,\n                      PrivatePAC.Generalization.iid P s *\n                        ∑ g ∈ Finset.filter (PrivatePAC.Disagreement.Bad H P s) Finset.univ, A s g ≤\n                    1 / 50) →\n              PrivatePAC.AgnosticModel.Accurate H A",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "0 < n",
+        "type_truncated": false
+       },
+       {
+        "name": "hH",
+        "type": "Set.Nonempty H",
+        "type_truncated": false
+       },
+       {
+        "name": "hA",
+        "type": "∀ (s : PrivatePAC.Data X n), PrivatePAC.Stability.Law (A s)",
+        "type_truncated": false
+       },
+       {
+        "name": "hw",
+        "type": "∀ (s : PrivatePAC.Data X n), ∑ g ∈ {g | ¬PrivatePAC.Relabel.Base.witness hH s (1 / 50) (1 / 10000) g}, A s g ≤ 1 / 50",
+        "type_truncated": false
+       },
+       {
+        "name": "hU",
+        "type": "∀ (P : X × Bool → ℝ),\n  PrivatePAC.Stability.Law P →\n    (∑ s, PrivatePAC.Generalization.iid P s * if PrivatePAC.Relabel.deviation H P s then 1 else 0) ≤ 1 / 50",
+        "type_truncated": false
+       },
+       {
+        "name": "hD",
+        "type": "∀ (P : X × Bool → ℝ),\n  PrivatePAC.Stability.Law P →\n    ∑ s,\n        PrivatePAC.Generalization.iid P s * ∑ g ∈ Finset.filter (PrivatePAC.Disagreement.Bad H P s) Finset.univ, A s g ≤\n      1 / 50",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.PrivatePAC.AgnosticModel._hyg.4761",
+        "type": "PrivatePAC.Stability.Law P",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.AgnosticModel.agnostic_at",
+      "statement": "∀ {X : Type} [inst : Fintype X] {H : PrivatePAC.Class X} {n : ℕ} {p : ℝ} {A : PrivatePAC.Generalization.Algorithm X n},\n  0 < n →\n    (∀ (s : PrivatePAC.Data X n), PrivatePAC.Stability.Law (A s)) →\n      PrivatePAC.Generalization.dp A (↑n ^ (-p)) → PrivatePAC.AgnosticModel.Accurate H A → PrivatePAC.agAt H p n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "0 < n",
+        "type_truncated": false
+       },
+       {
+        "name": "ha",
+        "type": "∀ (s : PrivatePAC.Data X n), PrivatePAC.Stability.Law (A s)",
+        "type_truncated": false
+       },
+       {
+        "name": "hd",
+        "type": "PrivatePAC.Generalization.dp A (↑n ^ (-p))",
+        "type_truncated": false
+       },
+       {
+        "name": "hacc",
+        "type": "PrivatePAC.AgnosticModel.Accurate H A",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.AgnosticModel.amplify",
+      "statement": "∀ {X : Type} [inst : Fintype X] {H : PrivatePAC.Class X} {n : ℕ} {p : ℝ} {A : PrivatePAC.Generalization.Algorithm X n},\n  0 < n →\n    (∀ (s : PrivatePAC.Data X n), PrivatePAC.Stability.Law (A s)) →\n      (∀ (s t : PrivatePAC.Data X n),\n          PrivatePAC.Adjacent s t →\n            ∀ (B : Finset (PrivatePAC.Generalization.Pred X)), ∑ g ∈ B, A s g ≤ 9 * ∑ g ∈ B, A t g + ↑(n * 8) ^ (-p)) →\n        PrivatePAC.AgnosticModel.Accurate H A → PrivatePAC.agAt H p (n * 8)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "0 < n",
+        "type_truncated": false
+       },
+       {
+        "name": "ha",
+        "type": "∀ (s : PrivatePAC.Data X n), PrivatePAC.Stability.Law (A s)",
+        "type_truncated": false
+       },
+       {
+        "name": "hd",
+        "type": "∀ (s t : PrivatePAC.Data X n),\n  PrivatePAC.Adjacent s t →\n    ∀ (B : Finset (PrivatePAC.Generalization.Pred X)), ∑ g ∈ B, A s g ≤ 9 * ∑ g ∈ B, A t g + ↑(n * 8) ^ (-p)",
+        "type_truncated": false
+       },
+       {
+        "name": "hacc",
+        "type": "PrivatePAC.AgnosticModel.Accurate H A",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.AgnosticModel.large_tail",
+      "statement": "∀ {n : ℕ}, 200000000 ≤ n → 2 * Real.exp (-↑n / 2000000) ≤ 1 / 50",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "200000000 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.AgnosticModel.ok_sub",
+      "statement": "∀ {X : Type} [inst : Fintype X] (H : PrivatePAC.Class X) {P : X × Bool → ℝ} (hp : PrivatePAC.Stability.Law P),\n  ↑(PrivatePAC.AgnosticModel.ok H P) ⊆ PrivatePAC.good H (PrivatePAC.ToFinite.pop P hp) PrivatePAC.Task.agnostic",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hp",
+        "type": "PrivatePAC.Stability.Law P",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Mathlib.Data.Set.Defs._hyg.87",
+        "type": "a✝² ∈ ↑(PrivatePAC.AgnosticModel.ok H P)",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Mathlib.Order.WithBot._hyg.7506",
+        "type": "PrivatePAC.target H (PrivatePAC.ToFinite.pop P hp) PrivatePAC.Task.agnostic = ↑a",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.AgnosticModel.same_distance",
+      "statement": "∀ {X : Type} [inst : Fintype X] (P : X × Bool → ℝ) (f g : X → Bool),\n  PrivatePAC.Relabel.disagreement P f g = PrivatePAC.Disagreement.distance P f g",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.AgnosticModel.sign_small",
+      "statement": "∀ {n : ℕ} {p : ℝ},\n  1 < p → 1000000 ≤ n → 2 * (80 * ↑(n * 8) ^ (-p) + Real.exp (1 / 10000 * ↑n) * Real.exp (-(3 / 5000 * ↑n))) ≤ 1 / 50",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hp",
+        "type": "1 < p",
+        "type_truncated": false
+       },
+       {
+        "name": "hn",
+        "type": "1000000 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.AgnosticModel.transfer",
+      "statement": "PrivatePAC.FiniteTransfer",
+      "expanded_statement": "∀ (p : ℝ),\n  1 < p →\n    ∃ C,\n      1 ≤ C ∧\n        ∀ (Y : Type) [inst : Fintype Y] [inst : Nonempty Y] (D : PrivatePAC.Class Y),\n          Set.Nonempty D → PrivatePAC.Transfer (PrivatePAC.realAt D p) (PrivatePAC.agAt D p) C",
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "a._@.PrivatePAC.Main._hyg.67",
+        "type": "1 < p",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.M_pos",
+      "statement": "0 < PrivatePAC.Allocate.M",
+      "expanded_statement": "Real.lt✝ 0 PrivatePAC.Allocate.M",
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.add_tv",
+      "statement": "∀ {Y : Type} [inst : Fintype Y] {s : PrivatePAC.Rounding.WithBlanks Y},\n  0 < Multiset.card s →\n    ∀ (z : Option (Y × Bool)),\n      PrivatePAC.Stability.tv (PrivatePAC.UniformSlack.population (Multiset.card s) s)\n          (PrivatePAC.UniformSlack.population (Multiset.card s + 1) (z ::ₘ s)) ≤\n        1 / ↑(Multiset.card s)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hs",
+        "type": "0 < Multiset.card s",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.all_restrictions",
+      "statement": "∀ {I : Type} {X : I → Type z} [inst : ∀ (i : I), Nonempty (X i)] {H : (i : I) → PrivatePAC.Class (X i)} {m : I → ℕ}\n  {δ : I → ℝ} {u σ : ℝ} [inst : Fintype I],\n  0 ≤ u →\n    0 ≤ σ →\n      (∀ (i : I), δ i ≤ σ / 4) →\n        (∀ (i : I), 0 < m i) →\n          (∀ (i : I) (Z : Type) [inst : Fintype Z] [inst_1 : Nonempty Z] (k : Z → X i),\n              Function.Injective k →\n                PrivatePAC.Allocate.OnObs (PrivatePAC.Cylinders.traceClass k (H i)) (m i) u (δ i)) →\n            ∀ (Y : Type) [inst_1 : Fintype Y] [inst_2 : Nonempty Y] (j : Y → (i : I) × X i),\n              PrivatePAC.Empirical (PrivatePAC.Cylinders.traceClass j (PrivatePAC.Allocate.product H)) (∑ i, m i) 256\n                (2 * u) σ",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "inst._@.PrivatePAC.Allocate._hyg.3866",
+        "type": "∀ (i : I), Nonempty (X i)",
+        "type_truncated": false
+       },
+       {
+        "name": "hu",
+        "type": "0 ≤ u",
+        "type_truncated": false
+       },
+       {
+        "name": "hσ",
+        "type": "0 ≤ σ",
+        "type_truncated": false
+       },
+       {
+        "name": "hδ",
+        "type": "∀ (i : I), δ i ≤ σ / 4",
+        "type_truncated": false
+       },
+       {
+        "name": "hm",
+        "type": "∀ (i : I), 0 < m i",
+        "type_truncated": false
+       },
+       {
+        "name": "h",
+        "type": "∀ (i : I) (Z : Type) [inst : Fintype Z] [inst_1 : Nonempty Z] (k : Z → X i),\n  Function.Injective k → PrivatePAC.Allocate.OnObs (PrivatePAC.Cylinders.traceClass k (H i)) (m i) u (δ i)",
+        "type_truncated": false
+       },
+       {
+        "name": "inst._@.PrivatePAC.Allocate._hyg.3979",
+        "type": "Nonempty Y",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.allocation",
+      "statement": "∀ {I : Type} {t B : ℝ} [inst : Fintype I] [inst_1 : Nonempty I] {v : I → ℝ} {K : ℝ},\n  512 ≤ K →\n    (∀ (i : I), 1 ≤ v i) →\n      ∑ i, v i ≤ Real.exp (B * t) →\n        ∃ m,\n          (∀ (i : I), 0 < m i) ∧\n            (∀ (i : I), K * v i ≤ ↑(m i)) ∧\n              512 ≤ ∑ i, m i ∧\n                ↑(∑ i, m i) ≤ 2 * K * ∑ i, v i ∧\n                  ∀ (i : I), Real.exp (-((B + 1) * t)) / (16 * ↑(m i)) ≤ Real.exp (-t) / ↑(∑ i, m i) / 4",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "inst._@.PrivatePAC.Allocate._hyg.4124",
+        "type": "Nonempty I",
+        "type_truncated": false
+       },
+       {
+        "name": "hK",
+        "type": "512 ≤ K",
+        "type_truncated": false
+       },
+       {
+        "name": "hv",
+        "type": "∀ (i : I), 1 ≤ v i",
+        "type_truncated": false
+       },
+       {
+        "name": "hsize",
+        "type": "∑ i, v i ≤ Real.exp (B * t)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.closed_upper",
+      "statement": "∀ {B : ℝ},\n  1 ≤ B →\n    ∃ C,\n      1 ≤ C ∧\n        ∀ (I : Type) [inst : Fintype I] [inst : Nonempty I] (X : I → Type z) [inst : ∀ (i : I), Nonempty (X i)]\n          (H : (i : I) → PrivatePAC.Class (X i)) (S : Finset (Finset I)),\n          S.Nonempty →\n            (∀ (i : I), Set.Nonempty (H i)) →\n              ∀ (t W : ℝ) (v : I → ℝ),\n                1 ≤ t →\n                  1 ≤ W →\n                    W ≤ Real.exp (B * t) →\n                      (∀ (i : I), v i ≤ W) →\n                        (∀ a ∈ S, ∑ i ∈ a, v i ≤ W) →\n                          (∀ (i : I), PrivatePAC.Height.Bound (H i) t (v i)) →\n                            PrivatePAC.Height.Bound (PrivatePAC.Allocate.constrained H S) t (C * W)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hB",
+        "type": "1 ≤ B",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.combine",
+      "statement": "∀ {I Y : Type} [inst : Fintype I] [inst_1 : Fintype Y] {Z : I → Type} [inst_2 : (i : I) → Fintype (Z i)]\n  {H : PrivatePAC.Class Y} {F : (i : I) → PrivatePAC.Class (Z i)} {tag : Y → I} {proj : (i : I) → Y → Z i} {m : I → ℕ}\n  {δ : I → ℝ} {u σ : ℝ},\n  0 ≤ u →\n    0 ≤ σ →\n      (∀ (i : I), δ i ≤ σ / 4) →\n        (∀ f ∈ H, ∀ (i : I), ∃ g ∈ F i, ∀ (y : Y), tag y = i → g (proj i y) = f y) →\n          (∀ (i : I), PrivatePAC.Allocate.VariableRule (F i) (m i) u (δ i)) →\n            PrivatePAC.Empirical H (∑ i, m i) 256 (2 * u) σ",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hu",
+        "type": "0 ≤ u",
+        "type_truncated": false
+       },
+       {
+        "name": "hσ",
+        "type": "0 ≤ σ",
+        "type_truncated": false
+       },
+       {
+        "name": "hδ",
+        "type": "∀ (i : I), δ i ≤ σ / 4",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "∀ f ∈ H, ∀ (i : I), ∃ g ∈ F i, ∀ (y : Y), tag y = i → g (proj i y) = f y",
+        "type_truncated": false
+       },
+       {
+        "name": "hr",
+        "type": "∀ (i : I), PrivatePAC.Allocate.VariableRule (F i) (m i) u (δ i)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.constrained_nonempty",
+      "statement": "∀ {I : Type} {X : I → Type z} {H : (i : I) → PrivatePAC.Class (X i)} {S : Finset (Finset I)},\n  (∀ (i : I), Set.Nonempty (H i)) → S.Nonempty → Set.Nonempty (PrivatePAC.Allocate.constrained H S)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hH",
+        "type": "∀ (i : I), Set.Nonempty (H i)",
+        "type_truncated": false
+       },
+       {
+        "name": "hS",
+        "type": "S.Nonempty",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.constrained_upper",
+      "statement": "∀ {B D : ℝ},\n  1 ≤ B →\n    1 ≤ D →\n      ∃ C,\n        1 ≤ C ∧\n          ∀ (I : Type) [inst : Fintype I] [inst : Nonempty I] (X : I → Type z) [inst : ∀ (i : I), Nonempty (X i)]\n            (H : (i : I) → PrivatePAC.Class (X i)) (S : Finset (Finset I)),\n            S.Nonempty →\n              (∀ (i : I), Set.Nonempty (H i)) →\n                ∀ (t W : ℝ) (v : I → ℝ),\n                  1 ≤ t →\n                    1 ≤ W →\n                      W ≤ Real.exp (B * t) →\n                        (∀ (i : I), 1 ≤ v i) →\n                          (∀ (i : I), v i ≤ W) →\n                            (∀ a ∈ S, ∑ i ∈ a, v i ≤ W) →\n                              (∀ (i : I), PrivatePAC.Height.Bound (insert (fun x => false) (H i)) t (D * v i)) →\n                                PrivatePAC.Height.Bound (PrivatePAC.Allocate.constrained H S) t (C * W)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hB",
+        "type": "1 ≤ B",
+        "type_truncated": false
+       },
+       {
+        "name": "hD",
+        "type": "1 ≤ D",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.empirical_upper",
+      "statement": "∀ {B u : ℝ},\n  1 ≤ B →\n    0 < u →\n      ∃ C,\n        1 ≤ C ∧\n          ∀ (I : Type) [inst : Fintype I] [inst_1 : Nonempty I] (X : I → Type z) [inst_2 : ∀ (i : I), Nonempty (X i)]\n            (H : (i : I) → PrivatePAC.Class (X i)),\n            (∀ (i : I), Set.Nonempty (H i)) →\n              ∀ (t : ℝ) (v : I → ℝ),\n                1 ≤ t →\n                  (∀ (i : I), PrivatePAC.Height.Bound (H i) t (v i)) →\n                    ∑ i, v i ≤ Real.exp (B * t) →\n                      ∃ n,\n                        512 ≤ n ∧\n                          ↑n ≤ C * ∑ i, v i ∧\n                            ∀ (Y : Type) [inst : Fintype Y] [inst_3 : Nonempty Y] (j : Y → (i : I) × X i),\n                              PrivatePAC.Empirical (PrivatePAC.Cylinders.traceClass j (PrivatePAC.Allocate.product H)) n\n                                256 u (Real.exp (-t) / ↑n)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hB",
+        "type": "1 ≤ B",
+        "type_truncated": false
+       },
+       {
+        "name": "hu",
+        "type": "0 < u",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.factor_size",
+      "statement": "∀ {B t D W : ℝ}, 1 ≤ D → 1 ≤ t → W ≤ Real.exp (B * t) → ∀ {v : ℝ}, v ≤ W → D * v ≤ Real.exp ((B + D) * t)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hD",
+        "type": "1 ≤ D",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "1 ≤ t",
+        "type_truncated": false
+       },
+       {
+        "name": "hW",
+        "type": "W ≤ Real.exp (B * t)",
+        "type_truncated": false
+       },
+       {
+        "name": "hv",
+        "type": "v ≤ W",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.finite_image",
+      "statement": "∀ {D : Type z} {Y : Type} [inst : Fintype Y] [inst : Nonempty Y] (f : Y → D),\n  ∃ n, 0 < n ∧ ∃ k, Function.Injective k ∧ ∃ p, ∀ (y : Y), k (p y) = f y",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "inst._@.PrivatePAC.Allocate._hyg.3748",
+        "type": "Nonempty Y",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.gate_active",
+      "statement": "∀ {Y : Type} [inst : Fintype Y] {q : PrivatePAC.Amplification.Pred Y → ℝ} {s : PrivatePAC.Rounding.WithBlanks Y}\n  {m : ℕ},\n  PrivatePAC.Allocate.M ^ 2 ≤ ↑m →\n    PrivatePAC.Stability.Law q →\n      ∑ g, q g * PrivatePAC.Allocate.mistakes s g ≤ PrivatePAC.Allocate.unitLoss * (↑(Multiset.card s) + ↑m) →\n        ∑ g,\n            PrivatePAC.Allocate.gate (PrivatePAC.Allocate.mistakes s fun x => false) q g *\n              PrivatePAC.Allocate.mistakes s g ≤\n          PrivatePAC.Allocate.unitLoss * ↑(Multiset.card s) + 2 * PrivatePAC.Allocate.unitLoss * ↑m",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "PrivatePAC.Allocate.M ^ 2 ≤ ↑m",
+        "type_truncated": false
+       },
+       {
+        "name": "hq",
+        "type": "PrivatePAC.Stability.Law q",
+        "type_truncated": false
+       },
+       {
+        "name": "ha",
+        "type": "∑ g, q g * PrivatePAC.Allocate.mistakes s g ≤ PrivatePAC.Allocate.unitLoss * (↑(Multiset.card s) + ↑m)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.gate_expect",
+      "statement": "∀ {Y : Type} [inst : Fintype Y] (x : ℝ) (q : PrivatePAC.Amplification.Pred Y → ℝ)\n  (s : PrivatePAC.Rounding.WithBlanks Y),\n  ∑ g, PrivatePAC.Allocate.gate x q g * PrivatePAC.Allocate.mistakes s g =\n    PrivatePAC.Allocate.onWeight x * ∑ g, q g * PrivatePAC.Allocate.mistakes s g +\n      PrivatePAC.Allocate.offWeight x * PrivatePAC.Allocate.mistakes s fun x => false",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.gate_inactive",
+      "statement": "∀ {Y : Type} [inst : Fintype Y] {q : PrivatePAC.Amplification.Pred Y → ℝ} {s : PrivatePAC.Rounding.WithBlanks Y},\n  PrivatePAC.Stability.Law q →\n    (PrivatePAC.Allocate.mistakes s fun x => false) = 0 →\n      ∑ g,\n          PrivatePAC.Allocate.gate (PrivatePAC.Allocate.mistakes s fun x => false) q g *\n            PrivatePAC.Allocate.mistakes s g ≤\n        PrivatePAC.Allocate.unitLoss * ↑(Multiset.card s)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hq",
+        "type": "PrivatePAC.Stability.Law q",
+        "type_truncated": false
+       },
+       {
+        "name": "hz",
+        "type": "(PrivatePAC.Allocate.mistakes s fun x => false) = 0",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.gate_law",
+      "statement": "∀ {x : ℝ} {Y : Type} [inst : Fintype Y] {q : PrivatePAC.Amplification.Pred Y → ℝ},\n  0 ≤ x → PrivatePAC.Stability.Law q → PrivatePAC.Stability.Law (PrivatePAC.Allocate.gate x q)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hx",
+        "type": "0 ≤ x",
+        "type_truncated": false
+       },
+       {
+        "name": "hq",
+        "type": "PrivatePAC.Stability.Law q",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.gate_private",
+      "statement": "∀ {x y : ℝ} {Y : Type} [inst : Fintype Y] {q r : PrivatePAC.Amplification.Pred Y → ℝ} {δ : ℝ},\n  0 ≤ x →\n    0 ≤ y →\n      x ≤ y + 1 →\n        y ≤ x + 1 →\n          PrivatePAC.Stability.Law r →\n            PrivatePAC.Stability.divPlus (5 / 4) q r ≤ δ →\n              PrivatePAC.Stability.divPlus 3 (PrivatePAC.Allocate.gate x q) (PrivatePAC.Allocate.gate y r) ≤ δ",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hx",
+        "type": "0 ≤ x",
+        "type_truncated": false
+       },
+       {
+        "name": "hy",
+        "type": "0 ≤ y",
+        "type_truncated": false
+       },
+       {
+        "name": "h",
+        "type": "x ≤ y + 1",
+        "type_truncated": false
+       },
+       {
+        "name": "h'",
+        "type": "y ≤ x + 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hr",
+        "type": "PrivatePAC.Stability.Law r",
+        "type_truncated": false
+       },
+       {
+        "name": "hd",
+        "type": "PrivatePAC.Stability.divPlus (5 / 4) q r ≤ δ",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.gated_numbers",
+      "statement": "∀ {I : Type} {S : Finset (Finset I)} {B t W K : ℝ} {v : I → ℝ},\n  PrivatePAC.Allocate.M ^ 2 ≤ K →\n    (∀ (i : I), 1 ≤ v i) →\n      1 ≤ W →\n        W ≤ Real.exp (B * t) →\n          (∀ a ∈ S, ∑ i ∈ a, v i ≤ W) →\n            ∃ n m,\n              512 ≤ n ∧\n                ↑n ≤ 2 * K * W ∧\n                  (∀ (i : I), PrivatePAC.Allocate.M ^ 2 ≤ ↑(m i)) ∧\n                    (∀ (i : I), K * v i ≤ ↑(m i)) ∧\n                      (∀ a ∈ S, ∑ i ∈ a, ↑(m i) ≤ 2 * ↑n) ∧\n                        ∀ (i : I), Real.exp (-((B + 1) * t)) / (16 * ↑(m i)) ≤ Real.exp (-t) / ↑n / 4",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "PrivatePAC.Allocate.M ^ 2 ≤ K",
+        "type_truncated": false
+       },
+       {
+        "name": "hv",
+        "type": "∀ (i : I), 1 ≤ v i",
+        "type_truncated": false
+       },
+       {
+        "name": "hw",
+        "type": "1 ≤ W",
+        "type_truncated": false
+       },
+       {
+        "name": "hsize",
+        "type": "W ≤ Real.exp (B * t)",
+        "type_truncated": false
+       },
+       {
+        "name": "hsum",
+        "type": "∀ a ∈ S, ∑ i ∈ a, v i ≤ W",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.gated_restrictions",
+      "statement": "∀ {I : Type} {X : I → Type z} [inst : ∀ (i : I), Nonempty (X i)] {H : (i : I) → PrivatePAC.Class (X i)}\n  {S : Finset (Finset I)} {n : ℕ} {m : I → ℕ} {δ : I → ℝ} {σ : ℝ} [inst : Fintype I],\n  0 ≤ σ →\n    (∀ (i : I), δ i ≤ σ / 4) →\n      (∀ (i : I), PrivatePAC.Allocate.M ^ 2 ≤ ↑(m i)) →\n        (∀ a ∈ S, ∑ i ∈ a, ↑(m i) ≤ 2 * ↑n) →\n          (∀ (i : I) (Z : Type) [inst : Fintype Z] [inst_1 : Nonempty Z] (k : Z → X i),\n              Function.Injective k →\n                PrivatePAC.Allocate.OnObs (PrivatePAC.Cylinders.traceClass k (insert (fun x => false) (H i))) (m i)\n                  PrivatePAC.Allocate.unitLoss (δ i)) →\n            ∀ (Y : Type) [inst : Fintype Y] [inst_1 : Nonempty Y] (j : Y → (i : I) × X i),\n              PrivatePAC.Empirical (PrivatePAC.Cylinders.traceClass j (PrivatePAC.Allocate.constrained H S)) n 256\n                (1 / 1000000) σ",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "inst._@.PrivatePAC.HeightClosed._hyg.2178",
+        "type": "∀ (i : I), Nonempty (X i)",
+        "type_truncated": false
+       },
+       {
+        "name": "hσ",
+        "type": "0 ≤ σ",
+        "type_truncated": false
+       },
+       {
+        "name": "hδ",
+        "type": "∀ (i : I), δ i ≤ σ / 4",
+        "type_truncated": false
+       },
+       {
+        "name": "hm",
+        "type": "∀ (i : I), PrivatePAC.Allocate.M ^ 2 ≤ ↑(m i)",
+        "type_truncated": false
+       },
+       {
+        "name": "hsize",
+        "type": "∀ a ∈ S, ∑ i ∈ a, ↑(m i) ≤ 2 * ↑n",
+        "type_truncated": false
+       },
+       {
+        "name": "h",
+        "type": "∀ (i : I) (Z : Type) [inst : Fintype Z] [inst_1 : Nonempty Z] (k : Z → X i),\n  Function.Injective k →\n    PrivatePAC.Allocate.OnObs (PrivatePAC.Cylinders.traceClass k (insert (fun x => false) (H i))) (m i)\n      PrivatePAC.Allocate.unitLoss (δ i)",
+        "type_truncated": false
+       },
+       {
+        "name": "inst._@.PrivatePAC.HeightClosed._hyg.2352",
+        "type": "Nonempty Y",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.guarded_rule",
+      "statement": "∀ {Y : Type} [inst : Fintype Y] {δ : ℝ} {m : ℕ} {H : PrivatePAC.Class Y},\n  PrivatePAC.Allocate.M ^ 2 ≤ ↑m →\n    PrivatePAC.Allocate.VariableRule H m PrivatePAC.Allocate.unitLoss δ → PrivatePAC.Allocate.GuardedRule H m δ",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "PrivatePAC.Allocate.M ^ 2 ≤ ↑m",
+        "type_truncated": false
+       },
+       {
+        "name": "h",
+        "type": "PrivatePAC.Allocate.VariableRule H m PrivatePAC.Allocate.unitLoss δ",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.inactive",
+      "statement": "∀ {I Y : Type} {Z : I → Type} (tag : Y → I) (p : (i : I) → Y → Z i) (i : I) (s : PrivatePAC.Rounding.WithBlanks Y),\n  (∀ (z : Y × Bool), some z ∈ s → tag z.1 = i → false = z.2) →\n    (PrivatePAC.Allocate.mistakes (PrivatePAC.Allocate.localTable tag p s i) fun x => false) = 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hf",
+        "type": "∀ (z : Y × Bool), some z ∈ s → tag z.1 = i → false = z.2",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.joint_expect",
+      "statement": "∀ {I : Type} [inst : Fintype I] {O : I → Type} [inst_1 : (i : I) → Fintype (O i)] {p : (i : I) → O i → ℝ},\n  (∀ (i : I), PrivatePAC.Stability.Law (p i)) →\n    ∀ (i : I) (L : O i → ℝ), ∑ x, PrivatePAC.Products.joint p x * L (x i) = ∑ y, p i y * L y",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hp",
+        "type": "∀ (i : I), PrivatePAC.Stability.Law (p i)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.joint_private",
+      "statement": "∀ {I : Type} [inst : Fintype I] {O : I → Type} [inst_1 : (i : I) → Fintype (O i)] {p q : (i : I) → O i → ℝ} {b δ : ℝ},\n  (∀ (i : I), PrivatePAC.Stability.Law (p i)) →\n    ∀ (i : I),\n      (∀ (j : I), j ≠ i → p j = q j) →\n        PrivatePAC.Stability.divPlus b (p i) (q i) ≤ δ →\n          PrivatePAC.Stability.divPlus b (PrivatePAC.Products.joint p) (PrivatePAC.Products.joint q) ≤ δ",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hp",
+        "type": "∀ (i : I), PrivatePAC.Stability.Law (p i)",
+        "type_truncated": false
+       },
+       {
+        "name": "he",
+        "type": "∀ (j : I), j ≠ i → p j = q j",
+        "type_truncated": false
+       },
+       {
+        "name": "hd",
+        "type": "PrivatePAC.Stability.divPlus b (p i) (q i) ≤ δ",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.local_card",
+      "statement": "∀ {I : Type} [inst : Fintype I] {Y : Type} {Z : I → Type} (tag : Y → I) (proj : (i : I) → Y → Z i)\n  (s : PrivatePAC.Rounding.WithBlanks Y),\n  ∑ i, Multiset.card (PrivatePAC.Allocate.localTable tag proj s i) ≤ Multiset.card s",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.local_errors",
+      "statement": "∀ {I : Type} [inst : Fintype I] {Y : Type} {Z : I → Type} (tag : Y → I) (proj : (i : I) → Y → Z i)\n  (s : PrivatePAC.Rounding.WithBlanks Y) (g : (i : I) → PrivatePAC.Amplification.Pred (Z i)),\n  PrivatePAC.Allocate.mistakes s (PrivatePAC.Allocate.merge tag proj g) =\n    ∑ i, PrivatePAC.Allocate.mistakes (PrivatePAC.Allocate.localTable tag proj s i) (g i)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.local_none",
+      "statement": "∀ {I Y : Type} {Z : I → Type} (tag : Y → I) (proj : (i : I) → Y → Z i) (s : PrivatePAC.Rounding.WithBlanks Y) (i : I),\n  PrivatePAC.Allocate.localTable tag proj (none ::ₘ s) i = PrivatePAC.Allocate.localTable tag proj s i",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.local_some",
+      "statement": "∀ {I Y : Type} {Z : I → Type} (tag : Y → I) (proj : (i : I) → Y → Z i) (s : PrivatePAC.Rounding.WithBlanks Y) (i : I)\n  (z : Y × Bool),\n  PrivatePAC.Allocate.localTable tag proj (some z ::ₘ s) i =\n    if tag z.1 = i then some (proj i z.1, z.2) ::ₘ PrivatePAC.Allocate.localTable tag proj s i\n    else PrivatePAC.Allocate.localTable tag proj s i",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.local_valid",
+      "statement": "∀ {I Y : Type} {Z : I → Type} {tag : Y → I} {proj : (i : I) → Y → Z i} {H : PrivatePAC.Class Y}\n  {F : (i : I) → PrivatePAC.Class (Z i)},\n  (∀ f ∈ H, ∀ (i : I), ∃ g ∈ F i, ∀ (y : Y), tag y = i → g (proj i y) = f y) →\n    ∀ {s : PrivatePAC.Rounding.WithBlanks Y},\n      PrivatePAC.Valid H s → ∀ (i : I), PrivatePAC.Valid (F i) (PrivatePAC.Allocate.localTable tag proj s i)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "ht",
+        "type": "∀ f ∈ H, ∀ (i : I), ∃ g ∈ F i, ∀ (y : Y), tag y = i → g (proj i y) = f y",
+        "type_truncated": false
+       },
+       {
+        "name": "hs",
+        "type": "PrivatePAC.Valid H s",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.mistakes_inc",
+      "statement": "∀ {Y : Type} (s : PrivatePAC.Rounding.WithBlanks Y) (z : Option (Y × Bool)) (g : PrivatePAC.Amplification.Pred Y),\n  PrivatePAC.Allocate.mistakes s g ≤ PrivatePAC.Allocate.mistakes (z ::ₘ s) g + 1 ∧\n    PrivatePAC.Allocate.mistakes (z ::ₘ s) g ≤ PrivatePAC.Allocate.mistakes s g + 1",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.mistakes_nn",
+      "statement": "∀ {Y : Type} (s : PrivatePAC.Rounding.WithBlanks Y) (g : PrivatePAC.Amplification.Pred Y),\n  0 ≤ PrivatePAC.Allocate.mistakes s g",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.observations",
+      "statement": "∀ {A B u : ℝ},\n  1 ≤ A →\n    1 ≤ B →\n      0 < u →\n        ∃ C,\n          1 ≤ C ∧\n            ∀ (X : Type z) [inst : Nonempty X] (H : PrivatePAC.Class X),\n              Set.Nonempty H →\n                ∀ (t v : ℝ),\n                  1 ≤ t →\n                    PrivatePAC.Height.Bound H t v →\n                      v ≤ Real.exp (B * t) →\n                        ∀ (n : ℕ),\n                          C * v ≤ ↑n →\n                            ∀ (Y : Type) [inst : Fintype Y] [inst_1 : Nonempty Y] (j : Y → X),\n                              Function.Injective j →\n                                PrivatePAC.Allocate.OnObs (PrivatePAC.Cylinders.traceClass j H) n u\n                                  (Real.exp (-(A * t)) / (16 * ↑n))",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hA",
+        "type": "1 ≤ A",
+        "type_truncated": false
+       },
+       {
+        "name": "hB",
+        "type": "1 ≤ B",
+        "type_truncated": false
+       },
+       {
+        "name": "hu",
+        "type": "0 < u",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.off_errors",
+      "statement": "∀ {x : ℝ}, 0 ≤ x → PrivatePAC.Allocate.offWeight x * x ≤ PrivatePAC.Allocate.M",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hx",
+        "type": "0 ≤ x",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.on_zero",
+      "statement": "PrivatePAC.Allocate.onWeight 0 ≤ PrivatePAC.Allocate.unitLoss",
+      "expanded_statement": "Real.le✝ (PrivatePAC.Allocate.onWeight 0) PrivatePAC.Allocate.unitLoss",
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.pad_valid",
+      "statement": "∀ {Y : Type} {H : PrivatePAC.Class Y} {s : PrivatePAC.Rounding.WithBlanks Y},\n  PrivatePAC.Valid H s → ∀ (m : ℕ), PrivatePAC.Valid H (PrivatePAC.Allocate.pad m s)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hv",
+        "type": "PrivatePAC.Valid H s",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.product_nonempty",
+      "statement": "∀ {I : Type} {X : I → Type z} {H : (i : I) → PrivatePAC.Class (X i)},\n  (∀ (i : I), Set.Nonempty (H i)) → Set.Nonempty (PrivatePAC.Allocate.product H)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "∀ (i : I), Set.Nonempty (H i)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "PrivatePAC.Allocate.projected",
+      "statement": "∀ {I : Type} {X : I → Type z} [inst : ∀ (i : I), Nonempty (X i)] (x : (j : I) × X j),\n  ⟨x.fst, PrivatePAC.Allocate.project x.fst x⟩ = x",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "inst._@.PrivatePAC.Allocate._hyg.3628",
+        "type": "∀ (i : I), Nonempty (X i)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     }
+    ],
+    "expanded_types_collected": true,
+    "complete": false
+   },
+   "paper_mappings": null,
+   "lean_files": 85,
+   "lean_lines": 40138,
+   "build_seconds": 171,
+   "challenge_sorries": 0,
+   "checked_at": "2026-12-29T13:55:44Z",
+   "artifact_id": "hexagon:2612.11110v1",
+   "archive_sha256": "6946d9bfddb52591cc3bcbfe54c001c1d3f72b94145fd425f00b7fdced87a9f6",
+   "source_url": "https://hexagonmath.org/src/2612.11110v1",
+   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52534343079"
+  }
+ ],
+ "hexagon:2612.11101v1": [
+  {
+   "path": "anc/lean",
+   "toolchain": "leanprover/lean4:v4.37.0-rc1",
+   "status": "builds",
+   "depends_on_sorry": false,
+   "sorries": 0,
+   "seconds": 108,
+   "detail": "",
+   "minutes": 90,
+   "assumptions": [],
+   "axiom_files": [],
+   "external_inputs": null,
+   "reports": [],
+   "reason": null,
+   "lean_errors": 0,
+   "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+   "source": "Hexagon source archive",
+   "theorems": 412,
+   "axioms": [],
+   "axiom_note": "",
+   "declarations": {
+    "theorems": 243,
+    "definitions": 81,
+    "types": 2,
+    "axioms": 0
+   },
+   "theorem_report": {
+    "total": 243,
+    "selection": "author-prioritised",
+    "rows": [
+     {
+      "name": "StarGapChallenge.atomCylinder",
+      "statement": "∀ {V : Type} (U e : Finset V) (t : ℝ), e ⊆ U → ∑ S ∈ U.powerset, StarGap.atom U t S * StarGap.hit (e ⊆ S) = t ^ e.card",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "he",
+        "type": "e ⊆ U",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.atoms",
+      "statement": "∀ (a b d : ℕ) (r s h : ℝ),\n  a + b ≤ d → 0 < h → h ≤ r → h ≤ 1 - r → 0 ≤ s → s ≤ h ^ d / 2 → h ^ d / 2 ≤ StarGap.weight a b r s",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "ha",
+        "type": "a + b ≤ d",
+        "type_truncated": false
+       },
+       {
+        "name": "hh",
+        "type": "0 < h",
+        "type_truncated": false
+       },
+       {
+        "name": "hr",
+        "type": "h ≤ r",
+        "type_truncated": false
+       },
+       {
+        "name": "hr'",
+        "type": "h ≤ 1 - r",
+        "type_truncated": false
+       },
+       {
+        "name": "hs",
+        "type": "0 ≤ s",
+        "type_truncated": false
+       },
+       {
+        "name": "hs'",
+        "type": "s ≤ h ^ d / 2",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.blockLaw_total",
+      "statement": "∀ {B R : Type} (n : ℕ) (U : Finset B) (V : Finset R) (b : B → ℝ) (r : R → ℝ) (good : B → Prop)\n  (accept : B → B → R → Prop),\n  (∀ x ∈ U, 0 ≤ b x) →\n    (∀ y ∈ V, 0 ≤ r y) →\n      0 < StarGap.eventMass U b good →\n        (∀ x ∈ U, ∀ y ∈ U, good x → good y → 0 < StarGap.eventMass V r (accept x y)) →\n          (∀ ω ∈ StarGap.blockSpace n U V, 0 ≤ StarGap.blockLaw n U V b r good accept ω) ∧\n            ∑ ω ∈ StarGap.blockSpace n U V, StarGap.blockLaw n U V b r good accept ω = 1",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hb",
+        "type": "∀ x ∈ U, 0 ≤ b x",
+        "type_truncated": false
+       },
+       {
+        "name": "hr",
+        "type": "∀ y ∈ V, 0 ≤ r y",
+        "type_truncated": false
+       },
+       {
+        "name": "hg",
+        "type": "0 < StarGap.eventMass U b good",
+        "type_truncated": false
+       },
+       {
+        "name": "ha",
+        "type": "∀ x ∈ U, ∀ y ∈ U, good x → good y → 0 < StarGap.eventMass V r (accept x y)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.blockMoment",
+      "statement": "∀ {B R E M : Type} [inst : LinearOrder M] (n : ℕ) (U : Finset B) (V : Finset R) (b : B → ℝ) (r : R → ℝ)\n  (good : B → Prop) (accept : B → B → R → Prop),\n  (∀ x ∈ U, 0 ≤ b x) →\n    (∀ y ∈ V, 0 ≤ r y) →\n      0 < StarGap.eventMass U b good →\n        (∀ x ∈ U, ∀ y ∈ U, good x → good y → 0 < StarGap.eventMass V r (accept x y)) →\n          ∀ (A : Finset M) (mark : StarGap.BlockSample B R n → M → Prop) (edge : M → E) (P : Finset E)\n            (Q : StarGap.BlockSample B R n → Finset E) (f : M → ℝ) (K : M → M → ℝ) (F L p : ℝ),\n            0 < p →\n              p < 1 →\n                (p⁻¹ - 1) * L < 1 →\n                  StarGap.rowBound A f K F L →\n                    (∀ ω ∈ StarGap.blockSpace n U V,\n                        0 < StarGap.blockLaw n U V b r good accept ω → StarGap.describes A mark edge P Q ω) →\n                      StarGap.contactBound (StarGap.blockSpace n U V) (StarGap.blockLaw n U V b r good accept) A mark f\n                          K →\n                        ∑ ω ∈ StarGap.blockSpace n U V,\n                            StarGap.blockLaw n U V b r good accept ω * p⁻¹ ^ (P ∩ Q ω).card ≤\n                          1 + (p⁻¹ - 1) * F / (1 - (p⁻¹ - 1) * L)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hb",
+        "type": "∀ x ∈ U, 0 ≤ b x",
+        "type_truncated": false
+       },
+       {
+        "name": "hr",
+        "type": "∀ y ∈ V, 0 ≤ r y",
+        "type_truncated": false
+       },
+       {
+        "name": "hg",
+        "type": "0 < StarGap.eventMass U b good",
+        "type_truncated": false
+       },
+       {
+        "name": "ha",
+        "type": "∀ x ∈ U, ∀ y ∈ U, good x → good y → 0 < StarGap.eventMass V r (accept x y)",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "0 < p",
+        "type_truncated": false
+       },
+       {
+        "name": "hp'",
+        "type": "p < 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hc",
+        "type": "(p⁻¹ - 1) * L < 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hrows",
+        "type": "StarGap.rowBound A f K F L",
+        "type_truncated": false
+       },
+       {
+        "name": "he",
+        "type": "∀ ω ∈ StarGap.blockSpace n U V, 0 < StarGap.blockLaw n U V b r good accept ω → StarGap.describes A mark edge P Q ω",
+        "type_truncated": false
+       },
+       {
+        "name": "hj",
+        "type": "StarGap.contactBound (StarGap.blockSpace n U V) (StarGap.blockLaw n U V b r good accept) A mark f K",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.cayleyGap",
+      "statement": "∀ {G : Type} [inst : AddCommGroup G] (N : Finset G),\n  4 ≤ N.card →\n    (∀ d ∈ N, -d ∈ N) →\n      ∀ (p : ℝ),\n        0 < p →\n          p < 1 →\n            ∃ r t,\n              0 < r ∧\n                r < p ∧\n                  p < t ∧\n                    t < 1 ∧\n                      ∀ (Λ : Finset G),\n                        0 ∉ Λ →\n                          ∀ {I C : Type} [inst_1 : Fintype I] (P : I → ↥Λ → Finset G) (extra : I → Finset C)\n                            (a : I → ℝ),\n                            (∀ (i : I), StarGap.regionTrace N Λ (P i)) →\n                              ∑ i, a i = 1 →\n                                r ^ 2 ≤ StarGap.regionProb N Λ r * StarGap.energy a t (StarGap.contacts P extra)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hN",
+        "type": "4 ≤ N.card",
+        "type_truncated": false
+       },
+       {
+        "name": "hsym",
+        "type": "∀ d ∈ N, -d ∈ N",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "0 < p",
+        "type_truncated": false
+       },
+       {
+        "name": "hp'",
+        "type": "p < 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.cayleyTailGap",
+      "statement": "∀ {G : Type} [inst : AddCommGroup G] (N : Finset G),\n  4 ≤ N.card →\n    (∀ d ∈ N, -d ∈ N) →\n      ∀ (p : ℝ),\n        0 < p →\n          p < 1 →\n            (∀ (r : ℝ), 0 < r → r < p → ∀ (ε : ℝ), 0 < ε → ∃ Λ, 0 ∉ Λ ∧ StarGap.regionProb N Λ r < ε) →\n              ∃ t,\n                p < t ∧\n                  t < 1 ∧\n                    ∀ (θ K : ℝ),\n                      0 < θ →\n                        θ < t →\n                          0 < K →\n                            ∃ Λ,\n                              0 ∉ Λ ∧\n                                ∀ {I C : Type} [inst_1 : Fintype I] (P : I → ↥Λ → Finset G) (extra : I → Finset C)\n                                  (a : I → ℝ),\n                                  (∀ (i : I), StarGap.regionTrace N Λ (P i)) →\n                                    (∀ (i : I), 0 ≤ a i) →\n                                      ∑ i, a i = 1 → ¬StarGap.tailControl a (StarGap.contacts P extra) θ K",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hN",
+        "type": "4 ≤ N.card",
+        "type_truncated": false
+       },
+       {
+        "name": "hsym",
+        "type": "∀ d ∈ N, -d ∈ N",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "0 < p",
+        "type_truncated": false
+       },
+       {
+        "name": "hp'",
+        "type": "p < 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hsub",
+        "type": "∀ (r : ℝ), 0 < r → r < p → ∀ (ε : ℝ), 0 < ε → ∃ Λ, 0 ∉ Λ ∧ StarGap.regionProb N Λ r < ε",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.comparison",
+      "statement": "∀ {I : Type} (A : Finset I) (w : I → ℝ) (a b c : I → ℕ) (r t s L D : ℝ),\n  0 ≤ r →\n    r ≤ t →\n      t ≤ 1 →\n        0 ≤ s →\n          0 ≤ D →\n            (∀ i ∈ A, 0 ≤ w i) →\n              ∑ i ∈ A, w i ≤ 1 →\n                (∀ i ∈ A, 0 < a i) →\n                  (∀ i ∈ A, 0 < b i) →\n                    (∀ i ∈ A, ↑(a i) + ↑(b i) ≤ D) →\n                      (A.Nonempty → ∃ i ∈ A, c i = 0 ∧ L ≤ w i) →\n                        D * (t - r) ≤ L * s →\n                          ∑ i ∈ A, w i * StarGap.joinMass (a i) (b i) (c i) t s ≤\n                            ∑ i ∈ A, w i * StarGap.joinMass (a i) (b i) (c i) r 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hr",
+        "type": "0 ≤ r",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "r ≤ t",
+        "type_truncated": false
+       },
+       {
+        "name": "ht'",
+        "type": "t ≤ 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hs",
+        "type": "0 ≤ s",
+        "type_truncated": false
+       },
+       {
+        "name": "hd",
+        "type": "0 ≤ D",
+        "type_truncated": false
+       },
+       {
+        "name": "hw",
+        "type": "∀ i ∈ A, 0 ≤ w i",
+        "type_truncated": false
+       },
+       {
+        "name": "hw'",
+        "type": "∑ i ∈ A, w i ≤ 1",
+        "type_truncated": false
+       },
+       {
+        "name": "ha",
+        "type": "∀ i ∈ A, 0 < a i",
+        "type_truncated": false
+       },
+       {
+        "name": "hb",
+        "type": "∀ i ∈ A, 0 < b i",
+        "type_truncated": false
+       },
+       {
+        "name": "hD",
+        "type": "∀ i ∈ A, ↑(a i) + ↑(b i) ≤ D",
+        "type_truncated": false
+       },
+       {
+        "name": "hf",
+        "type": "A.Nonempty → ∃ i ∈ A, c i = 0 ∧ L ≤ w i",
+        "type_truncated": false
+       },
+       {
+        "name": "hl",
+        "type": "D * (t - r) ≤ L * s",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.conditionalProduct",
+      "statement": "∀ {Ω B V : Type} [inst : Fintype B] (S : Finset Ω) (w g k : Ω → ℝ) (U : B → Finset V) (t : ℝ)\n  (h : Ω → B → Finset V → ℝ),\n  (∀ (x : B), 3 ≤ (U x).card) →\n    0 < t →\n      t < 1 →\n        (∀ z ∈ S, ∀ (x : B), ∀ F ∈ (U x).powerset, 0 < 1 + StarGap.shift (U x) t (h z x) F) →\n          ∀ (P Q : B → Finset V),\n            (∀ (x : B), StarGap.traversal (U x) (P x)) →\n              (∀ (x : B), StarGap.traversal (U x) (Q x)) →\n                have W := fun z x => StarGap.tilted (U x) t (h z x);\n                have Y := fun R z X => ∏ x, StarGap.localVar (U x) t (h z x) (R x) (X x);\n                (StarGap.twoStage S w U W fun z X => g z * Y P z X) = ∑ z ∈ S, w z * g z ∧\n                  (StarGap.twoStage S w U W fun z X => g z * Y P z X * (k z * Y Q z X)) =\n                    (∑ z ∈ S, w z * (g z * k z)) * t⁻¹ ^ ∑ x, (P x ∩ Q x).card",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "∀ (x : B), 3 ≤ (U x).card",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "0 < t",
+        "type_truncated": false
+       },
+       {
+        "name": "ht'",
+        "type": "t < 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hs",
+        "type": "∀ z ∈ S, ∀ (x : B), ∀ F ∈ (U x).powerset, 0 < 1 + StarGap.shift (U x) t (h z x) F",
+        "type_truncated": false
+       },
+       {
+        "name": "hP",
+        "type": "∀ (x : B), StarGap.traversal (U x) (P x)",
+        "type_truncated": false
+       },
+       {
+        "name": "hQ",
+        "type": "∀ (x : B), StarGap.traversal (U x) (Q x)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.constantDelta",
+      "statement": "∀ {V : Type} (U : Finset V) (t ε : ℝ),\n  3 ≤ U.card →\n    t < 1 →\n      ∀ (P : Finset V → Prop),\n        StarGap.colors U P →\n          have k := ↑(U.card - 2);\n          StarGap.eventMass U.powerset (StarGap.tilted U t fun x => ε) P -\n              StarGap.eventMass U.powerset (StarGap.atom U t) P =\n            t ^ 3 * (1 - t) ^ (U.card - 3) *\n              (↑(StarGap.goodPairs U P).card * k * (1 + k * (t / (1 - t))) * ε ^ 2 -\n                ↑(StarGap.doubleTriples U P).card * (2 * ε + ε ^ 2))",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "3 ≤ U.card",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "t < 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "StarGap.colors U P",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.contactExpansion",
+      "statement": "∀ {Ω M : Type} (S : Finset Ω) (w : Ω → ℝ) (A : Finset M) (mark : Ω → M → Prop) (z : ℝ),\n  ∑ ω ∈ S, w ω * (z + 1) ^ (StarGap.marked mark A ω).card =\n    ∑ L ∈ A.powerset, z ^ L.card * StarGap.eventMass S w (StarGap.allMarked mark L)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.criticalGap",
+      "statement": "∀ {G : Type} [inst : AddCommGroup G] (N : Finset G),\n  4 ≤ N.card →\n    (∀ d ∈ N, -d ∈ N) →\n      ∀ (C : G → Prop),\n        C 0 →\n          (∀ (u d : G), d ∈ N → (C (u + d) ↔ ¬C u)) →\n            0 < StarGap.pBond N → StarGap.pBond N < 1 → StarGap.pBond N < StarGap.pEIT N",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hN",
+        "type": "4 ≤ N.card",
+        "type_truncated": false
+       },
+       {
+        "name": "hsym",
+        "type": "∀ d ∈ N, -d ∈ N",
+        "type_truncated": false
+       },
+       {
+        "name": "hc",
+        "type": "C 0",
+        "type_truncated": false
+       },
+       {
+        "name": "hflip",
+        "type": "∀ (u d : G), d ∈ N → (C (u + d) ↔ ¬C u)",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "0 < StarGap.pBond N",
+        "type_truncated": false
+       },
+       {
+        "name": "hp'",
+        "type": "StarGap.pBond N < 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.cycleVariation",
+      "statement": "∀ {E Ω : Type} (C : Finset E) (S : Finset Ω) (w : Ω → ℝ) (Q : Finset E → Ω → Prop),\n  C.Nonempty →\n    (∀ x ∈ S, 0 ≤ w x) →\n      ∑ x ∈ S, w x = 1 →\n        (∀ T ∈ C.powerset, 0 < StarGap.eventMass S w (Q T)) →\n          have H := StarGap.cycleScore C S w Q;\n          ∃ ε,\n            0 < ε ∧\n              ∀ (δ : ℝ),\n                0 < δ →\n                  δ ≤ ε →\n                    have W := StarGap.squareTilt S w H (Q ∅) δ;\n                    (∀ x ∈ S, 0 ≤ W x ∧ 0 < 1 + δ * H x) ∧\n                      ∑ x ∈ S, W x = 1 ∧\n                        (∀ (P R : Ω → Prop),\n                            StarGap.cyclePath C S Q P →\n                              StarGap.cyclePath C S Q R →\n                                ∑ x ∈ S, W x * StarGap.reweight H δ P x = StarGap.eventMass S w P ∧\n                                  ∑ x ∈ S, W x * (StarGap.reweight H δ P x * StarGap.reweight H δ R x) =\n                                    StarGap.eventMass S w fun x => P x ∧ R x) ∧\n                          (∀ (A : Ω → Prop),\n                              StarGap.cycleExit C S Q A → StarGap.eventMass S W A ≤ StarGap.eventMass S w A - δ) ∧\n                            ∀ (A : Ω → Prop),\n                              (∀ T ∈ C.powerset, ∀ x ∈ S, Q T x → ¬A x) →\n                                StarGap.eventMass S W A = StarGap.eventMass S w A",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hC",
+        "type": "C.Nonempty",
+        "type_truncated": false
+       },
+       {
+        "name": "hw",
+        "type": "∀ x ∈ S, 0 ≤ w x",
+        "type_truncated": false
+       },
+       {
+        "name": "hn",
+        "type": "∑ x ∈ S, w x = 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hq",
+        "type": "∀ T ∈ C.powerset, 0 < StarGap.eventMass S w (Q T)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.cylinder",
+      "statement": "∀ (a b n : ℕ) (r s : ℝ), StarGap.cyl a b n r s = r ^ a * (1 - r) ^ b - if n = 0 then s * (-1) ^ a else 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.cylinders",
+      "statement": "∀ {J : Type} (S : Finset J) (m n : J → ℕ) (r s : ℝ),\n  0 ≤ s →\n    (∀ j ∈ S, m j ≤ 4) →\n      (∀ j ∈ S, 4 ≤ m j + n j) →\n        (∀ j ∈ S, 0 ≤ StarGap.cyl (m j) 0 (n j) r s) →\n          ∏ j ∈ S, StarGap.cyl (m j) 0 (n j) r s ≤ r ^ ∑ j ∈ S, m j ∧\n            ((∀ j ∈ S, m j < 4) → ∏ j ∈ S, StarGap.cyl (m j) 0 (n j) r s = r ^ ∑ j ∈ S, m j)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hs",
+        "type": "0 ≤ s",
+        "type_truncated": false
+       },
+       {
+        "name": "hk",
+        "type": "∀ j ∈ S, m j ≤ 4",
+        "type_truncated": false
+       },
+       {
+        "name": "hd",
+        "type": "∀ j ∈ S, 4 ≤ m j + n j",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "∀ j ∈ S, 0 ≤ StarGap.cyl (m j) 0 (n j) r s",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.latticeGap",
+      "statement": "∀ (d : ℕ),\n  2 ≤ d →\n    0 < StarGap.pBond (StarGap.latticeSteps d) →\n      StarGap.pBond (StarGap.latticeSteps d) < 1 →\n        StarGap.pBond (StarGap.latticeSteps d) < StarGap.pEIT (StarGap.latticeSteps d)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hd",
+        "type": "2 ≤ d",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "0 < StarGap.pBond (StarGap.latticeSteps d)",
+        "type_truncated": false
+       },
+       {
+        "name": "hp'",
+        "type": "StarGap.pBond (StarGap.latticeSteps d) < 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.linkedDelta",
+      "statement": "∀ {V : Type} (U : Finset V) (t D ξ : ℝ),\n  3 ≤ U.card →\n    ↑U.card ≤ D →\n      0 < t →\n        t < 1 →\n          ∀ (P : Finset V → Prop),\n            StarGap.colors U P →\n              ∀ links ⊆ StarGap.doubleTriples U P,\n                StarGap.eventMass U.powerset (StarGap.tilted U t (StarGap.linkedTilt D ξ links)) P -\n                    StarGap.eventMass U.powerset (StarGap.atom U t) P ≤\n                  t ^ 3 * (1 - t) ^ (U.card - 3) *\n                    (-2 * (↑(StarGap.doubleTriples U P).card * (ξ / D) + ↑links.card * ξ) +\n                      (1 + 2 * ↑(U.card - 2) * (t / (1 - t))) *\n                        (2 * ξ ^ 2 * (↑(StarGap.goodPairs U P).card / D + ↑links.card)))",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "3 ≤ U.card",
+        "type_truncated": false
+       },
+       {
+        "name": "hd",
+        "type": "↑U.card ≤ D",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "0 < t",
+        "type_truncated": false
+       },
+       {
+        "name": "ht'",
+        "type": "t < 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "StarGap.colors U P",
+        "type_truncated": false
+       },
+       {
+        "name": "hl",
+        "type": "links ⊆ StarGap.doubleTriples U P",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.localBound",
+      "statement": "∀ (a b c : ℕ) (r t s : ℝ),\n  0 < a →\n    0 < b →\n      0 ≤ r →\n        r ≤ t →\n          t ≤ 1 → StarGap.joinMass a b c t s - StarGap.joinMass a b c r 0 ≤ (↑a + ↑b) * (t - r) - if c = 0 then s else 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "ha",
+        "type": "0 < a",
+        "type_truncated": false
+       },
+       {
+        "name": "hb",
+        "type": "0 < b",
+        "type_truncated": false
+       },
+       {
+        "name": "hr",
+        "type": "0 ≤ r",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "r ≤ t",
+        "type_truncated": false
+       },
+       {
+        "name": "ht'",
+        "type": "t ≤ 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.localRepair",
+      "statement": "∀ {V : Type} (U H : Finset V),\n  H.card ≤ 2 →\n    ∀ (w : Finset V → ℝ) (r c L : ℝ),\n      0 < r →\n        r < 1 →\n          0 < c →\n            0 < L →\n              (∀ S ∈ U.powerset, c * L * StarGap.atom U r S ≤ w S ∧ w S ≤ L * StarGap.atom U r S) →\n                ∀ (A Z : Finset V → Prop),\n                  (∀ S ∈ U.powerset, A S → ∃ T ∈ U.powerset, Z T ∧ S ⊆ T ∧ T ⊆ S ∪ H) →\n                    c * r ^ 2 * StarGap.eventMass U.powerset w A ≤ StarGap.eventMass U.powerset w Z",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hH",
+        "type": "H.card ≤ 2",
+        "type_truncated": false
+       },
+       {
+        "name": "hr",
+        "type": "0 < r",
+        "type_truncated": false
+       },
+       {
+        "name": "hr'",
+        "type": "r < 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hc",
+        "type": "0 < c",
+        "type_truncated": false
+       },
+       {
+        "name": "hl",
+        "type": "0 < L",
+        "type_truncated": false
+       },
+       {
+        "name": "hw",
+        "type": "∀ S ∈ U.powerset, c * L * StarGap.atom U r S ≤ w S ∧ w S ≤ L * StarGap.atom U r S",
+        "type_truncated": false
+       },
+       {
+        "name": "ha",
+        "type": "∀ S ∈ U.powerset, A S → ∃ T ∈ U.powerset, Z T ∧ S ⊆ T ∧ T ⊆ S ∪ H",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.mixture",
+      "statement": "∀ {I Ω : Type} [inst : Fintype I] [inst_1 : Fintype Ω] (w : Ω → ℝ) (μ : I → ℝ) (Y : I → Ω → ℝ) (K : I → I → ℝ),\n  (∀ (i : I), 0 ≤ μ i) →\n    ∑ i, μ i = 1 →\n      (∀ (i : I), ∑ x, w x * Y i x = 1) →\n        (∀ (i j : I), ∑ x, w x * (Y i x * Y j x) ≤ K i j) →\n          ∑ x, w x * StarGap.mix μ Y x = 1 ∧ ∑ x, w x * StarGap.mix μ Y x ^ 2 ≤ ∑ i, ∑ j, μ i * μ j * K i j",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hμ",
+        "type": "∀ (i : I), 0 ≤ μ i",
+        "type_truncated": false
+       },
+       {
+        "name": "hn",
+        "type": "∑ i, μ i = 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hy",
+        "type": "∀ (i : I), ∑ x, w x * Y i x = 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hk",
+        "type": "∀ (i j : I), ∑ x, w x * (Y i x * Y j x) ≤ K i j",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.overlap",
+      "statement": "∀ (r z : ℝ) (i j k e : ℕ), 0 < r → r ≤ 1 → z ≤ r ^ k → i + j ≤ k + 2 * e → z / (r ^ i * r ^ j) ≤ (1 / r ^ 2) ^ e",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hr",
+        "type": "0 < r",
+        "type_truncated": false
+       },
+       {
+        "name": "hr'",
+        "type": "r ≤ 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hz",
+        "type": "z ≤ r ^ k",
+        "type_truncated": false
+       },
+       {
+        "name": "he",
+        "type": "i + j ≤ k + 2 * e",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.pairIncrease",
+      "statement": "∀ {V : Type} (U : Finset V) (P : Finset V → Prop),\n  StarGap.increasing P →\n    (∀ F ∈ U.powerset, ¬P ∅ → P F → ∃ e ∈ StarGap.goodPairs U P, e ⊆ F) →\n      ∀ (r t : ℝ),\n        0 < r →\n          r ≤ t →\n            t < 1 →\n              StarGap.eventMass U.powerset (StarGap.atom U t) P - StarGap.eventMass U.powerset (StarGap.atom U r) P ≤\n                2 * t * (t - r) * StarGap.pairCount U P",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hp",
+        "type": "StarGap.increasing P",
+        "type_truncated": false
+       },
+       {
+        "name": "he",
+        "type": "∀ F ∈ U.powerset, ¬P ∅ → P F → ∃ e ∈ StarGap.goodPairs U P, e ⊆ F",
+        "type_truncated": false
+       },
+       {
+        "name": "hr",
+        "type": "0 < r",
+        "type_truncated": false
+       },
+       {
+        "name": "hrt",
+        "type": "r ≤ t",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "t < 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.parityCover",
+      "statement": "∀ {E : Type} (C F : Finset E), F ⊆ C → ∑ T ∈ C.powerset, StarGap.parity C T * StarGap.hit (F ⊆ T) = StarGap.hit (F = C)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hF",
+        "type": "F ⊆ C",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.pathCrosses",
+      "statement": "∀ {G : Type} [inst : AddCommGroup G] (N Λ : Finset G),\n  (∀ d ∈ N, -d ∈ N) →\n    ∀ (C : G → Prop),\n      C 0 →\n        (∀ (u d : G), d ∈ N → (C (u + d) ↔ ¬C u)) →\n          ∀ (x : ℕ → G),\n            StarGap.escapes N x →\n              StarGap.crosses (fun x => x ∈ N) (fun x => x ∈ Finset.image Prod.fst (StarGap.exits N Λ))\n                (StarGap.observed N Λ C x)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hsym",
+        "type": "∀ d ∈ N, -d ∈ N",
+        "type_truncated": false
+       },
+       {
+        "name": "hc",
+        "type": "C 0",
+        "type_truncated": false
+       },
+       {
+        "name": "hflip",
+        "type": "∀ (u d : G), d ∈ N → (C (u + d) ↔ ¬C u)",
+        "type_truncated": false
+       },
+       {
+        "name": "hx",
+        "type": "StarGap.escapes N x",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@._internal._hyg.0",
+        "type": "StarGap.saturated (StarGap.observed N Λ C x) W",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@._internal._hyg.0",
+        "type": "∀ (u : G), (fun x => x ∈ N) u → W u",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.ports",
+      "statement": "∀ (a b c : ℕ) (r s : ℝ),\n  0 < a → 0 < b → StarGap.joinMass a b c r s = (1 - (1 - r) ^ a) * (1 - (1 - r) ^ b) - if c = 0 then s else 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "ha",
+        "type": "0 < a",
+        "type_truncated": false
+       },
+       {
+        "name": "hb",
+        "type": "0 < b",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.restoreTerminals",
+      "statement": "∀ {V B C : Type} [inst : Fintype B] (U : B → Finset V) (R : Finset V) (Z : Finset C) (f : C → V) (r : ℝ),\n  0 ≤ r →\n    r ≤ 1 →\n      r ^ 2 * StarGap.connectProb U (fun x => x ∈ R) (fun x => x ∈ Finset.image f Z) r ≤ StarGap.terminalProb U R Z f r",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hr",
+        "type": "0 ≤ r",
+        "type_truncated": false
+       },
+       {
+        "name": "hr'",
+        "type": "r ≤ 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.rowContraction",
+      "statement": "∀ (x e p L : ℝ), 0 < x → 0 ≤ e → x + e ≤ p → p < 1 → L ≤ x + x ^ 2 + e → (p⁻¹ - 1) * L < 1",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hx",
+        "type": "0 < x",
+        "type_truncated": false
+       },
+       {
+        "name": "he",
+        "type": "0 ≤ e",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "x + e ≤ p",
+        "type_truncated": false
+       },
+       {
+        "name": "hp'",
+        "type": "p < 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hl",
+        "type": "L ≤ x + x ^ 2 + e",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.rowSeries",
+      "statement": "∀ {M : Type} [inst : LinearOrder M] (A : Finset M) (f : M → ℝ) (K : M → M → ℝ) (F L z : ℝ),\n  StarGap.rowBound A f K F L →\n    0 ≤ z → z * L < 1 → ∑ J ∈ A.powerset, z ^ J.card * StarGap.markCost f K J ≤ 1 + z * F / (1 - z * L)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "StarGap.rowBound A f K F L",
+        "type_truncated": false
+       },
+       {
+        "name": "hz",
+        "type": "0 ≤ z",
+        "type_truncated": false
+       },
+       {
+        "name": "hc",
+        "type": "z * L < 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.signedTransfer",
+      "statement": "∀ {Ω I C : Type} [inst : Fintype I] (S : Finset Ω) (w : Ω → ℝ) (A : Ω → Prop) (a : I → ℝ) (Y : I → Ω → ℝ)\n  (parts : I → Finset C) (len : C → ℕ) (price : C → ℝ) (T : ℝ),\n  (∀ x ∈ S, 0 ≤ w x) →\n    ∑ i, a i = 1 →\n      (∀ (i : I), ∑ x ∈ S, w x * Y i x = 1) →\n        (∀ (i j : I), ∑ x ∈ S, w x * (Y i x * Y j x) = StarGap.overlapCost parts price i j) →\n          (∀ x ∈ S, ¬A x → ∀ (i : I), Y i x = 0) →\n            0 < T →\n              (∀ (c : C), 0 < price c * T ^ len c ∧ price c * T ^ len c ≤ 1) →\n                1 ≤ StarGap.eventMass S w A * StarGap.energy a T fun i j => ∑ c ∈ parts i ∩ parts j, len c",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hw",
+        "type": "∀ x ∈ S, 0 ≤ w x",
+        "type_truncated": false
+       },
+       {
+        "name": "ha",
+        "type": "∑ i, a i = 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hmean",
+        "type": "∀ (i : I), ∑ x ∈ S, w x * Y i x = 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hjoint",
+        "type": "∀ (i j : I), ∑ x ∈ S, w x * (Y i x * Y j x) = StarGap.overlapCost parts price i j",
+        "type_truncated": false
+       },
+       {
+        "name": "hsupp",
+        "type": "∀ x ∈ S, ¬A x → ∀ (i : I), Y i x = 0",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "0 < T",
+        "type_truncated": false
+       },
+       {
+        "name": "hprice",
+        "type": "∀ (c : C), 0 < price c * T ^ len c ∧ price c * T ^ len c ≤ 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.sixSwitch",
+      "statement": "∀ (p : ℝ), 1 / 5 ≤ p → p ≤ 1 / 2 → StarGap.sixBound (p - StarGap.stepGap) (p + StarGap.stepGap)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hp",
+        "type": "1 / 5 ≤ p",
+        "type_truncated": false
+       },
+       {
+        "name": "hp'",
+        "type": "p ≤ 1 / 2",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@._internal._hyg.0",
+        "type": "∀ (x : B), (U x).card = 6",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@._internal._hyg.0",
+        "type": "StarGap.severalSquares U A Z",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@._internal._hyg.0",
+        "type": "∀ (i : I), StarGap.trace U A Z (P i)",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@._internal._hyg.0",
+        "type": "∑ i, a i = 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.squareGap",
+      "statement": "∀ (D : ℕ) (p : ℝ), 3 ≤ D → 0 < p → p < 1 → ∃ r t, 0 < r ∧ r < p ∧ p < t ∧ t < 1 ∧ StarGap.squareBound D r t",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hD",
+        "type": "3 ≤ D",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "0 < p",
+        "type_truncated": false
+       },
+       {
+        "name": "hp'",
+        "type": "p < 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.squareMass",
+      "statement": "∀ {Ω V : Type} (S : Finset Ω) (w : Ω → ℝ) (choices : Ω → Finset V) (repair : Ω → V → Ω) (M J L : Ω → ℝ) (D C : ℝ),\n  6 ≤ D →\n    0 ≤ C →\n      (∀ x ∈ S, 0 ≤ w x) →\n        (∀ x ∈ S, 0 ≤ J x) →\n          (∀ x ∈ S, 0 ≤ L x) →\n            (∀ x ∈ S, (D - 3) * (M x - J x) ≤ ↑(choices x).card) →\n              (∀ x ∈ S, ∀ y ∈ choices x, repair x y ∈ S) →\n                (∀ z ∈ S, StarGap.preimageWeight S w choices repair z ≤ w z * (C * D * J z + C * D ^ 2 * L z)) →\n                  ∑ x ∈ S, w x * M x ≤ (2 * C + 1) * ∑ x ∈ S, w x * (J x + D * L x)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hd",
+        "type": "6 ≤ D",
+        "type_truncated": false
+       },
+       {
+        "name": "hc",
+        "type": "0 ≤ C",
+        "type_truncated": false
+       },
+       {
+        "name": "hw",
+        "type": "∀ x ∈ S, 0 ≤ w x",
+        "type_truncated": false
+       },
+       {
+        "name": "hj",
+        "type": "∀ x ∈ S, 0 ≤ J x",
+        "type_truncated": false
+       },
+       {
+        "name": "hl",
+        "type": "∀ x ∈ S, 0 ≤ L x",
+        "type_truncated": false
+       },
+       {
+        "name": "hsize",
+        "type": "∀ x ∈ S, (D - 3) * (M x - J x) ≤ ↑(choices x).card",
+        "type_truncated": false
+       },
+       {
+        "name": "hrepair",
+        "type": "∀ x ∈ S, ∀ y ∈ choices x, repair x y ∈ S",
+        "type_truncated": false
+       },
+       {
+        "name": "himage",
+        "type": "∀ z ∈ S, StarGap.preimageWeight S w choices repair z ≤ w z * (C * D * J z + C * D ^ 2 * L z)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.starDelta",
+      "statement": "∀ {V : Type} (U : Finset V) (t : ℝ) (h : Finset V → ℝ),\n  3 ≤ U.card →\n    t < 1 →\n      ∀ (P : Finset V → Prop),\n        StarGap.increasing P →\n          ¬P ∅ →\n            StarGap.eventMass U.powerset (StarGap.tilted U t h) P - StarGap.eventMass U.powerset (StarGap.atom U t) P =\n              t ^ 3 * (1 - t) ^ (U.card - 3) *\n                (∑ F ∈ Finset.powersetCard 3 U with P F, (-2 * (↑(StarGap.multiplicity U P F) - 1) * h F + h F ^ 2) +\n                  t / (1 - t) * ∑ e ∈ StarGap.goodPairs U P, (∑ F ∈ StarGap.fan U e, h F) ^ 2)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "3 ≤ U.card",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "t < 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "StarGap.increasing P",
+        "type_truncated": false
+       },
+       {
+        "name": "h0",
+        "type": "¬P ∅",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.starGram",
+      "statement": "∀ {V : Type} (U : Finset V) (t : ℝ) (h : Finset V → ℝ),\n  3 ≤ U.card →\n    0 < t →\n      t < 1 →\n        (∀ S ∈ U.powerset, 0 < 1 + StarGap.shift U t h S) →\n          ∀ (e f : Finset V),\n            StarGap.traversal U e →\n              StarGap.traversal U f →\n                ∑ S ∈ U.powerset, StarGap.tilted U t h S = 1 ∧\n                  ∑ S ∈ U.powerset, StarGap.tilted U t h S * StarGap.localVar U t h e S = 1 ∧\n                    ∑ S ∈ U.powerset,\n                        StarGap.tilted U t h S * (StarGap.localVar U t h e S * StarGap.localVar U t h f S) =\n                      t⁻¹ ^ (e ∩ f).card",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "3 ≤ U.card",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "0 < t",
+        "type_truncated": false
+       },
+       {
+        "name": "ht'",
+        "type": "t < 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hs",
+        "type": "∀ S ∈ U.powerset, 0 < 1 + StarGap.shift U t h S",
+        "type_truncated": false
+       },
+       {
+        "name": "he",
+        "type": "StarGap.traversal U e",
+        "type_truncated": false
+       },
+       {
+        "name": "hf",
+        "type": "StarGap.traversal U f",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.starLoss",
+      "statement": "∀ {V : Type} (U : Finset V) (t : ℝ) (h : Finset V → ℝ),\n  3 ≤ U.card →\n    0 < t →\n      t < 1 →\n        ∀ (P : Finset V → Prop),\n          StarGap.colors U P →\n            StarGap.eventMass U.powerset (StarGap.tilted U t h) P - StarGap.eventMass U.powerset (StarGap.atom U t) P ≤\n              t ^ 3 * (1 - t) ^ (U.card - 3) *\n                (-2 * ∑ F ∈ StarGap.doubleTriples U P, h F +\n                  (1 + 2 * ↑(U.card - 2) * (t / (1 - t))) * ∑ F ∈ StarGap.triples U P, h F ^ 2)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "3 ≤ U.card",
+        "type_truncated": false
+       },
+       {
+        "name": "ht",
+        "type": "0 < t",
+        "type_truncated": false
+       },
+       {
+        "name": "ht'",
+        "type": "t < 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "StarGap.colors U P",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.thinTrace",
+      "statement": "∀ {B V : Type} [Fintype B] (U X : B → Finset V) (A Z : V → Prop),\n  StarGap.crosses A Z X → (∀ (b : B), X b ⊆ U b) → ∃ P, StarGap.trace U A Z P ∧ ∀ (b : B), P b ⊆ X b",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "StarGap.crosses A Z X",
+        "type_truncated": false
+       },
+       {
+        "name": "hx",
+        "type": "∀ (b : B), X b ⊆ U b",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.threeGap",
+      "statement": "1 / 5 ≤ StarGap.pBond (StarGap.latticeSteps 3) →\n  StarGap.pBond (StarGap.latticeSteps 3) ≤ 1 / 2 →\n    StarGap.pBond (StarGap.latticeSteps 3) + 1 / 1000000 ≤ StarGap.pEIT (StarGap.latticeSteps 3)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hp",
+        "type": "1 / 5 ≤ StarGap.pBond (StarGap.latticeSteps 3)",
+        "type_truncated": false
+       },
+       {
+        "name": "hp'",
+        "type": "StarGap.pBond (StarGap.latticeSteps 3) ≤ 1 / 2",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.threeSigned",
+      "statement": "∀ (p : ℝ),\n  1 / 5 ≤ p →\n    p ≤ 1 / 2 →\n      ∀ (Λ : Finset (Fin 3 → ℤ)),\n        0 ∉ Λ →\n          ∀ {I C : Type} [inst : Fintype I] (P : I → ↥Λ → Finset (Fin 3 → ℤ)) (extra : I → Finset C) (a : I → ℝ),\n            (∀ (i : I), StarGap.regionTrace (StarGap.latticeSteps 3) Λ (P i)) →\n              ∑ i, a i = 1 →\n                (p - StarGap.stepGap) ^ 2 ≤\n                  StarGap.regionProb (StarGap.latticeSteps 3) Λ (p - StarGap.stepGap) *\n                    StarGap.energy a (p + StarGap.stepGap) (StarGap.contacts P extra)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hp",
+        "type": "1 / 5 ≤ p",
+        "type_truncated": false
+       },
+       {
+        "name": "hp'",
+        "type": "p ≤ 1 / 2",
+        "type_truncated": false
+       },
+       {
+        "name": "hΛ",
+        "type": "0 ∉ Λ",
+        "type_truncated": false
+       },
+       {
+        "name": "hP",
+        "type": "∀ (i : I), StarGap.regionTrace (StarGap.latticeSteps 3) Λ (P i)",
+        "type_truncated": false
+       },
+       {
+        "name": "ha",
+        "type": "∑ i, a i = 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGapChallenge.threshold",
+      "statement": "∀ {I Ω : Type} [inst : Fintype I] [inst_1 : Fintype Ω] (w : Ω → ℝ) (μ : I → ℝ) (Y : I → Ω → ℝ) (K : I → I → ℝ)\n  (A : Finset Ω) (C : ℝ) (P : ℕ → ℝ) (n : ℕ),\n  (∀ (x : Ω), 0 ≤ w x) →\n    (∀ (i : I), 0 ≤ μ i) →\n      ∑ i, μ i = 1 →\n        (∀ (i : I), ∑ x, w x * Y i x = 1) →\n          (∀ (i j : I), ∑ x, w x * (Y i x * Y j x) ≤ K i j) →\n            (∀ x ∉ A, ∀ (i : I), Y i x = 0) →\n              0 < C → ∑ i, ∑ j, μ i * μ j * K i j ≤ C → ∑ x ∈ A, w x = P n → (∀ l < n, P (l + 1) ≤ P l) → 1 ≤ C * P 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hw",
+        "type": "∀ (x : Ω), 0 ≤ w x",
+        "type_truncated": false
+       },
+       {
+        "name": "hμ",
+        "type": "∀ (i : I), 0 ≤ μ i",
+        "type_truncated": false
+       },
+       {
+        "name": "hn",
+        "type": "∑ i, μ i = 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hy",
+        "type": "∀ (i : I), ∑ x, w x * Y i x = 1",
+        "type_truncated": false
+       },
+       {
+        "name": "hk",
+        "type": "∀ (i j : I), ∑ x, w x * (Y i x * Y j x) ≤ K i j",
+        "type_truncated": false
+       },
+       {
+        "name": "ha",
+        "type": "∀ x ∉ A, ∀ (i : I), Y i x = 0",
+        "type_truncated": false
+       },
+       {
+        "name": "hc",
+        "type": "0 < C",
+        "type_truncated": false
+       },
+       {
+        "name": "hc'",
+        "type": "∑ i, ∑ j, μ i * μ j * K i j ≤ C",
+        "type_truncated": false
+       },
+       {
+        "name": "hp",
+        "type": "∑ x ∈ A, w x = P n",
+        "type_truncated": false
+       },
+       {
+        "name": "hs",
+        "type": "∀ l < n, P (l + 1) ≤ P l",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGap.Comparable.bounds",
+      "statement": "∀ {V B : Type} {U : B → Finset V} {W : B → Finset V → ℝ} {r c : ℝ},\n  StarGap.Comparable U W r c →\n    ∀ (x : B),\n      ∃ t L,\n        r ≤ t ∧\n          t < 1 ∧\n            0 < L ∧ ∀ S ∈ (U x).powerset, c * L * StarGap.atom (U x) t S ≤ W x S ∧ W x S ≤ L * StarGap.atom (U x) t S",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "self",
+        "type": "StarGap.Comparable U W r c",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGap.Comparable.lt",
+      "statement": "∀ {V B : Type} {U : B → Finset V} {W : B → Finset V → ℝ} {r c : ℝ}, StarGap.Comparable U W r c → r < 1",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "self",
+        "type": "StarGap.Comparable U W r c",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGap.Comparable.marked",
+      "statement": "∀ {V B : Type} {U : B → Finset V} {A Z : V → Prop} {W : B → Finset V → ℝ} {r c : ℝ} [inst : Fintype B],\n  StarGap.Comparable U W r c →\n    StarGap.severalSquares U A Z →\n      ∀ (x : B),\n        (3 * c * r ^ 2 * StarGap.expectation U W fun X => StarGap.pairCount (U x) (StarGap.reconnect A Z X x)) ≤\n          StarGap.expectation U W fun X => StarGap.markedCount (U x) (StarGap.reconnect A Z X x)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "StarGap.Comparable U W r c",
+        "type_truncated": false
+       },
+       {
+        "name": "hs",
+        "type": "StarGap.severalSquares U A Z",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGap.Comparable.nonneg",
+      "statement": "∀ {V B : Type} {U : B → Finset V} {W : B → Finset V → ℝ} {r c : ℝ},\n  StarGap.Comparable U W r c → ∀ (u : B), ∀ T ∈ (U u).powerset, 0 ≤ W u T",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "StarGap.Comparable U W r c",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@._internal._hyg.0",
+        "type": "T ∈ (U u).powerset",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGap.Comparable.normal",
+      "statement": "∀ {V B : Type} {U : B → Finset V} {W : B → Finset V → ℝ} {r c : ℝ},\n  StarGap.Comparable U W r c → ∀ (x : B), ∑ S ∈ (U x).powerset, W x S = 1",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "self",
+        "type": "StarGap.Comparable U W r c",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGap.Comparable.pos",
+      "statement": "∀ {V B : Type} {U : B → Finset V} {W : B → Finset V → ℝ} {r c : ℝ}, StarGap.Comparable U W r c → 0 < r",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "self",
+        "type": "StarGap.Comparable U W r c",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGap.Comparable.ratio",
+      "statement": "∀ {V B : Type} {U : B → Finset V} {W : B → Finset V → ℝ} {r c : ℝ}, StarGap.Comparable U W r c → 0 < c",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "self",
+        "type": "StarGap.Comparable U W r c",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGap.Comparable.ratio'",
+      "statement": "∀ {V B : Type} {U : B → Finset V} {W : B → Finset V → ℝ} {r c : ℝ}, StarGap.Comparable U W r c → c ≤ 1",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "self",
+        "type": "StarGap.Comparable U W r c",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGap.Comparable.repair",
+      "statement": "∀ {V B : Type} {U : B → Finset V} {W : B → Finset V → ℝ} {r c : ℝ} [inst : Fintype B],\n  StarGap.Comparable U W r c →\n    ∀ (u : B) (H : Finset V),\n      H.card ≤ 2 →\n        ∀ (E F : (B → Finset V) → Prop),\n          (∀ (X : B → Finset V),\n              X u ⊆ U u → E X → ∃ T ∈ (U u).powerset, F (Function.update X u T) ∧ X u ⊆ T ∧ T ⊆ X u ∪ H) →\n            (c * r ^ 2 * StarGap.expectation U W fun X => StarGap.hit (E X)) ≤\n              StarGap.expectation U W fun X => StarGap.hit (F X)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "StarGap.Comparable U W r c",
+        "type_truncated": false
+       },
+       {
+        "name": "hH",
+        "type": "H.card ≤ 2",
+        "type_truncated": false
+       },
+       {
+        "name": "he",
+        "type": "∀ (X : B → Finset V), X u ⊆ U u → E X → ∃ T ∈ (U u).powerset, F (Function.update X u T) ∧ X u ⊆ T ∧ T ⊆ X u ∪ H",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGap.Comparable.repair_fan",
+      "statement": "∀ {V B : Type} {U : B → Finset V} {A Z : V → Prop} {x : B} {W : B → Finset V → ℝ} {r c : ℝ} [inst : Fintype B],\n  StarGap.Comparable U W r c →\n    StarGap.severalSquares U A Z →\n      ∀ e ∈ Finset.powersetCard 2 (U x),\n        (3 * c * r ^ 2 * StarGap.expectation U W fun X => StarGap.hit (StarGap.pairEvent A Z x e X)) ≤\n          ∑ F ∈ StarGap.fan (U x) e, StarGap.expectation U W fun X => StarGap.hit (StarGap.markEvent U A Z x e F X)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "StarGap.Comparable U W r c",
+        "type_truncated": false
+       },
+       {
+        "name": "hs",
+        "type": "StarGap.severalSquares U A Z",
+        "type_truncated": false
+       },
+       {
+        "name": "he",
+        "type": "e ∈ Finset.powersetCard 2 (U x)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGap.Comparable.repair_pair",
+      "statement": "∀ {V B : Type} {U : B → Finset V} {A Z : V → Prop} {x : B} {w z y : V} {W : B → Finset V → ℝ} {r c : ℝ}\n  [inst : Fintype B],\n  StarGap.Comparable U W r c →\n    w ∈ U x →\n      z ∈ U x →\n        y ∈ StarGap.eligible U A Z x w z →\n          (c * r ^ 2 * StarGap.expectation U W fun X => StarGap.hit (StarGap.pairEvent A Z x {w, z} X)) ≤\n            StarGap.expectation U W fun X => StarGap.hit (StarGap.markEvent U A Z x {w, z} {y, w, z} X)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "StarGap.Comparable U W r c",
+        "type_truncated": false
+       },
+       {
+        "name": "hw",
+        "type": "w ∈ U x",
+        "type_truncated": false
+       },
+       {
+        "name": "hz",
+        "type": "z ∈ U x",
+        "type_truncated": false
+       },
+       {
+        "name": "hy",
+        "type": "y ∈ StarGap.eligible U A Z x w z",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "StarGap.Control.atom_lower",
+      "statement": "∀ {V : Type} {D : ℕ} {r t b ε η : ℝ},\n  StarGap.Control D r t b ε η → ∀ {U S : Finset V}, U.card ≤ D → S ∈ U.powerset → b ^ D / 4 ≤ StarGap.atom U r S",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "p",
+        "type": "StarGap.Control D r t b ε η",
+        "type_truncated": false
+       },
+       {
+        "name": "hU",
+        "type": "U.card ≤ D",
+        "type_truncated": false
+       },
+       {
+        "name": "hS",
+        "type": "S ∈ U.powerset",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     }
+    ],
+    "expanded_types_collected": true,
+    "complete": false
+   },
+   "paper_mappings": null,
+   "lean_files": 25,
+   "lean_lines": 5441,
+   "build_seconds": 14,
+   "challenge_sorries": 38,
+   "checked_at": "2026-12-29T13:55:44Z",
+   "artifact_id": "hexagon:2612.11101v1",
+   "archive_sha256": "ad5b516f559654553b1fd75748530201ae46674a91505636a881acd182b7a886",
+   "source_url": "https://hexagonmath.org/src/2612.11101v1",
+   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52534343079"
+  }
  ]
 }
