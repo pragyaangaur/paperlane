@@ -18,6 +18,7 @@ class ScratchObjectsTests(unittest.TestCase):
                         "with tempfile.TemporaryDirectory(prefix='other-') as directory:\n"
                         "    (Path(directory) / 'unrelated').touch()\n"
                         "with tempfile.TemporaryDirectory(prefix='proof-') as directory:\n"
+                        "    assert not Path(directory).resolve().is_relative_to(Path.cwd())\n"
                         "    out = Path(directory) / sys.argv[1]\n"
                         "    out.mkdir(exist_ok=True)\n"
                         "    (out / 'Main.olean').write_bytes(b'fresh')\n"

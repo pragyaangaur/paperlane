@@ -1,7 +1,9 @@
 """Keep one reviewed verifier's fresh scratch objects for independent replay."""
+import errno
 import os
 from pathlib import Path
 import runpy
+import shutil
 import sys
 import tempfile
 from contextlib import contextmanager
@@ -15,8 +17,6 @@ def main(prefix, subdirectory, destination, script, *arguments):
     @contextmanager
     def keep_on_success(*args, **kwargs):
         selected = kwargs.get("prefix") == prefix
-        if selected:
-            kwargs["dir"] = destination.parent
         with temporary_directory(*args, **kwargs) as scratch:
             yield scratch
             if selected:
@@ -25,9 +25,17 @@ def main(prefix, subdirectory, destination, script, *arguments):
                     raise FileExistsError(destination)
                 if not objects.is_dir() or objects.is_symlink():
                     raise ValueError("Expected fresh build objects in " + str(objects))
-                # Both locations must be on the same filesystem. A failed or
-                # interrupted build must never leave a partially copied tree.
-                os.rename(objects, destination)
+                try:
+                    os.rename(objects, destination)
+                except OSError as error:
+                    if error.errno != errno.EXDEV:
+                        raise
+                    # Some hosted runners mount the checkout and temp separately.
+                    # Expose the object tree only after the full copy succeeds.
+                    with temporary_directory(dir=destination.parent) as staging:
+                        copy = Path(staging) / "objects"
+                        shutil.copytree(objects, copy, symlinks=True)
+                        os.rename(copy, destination)
 
     tempfile.TemporaryDirectory = keep_on_success
     sys.path[0] = str(script.parent)
