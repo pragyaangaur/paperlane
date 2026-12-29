@@ -954119,11 +954119,14 @@
   "commit": "e38e63f9c312ca8189fef6e3f1f01899a9df18a4",
   "toolchain": "leanprover/lean4:v4.24.0",
   "status": "builds",
+  "depends_on_sorry": false,
   "sorries": 0,
-  "seconds": 3711,
+  "seconds": 4878,
   "detail": "",
   "minutes": 90,
   "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
   "reports": [
    "lean/verification"
   ],
@@ -954131,6 +954134,7 @@
   "lean_errors": 0,
   "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
   "source": "default branch",
+  "requested_commit": null,
   "theorems": 62509,
   "axioms": [],
   "axiom_note": "",
@@ -954140,12 +954144,1159 @@
    "types": 39,
    "axioms": 0
   },
+  "theorem_report": {
+   "total": 25158,
+   "selection": "alphabetical",
+   "rows": [
+    {
+     "name": "GafniTao.WooleyIterationChain.composed_bound",
+     "statement": "\u2200 {k p n a b r : \u2115} {Lambda D delta theta : \u211d} {K : \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u211d},\n  2 \u2264 p \u2192\n    1 \u2264 D \u2192\n      (\u2200 (r a b : \u2115), 0 \u2264 K r a b) \u2192\n        GafniTao.WooleyIterationChain k p Lambda D delta theta K n a b r \u2192\n          \u2203 aFinal bFinal rFinal R Cacc E,\n            delta * theta \u2264 \u2191aFinal \u2227\n              \u2191k ^ 2 * (delta * theta) \u2264 \u2191bFinal \u2227\n                rFinal * aFinal \u2264 (k - rFinal + 1) * bFinal \u2227\n                  1 \u2264 rFinal \u2227\n                    rFinal \u2264 k - 1 \u2227\n                      0 < R \u2227\n                        R \u2264 1 \u2227\n                          \u2191b \u2264 R * \u2191bFinal \u2227\n                            bFinal \u2264 k ^ (2 * n) * b \u2227\n                              1 \u2264 Cacc \u2227\n                                Cacc \u2264 D ^ n \u2227\n                                  \u2191n * \u2191b \u2264 E \u2227\n                                    K r a b \u2264 Cacc * K rFinal aFinal bFinal ^ R * \u2191p ^ (-E * Lambda / (2 * \u2191k))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "2 \u2264 p",
+       "type_truncated": false
+      },
+      {
+       "name": "hD",
+       "type": "1 \u2264 D",
+       "type_truncated": false
+      },
+      {
+       "name": "hK",
+       "type": "\u2200 (r a b : \u2115), 0 \u2264 K r a b",
+       "type_truncated": false
+      },
+      {
+       "name": "hchain",
+       "type": "GafniTao.WooleyIterationChain k p Lambda D delta theta K n a b r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyIterationChain.endpoint",
+     "statement": "\u2200 {k p n a b r : \u2115} {Lambda D delta theta : \u211d} {K : \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u211d},\n  GafniTao.WooleyIterationChain k p Lambda D delta theta K n a b r \u2192\n    \u2203 aFinal bFinal rFinal R,\n      delta * theta \u2264 \u2191aFinal \u2227\n        \u2191k ^ 2 * (delta * theta) \u2264 \u2191bFinal \u2227\n          rFinal * aFinal \u2264 (k - rFinal + 1) * bFinal \u2227\n            1 \u2264 rFinal \u2227 rFinal \u2264 k - 1 \u2227 0 < R \u2227 R \u2264 1 \u2227 \u2191b \u2264 R * \u2191bFinal \u2227 bFinal \u2264 k ^ (2 * n) * b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hchain",
+       "type": "GafniTao.WooleyIterationChain k p Lambda D delta theta K n a b r",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyMonomialPadicConcentration.specialize",
+     "statement": "GafniTao.WooleyMonomialPadicConcentration \u2192\n  \u2200 {k p : \u2115},\n    Nat.Prime p \u2192\n      k < p \u2192\n        \u2200 {delta : \u211d},\n          0 < delta \u2192\n            \u2203 C,\n              0 < C \u2227\n                \u2203 B0,\n                  \u2200 (Q h : \u2115),\n                    1 \u2264 Q \u2192\n                      B0 \u2264 k * h \u2192\n                        Q < p ^ h \u2192\n                          \u2191(GafniTao.wooleyPadicCount (GafniTao.fordVinogradovKappa k) k Q p (k * h)) \u2264\n                            C * (\u2191p ^ (k * h)) ^ delta * \u2191Q ^ GafniTao.fordVinogradovKappa k",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hconc",
+       "type": "GafniTao.WooleyMonomialPadicConcentration",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "Nat.Prime p",
+       "type_truncated": false
+      },
+      {
+       "name": "hkp",
+       "type": "k < p",
+       "type_truncated": false
+      },
+      {
+       "name": "hdelta",
+       "type": "0 < delta",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyPolynomialSystem.InPhiTau.mono",
+     "statement": "\u2200 {k p B : \u2115} {phi : GafniTao.WooleyPolynomialSystem k} {tau tau' : \u211d},\n  phi.InPhiTau p B tau \u2192 tau' \u2264 tau \u2192 phi.InPhiTau p B tau'",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hphi",
+       "type": "phi.InPhiTau p B tau",
+       "type_truncated": false
+      },
+      {
+       "name": "htau'",
+       "type": "tau' \u2264 tau",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyPolynomialSystem.Spaced.affine_one_high_coeff_dvd",
+     "statement": "\u2200 {k p c : \u2115} {phi : GafniTao.WooleyPolynomialSystem k},\n  phi.Spaced p c \u2192\n    \u2200 (eta : \u2124) (j : Fin k) (n : \u2115), k + 1 \u2264 n \u2192 \u2191p ^ c \u2223 (GafniTao.wooleyAffinePolynomialSystem phi 1 eta j).coeff n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hphi",
+       "type": "phi.Spaced p c",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "k + 1 \u2264 n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyPolynomialSystem.Spaced.constant_eq_mul",
+     "statement": "\u2200 {k : \u2115} {phi : GafniTao.WooleyPolynomialSystem k} {p c : \u2115},\n  phi.Spaced p c \u2192 \u2203 d, \u2200 (j : Fin k), GafniTao.wooleyPolynomialSystemConstant phi j = \u2191p ^ c * d j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hphi",
+       "type": "phi.Spaced p c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyPolynomialSystem.Spaced.exists_lowMatrixMod_transpose_leftInverse",
+     "statement": "\u2200 {k : \u2115} {phi : GafniTao.WooleyPolynomialSystem k} {p c B : \u2115},\n  phi.Spaced p c \u2192 1 \u2264 c \u2192 \u2203 G, G * (GafniTao.wooleyPolynomialSystemLowMatrixMod phi (p ^ B)).transpose = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hphi",
+       "type": "phi.Spaced p c",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "1 \u2264 c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyPolynomialSystem.Spaced.exists_tail_normal_change",
+     "statement": "\u2200 {k p c B : \u2115} {phi : GafniTao.WooleyPolynomialSystem k},\n  phi.Spaced p c \u2192\n    1 \u2264 c \u2192\n      p \u2260 0 \u2192\n        \u2203 G psi Error,\n          \u2200 (i : Fin k),\n            GafniTao.wooleyNormalFormCombination phi (p ^ B) G i =\n              Polynomial.C ((GafniTao.wooleyNormalFormCombination phi (p ^ B) G i).coeff 0) +\n                  GafniTao.wooleySection7NormalSystem k p c psi i +\n                Polynomial.C (\u2191p ^ B) * Error i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hphi",
+       "type": "phi.Spaced p c",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "1 \u2264 c",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "p \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyPolynomialSystem.Spaced.exists_translated_tail_normal_change",
+     "statement": "\u2200 {k p c B : \u2115} {phi : GafniTao.WooleyPolynomialSystem k},\n  phi.Spaced p c \u2192\n    1 \u2264 c \u2192\n      p \u2260 0 \u2192\n        \u2200 (eta : \u2124),\n          \u2203 G psi Error,\n            \u2200 (i : Fin k),\n              GafniTao.wooleyNormalFormCombination (GafniTao.wooleyAffinePolynomialSystem phi 1 eta) (p ^ B) G i =\n                Polynomial.C\n                      ((GafniTao.wooleyNormalFormCombination (GafniTao.wooleyAffinePolynomialSystem phi 1 eta) (p ^ B) G\n                            i).coeff\n                        0) +\n                    GafniTao.wooleySection7NormalSystem k p c psi i +\n                  Polynomial.C (\u2191p ^ B) * Error i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hphi",
+       "type": "phi.Spaced p c",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "1 \u2264 c",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "p \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyPolynomialSystem.Spaced.high_coeff_dvd",
+     "statement": "\u2200 {k p c : \u2115} {phi : GafniTao.WooleyPolynomialSystem k},\n  phi.Spaced p c \u2192 \u2200 (j : Fin k) (n : \u2115), k + 1 \u2264 n \u2192 \u2191p ^ c \u2223 (phi j).coeff n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hphi",
+       "type": "phi.Spaced p c",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "k + 1 \u2264 n",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyPolynomialSystem.Spaced.lowMatrixMod_eq_identity_add",
+     "statement": "\u2200 {k : \u2115} {phi : GafniTao.WooleyPolynomialSystem k} {p c B : \u2115},\n  phi.Spaced p c \u2192 \u2203 M, GafniTao.wooleyPolynomialSystemLowMatrixMod phi (p ^ B) = 1 + \u2191p ^ c \u2022 M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hphi",
+       "type": "phi.Spaced p c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyPolynomialSystem.Spaced.lowMatrixMod_transpose_eq_identity_add",
+     "statement": "\u2200 {k : \u2115} {phi : GafniTao.WooleyPolynomialSystem k} {p c B : \u2115},\n  phi.Spaced p c \u2192 \u2203 M, (GafniTao.wooleyPolynomialSystemLowMatrixMod phi (p ^ B)).transpose = 1 + \u2191p ^ c \u2022 M",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hphi",
+       "type": "phi.Spaced p c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyPolynomialSystem.Spaced.lowMatrixMod_transpose_mulVec_eq_zero_iff",
+     "statement": "\u2200 {k : \u2115} {phi : GafniTao.WooleyPolynomialSystem k} {p c B : \u2115},\n  phi.Spaced p c \u2192\n    1 \u2264 c \u2192\n      \u2200 (v : Fin k \u2192 ZMod (p ^ B)),\n        (GafniTao.wooleyPolynomialSystemLowMatrixMod phi (p ^ B)).transpose.mulVec v = 0 \u2194 v = 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hphi",
+       "type": "phi.Spaced p c",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "1 \u2264 c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyPolynomialSystem.Spaced.lowMatrix_eq_identity_add",
+     "statement": "\u2200 {k : \u2115} {phi : GafniTao.WooleyPolynomialSystem k} {p c : \u2115},\n  phi.Spaced p c \u2192\n    \u2203 M, \u2200 (i j : Fin k), GafniTao.wooleyPolynomialSystemLowMatrix phi i j = (if i = j then 1 else 0) + \u2191p ^ c * M i j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hphi",
+       "type": "phi.Spaced p c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleySection10GlobalHierarchy.mono_epsilon",
+     "statement": "\u2200 {k N H thetaNat nu : \u2115} {Lambda delta tau epsilon epsilon' : \u211d},\n  0 \u2264 epsilon' \u2192\n    epsilon' \u2264 epsilon \u2192\n      GafniTao.WooleySection10GlobalHierarchy k N H thetaNat nu Lambda delta tau epsilon \u2192\n        GafniTao.WooleySection10GlobalHierarchy k N H thetaNat nu Lambda delta tau epsilon'",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hepsilon'",
+       "type": "0 \u2264 epsilon'",
+       "type_truncated": false
+      },
+      {
+       "name": "hepsilon",
+       "type": "epsilon' \u2264 epsilon",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "GafniTao.WooleySection10GlobalHierarchy k N H thetaNat nu Lambda delta tau epsilon",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleySection10GlobalHierarchy.mono_tau",
+     "statement": "\u2200 {k N H thetaNat nu : \u2115} {Lambda delta tau tau' epsilon : \u211d},\n  tau' \u2264 tau \u2192\n    GafniTao.WooleySection10GlobalHierarchy k N H thetaNat nu Lambda delta tau epsilon \u2192\n      GafniTao.WooleySection10GlobalHierarchy k N H thetaNat nu Lambda delta tau' epsilon",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "htau",
+       "type": "tau' \u2264 tau",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "GafniTao.WooleySection10GlobalHierarchy k N H thetaNat nu Lambda delta tau epsilon",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleySection10GlobalHierarchy.physical_scales",
+     "statement": "\u2200 {k N B H thetaNat nu : \u2115} {Lambda delta tau epsilon : \u211d},\n  1 \u2264 k \u2192\n    H = B \u2308/\u2309 k \u2192\n      GafniTao.WooleySection10GlobalHierarchy k N H thetaNat nu Lambda delta tau epsilon \u2192\n        k ^ (2 * N + 2) * thetaNat \u2264 B \u2227 k ^ (2 * N + 1) * thetaNat \u2264 H",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hk",
+       "type": "1 \u2264 k",
+       "type_truncated": false
+      },
+      {
+       "name": "hH",
+       "type": "H = B \u2308/\u2309 k",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "GafniTao.WooleySection10GlobalHierarchy k N H thetaNat nu Lambda delta tau epsilon",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleySourceSequence.Admissible.affinePullback",
+     "statement": "\u2200 {gamma : GafniTao.WooleySourceSequence},\n  gamma.Admissible \u2192 \u2200 (q : \u2115) (hq : 0 < q) (xi : \u2124), (GafniTao.wooleyAffinePullback gamma q hq xi).Admissible",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hgamma",
+       "type": "gamma.Admissible",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "0 < q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleySourceSequence.Admissible.boxCoefficients",
+     "statement": "\u2200 {gamma : GafniTao.WooleySourceSequence},\n  gamma.Admissible \u2192\n    \u2200 (n : Fin (GafniTao.wooleySourceBoxLength gamma)), \u2016GafniTao.wooleySourceBoxCoefficients gamma n\u2016 \u2264 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hgamma",
+       "type": "gamma.Admissible",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleySourceSequence.Admissible.residueSequence",
+     "statement": "\u2200 {gamma : GafniTao.WooleySourceSequence},\n  gamma.Admissible \u2192 \u2200 (q : \u2115) (xi : ZMod q), (GafniTao.wooleySourceResidueSequence gamma q xi).Admissible",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hgamma",
+       "type": "gamma.Admissible",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleySourceSequence.Admissible.section7Coefficient",
+     "statement": "\u2200 {k : \u2115} {gamma : GafniTao.WooleySourceSequence},\n  gamma.Admissible \u2192\n    \u2200 (phi : GafniTao.WooleyPolynomialSystem k) (p a : \u2115) (hp : 0 < p) (xi : \u2124) {q : \u2115} [inst : NeZero q]\n      (alpha : Fin k \u2192 ZMod q), (GafniTao.wooleySection7Coefficient phi gamma p a hp xi alpha).Admissible",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hgamma",
+       "type": "gamma.Admissible",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 < p",
+       "type_truncated": false
+      },
+      {
+       "name": "inst._@.Waring.External.GafniTao.WooleySection7Coefficient.1210547872._hygCtx._hyg.26",
+       "type": "NeZero q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleySourceSequence.Admissible.twist",
+     "statement": "\u2200 {gamma : GafniTao.WooleySourceSequence},\n  gamma.Admissible \u2192 \u2200 (phase : \u2124 \u2192 \u2102), (\u2200 (n : \u2124), \u2016phase n\u2016 \u2264 1) \u2192 (GafniTao.wooleySourceTwist gamma phase).Admissible",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hgamma",
+       "type": "gamma.Admissible",
+       "type_truncated": false
+      },
+      {
+       "name": "hphase",
+       "type": "\u2200 (n : \u2124), \u2016phase n\u2016 \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.WooleyUniformExponentBoundAt.mono",
+     "statement": "\u2200 {k p : \u2115} [inst : NeZero p] {Lambda Lambda' : \u211d},\n  GafniTao.WooleyUniformExponentBoundAt k p Lambda \u2192\n    Lambda \u2264 Lambda' \u2192 GafniTao.WooleyUniformExponentBoundAt k p Lambda'",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Waring.External.GafniTao.WooleyExponent.1178164624._hygCtx._hyg.8",
+       "type": "NeZero p",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "GafniTao.WooleyUniformExponentBoundAt k p Lambda",
+       "type_truncated": false
+      },
+      {
+       "name": "hLambda",
+       "type": "Lambda \u2264 Lambda'",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "0 < tau",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.card_fordPowerSolution",
+     "statement": "\u2200 (s k Q : \u2115), Nat.card (GafniTao.FordPowerSolution s k Q) = GafniTao.fordVinogradovMomentNat s k Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.card_fordVinogradovTuple_univ",
+     "statement": "\u2200 (s Q : \u2115), Finset.univ.card = Q ^ s",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.dvd_top_powerSum_term_of_affine",
+     "statement": "\u2200 {s j : \u2115} (x y : Fin s \u2192 \u2124) (q c M : \u2124),\n  (\u2200 d \u2264 j, M \u2223 GafniTao.wooleyPowerSum (fun i => q * x i + c) d - GafniTao.wooleyPowerSum (fun i => q * y i + c) d) \u2192\n    (\u2200 d < j, M \u2223 q ^ d * (GafniTao.wooleyPowerSum x d - GafniTao.wooleyPowerSum y d)) \u2192\n      M \u2223 q ^ j * (GafniTao.wooleyPowerSum x j - GafniTao.wooleyPowerSum y j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "haffine",
+       "type": "\u2200 d \u2264 j, M \u2223 GafniTao.wooleyPowerSum (fun i => q * x i + c) d - GafniTao.wooleyPowerSum (fun i => q * y i + c) d",
+       "type_truncated": false
+      },
+      {
+       "name": "hlower",
+       "type": "\u2200 d < j, M \u2223 q ^ d * (GafniTao.wooleyPowerSum x d - GafniTao.wooleyPowerSum y d)",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.exists_prime_strictly_above",
+     "statement": "\u2200 (k : \u2115), \u2203 p, Nat.Prime p \u2227 k < p",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.exists_wooley_grade_for_weighted_product",
+     "statement": "\u2200 {k r : \u2115},\n  1 \u2264 r \u2192\n    \u2200 (X : \u2115 \u2192 \u211d),\n      (\u2200 j \u2208 GafniTao.wooleyGradeRange r, 0 \u2264 X j) \u2192\n        \u2203 j \u2208 GafniTao.wooleyGradeRange r,\n          \u220f i \u2208 GafniTao.wooleyGradeRange r, X i ^ (GafniTao.wooleyRho k i / \u2191r) \u2264 X j ^ GafniTao.wooleyRho k j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "1 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hX",
+       "type": "\u2200 j \u2208 GafniTao.wooleyGradeRange r, 0 \u2264 X j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.exists_wooley_grade_ge_geometric",
+     "statement": "\u2200 {r : \u2115},\n  1 \u2264 r \u2192\n    \u2200 (Y : \u2115 \u2192 \u211d),\n      (\u2200 j \u2208 GafniTao.wooleyGradeRange r, 0 \u2264 Y j) \u2192\n        \u2203 j \u2208 GafniTao.wooleyGradeRange r, \u220f i \u2208 GafniTao.wooleyGradeRange r, Y i ^ (1 / \u2191r) \u2264 Y j",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "1 \u2264 r",
+       "type_truncated": false
+      },
+      {
+       "name": "hY",
+       "type": "\u2200 j \u2208 GafniTao.wooleyGradeRange r, 0 \u2264 Y j",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.fordLambda34_one_one",
+     "statement": "\u2200 (epsilon : \u211d), GafniTao.fordLambda34 1 1 epsilon = 1 + epsilon",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.fordPowerSolutionToWooleyPadic_injective",
+     "statement": "\u2200 (s k Q p B : \u2115), Function.Injective (GafniTao.fordPowerSolutionToWooleyPadic s k Q p B)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "GafniTao.fordPowerSolutionToWooleyPadic s k Q p B a\u2081 = GafniTao.fordPowerSolutionToWooleyPadic s k Q p B a\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.fordVinogradovKappa_cast",
+     "statement": "\u2200 (l : \u2115), \u2191(GafniTao.fordVinogradovKappa l) = \u2191l * (\u2191l + 1) / 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.fordVinogradovKappa_one",
+     "statement": "GafniTao.fordVinogradovKappa 1 = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.fordVinogradovMomentBound_critical_one",
+     "statement": "\u2200 {epsilon : \u211d}, 0 < epsilon \u2192 GafniTao.FordVinogradovMomentBound 1 1 1 epsilon",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hepsilon",
+       "type": "0 < epsilon",
+       "type_truncated": false
+      },
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "1 \u2264 Q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.fordVinogradovMomentNat_le_wooleyPadicCount",
+     "statement": "\u2200 (s k Q p B : \u2115), GafniTao.fordVinogradovMomentNat s k Q \u2264 GafniTao.wooleyPadicCount s k Q p B",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.fordVinogradovMomentNat_one_one",
+     "statement": "\u2200 (Q : \u2115), GafniTao.fordVinogradovMomentNat 1 1 Q = Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.fordVinogradovPowerVector_bounds",
+     "statement": "\u2200 {s k Q : \u2115} (x : GafniTao.FordVinogradovTuple s Q) (j : Fin k),\n  \u2191s \u2264 GafniTao.fordVinogradovPowerVector s k Q x j \u2227 GafniTao.fordVinogradovPowerVector s k Q x j \u2264 \u2191s * \u2191Q ^ (\u2191j + 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.fordVinogradovPowerVector_le_top_degree",
+     "statement": "\u2200 {s k Q : \u2115},\n  1 \u2264 Q \u2192\n    \u2200 (x : GafniTao.FordVinogradovTuple s Q) (j : Fin k), GafniTao.fordVinogradovPowerVector s k Q x j \u2264 \u2191(s * Q ^ k)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hQ",
+       "type": "1 \u2264 Q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.fordVinogradovPowerVector_one_one_injective",
+     "statement": "\u2200 (Q : \u2115), Function.Injective (GafniTao.fordVinogradovPowerVector 1 1 Q)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "a._@._internal._hyg.0",
+       "type": "GafniTao.fordVinogradovPowerVector 1 1 Q a\u2081 = GafniTao.fordVinogradovPowerVector 1 1 Q a\u2082",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.ford_pow_mul_conj_pow",
+     "statement": "\u2200 (z : \u2102) (s : \u2115), z ^ s * (starRingEnd \u2102) z ^ s = \u2191\u2016z\u2016 ^ (2 * s)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.mem_range_wooleyAffineEmbedding_iff",
+     "statement": "\u2200 (q : \u2115) (hq : 0 < q) (xi n : \u2124), n \u2208 Set.range \u21d1(GafniTao.wooleyAffineEmbedding q hq xi) \u2194 \u2191n = \u2191xi",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "0 < q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.mem_range_wooleyBoxIndexEmbedding_iff",
+     "statement": "\u2200 (Q : \u2115) (y : \u2124), y \u2208 Set.range \u21d1(GafniTao.wooleyBoxIndexEmbedding Q) \u2194 1 \u2264 y \u2227 y \u2264 \u2191Q",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.norm_wooleySourceNormalizedPolynomialSum_pow_even",
+     "statement": "\u2200 {k q : \u2115} [inst : NeZero q] (phi : GafniTao.WooleyPolynomialSystem k) (gamma : GafniTao.WooleySourceSequence)\n  (alpha : Fin k \u2192 ZMod q) (R : \u2115),\n  GafniTao.wooleySourceMassSq gamma \u2260 0 \u2192\n    \u2016GafniTao.wooleySourceNormalizedPolynomialSum phi gamma alpha\u2016 ^ (2 * R) =\n      (GafniTao.wooleySourceMassSq gamma)\u207b\u00b9 ^ R * \u2016GafniTao.wooleySourcePolynomialSum phi gamma alpha\u2016 ^ (2 * R)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "inst._@.Waring.External.GafniTao.WooleySection7MomentIdentity.2726468587._hygCtx._hyg.8",
+       "type": "NeZero q",
+       "type_truncated": false
+      },
+      {
+       "name": "hmass",
+       "type": "GafniTao.wooleySourceMassSq gamma \u2260 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.pow_dvd_of_mul_pow_dvd",
+     "statement": "\u2200 {p a j B : \u2115}, p \u2260 0 \u2192 j * a \u2264 B \u2192 \u2200 {z : \u2124}, \u2191p ^ B \u2223 \u2191p ^ (j * a) * z \u2192 \u2191p ^ (B - j * a) \u2223 z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "p \u2260 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hja",
+       "type": "j * a \u2264 B",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2191p ^ B \u2223 \u2191p ^ (j * a) * z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.pow_mul_dvd_pow_of_le",
+     "statement": "\u2200 {p a j B : \u2115}, j * a \u2264 B \u2192 \u2191p ^ (j * a) \u2223 \u2191p ^ B",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "j * a \u2264 B",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.vinogradovCriticalEndpoint_degree_one",
+     "statement": "\u2200 {epsilon : \u211d},\n  0 < epsilon \u2192 \u2203 C, 0 < C \u2227 GafniTao.FordVinogradovMomentBound (GafniTao.fordVinogradovKappa 1) 1 C epsilon",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hepsilon",
+       "type": "0 < epsilon",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.wooleyAffineEmbedding_apply",
+     "statement": "\u2200 (q : \u2115) (hq : 0 < q) (xi y : \u2124), (GafniTao.wooleyAffineEmbedding q hq xi) y = \u2191q * y + xi",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "0 < q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.wooleyAffineEmbedding_bijOn_support",
+     "statement": "\u2200 (gamma : GafniTao.WooleySourceSequence) (q : \u2115) (hq : 0 < q) (xi : \u2124),\n  Set.BijOn (\u21d1(GafniTao.wooleyAffineEmbedding q hq xi))\n    (\u21d1(GafniTao.wooleyAffineEmbedding q hq xi) \u207b\u00b9' \u2191({n \u2208 gamma.support | \u2191n = \u2191xi})) \u2191({n \u2208 gamma.support | \u2191n = \u2191xi})",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hq",
+       "type": "0 < q",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.wooleyAffinePolynomialSystem_comp",
+     "statement": "\u2200 {k : \u2115} (phi : GafniTao.WooleyPolynomialSystem k) (q h : \u2115) (xi zeta : \u2124),\n  GafniTao.wooleyAffinePolynomialSystem (GafniTao.wooleyAffinePolynomialSystem phi q xi) h zeta =\n    GafniTao.wooleyAffinePolynomialSystem phi (q * h) (\u2191q * zeta + xi)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "GafniTao.wooleyAffinePolynomialSystem_eval",
+     "statement": "\u2200 {k : \u2115} (phi : GafniTao.WooleyPolynomialSystem k) (q : \u2115) (xi y : \u2124) (j : Fin k),\n  Polynomial.eval y (GafniTao.wooleyAffinePolynomialSystem phi q xi j) = Polynomial.eval (\u2191q * y + xi) (phi j)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": null,
   "lean_files": 2675,
   "lean_lines": 657387,
-  "build_seconds": 3604,
+  "build_seconds": 4759,
   "challenge_sorries": 0,
-  "checked_at": "2026-12-08T14:32:35Z",
-  "run": "https://github.com/pragyaangaur/Paperlane/actions/runs/48070174973"
+  "checked_at": "2026-12-29T02:42:28Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52424046523"
  },
  "mrphilo420/Project-SteinGate": {
   "repo": "mrphilo420/Project-SteinGate",
