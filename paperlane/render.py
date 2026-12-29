@@ -1554,13 +1554,19 @@ def lab_feed(checks, releases, base):
     ET.SubElement(channel, "description").text = (
         "Checks of selected OpenAI and Anthropic Lean declarations. New names may include renames.")
     observed = {(r["repo"], r["commit"]): r for r in releases}
-    for check in sorted(checks, key=lambda c: c["checked_at"], reverse=True)[:60]:
+    # Only the first attempt at a revision can announce its new names.
+    first = {}
+    for check in checks:
+        first.setdefault((check["repo"], check["commit"], check["topic"]), check["id"])
+    for check in sorted(reversed(checks), key=lambda c: c["checked_at"], reverse=True)[:60]:
         repo, sha = check["repo"], check["commit"]
         label = "OpenAI" if repo == labs.OPENAI else "Anthropic"
         release = observed.get((repo, sha), {})
         added = set(release.get("additions", {}).get(check["topic"], []))
         selected = {n for names in check["targets"].values() for n in names}
         added &= selected
+        if first[repo, sha, check["topic"]] != check["id"]:
+            added.clear()
         rows = check["rows"]
         counts = Counter(row["status"] for row in rows)
         if added:
@@ -1597,37 +1603,35 @@ def lab_reports(out, base, built):
     folder = dataset / "labs"
     folder.mkdir(parents=True, exist_ok=True)
     data = labs.load()
-    latest, past, known = {}, [], {}
+    inventory_data = labwatch.load()
+    latest, history, known = {}, [], {}
     for check in data["checks"]:
         key = check["repo"], check["topic"]
         previously = known.get(key)
         declarations = [n for group in check["targets"].values() for n in group]
         new = [] if previously is None else [n for n in declarations if n not in previously]
         known.setdefault(key, set()).update(declarations)
-        if key in latest:
-            past.append(latest[key])
         raw = json.dumps(check, ensure_ascii=False, indent=2) + "\n"
         path = f'lean/v1/labs/{check["id"]}.json'
         (out / path).write_text(raw)
-        latest[key] = {**check, "baseline": previously is None, "new_names": new,
-                       "receipt": base + "/" + path}
-    inventory_data = labwatch.load()
+        history.append({**check, "baseline": previously is None, "new_names": new,
+                        "receipt": base + "/" + path})
+        # An older revision may finish after the current one.
+        release = inventory_data["current"].get(key[0])
+        if release and (key[1] not in release.get("targets", {}) or
+                        check["tree"] != release["tracked"].get(check["path"])):
+            continue
+        latest[key] = history[-1]
+    past = [c for c in history if latest.get((c["repo"], c["topic"])) is not c]
     releases = inventory_data["history"]
     pending_targets = {}
-    for key, row in list(latest.items()):
-        release = inventory_data["current"].get(key[0])
-        if release and key[1] not in release.get("targets", {}):
-            past.append(latest.pop(key))
     for repo, release in inventory_data["current"].items():
         for topic, size in release.get("targets", {}).items():
             key = (repo, topic)
-            row = latest.get(key)
-            if row and row["tree"] != release["tracked"].get(row["path"]):
-                past.append(latest.pop(key))
             if key not in latest:
                 pending_targets[topic] = size
     current = sorted(latest.values(), key=lambda c: c["checked_at"], reverse=True)
-    (out / "labs.xml").write_bytes(lab_feed(current + past, releases, base))
+    (out / "labs.xml").write_bytes(lab_feed(history, releases, base))
     counts = Counter(r["status"] for c in current for r in c["rows"])
     target_count = sum(len(names) for c in current for names in c["targets"].values())
     totals = dict(targeted=target_count + sum(pending_targets.values()), inspected=sum(counts.values()), standard=counts["standard"],

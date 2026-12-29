@@ -38,6 +38,7 @@ class ReleaseChecks(unittest.TestCase):
         self.assertEqual(labs.plan([docs], [prior], True), [])
         updated = {**docs, "tree": "5"*40}
         self.assertEqual(labs.plan([updated], [prior]), [updated])
+        self.assertEqual(labs.plan([docs], [prior, dict(updated, outcome="timeout")], True), [])
         failed = {**prior, "outcome": "timeout"}
         self.assertEqual(labs.plan([docs], [failed]), [])
         self.assertEqual(labs.plan([docs], [failed], True), [docs])
@@ -92,6 +93,14 @@ class ReleaseChecks(unittest.TestCase):
             self.assertEqual(data["publishers"][labs.OPENAI]["gaps"], 1)
             self.assertEqual((updated["totals"]["inspected"], updated["totals"]["targeted"]), (0, 3))
             self.assertEqual(len(updated["earlier_receipts"]), 2)
+            inventory.return_value["current"][labs.OPENAI].update(targets={"A": 2}, tracked={"lean": second["tree"]})
+            late = dict(job, tree="f"*40, id="c"*64)
+            with patch.object(labs, "load", return_value={"checks": [job, second, late]}):
+                render.lab_reports(root, "https://example.org", "2026-12-30")
+            result = json.loads((root / "lean/v1/labs.json").read_text())
+            self.assertEqual(result["latest"][0]["id"], second["id"])
+            self.assertEqual(result["pending"], {})
+            self.assertEqual(len(result["earlier_receipts"]), 2)
 
     @patch("paperlane.labs.discover", return_value=[])
     def test_watch_does_not_announce_the_baseline_or_rebuild_docs(self, discover):
@@ -206,3 +215,8 @@ class ReleaseChecks(unittest.TestCase):
         self.assertIn("1 newly listed", changed.findtext("title"))
         self.assertIn("0 used only standard axioms", changed.findtext("description"))
         self.assertIn("Baseline · Incomplete", initial.findtext("title"))
+        retry = dict(c, commit=b["commit"])
+        rss = ET.fromstring(render.lab_feed([a, b, retry], releases, "https://example.org"))
+        titles = [item.findtext("title") for item in rss.findall("channel/item")]
+        self.assertIn("Repeat check", titles[0])
+        self.assertEqual(sum("newly listed" in title for title in titles), 1)

@@ -167,13 +167,15 @@ def release_jobs(name, revision):
 
 
 def plan(jobs, checks, retry=False):
-    latest = {(c["repo"], c["topic"]): c for c in checks}
+    def identity(c):
+        return c["repo"], c["topic"], c["tree"], c["schema"], json.dumps(c["targets"], sort_keys=True)
+
+    latest = {identity(c): c for c in checks}
     pending = []
     for job in jobs:
-        previous = latest.get((job["repo"], job["topic"]))
-        if previous and all(previous[k] == job[k] for k in ("tree", "targets", "schema")):
-            if not retry or previous["outcome"] == "inspected":
-                continue
+        previous = latest.get(identity(job))
+        if previous and (not retry or previous["outcome"] == "inspected"):
+            continue
         pending.append(job)
     return pending
 
