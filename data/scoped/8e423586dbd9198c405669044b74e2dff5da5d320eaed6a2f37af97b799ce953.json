@@ -1,0 +1,1631 @@
+{
+ "shenhuang343/frankl": {
+  "repo": "shenhuang343/frankl",
+  "path": "formal",
+  "commit": "33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460",
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "status": "builds",
+  "depends_on_sorry": false,
+  "sorries": 0,
+  "seconds": 127,
+  "detail": "",
+  "minutes": 90,
+  "assumptions": [],
+  "axiom_files": [],
+  "external_inputs": null,
+  "reports": [
+   "audit",
+   "blocks/verification.md",
+   "collision/verification.md"
+  ],
+  "reason": null,
+  "lean_errors": 0,
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "source": "pinned revision",
+  "requested_commit": "33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460",
+  "theorems": 626,
+  "axioms": [],
+  "axiom_note": "",
+  "declarations": {
+   "theorems": 183,
+   "definitions": 69,
+   "types": 2,
+   "axioms": 0
+  },
+  "theorem_report": {
+   "total": 183,
+   "selection": "author-prioritised",
+   "rows": [
+    {
+     "name": "Frankl.EmptyTilt.entropy",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d},\n  s o = 0 \u2192\n    0 < L \u2192\n      \u2211 a, -(Frankl.EmptyTilt.prob s o L a * Real.log (Frankl.EmptyTilt.prob s o L a)) =\n        Real.log (Frankl.EmptyTilt.mass s o L) + 178 / 100 * \u2211 a, Frankl.EmptyTilt.prob s o L a * s a +\n            327 / 100 * \u2211 a, Frankl.EmptyTilt.prob s o L a * s a ^ 2 -\n          L * Real.log L / Frankl.EmptyTilt.mass s o L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "s o = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "0 < L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.FeedbackEntropy.final_test",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {b y : \u03b9 \u2192 \u211d} {U A B H cap n r : \u211d},\n  H \u2264 (n - r) * cap + \u2211 i, b i \u2192 (A + U \u2264 B \u2192 \u2200 (i : \u03b9), b i \u2264 y i) \u2192 (n - r) * cap + \u2211 i, y i < H \u2192 B < A + U",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hH",
+       "type": "H \u2264 (n - r) * cap + \u2211 i, b i",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "A + U \u2264 B \u2192 \u2200 (i : \u03b9), b i \u2264 y i",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "(n - r) * cap + \u2211 i, y i < H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.FeedbackEntropy.iterate",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {D b : \u03b9 \u2192 \u211d} {pay : \u03b9 \u2192 \u211d \u2192 Prop} {U A B : \u211d},\n  Frankl.SuffixFeedback.Joint D pay U \u2192\n    A + U \u2264 B \u2192\n      \u2200 (t z : \u2115 \u2192 \u03b9 \u2192 \u211d) (budget : \u2115 \u2192 \u211d) (focus : \u2115 \u2192 \u03b9),\n        (\u2200 (i : \u03b9), b i \u2264 t 0 i) \u2192\n          (\u2200 (k : \u2115), (\u2200 (i : \u03b9), b i \u2264 t k i) \u2192 Frankl.SuffixFeedback.Valid D pay (z k)) \u2192\n            (\u2200 (k : \u2115), B - A - \u2211 i, z k i + z k (focus k) \u2264 budget k) \u2192\n              (\u2200 (k : \u2115), (\u2200 (i : \u03b9), b i \u2264 t k i) \u2192 D (focus k) \u2264 budget k \u2192 b (focus k) \u2264 t (k + 1) (focus k)) \u2192\n                (\u2200 (k : \u2115) (i : \u03b9), i \u2260 focus k \u2192 t k i \u2264 t (k + 1) i) \u2192 \u2200 (k : \u2115) (i : \u03b9), b i \u2264 t k i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hj",
+       "type": "Frankl.SuffixFeedback.Joint D pay U",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "A + U \u2264 B",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u2080",
+       "type": "\u2200 (i : \u03b9), b i \u2264 t 0 i",
+       "type_truncated": false
+      },
+      {
+       "name": "hv",
+       "type": "\u2200 (k : \u2115), (\u2200 (i : \u03b9), b i \u2264 t k i) \u2192 Frankl.SuffixFeedback.Valid D pay (z k)",
+       "type_truncated": false
+      },
+      {
+       "name": "hc",
+       "type": "\u2200 (k : \u2115), B - A - \u2211 i, z k i + z k (focus k) \u2264 budget k",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "\u2200 (k : \u2115), (\u2200 (i : \u03b9), b i \u2264 t k i) \u2192 D (focus k) \u2264 budget k \u2192 b (focus k) \u2264 t (k + 1) (focus k)",
+       "type_truncated": false
+      },
+      {
+       "name": "ho",
+       "type": "\u2200 (k : \u2115) (i : \u03b9), i \u2260 focus k \u2192 t k i \u2264 t (k + 1) i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.WeightedBit.estimate",
+     "statement": "\u2200 {I : Type u_1} [inst : Fintype I] {w x : I \u2192 \u211d} {A D g t U : \u211d},\n  Frankl.SignalMean.Law w \u2192\n    (\u2200 (i : I), x i \u2208 Set.Icc 0 1) \u2192\n      0 \u2264 t \u2192\n        0 \u2264 D \u2192\n          D \u2264 A \u2192\n            (\u2200 y \u2208 Set.Icc 0 1,\n                Frankl.SignalGram.deficit y y \u2264 (y + t * Real.binEntropy y) * Frankl.WeightedBit.price A D g y) \u2192\n              (Frankl.SignalMean.E w fun i => Frankl.WeightedBit.atom (x i)) +\n                    t * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) \u2264\n                  U \u2192\n                2 * Frankl.SignalMean.E w x * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) \u2264\n                  Frankl.SignalMean.pair w (Frankl.SignalMean.iidH x) +\n                    U *\n                      (A * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) -\n                        (A - D) * Frankl.SignalMean.E w fun i => Frankl.WeightedBit.cap g (x i))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "Frankl.SignalMean.Law w",
+       "type_truncated": false
+      },
+      {
+       "name": "hx",
+       "type": "\u2200 (i : I), x i \u2208 Set.Icc 0 1",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "0 \u2264 t",
+       "type_truncated": false
+      },
+      {
+       "name": "hd",
+       "type": "0 \u2264 D",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "D \u2264 A",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 y \u2208 Set.Icc 0 1, Frankl.SignalGram.deficit y y \u2264 (y + t * Real.binEntropy y) * Frankl.WeightedBit.price A D g y",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "(Frankl.SignalMean.E w fun i => Frankl.WeightedBit.atom (x i)) + t * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) \u2264\n  U",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.adjusted_price",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d} (V Z : \u03b9 \u2192 \u211d),\n  s o = 0 \u2192\n    \u2211 i, (V i - Frankl.EmptyTilt.num s o L i * Z i) = \u2211 i, (V i - Frankl.EmptyTilt.base (s i) * Z i) - (L - 1) * Z o",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "s o = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.base_pos",
+     "statement": "\u2200 (x : \u211d), 0 < Frankl.EmptyTilt.base x",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.base_zero",
+     "statement": "Frankl.EmptyTilt.base 0 = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.change",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9},\n  s o = 0 \u2192 \u2200 (L : \u211d), Frankl.EmptyTilt.mass s o L = \u2211 a, Frankl.EmptyTilt.base (s a) + (L - 1)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "s o = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.column",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d} {f : \u03b9 \u2192 \u211d},\n  f o = 0 \u2192\n    s o = 0 \u2192\n      0 < L \u2192\n        \u2211 a, Frankl.EmptyTilt.base (s a) * f a \u2264 \u2211 a, Frankl.EmptyTilt.base (s a) * s a \u2192\n          \u2211 a, Frankl.EmptyTilt.prob s o L a * f a \u2264 \u2211 a, Frankl.EmptyTilt.prob s o L a * s a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "f o = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "s o = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2211 a, Frankl.EmptyTilt.base (s a) * f a \u2264 \u2211 a, Frankl.EmptyTilt.base (s a) * s a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.correction",
+     "statement": "\u2200 {L z z\u2080 l u h h\u2080 : \u211d},\n  1 \u2264 L \u2192\n    z\u2080 \u2264 z \u2192\n      0 \u2264 l \u2192\n        l \u2264 u \u2192 0 < h\u2080 \u2192 h\u2080 \u2264 h \u2192 (L - 1) * z\u2080 - u * (L * Real.log L) / h\u2080 \u2264 (L - 1) * z - l * (L * Real.log L) / h",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hl",
+       "type": "1 \u2264 L",
+       "type_truncated": false
+      },
+      {
+       "name": "hz",
+       "type": "z\u2080 \u2264 z",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "0 \u2264 l",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "l \u2264 u",
+       "type_truncated": false
+      },
+      {
+       "name": "hp",
+       "type": "0 < h\u2080",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "h\u2080 \u2264 h",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.distinguished",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d},\n  Frankl.EmptyTilt.prob s o L o = L / Frankl.EmptyTilt.mass s o L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.empty_input",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d},\n  0 < L \u2192 Frankl.EmptyTilt.mass s o L * Frankl.EmptyTilt.prob s o L o = L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hl",
+       "type": "0 < L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.empty_square",
+     "statement": "\u2200 {m h L : \u211d}, 0 < m \u2192 0 < h \u2192 m * (L / (m * h)) ^ 2 = L ^ 2 / (m * h ^ 2)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "0 < h",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.empty_term",
+     "statement": "\u2200 {m h L y v : \u211d},\n  0 < m \u2192\n    0 < h \u2192\n      0 < y \u2192\n        (1 - Real.exp (-v)) * y - v * (L ^ 2 / (m * h ^ 2)) \u2264 m * Frankl.ZeroEvent.loss ((L / (m * h)) ^ 2) (y / m)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "0 < h",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "0 < y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.entropy_term",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d},\n  s o = 0 \u2192\n    0 < L \u2192\n      \u2200 (a : \u03b9),\n        -(Frankl.EmptyTilt.prob s o L a * Real.log (Frankl.EmptyTilt.prob s o L a)) =\n          Frankl.EmptyTilt.prob s o L a * Real.log (Frankl.EmptyTilt.mass s o L) +\n                178 / 100 * (Frankl.EmptyTilt.prob s o L a * s a) +\n              327 / 100 * (Frankl.EmptyTilt.prob s o L a * s a ^ 2) -\n            if a = o then L * Real.log L / Frankl.EmptyTilt.mass s o L else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "s o = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "0 < L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.expand",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d},\n  s o = 0 \u2192 \u2200 (a : \u03b9), Frankl.EmptyTilt.num s o L a = Frankl.EmptyTilt.base (s a) + if a = o then L - 1 else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "s o = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.linear_upper",
+     "statement": "\u2200 {x : \u211d}, 0 \u2264 x \u2192 x \u2264 1 \u2192 Frankl.EmptyTilt.base x \u2264 1 - x / 2",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "0 \u2264 x",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "x \u2264 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.log_num",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d},\n  s o = 0 \u2192\n    \u2200 (a : \u03b9),\n      Real.log (Frankl.EmptyTilt.num s o L a) =\n        -(178 / 100 * s a + 327 / 100 * s a ^ 2) + if a = o then Real.log L else 0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "s o = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.mass_pos",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {L : \u211d} (s : \u03b9 \u2192 \u211d) (o : \u03b9),\n  0 < L \u2192 0 < Frankl.EmptyTilt.mass s o L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hl",
+       "type": "0 < L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.moment",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d} {f : \u03b9 \u2192 \u211d},\n  f o = 0 \u2192\n    \u2211 a, Frankl.EmptyTilt.prob s o L a * f a = (\u2211 a, Frankl.EmptyTilt.base (s a) * f a) / Frankl.EmptyTilt.mass s o L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "f o = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.num_pos",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d}, 0 < L \u2192 \u2200 (a : \u03b9), 0 < Frankl.EmptyTilt.num s o L a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hl",
+       "type": "0 < L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.numerator_eq",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d} {f : \u03b9 \u2192 \u211d},\n  f o = 0 \u2192 \u2200 (a : \u03b9), Frankl.EmptyTilt.num s o L a * f a = Frankl.EmptyTilt.base (s a) * f a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hf",
+       "type": "f o = 0",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.self_denominator",
+     "statement": "\u2200 {L m h a : \u211d},\n  0 < L \u2192\n    0 < m \u2192\n      0 < h \u2192\n        0 < a \u2192\n          m * (2 * (2 * (L / (m * h)) * a) * a ^ 2 / (2 * (L / (m * h)) * a + a ^ 2)) =\n            2 * a / (1 / (m * a) + h / (2 * L))",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hl",
+       "type": "0 < L",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "0 < h",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "0 < a",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.shift",
+     "statement": "\u2200 {M m h L z l : \u211d},\n  0 < m \u2192\n    0 < h \u2192 M * ((L - 1) * z / m - l * (L * Real.log L / (m * h))) = M / m * ((L - 1) * z - l * (L * Real.log L) / h)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hm",
+       "type": "0 < m",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "0 < h",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.signed_scale",
+     "statement": "\u2200 {a b M m w : \u211d}, 0 < w \u2192 w \u2264 m \u2192 m \u2264 M \u2192 a \u2264 b \u2192 (if a < 0 then M / w * a else a) \u2264 M / m * b",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hw",
+       "type": "0 < w",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "w \u2264 m",
+       "type_truncated": false
+      },
+      {
+       "name": "hM",
+       "type": "m \u2264 M",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "a \u2264 b",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.total",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {L : \u211d} (s : \u03b9 \u2192 \u211d) (o : \u03b9),\n  0 < L \u2192 \u2211 a, Frankl.EmptyTilt.prob s o L a = 1",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hl",
+       "type": "0 < L",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.untouched",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d} {a : \u03b9},\n  a \u2260 o \u2192 Frankl.EmptyTilt.prob s o L a = Frankl.EmptyTilt.base (s a) / Frankl.EmptyTilt.mass s o L",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "a \u2260 o",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.EmptyTilt.upper",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {s : \u03b9 \u2192 \u211d} {o : \u03b9} {L : \u211d},\n  s o = 0 \u2192 (\u2200 (i : \u03b9), 0 \u2264 s i \u2227 s i \u2264 1) \u2192 2 * (L - 1) \u2264 \u2211 i, s i \u2192 Frankl.EmptyTilt.mass s o L \u2264 \u2191(Fintype.card \u03b9)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hs",
+       "type": "s o = 0",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 (i : \u03b9), 0 \u2264 s i \u2227 s i \u2264 1",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "2 * (L - 1) \u2264 \u2211 i, s i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.FeedbackEntropy.branch",
+     "statement": "\u2200 {x Z B c M H : \u211d} (seven : Prop),\n  (seven \u2192 B < Z) \u2192\n    (\u00acseven \u2192 x < 1 / 5 \u2192 B < H) \u2192 (\u00acseven \u2192 x < 1 / 5 \u2192 H \u2264 Z) \u2192 (1 / 5 \u2264 x \u2192 B - M * c < Z - M * c) \u2192 B < Z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h\u2087",
+       "type": "seven \u2192 B < Z",
+       "type_truncated": false
+      },
+      {
+       "name": "count",
+       "type": "\u00acseven \u2192 x < 1 / 5 \u2192 B < H",
+       "type_truncated": false
+      },
+      {
+       "name": "zero",
+       "type": "\u00acseven \u2192 x < 1 / 5 \u2192 H \u2264 Z",
+       "type_truncated": false
+      },
+      {
+       "name": "six",
+       "type": "1 / 5 \u2264 x \u2192 B - M * c < Z - M * c",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.FeedbackEntropy.degree326",
+     "statement": "\u2200 {d : \u2115}, 653 \u2264 2 * d + 1 \u2192 326 \u2264 d",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "h",
+       "type": "653 \u2264 2 * d + 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.FeedbackEntropy.excluded_cell",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {D f : \u03b9 \u2192 \u211d} {pay : \u03b9 \u2192 \u211d \u2192 Prop} {U A B : \u211d},\n  Frankl.SuffixFeedback.Joint D pay U \u2192\n    Frankl.SuffixFeedback.Valid D pay f \u2192\n      A + U \u2264 B \u2192 \u2200 (j : \u03b9) {v budget : \u211d}, B - A - \u2211 i, f i + f j \u2264 budget \u2192 v \u2264 D j \u2192 budget < v \u2192 False",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hj",
+       "type": "Frankl.SuffixFeedback.Joint D pay U",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "Frankl.SuffixFeedback.Valid D pay f",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "A + U \u2264 B",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "B - A - \u2211 i, f i + f j \u2264 budget",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "v \u2264 D j",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "budget < v",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.FeedbackEntropy.larger_dimension",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {b y : \u03b9 \u2192 \u211d} {H cap n r k : \u211d},\n  0 \u2264 cap \u2192 H \u2264 (n - r) * cap + \u2211 i, b i \u2192 (\u2200 (i : \u03b9), b i \u2264 y i) \u2192 (k - r) * cap + \u2211 i, y i < H \u2192 k < n",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hc",
+       "type": "0 \u2264 cap",
+       "type_truncated": false
+      },
+      {
+       "name": "hh",
+       "type": "H \u2264 (n - r) * cap + \u2211 i, b i",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "\u2200 (i : \u03b9), b i \u2264 y i",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "(k - r) * cap + \u2211 i, y i < H",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.FeedbackEntropy.one_cell",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {D f b y : \u03b9 \u2192 \u211d} {pay : \u03b9 \u2192 \u211d \u2192 Prop} {U A B : \u211d},\n  Frankl.SuffixFeedback.Joint D pay U \u2192\n    Frankl.SuffixFeedback.Valid D pay f \u2192\n      A + U \u2264 B \u2192\n        \u2200 (j : \u03b9) {v M s t budget : \u211d},\n          b j \u2264 y j \u2192\n            B - A - \u2211 i, f i + f j \u2264 budget \u2192\n              0 < M * s \u2192 v + M * s * b j \u2264 D j \u2192 min (y j) ((budget - v) / (M * s)) \u2264 t \u2192 b j \u2264 t",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hj",
+       "type": "Frankl.SuffixFeedback.Joint D pay U",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "Frankl.SuffixFeedback.Valid D pay f",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "A + U \u2264 B",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "b j \u2264 y j",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "B - A - \u2211 i, f i + f j \u2264 budget",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < M * s",
+       "type_truncated": false
+      },
+      {
+       "name": "hl",
+       "type": "v + M * s * b j \u2264 D j",
+       "type_truncated": false
+      },
+      {
+       "name": "hu",
+       "type": "min (y j) ((budget - v) / (M * s)) \u2264 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.FeedbackEntropy.range653",
+     "statement": "\u2200 {m n : \u2115},\n  m % 2 = 1 \u2192\n    15 \u2264 n \u2192\n      2 * n + 1 \u2264 m \u2192\n        (n = 15 \u2192 31 \u2264 m \u2192 m \u2264 559 \u2192 False) \u2192\n          (n = 15 \u2192 561 \u2264 m \u2192 m \u2264 599 \u2192 False) \u2192\n            (n = 15 \u2192 601 \u2264 m \u2192 m \u2264 651 \u2192 False) \u2192\n              (16 \u2264 n \u2192 33 \u2264 m \u2192 m \u2264 617 \u2192 False) \u2192\n                (16 \u2264 n \u2192 619 \u2264 m \u2192 m \u2264 639 \u2192 False) \u2192 (16 \u2264 n \u2192 641 \u2264 m \u2192 m \u2264 651 \u2192 False) \u2192 653 \u2264 m",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "odd",
+       "type": "m % 2 = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hn",
+       "type": "15 \u2264 n",
+       "type_truncated": false
+      },
+      {
+       "name": "hm",
+       "type": "2 * n + 1 \u2264 m",
+       "type_truncated": false
+      },
+      {
+       "name": "a",
+       "type": "n = 15 \u2192 31 \u2264 m \u2192 m \u2264 559 \u2192 False",
+       "type_truncated": false
+      },
+      {
+       "name": "b",
+       "type": "n = 15 \u2192 561 \u2264 m \u2192 m \u2264 599 \u2192 False",
+       "type_truncated": false
+      },
+      {
+       "name": "c",
+       "type": "n = 15 \u2192 601 \u2264 m \u2192 m \u2264 651 \u2192 False",
+       "type_truncated": false
+      },
+      {
+       "name": "d",
+       "type": "16 \u2264 n \u2192 33 \u2264 m \u2192 m \u2264 617 \u2192 False",
+       "type_truncated": false
+      },
+      {
+       "name": "e",
+       "type": "16 \u2264 n \u2192 619 \u2264 m \u2192 m \u2264 639 \u2192 False",
+       "type_truncated": false
+      },
+      {
+       "name": "f",
+       "type": "16 \u2264 n \u2192 641 \u2264 m \u2192 m \u2264 651 \u2192 False",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.FeedbackEntropy.total",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {b y : \u03b9 \u2192 \u211d} {H P : \u211d},\n  H \u2264 P + \u2211 i, b i \u2192 (\u2200 (i : \u03b9), b i \u2264 y i) \u2192 H \u2264 P + \u2211 i, y i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hH",
+       "type": "H \u2264 P + \u2211 i, b i",
+       "type_truncated": false
+      },
+      {
+       "name": "h",
+       "type": "\u2200 (i : \u03b9), b i \u2264 y i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.FeedbackEntropy.update",
+     "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {D f b y : \u03b9 \u2192 \u211d} {pay : \u03b9 \u2192 \u211d \u2192 Prop} {U A B : \u211d},\n  Frankl.SuffixFeedback.Joint D pay U \u2192\n    Frankl.SuffixFeedback.Valid D pay f \u2192\n      A + U \u2264 B \u2192\n        (\u2200 (i : \u03b9), b i \u2264 y i) \u2192\n          \u2200 (j : \u03b9) {t budget : \u211d},\n            B - A - \u2211 i, f i + f j \u2264 budget \u2192\n              ((\u2200 (i : \u03b9), b i \u2264 y i) \u2192 D j \u2264 budget \u2192 b j \u2264 t) \u2192 \u2200 (i : \u03b9), b i \u2264 if i = j then min (y j) t else y i",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hj",
+       "type": "Frankl.SuffixFeedback.Joint D pay U",
+       "type_truncated": false
+      },
+      {
+       "name": "hf",
+       "type": "Frankl.SuffixFeedback.Valid D pay f",
+       "type_truncated": false
+      },
+      {
+       "name": "hB",
+       "type": "A + U \u2264 B",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "\u2200 (i : \u03b9), b i \u2264 y i",
+       "type_truncated": false
+      },
+      {
+       "name": "ht",
+       "type": "B - A - \u2211 i, f i + f j \u2264 budget",
+       "type_truncated": false
+      },
+      {
+       "name": "localStep",
+       "type": "(\u2200 (i : \u03b9), b i \u2264 y i) \u2192 D j \u2264 budget \u2192 b j \u2264 t",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.discard_record",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] {R : I \u2192 J \u2192 \u211d} {\u03bd \u03bc : J \u2192 \u211d},\n  (\u2200 (i : I) (z : J), 0 \u2264 R i z) \u2192\n    (\u2200 (z : J), \u2211 i, R i z = \u03bd z) \u2192\n      (\u2200 (z : J), 0 < \u03bc z) \u2192\n        \u2211 i, Frankl.Information.term (\u2211 z, R i z) (\u2211 z, R i z * \u03bd z / \u03bc z) + \u2211 z, Frankl.Information.term (\u03bd z) (\u03bc z) \u2264\n          0",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hr",
+       "type": "\u2200 (i : I) (z : J), 0 \u2264 R i z",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bd",
+       "type": "\u2200 (z : J), \u2211 i, R i z = \u03bd z",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bc",
+       "type": "\u2200 (z : J), 0 < \u03bc z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.entropy_bound",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] {p : I \u2192 \u211d} {W : I \u2192 J \u2192 \u211d},\n  (\u2200 (i : I), 0 \u2264 p i) \u2192\n    (\u2200 (i : I) (z : J), 0 \u2264 W i z) \u2192\n      \u2200 {\u03bc : J \u2192 \u211d},\n        (\u2200 (z : J), 0 < \u03bc z) \u2192\n          (\u2200 (u : I \u00d7 I), 0 < Frankl.Information.overlap W \u03bc u) \u2192\n            (\u2200 (a : I), \u2211 z, W a z = 1) \u2192\n              2 * Frankl.Information.entropy p + \u2211 z, Frankl.Information.term (Frankl.Information.signal p W z) (\u03bc z) \u2264\n                Frankl.Information.entropy (Frankl.Information.returned p W) +\n                  \u2211 u, Frankl.Information.returned p W u * Real.log (Frankl.Information.overlap W \u03bc u)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : I), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "\u2200 (i : I) (z : J), 0 \u2264 W i z",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bc",
+       "type": "\u2200 (z : J), 0 < \u03bc z",
+       "type_truncated": false
+      },
+      {
+       "name": "hov",
+       "type": "\u2200 (u : I \u00d7 I), 0 < Frankl.Information.overlap W \u03bc u",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "\u2200 (a : I), \u2211 z, W a z = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.gibbs",
+     "statement": "\u2200 {I : Type u_1} [inst : Fintype I] {p q : I \u2192 \u211d},\n  (\u2200 (i : I), 0 \u2264 p i) \u2192\n    (\u2200 (i : I), 0 < q i) \u2192 \u2211 i, p i = 1 \u2192 \u2211 i, q i = 1 \u2192 0 \u2264 \u2211 i, Frankl.Information.term (p i) (q i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : I), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "\u2200 (i : I), 0 < q i",
+       "type_truncated": false
+      },
+      {
+       "name": "hp1",
+       "type": "\u2211 i, p i = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hq1",
+       "type": "\u2211 i, q i = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.joint_scale",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] {p : I \u2192 \u211d} {W : I \u2192 J \u2192 \u211d},\n  (\u2200 (i : I), 0 \u2264 p i) \u2192\n    (\u2200 (i : I) (z : J), 0 \u2264 W i z) \u2192\n      \u2200 (\u03bc : J \u2192 \u211d) (u : I \u00d7 I),\n        \u2211 z, Frankl.Information.joint p W u z * Frankl.Information.signal p W z / \u03bc z =\n          p u.1 * p u.2 * Frankl.Information.overlap W \u03bc u",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : I), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "\u2200 (i : I) (z : J), 0 \u2264 W i z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.joint_signal",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] {p : I \u2192 \u211d} {W : I \u2192 J \u2192 \u211d},\n  (\u2200 (i : I), 0 \u2264 p i) \u2192\n    (\u2200 (i : I) (z : J), 0 \u2264 W i z) \u2192 \u2200 (z : J), \u2211 u, Frankl.Information.joint p W u z = Frankl.Information.signal p W z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : I), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "\u2200 (i : I) (z : J), 0 \u2264 W i z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.joint_sum_right",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] {p : I \u2192 \u211d} {W : I \u2192 J \u2192 \u211d},\n  (\u2200 (i : I), 0 \u2264 p i) \u2192\n    (\u2200 (i : I) (z : J), 0 \u2264 W i z) \u2192 \u2200 (a : I) (z : J), \u2211 b, Frankl.Information.joint p W (a, b) z = p a * W a z",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : I), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "\u2200 (i : I) (z : J), 0 \u2264 W i z",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.log_sum",
+     "statement": "\u2200 {I : Type u_1} [inst : Fintype I] {p q : I \u2192 \u211d},\n  (\u2200 (i : I), 0 \u2264 p i) \u2192\n    (\u2200 (i : I), 0 \u2264 q i) \u2192\n      (\u2200 (i : I), 0 < p i \u2192 0 < q i) \u2192\n        Frankl.Information.term (\u2211 i, p i) (\u2211 i, q i) \u2264 \u2211 i, Frankl.Information.term (p i) (q i)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : I), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hq",
+       "type": "\u2200 (i : I), 0 \u2264 q i",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "\u2200 (i : I), 0 < p i \u2192 0 < q i",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.mark_bound",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] {p : I \u2192 \u211d} {W : I \u2192 J \u2192 \u211d},\n  (\u2200 (i : I), 0 \u2264 p i) \u2192\n    (\u2200 (i : I) (z : J), 0 \u2264 W i z) \u2192\n      \u2200 {\u03bc : J \u2192 \u211d},\n        (\u2200 (z : J), 0 < \u03bc z) \u2192\n          (\u2200 (u : I \u00d7 I), 0 < Frankl.Information.overlap W \u03bc u) \u2192\n            \u2211 u, Frankl.Information.term (Frankl.Information.returned p W u) (p u.1 * p u.2) +\n                \u2211 z, Frankl.Information.term (Frankl.Information.signal p W z) (\u03bc z) \u2264\n              \u2211 u, Frankl.Information.returned p W u * Real.log (Frankl.Information.overlap W \u03bc u)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : I), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "\u2200 (i : I) (z : J), 0 \u2264 W i z",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bc",
+       "type": "\u2200 (z : J), 0 < \u03bc z",
+       "type_truncated": false
+      },
+      {
+       "name": "hov",
+       "type": "\u2200 (u : I \u00d7 I), 0 < Frankl.Information.overlap W \u03bc u",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.mutual_eq_entropy",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] {p : I \u2192 \u211d} {W : I \u2192 J \u2192 \u211d},\n  (\u2200 (i : I), 0 \u2264 p i) \u2192\n    (\u2200 (i : I) (z : J), 0 \u2264 W i z) \u2192\n      (\u2200 (a : I), \u2211 z, W a z = 1) \u2192\n        \u2211 u, Frankl.Information.term (Frankl.Information.returned p W u) (p u.1 * p u.2) =\n          2 * Frankl.Information.entropy p - Frankl.Information.entropy (Frankl.Information.returned p W)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : I), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "\u2200 (i : I) (z : J), 0 \u2264 W i z",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "\u2200 (a : I), \u2211 z, W a z = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.mutual_le_log_overlap",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] {p : I \u2192 \u211d} {W : I \u2192 J \u2192 \u211d},\n  (\u2200 (i : I), 0 \u2264 p i) \u2192\n    (\u2200 (i : I) (z : J), 0 \u2264 W i z) \u2192\n      \u2200 {\u03bc : J \u2192 \u211d},\n        (\u2200 (z : J), 0 < \u03bc z) \u2192\n          (\u2200 (u : I \u00d7 I), 0 < Frankl.Information.overlap W \u03bc u) \u2192\n            \u2211 i, p i = 1 \u2192\n              (\u2200 (i : I), \u2211 z, W i z = 1) \u2192\n                \u2211 z, \u03bc z = 1 \u2192\n                  \u2211 u, Frankl.Information.term (Frankl.Information.returned p W u) (p u.1 * p u.2) \u2264\n                    \u2211 u, Frankl.Information.returned p W u * Real.log (Frankl.Information.overlap W \u03bc u)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : I), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "\u2200 (i : I) (z : J), 0 \u2264 W i z",
+       "type_truncated": false
+      },
+      {
+       "name": "h\u03bc",
+       "type": "\u2200 (z : J), 0 < \u03bc z",
+       "type_truncated": false
+      },
+      {
+       "name": "hov",
+       "type": "\u2200 (u : I \u00d7 I), 0 < Frankl.Information.overlap W \u03bc u",
+       "type_truncated": false
+      },
+      {
+       "name": "hp1",
+       "type": "\u2211 i, p i = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hw1",
+       "type": "\u2200 (i : I), \u2211 z, W i z = 1",
+       "type_truncated": false
+      },
+      {
+       "name": "hm1",
+       "type": "\u2211 z, \u03bc z = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.returned_marginal",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] {p : I \u2192 \u211d} {W : I \u2192 J \u2192 \u211d},\n  (\u2200 (i : I), 0 \u2264 p i) \u2192\n    (\u2200 (i : I) (z : J), 0 \u2264 W i z) \u2192\n      (\u2200 (a : I), \u2211 z, W a z = 1) \u2192 \u2200 (a : I), \u2211 b, Frankl.Information.returned p W (a, b) = p a",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hp",
+       "type": "\u2200 (i : I), 0 \u2264 p i",
+       "type_truncated": false
+      },
+      {
+       "name": "hW",
+       "type": "\u2200 (i : I) (z : J), 0 \u2264 W i z",
+       "type_truncated": false
+      },
+      {
+       "name": "h1",
+       "type": "\u2200 (a : I), \u2211 z, W a z = 1",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.returned_symm",
+     "statement": "\u2200 {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] {p : I \u2192 \u211d} {W : I \u2192 J \u2192 \u211d} (a b : I),\n  Frankl.Information.returned p W (a, b) = Frankl.Information.returned p W (b, a)",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.tangent",
+     "statement": "\u2200 {x y a b : \u211d},\n  0 \u2264 x \u2192\n    0 \u2264 y \u2192\n      0 < a \u2192 0 < b \u2192 (0 < x \u2192 0 < y) \u2192 x - a * y / b + x * (Real.log a - Real.log b) \u2264 Frankl.Information.term x y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "0 \u2264 x",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "0 \u2264 y",
+       "type_truncated": false
+      },
+      {
+       "name": "ha",
+       "type": "0 < a",
+       "type_truncated": false
+      },
+      {
+       "name": "hb",
+       "type": "0 < b",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < x \u2192 0 < y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    },
+    {
+     "name": "Frankl.Information.term_ge_sub",
+     "statement": "\u2200 {x y : \u211d}, 0 \u2264 x \u2192 0 \u2264 y \u2192 (0 < x \u2192 0 < y) \u2192 x - y \u2264 Frankl.Information.term x y",
+     "expanded_statement": null,
+     "expanded_statement_truncated": false,
+     "statement_truncated": false,
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "axioms_truncated": false,
+     "hypotheses": [
+      {
+       "name": "hx",
+       "type": "0 \u2264 x",
+       "type_truncated": false
+      },
+      {
+       "name": "hy",
+       "type": "0 \u2264 y",
+       "type_truncated": false
+      },
+      {
+       "name": "hs",
+       "type": "0 < x \u2192 0 < y",
+       "type_truncated": false
+      }
+     ],
+     "hypotheses_truncated": false
+    }
+   ],
+   "expanded_types_collected": true,
+   "complete": false
+  },
+  "paper_mappings": [
+   {
+    "source": "hexagon",
+    "id": "2612.10096",
+    "version": 1,
+    "results": [
+     {
+      "label": "Entropy of the tilted distribution",
+      "declaration": "Frankl.EmptyTilt.entropy",
+      "note": null,
+      "source_path": "formal/Frankl/EmptyTilt.lean",
+      "source_line": 115
+     },
+     {
+      "label": "Weighted entropy estimate under the diagonal bound",
+      "declaration": "Frankl.WeightedBit.estimate",
+      "note": null,
+      "source_path": "formal/Frankl/WeightedBit.lean",
+      "source_line": 87
+     },
+     {
+      "label": "Iteration under supplied hypotheses",
+      "declaration": "Frankl.FeedbackEntropy.iterate",
+      "note": null,
+      "source_path": "formal/Frankl/FeedbackEntropy.lean",
+      "source_line": 58
+     },
+     {
+      "label": "Final test under supplied hypotheses",
+      "declaration": "Frankl.FeedbackEntropy.final_test",
+      "note": null,
+      "source_path": "formal/Frankl/FeedbackEntropy.lean",
+      "source_line": 80
+     }
+    ],
+    "origin": "repository-documentation",
+    "reference": "formal/README.md",
+    "scope": "Partial formalization. These modules address the exceptional numerator and conditional entropy estimates. The 653-set bound also needs written reductions and numerical certificates outside Lean."
+   }
+  ],
+  "lean_files": 119,
+  "lean_lines": 19325,
+  "build_seconds": 47,
+  "build_targets": [
+   "Frankl.EmptyTilt",
+   "Frankl.WeightedBit",
+   "Frankl.FeedbackEntropy"
+  ],
+  "challenge_sorries": 0,
+  "checked_at": "2026-12-30T15:12:07Z",
+  "run": "https://github.com/pragyaangaur/paperlane/actions/runs/52776729198"
+ }
+}
