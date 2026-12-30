@@ -16,7 +16,8 @@ def main(prefix, subdirectory, destination, script, *arguments):
 
     @contextmanager
     def keep_on_success(*args, **kwargs):
-        selected = kwargs.get("prefix") == prefix
+        # One reviewed verifier uses TemporaryDirectory() with no arguments.
+        selected = not args and not kwargs if prefix == "@default" else kwargs.get("prefix") == prefix
         with temporary_directory(*args, **kwargs) as scratch:
             yield scratch
             if selected:
