@@ -12,7 +12,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["scripts/legacy_bundle.py", "scripts/verify_site.py", "paperlane/**", "data/**", ".github/workflows/deploy.yml"]
+    paths: ["Cargo.*", "src/**", "verifier-adapter/**", "scripts/**", "paperlane/**", "data/**", ".github/workflows/deploy.yml"]
   workflow_dispatch:
     inputs:
       incremental:
@@ -21,6 +21,7 @@ on:
         description: Skip deployment if this revision is already live
 
 permissions:
+  actions: read
   contents: read
 
 # One deploy at a time. GitHub keeps only the newest waiting run in a group, so a burst of
@@ -34,6 +35,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      actions: read
       pages: read
     outputs:
       deploy: ${{ steps.gate.outputs.deploy }}
@@ -44,9 +46,9 @@ jobs:
         with:
           ref: main
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
 
       # Scheduled Actions can arrive late. Use existing deployments as a second
       # signal without giving the site builder any write credentials.
@@ -56,7 +58,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python -m paperlane.labwatch heads
+        run: paperlane labwatch heads
 
       - name: Configure Pages
         id: pages
@@ -78,6 +80,10 @@ jobs:
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Test locally built code
+        if: steps.gate.outputs.deploy == 'true' && steps.cli.outputs.reused != 'true'
+        run: cargo test --locked --release
+
       - name: Build the site
         if: steps.gate.outputs.deploy == 'true'
         env:
@@ -85,14 +91,13 @@ jobs:
           PAPERLANE_GOATCOUNTER: ${{ vars.GOATCOUNTER_CODE }}
           PAPERLANE_REQUEST_API: ${{ vars.PAPERLANE_REQUEST_API }}
         run: |
-          python -m unittest
           PAPERLANE_DATA_REVISION="$(git rev-parse HEAD)"
           export PAPERLANE_DATA_REVISION
-          python -m paperlane build --out _site --base-url "${{ steps.pages.outputs.base_url }}"
+          paperlane build --out _site --base-url "${{ steps.pages.outputs.base_url }}"
           git rev-parse HEAD > _site/commit.txt
-          python scripts/verify_site.py _site
+          paperlane verify-site _site
           # The domain site serves /Paperlane/ outside this Pages project's routing.
-          python scripts/legacy_bundle.py _site "$RUNNER_TEMP/legacy.zip"
+          paperlane legacy-bundle _site "$RUNNER_TEMP/legacy.zip"
           mv "$RUNNER_TEMP/legacy.zip" "_site/legacy-$(git rev-parse HEAD).zip"
 
       - uses: actions/upload-pages-artifact@v5
@@ -143,9 +148,9 @@ jobs:
         with:
           ref: main
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
 
       - name: Check that today's issue is live
         env:
@@ -156,4 +161,4 @@ jobs:
             echo "Not the last scheduled run of the day ($STARTED), so no report."; exit 0
           fi
           sleep 60
-          python -m paperlane check --final --site "${{ needs.build.outputs.site || 'https://pragyaangaur.dev/paperlane' }}"
+          paperlane check --final --site "${{ needs.build.outputs.site || 'https://pragyaangaur.dev/paperlane' }}"

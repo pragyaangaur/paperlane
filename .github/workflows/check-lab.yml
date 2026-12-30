@@ -2,6 +2,9 @@ name: Check named lab theorems
 on:
   workflow_call:
     inputs:
+      cli_sha:
+        type: string
+        required: true
       project:
         type: string
         required: true
@@ -19,11 +22,14 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            paperlane
+            src
             scripts
-      - uses: actions/setup-python@v7
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
         with:
-          python-version: '3.12'
+          mode: worker
+          expected: ${{ inputs.cli_sha }}
       - name: Prepare isolated build runner
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
@@ -31,7 +37,7 @@ jobs:
       - name: Build named modules and inspect theorem dependencies
         env:
           JOB: ${{ inputs.project }}
-        run: python -m paperlane.labs build
+        run: paperlane labs build
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -50,9 +56,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
       - uses: actions/download-artifact@v8
         with:
           name: lab-${{ inputs.slot }}
@@ -61,7 +67,7 @@ jobs:
         env:
           JOB: ${{ inputs.project }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
-        run: bash scripts/publish-build-data.sh labs python -m paperlane.labs record
+        run: bash scripts/publish-build-data.sh labs paperlane labs record
       - name: Publish the latest results
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,70 @@
+name: Install Paperlane
+description: Use a tested release executable or compile the locked sources locally
+inputs:
+  mode:
+    description: "trusted for normal jobs, fresh for tests, worker for isolated Lean jobs"
+    default: trusted
+  verifiers:
+    description: Link the local CPython verifier adapter
+    default: "false"
+  archive-prefix:
+    description: Keep short-lived worker copies separate from tested releases
+    default: "worker-"
+  expected:
+    description: CLI digest output by this run's trusted planner
+    default: ""
+outputs:
+  name:
+    description: Source-specific archive name
+    value: ${{ steps.source.outputs.name }}
+  reused:
+    description: Whether a previous build was verified and installed
+    value: ${{ steps.install.outputs.reused }}
+  sha:
+    description: Digest to pass to unprivileged workers
+    value: ${{ steps.install.outputs.sha }}
+runs:
+  using: composite
+  steps:
+    - id: source
+      shell: bash
+      run: |
+        key=$(bash scripts/cli/source.sh)
+        echo "name=paperlane-linux-x64-$key" >> "$GITHUB_OUTPUT"
+    - id: trusted
+      if: inputs.mode == 'trusted'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        NAME: ${{ steps.source.outputs.name }}
+      run: |
+        file="$RUNNER_TEMP/tested-paperlane"
+        if timeout 30 bash scripts/cli/restore.sh main "$NAME" "$file"; then
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+        else
+          echo "No verified release available. Compiling locally."
+        fi
+    - id: worker
+      if: inputs.mode == 'worker' && inputs.expected != ''
+      uses: actions/download-artifact@v8
+      continue-on-error: true
+      with:
+        name: ${{ inputs.archive-prefix }}${{ steps.source.outputs.name }}
+        path: ${{ runner.temp }}/planned-cli
+    - id: install
+      shell: bash
+      env:
+        CLI_FILE: ${{ steps.trusted.outputs.file }}
+        EXPECTED: ${{ inputs.expected }}
+        WORKER: ${{ steps.worker.outcome }}
+        VERIFIERS: ${{ inputs.verifiers }}
+      run: |
+        if [[ $WORKER == success && $EXPECTED =~ ^[a-f0-9]{64}$ ]]; then
+          file="$RUNNER_TEMP/planned-cli/paperlane"
+          if printf '%s  %s\n' "$EXPECTED" "$file" | sha256sum -c - >/dev/null; then
+            export CLI_FILE="$file"
+          fi
+        fi
+        args=()
+        if [[ $VERIFIERS == true ]]; then args+=(--verifiers); fi
+        bash scripts/build-cli.sh "${args[@]}"

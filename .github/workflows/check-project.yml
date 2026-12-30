@@ -2,6 +2,9 @@ name: Check one Lean project
 on:
   workflow_call:
     inputs:
+      cli_sha:
+        type: string
+        required: true
       project:
         type: string
         required: true
@@ -27,9 +30,17 @@ jobs:
           ref: main
           persist-credentials: false
 
+      # Some reviewed third-party verifiers require Python.
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: '3.12'
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
+        with:
+          mode: worker
+          expected: ${{ inputs.cli_sha }}
+          verifiers: "true"
 
       - name: Check whether an automatic long retry is still due
         id: recheck
@@ -37,16 +48,7 @@ jobs:
         env:
           PROJECT: ${{ inputs.project }}
         run: |
-          python - <<'PYTHON'
-          import json, os
-          from paperlane import leancheck
-          job = json.loads(os.environ["PROJECT"])
-          results = leancheck.load("data/lean.json")
-          if not leancheck.long_retry_due(job, results.get(job["repo"])):
-              print("A newer result has superseded this automatic retry.")
-              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-                  print("superseded=true", file=out)
-          PYTHON
+          paperlane retry-due
 
       # Mathlib's compiled files take several gigabytes.
       - name: Free disk space
@@ -63,7 +65,7 @@ jobs:
           REPO: ${{ fromJSON(inputs.project).repo }}
           PROJECT: ${{ fromJSON(inputs.project).path }}
           REVISION: ${{ fromJSON(inputs.project).revision }}
-        run: python -m paperlane lean-run --repo "$REPO" --path "$PROJECT" --out result --minutes "${{ inputs.minutes }}" ${REVISION:+--revision "$REVISION"}
+        run: paperlane lean-run --repo "$REPO" --path "$PROJECT" --out result --minutes "${{ inputs.minutes }}" ${REVISION:+--revision "$REVISION"}
 
       - name: Keep the end of the log
         if: always() && steps.recheck.outputs.superseded != 'true'
@@ -90,9 +92,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
       - uses: actions/download-artifact@v8
         continue-on-error: true
         with:
@@ -114,7 +116,7 @@ jobs:
             kind=scoped
             extra=(--lean "data/scoped/$scope.json" --history "data/scoped/$scope-history.json")
           fi
-          bash scripts/publish-build-data.sh "$kind" python -m paperlane lean-record "${extra[@]}" --folder results --expect "$planned" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          bash scripts/publish-build-data.sh "$kind" paperlane lean-record "${extra[@]}" --folder results --expect "$planned" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
       # The parent workflow still triggers a final deployment as a fallback.
       - name: Refresh Pages without waiting for slower projects
         continue-on-error: true

@@ -19,6 +19,7 @@ on:
         required: false
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -30,6 +31,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'push')
     runs-on: ubuntu-24.04
     outputs:
+      cli_sha: ${{ steps.cli.outputs.sha }}
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
     steps:
@@ -37,9 +39,9 @@ jobs:
         with:
           ref: main
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
 
       - name: List the Lean projects to build
         id: plan
@@ -52,7 +54,16 @@ jobs:
         run: |
           extra=
           if [ "$TRIGGER" = "Hexagon ingestion" ]; then extra=--hexagon-feed; fi
-          python -m paperlane lean-plan --updates ${DAY:+--date "$DAY"} --force "$FORCE" ${REVISION:+--revision "$REVISION"} $extra
+          paperlane lean-plan --updates ${DAY:+--date "$DAY"} --force "$FORCE" ${REVISION:+--revision "$REVISION"} $extra
+      - name: Share the verified executable with this run's isolated workers
+        if: steps.plan.outputs.count != '0'
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: worker-${{ steps.cli.outputs.name }}
+          path: ${{ runner.temp }}/paperlane-bin/paperlane
+          retention-days: 1
+          overwrite: true
 
   build:
     needs: plan
@@ -66,6 +77,7 @@ jobs:
       actions: write
     uses: ./.github/workflows/check-project.yml
     with:
+      cli_sha: ${{ needs.plan.outputs.cli_sha }}
       project: ${{ toJSON(matrix) }}
       slot: ${{ strategy.job-index }}
       minutes: 90
@@ -76,16 +88,17 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
       # The code licence of every checked repository, so readers know whether they may reuse it.
       - name: Look up code licences
         id: licences
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash scripts/publish-build-data.sh licences python -m paperlane licenses
+        run: bash scripts/publish-build-data.sh licences paperlane licenses

@@ -17,6 +17,7 @@ on:
         required: false
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -28,6 +29,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     outputs:
+      cli_sha: ${{ steps.cli.outputs.sha }}
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
     steps:
@@ -35,16 +37,25 @@ jobs:
         with:
           ref: main
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
 
       - name: List the projects that ran out of time
         id: plan
         env:
           FORCE: ${{ inputs.force }}
           REVISION: ${{ inputs.revision }}
-        run: python -m paperlane lean-plan --long --force "$FORCE" ${REVISION:+--revision "$REVISION"}
+        run: paperlane lean-plan --long --force "$FORCE" ${REVISION:+--revision "$REVISION"}
+      - name: Share the verified executable with this run's isolated workers
+        if: steps.plan.outputs.count != '0'
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: worker-${{ steps.cli.outputs.name }}
+          path: ${{ runner.temp }}/paperlane-bin/paperlane
+          retention-days: 1
+          overwrite: true
 
   build:
     needs: plan
@@ -63,6 +74,7 @@ jobs:
       cancel-in-progress: false
     uses: ./.github/workflows/check-project.yml
     with:
+      cli_sha: ${{ needs.plan.outputs.cli_sha }}
       project: ${{ toJSON(matrix) }}
       slot: ${{ strategy.job-index }}
       minutes: 300

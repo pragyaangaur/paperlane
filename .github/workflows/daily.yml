@@ -25,6 +25,7 @@ on:
 
 # This workflow only fetches and commits. Deploy site runs after it and publishes the site.
 permissions:
+  actions: read
   contents: write
 
 concurrency:
@@ -39,12 +40,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
 
-      - name: Test
-        run: python -m unittest
+      - name: Test locally built code
+        if: steps.cli.outputs.reused != 'true'
+        run: cargo test --locked --release
 
       - name: Ingest arXiv announcement
         id: fetch
@@ -56,11 +58,11 @@ jobs:
           API_DATE: ${{ inputs.api_date }}
         run: |
           if [ -n "$API_DATE" ]; then
-            python -m paperlane fetch --api-date "$API_DATE"
+            paperlane fetch --api-date "$API_DATE"
           else
             # arXiv sometimes publishes the feed hours late, so an empty weekday feed is read
             # again every 15 minutes for up to three hours.
-            python -m paperlane fetch --wait 180
+            paperlane fetch --wait 180
           fi
 
       - name: Commit announcement metadata

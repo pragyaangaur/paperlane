@@ -32,7 +32,7 @@ The bounded build queue mixes both source backlogs with changed repositories and
 
 [Lab releases](https://pragyaangaur.dev/paperlane/labs.html) tracks selected named results in [OpenAI math](https://github.com/openai/math) and [Anthropic formal-math](https://github.com/anthropics/formal-math). The scheduled workflow requests a check every 15 minutes. Site deployments also compare the upstream commits and request a scan if either has changed. GitHub may delay runs, and builds can take hours. A change in a tracked source tree triggers a fresh checkout at the observed commit.
 
-Paperlane uses the OpenAI manifest for plane coloring, Euclidean and spherical Ramsey theory, and perfect matching entropy. It reads Anthropic's comparator declarations for invariant subspaces and zeta zeros. New declarations in these topics enter automatically. Paperlane also picks up new OpenAI declarations in topology, category theory, set theory and measure theory, plus selected new topic folders in both repositories. See [the subject list](paperlane/labs.py). Other topics require review. The first observation establishes a baseline. A newly observed name may be a rename.
+Paperlane uses the OpenAI manifest for plane coloring, Euclidean and spherical Ramsey theory, and perfect matching entropy. It reads Anthropic's comparator declarations for invariant subspaces and zeta zeros. New declarations in these topics enter automatically. Paperlane also picks up new OpenAI declarations in topology, category theory, set theory and measure theory, plus selected new topic folders in both repositories. See [the subject list](src/labs.rs). Other topics require review. The first observation establishes a baseline. A newly observed name may be a rename.
 
 The [lab RSS feed](https://pragyaangaur.dev/paperlane/labs.xml) lists the last 60 checks, including incomplete outcomes. The receipt URL identifies each item. Baseline and repeat checks are labeled separately.
 
@@ -60,23 +60,26 @@ Repository results remain at `lean/<owner>/<repo>.html` and badge SVGs at `lean/
 
 ## Run locally
 
-Python 3.12+ is sufficient for normal ingestion, rendering and tests. Full PDF discovery optionally uses Poppler's `pdftotext`. Checking GitHub repositories requires Git and elan; tests run offline.
+Use a current stable Rust toolchain and Cargo from the repository root. Cargo downloads the locked dependencies on the first build. The tests and static site build work offline once the dependencies are available.
 
 ```sh
-python -m unittest
-python -m paperlane build --out _site
-python -m http.server 8000 --directory _site
+cargo build --release --locked
+cargo test --locked
+export PATH="$PWD/target/release:$PATH"
+paperlane build --out _site
 ```
+
+Serve `_site` with a local HTTP server on port 8000. For another address, pass `--base-url` when building. Full PDF discovery uses Poppler's `pdftotext` when available. The GitHub integration uses Git and the GitHub CLI. Run third-party Lean builds only on isolated, disposable workers. Those need elan and, for some author scripts, CPython and the [separate verifier adapter](docs/rust-migration.md).
 
 ```sh
 # Ingest metadata and discover public Lean artifacts.
-python -m paperlane fetch
-python -m paperlane hexagon-fetch
-python -m paperlane discover
+paperlane fetch
+paperlane hexagon-fetch
+paperlane discover
 # Check a particular manuscript's links.
-python -m paperlane discover --arxiv-id 2612.29353
+paperlane discover --arxiv-id 2612.29353
 # Schedule pending and changed projects.
-python -m paperlane lean-plan --updates
+paperlane lean-plan --updates
 # Run a one-off check without adding it to the catalogue (maintainer)
 gh workflow run paper-check.yml -f paper=https://arxiv.org/abs/2612.02508v2
 ```

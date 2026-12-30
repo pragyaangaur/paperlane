@@ -2,7 +2,7 @@
 
 Use this compact export to show a check beside a paper or join your catalogue to Paperlane. Each line represents one paper and one matching repository result. A repository can occur on several papers. Use the triple `(source, id, repo)` as the key and `record_url` to detect a new observation. Replace your snapshot on each successful import so corrected links disappear.
 
-The [manifest](https://pragyaangaur.dev/paperlane/lean/v1/manifest.json) describes the current [JSON Lines file](https://pragyaangaur.dev/paperlane/lean/v1/builds.jsonl). Save both for reproducibility. The files change on deployment. To regenerate the rows, check out the manifest's Paperlane Git revision and run `python3 -m paperlane build --base-url <base_url>` with the recorded base URL. Local builds can have a null revision.
+The [manifest](https://pragyaangaur.dev/paperlane/lean/v1/manifest.json) describes the current [JSON Lines file](https://pragyaangaur.dev/paperlane/lean/v1/builds.jsonl). Save both for reproducibility. The files change on deployment. To regenerate the rows, check out the manifest's Paperlane Git revision and run `paperlane build --base-url <base_url>` with the recorded base URL. Set `PAPERLANE_DATA_REVISION` to the commit hash to include it in the manifest. For historical revisions, use the build command in the README at that revision.
 
 ## Import with Python
 

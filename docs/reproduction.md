@@ -1,10 +1,10 @@
 # Rebuilding Lean projects, 28 December 2026
 
-Run `python3 -m paperlane.reproduction` in the repository root. Python's standard library is sufficient. The [study](https://pragyaangaur.dev/paperlane/reproducibility.html) renders the same calculation. Its inputs remain fixed when the catalogue updates.
+Run `cargo run --locked --release -- reproduction` in the repository root. The [study](https://pragyaangaur.dev/paperlane/reproducibility.html) renders the same calculation. Its inputs remain fixed when the catalogue updates.
 
 ## Inputs
 
-Both files in `data/snapshots/2026-12-28-b23183428851.*` come from [revision b23183428851](https://github.com/pragyaangaur/paperlane/tree/b23183428851b53474e3a2db033bbb7df99c76a6). To independently reconstruct the inputs, use a separate clean checkout at that revision and run
+Both files in `data/snapshots/2026-12-28-b23183428851.*` come from [revision b23183428851](https://github.com/pragyaangaur/paperlane/tree/b23183428851b53474e3a2db033bbb7df99c76a6). To independently reconstruct the inputs, use a separate clean checkout at that revision. It predates the Rust migration and uses the following Python commands
 
 ```sh
 PAPERLANE_DATA_REVISION=$(git rev-parse HEAD) python3 -m paperlane build --out _site --base-url https://pragyaangaur.dev/paperlane

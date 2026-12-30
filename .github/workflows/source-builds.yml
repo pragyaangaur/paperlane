@@ -14,6 +14,7 @@ on:
         required: false
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -25,20 +26,30 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     outputs:
+      cli_sha: ${{ steps.cli.outputs.sha }}
       count: ${{ steps.plan.outputs.count }}
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
       - name: Plan versioned source builds
         id: plan
         env:
           ID: ${{ inputs.identifier }}
-        run: python -m paperlane artifact-plan ${ID:+--id "$ID"}
+        run: paperlane artifact-plan ${ID:+--id "$ID"}
+      - name: Share the verified executable with this run's isolated workers
+        if: steps.plan.outputs.count != '0'
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: worker-${{ steps.cli.outputs.name }}
+          path: ${{ runner.temp }}/paperlane-bin/paperlane
+          retention-days: 1
+          overwrite: true
 
   build:
     needs: plan
@@ -56,9 +67,17 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      # Some reviewed third-party verifiers require Python.
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: '3.12'
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
+        with:
+          mode: worker
+          expected: ${{ needs.plan.outputs.cli_sha }}
+          verifiers: "true"
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
       - name: Install elan
@@ -68,7 +87,7 @@ jobs:
           ID: ${{ matrix.id }}
           PROJECT: ${{ matrix.path }}
           MINUTES: ${{ inputs.minutes || matrix.minutes || '90' }}
-        run: python -m paperlane artifact-run --id "$ID" --path "$PROJECT" --out result --minutes "$MINUTES"
+        run: paperlane artifact-run --id "$ID" --path "$PROJECT" --out result --minutes "$MINUTES"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -83,13 +102,14 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
       - uses: actions/download-artifact@v8
         continue-on-error: true
         with:
@@ -98,4 +118,4 @@ jobs:
       - name: Publish source archive checks
         env:
           PLAN: ${{ needs.plan.outputs.matrix }}
-        run: bash scripts/publish-build-data.sh source python -m paperlane artifact-record --folder results --expect "$PLAN" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: bash scripts/publish-build-data.sh source paperlane artifact-record --folder results --expect "$PLAN" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

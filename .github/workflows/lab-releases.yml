@@ -19,12 +19,14 @@ concurrency:
   group: lab-release-checks-${{ inputs.publisher }}
   cancel-in-progress: false
 permissions:
+  actions: read
   contents: read
 jobs:
   plan:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
+      cli_sha: ${{ steps.cli.outputs.sha }}
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
     steps:
@@ -33,20 +35,32 @@ jobs:
           ref: main
           persist-credentials: false
           sparse-checkout: |
-            paperlane
+            /Cargo.toml
+            /Cargo.lock
+            /src/
+            scripts
             data/lab-checks.json
             data/lab-releases.json
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
           LAB_REPO: ${{ inputs.publisher }}
           LAB_REVISION: ${{ inputs.revision }}
           RETRY: ${{ inputs.retry }}
-        run: python -m paperlane.labs plan
+        run: paperlane labs plan
+      - name: Share the verified executable with this run's isolated workers
+        if: steps.plan.outputs.count != '0'
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: worker-${{ steps.cli.outputs.name }}
+          path: ${{ runner.temp }}/paperlane-bin/paperlane
+          retention-days: 1
+          overwrite: true
 
   check:
     needs: plan
@@ -60,5 +74,6 @@ jobs:
       actions: write
     uses: ./.github/workflows/check-lab.yml
     with:
+      cli_sha: ${{ needs.plan.outputs.cli_sha }}
       project: ${{ toJSON(matrix) }}
       slot: ${{ strategy.job-index }}
