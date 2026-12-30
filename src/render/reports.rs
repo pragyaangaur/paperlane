@@ -178,6 +178,12 @@ pub(super) fn theorem_report_html(r: &V) -> String {
         )
     }
     let theorems = report["rows"].list();
+    // The browser searches the text inside each details element. Include the
+    // paper's label only when this receipt gives an unambiguous correspondence.
+    let mapped = match r["paper_mappings"].list() {
+        [paper] if !modules => paper["results"].list(),
+        _ => &[],
+    };
     let mut names = HashMap::new();
     for t in theorems {
         *names.entry(t.s("name")).or_insert(0) += 1;
@@ -236,8 +242,16 @@ pub(super) fn theorem_report_html(r: &V) -> String {
             }
         }
         let name = t.s("name");
+        let mut labels = mapped.iter().filter(|row| row["declaration"] == name);
         let label = if modules {
             format!("{} · {name}", t.s("module"))
+        } else if let Some(row) = labels.next()
+            && labels.next().is_none()
+            && names[name] == 1
+            && row.has("label")
+            && row["label"] != name
+        {
+            format!("{} · {name}", row.s("label"))
         } else {
             name.to_owned()
         };
@@ -263,7 +277,11 @@ pub(super) fn theorem_report_html(r: &V) -> String {
         report["total"]
     );
     out += if report["selection"] == "author-prioritised" {
-        "with author-mapped declarations first. "
+        if lc::report_priority(r).is_empty() {
+            "with author-mapped declarations first. "
+        } else {
+            "with previously documented names first. "
+        }
     } else {
         "in alphabetical order. "
     };

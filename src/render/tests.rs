@@ -372,6 +372,27 @@ fn citations_exclude_unverifiable_sources_and_preserve_scope() -> Result<()> {
 }
 
 #[test]
+fn searchable_paper_label_needs_a_unique_compiled_declaration() {
+    let mut r = result("builds");
+    r["theorem_report"] =
+        json!({"total":52,"rows":[{"name":"Demo.main","statement":"True","axioms":[]}]});
+    let mapping = json!({"results":[
+        {"label":"Theorem 1.1 <full>","declaration":"Demo.main"},
+        {"label":"Missing result","declaration":"Demo.missing"}
+    ]});
+    r["paper_mappings"] = json!([mapping]);
+    let html = theorem_report_html(&r);
+    assert!(html.contains(r#"id="theorem-Demo.main""#));
+    assert!(html.contains("Theorem 1.1 &lt;full&gt; · Demo.main"));
+    assert!(!html.contains("Missing result"));
+    r["paper_mappings"] = json!([mapping, mapping]);
+    assert!(!theorem_report_html(&r).contains("Theorem 1.1"));
+    r["paper_mappings"] = json!([mapping]);
+    r["theorem_report"]["separate_modules"] = json!(["Demo"]);
+    assert!(!theorem_report_html(&r).contains("Theorem 1.1"));
+}
+
+#[test]
 fn theorem_and_mapping_scope_distinguish_partial_reports() {
     let mut r = result("sorry");
     r["theorem_report"] = json!({"total":2,"rows":[{"name":"Demo.a","statement":"True","expanded_statement":"∀ P, P → P","axioms":[]},{"name":"Demo.b","statement":"False","axioms":["custom","sorryAx"]}]});
