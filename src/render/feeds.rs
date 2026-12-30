@@ -152,7 +152,15 @@ impl Site<'_> {
                     };
                     let discovery = links.clone().next().map(|g| &g["discovery"]);
                     let mut row = json!({"repo":repo,"url":format!("https://github.com/{repo}"),"page":format!("{base}/lean/{key}.html"),"badge":format!("{base}/lean/{key}.svg"),"label":label(r),"linked_version":linked,"discovery":discovery,"license":select(&licences[repo],&["spdx","name","url","checked_at"])});
-                    row.extend_fields(select(r, LEAN_FIELDS));
+                    // A repository can appear under many papers. Carry its exact
+                    // project key here and borrow the report only when encoding.
+                    for &field in LEAN_FIELDS {
+                        row[field] = if field == "theorem_report" {
+                            V::String(key.to_owned())
+                        } else {
+                            r[field].clone()
+                        };
+                    }
                     row.extend_fields(receipt_urls(
                         base,
                         &lc::evidence_record(repo, r, false).0,
@@ -370,7 +378,10 @@ impl Site<'_> {
         let arxiv = self.by_source("arxiv", days, results, licences, history);
         let hex = self.by_source("hexagon", hex_days, results, licences, history);
         for (source, prefix, data) in [("arxiv", "", &arxiv), ("hexagon", "hexagon-", &hex)] {
-            self.write(format!("lean/{prefix}papers.json"), pretty(data)?)?;
+            self.write(
+                format!("lean/{prefix}papers.json"),
+                source_json(data, results)?,
+            )?;
             self.write(
                 format!("lean/{prefix}feed.xml"),
                 self.feed(source, &[data], &V::Null)?,
@@ -561,3 +572,29 @@ const LEAN_FIELDS: &[&str] = &[
     "build_errors",
     "staged_build",
 ];
+
+fn source_json(index: &V, results: &V) -> Result<String> {
+    crate::encoding::pretty_resolved(index, &|depth, field, key| {
+        // Only papers.<id>.repos[<index>].theorem_report holds a reference.
+        // Nested fields of the original evidence must pass through untouched.
+        if depth != 4 || field != "theorem_report" {
+            return Ok(None);
+        }
+        let Some(row) = key.as_str().and_then(|k| results.get(k)) else {
+            anyhow::bail!("Unknown project in source index: {key}")
+        };
+        Ok(Some(&row["theorem_report"]))
+    })
+}
+
+#[test]
+fn source_json_borrows_the_exact_project_and_preserves_the_wire_format() -> Result<()> {
+    let report = json!({"rows":[{"name":"∀ x","theorem_report":"unchanged"}]});
+    let results = json!({"a/b":{},"_projects/scoped":{"theorem_report":report}});
+    let index = json!({"papers":{"x":{"repos":[{"theorem_report":"a/b"},{"theorem_report":"_projects/scoped"}]}}});
+    let full =
+        json!({"papers":{"x":{"repos":[{"theorem_report":null},{"theorem_report":report}]}}});
+    assert_eq!(source_json(&index, &results)?, pretty(&full)?);
+    assert!(source_json(&index, &json!({})).is_err());
+    Ok(())
+}

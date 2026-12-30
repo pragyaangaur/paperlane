@@ -19,6 +19,7 @@ pub fn dump(value: &Value, indent: Option<usize>, ascii: bool, sorted: bool) -> 
         out: String::new(),
         indent,
         sorted,
+        resolve: None,
     };
     encoder.value(value, 0)?;
     if !ascii || (encoder.out.is_ascii() && !encoder.out.contains('\x7f')) {
@@ -34,12 +35,27 @@ pub fn dump(value: &Value, indent: Option<usize>, ascii: bool, sorted: bool) -> 
     }
     Ok(out)
 }
-struct Encoder {
+// A large field shared across rows can be borrowed at serialization time.
+// The callback receives the nesting level, field name and local value.
+type Resolve<'a> = dyn Fn(usize, &str, &Value) -> Result<Option<&'a Value>> + 'a;
+pub(crate) fn pretty_resolved<'a>(value: &Value, resolve: &'a Resolve<'a>) -> Result<String> {
+    let mut encoder = Encoder {
+        out: String::new(),
+        indent: Some(1),
+        sorted: false,
+        resolve: Some(resolve),
+    };
+    encoder.value(value, 0)?;
+    encoder.out.push('\n');
+    Ok(encoder.out)
+}
+struct Encoder<'a> {
     out: String,
     indent: Option<usize>,
     sorted: bool,
+    resolve: Option<&'a Resolve<'a>>,
 }
-impl Encoder {
+impl Encoder<'_> {
     fn separator(&mut self, depth: usize, comma: bool) {
         if comma {
             self.out.push(',')
@@ -70,7 +86,11 @@ impl Encoder {
                     self.out.push_str(&serde_json::to_string(k)?);
                     self.out
                         .push_str(if self.indent.is_some() { ": " } else { ":" });
-                    self.value(v, d + 1)?;
+                    let field = match self.resolve {
+                        Some(resolve) => resolve(d, k, v)?.unwrap_or(v),
+                        None => v,
+                    };
+                    self.value(field, d + 1)?;
                 }
                 if !map.is_empty() {
                     self.separator(d, false)
