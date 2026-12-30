@@ -4,7 +4,6 @@ use anyhow::{Context, Result, ensure};
 use serde_json::{Value as V, json};
 use sha2::{Digest, Sha256};
 use std::{
-    collections::HashMap,
     fs,
     path::{Path, PathBuf},
 };
@@ -45,6 +44,23 @@ fn each(data: &mut V, path: &Path, mut f: impl FnMut(&mut V) -> Result<()>) -> R
     Ok(())
 }
 pub fn load(path: &Path) -> Result<V> {
+    read_index(path, |value| value)
+}
+
+/// Read-only input for the planner and discovery. They check whether a report
+/// has rows and whether expanded types were collected, but don't use the
+/// declarations. Keep one real row if present, never write this projection.
+pub fn planning_index(path: &Path) -> Result<V> {
+    read_index(path, |mut report| {
+        if let Some(rows) = report.get_mut("rows").and_then(V::as_array_mut) {
+            rows.truncate(1);
+            rows.shrink_to_fit();
+        }
+        report
+    })
+}
+
+fn read_index(path: &Path, project: impl Fn(V) -> V) -> Result<V> {
     if !path.try_exists()? {
         return Ok(json!({}));
     }
@@ -52,7 +68,6 @@ pub fn load(path: &Path) -> Result<V> {
     if !index(path) {
         return Ok(data);
     }
-    let mut cache = HashMap::<String, V>::new();
     each(&mut data, path, |row| {
         if let Some(d) = row.get(REF) {
             let digest = d.as_str().context("Invalid theorem report digest")?;
@@ -61,16 +76,15 @@ pub fn load(path: &Path) -> Result<V> {
                 row.get(REPORT).is_none(),
                 "Ambiguous inline and external theorem report"
             );
-            if !cache.contains_key(digest) {
-                let bytes = fs::read(&source)?;
-                ensure!(
-                    hex::encode(Sha256::digest(&bytes)) == digest,
-                    "Theorem report checksum mismatch in {}",
-                    source.display()
-                );
-                cache.insert(digest.into(), serde_json::from_slice(&bytes)?);
-            }
-            let report = cache[digest].clone();
+            // Move the document into the row. Retaining a cache of every
+            // expanded report also kept a second copy of almost the entire index.
+            let bytes = fs::read(&source)?;
+            ensure!(
+                hex::encode(Sha256::digest(&bytes)) == digest,
+                "Theorem report checksum mismatch in {}",
+                source.display()
+            );
+            let report = project(serde_json::from_slice(&bytes)?);
             row.as_object_mut().unwrap().shift_remove(REF);
             row[REPORT] = report;
         }
@@ -118,6 +132,35 @@ pub fn write(path: &Path, records: &V, create: bool, history: bool) -> Result<()
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn planning_preserves_queue_decisions_and_authenticates_every_report() -> Result<()> {
+        let tmp = tempfile::tempdir()?;
+        let p = tmp.path().join("lean.json");
+        let mut data = json!({});
+        for (repo, expanded, rows) in [
+            ("a/old", false, json!(["x".repeat(5000), "y"])),
+            ("a/new", true, json!(["x".repeat(5000), "y"])),
+            ("a/empty", false, json!([])),
+        ] {
+            data[repo] = json!({"repo":repo,"status":"builds","external_inputs":[],
+                "theorem_report":{"expanded_types_collected":expanded,"rows":rows,"note":"x".repeat(4200)}});
+        }
+        write(&p, &data, true, false)?;
+        let projected = planning_index(&p)?;
+        assert_eq!(
+            projected["a/old"][REPORT]["rows"].as_array().unwrap().len(),
+            1
+        );
+        assert_eq!(
+            crate::leancheck::plan_evidence(&data, &[]),
+            crate::leancheck::plan_evidence(&projected, &[])
+        );
+        assert_eq!(load(&p)?, data);
+        let index = read_json(&p)?;
+        fs::write(blob(&p, index["a/new"][REF].as_str().unwrap())?, "{}")?;
+        assert!(planning_index(&p).is_err());
+        Ok(())
+    }
     #[test]
     fn round_trip() -> Result<()> {
         let tmp = tempfile::tempdir()?;

@@ -684,7 +684,7 @@ impl Site<'_> {
         self.write("lean/catalogue.json", pretty(&catalogue)?)
     }
 
-    fn static_pages(&self, days: &V, paths: &[String], cards: &[V]) -> Result<()> {
+    fn static_pages(&self, latest: &V, paths: &[String], cards: &[V]) -> Result<()> {
         let base = self.base;
         let study = reproduction::article(&reproduction::load()?);
         self.write(
@@ -702,9 +702,8 @@ impl Site<'_> {
         )?;
         self.write(
             "latest.json",
-            spaced(
-                &json!({"date":days[0]["date"],"catalogue":format!("{base}/lean/catalogue.json")}),
-            ) + "\n",
+            spaced(&json!({"date":latest,"catalogue":format!("{base}/lean/catalogue.json")}))
+                + "\n",
         )?;
         self.write("llms.txt",format!(r###"# Paperlane
 
@@ -792,15 +791,15 @@ pub fn build(
     requested: &V,
 ) -> Result<()> {
     build_owned(
-        days,
+        days.clone(),
         out,
         base,
         goatcounter,
         lean.clone(),
         licences,
         history.clone(),
-        hex_data,
-        discovered,
+        hex_data.clone(),
+        discovered.clone(),
         source_builds,
         requested,
     )
@@ -809,15 +808,15 @@ pub fn build(
 /// Stage the entire tree before replacing a previous Paperlane build.
 #[allow(clippy::too_many_arguments)]
 pub fn build_owned(
-    days: &V,
+    days: V,
     out: &Path,
     base: &str,
     goatcounter: &str,
     mut lean: V,
     licences: &V,
     mut history: V,
-    hex_data: &V,
-    discovered: &V,
+    hex_data: V,
+    discovered: V,
     source_builds: &V,
     requested: &V,
 ) -> Result<()> {
@@ -883,15 +882,19 @@ pub fn build_owned(
         notes: lc::load(Path::new("data/lean_notes.json"))?,
     };
     site.write(".nojekyll", "")?;
+    let latest = days[0]["date"].clone();
+    let mut arxiv = crate::into_rows(days);
+    arxiv.extend(crate::into_rows(lc::registered()?));
+    let mut hex = crate::into_rows(hexagon::days(&hex_data));
+    drop(hex_data);
     let requests = paper_requests::days(requested);
-    let discovered = discovered.list().iter().chain(requests.list());
-    let mut arxiv = days.list().to_vec();
-    arxiv.extend_from_slice(lc::registered()?.list());
-    let mut hex = hexagon::days(hex_data).list().to_vec();
-    for d in discovered {
+    for d in crate::into_rows(discovered)
+        .into_iter()
+        .chain(crate::into_rows(requests))
+    {
         match d.s("source") {
-            "arxiv" => arxiv.push(d.clone()),
-            "hexagon" => hex.push(d.clone()),
+            "arxiv" => arxiv.push(d),
+            "hexagon" => hex.push(d),
             _ => (),
         }
     }
@@ -942,6 +945,7 @@ pub fn build_owned(
         &history,
         source_builds,
     )?;
+    drop(all);
     site.catalogue(&entries, &lean)?;
     let snapshots = site.dataset(&entries, &lean, licences)?;
     site.overview(&entries, &lean, &history, source_builds, &snapshots)?;
@@ -956,7 +960,7 @@ pub fn build_owned(
         ]
         .map(String::from),
     );
-    site.static_pages(days, &paths, &cards)?;
+    site.static_pages(&latest, &paths, &cards)?;
     let old = stage.path().join("previous");
     if out.exists() {
         fs::rename(out, &old)?

@@ -250,18 +250,18 @@ fn names(jobs: &[V]) -> Vec<String> {
         .collect()
 }
 fn lean_plan(root: &Path, p: Plan, token: Option<&str>) -> Result<Vec<V>> {
-    let mut arxiv = rows(&load_days(root)?).to_vec();
-    arxiv.extend_from_slice(rows(&lc::registered()?));
-    let mut hex = rows(&hexagon::days(&hexagon::load(&p.sources.hexagon)?)).to_vec();
+    let mut arxiv = paperlane::into_rows(load_days(root)?);
+    arxiv.extend(paperlane::into_rows(lc::registered()?));
+    let mut hex = paperlane::into_rows(hexagon::days(&hexagon::load(&p.sources.hexagon)?));
     for days in [
         discovery::days(&discovery::load(&p.sources.discovery)?),
         requests::days(&requests::load(Path::new(REQUESTS))?),
     ] {
-        for d in rows(&days) {
+        for d in paperlane::into_rows(days) {
             if d["source"] == "arxiv" {
-                arxiv.push(d.clone())
+                arxiv.push(d)
             } else if d["source"] == "hexagon" {
-                hex.push(d.clone())
+                hex.push(d)
             }
         }
     }
@@ -271,7 +271,7 @@ fn lean_plan(root: &Path, p: Plan, token: Option<&str>) -> Result<Vec<V>> {
     let split = arxiv.len();
     arxiv.extend(hex);
     let mut days = V::Array(arxiv);
-    let results = lc::load(&p.sources.lean)?;
+    let results = report_store::planning_index(&p.sources.lean)?;
     lc::canonicalize(&mut days, &results);
     let forced = p
         .force
@@ -536,7 +536,7 @@ fn main() -> Result<()> {
                 &sources.discovery,
                 &load_days(&data)?,
                 &hexagon::load(&sources.hexagon)?,
-                &lc::load(&sources.lean)?,
+                &report_store::planning_index(&sources.lean)?,
                 token,
                 limit,
                 &arxiv_id,
@@ -563,16 +563,17 @@ fn main() -> Result<()> {
             {
                 base.insert(4, 's')
             }
+            let discovered = discovery::days(&discovery::load(&sources.discovery)?);
             render::build_owned(
-                &days,
+                days,
                 &out,
                 &base,
                 &goatcounter,
                 lean,
                 &licenses::load(&licenses)?,
                 lc::load(&history)?,
-                &hexagon::load(&sources.hexagon)?,
-                &discovery::days(&discovery::load(&sources.discovery)?),
+                hexagon::load(&sources.hexagon)?,
+                discovered,
                 &lc::load(&artifacts)?,
                 &requests::load(Path::new(REQUESTS))?,
             )?;

@@ -129,3 +129,11 @@ pub fn quote_path(text: &str) -> String {
 pub mod maintenance;
 pub mod similarity;
 pub mod supplements;
+
+/// Take the rows of a temporary JSON array without cloning nested papers.
+pub fn into_rows(array: Value) -> Vec<Value> {
+    match array {
+        Value::Array(rows) => rows,
+        _ => Vec::new(),
+    }
+}
