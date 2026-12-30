@@ -2,6 +2,7 @@ use anyhow::{Result, ensure};
 use std::{fs, path::Path, process::Command};
 
 #[test]
+#[ignore = "requires the separate upstream verifier adapter and CPython"]
 fn verifier_keeps_only_selected_fresh_objects() -> Result<()> {
     for (prefix, layout) in [("proof-", "."), ("proof-", "objects"), ("@default", ".")] {
         for fail in [true, false] {

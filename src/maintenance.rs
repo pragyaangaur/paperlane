@@ -284,20 +284,8 @@ pub fn collect(start: Option<NaiveDate>, end: Option<NaiveDate>) -> Result<()> {
     replace(path, crate::canonical(&history)?.as_bytes())
 }
 
-// These reviewed upstream Python verifiers remove fresh objects at context
-// exit. Supply one Rust-owned scratch path through their existing Python
-// context manager API. Never alter the checked-out verifier on disk.
-const AUTHOR_CONTEXT: &str = r#"import contextlib, runpy, sys, tempfile, os
-prefix, scratch = sys.argv[1:3]
-sys.argv = sys.argv[3:]
-sys.path[0] = os.path.dirname(sys.argv[0])
-original = tempfile.TemporaryDirectory
-def temporary(*a, **kw):
-    selected = (not a and not kw) if prefix == '@default' else kw.get('prefix') == prefix
-    return contextlib.nullcontext(scratch) if selected else original(*a, **kw)
-tempfile.TemporaryDirectory = temporary
-runpy.run_path(sys.argv[0], run_name='__main__')
-"#;
+// Only reviewed external verifiers need the separate CPython host. Resolve
+// the trusted executable beside the CLI, never from the upstream checkout.
 pub fn keep(
     prefix: &str,
     sub: &Path,
@@ -319,8 +307,14 @@ pub fn keep(
         .tempdir()?;
     let scratch = tmp.path().join("scratch");
     fs::create_dir(&scratch)?;
-    let status = Command::new("python3")
-        .args(["-B", "-c", AUTHOR_CONTEXT, prefix])
+    let host = env::current_exe()?
+        .with_file_name(format!("paperlane-verifier{}", env::consts::EXE_SUFFIX));
+    ensure!(
+        host.is_file(),
+        "Upstream Python verifier host is missing. Build verifier-adapter beside the CLI."
+    );
+    let status = Command::new(host)
+        .arg(prefix)
         .arg(&scratch)
         .arg(script.canonicalize()?)
         .args(args)
