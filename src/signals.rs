@@ -40,60 +40,105 @@ pub const GITHUB_NOT_USERS: &[&str] = &[
     "sponsors",
     "topics",
 ];
+// Reviewed corrections apply across versions but stay scoped to one source.
+const UNRELATED_REPOS: &[(&str, &str, &str)] = &[
+    // The sunflower project explicitly excludes the cited orthogoval theorem.
+    ("arxiv", "2210.11961", "sproutseeds/sunflower-lean"),
+    // Both READMEs cite the bounded-torsion result as prior work.
+    ("arxiv", "2404.02244", "fwb1997/charp-sumproduct-fourier"),
+    ("arxiv", "2404.02244", "cozuya/coldharvest-lean-proofs"),
+    // The flow proof borrows a discrete-time argument for a different result.
+    ("arxiv", "2407.00314", "giorgiomb/lly-flow-lean"),
+    // The frame experiments compare their result to Faulhuber and Petersen.
+    (
+        "arxiv",
+        "2609.02610",
+        "josiahpark/set-of-frames-experiments",
+    ),
+    // The Chern-band README credits earlier work by Rupflin and Woodward.
+    ("arxiv", "2603.25361", "canerganis/chern-band-ideality"),
+    // The modular addition proof cites a special case of a splitting theorem.
+    ("arxiv", "2103.15633", "ae-hackathons/mais-o62-width"),
+    // The rainbow sunflower proof answers conjectures from the earlier paper.
+    ("arxiv", "1908.08483", "edisonymy/rainbow-sunflowers-lean"),
+    // The squares proof specializes a strategy from Section 3.2.
+    (
+        "arxiv",
+        "2104.14766",
+        "palomararchive/haoruilee--jsp-000699-lean--5951898ebdf1",
+    ),
+    // The new result addresses a restricted case of the earlier entropy conjecture.
+    (
+        "arxiv",
+        "2008.01138",
+        "shrishpremkrishna/entropy-log-concave-sums",
+    ),
+    // The frame energy project lists these papers under prior work.
+    (
+        "arxiv",
+        "1902.09443",
+        "shrishpremkrishna/frame-energy-transition",
+    ),
+    (
+        "arxiv",
+        "1901.06096",
+        "shrishpremkrishna/frame-energy-transition",
+    ),
+    (
+        "arxiv",
+        "1907.10861",
+        "shrishpremkrishna/frame-energy-transition",
+    ),
+    (
+        "arxiv",
+        "1904.11159",
+        "shrishpremkrishna/frame-energy-transition",
+    ),
+    (
+        "arxiv",
+        "1101.0140",
+        "shrishpremkrishna/frame-energy-transition",
+    ),
+    // The project answers Question 8.17 in the cited paper.
+    ("arxiv", "2609.39952", "sourabhsoni0104/4321"),
+    // A later counterexample addresses the equal-length question.
+    ("arxiv", "1611.06724", "sourabhsoni0104/equal-length-gamma"),
+    // A later proof answers Conjecture 8.1.
+    (
+        "arxiv",
+        "1509.06077",
+        "sourabhsoni0104/semigroup-partition-density",
+    ),
+    // The feedback code credits a prior bound and an earlier recursion.
+    ("arxiv", "2607.29681", "voidsolana/c11-shannon-capacity"),
+    ("arxiv", "2607.27869", "voidsolana/c11-shannon-capacity"),
+    // Method citation only, confirmed by the maintainer in issue #2.
+    ("arxiv", "2609.22077", "alejandrozarco/thomson-n7-log"),
+    // Earlier Hexagon metadata included the registry checker or the problem
+    // library alongside the authors' actual proof repositories.
+    ("hexagon", "2612.05828", "palomarregistry/palomarsubmission"),
+    ("hexagon", "2612.05448", "palomarregistry/palomarsubmission"),
+    (
+        "hexagon",
+        "2612.05375",
+        "google-deepmind/formal-conjectures",
+    ),
+    (
+        "hexagon",
+        "2612.05374",
+        "google-deepmind/formal-conjectures",
+    ),
+    // The singular SQG repository refers readers to Silvestre for a different endpoint.
+    ("hexagon", "2612.02082", "x-jn/gsqg-singular"),
+    ("arxiv", "2412.00937", "alejandrozarco/kissing-number-5"),
+    ("arxiv", "2404.18794", "alejandrozarco/kissing-number-5"),
+];
 pub fn unrelated(paper: &Value, repo: &str, source: &str) -> bool {
-    match (
+    UNRELATED_REPOS.contains(&(
         paper["source"].as_str().unwrap_or(source),
         paper["id"].as_str().unwrap_or_default(),
         repo.to_ascii_lowercase().as_str(),
-    ) {
-        // The sunflower project explicitly excludes the cited orthogoval theorem.
-        ("arxiv", "2210.11961", "sproutseeds/sunflower-lean") => true,
-        // Both READMEs cite the bounded-torsion result as prior work.
-        ("arxiv", "2404.02244", "fwb1997/charp-sumproduct-fourier") => true,
-        ("arxiv", "2404.02244", "cozuya/coldharvest-lean-proofs") => true,
-        // The flow proof borrows a discrete-time argument for a different result.
-        ("arxiv", "2407.00314", "giorgiomb/lly-flow-lean") => true,
-        // The frame experiments compare their result to Faulhuber and Petersen.
-        ("arxiv", "2609.02610", "josiahpark/set-of-frames-experiments") => true,
-        // The Chern-band README credits earlier work by Rupflin and Woodward.
-        ("arxiv", "2603.25361", "canerganis/chern-band-ideality") => true,
-        // The modular addition proof cites a special case of a splitting theorem.
-        ("arxiv", "2103.15633", "ae-hackathons/mais-o62-width") => true,
-        // The rainbow sunflower proof answers conjectures from the earlier paper.
-        ("arxiv", "1908.08483", "edisonymy/rainbow-sunflowers-lean") => true,
-        // The squares proof specializes a strategy from Section 3.2.
-        ("arxiv", "2104.14766", "palomararchive/haoruilee--jsp-000699-lean--5951898ebdf1") => true,
-        // The new result addresses a restricted case of the earlier entropy conjecture.
-        ("arxiv", "2008.01138", "shrishpremkrishna/entropy-log-concave-sums") => true,
-        // The frame energy project lists these papers under prior work.
-        ("arxiv", "1902.09443", "shrishpremkrishna/frame-energy-transition") => true,
-        ("arxiv", "1901.06096", "shrishpremkrishna/frame-energy-transition") => true,
-        ("arxiv", "1907.10861", "shrishpremkrishna/frame-energy-transition") => true,
-        ("arxiv", "1904.11159", "shrishpremkrishna/frame-energy-transition") => true,
-        ("arxiv", "1101.0140", "shrishpremkrishna/frame-energy-transition") => true,
-        // The project answers Question 8.17 in the cited paper.
-        ("arxiv", "2609.39952", "sourabhsoni0104/4321") => true,
-        // A later counterexample addresses the equal-length question.
-        ("arxiv", "1611.06724", "sourabhsoni0104/equal-length-gamma") => true,
-        // A later proof answers Conjecture 8.1.
-        ("arxiv", "1509.06077", "sourabhsoni0104/semigroup-partition-density") => true,
-        // The feedback code credits a prior bound and an earlier recursion.
-        ("arxiv", "2607.29681", "voidsolana/c11-shannon-capacity") => true,
-        ("arxiv", "2607.27869", "voidsolana/c11-shannon-capacity") => true,
-        // Method citation only, confirmed by the maintainer in issue //2.
-        ("arxiv", "2609.22077", "alejandrozarco/thomson-n7-log") => true,
-        // Earlier Hexagon metadata included the registry checker or the problem
-        // library alongside the authors' actual proof repositories.
-        ("hexagon", "2612.05828", "palomarregistry/palomarsubmission") => true,
-        ("hexagon", "2612.05448", "palomarregistry/palomarsubmission") => true,
-        ("hexagon", "2612.05375", "google-deepmind/formal-conjectures") => true,
-        ("hexagon", "2612.05374", "google-deepmind/formal-conjectures") => true,
-        // The singular SQG repository refers readers to Silvestre for a different endpoint.
-        ("hexagon", "2612.02082", "x-jn/gsqg-singular") => true,
-        ("arxiv", "2412.00937", "alejandrozarco/kissing-number-5") => true,
-        ("arxiv", "2404.18794", "alejandrozarco/kissing-number-5") => true,
-        _ => false,
-    }
+    ))
 }
 static LINKS: LazyLock<fancy_regex::Regex> = LazyLock::new(|| {
     fancy_regex::Regex::new(r#"(?i)https?://[^\s<>\"'{}|\\^`]+|(?<![\w/.@-])(?:www\.)?(?:github\.com|gitlab\.com|codeberg\.org|bitbucket\.org)/[^\s<>\"'{}|\\^`]+"#).unwrap()
@@ -280,6 +325,15 @@ fn tree_result(repo: &str, tree: &Value) -> Result<Value> {
     }
     Ok(v)
 }
+fn missing_repo(repo: &str, status: u16) -> Option<Value> {
+    matches!(status, 404 | 409 | 451).then(|| {
+        json!({
+            "repo":repo,"status":"missing",
+            "lean":if status==409{Some(false)}else{None},
+            "lean_paths":[]
+        })
+    })
+}
 pub fn lean_check(
     repo: &str,
     cache: &mut Value,
@@ -303,10 +357,8 @@ pub fn lean_check(
             }
             let resp = req.send()?;
             let code = resp.status().as_u16();
-            if matches!(code, 404 | 409 | 451) {
-                return Ok(
-                    json!({"repo":repo,"status":"missing","lean":if code==409{Some(false)}else{None},"lean_paths":[]}),
-                );
+            if let Some(missing) = missing_repo(repo, code) {
+                return Ok(missing);
             }
             tree_result(repo, &resp.error_for_status()?.json()?)
         })();
@@ -356,10 +408,10 @@ pub fn compute(
     let mut links = find_links(&text);
     let mut lean_formalization = false;
     for f in paper["formalizations"].as_array().into_iter().flatten() {
-        if let Some(url) = f["url"].as_str().filter(|u| u.starts_with("https://")) {
-            if !links.iter().any(|s| s == url) {
-                links.push(url.to_owned())
-            }
+        if let Some(url) = f["url"].as_str().filter(|u| u.starts_with("https://"))
+            && !links.iter().any(|s| s == url)
+        {
+            links.push(url.to_owned())
         }
         lean_formalization |= f["platform"]
             .as_str()
@@ -564,5 +616,107 @@ mod tests {
             "SOURABHSONI0104/4321",
             "hexagon"
         ));
+    }
+
+    #[test]
+    fn all_reviewed_citations_stay_out_of_build_plans() {
+        use crate::leancheck::{canonicalize, plan};
+        assert!(UNRELATED_REPOS.contains(&("arxiv", "2609.39952", "sourabhsoni0104/4321")));
+        for &(source, id, repo) in UNRELATED_REPOS {
+            let repo = repo.to_ascii_uppercase();
+            let link = |name: &str| json!({"repo":name,"lean":true,"lean_paths":["lean-toolchain","lakefile.toml"]});
+            let mut days = json!([{"source":source,"date":"2026-12-29","papers":[{"id":id,"version":2,"signals":{"github":[link(&repo),link("author/proof")]}}]}]);
+            canonicalize(&mut days, &json!({}));
+            let jobs = plan(&days, &json!({}), 20);
+            assert_eq!(jobs.len(), 1, "{source}:{id} {repo}");
+            assert_eq!(jobs[0]["repo"], "author/proof");
+            let other = if source == "arxiv" {
+                "hexagon"
+            } else {
+                "arxiv"
+            };
+            assert!(!unrelated(&json!({"id":id}), &repo, other));
+        }
+    }
+    #[test]
+    fn truncated_trees_remain_unknown_and_hints_precede_truncation() -> Result<()> {
+        let unknown = tree_result("a/b", &json!({"truncated":true,"tree":[]}))?;
+        assert!(unknown["lean"].is_null());
+        assert_eq!(unknown["incomplete_tree"], true);
+        let paths: Vec<_> = (0..=202)
+            .map(|n| json!({"type":"blob","path":format!("dir{n:03}/lean-toolchain")}))
+            .collect();
+        let full = tree_result("a/b", &json!({"tree":paths}))?;
+        let mut cache = json!({"a/b":full});
+        let result = lean_check("a/b", &mut cache, None, None, Some("dir202"));
+        assert_eq!(result["incomplete_tree"], true);
+        assert_eq!(result["lean_paths"].as_array().unwrap().len(), 200);
+        assert_eq!(result["lean_paths"][0], "dir202/lean-toolchain");
+        assert_eq!(cache["a/b"]["lean_paths"].as_array().unwrap().len(), 203);
+        Ok(())
+    }
+    #[test]
+    fn missing_repositories_keep_unknown_status_separate() {
+        for status in [404, 451] {
+            assert!(missing_repo("a/b", status).unwrap()["lean"].is_null())
+        }
+        assert_eq!(missing_repo("a/b", 409).unwrap()["lean"], false);
+        for status in [403, 429, 500] {
+            assert!(missing_repo("a/b", status).is_none())
+        }
+    }
+    #[test]
+    fn release_tags_commit_selection_and_path_scope() {
+        use crate::leancheck::{linked_project, linked_result, plan};
+        let sha = "c".repeat(40);
+        let url = "https://github.com/owner/proof/tree/paper-v1/results/paper";
+        let generic = "https://github.com/owner/proof";
+        let links = json!([generic, url, "https://github.com/leanprover/lean4"]);
+        let preferred = preferred_repo_links(&links);
+        assert_eq!(preferred.len(), 1);
+        assert_eq!(preferred["owner/proof"], url);
+        let paths = json!([
+            "results/abc/lean/lean-toolchain",
+            "results/abc/lean/lakefile.toml",
+            "results/paper/lean/lean-toolchain",
+            "results/paper/lean/lakefile.toml"
+        ]);
+        let mut check = resolve_link(url, |r| (r == "paper-v1").then(|| sha.clone()));
+        check["repo"] = "owner/proof".into();
+        check["lean"] = true.into();
+        check["lean_paths"] = paths.clone();
+        let days = json!([{"date":"2026-10-23","papers":[{"signals":{"github":[check]}}]}]);
+        assert_eq!(
+            plan(&days, &json!({}), 20),
+            vec![json!({"repo":"owner/proof","path":"results/paper/lean","revision":sha})]
+        );
+        let mut results =
+            json!({"owner/proof":{"status":"builds","path":"results/abc/lean","commit":sha}});
+        assert!(linked_result(&check, &results).is_none());
+        results["owner/proof"]["path"] = "results/paper/lean".into();
+        assert_eq!(
+            linked_result(&check, &results),
+            Some(&results["owner/proof"])
+        );
+        let mut unresolved = github_link_details(url);
+        unresolved["lean_paths"] = paths;
+        assert!(linked_project(&unresolved).is_none());
+        let release = resolve_link(
+            "https://github.com/owner/proof/releases/tag/chapter%2Fv2",
+            |r| (r == "chapter/v2").then(|| sha.clone()),
+        );
+        assert_eq!(release["linked_revision"], sha);
+    }
+    #[test]
+    fn code_links_do_not_claim_an_unobserved_build() -> Result<()> {
+        let paper = json!({"id":"2612.00001","abstract":"See https://github.com/x/y.","comments":null,"version":2,"announce_type":"replace"});
+        let s = compute(&paper, &mut json!({}), false, None, Some(&json!({})))?;
+        assert_eq!(s["code_links"], json!(["https://github.com/x/y"]));
+        assert_eq!(s["lean_repo"], false);
+        assert_eq!(s["new_version"], true);
+        let extra = json!({"2612.00001":["https://github.com/author/proof"]});
+        let s = compute(&paper, &mut json!({}), false, None, Some(&extra))?;
+        assert_eq!(s["code_links"][1], "https://github.com/author/proof");
+        Ok(())
     }
 }

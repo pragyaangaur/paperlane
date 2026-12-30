@@ -63,12 +63,13 @@ pub fn inspect_source(input: &[u8]) -> Result<(String, Value)> {
         );
         let mut remaining = EXPANDED;
         for i in 0..archive.len() {
-            let m = archive.by_index(i)?;
+            let mut m = archive.by_index(i)?;
             remaining = remaining
                 .checked_sub(m.size())
                 .context("expanded ZIP source exceeded size limit")?;
             if !m.is_dir() {
-                file.observe(&m.name().to_owned(), m.size(), m)?
+                let name = m.name().to_owned();
+                file.observe(&name, m.size(), &mut m)?
             }
         }
     } else {
@@ -130,6 +131,19 @@ fn pdf_text(body: &[u8]) -> Result<String> {
     Ok(String::from_utf8_lossy(&bytes).into_owned())
 }
 pub fn read_manuscript(p: &Value) -> (String, Value) {
+    manuscript_with(
+        p,
+        |url| read_bytes(url, MAX_DOWNLOAD, None),
+        pdf_text,
+        sleep,
+    )
+}
+fn manuscript_with(
+    p: &Value,
+    mut fetch: impl FnMut(&str) -> Result<Vec<u8>>,
+    extract_pdf: impl FnOnce(&[u8]) -> Result<String>,
+    pause: impl Fn(Duration),
+) -> (String, Value) {
     let source = source_of(p);
     let pid = text(&p["id"]);
     let valid = if source == "arxiv" {
@@ -152,7 +166,7 @@ pub fn read_manuscript(p: &Value) -> (String, Value) {
         "hexagonmath.org"
     };
     let url = format!("https://{domain}/src/{ident}");
-    let result = read_bytes(&url, MAX_DOWNLOAD, None).and_then(|body| {
+    let result = fetch(&url).and_then(|body| {
         let (content, mut artifact) = inspect_source(&body)?;
         if !artifact.is_null() {
             artifact["url"] = url.into();
@@ -164,8 +178,9 @@ pub fn read_manuscript(p: &Value) -> (String, Value) {
         Ok((content, artifact)) => {
             let start = content.trim_start();
             let html = start
-                .get(..14.min(start.len()))
-                .unwrap_or_default()
+                .chars()
+                .take(14)
+                .collect::<String>()
                 .to_ascii_lowercase();
             if !artifact.is_null()
                 || (!start.is_empty()
@@ -178,10 +193,10 @@ pub fn read_manuscript(p: &Value) -> (String, Value) {
         Err(e) => eprintln!("source unavailable for {}: {e}", key(p)),
     }
     if source == "arxiv" {
-        sleep(arxiv::API_PAUSE)
+        pause(arxiv::API_PAUSE)
     }
-    let pdf = read_bytes(&format!("https://{domain}/pdf/{ident}"), MAX_DOWNLOAD, None)
-        .and_then(|bytes| pdf_text(&bytes))
+    let pdf = fetch(&format!("https://{domain}/pdf/{ident}"))
+        .and_then(|bytes| extract_pdf(&bytes))
         .unwrap_or_else(|e| {
             eprintln!("PDF unavailable for {}: {e}", key(p));
             String::new()
@@ -247,5 +262,116 @@ mod tests {
                 ["a/b", "a/d"]
             )
         }
+    }
+
+    #[test]
+    fn unavailable_source_tries_pdf_and_skips_invalid_identifiers() {
+        let paper = json!({"id":"2612.00001","version":3});
+        for body in [
+            None,
+            Some("<!DOCTYPE html>"),
+            Some("<html> unavailable"),
+            Some(""),
+        ] {
+            let mut urls = vec![];
+            let (text, artifact) = manuscript_with(
+                &paper,
+                |url| {
+                    urls.push(url.to_owned());
+                    if url.contains("/src/") {
+                        return body.map(|s| s.as_bytes().to_vec()).context("unavailable");
+                    }
+                    Ok(b"pdf".to_vec())
+                },
+                |bytes| {
+                    assert_eq!(bytes, b"pdf");
+                    Ok("Recovered".into())
+                },
+                |d| assert_eq!(d, arxiv::API_PAUSE),
+            );
+            assert_eq!(
+                urls,
+                [
+                    "https://arxiv.org/src/2612.00001v3",
+                    "https://arxiv.org/pdf/2612.00001v3"
+                ]
+            );
+            assert_eq!(text, "Recovered");
+            assert!(artifact.is_null());
+        }
+        for invalid in [
+            json!({"id":"bad"}),
+            json!({"id":"2612.00001","version":0}),
+            json!({"id":"2612.00001","version":false}),
+        ] {
+            let (text, artifact) = manuscript_with(
+                &invalid,
+                |_| unreachable!(),
+                |_| unreachable!(),
+                |_| unreachable!(),
+            );
+            assert!(text.is_empty() && artifact.is_null());
+        }
+    }
+    #[test]
+    fn zip_source_becomes_versioned_artifact() -> Result<()> {
+        use crate::artifacts;
+        use zip::write::{SimpleFileOptions, ZipWriter};
+        let mut zip = ZipWriter::new(Cursor::new(vec![]));
+        for (filename, body) in [
+            ("lean/lean-toolchain", "leanprover/lean4:v4.36.0"),
+            ("lean/lakefile.toml", "name = 'test'"),
+            ("lean/Proof.lean", "theorem test : True := trivial"),
+            ("paper.tex", "Source https://github.com/owner/proof"),
+        ] {
+            zip.start_file(filename, SimpleFileOptions::default())?;
+            zip.write_all(body.as_bytes())?;
+        }
+        let data = zip.finish()?.into_inner();
+        let mut paper = json!({"source":"hexagon","id":"2610.00001","version":1});
+        let ident = key(&paper);
+        let (body, artifact) = manuscript_with(
+            &paper,
+            |url| {
+                assert_eq!(url, "https://hexagonmath.org/src/2610.00001v1");
+                Ok(data.clone())
+            },
+            |_| unreachable!(),
+            |_| unreachable!(),
+        );
+        assert_eq!(
+            artifact["observed_sha256"],
+            hex::encode(Sha256::digest(&data))
+        );
+        assert_eq!(artifact["lean_files"], 1);
+        assert_eq!(artifact["url"], artifacts::source_url(&ident));
+        assert_eq!(
+            artifacts::report_path(&ident),
+            "lean/artifacts/hexagon/2610.00001v1.html"
+        );
+        assert!(source_links(&body).contains_key("owner/proof"));
+        paper["source_artifact"] = artifact;
+        let catalogue = json!({"papers":{&ident:{"paper":paper,"listed":"2026-10-23"}}});
+        assert_eq!(
+            artifacts::plan(&catalogue, &json!({}), None, 20)?,
+            vec![json!({"id":ident,"path":"lean"})]
+        );
+        Ok(())
+    }
+    #[test]
+    fn raw_tex_and_failed_pdf() {
+        let (content, meta) = inspect_source(b"\\section{intro}").unwrap();
+        assert_eq!(content, r"\section{intro}");
+        assert!(meta.is_null());
+        let (content, meta) = manuscript_with(
+            &json!({"source":"hexagon","id":"2610.00001","version":null}),
+            |url| {
+                assert!(url.ends_with("/2610.00001"));
+                anyhow::bail!("offline")
+            },
+            |_| unreachable!(),
+            |_| unreachable!(),
+        );
+        assert!(content.is_empty() && meta.is_null());
     }
 }
