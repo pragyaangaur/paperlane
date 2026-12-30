@@ -14,6 +14,7 @@ on:
         required: false
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -25,19 +26,30 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     outputs:
+      cli_sha: ${{ steps.cli.outputs.sha }}
       count: ${{ steps.plan.outputs.count }}
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - name: Build the locked Paperlane CLI
-        run: bash scripts/build-cli.sh
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
       - name: Plan versioned source builds
         id: plan
         env:
           ID: ${{ inputs.identifier }}
         run: paperlane artifact-plan ${ID:+--id "$ID"}
+      - name: Share the verified executable with this run's isolated workers
+        if: steps.plan.outputs.count != '0'
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: worker-${{ steps.cli.outputs.name }}
+          path: ${{ runner.temp }}/paperlane-bin/paperlane
+          retention-days: 1
+          overwrite: true
 
   build:
     needs: plan
@@ -59,8 +71,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Build the locked Paperlane CLI
-        run: bash scripts/build-cli.sh --verifiers
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
+        with:
+          mode: worker
+          expected: ${{ needs.plan.outputs.cli_sha }}
+          verifiers: "true"
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
       - name: Install elan
@@ -85,12 +102,14 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - name: Build the locked Paperlane CLI
-        run: bash scripts/build-cli.sh
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
       - uses: actions/download-artifact@v8
         continue-on-error: true
         with:

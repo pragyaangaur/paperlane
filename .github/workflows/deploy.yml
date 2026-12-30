@@ -21,6 +21,7 @@ on:
         description: Skip deployment if this revision is already live
 
 permissions:
+  actions: read
   contents: read
 
 # One deploy at a time. GitHub keeps only the newest waiting run in a group, so a burst of
@@ -34,6 +35,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      actions: read
       pages: read
     outputs:
       deploy: ${{ steps.gate.outputs.deploy }}
@@ -44,8 +46,9 @@ jobs:
         with:
           ref: main
 
-      - name: Build the locked Paperlane CLI
-        run: bash scripts/build-cli.sh
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
 
       # Scheduled Actions can arrive late. Use existing deployments as a second
       # signal without giving the site builder any write credentials.
@@ -77,6 +80,10 @@ jobs:
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Test locally built code
+        if: steps.gate.outputs.deploy == 'true' && steps.cli.outputs.reused != 'true'
+        run: cargo test --locked --release
+
       - name: Build the site
         if: steps.gate.outputs.deploy == 'true'
         env:
@@ -84,7 +91,6 @@ jobs:
           PAPERLANE_GOATCOUNTER: ${{ vars.GOATCOUNTER_CODE }}
           PAPERLANE_REQUEST_API: ${{ vars.PAPERLANE_REQUEST_API }}
         run: |
-          cargo test --locked --profile ci
           PAPERLANE_DATA_REVISION="$(git rev-parse HEAD)"
           export PAPERLANE_DATA_REVISION
           paperlane build --out _site --base-url "${{ steps.pages.outputs.base_url }}"
@@ -142,8 +148,9 @@ jobs:
         with:
           ref: main
 
-      - name: Build the locked Paperlane CLI
-        run: bash scripts/build-cli.sh
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
 
       - name: Check that today's issue is live
         env:

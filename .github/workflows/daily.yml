@@ -25,6 +25,7 @@ on:
 
 # This workflow only fetches and commits. Deploy site runs after it and publishes the site.
 permissions:
+  actions: read
   contents: write
 
 concurrency:
@@ -39,11 +40,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Build the locked Paperlane CLI
-        run: bash scripts/build-cli.sh
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
 
-      - name: Test
-        run: cargo test --locked --profile ci
+      - name: Test locally built code
+        if: steps.cli.outputs.reused != 'true'
+        run: cargo test --locked --release
 
       - name: Ingest arXiv announcement
         id: fetch

@@ -2,6 +2,9 @@ name: Check one Lean project
 on:
   workflow_call:
     inputs:
+      cli_sha:
+        type: string
+        required: true
       project:
         type: string
         required: true
@@ -31,8 +34,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Build the locked Paperlane CLI
-        run: bash scripts/build-cli.sh --verifiers
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
+        with:
+          mode: worker
+          expected: ${{ inputs.cli_sha }}
+          verifiers: "true"
 
       - name: Check whether an automatic long retry is still due
         id: recheck
@@ -84,8 +92,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - name: Build the locked Paperlane CLI
-        run: bash scripts/build-cli.sh
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
       - uses: actions/download-artifact@v8
         continue-on-error: true
         with:

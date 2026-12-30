@@ -1,6 +1,7 @@
 name: Pinned paper projects
 on: workflow_dispatch
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: pinned-paper-projects
@@ -10,6 +11,7 @@ jobs:
   plan:
     runs-on: ubuntu-24.04
     outputs:
+      cli_sha: ${{ steps.cli.outputs.sha }}
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
     steps:
@@ -17,10 +19,21 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Build the locked Paperlane CLI
-        run: bash scripts/build-cli.sh
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
       - id: plan
         run: paperlane projects
+      - name: Share the verified executable with this run's isolated workers
+        if: steps.plan.outputs.count != '0'
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: worker-${{ steps.cli.outputs.name }}
+          path: ${{ runner.temp }}/paperlane-bin/paperlane
+          retention-days: 1
+          overwrite: true
+
   build:
     needs: plan
     if: needs.plan.outputs.count != '0'
@@ -33,6 +46,7 @@ jobs:
       actions: write
     uses: ./.github/workflows/check-project.yml
     with:
+      cli_sha: ${{ needs.plan.outputs.cli_sha }}
       project: ${{ toJSON(matrix) }}
       slot: ${{ strategy.job-index }}
       minutes: 90
