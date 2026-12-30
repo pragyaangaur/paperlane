@@ -209,7 +209,7 @@ pub fn clean(r: &V, source_archive: bool) -> Option<V> {
     "assumptions":paths("assumptions",5),"axiom_files":paths("axiom_files",5),"external_inputs":clean_external_inputs(&r["external_inputs"]),
     "reports":paths("reports",3),"reason":(failed&&reason_text(reason).is_some()).then_some(reason),
     "lean_errors":if failed{integer(&r["lean_errors"],0,100000)?}else{0},
-    "mathlib":r["mathlib"].as_str().filter(|x|re!(r"^[0-9a-f]{7,40}$").is_match(x)),
+    "mathlib":r["mathlib"].as_str().filter(|x|re!(r"^(?:[0-9a-f]{7,40}|[0-9a-f]{64})$").is_match(x)),
     "source":if revision.is_null(){"default branch"}else{"pinned revision"}
     });
     if r["recursive_submodules"] == true

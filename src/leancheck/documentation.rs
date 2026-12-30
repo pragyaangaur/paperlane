@@ -117,7 +117,9 @@ fn docs() -> &'static V {
 }
 pub fn documented_project(repo: &str, commit: &str) -> V {
     let d = &docs()[repo];
-    if !commit.is_empty() && d["commit"] == commit {
+    if COMMIT_RE.is_match(commit) && d["revisions"][commit].is_object() {
+        d["revisions"][commit].clone()
+    } else if !commit.is_empty() && d["commit"] == commit {
         d.clone()
     } else {
         json!({})

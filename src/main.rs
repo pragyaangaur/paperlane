@@ -281,7 +281,7 @@ fn lean_plan(root: &Path, p: Plan, token: Option<&str>) -> Result<Vec<V>> {
     if let Some(ref rev) = p.revision {
         ensure!(
             forced.len() == 1 && lc::COMMIT_RE.is_match(rev),
-            "--revision requires one --force owner/repo and a full 40-character Git SHA"
+            "--revision requires one --force owner/repo and a full 40- or 64-character Git SHA"
         )
     }
     if !forced.is_empty() {

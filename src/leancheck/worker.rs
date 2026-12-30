@@ -103,7 +103,9 @@ pub fn build_error_lines(text: &str, src: &Path) -> V {
     let lines: Vec<_> = text.lines().collect();
     let mut errors = vec![];
     for (i, line) in lines.iter().enumerate() {
-        if !re!(r"(?i)\berror:|^fatal: unable to read tree \([a-f0-9]{40}\)").is_match(line) {
+        if !re!(r"(?i)\berror:|^fatal: unable to read tree \((?:[a-f0-9]{40}|[a-f0-9]{64})\)")
+            .is_match(line)
+        {
             continue;
         }
         let mut line = (*line).to_owned();
@@ -127,7 +129,9 @@ pub fn mathlib_rev(manifest: &Path) -> Option<String> {
         .iter()
         .find(|p| s(&p["name"]).eq_ignore_ascii_case("mathlib"))?;
     let rev = s(&pkg["rev"]);
-    re!(r"^[a-f0-9]{7,40}$").is_match(rev).then(|| rev.into())
+    re!(r"^(?:[a-f0-9]{7,40}|[a-f0-9]{64})$")
+        .is_match(rev)
+        .then(|| rev.into())
 }
 fn documents(src: &Path, r: &mut V) {
     let mut assumptions = vec![];
@@ -419,7 +423,7 @@ pub fn run(repo: &str, path: &str, out: &Path, minutes: u64, revision: Option<&s
     );
     ensure!(
         revision.is_none_or(|sha| COMMIT_RE.is_match(sha)),
-        "A pinned revision must be a full 40-character Git commit SHA."
+        "A pinned revision must be a full 40- or 64-character Git commit SHA."
     );
     fs::create_dir_all(out)?;
     let src = out.join("src");

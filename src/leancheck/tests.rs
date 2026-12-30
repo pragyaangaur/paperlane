@@ -372,3 +372,27 @@ fn unbuildable_sibling_still_makes_the_paper_link_ambiguous() {
     assert_eq!(linked_project(&g), None);
     assert!(linked_result(&g, &json!({"a/b":{"status":"builds","path":"Proof"}})).is_none());
 }
+
+#[test]
+fn full_git_ids_preserve_the_exact_project_and_receipt() {
+    for len in [39, 40, 41, 63, 64, 65] {
+        let sha = "a".repeat(len);
+        let valid = matches!(len, 40 | 64);
+        assert_eq!(COMMIT_RE.is_match(&sha), valid);
+        let url = format!("https://github.com/a/b/tree/{sha}/formal");
+        let details = crate::signals::github_link_details(&url);
+        assert_eq!(details["linked_revision"] == sha, valid);
+        let spec =
+            json!({"repo":"a/b","path":"formal","revision":sha,"lake":"lakefile.toml","url":url});
+        assert_eq!(crate::projects::validate(&spec).is_ok(), valid);
+        let (path, _) = evidence_record("a/b", &json!({"commit":sha}), false);
+        assert_eq!(path.contains(&format!("/{sha}/")), valid);
+    }
+    for bad in [
+        "g".repeat(64),
+        "A".repeat(64),
+        format!("{}\n", "a".repeat(64)),
+    ] {
+        assert!(!COMMIT_RE.is_match(&bad));
+    }
+}

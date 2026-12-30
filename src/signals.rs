@@ -210,9 +210,7 @@ pub fn github_repo(url: &str) -> Option<String> {
     .then(|| format!("{owner}/{repo}"))
 }
 fn sha(s: &str) -> bool {
-    s.len() == 40
-        && s.bytes()
-            .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
+    crate::leancheck::COMMIT_RE.is_match(s)
 }
 fn decode(s: &str) -> String {
     percent_encoding::percent_decode_str(s)

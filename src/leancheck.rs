@@ -26,7 +26,8 @@ pub static AXIOM_NAME_RE: LazyLock<Regex> =
 pub static PATH_RE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"^(?:[A-Za-z0-9_.-]{1,100}/){0,8}[A-Za-z0-9_.-]{0,100}$").unwrap()
 });
-pub static COMMIT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[0-9a-f]{40}$").unwrap());
+pub static COMMIT_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$").unwrap());
 pub const STANDARD_AXIOMS: [&str; 3] = ["propext", "Classical.choice", "Quot.sound"];
 pub const STATUSES: [&str; 5] = ["builds", "sorry", "fails", "timeout", "error"];
 pub const MAX_AXIOMS: usize = 50;
