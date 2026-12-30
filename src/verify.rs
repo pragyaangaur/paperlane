@@ -2,6 +2,7 @@
 use crate::{dump, read_json};
 use anyhow::{Context, Result, ensure};
 use regex::Regex;
+use serde::Deserialize;
 use serde_json::{Value as V, json};
 use sha2::{Digest, Sha256};
 use std::{
@@ -41,15 +42,41 @@ fn local(site: &Path, base: &str, url: &str) -> Result<PathBuf> {
     );
     Ok(file)
 }
-fn receipt(path: &Path) -> Result<V> {
+// Hash the original bytes, then keep only the fields used for cross-checks.
+// The same receipt may be linked from many papers and include a large proof report.
+#[derive(Deserialize)]
+struct Receipt {
+    result: Evidence,
+}
+#[derive(Deserialize)]
+struct Evidence {
+    #[serde(default)]
+    repo: V,
+    #[serde(default)]
+    commit: V,
+    #[serde(default)]
+    path: V,
+    status: V,
+    #[serde(default)]
+    sorries: V,
+    #[serde(default)]
+    depends_on_sorry: V,
+}
+fn receipt(path: &Path) -> Result<Evidence> {
     let raw = fs::read(path)?;
     ensure!(
         path.file_stem().and_then(|p| p.to_str()) == Some(digest(&raw).as_str()),
         "Receipt digest mismatch: {}",
         path.display()
     );
-    let mut data: V = serde_json::from_slice(&raw)?;
-    Ok(data.get_mut("result").context("Missing result")?.take())
+    let result = serde_json::from_slice::<Receipt>(&raw)?.result;
+    ensure!(
+        result.status != "builds"
+            || (result.sorries.as_u64().unwrap_or(0) == 0 && result.depends_on_sorry != true),
+        "Contradictory proof-gap evidence: {}",
+        path.display()
+    );
+    Ok(result)
 }
 fn verify_downloads(site: &Path, manifest: &V, base: &str) -> Result<()> {
     let root = site.join("lean");
@@ -80,15 +107,20 @@ fn verify_downloads(site: &Path, manifest: &V, base: &str) -> Result<()> {
     }
     let data = read_json(&api.join("builds.json"))?;
     let rows = items(&data["builds"])?;
-    let mut lines = fs::read_to_string(api.join("builds.jsonl"))?
-        .lines()
-        .map(serde_json::from_str::<V>)
-        .collect::<serde_json::Result<Vec<_>>>()?;
+    let jsonl = fs::read_to_string(api.join("builds.jsonl"))?;
+    let mut lines = jsonl.lines();
+    for row in rows {
+        let line = lines.next().context("Missing build row")?;
+        ensure!(
+            *row == serde_json::from_str::<V>(line)?,
+            "Inconsistent build rows"
+        );
+    }
     ensure!(
-        rows == &lines && manifest["rows"] == rows.len(),
+        lines.next().is_none() && manifest["rows"] == rows.len(),
         "Inconsistent build rows"
     );
-    lines.clear();
+    drop(jsonl);
     let mut table = csv::Reader::from_path(api.join("builds.csv"))?;
     ensure!(
         table.records().try_fold(0usize, |n, r| r.map(|_| n + 1))? == rows.len(),
@@ -107,9 +139,15 @@ fn verify_downloads(site: &Path, manifest: &V, base: &str) -> Result<()> {
         if !receipts.contains_key(&path) {
             receipts.insert(path.clone(), receipt(&path)?);
         }
-        for field in ["repo", "commit", "path", "status"] {
+        let evidence = &receipts[&path];
+        for (field, value) in [
+            ("repo", &evidence.repo),
+            ("commit", &evidence.commit),
+            ("path", &evidence.path),
+            ("status", &evidence.status),
+        ] {
             ensure!(
-                receipts[&path][field].as_str().unwrap_or("") == row[field].as_str().unwrap_or(""),
+                value.as_str().unwrap_or("") == row[field].as_str().unwrap_or(""),
                 "Receipt disagrees on {field}: {}",
                 path.display()
             );
@@ -178,12 +216,29 @@ fn verify_search(site: &Path, base: &str) -> Result<HashSet<String>> {
     println!("Verified {} canonical sitemap URLs", urls.len());
     Ok(urls)
 }
+#[derive(Deserialize)]
+struct Index<T> {
+    papers: HashMap<String, T>,
+}
+#[derive(Deserialize)]
+struct CatalogueIdentity {
+    id: String,
+    source: String,
+    title: String,
+}
+#[derive(Deserialize)]
+struct LookupIdentity {
+    version: V,
+    page: String,
+}
+
 fn verify_papers(site: &Path, base: &str, urls: &HashSet<String>) -> Result<()> {
     let api = site.join("lean/v1");
-    let catalogue = read_json(&site.join("lean/catalogue.json"))?;
-    let lookup = read_json(&site.join("check-index.json"))?;
-    let papers = catalogue["papers"].as_object().context("no papers")?;
-    let lookup = lookup["papers"].as_object().context("no lookup")?;
+    let Index { papers } = serde_json::from_slice::<Index<CatalogueIdentity>>(&fs::read(
+        site.join("lean/catalogue.json"),
+    )?)?;
+    let Index { papers: lookup } =
+        serde_json::from_slice::<Index<LookupIdentity>>(&fs::read(site.join("check-index.json"))?)?;
     ensure!(
         papers.len() == lookup.len() && papers.keys().all(|k| lookup.contains_key(k)),
         "Catalogue and lookup differ"
@@ -193,16 +248,16 @@ fn verify_papers(site: &Path, base: &str, urls: &HashSet<String>) -> Result<()> 
     let mut outcomes = json!({"builds":0,"sorry":0,"fails":0,"timeout":0,"error":0});
     let version = Regex::new(r"v[0-9]+$")?;
     let mut checked = 0;
-    for (k, p) in papers {
-        let slug = text(&p["id"])?.replace('/', "-");
-        let e = read_json(&api.join(text(&p["source"])?).join(format!("{slug}.json")))?;
+    for (k, p) in &papers {
+        let slug = p.id.replace('/', "-");
+        let e = read_json(&api.join(&p.source).join(format!("{slug}.json")))?;
         let url = text(&e["page"])?;
         let md = fs::read_to_string(local(site, base, url)?.with_extension("md"))?;
         ensure!(
-            e["version"] == lookup[k]["version"]
+            e["version"] == lookup[k].version
                 && e["key"] == *k
-                && e["title"] == p["title"]
-                && url == format!("{base}{}", text(&lookup[k]["page"])?)
+                && e["title"] == p.title
+                && url == format!("{base}{}", lookup[k].page)
                 && md.contains(url)
                 && md.contains(text(&e["source_url"])?),
             "Paper identity mismatch for {k}"
@@ -222,7 +277,7 @@ fn verify_papers(site: &Path, base: &str, urls: &HashSet<String>) -> Result<()> 
         checked += 1;
         let cross = e["arxiv_id"]
             .as_str()
-            .filter(|s| p["source"] == "hexagon" && !s.is_empty());
+            .filter(|s| p.source == "hexagon" && !s.is_empty());
         records.insert(
             cross
                 .map(|s| format!("arxiv:{}", version.replace(s, "")))
@@ -238,7 +293,7 @@ fn verify_papers(site: &Path, base: &str, urls: &HashSet<String>) -> Result<()> 
             receipts.insert(u.to_owned());
             let result = receipt(&local(site, base, u)?)?;
             ensure!(
-                r["status"] == result["status"] && md.contains(u),
+                r["status"] == result.status && md.contains(u),
                 "Receipt mismatch for {k}"
             );
             if let Some(link) = r["citation_url"].as_str().filter(|s| !s.is_empty()) {
@@ -249,7 +304,7 @@ fn verify_papers(site: &Path, base: &str, urls: &HashSet<String>) -> Result<()> 
             }
             if r["commit"].as_str().is_some_and(|s| !s.is_empty()) {
                 ensure!(
-                    r["commit"] == result["commit"] && r["path"] == result["path"],
+                    r["commit"] == result.commit && r["path"] == result.path,
                     "Scope mismatch for {k}"
                 )
             }
@@ -337,4 +392,25 @@ pub fn run(site: &Path) -> Result<()> {
 #[test]
 fn outside_urls_rejected() {
     assert!(local(Path::new("/tmp"), "https://site/", "https://elsewhere/").is_err());
+}
+
+#[test]
+fn reject_a_clean_status_with_positive_gap_evidence() -> Result<()> {
+    let folder = tempfile::tempdir()?;
+    for (status, count, dependency, valid) in [
+        ("builds", 0, false, true),
+        ("builds", 1, false, false),
+        ("builds", 0, true, false),
+        ("sorry", 2, false, true),
+    ] {
+        let data =
+            json!({"result":{"status":status,"sorries":count,"depends_on_sorry":dependency}})
+                .to_string();
+        let file = folder
+            .path()
+            .join(format!("{}.json", digest(data.as_bytes())));
+        fs::write(&file, data)?;
+        assert_eq!(receipt(&file).is_ok(), valid);
+    }
+    Ok(())
 }
