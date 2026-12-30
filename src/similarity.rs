@@ -1,12 +1,12 @@
 //! Rank possible repository links for human review. Never write evidence.
 use crate::{discovery, hexagon::text, leancheck::valid_repo, signals};
-use anyhow::{Context, Result, bail, ensure};
+use anyhow::{Context, Result, ensure};
 use base64::{Engine, engine::general_purpose::STANDARD};
 use regex::Regex;
 use serde_json::{Value, json};
 use std::{
     collections::{BTreeMap, BTreeSet, HashMap},
-    io::{Seek, Write},
+    io::Write,
     path::Path,
     process::{Command, Stdio},
     sync::LazyLock,
@@ -14,7 +14,6 @@ use std::{
     time::Duration,
 };
 use unicode_normalization::{UnicodeNormalization, char::canonical_combining_class};
-use wait_timeout::ChildExt;
 const STOP: &[&str] = &[
     "and",
     "for",
@@ -101,22 +100,12 @@ pub(crate) fn rank(title: &str, candidates: &Candidates, frequencies: &Frequenci
     ranked
 }
 pub(crate) fn github(path: &str) -> Result<Value> {
-    let mut output = tempfile::tempfile()?;
-    let mut child = Command::new("gh")
-        .args(["api", path])
-        .stdout(output.try_clone()?)
-        .stdin(Stdio::null())
-        .spawn()?;
-    match child.wait_timeout(Duration::from_secs(45))? {
-        Some(status) => ensure!(status.success(), "GitHub request failed"),
-        None => {
-            let _ = child.kill();
-            let _ = child.wait();
-            bail!("GitHub request timed out")
-        }
-    }
-    output.rewind()?;
-    Ok(serde_json::from_reader(output)?)
+    let output = crate::command(
+        Command::new("gh").args(["api", path]).stdin(Stdio::null()),
+        45,
+        true,
+    )?;
+    Ok(serde_json::from_str(&output)?)
 }
 fn review(
     papers: &Value,
@@ -172,17 +161,16 @@ fn review(
                     continue;
                 }
                 let mut desc = text(&row["description"]).to_owned();
-                if let Ok(doc) = get(&format!("repos/{repo}/readme")) {
-                    if let Ok(data) = STANDARD
+                if let Ok(doc) = get(&format!("repos/{repo}/readme"))
+                    && let Ok(data) = STANDARD
                         .decode(text(&doc["content"]).split_whitespace().collect::<String>())
-                    {
-                        desc.push(' ');
-                        desc.extend(
-                            discovery::readme_body(&String::from_utf8_lossy(&data))
-                                .chars()
-                                .take(1800),
-                        )
-                    }
+                {
+                    desc.push(' ');
+                    desc.extend(
+                        discovery::readme_body(&String::from_utf8_lossy(&data))
+                            .chars()
+                            .take(1800),
+                    )
                 }
                 candidates.insert(repo.to_owned(), desc);
             }
@@ -241,5 +229,35 @@ mod tests {
             |_| {},
             |_| unreachable!(),
         )
+    }
+
+    #[test]
+    fn search_quota_preserves_local_rankings() -> Result<()> {
+        let papers = json!({
+            "arxiv:0":{"title":"Earlier","status":["builds"],"repos":[{"repo":"x/graph-coloring-bounds"}]},
+            "arxiv:1":{"title":"Graph coloring bounds in Lean","status":["unlocated"],"repos":[]},
+            "hexagon:2":{"title":"Graph coloring bounds in Lean 4","status":["unlocated"],"repos":[]}
+        });
+        let calls = std::cell::Cell::new(0);
+        let mut rows = vec![];
+        review(
+            &papers,
+            2,
+            |_| {
+                calls.set(calls.get() + 1);
+                anyhow::bail!("Rate limited")
+            },
+            |_| {},
+            |row| {
+                rows.push(row);
+                Ok(())
+            },
+        )?;
+        assert_eq!(calls.get(), 1);
+        assert_eq!(rows.len(), 2);
+        for row in rows {
+            assert_eq!(row["candidates"][0]["repo"], "x/graph-coloring-bounds")
+        }
+        Ok(())
     }
 }

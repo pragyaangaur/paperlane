@@ -38,14 +38,15 @@ pub fn readme_body(text: &str) -> String {
     for (i, &raw) in lines.iter().enumerate() {
         let next = lines.get(i + 1).copied().unwrap_or("");
         let mut line = raw.to_owned();
-        if fence.is_none() && re!(r"^ {0,3}[A-Za-z]").is_match(raw) {
-            if let Some(m) = re!(r"^ {0,3}(={3,}|-{3,})\s*$").captures(next) {
-                line = format!(
-                    "{} {}",
-                    if m[1].starts_with('=') { "#" } else { "##" },
-                    raw.trim()
-                )
-            }
+        if fence.is_none()
+            && re!(r"^ {0,3}[A-Za-z]").is_match(raw)
+            && let Some(m) = re!(r"^ {0,3}(={3,}|-{3,})\s*$").captures(next)
+        {
+            line = format!(
+                "{} {}",
+                if m[1].starts_with('=') { "#" } else { "##" },
+                raw.trim()
+            )
         }
         if let Some(marker) = &fence {
             let trimmed = line.trim_start_matches(' ');
@@ -87,13 +88,13 @@ pub fn readme_body(text: &str) -> String {
         }
         if line.trim().is_empty() || fence.is_some() || line.trim_start().starts_with('#') {
             paragraph = false
-        } else if let Some(m) = re!(r"^ {0,3}(\*\*|__)([^*_]{1,60})(\*\*|__)").captures(&line) {
-            if m[1] == m[3] {
-                paragraph = matches!(
-                    comparable(&m[2]).as_str(),
-                    "what was known before" | "prior work" | "related work"
-                )
-            }
+        } else if let Some(m) = re!(r"^ {0,3}(\*\*|__)([^*_]{1,60})(\*\*|__)").captures(&line)
+            && m[1] == m[3]
+        {
+            paragraph = matches!(
+                comparable(&m[2]).as_str(),
+                "what was known before" | "prior work" | "related work"
+            )
         }
         if paragraph {
             ignored.clear();
@@ -346,5 +347,35 @@ mod tests {
         )
         .unwrap();
         assert_eq!(found, ["owner/proof"]);
+    }
+
+    #[test]
+    fn unreadable_private_or_related_readmes_do_not_create_matches() -> Result<()> {
+        let p = json!({"source":"arxiv","id":"2501.12345","title":"A short title"});
+        let found = search_with(
+            &p,
+            |path| {
+                if path.starts_with("search/") {
+                    return Ok(json!({"items":[
+                        {"full_name":"a/missing"},{"full_name":"a/broken"},{"full_name":"a/citation"},
+                        {"full_name":"a/private","private":true},{"full_name":"leanprover/lean4"},
+                        {"full_name":"a/direct"},{"full_name":"A/DIRECT"}
+                    ]}));
+                }
+                let body = match path {
+                    "repos/a/missing/readme" => anyhow::bail!("not found"),
+                    "repos/a/broken/readme" => {
+                        return Ok(json!({"encoding":"base64","content":"bad!"}));
+                    }
+                    "repos/a/citation/readme" => "# Proof\n## Prior work\narXiv:2501.12345",
+                    "repos/a/direct/readme" => "# Proof\narXiv:2501.12345",
+                    _ => panic!("unexpected lookup {path}"),
+                };
+                Ok(json!({"encoding":"base64","content":STANDARD.encode(body)}))
+            },
+            |_| unreachable!(),
+        )?;
+        assert_eq!(found, ["a/direct"]);
+        Ok(())
     }
 }
