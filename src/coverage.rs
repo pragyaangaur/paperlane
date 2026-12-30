@@ -175,6 +175,7 @@ pub fn snapshots(dataset: &Path, rows: &[Value], revision: &Value) -> Result<Val
 pub fn write_bundle(dataset: &Path) -> Result<()> {
     let mut zip = ZipWriter::new(fs::File::create(dataset.join("builds.zip"))?);
     let opts = SimpleFileOptions::default()
+        .unix_permissions(0o600)
         .compression_method(CompressionMethod::Deflated)
         .last_modified_time(zip::DateTime::default());
     for name in ["manifest.json", "builds.jsonl", "builds.json", "builds.csv"] {
