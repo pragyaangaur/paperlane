@@ -21,6 +21,18 @@ Build with `cargo build --release --locked`. From the repository root, run `expo
 
 Custom scripts that import the old Python package need updating. Public integrations can keep using the published JSON. The [Rust loader](lean-records.md) verifies local report blobs and reads inline evidence too.
 
+## Optimized workflow builds
+
+The Linux jobs use the locked release build. The older Cargo profile named `ci` inherits the same release settings. Use `cargo build --release --locked` for local performance measurements.
+
+A passing push to main or a scheduled run of `tests.yml` provides a CLI for subsequent jobs with the same source and test files. The key includes the Rust code, lockfile, scripts, verifier adapter, tests, assets, request service and test workflow. Data-only commits can reuse that build. The scheduled test runs on the first and fifteenth of each month refresh the 30-day artifact.
+
+Trusted jobs check the source key, repository, branch, trigger, workflow, commit, successful completion and archive checksum. They accept only the named executable. If it is absent, expired or fails a check, the job builds from the locked checkout. An installation from the rewrite branch cannot supply a production job. Deployment always generates and verifies the site against the checked-out data before publishing a changed revision.
+
+The planner passes a short-lived copy to isolated workers in the same run. They check its SHA-256 against the planner’s output and compile locally on a miss. These jobs have no repository permissions. Workers link the optional adapter to their own Python interpreter before downloading any project. Publication jobs never execute a binary from a project worker.
+
+To exercise the provenance checks locally, run `bash tests/cli-restore.sh`. It uses simulated GitHub responses, including a failed run, an unrelated workflow, a pull request and a modified archive. The Linux tests also require a separate worker to install and start the exact executable from the test job.
+
 ## Reproducing the comparison
 
 Run the following from a full Git clone. The comparison uses a temporary directory, the Python code from commit `75163b276c98075dee038cea7d21972c687d857b`, the current Rust source, and identical data from the requested Git revision. The historical tests and reference build require Python 3.12 or newer. The comparison also uses Git, tar, Bash and jq.

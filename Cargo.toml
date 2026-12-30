@@ -32,12 +32,7 @@ glob = "0.3"
 csv = "1"
 unicode-normalization = "0.1"
 
-# Keep cold builds on disposable runners short. The public site is generated
-# by a CPU-heavy batch job, so optimize the application itself.
+# Older scripts may still select --profile ci. Keep their output directory,
+# but give them the same optimized application and dependencies as Actions.
 [profile.ci]
-inherits = "dev"
-debug = false
-incremental = false
-
-[profile.ci.package.paperlane]
-opt-level = 1
+inherits = "release"
