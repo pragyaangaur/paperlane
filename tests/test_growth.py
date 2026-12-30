@@ -5,6 +5,17 @@ from paperlane import leancheck, render
 
 
 class LayoutTests(unittest.TestCase):
+    def test_partial_checks_require_a_recorded_pass(self):
+        from paperlane import coverage
+
+        check = {"scope": "partial", "outcome": "passed"}
+        self.assertEqual(coverage.incomplete_reason({"custom_build": check}), "partial")
+        self.assertEqual(coverage.incomplete_reason({"custom_build": dict(check, outcome="failed")}), "other")
+        self.assertEqual(coverage.incomplete_reason({"detail": leancheck.REPLAY_UNAVAILABLE,
+                                                    "custom_build": dict(check, outcome="incomplete")}), "replay")
+        self.assertEqual(coverage.incomplete_reason({"detail": leancheck.NO_THEOREMS}), "theorems")
+        self.assertEqual(coverage.incomplete_reason({"custom_build_requirement": {"reference": "README.md"}}), "custom")
+
     @patch("paperlane.signals.lean_check")
     def test_detect_root_move_without_crossing_versions(self, tree):
         repo = "x/y"

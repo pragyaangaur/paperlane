@@ -12,6 +12,9 @@ from . import leancheck
 INCOMPLETE_REASONS = {
     "runner": "No usable build result received",
     "modules": "No compiled project modules",
+    "theorems": "No project theorems found in compiled modules",
+    "partial": "Partial check passed, full proof unverified",
+    "custom": "Project requires a separate build procedure",
     "sources": "No Lean sources in selected directory",
     "revision": "Checkout revision unavailable",
     "toolchain": "Toolchain missing or unavailable",
@@ -27,6 +30,13 @@ def incomplete_reason(result):
         return "runner"
     if detail == "lake build did not compile any project lean modules":
         return "modules"
+    if detail == leancheck.NO_THEOREMS.lower():
+        return "theorems"
+    custom = result.get("custom_build") or {}
+    if custom.get("scope") == "partial" and custom.get("outcome") == "passed":
+        return "partial"
+    if result.get("custom_build_requirement"):
+        return "custom"
     if detail.startswith("no lean source files in the selected lake project"):
         return "sources"
     if detail in ("could not identify the checked-out git commit",
