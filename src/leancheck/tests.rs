@@ -349,3 +349,11 @@ fn local_lean_smoke() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn unbuildable_sibling_still_makes_the_paper_link_ambiguous() {
+    let g = json!({"repo":"a/b","lean":true,"lean_paths":["Proof/lean-toolchain","Proof/lakefile.toml","lean_arXiv:2609.26743/adder-trace/lean-toolchain","lean_arXiv:2609.26743/adder-trace/lakefile.lean"]});
+    assert_eq!(project_dir(&g["lean_paths"], "").as_deref(), Some("Proof"));
+    assert_eq!(linked_project(&g), None);
+    assert!(linked_result(&g, &json!({"a/b":{"status":"builds","path":"Proof"}})).is_none());
+}

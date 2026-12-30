@@ -101,12 +101,18 @@ fn resolve(d: &V) -> Option<String> {
         } else {
             format!("{hint}/")
         };
-        if roots(paths).iter().any(|(&dir, names)| {
-            dir.starts_with(&prefix)
+        // Directories ineligible for a build are still evidence of ambiguity.
+        let listed: HashSet<_> = strings(paths).collect();
+        if listed.iter().any(|path| {
+            let (dir, name) = path.rsplit_once('/').unwrap_or(("", path));
+            name == "lean-toolchain"
+                && dir.starts_with(&prefix)
                 && dir != root
                 && !dir.starts_with(&format!("{root}/"))
                 && !example_directory(dir)
-                && complete(names)
+                && ["lakefile.toml", "lakefile.lean"]
+                    .iter()
+                    .any(|file| listed.contains(format!("{dir}/{file}").as_str()))
         }) {
             return None;
         }
