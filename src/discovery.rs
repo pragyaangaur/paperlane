@@ -804,4 +804,101 @@ mod tests {
         let chosen = choose_candidates(&mut store, now(), &HashSet::new(), 7, false);
         assert_eq!(&chosen[..4], ["arxiv:1", "arxiv:2", "arxiv:4", "arxiv:7"]);
     }
+
+    #[test]
+    fn one_off_search_outage_preserves_direct_link_and_sets_warning() -> Result<()> {
+        let mut entry = json!({"paper":{"id":"2612.10000","title":"Test","version":2,"signals":{"code_links":["https://github.com/owner/proof"]}}});
+        let mut cache = json!({"owner/proof":{"repo":"owner/proof","lean":true,"lean_paths":["lean-toolchain"]}});
+        let mut canonical = json!({});
+        let mut scan = Scan {
+            cache: &mut cache,
+            canonical: &mut canonical,
+            token: None,
+        };
+        scan.inspect(
+            &mut entry,
+            |_| (String::new(), Value::Null),
+            |_, _| anyhow::bail!("unavailable"),
+            true,
+        )?;
+        assert_eq!(entry["search_warning"], true);
+        assert_eq!(
+            entry["paper"]["signals"]["github"][0]["repo"],
+            "owner/proof"
+        );
+        assert_eq!(entry["paper"]["signals"]["lean_repo"], true);
+        assert!(entry["source_scanned"].is_null());
+        let mut failed = json!({"paper":{"id":"2612.20000","title":"Test","version":2,"signals":{"mentions_lean":true}}});
+        let res = scan.inspect(
+            &mut failed,
+            |_| (String::new(), Value::Null),
+            |_, _| anyhow::bail!("unavailable"),
+            false,
+        );
+        assert!(res.is_err());
+        assert!(failed["attempted_at"].is_null());
+        Ok(())
+    }
+    #[test]
+    fn invalid_options_do_not_touch_catalogue() -> Result<()> {
+        let tmp = tempfile::tempdir()?;
+        let path = tmp.path().join("discovery.json");
+        let ids = ["2612.00001".to_owned()];
+        for (limit, source_limit, hex_only) in [(101, 0, false), (0, 101, false), (0, 0, true)] {
+            assert!(
+                refresh(
+                    &path,
+                    &json!([]),
+                    &json!({}),
+                    &json!({}),
+                    None,
+                    limit,
+                    &ids,
+                    &[],
+                    false,
+                    source_limit,
+                    hex_only
+                )
+                .is_err()
+            );
+            assert!(!path.exists());
+        }
+        Ok(())
+    }
+    #[test]
+    fn exact_revision_wins_over_unpinned_metadata() -> Result<()> {
+        let sha = "d".repeat(40);
+        let mut entry = json!({"paper":{"id":"2612.10000","title":"Test","version":2,"signals":{"mentions_lean":true,"code_links":["https://github.com/owner/proof"]}}});
+        let mut cache = json!({"owner/proof":{"repo":"owner/proof","lean":true,"lean_paths":["lean-toolchain"]},format!("owner/proof@{sha}"):{"repo":"owner/proof","lean":true,"lean_paths":["formal/lean/lean-toolchain","formal/lean/lakefile.toml"]}});
+        let mut canonical = json!({});
+        let mut scan = Scan {
+            cache: &mut cache,
+            canonical: &mut canonical,
+            token: None,
+        };
+        scan.inspect(
+            &mut entry,
+            |_| {
+                (
+                    format!("https://github.com/owner/proof/tree/{sha}/formal/lean"),
+                    Value::Null,
+                )
+            },
+            |_, _| unreachable!(),
+            false,
+        )?;
+        let check = &entry["paper"]["signals"]["github"][0];
+        assert_eq!(check["project_hint"], "formal/lean");
+        assert_eq!(check["linked_revision"], sha);
+        let jobs = crate::leancheck::plan(
+            &json!([{"date":"2026-12-23","papers":[entry["paper"]]}]),
+            &json!({}),
+            20,
+        );
+        assert_eq!(
+            jobs,
+            vec![json!({"repo":"owner/proof","path":"formal/lean","revision":sha})]
+        );
+        Ok(())
+    }
 }

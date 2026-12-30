@@ -687,4 +687,130 @@ mod tests {
         );
         Ok(())
     }
+
+    #[test]
+    fn failed_pages_preserve_cursors_and_retryable_details() -> Result<()> {
+        let when = now();
+        let mut store = json!({"arxiv_math_scan":{"offset":42,"end":"2026-01-02T01:00:00Z"},"hexagon_detail_queue":{"2601.00003v1":"2026-01-02","2601.00004v1":"2026-01-03"}});
+        let before = store["arxiv_math_scan"].clone();
+        assert!(
+            history(
+                &mut store,
+                when,
+                Some("2026-12-30"),
+                |_, _, _, _| anyhow::bail!("Timeout")
+            )
+            .is_err()
+        );
+        assert_eq!(store["arxiv_math_scan"], before);
+        details(
+            &mut store,
+            when,
+            160,
+            |id| {
+                if id == "2601.00003v1" {
+                    anyhow::bail!("Temporary error")
+                } else {
+                    Ok(json!({"status":"draft"}))
+                }
+            },
+            |_| {},
+        )?;
+        assert!(store["hexagon_details"]["2601.00003v1"].is_null());
+        assert_eq!(store["hexagon_details"]["2601.00004v1"], iso(when));
+        assert!(store["papers"].is_null());
+        Ok(())
+    }
+    #[test]
+    fn unversioned_source_is_rechecked_before_recording_a_hash() -> Result<()> {
+        let tmp = tempfile::tempdir()?;
+        let path = tmp.path().join("discovery.json");
+        let mut store = json!({"hexagon_detail_queue":{"2612.00003":"2026-12-24"}});
+        let mut cache = json!({"owner/proof":{"repo":"owner/proof","status":"ok","lean":true,"lean_paths":["lean-toolchain"]}});
+        let mut canonical = json!({});
+        let mut session = Scan {
+            cache: &mut cache,
+            canonical: &mut canonical,
+            token: None,
+        };
+        let read = |p: &Value| {
+            let digest = if p["version"].is_null() {
+                "unversioned"
+            } else {
+                assert_eq!(p["version"], 2);
+                "pinned"
+            };
+            (
+                "https://github.com/owner/proof".into(),
+                json!({"observed_sha256":digest,"lean_files":1}),
+            )
+        };
+        session.sources(
+            &mut store,
+            &json!([]),
+            Sweep {
+                path: &path,
+                when: now(),
+                limit: 1,
+                hexagon_only: true,
+            },
+            read,
+            |source, id| {
+                assert_eq!(source, "hexagon");
+                assert_eq!(id, "2612.00003");
+                Ok(json!({"id":id,"source":source,"version":2,"signals":{"mentions_lean":false}}))
+            },
+            |_| {},
+        )?;
+        assert_eq!(
+            store["papers"]["hexagon:2612.00003v2"]["paper"]["source_artifact"]["observed_sha256"],
+            "pinned"
+        );
+        assert!(!store["source_coverage"]["hexagon:2612.00003"]["checked"].is_null());
+        assert_eq!(store, load(&path)?);
+        Ok(())
+    }
+    #[test]
+    fn failed_sources_remain_pending_for_next_day() -> Result<()> {
+        let tmp = tempfile::tempdir()?;
+        let path = tmp.path().join("discovery.json");
+        let mut store = json!({"hexagon_detail_queue":{"2612.00003v1":"2026-12-24"}});
+        let when = now();
+        let mut cache = json!({});
+        let mut canonical = json!({});
+        let mut session = Scan {
+            cache: &mut cache,
+            canonical: &mut canonical,
+            token: None,
+        };
+        for h in [0, 23, 24] {
+            session.sources(
+                &mut store,
+                &json!([]),
+                Sweep {
+                    path: &path,
+                    when: when + TimeDelta::hours(h),
+                    limit: 1,
+                    hexagon_only: true,
+                },
+                |_| {
+                    assert_ne!(h, 23);
+                    ((if h == 0 { "" } else { "Paper text" }).into(), Value::Null)
+                },
+                |_, _| unreachable!(),
+                |_| {},
+            )?;
+            let status = &store["source_coverage"]["hexagon:2612.00003v1"];
+            assert_eq!(status["checked"].is_null(), h < 24);
+            assert_eq!(
+                status["attempted"],
+                iso(if h < 24 {
+                    when
+                } else {
+                    when + TimeDelta::hours(h)
+                })
+            );
+        }
+        Ok(())
+    }
 }
