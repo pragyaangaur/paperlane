@@ -1511,7 +1511,8 @@ def run(repo, path, out, build_minutes=60, url=None, revision=None):
     if revision and result["commit"] != revision:
         result["commit"] = None
         return finish("error", "the pinned revision did not match the checked-out commit")
-    if documented_project(repo, result["commit"]).get("recursive_submodules") is True:
+    entry = documented_project(repo, result["commit"])
+    if entry.get("recursive_submodules") is True:
         # Only for reviewed source trees at an exact commit. Use recorded
         # gitlinks, never remote branch tips or custom update procedures.
         cmd = ["git", "-c", "protocol.allow=never", "-c", "protocol.https.allow=always",
@@ -1519,7 +1520,46 @@ def run(repo, path, out, build_minutes=60, url=None, revision=None):
         if sh_retry(cmd, tries=2, cwd=src, timeout=600, log=log) != 0:
             return finish("error", "The pinned Git submodules could not be fetched")
         result["recursive_submodules"] = True
+    pins = entry.get("sibling_commits")
+    if pins and path == entry["build_note"]["path"]:
+        with tempfile.TemporaryDirectory(dir=out) as staging:
+            checkout = Path(staging) / "src"
+            src.rename(checkout)
+            try:
+                if not prepare_siblings(checkout, repo.split("/")[0], pins, log):
+                    return finish("error", "Could not reproduce the sibling editions in DEPENDENCIES.json")
+                result["sibling_commits"] = pins
+                return build_project(checkout, path, result, log, build_minutes, finish)
+            finally:
+                checkout.rename(src)
     return build_project(src, path, result, log, build_minutes, finish)
+
+
+def prepare_siblings(src, owner, pins, log):
+    """Fetch only reviewed same-owner dependencies and match the author's edition digests."""
+    try:
+        editions = json.loads((src / "DEPENDENCIES.json").read_text())
+        if not isinstance(editions, dict) or editions.keys() != pins.keys():
+            return False
+        for name, revision in pins.items():
+            repo = f"{owner}/{name}"
+            if not REPO_RE.fullmatch(repo) or not COMMIT_RE.fullmatch(revision):
+                return False
+            sibling = src.parent / name
+            sibling.mkdir()
+            if sh(["git", "init", "--quiet"], cwd=sibling, timeout=30, log=log) != 0:
+                return False
+            fetch = ["git", "fetch", "--depth=1", "--no-tags", f"https://github.com/{repo}.git", revision]
+            if sh_retry(fetch, tries=2, cwd=sibling, timeout=180, log=log) != 0:
+                return False
+            if sh(["git", "checkout", "--detach", revision], cwd=sibling, timeout=60, log=log) != 0:
+                return False
+            manifest = sibling / "SHA256SUMS"
+            if manifest.is_symlink() or hashlib.sha256(manifest.read_bytes()).hexdigest() != editions[name]["manifest_sha256"]:
+                return False
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
+    return True
 
 
 def reviewed_setup(repo, commit, path):
@@ -1666,6 +1706,11 @@ def clean(r, *, source_archive=False):
     if status in ("builds", "sorry") and not r.get("custom_build") and custom_build_recipe(r["repo"], commit, project_path):
         return None
     requirement = custom_build_requirement(r["repo"], commit, project_path)
+    siblings = r.get("sibling_commits")
+    if siblings is not None:
+        entry = documented_project(r["repo"], commit)
+        if not siblings or siblings != entry.get("sibling_commits") or project_path != entry["build_note"]["path"]:
+            return None
     if r.get("custom_build") is not None:
         recipe = custom_build_recipe(r["repo"], commit, project_path)
         observed = r["custom_build"]
@@ -1708,6 +1753,7 @@ def clean(r, *, source_archive=False):
         **({"recursive_submodules": True} if r.get("recursive_submodules") is True
            and documented_project(r["repo"], commit).get("recursive_submodules") is True else {}),
         "requested_commit": revision,
+        **({"sibling_commits": siblings} if siblings else {}),
         "theorems": max(0, min(int(r["theorems"]), 10**7)) if isinstance(r.get("theorems"), int) else None,
         "axioms": sorted({a for a in r["axioms"] if isinstance(a, str) and AXIOM_NAME_RE.match(a) and a not in IGNORED_AXIOMS})[:MAX_AXIOMS] if isinstance(r.get("axioms"), list) else None,
         "axiom_note": re.sub(r"[^\w .,:'()-]", "", str(r.get("axiom_note") or ""))[:200],

@@ -637,6 +637,11 @@ def lean_repo_html(r, papers, kept, base, built, lic=None, hist=None, report=Non
         rows.append(("timing scope", "The build time and time limit cover the resumed stage only."))
     if r.get("recursive_submodules"):
         rows.append(("checkout", "Included pinned Git submodules recursively"))
+    if r.get("sibling_commits"):
+        owner = repo.split("/")[0]
+        links = [f'<a href="https://github.com/{esc(owner)}/{esc(name)}/tree/{esc(sha)}">{esc(name)} · {esc(sha[:12])}</a>'
+                 for name, sha in sorted(r["sibling_commits"].items())]
+        rows.append(("sibling projects", "<br>".join(links)))
     if r.get("build_targets"):
         rows.append(("build command", f'<code>{esc(shlex.join(["lake", "build", *r["build_targets"]]))}</code>'))
     if r.get("reviewed_at"):

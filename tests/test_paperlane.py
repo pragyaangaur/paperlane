@@ -526,6 +526,33 @@ class LeanCheckTest(unittest.TestCase):
         self.assertEqual(render.result_status(result), "Custom setup required")
         self.assertEqual(badge.value(result), "setup required")
 
+    def test_sibling_editions_match_author_manifest_and_reviewed_commits(self):
+        import hashlib
+
+        repo = "Mathematics-of-Relational-Organisation/native-dynamics-and-reachability"
+        entry = leancheck.load(leancheck.CURATED_DOCUMENTATION)[repo]
+        pins = entry["sibling_commits"]
+        result = dict(build_result("builds"), repo=repo, path="lean", commit=entry["commit"], sibling_commits=pins)
+        self.assertEqual(leancheck.clean(result)["sibling_commits"], pins)
+        self.assertIsNone(leancheck.clean(dict(result, commit="f"*40)))
+        self.assertIsNone(leancheck.clean(dict(result, sibling_commits={"other": "a"*40})))
+        for digest in (hashlib.sha256(b"edition").hexdigest(), "0"*64):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp) / "src"
+                root.mkdir()
+                editions = {name: {"manifest_sha256": digest} for name in pins}
+                (root / "DEPENDENCIES.json").write_text(json.dumps(editions))
+
+                def git(command, cwd, **kwargs):
+                    if command[1] == "checkout":
+                        self.assertEqual(command[-1], pins[cwd.name])
+                        (cwd / "SHA256SUMS").write_bytes(b"edition")
+                    return 0
+
+                with patch.object(leancheck, "sh", side_effect=git), patch.object(leancheck, "sh_retry", return_value=0):
+                    prepared = leancheck.prepare_siblings(root, repo.split("/")[0], pins, root / "log")
+                self.assertEqual(prepared, digest != "0"*64)
+
     def test_standalone_toolchain_without_checker_is_incomplete(self):
         recipe = leancheck.custom_build_recipe("macklpgr/regular-prescribed-girth",
                                                "8504fc6f55cb7095ba3ed653cddcdc6792c963d6", "")
