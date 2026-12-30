@@ -24,18 +24,19 @@ jobs:
         with:
           ref: main
           sparse-checkout: |
-            paperlane
+            /Cargo.toml
+            /Cargo.lock
+            /src/
             scripts
             data/lab-releases.json
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
+      - name: Build the locked Paperlane CLI
+        run: bash scripts/build-cli.sh
       - name: Compare upstream commits and release metadata
         id: scan
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python -m paperlane.labwatch scan
+        run: paperlane labwatch scan
       - name: Queue changed Lean projects
         if: steps.scan.outputs.build == 'true'
         env:
@@ -46,5 +47,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          bash scripts/publish-build-data.sh lab-releases python -m paperlane.labwatch save
+          bash scripts/publish-build-data.sh lab-releases paperlane labwatch save
           gh workflow run deploy.yml --ref main -f incremental=true

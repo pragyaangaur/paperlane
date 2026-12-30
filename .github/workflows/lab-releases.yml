@@ -33,20 +33,22 @@ jobs:
           ref: main
           persist-credentials: false
           sparse-checkout: |
-            paperlane
+            /Cargo.toml
+            /Cargo.lock
+            /src/
+            scripts
             data/lab-checks.json
             data/lab-releases.json
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
+      - name: Build the locked Paperlane CLI
+        run: bash scripts/build-cli.sh
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
           LAB_REPO: ${{ inputs.publisher }}
           LAB_REVISION: ${{ inputs.revision }}
           RETRY: ${{ inputs.retry }}
-        run: python -m paperlane.labs plan
+        run: paperlane labs plan
 
   check:
     needs: plan

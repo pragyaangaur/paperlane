@@ -37,9 +37,8 @@ jobs:
         with:
           ref: main
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      - name: Build the locked Paperlane CLI
+        run: bash scripts/build-cli.sh
 
       - name: List the Lean projects to build
         id: plan
@@ -52,7 +51,7 @@ jobs:
         run: |
           extra=
           if [ "$TRIGGER" = "Hexagon ingestion" ]; then extra=--hexagon-feed; fi
-          python -m paperlane lean-plan --updates ${DAY:+--date "$DAY"} --force "$FORCE" ${REVISION:+--revision "$REVISION"} $extra
+          paperlane lean-plan --updates ${DAY:+--date "$DAY"} --force "$FORCE" ${REVISION:+--revision "$REVISION"} $extra
 
   build:
     needs: plan
@@ -80,12 +79,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      - name: Build the locked Paperlane CLI
+        run: bash scripts/build-cli.sh
       # The code licence of every checked repository, so readers know whether they may reuse it.
       - name: Look up code licences
         id: licences
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash scripts/publish-build-data.sh licences python -m paperlane licenses
+        run: bash scripts/publish-build-data.sh licences paperlane licenses

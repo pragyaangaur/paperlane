@@ -2,11 +2,11 @@ name: Paperlane tests
 
 on:
   push:
-    branches: [main]
-    paths: ["paperlane/**", "tests/**", "request-service/**", ".github/workflows/**"]
+    branches: [main, rust-rewrite]
+    paths: ["Cargo.*", "src/**", "scripts/**", "paperlane/**", "tests/**", "request-service/**", ".github/workflows/**"]
   pull_request:
     branches: [main]
-    paths: ["paperlane/**", "tests/**", "request-service/**", ".github/workflows/**"]
+    paths: ["Cargo.*", "src/**", "scripts/**", "paperlane/**", "tests/**", "request-service/**", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -17,12 +17,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
-      - run: python -m unittest
+          persist-credentials: false
+      - name: Build the locked Paperlane CLI
+        run: bash scripts/build-cli.sh
+      - run: cargo test --locked --profile ci
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
       - run: node --check paperlane/assets/app.js
       - run: node --test request-service/test.mjs
+      - name: Verify a full release offline
+        run: |
+          PAPERLANE_DATA_REVISION="$(git rev-parse HEAD)"
+          export PAPERLANE_DATA_REVISION
+          paperlane build --out "$RUNNER_TEMP/site" --base-url https://pragyaangaur.dev/paperlane/
+          echo "$PAPERLANE_DATA_REVISION" > "$RUNNER_TEMP/site/commit.txt"
+          paperlane verify-site "$RUNNER_TEMP/site"
