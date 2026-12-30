@@ -41,7 +41,7 @@ fn deflated() -> SimpleFileOptions {
 pub fn bundle(site: &Path, destination: &Path) -> Result<()> {
     let mut files = WalkDir::new(site)
         .into_iter()
-        .collect::<Result<Vec<_>,_>>()?;
+        .collect::<Result<Vec<_>, _>>()?;
     files.sort_by(|a, b| a.path().as_os_str().cmp(b.path().as_os_str()));
     let mut zip = ZipWriter::new(fs::File::create(destination)?);
     for item in files {
