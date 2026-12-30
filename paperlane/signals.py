@@ -22,6 +22,8 @@ LEAN_FILES = {"lean-toolchain", "lakefile.lean", "lakefile.toml"}
 UNRELATED_REPOS = {
     # The sunflower project explicitly excludes the cited orthogoval theorem.
     ("arxiv", "2210.11961"): {"sproutseeds/sunflower-lean"},
+    # Both READMEs cite the bounded-torsion result as prior work.
+    ("arxiv", "2404.02244"): {"fwb1997/charp-sumproduct-fourier", "cozuya/coldharvest-lean-proofs"},
     # The flow proof borrows a discrete-time argument for a different result.
     ("arxiv", "2407.00314"): {"giorgiomb/lly-flow-lean"},
     # The frame experiments compare their result to Faulhuber and Petersen.
