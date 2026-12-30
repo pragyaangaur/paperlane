@@ -209,6 +209,7 @@ def readme_body(text):
     """Ignore reference-only Markdown sections, including their subsections."""
     kept = []
     skip_level = None
+    prior_paragraph = False
     fence = None
     lines = text.splitlines()
     ignored_columns = set()
@@ -232,8 +233,16 @@ def readme_body(text):
                     "references", "bibliography", "works cited", "prior work", "related work",
                     "related works", "upstream code and related work", "concurrent and related work",
                     "further reading", "references and related work", "prior work and antecedents",
-                    "prior work and background", "prior work and credits",
+                    "prior work and background", "prior work and credits", "what was known before",
                 } else None
+        # Bold run-in labels apply only to this paragraph, unlike section headings.
+        if not line.strip() or fence or line.lstrip().startswith("#"):
+            prior_paragraph = False
+        elif label := re.match(r" {0,3}(\*\*|__)([^*\n_]{1,60})\1", line):
+            prior_paragraph = comparable(label[2]) in {"what was known before", "prior work", "related work"}
+        if prior_paragraph:
+            ignored_columns = set()
+            continue
         # Proof catalogues sometimes put the original research and independent
         # solutions side by side. A reference in a credit column is not a match.
         if fence or skip_level is not None or "|" not in line:
@@ -269,12 +278,15 @@ def without_method_citations(text):
     return BORROWED_METHOD.sub(" ", text)
 
 
+HEXAGON_README_URL = r"(?<![\w.-])(?:www\.)?hexagonmath\.org/(?:(?:abs|pdf)/)?"
+
+
 def matches_paper(p, text):
     """Require the manuscript title or a source-qualified identifier in the README."""
     pid = re.escape(p["id"])
-    domain = r"arxiv\.org" if p.get("source", "arxiv") == "arxiv" else r"hexagonmath\.org"
     source = "arxiv" if p.get("source", "arxiv") == "arxiv" else "hexagon"
-    qualified = rf"(?:{domain}/(?:abs|pdf)/|\b{source}\s*:?\s*){pid}(?:v\d+)?(?![\w]|\.\d)"
+    url = r"arxiv\.org/(?:abs|pdf)/" if source == "arxiv" else HEXAGON_README_URL
+    qualified = rf"(?:{url}|\b{source}\s*:?\s*){pid}(?:v\d+)?(?![\w]|\.\d)"
     title = comparable(p["title"])
     return bool(re.search(qualified, text, re.I)) or (len(title.split()) >= 5 and title in comparable(text))
 
@@ -315,7 +327,7 @@ def referenced_papers(text, source):
     if source == "arxiv":
         pattern = r"(?:arxiv\.org/(?:abs|pdf)/|\barxiv\s*:\s*)([0-9]{4}\.[0-9]{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7})(?:v[1-9]\d*)?(?![\w]|\.\d)"
     else:
-        pattern = r"(?:hexagonmath\.org/(?:abs|pdf)/|\bhexagon\s*:\s*)([0-9]{4}\.[0-9]{5})(?:v[1-9]\d*)?(?![\w]|\.\d)"
+        pattern = "(?:" + HEXAGON_README_URL + r"|\bhexagon\s*:\s*)([0-9]{4}\.[0-9]{5})(?:v[1-9]\d*)?(?![\w]|\.\d)"
     return list(dict.fromkeys(re.findall(pattern, text, re.I)))[:10]
 
 

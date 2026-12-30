@@ -59,6 +59,8 @@ UNRELATED_REPOS = {
     ("hexagon", "2612.05448"): {"palomarregistry/palomarsubmission"},
     ("hexagon", "2612.05375"): {"google-deepmind/formal-conjectures"},
     ("hexagon", "2612.05374"): {"google-deepmind/formal-conjectures"},
+    # The singular SQG repository refers readers to Silvestre for a different endpoint.
+    ("hexagon", "2612.02082"): {"x-jn/gsqg-singular"},
     ("arxiv", "2412.00937"): {"alejandrozarco/kissing-number-5"},
     ("arxiv", "2404.18794"): {"alejandrozarco/kissing-number-5"},
 }

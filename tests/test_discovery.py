@@ -300,6 +300,25 @@ https://github.com/author/appendix-code
         self.assertEqual(discovery.referenced_papers(body, "hexagon"), ["2611.33333"])
         self.assertNotIn("Previous paper", body)
 
+    def test_prior_paragraph_ends_at_next_label_or_blank_line(self):
+        doc = ("**What was known before.** Smith (arXiv:2001.00001)\n"
+               "and Jones (arXiv:2102.00002) proved earlier bounds.\n"
+               "**Our result.** arXiv:2503.00003\n"
+               "__Related work:__ arXiv:2204.00004\n\n"
+               "We formalize arXiv:2605.00005.")
+        body = discovery.readme_body(doc)
+        self.assertEqual(discovery.referenced_papers(body, "arxiv"), ["2503.00003", "2605.00005"])
+
+    def test_short_hexagon_urls_work_in_both_readme_searches(self):
+        paper = dict(source="hexagon", id="2612.08235", title="Test")
+        for url in ("https://hexagonmath.org/2612.08235", "https://www.hexagonmath.org/2612.08235v2",
+                    "https://hexagonmath.org/pdf/2612.08235v1.pdf"):
+            self.assertTrue(discovery.matches_paper(paper, url))
+            self.assertEqual(discovery.referenced_papers(url, "hexagon"), [paper["id"]])
+        for url in ("https://otherhexagonmath.org/2612.08235", "https://hexagonmath.org/2612.082350"):
+            self.assertFalse(discovery.matches_paper(paper, url))
+            self.assertEqual(discovery.referenced_papers(url, "hexagon"), [])
+
     def test_readme_match_and_source_namespaces(self):
         p = {'source': 'hexagon', 'id': '2612.12345', 'title': 'A long enough title to match'}
         self.assertFalse(discovery.matches_paper(p, 'arXiv:2612.12345'))
