@@ -214,6 +214,39 @@ impl Extractor<'_> {
         Ok(())
     }
 }
+/// The ZIP reader indexes by filename and can coalesce repeated names before
+/// by_index() sees them. Count original central directory records and reject
+/// duplicate files before extracting any data. Repeated directory entries
+/// remain harmless, as in the tar reader.
+fn check_zip_names(body: &[u8], start: u64, indexed: usize) -> Result<()> {
+    let mut dir = body
+        .get(usize::try_from(start)?..)
+        .context("Invalid ZIP directory offset")?;
+    let mut names = HashSet::new();
+    let mut entries = 0;
+    while dir.starts_with(b"PK\x01\x02") {
+        entries += 1;
+        ensure!(
+            entries <= MAX_MEMBERS,
+            "ZIP source archive exceeds member limit"
+        );
+        let header = dir.get(..46).context("Incomplete ZIP central directory")?;
+        // ZIP central directory header lengths for filename, extra and comment.
+        let size = |i: usize| usize::from(u16::from_le_bytes([header[i], header[i + 1]]));
+        let end = 46 + size(28);
+        let name = dir.get(46..end).context("Incomplete ZIP member name")?;
+        ensure!(
+            names.insert(name) || name.ends_with(b"/"),
+            "Source archive contains duplicate files"
+        );
+        dir = dir
+            .get(end + size(30) + size(32)..)
+            .context("Incomplete ZIP record")?;
+    }
+    ensure!(names.len() == indexed, "Ambiguous ZIP member names");
+    Ok(())
+}
+
 pub fn extract_archive(body: &[u8], target: &Path) -> Result<()> {
     ensure!(
         !target.is_symlink(),
@@ -238,10 +271,7 @@ pub fn extract_archive(body: &[u8], target: &Path) -> Result<()> {
         remaining: MAX_EXPANDED as u64,
     };
     if let Ok(mut zip) = zip::ZipArchive::new(Cursor::new(body)) {
-        ensure!(
-            zip.len() <= MAX_MEMBERS,
-            "ZIP source archive exceeds member limit"
-        );
+        check_zip_names(body, zip.central_directory_start(), zip.len())?;
         for i in 0..zip.len() {
             let member = zip.by_index(i)?;
             ensure!(
@@ -255,7 +285,8 @@ pub fn extract_archive(body: &[u8], target: &Path) -> Result<()> {
                 member.size() <= writer.remaining,
                 "ZIP source archive exceeds size limit"
             );
-            writer.member(&member.name().to_owned(), member.is_dir(), member)?;
+            let name = member.name().to_owned();
+            writer.member(&name, member.is_dir(), member)?;
         }
     } else {
         for (i, entry) in tar::Archive::new(body).entries()?.enumerate() {
@@ -345,10 +376,10 @@ pub fn record(folder: &Path, store: &Path, planned: &V, url: Option<&str>) -> Re
             continue;
         };
         let id = s(&raw["artifact_id"]);
-        if let Some(&path) = expected.get(id) {
-            if let Some(result) = clean(&raw, id, path) {
-                observed.entry(id.to_owned()).or_insert(result);
-            }
+        if let Some(&path) = expected.get(id)
+            && let Some(result) = clean(&raw, id, path)
+        {
+            observed.entry(id.to_owned()).or_insert(result);
         }
     }
     for id in ids {
@@ -420,6 +451,29 @@ mod tests {
         assert_eq!(fs::read(tmp.path().join("anc/Proof.lean"))?, b"test");
         Ok(())
     }
+    #[test]
+    fn zip_names_are_checked_before_extraction() -> Result<()> {
+        use io::Write;
+        let tmp = tempfile::tempdir()?;
+        let mut writer = zip::ZipWriter::new(Cursor::new(Vec::new()));
+        for name in ["proof.lean", "other.lean"] {
+            writer.start_file(name, zip::write::SimpleFileOptions::default())?;
+            writer.write_all(b"fixture")?;
+        }
+        let mut zip = writer.finish()?.into_inner();
+        extract_archive(&zip, &tmp.path().join("valid"))?;
+        assert_eq!(fs::read(tmp.path().join("valid/other.lean"))?, b"fixture");
+        for i in 0..zip.len() - 10 {
+            if &zip[i..i + 10] == b"other.lean" {
+                zip[i..i + 10].copy_from_slice(b"proof.lean");
+            }
+        }
+        let target = tmp.path().join("repeated");
+        assert!(extract_archive(&zip, &target).is_err());
+        assert!(!target.join("proof.lean").exists());
+        Ok(())
+    }
+
     #[test]
     fn plan_and_store_bind_the_source_version() -> Result<()> {
         let tmp = tempfile::tempdir()?;
