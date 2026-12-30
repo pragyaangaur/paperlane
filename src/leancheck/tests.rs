@@ -3,9 +3,23 @@ use super::*;
 fn receipts_preserve_the_historical_bytes() {
     let row = json!({"status":"builds","commit":"a".repeat(40),"checked_at":"2026-12-30T01:00:00Z","note":"∀ α","long_tried":true});
     let (path, bytes) = evidence_record("Owner/Proj", &row, false);
+    let expected = r#"{
+ "kind": "build-result",
+ "repo": "Owner/Proj",
+ "result": {
+  "checked_at": "2026-12-30T01:00:00Z",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "note": "∀ α",
+  "status": "builds"
+ },
+ "schema": 1
+}
+"#;
+    assert_eq!(bytes, expected);
+    let digest = hex::encode(Sha256::digest(expected.as_bytes()));
     assert_eq!(
         path,
-        "lean/records/owner/proj/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/7ad45d6260b4d6cd4c2b01ea0c05618896ff11f1aceddf34a206fff7b522ca5a.json"
+        format!("lean/records/owner/proj/{}/{digest}.json", "a".repeat(40))
     );
     assert!(bytes.ends_with('\n') && !bytes.contains("long_tried"));
     assert_eq!(
@@ -95,4 +109,243 @@ fn maps_and_input_files_preserve_scope() {
         json!(["Inputs.json"])
     );
     assert_eq!(current_axiom_files(&files), json!(["AXIOMS.md"]));
+}
+
+#[test]
+fn hexagon_reserves_oldest_and_consistent_shared_projects() {
+    let papers: Vec<_> = "abcdefgffh"
+        .chars()
+        .enumerate()
+        .map(|(i, x)| json!({"id":i,"signals":{"github":[{"repo":format!("a/{x}"),"lean":true}]}}))
+        .collect();
+    let mut days = json!([{"papers":papers}]);
+    let results = json!({});
+    let jobs = plan_hexagon(&days, &results, &[], 5);
+    assert_eq!(
+        jobs.iter().map(|j| s(&j["repo"])).collect::<Vec<_>>(),
+        ["a/a", "a/b", "a/c", "a/f", "a/h"]
+    );
+    days[0]["papers"][8]["signals"]["github"][0]["linked_revision"] = json!("a".repeat(40));
+    assert_eq!(plan_hexagon(&days, &results, &[], 5)[3]["repo"], "a/d");
+}
+#[test]
+fn pins_only_cross_identical_versions() {
+    let sha = "d".repeat(40);
+    let paper =
+        json!({"id":"2612.00001","version":2,"signals":{"github":[{"repo":"a/b","lean":true}]}});
+    let mut days =
+        json!([{"source":"rss","papers":[paper]},{"source":"arxiv","papers":[paper,paper]}]);
+    days[1]["papers"][1]["version"] = json!(1);
+    let pin = &mut days[1]["papers"][0]["signals"]["github"][0];
+    pin["linked_revision"] = json!(sha);
+    pin["lean_paths"] = json!(["sub/lean-toolchain"]);
+    canonicalize(&mut days, &json!({}));
+    assert_eq!(
+        plan(&days, &json!({}), 20),
+        vec![json!({"repo":"a/b","path":"sub","revision":sha})]
+    );
+    assert!(days[1]["papers"][1]["signals"]["github"][0]["linked_revision"].is_null());
+}
+#[test]
+fn rotate_overdue_repositories() {
+    let when = "2026-12-24T00:00:00Z".parse::<DateTime<Utc>>().unwrap();
+    let old =
+        json!({"status":"builds","commit":"a".repeat(40),"checked_at":"2026-12-01T00:00:00Z"});
+    let mut results = json!({"x/timeout":old,"x/fresh":old});
+    results["x/timeout"]["status"] = json!("timeout");
+    results["x/fresh"]["checked_at"] = json!("2026-12-23T23:00:00Z");
+    for i in 0..450 {
+        results[format!("x/r{i:03}")] = old.clone()
+    }
+    let mut seen = HashSet::new();
+    for hour in 0..3 {
+        let repos = head_candidates_at(&results, when + chrono::Duration::hours(hour), &[], 200);
+        assert!(repos.len() <= 200);
+        seen.extend(repos)
+    }
+    assert_eq!(seen.len(), 451);
+    assert!(seen.contains("x/timeout") && !seen.contains("x/fresh"));
+}
+#[test]
+fn scoped_retries_and_replay_completeness() {
+    let days = json!([{"papers":[{"signals":{"github":[{"repo":"a/b","lean":true}]}}]}]);
+    for attr in [
+        json!({"custom_build_requirement":{"description":"setup"}}),
+        json!({"custom_build":{"scope":"partial","outcome":"passed"}}),
+    ] {
+        let mut res = json!({"a/b":{"status":"error","commit":"c".repeat(40),"tries":1}});
+        merge(&mut res["a/b"], attr);
+        assert!(plan(&days, &res, 20).is_empty());
+        assert_eq!(plan_at(&days, &res, now(), &["a/b".into()], 20).len(), 1);
+    }
+    let repo = "catgpp/triple-balance-18";
+    let sha = "85630e12470a33ffaf928d741999828f8547111d";
+    let recipe = custom_build_recipe(repo, sha, "").unwrap();
+    assert!(custom_build_recipe(repo, sha, "another").is_none());
+    let mut r = json!({"repo":repo,"commit":sha,"path":"","status":"builds"});
+    assert!(clean(&r, false).is_none());
+    r["custom_build"] = json!({"outcome":"passed","verified_modules":[]});
+    assert_eq!(clean(&r, false).unwrap()["status"], "error");
+    r["custom_build"]["verified_modules"] = recipe["modules"].clone();
+    assert_eq!(clean(&r, false).unwrap()["status"], "builds");
+}
+#[test]
+fn failure_diagnostics() {
+    assert_eq!(failure_reason("error: no configuration file"), ("setup", 0));
+    assert_eq!(
+        failure_reason("error: mathlib: failed to clone repository"),
+        ("dependencies", 0)
+    );
+    assert_eq!(
+        failure_reason("A/B.lean:3:4: error: unknown identifier\nA/C.lean:9:1: error: x"),
+        ("lean", 2)
+    );
+    assert_eq!(
+        failure_reason("error: Solution.lean:1:0: cannot import module"),
+        ("lean", 1)
+    );
+    assert_eq!(failure_reason("Segmentation fault"), ("other", 0));
+    assert_eq!(
+        label(
+            &json!({"status":"fails","reason":"lean","lean_errors":2}),
+            false
+        ),
+        "does not build: Lean reported 2 errors in the project's own files"
+    );
+    assert!(missing_replay_tool(&json!([
+        "error: toolchain does not have the binary bin/leanchecker"
+    ])));
+    let err = build_error_lines(
+        "error: no such file or directory\n  file: Missing.lean",
+        Path::new("."),
+    );
+    assert_eq!(
+        err,
+        json!(["error: no such file or directory file: Missing.lean"])
+    );
+}
+#[test]
+fn do_not_hide_proofs_in_challenge_files() -> Result<()> {
+    let tmp = tempfile::tempdir()?;
+    let dir = tmp.path();
+    let file = dir.join("Statements.lean");
+    for text in [
+        "theorem t : True := by trivial\n",
+        "theorem t : True := by sorry\ntheorem u : True := by trivial\n",
+        "theorem t : True := by\n  have u : True := by sorry\n  exact u\n",
+    ] {
+        fs::write(&file, text)?;
+        assert!(statement_files(dir).is_empty())
+    }
+    fs::write(
+        &file,
+        "theorem t : True := by sorry\n@[simp] theorem u : True := by\n  sorry\n",
+    )?;
+    assert_eq!(statement_files(dir)["Statements.lean"], 2);
+    let warning = "warning: ././Statements.lean:1:8: declaration uses 'sorry'\n";
+    assert_eq!(challenge_sorries(dir, &warning.repeat(2)), 2);
+    assert_eq!(challenge_sorries(dir, &warning.repeat(3)), 0);
+    fs::write(
+        dir.join("comparator.json"),
+        r#"{"challenge_module":"Statements","theorem_names":["t"]}"#,
+    )?;
+    assert_eq!(challenge_sorries(dir, &warning.repeat(2)), 0);
+    Ok(())
+}
+#[test]
+fn code_size_modules_and_checkout_boundaries() -> Result<()> {
+    let tmp = tempfile::tempdir()?;
+    let project = tmp.path().join("proj");
+    let lib = project.join(".lake/build/lib/lean");
+    fs::create_dir_all(&lib)?;
+    fs::write(lib.join("Proof.olean"), "compiled")?;
+    fs::write(lib.join("Bad-Name.olean"), "compiled")?;
+    fs::write(lib.join("Excluded.lean"), "excluded")?;
+    fs::write(project.join("Proof.lean"), "def test := 1\n#check test")?;
+    fs::write(project.join("lakefile.lean"), "lake")?;
+    assert_eq!(code_size(&project, &[project.clone()])?, (1, 2));
+    assert_eq!(project_modules(&project, None), vec!["Proof"]);
+    assert!(lake_output(&project, &project, &json!({"buildDir":"../.lake/build"})).is_none());
+    assert!(lib.exists());
+    assert!(lake_output(&project, &project, &json!({})).is_some());
+    assert!(!lib.exists());
+    Ok(())
+}
+#[test]
+fn no_empty_project_pass() -> Result<()> {
+    let tmp = tempfile::tempdir()?;
+    let p = tmp.path();
+    let mut r = json!({"repo":"a/b"});
+    let log = p.join("build.log");
+    assert_eq!(build_project(p, "", &mut r, &log, 1)?.0, "error");
+    fs::write(p.join("lean-toolchain"), "fixture")?;
+    assert_eq!(build_project(p, "", &mut r, &log, 1)?.0, "fails");
+    fs::write(p.join("lakefile.toml"), "name='Empty'")?;
+    assert_eq!(
+        build_project(p, "", &mut r, &log, 1)?.1,
+        "no Lean source files in the selected Lake project"
+    );
+    Ok(())
+}
+#[test]
+fn independent_module_inspection_preserves_duplicate_names() {
+    let evidence = "PAPERLANE_THEOREMS 4\nPAPERLANE_DECLS 1 2 0 0\nPAPERLANE_AXIOM propext\nPAPERLANE_AXIOM sorryAx\nPAPERLANE_AXIOM myAx\nPAPERLANE_THEOREM_TOTAL 1\nPAPERLANE_THEOREM_ROW {\"name\":\"t\",\"statement\":\"True\",\"axioms\":[\"sorryAx\"]}\nPAPERLANE_THEOREM_DONE\n";
+    let mut parts = vec![("B".into(), evidence.into()), ("A".into(), evidence.into())];
+    let text = combine_module_checks(&parts, &[]).unwrap();
+    assert_eq!(parse_axioms(&text), Some((8, vec!["myAx".into()])));
+    assert_eq!(parse_declarations(&text)["definitions"], 4);
+    let report = parse_theorem_report(&text);
+    assert_eq!(report["complete"], true);
+    assert_eq!(report["rows"][0]["module"], "A");
+    assert_eq!(report["rows"][1]["module"], "B");
+    parts[1].1 = "PAPERLANE_THEOREMS 3".into();
+    assert!(combine_module_checks(&parts, &[]).is_none());
+    let script = axiom_script(
+        &(0..3000)
+            .map(|i| format!("Paper.Chapter{i}"))
+            .collect::<Vec<_>>(),
+        &[],
+        false,
+    );
+    assert!(
+        script.contains("import Paper.Chapter2999\n")
+            && script.contains("splitOn \" \"")
+            && !script.contains("@MODULES@")
+    );
+}
+/// Run explicitly with an installed Lean 4 toolchain on PATH. The fixture
+/// contains only these two local declarations and has no dependencies.
+#[test]
+#[ignore = "requires Lean 4 on PATH"]
+fn local_lean_smoke() -> Result<()> {
+    let tmp = tempfile::tempdir()?;
+    let proj = tmp.path();
+    let log = proj.join("build.log");
+    for (proof, expected) in [("trivial", false), ("sorry", true)] {
+        fs::write(
+            proj.join("Fixture.lean"),
+            format!("theorem fixture : True := by {proof}\n"),
+        )?;
+        assert_eq!(
+            sh(
+                &["lean", "-o", "Fixture.olean", "Fixture.lean"],
+                proj,
+                std::time::Duration::from_secs(60),
+                &log
+            )?,
+            Some(0)
+        );
+        let mut result = json!({});
+        inspect_project(
+            proj,
+            &mut result,
+            &log,
+            &["Fixture".into()],
+            proj.to_str(),
+            true,
+        )?;
+        assert_eq!(result["depends_on_sorry"], expected, "{result}");
+        assert_eq!(result["theorem_report"]["rows"][0]["name"], "fixture");
+    }
+    Ok(())
 }

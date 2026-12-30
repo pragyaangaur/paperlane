@@ -111,12 +111,13 @@ pub fn clean_theorem_report(report: &V) -> V {
     } else {
         "alphabetical"
     });
+    let n = rows.len() as u64;
+    out["rows"] = V::Array(rows);
     out["expanded_types_collected"] =
         json!(report["expanded_types_collected"].as_bool().unwrap_or_else(
             || !all.is_empty() && all.iter().all(|r| r.get("expanded_statement").is_some())
         ));
-    out["complete"] = json!(report["complete"] == true && total == rows.len() as u64);
-    out["rows"] = V::Array(rows);
+    out["complete"] = json!(report["complete"] == true && total == n);
     out
 }
 pub fn clean(r: &V, source_archive: bool) -> Option<V> {

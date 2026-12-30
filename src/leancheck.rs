@@ -164,5 +164,9 @@ mod documentation;
 pub use documentation::*;
 mod evidence;
 pub use evidence::*;
+mod inspection;
 #[cfg(test)]
 mod tests;
+pub use inspection::*;
+mod worker;
+pub use worker::*;

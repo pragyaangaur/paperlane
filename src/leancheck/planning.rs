@@ -499,7 +499,7 @@ pub fn plan_hexagon(days: &V, results: &V, skip: &[String], limit: usize) -> Vec
             for g in arr(&p["signals"]["github"]) {
                 let repo = s(&g["repo"]);
                 if results.get(repo).is_none() && g["lean"] == true {
-                    papers.entry(repo).or_default().insert(s(&p["id"]));
+                    papers.entry(repo).or_default().insert(p["id"].to_string());
                     targets
                         .entry(repo)
                         .or_default()
