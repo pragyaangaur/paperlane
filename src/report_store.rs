@@ -4,6 +4,8 @@ use anyhow::{Context, Result, ensure};
 use serde_json::{Value as V, json};
 use sha2::{Digest, Sha256};
 use std::{
+    borrow::Cow,
+    collections::HashMap,
     fs,
     path::{Path, PathBuf},
 };
@@ -44,23 +46,77 @@ fn each(data: &mut V, path: &Path, mut f: impl FnMut(&mut V) -> Result<()>) -> R
     Ok(())
 }
 pub fn load(path: &Path) -> Result<V> {
-    read_index(path, |value| value)
+    read_index(path, |_, bytes| Ok(Some(serde_json::from_slice(&bytes)?)))
 }
 
 /// Read-only input for the planner and discovery. They check whether a report
 /// has rows and whether expanded types were collected, but don't use the
 /// declarations. Keep one real row if present, never write this projection.
 pub fn planning_index(path: &Path) -> Result<V> {
-    read_index(path, |mut report| {
+    read_index(path, |_, bytes| {
+        let mut report: V = serde_json::from_slice(&bytes)?;
         if let Some(rows) = report.get_mut("rows").and_then(V::as_array_mut) {
             rows.truncate(1);
             rows.shrink_to_fit();
         }
-        report
+        Ok(Some(report))
     })
 }
 
-fn read_index(path: &Path, project: impl Fn(V) -> V) -> Result<V> {
+/// A site only needs one historical report at a time. Keep a verified snapshot
+/// of each unique file so no later filesystem change can affect the receipts.
+pub struct RenderHistory {
+    pub(crate) rows: V,
+    pub(crate) reports: HistoryReports,
+}
+#[derive(Default)]
+pub(crate) struct HistoryReports(HashMap<String, Vec<u8>>);
+
+impl From<V> for RenderHistory {
+    fn from(rows: V) -> Self {
+        Self {
+            rows,
+            reports: HistoryReports::default(),
+        }
+    }
+}
+
+impl RenderHistory {
+    pub fn load(path: &Path) -> Result<Self> {
+        if name(path) != "lean-history.json" {
+            return Ok(load(path)?.into());
+        }
+        let mut reports = HistoryReports::default();
+        let rows = read_index(path, |digest, bytes| {
+            // Reject malformed JSON even for orphaned history entries.
+            serde_json::from_slice::<V>(&bytes)?;
+            reports.0.entry(digest.to_owned()).or_insert(bytes);
+            Ok(None)
+        })?;
+        Ok(Self { rows, reports })
+    }
+}
+
+impl HistoryReports {
+    pub(crate) fn expand<'a>(&self, row: &'a V) -> Result<Cow<'a, V>> {
+        let Some(bytes) = row.get(REF).and_then(V::as_str).and_then(|d| self.0.get(d)) else {
+            return Ok(Cow::Borrowed(row));
+        };
+        let mut full = row.clone();
+        install_report(&mut full, serde_json::from_slice(bytes)?);
+        Ok(Cow::Owned(full))
+    }
+}
+
+fn install_report(row: &mut V, report: V) {
+    row.as_object_mut().unwrap().shift_remove(REF);
+    row[REPORT] = report;
+}
+
+fn read_index(
+    path: &Path,
+    mut project: impl FnMut(&str, Vec<u8>) -> Result<Option<V>>,
+) -> Result<V> {
     if !path.try_exists()? {
         return Ok(json!({}));
     }
@@ -84,9 +140,9 @@ fn read_index(path: &Path, project: impl Fn(V) -> V) -> Result<V> {
                 "Theorem report checksum mismatch in {}",
                 source.display()
             );
-            let report = project(serde_json::from_slice(&bytes)?);
-            row.as_object_mut().unwrap().shift_remove(REF);
-            row[REPORT] = report;
+            if let Some(report) = project(digest, bytes)? {
+                install_report(row, report);
+            }
         }
         Ok(())
     })?;
@@ -162,6 +218,28 @@ mod tests {
         Ok(())
     }
     #[test]
+    fn render_history_rejects_malformed_or_ambiguous_unused_reports() -> Result<()> {
+        let tmp = tempfile::tempdir()?;
+        let path = tmp.path().join("lean-history.json");
+        for (bytes, inline) in [("malformed", false), ("{}", true)] {
+            let digest = hex::encode(Sha256::digest(bytes));
+            let file = blob(&path, &digest)?;
+            fs::create_dir_all(file.parent().unwrap())?;
+            fs::write(file, bytes)?;
+            let mut row = json!({(REF):digest});
+            if inline {
+                row[REPORT] = json!({});
+            }
+            fs::write(
+                &path,
+                json!({"unused/project":[{"evidence":row}]}).to_string(),
+            )?;
+            assert!(RenderHistory::load(&path).is_err());
+        }
+        Ok(())
+    }
+
+    #[test]
     fn round_trip() -> Result<()> {
         let tmp = tempfile::tempdir()?;
         let p = tmp.path().join("lean.json");
@@ -174,6 +252,11 @@ mod tests {
         write(&p, &current, true, false)?;
         write(&h, &history, true, true)?;
         assert_eq!(load(&p)?, current);
+        let snapshot = RenderHistory::load(&h)?;
+        let compact = &snapshot.rows["x/y"][1]["evidence"];
+        assert!(compact.get(REPORT).is_none());
+        assert_eq!(snapshot.reports.0.len(), 1);
+        assert_eq!(snapshot.reports.expand(compact)?.as_ref(), &latest);
         let mut rows = load(&h)?;
         assert_eq!(rows, history);
         rows["x/y"][1]["evidence"][REPORT] = V::Null;
@@ -185,6 +268,8 @@ mod tests {
         write(&scoped, &current, true, false)?;
         assert_eq!(read_json(&scoped)?, current);
         fs::write(blob(&p, d)?, "{}")?;
+        assert_eq!(snapshot.reports.expand(compact)?.as_ref(), &latest);
+        assert!(RenderHistory::load(&h).is_err());
         assert!(
             load(&h)
                 .unwrap_err()

@@ -571,7 +571,7 @@ fn main() -> Result<()> {
                 &goatcounter,
                 lean,
                 &licenses::load(&licenses)?,
-                lc::load(&history)?,
+                report_store::RenderHistory::load(&history)?,
                 hexagon::load(&sources.hexagon)?,
                 discovered,
                 &lc::load(&artifacts)?,

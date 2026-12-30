@@ -837,7 +837,7 @@ pub fn build_owned(
     goatcounter: &str,
     mut lean: V,
     licences: &V,
-    mut history: V,
+    history: impl Into<crate::report_store::RenderHistory>,
     hex_data: V,
     discovered: V,
     source_builds: &V,
@@ -929,6 +929,10 @@ pub fn build_owned(
     arxiv.extend(hex);
     let mut all = V::Array(arxiv);
     lc::canonicalize(&mut all, &lean);
+    let crate::report_store::RenderHistory {
+        rows: mut history,
+        reports,
+    } = history.into();
     projects::attach(
         &mut all,
         &mut lean,
@@ -938,13 +942,14 @@ pub fn build_owned(
     )?;
     // Freeze links only after all pinned projects have been attached.
     for (key, result) in lean.pairs() {
-        let paths = site.evidence(key, result, &history[key])?;
+        let paths = site.evidence(key, result, &history[key], &reports)?;
         ensure!(
             paths.history.len() == history[key].list().len(),
             "Missing receipt links for {key}"
         );
         site.receipts.insert(key.clone(), paths);
     }
+    drop(reports);
     let mut entries = catalogue_papers(all.list());
     for (p, _) in &mut entries {
         if p.has("source_artifact") {

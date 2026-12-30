@@ -343,7 +343,7 @@ fn citations_exclude_unverifiable_sources_and_preserve_scope() -> Result<()> {
     let mut partial = r.clone();
     partial["custom_build"] = json!({"scope":"partial","outcome":"passed"});
     partial["detail"] = json!("Only <one> target");
-    site.evidence("x/y", &partial, &json!([]))?;
+    site.evidence("x/y", &partial, &json!([]), &Default::default())?;
     let path = lc::evidence_record("x/y", &partial, false).0;
     let page = fs::read_to_string(
         tmp.path()
@@ -424,7 +424,7 @@ fn receipt_links_distinguish_project_scopes_and_repeated_observations() -> Resul
     let history = json!([summary, older, older]);
     for key in ["_projects/first", "_projects/second"] {
         current["path"] = json!(key);
-        let paths = site.evidence(key, &current, &history)?;
+        let paths = site.evidence(key, &current, &history, &Default::default())?;
         assert_eq!(paths.history.len(), 3);
         for (h, link) in history.list().iter().zip(&paths.history) {
             let (path, bytes) = lc::history_evidence("x/y", h);

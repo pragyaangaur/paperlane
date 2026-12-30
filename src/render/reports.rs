@@ -1209,7 +1209,13 @@ A build alone cannot establish that the formal statements match the paper.</p>
         )
     }
 
-    pub(super) fn evidence(&self, key: &str, r: &V, history: &V) -> Result<Receipts> {
+    pub(super) fn evidence(
+        &self,
+        key: &str,
+        r: &V,
+        history: &V,
+        reports: &crate::report_store::HistoryReports,
+    ) -> Result<Receipts> {
         let repo = r.s("repo");
         let mut seen = HashSet::new();
         let mut write_record = |row: &V, summary: bool| -> Result<String> {
@@ -1227,7 +1233,7 @@ A build alone cannot establish that the formal statements match the paper.</p>
         for h in history.list() {
             let summary_path = write_record(h, true)?;
             let link = if h["evidence"].is_object() {
-                write_record(&h["evidence"], false)?
+                write_record(reports.expand(&h["evidence"])?.as_ref(), false)?
             } else {
                 summary_path
             };
