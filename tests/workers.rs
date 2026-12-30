@@ -134,3 +134,47 @@ fn publication_race() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn historical_scan_accepts_git_archive_metadata() -> Result<()> {
+    let tmp = tempfile::tempdir()?;
+    let root = tmp.path();
+    git(root, &["init", "-b", "main"])?;
+    fs::create_dir_all(root.join("data/days"))?;
+    fs::write(root.join("data/lean.json"), "{}")?;
+    fs::write(
+        root.join("data/days/2020-01-01.json"),
+        r#"{"date":"2020-01-01","papers":[]}"#,
+    )?;
+    git(root, &["add", "data"])?;
+    let status = Command::new("git")
+        .args([
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.org",
+            "-c",
+            "commit.gpgsign=false",
+            "commit",
+            "-qm",
+            "sample",
+        ])
+        .current_dir(root)
+        .env("GIT_COMMITTER_DATE", "2020-01-01T00:00:00Z")
+        .status()?;
+    assert!(status.success());
+    let rev = git(root, &["rev-parse", "HEAD"])?;
+    let out = Command::new(env!("CARGO_BIN_EXE_paperlane"))
+        .current_dir(root)
+        .args(["coverage-history", "2020-01-01", "2020-01-01"])
+        .output()?;
+    ensure!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let history = paperlane::read_json(&root.join("data/coverage-history.json"))?;
+    assert_eq!(history["2020-01-01"]["revision"], rev);
+    assert_eq!(history["2020-01-01"]["listed"], 0);
+    Ok(())
+}

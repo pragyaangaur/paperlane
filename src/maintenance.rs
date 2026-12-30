@@ -194,9 +194,13 @@ fn snapshot(rev: &str) -> Result<V> {
     let scoped = tempfile::tempdir()?;
     for entry in archive.entries()? {
         let mut entry = entry?;
+        // Git starts a commit archive with a global PAX metadata header
+        // outside data/. Only resolve paths for regular snapshot files.
+        if !entry.header().entry_type().is_file() {
+            continue;
+        }
         let name = entry.path()?.strip_prefix("data")?.to_path_buf();
-        if !entry.header().entry_type().is_file() || !name.extension().is_some_and(|s| s == "json")
-        {
+        if name.extension().is_none_or(|ext| ext != "json") {
             continue;
         }
         if name.starts_with("scoped") {
