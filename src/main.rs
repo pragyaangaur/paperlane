@@ -435,11 +435,18 @@ fn fetch(root: &Path, api_date: Option<String>, force: bool, wait: u64, check: b
     set_output("date", date)
 }
 fn check(root: &Path, site: &str, final_check: bool) -> Result<()> {
-    let newest = rows(&load_days(root)?)
-        .first()
-        .and_then(|d| d["date"].as_str())
-        .unwrap_or("None")
-        .to_string();
+    let newest = if root.try_exists()? {
+        fs::read_dir(root)?
+            .map(|entry| entry.map(|e| e.path()))
+            .collect::<std::io::Result<Vec<_>>>()?
+            .into_iter()
+            .filter(|path| path.extension().is_some_and(|ext| ext == "json"))
+            .filter_map(|path| path.file_stem()?.to_str().map(String::from))
+            .max()
+    } else {
+        None
+    }
+    .unwrap_or_else(|| "None".into());
     let url = format!(
         "{}/latest.json?t={}",
         site.trim_end_matches('/'),
@@ -606,7 +613,7 @@ fn main() -> Result<()> {
             println!("Stored {n} source build observations")
         }
         Action::Licenses { lean, licenses } => {
-            let repos = read_json(&lean)?
+            let repos = lc::load(&lean)?
                 .as_object()
                 .context("Missing repository list")?
                 .keys()

@@ -164,7 +164,9 @@ fn cached(source: &str, ident: &str, catalogue: &V, stored: &V) -> Result<Option
     let (pid, version) = ident
         .rsplit_once('v')
         .filter(|(_, v)| v.bytes().all(|b| b.is_ascii_digit()))
-        .map_or((ident, None), |(p, v)| (p, v.parse::<u64>().ok()));
+        .map(|(p, v)| v.parse::<u64>().map(|n| (p, Some(n))))
+        .transpose()?
+        .unwrap_or((ident, None));
     let mut best = V::Null;
     let mut consider = |p: &V| {
         let ver = p["version"].as_u64().unwrap_or(1);

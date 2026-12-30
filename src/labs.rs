@@ -346,6 +346,14 @@ fn validate(job: &V, obs: &V) -> Result<V> {
     }
     Ok(result)
 }
+fn needs_check(job: &V, checks: &[V], retry: bool) -> bool {
+    let latest = checks.iter().rev().find(|c| {
+        ["repo", "topic", "tree", "schema", "targets"]
+            .iter()
+            .all(|k| c[*k] == job[*k])
+    });
+    latest.is_none_or(|c| retry && c["outcome"] != "inspected")
+}
 fn plan() -> Result<()> {
     let repos = publishers()?;
     let revision = env::var("LAB_REVISION").unwrap_or_default();
@@ -363,16 +371,7 @@ fn plan() -> Result<()> {
             revision.clone()
         };
         for job in discover(repo, &sha)? {
-            if list(&data["checks"])
-                .iter()
-                .rev()
-                .find(|c| {
-                    ["repo", "topic", "tree", "schema", "targets"]
-                        .iter()
-                        .all(|k| c[*k] == job[*k])
-                })
-                .is_some_and(|c| !retry || c["outcome"] == "inspected")
-            {
+            if !needs_check(&job, list(&data["checks"]), retry) {
                 continue;
             }
             todo.push(job);
@@ -613,5 +612,66 @@ mod tests {
         assert!(openai_targets("no results", &V::Null).is_err());
         assert!(reviewed("Ricci-Flow2"));
         assert!(!reviewed("unreviewed"));
+    }
+}
+
+#[cfg(test)]
+mod scope_tests {
+    use super::*;
+    #[test]
+    fn manifest_areas() -> Result<()> {
+        let mut text = String::from("  schema: 4\n  main_results:\n");
+        for (i, (path, _)) in AREAS.iter().enumerate() {
+            text += &format!(
+                "    - comparator_config: {i}\n      declaration: OAI.a{i}\n      file: {path}/Main.lean\n"
+            );
+        }
+        text += "    - comparator_config: other\n      declaration: OAI.new\n      file: OAI/Topology/Compact/Main.lean\n";
+        assert_eq!(
+            fields(&openai_targets(&text, &json!([]))?).count(),
+            AREAS.len()
+        );
+        assert_eq!(
+            fields(&openai_targets(&text, &json!([hash("OAI.new")]))?).count(),
+            AREAS.len()
+        );
+        assert_eq!(
+            fields(&openai_targets(&text, &json!([hash("OAI.old")]))?).count(),
+            AREAS.len() + 1
+        );
+        assert!(openai_targets(&text.replace("OAI.a0", "OAI.a0;bad"), &json!([])).is_err());
+        Ok(())
+    }
+    #[test]
+    fn retry_respects_tree() {
+        let check = json!({"repo":OPENAI,"topic":"A","schema":1,"tree":"a","commit":"b","targets":{"Main":["A"]},"outcome":"inspected"});
+        let mut job = check.clone();
+        job["commit"] = json!("c");
+        assert!(!needs_check(&job, std::slice::from_ref(&check), true));
+        job["tree"] = json!("new");
+        assert!(needs_check(&job, std::slice::from_ref(&check), false));
+        let mut failed = job.clone();
+        failed["outcome"] = json!("timeout");
+        assert!(!needs_check(&job, std::slice::from_ref(&failed), false));
+        assert!(needs_check(&job, &[failed], true));
+    }
+    #[test]
+    fn incorrect_evidence_rejected() {
+        let job = json!({"targets":{"Main":["X"]}});
+        let mut evidence = json!({"toolchain":"leanprover/lean4:v4.36.0","outcome":"inspected","rows":[{"name":"X","axioms":["sorryAx"],"status":"standard"}]});
+        assert_eq!(
+            validate(&job, &evidence).unwrap()["rows"][0]["status"],
+            "gap"
+        );
+        for rows in [
+            json!([]),
+            json!([{"name":"X","axioms":["<b>"]}]),
+            json!([{"name":"X","axioms":[]},{"name":"X","axioms":[]}]),
+        ] {
+            evidence["rows"] = rows;
+            assert!(validate(&job, &evidence).is_err());
+        }
+        evidence["outcome"] = json!("timeout");
+        assert!(list(&validate(&job, &evidence).unwrap()["rows"]).is_empty());
     }
 }
