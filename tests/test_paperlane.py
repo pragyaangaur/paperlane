@@ -526,6 +526,26 @@ class LeanCheckTest(unittest.TestCase):
         self.assertEqual(render.result_status(result), "Custom setup required")
         self.assertEqual(badge.value(result), "setup required")
 
+    def test_standalone_toolchain_without_checker_is_incomplete(self):
+        recipe = leancheck.custom_build_recipe("macklpgr/regular-prescribed-girth",
+                                               "8504fc6f55cb7095ba3ed653cddcdc6792c963d6", "")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            log = root / "build.log"
+            log.touch()
+            result = {}
+
+            def compile_module(command, **kwargs):
+                if "-o" in command:
+                    Path(command[-2]).write_bytes(b"object")
+                return 0
+
+            with patch.object(leancheck, "sh", side_effect=compile_module), \
+                    patch.object(leancheck.subprocess, "run", return_value=Mock(returncode=0, stdout=tmp)):
+                outcome = leancheck.custom_verification(root, result, recipe, log, 1, lambda *args: args)
+            self.assertEqual(outcome, ("error", leancheck.REPLAY_UNAVAILABLE))
+            self.assertEqual(result["custom_build"]["outcome"], "incomplete")
+
     def test_lake_driver_requires_every_fresh_object_and_kernel_replay(self):
         repo = "joshnunley/gaussian-k-means-products"
         commit = "49c91ecd2675e832ec9c6e08b9bd8cf98bbb815c"

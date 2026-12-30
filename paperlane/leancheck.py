@@ -1440,7 +1440,10 @@ def custom_verification(proj, result, recipe, log, build_minutes, finish):
     replay = []
     checker = "leanchecker"
     if standalone:
-        checker = str(Path(env.stdout.strip()) / "bin/leanchecker")
+        binary = Path(env.stdout.strip()) / "bin/leanchecker"
+        if not binary.is_file():
+            return complete("incomplete", REPLAY_UNAVAILABLE)
+        checker = str(binary)
     else:
         lean_path += os.pathsep + env.stdout.strip()
         replay = ["lake", "env"]
