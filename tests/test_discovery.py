@@ -28,10 +28,11 @@ class DiscoveryTest(unittest.TestCase):
 
 
     def test_reviewed_related_work_never_enters_the_build_queue(self):
-        for pid, repo in [("2210.11961", "SproutSeeds/sunflower-lean"),
-                          ("2407.00314", "GiorgioMB/LLY-Flow-Lean"),
-                          ("2609.02610", "JosiahPark/Set-of-Frames-Experiments"),
-                          ("2603.25361", "canerganis/chern-band-ideality")]:
+        corrections = [(pid, repo) for (source, pid), repos in signals.UNRELATED_REPOS.items()
+                       if source == "arxiv" for repo in repos]
+        self.assertIn(("2609.39952", "sourabhsoni0104/4321"), corrections)
+        for pid, repo in corrections:
+            repo = repo.upper()
             link = {"repo": repo, "lean": True, "lean_paths": ["lean-toolchain", "lakefile.toml"]}
             paper = {"id": pid, "signals": {"github": [link, {**link, "repo": "author/proof"}]}}
             days = [{"date": "2026-12-29", "papers": [paper]}]

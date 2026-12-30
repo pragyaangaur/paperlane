@@ -28,6 +28,29 @@ UNRELATED_REPOS = {
     ("arxiv", "2609.02610"): {"josiahpark/set-of-frames-experiments"},
     # The Chern-band README credits earlier work by Rupflin and Woodward.
     ("arxiv", "2603.25361"): {"canerganis/chern-band-ideality"},
+    # The modular addition proof cites a special case of a splitting theorem.
+    ("arxiv", "2103.15633"): {"ae-hackathons/mais-o62-width"},
+    # The rainbow sunflower proof answers conjectures from the earlier paper.
+    ("arxiv", "1908.08483"): {"edisonymy/rainbow-sunflowers-lean"},
+    # The squares proof specializes a strategy from Section 3.2.
+    ("arxiv", "2104.14766"): {"palomararchive/haoruilee--jsp-000699-lean--5951898ebdf1"},
+    # The new result addresses a restricted case of the earlier entropy conjecture.
+    ("arxiv", "2008.01138"): {"shrishpremkrishna/entropy-log-concave-sums"},
+    # The frame energy project lists these papers under prior work.
+    ("arxiv", "1902.09443"): {"shrishpremkrishna/frame-energy-transition"},
+    ("arxiv", "1901.06096"): {"shrishpremkrishna/frame-energy-transition"},
+    ("arxiv", "1907.10861"): {"shrishpremkrishna/frame-energy-transition"},
+    ("arxiv", "1904.11159"): {"shrishpremkrishna/frame-energy-transition"},
+    ("arxiv", "1101.0140"): {"shrishpremkrishna/frame-energy-transition"},
+    # The project answers Question 8.17 in the cited paper.
+    ("arxiv", "2609.39952"): {"sourabhsoni0104/4321"},
+    # A later counterexample addresses the equal-length question.
+    ("arxiv", "1611.06724"): {"sourabhsoni0104/equal-length-gamma"},
+    # A later proof answers Conjecture 8.1.
+    ("arxiv", "1509.06077"): {"sourabhsoni0104/semigroup-partition-density"},
+    # The feedback code credits a prior bound and an earlier recursion.
+    ("arxiv", "2607.29681"): {"voidsolana/c11-shannon-capacity"},
+    ("arxiv", "2607.27869"): {"voidsolana/c11-shannon-capacity"},
     # Method citation only, confirmed by the maintainer in issue #2.
     ("arxiv", "2609.22077"): {"alejandrozarco/thomson-n7-log"},
     # Earlier Hexagon metadata included the registry checker or the problem
