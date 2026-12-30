@@ -263,7 +263,7 @@ fn code_size_modules_and_checkout_boundaries() -> Result<()> {
     fs::write(lib.join("Excluded.lean"), "excluded")?;
     fs::write(project.join("Proof.lean"), "def test := 1\n#check test")?;
     fs::write(project.join("lakefile.lean"), "lake")?;
-    assert_eq!(code_size(&project, &[project.clone()])?, (1, 2));
+    assert_eq!(code_size(&project, std::slice::from_ref(&project))?, (1, 2));
     assert_eq!(project_modules(&project, None), vec!["Proof"]);
     assert!(lake_output(&project, &project, &json!({"buildDir":"../.lake/build"})).is_none());
     assert!(lib.exists());

@@ -402,17 +402,16 @@ pub fn heads(repos: &[String], token: Option<&str>) -> V {
             request = request.bearer_auth(token);
         }
         let response = request.send();
-        if let Ok(res) = &response {
-            if res.status() == 429
+        if let Ok(res) = &response
+            && (res.status() == 429
                 || (res.status() == 403
                     && res
                         .headers()
                         .get("X-RateLimit-Remaining")
-                        .is_some_and(|s| s == "0"))
-            {
-                eprintln!("GitHub API rate limit reached");
-                break;
-            }
+                        .is_some_and(|s| s == "0")))
+        {
+            eprintln!("GitHub API rate limit reached");
+            break;
         }
         match response.and_then(|r| r.error_for_status()?.text()) {
             Ok(body) if COMMIT_RE.is_match(body.trim()) => out[repo] = json!(body.trim()),
