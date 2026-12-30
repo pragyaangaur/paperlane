@@ -90,12 +90,8 @@ fn nested_challenges(root: &Path) -> Vec<Challenge> {
     }
     out
 }
-fn mapped_declarations(maps: &V, proj: &Path) -> Vec<String> {
-    let mut names: Vec<_> = arr(maps)
-        .iter()
-        .flat_map(|m| arr(&m["results"]))
-        .map(|r| s(&r["declaration"]).to_string())
-        .collect();
+fn mapped_declarations(r: &V, proj: &Path) -> Vec<String> {
+    let mut names = declaration_names(&r["paper_mappings"]);
     let mut challenges = challenge_module(proj).map(|x| x.1).unwrap_or_default();
     for ch in nested_challenges(proj) {
         challenges.extend(ch.names)
@@ -108,6 +104,7 @@ fn mapped_declarations(maps: &V, proj: &Path) -> Vec<String> {
             .filter(|n| !n.is_empty() && n.chars().count() <= 300 && printable(n))
             .map(str::to_string),
     );
+    names.extend(report_priority(r));
     let mut seen = HashSet::new();
     names.retain(|n| seen.insert(n.clone()));
     names.truncate(MAX_ROWS);
@@ -506,7 +503,7 @@ pub(super) fn inspect_project(
     lean_path: Option<&str>,
     standalone: bool,
 ) -> Result<()> {
-    let preferred = mapped_declarations(&r["paper_mappings"], proj);
+    let preferred = mapped_declarations(r, proj);
     let (text, note) = inspect_modules(proj, log, modules, &preferred, lean_path, standalone)?;
     crate::replace(&log.with_file_name("axioms.log"), text.as_bytes())?;
     let summary = parse_axioms(&text);

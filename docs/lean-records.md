@@ -69,6 +69,8 @@ The build normally checks the current default branch. To request a cited commit,
 
 Some repositories already document their manuscript-to-Lean correspondence without a Paperlane manifest. Paperlane can record these public, explicitly documented mappings in `data/lean-documentation.json`, with a source file and the exact repository commit. They are applied only to that commit and credited to the repository documentation. The same file can contain commit-pinned external input catalogues from publicly documented sources. A manifest in the checked project takes precedence.
 
+For a project with stable declaration names, a repository entry can set `report_priority` with a project `path` and a reviewed `from_revision`. When a new commit has no mapping of its own, the inspector looks for those names in the newly compiled modules before filling the 50 available rows alphabetically. Only names guide selection. Statements and dependencies come from the new build. Labels, source lines and correspondence with the paper stay tied to the reviewed commit.
+
 ## Source-linked result numbers and scope notes
 
 A result mapping can specify `"source_path": "MyProject/Main.lean"` (relative to the repository root) and `"source_line": 42`. Paperlane links directly to that line at the checked commit, independently of whether the compiled declaration report has collected the name. Numbered-result links appear on the repository report and the linked paper's own HTML and Markdown pages. The source URL is included in the Lean JSON API. Paper versions may have different numbering; supply one mapping for each applicable version. Up to 200 mapped results are retained, while the compiled theorem detail collection remains bounded to 50 declarations.

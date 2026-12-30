@@ -1,4 +1,68 @@
 use super::*;
+
+fn later_euler_result() -> V {
+    json!({"repo":"mcoiculescu/EulerBlowupPublic","path":"formalization/lean","commit":"a".repeat(40)})
+}
+
+#[test]
+fn euler_priority_carries_names_only_for_the_same_project() {
+    let mut r = later_euler_result();
+    let names = ["TorusEuler.Paper.theorem_1_1", "TorusEuler.theorem11"];
+    assert_eq!(report_priority(&r), names);
+    assert_eq!(
+        paper_mapping(&r, "arxiv", "2611.26772", &json!(1)),
+        json!([])
+    );
+    for rev in [
+        "fd3a1588967810b9abe42a1dcf46ee662d6434e2",
+        "497e72ea4672b8e6e416205e9decd7198788c6af",
+    ] {
+        let maps = documented_mappings(s(&r["repo"]), rev);
+        assert_eq!(declaration_names(&maps), names);
+        assert_eq!(maps[0]["results"][0]["label"], "Theorem 1.1");
+    }
+    r["path"] = json!("another/project");
+    assert!(report_priority(&r).is_empty());
+    r = later_euler_result();
+    r["paper_mappings"] = json!([]);
+    assert!(report_priority(&r).is_empty());
+}
+
+#[test]
+#[ignore = "requires Lean 4 on PATH"]
+fn later_build_samples_present_names_without_inventing_missing_ones() -> Result<()> {
+    let tmp = tempfile::tempdir()?;
+    let root = tmp.path();
+    let log = root.join("build.log");
+    let mut source: String = (0..MAX_ROWS)
+        .map(|i| format!("theorem A{i} : True := by trivial\n"))
+        .collect();
+    source.push_str("theorem TorusEuler.Paper.theorem_1_1 : True := by trivial\n");
+    fs::write(root.join("Fixture.lean"), source)?;
+    assert_eq!(
+        sh(
+            &["lean", "-o", "Fixture.olean", "Fixture.lean"],
+            root,
+            std::time::Duration::from_secs(60),
+            &log
+        )?,
+        Some(0)
+    );
+    let mut r = later_euler_result();
+    inspect_project(root, &mut r, &log, &["Fixture".into()], root.to_str(), true)?;
+    let report = &r["theorem_report"];
+    assert_eq!(report["total"], MAX_ROWS + 1);
+    assert_eq!(arr(&report["rows"]).len(), MAX_ROWS);
+    assert_eq!(report["rows"][0]["name"], "TorusEuler.Paper.theorem_1_1");
+    assert!(
+        arr(&report["rows"])
+            .iter()
+            .all(|row| row["name"] != "TorusEuler.theorem11")
+    );
+    assert!(r["paper_mappings"].is_null());
+    Ok(())
+}
+
 #[test]
 fn receipts_preserve_the_historical_bytes() {
     let row = json!({"status":"builds","commit":"a".repeat(40),"checked_at":"2026-12-30T01:00:00Z","note":"∀ α","long_tried":true});

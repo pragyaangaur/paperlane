@@ -219,6 +219,30 @@ pub fn custom_build_summary(recipe: &V, outcome: &str, verified: &V) -> V {
 pub fn documented_mappings(repo: &str, commit: &str) -> V {
     clean_mappings(&documented_project(repo, commit)["papers"])
 }
+
+/// A reviewed revision can suggest names to inspect in a later build of the
+/// same project. Never carry its paper correspondence into the new receipt.
+pub(crate) fn report_priority(r: &V) -> Vec<String> {
+    if !r["paper_mappings"].is_null() || !COMMIT_RE.is_match(s(&r["commit"])) {
+        return vec![];
+    }
+    let repo = s(&r["repo"]);
+    let priority = &docs()[repo]["report_priority"];
+    let from = s(&priority["from_revision"]);
+    if !COMMIT_RE.is_match(from) || !priority["path"].is_string() || priority["path"] != r["path"] {
+        return vec![];
+    }
+    declaration_names(&documented_mappings(repo, from))
+}
+
+pub(super) fn declaration_names(maps: &V) -> Vec<String> {
+    arr(maps)
+        .iter()
+        .flat_map(|m| arr(&m["results"]))
+        .map(|r| s(&r["declaration"]).to_string())
+        .collect()
+}
+
 pub fn paper_mapping(r: &V, source: &str, pid: &str, version: &V) -> V {
     let report = &r["theorem_report"];
     let repo = s(&r["repo"]);
