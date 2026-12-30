@@ -23,3 +23,5 @@ pub fn replace(path: &Path, bytes: &[u8]) -> Result<()> {
     file.persist(path)?;
     Ok(())
 }
+pub mod reproduction;
+pub mod licenses;
