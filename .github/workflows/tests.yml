@@ -8,6 +8,9 @@ on:
     branches: [main]
     paths: ["Cargo.*", "src/**", "verifier-adapter/**", "scripts/**", "paperlane/**", "tests/**", "request-service/**", ".github/workflows/**"]
   workflow_dispatch:
+  # Refresh even if months of new catalogue data have no code changes.
+  schedule:
+    - cron: "20 3 1,15 * *"
 
 permissions:
   contents: read
@@ -22,11 +25,16 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Build the locked Paperlane CLI
-        run: bash scripts/build-cli.sh --verifiers
+      - name: Install the optimized Paperlane CLI
+        id: cli
+        uses: ./scripts/cli
+        with:
+          mode: fresh
+          verifiers: "true"
+      - run: bash tests/cli-restore.sh
       - name: Exercise the upstream verifier adapter
-        run: cargo test --locked --profile ci --test workers verifier_keeps -- --ignored
-      - run: cargo test --locked --profile ci
+        run: cargo test --locked --release --test workers verifier_keeps -- --ignored
+      - run: cargo test --locked --release
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
@@ -39,3 +47,37 @@ jobs:
           paperlane build --out "$RUNNER_TEMP/site" --base-url https://pragyaangaur.dev/paperlane/
           echo "$PAPERLANE_DATA_REVISION" > "$RUNNER_TEMP/site/commit.txt"
           paperlane verify-site "$RUNNER_TEMP/site"
+
+      - name: Keep the tested CLI for this source revision
+        if: github.event_name == 'push' || github.event_name == 'schedule'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.cli.outputs.name }}
+          path: ${{ runner.temp }}/paperlane-bin/paperlane
+          retention-days: 30
+          if-no-files-found: error
+          overwrite: true
+    outputs:
+      cli_sha: ${{ steps.cli.outputs.sha }}
+
+  worker:
+    if: github.event_name == 'push' || github.event_name == 'schedule'
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./scripts/cli
+        id: cli
+        with:
+          mode: worker
+          archive-prefix: ""
+          expected: ${{ needs.test.outputs.cli_sha }}
+      - name: Verify that an isolated worker can reuse the exact build
+        env:
+          REUSED: ${{ steps.cli.outputs.reused }}
+        run: |
+          test "$REUSED" = true
+          paperlane --help
