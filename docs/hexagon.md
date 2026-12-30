@@ -11,4 +11,4 @@ Hexagon metadata is fetched at minute 48 of every UTC hour, and a successful fet
 - [Hexagon Lean results RSS](https://pragyaangaur.dev/paperlane/lean/hexagon-feed.xml)
 - [Discovery architecture](discovery.md)
 
-A specific paper can be inspected locally with `python -m paperlane discover --hexagon-id <identifier>`. Manuscript and build versions are distinct; Paperlane records the observed GitHub commit and author-provided result mappings where available.
+A specific paper can be inspected locally with `paperlane discover --hexagon-id <identifier>`. Manuscript and build versions are distinct; Paperlane records the observed GitHub commit and author-provided result mappings where available.

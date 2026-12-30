@@ -119,9 +119,9 @@ The [CSV](https://pragyaangaur.dev/paperlane/lean/v1/builds.csv), [JSON](https:/
 
 The v1 manifest includes the source revision and download digests. Fixed ZIP snapshots include both formats and a checksum manifest. Cite the full revision and the receipt links. Paperlane's own data is CC BY 4.0. Original works and repository content retain their respective rights.
 
-To freeze a release, run a site build from a clean checkout with `PAPERLANE_DATA_REVISION=$(git rev-parse HEAD)` and the production base URL, then run `python3 scripts/freeze_dataset.py`. The filename contains the latest observed check date and the abbreviated revision. A subsequent site build publishes the archived file alongside the rolling downloads.
+To freeze a release, run a site build from a clean checkout with `PAPERLANE_DATA_REVISION=$(git rev-parse HEAD)` and the production base URL, then run `paperlane freeze-dataset`. The filename contains the latest observed check date and the abbreviated revision. A subsequent site build publishes the archived file alongside the rolling downloads.
 
-The public table uses `coverage_by_day` instead. It reconstructs counts from each day's own Git tree using the current matching rules. Revisions are included with the counts. A library added later does not increase a previous day's total. The last row is a live partial day. Discovery fills missing recent days on its normal schedule. To backfill a gap, run `python3 -m scripts.coverage_history YYYY-MM-DD YYYY-MM-DD` in a full checkout with inclusive UTC dates.
+The public table uses `coverage_by_day` instead. It reconstructs counts from each day's own Git tree using the current matching rules. Revisions are included with the counts. A library added later does not increase a previous day's total. The last row is a live partial day. Discovery fills missing recent days on its normal schedule. To backfill a gap, run `paperlane coverage-history YYYY-MM-DD YYYY-MM-DD` in a full checkout with inclusive UTC dates.
 
 ### Papers sharing a repository
 
@@ -155,9 +155,15 @@ The current results in `data/lean.json` and historical evidence in `data/lean-hi
 
 Use the loader to read either layout and verify referenced files. Public API responses and immutable receipt JSON include their available evidence inline.
 
-```python
-from paperlane.leancheck import load
+```rust
+use paperlane::leancheck::load;
+use std::path::Path;
 
-current = load("data/lean.json")
-history = load("data/lean-history.json")
+fn main() -> anyhow::Result<()> {
+    let current = load(Path::new("data/lean.json"))?;
+    let history = load(Path::new("data/lean-history.json"))?;
+    println!("{} current repositories", current.as_object().unwrap().len());
+    println!("{} histories", history.as_object().unwrap().len());
+    Ok(())
+}
 ```
