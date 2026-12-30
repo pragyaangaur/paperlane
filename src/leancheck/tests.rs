@@ -45,6 +45,21 @@ fn incomplete_evidence_and_sorry_cannot_turn_green() {
     }
 }
 #[test]
+fn a_positive_warning_count_overrides_a_clean_status() {
+    let mut row = json!({"repo":"x/y","status":"builds","commit":"1".repeat(40),
+        "depends_on_sorry":false,"theorems":10,"sorries":2});
+    for archive in [false, true] {
+        let checked = clean(&row, archive).unwrap();
+        assert_eq!(checked["status"], "sorry");
+        assert_eq!(label(&checked, false), "builds with 2 sorry warnings");
+    }
+    row["status"] = json!("fails");
+    assert_eq!(clean(&row, false).unwrap()["status"], "fails");
+    row["status"] = json!("builds");
+    row["theorems"] = json!(0);
+    assert_eq!(clean(&row, false).unwrap()["status"], "error");
+}
+#[test]
 fn untrusted_report_is_bounded() {
     let raw = json!({"rows":[{"name":"Lemma","statement":"α".repeat(4001),"axioms":["B","A","A"]},{"name":"Lemma","statement":"False","axioms":[]},{"name":"x\n","statement":"False","axioms":[]}],"complete":true,"total":3});
     let clean = clean_theorem_report(&raw);

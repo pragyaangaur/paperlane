@@ -133,7 +133,9 @@ pub fn clean(r: &V, source_archive: bool) -> Option<V> {
     {
         return None;
     }
-    if status == "builds" && r["depends_on_sorry"] == true {
+    // Keep a positive proof-gap count even if a worker reports a clean build.
+    let sorries = integer(&r["sorries"], 0, 100000)?;
+    if status == "builds" && (sorries > 0 || r["depends_on_sorry"] == true) {
         status = "sorry"
     }
     let mut detail = s(&r["detail"]);
@@ -202,7 +204,7 @@ pub fn clean(r: &V, source_archive: bool) -> Option<V> {
     let mut out = json!({
     "repo":repo,"path":path,"commit":COMMIT_RE.is_match(commit).then_some(commit),
     "toolchain":(!toolchain.is_empty()).then_some(toolchain),"status":status,
-    "depends_on_sorry":r["depends_on_sorry"].as_bool(),"sorries":integer(&r["sorries"],0,100000)?,"seconds":integer(&r["seconds"],0,100000)?,
+    "depends_on_sorry":r["depends_on_sorry"].as_bool(),"sorries":sorries,"seconds":integer(&r["seconds"],0,100000)?,
     "detail":req.as_ref().map_or_else(||short(detail),|x|s(&x["description"]).into()),"minutes":integer(&r["minutes"],90,360)?,
     "assumptions":paths("assumptions",5),"axiom_files":paths("axiom_files",5),"external_inputs":clean_external_inputs(&r["external_inputs"]),
     "reports":paths("reports",3),"reason":(failed&&reason_text(reason).is_some()).then_some(reason),
