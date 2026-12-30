@@ -16,17 +16,18 @@ pub fn spaced(value: &Value) -> String {
 
 pub fn dump(value: &Value, indent: Option<usize>, ascii: bool, sorted: bool) -> Result<String> {
     let mut encoder = Encoder {
-        out: String::new(),
+        out: Vec::new(),
         indent,
         sorted,
         resolve: None,
     };
     encoder.value(value, 0)?;
-    if !ascii || (encoder.out.is_ascii() && !encoder.out.contains('\x7f')) {
-        return Ok(encoder.out);
+    let text = String::from_utf8(encoder.out)?;
+    if !ascii || (text.is_ascii() && !text.contains('\x7f')) {
+        return Ok(text);
     }
-    let mut out = String::with_capacity(encoder.out.len());
-    for c in encoder.out.encode_utf16() {
+    let mut out = String::with_capacity(text.len());
+    for c in text.encode_utf16() {
         if c < 127 {
             out.push(c as u8 as char)
         } else {
@@ -40,17 +41,17 @@ pub fn dump(value: &Value, indent: Option<usize>, ascii: bool, sorted: bool) -> 
 type Resolve<'a> = dyn Fn(usize, &str, &Value) -> Result<Option<&'a Value>> + 'a;
 pub(crate) fn pretty_resolved<'a>(value: &Value, resolve: &'a Resolve<'a>) -> Result<String> {
     let mut encoder = Encoder {
-        out: String::new(),
+        out: Vec::new(),
         indent: Some(1),
         sorted: false,
         resolve: Some(resolve),
     };
     encoder.value(value, 0)?;
-    encoder.out.push('\n');
-    Ok(encoder.out)
+    encoder.out.push(b'\n');
+    Ok(String::from_utf8(encoder.out)?)
 }
 struct Encoder<'a> {
-    out: String,
+    out: Vec<u8>,
     indent: Option<usize>,
     sorted: bool,
     resolve: Option<&'a Resolve<'a>>,
@@ -58,47 +59,63 @@ struct Encoder<'a> {
 impl Encoder<'_> {
     fn separator(&mut self, depth: usize, comma: bool) {
         if comma {
-            self.out.push(',')
+            self.out.push(b',')
         }
         match self.indent {
             Some(usize::MAX) => {
                 if comma {
-                    self.out.push(' ')
+                    self.out.push(b' ')
                 }
             }
             Some(n) => {
-                self.out.push('\n');
-                self.out.extend(std::iter::repeat_n(' ', depth * n));
+                self.out.push(b'\n');
+                self.out.resize(self.out.len() + depth * n, b' ');
             }
             None => {}
         }
     }
+    fn members<'a>(
+        &mut self,
+        fields: impl Iterator<Item = (&'a String, &'a Value)>,
+        depth: usize,
+    ) -> Result<()> {
+        self.out.push(b'{');
+        let mut comma = false;
+        for (key, original) in fields {
+            self.separator(depth + 1, comma);
+            comma = true;
+            serde_json::to_writer(&mut self.out, key)?;
+            self.out.push(b':');
+            if self.indent.is_some() {
+                self.out.push(b' ');
+            }
+            let field = match self.resolve {
+                Some(resolve) => resolve(depth, key, original)?.unwrap_or(original),
+                None => original,
+            };
+            self.value(field, depth + 1)?;
+        }
+        if comma {
+            self.separator(depth, false);
+        }
+        self.out.push(b'}');
+        Ok(())
+    }
+    fn sorted_object<'a>(
+        &mut self,
+        fields: impl Iterator<Item = (&'a String, &'a Value)>,
+        depth: usize,
+    ) -> Result<()> {
+        let mut entries: Vec<_> = fields.collect();
+        entries.sort_unstable_by_key(|&(key, _)| key);
+        self.members(entries.into_iter(), depth)
+    }
     fn value(&mut self, value: &Value, d: usize) -> Result<()> {
         match value {
-            Value::Object(map) => {
-                self.out.push('{');
-                let mut entries: Vec<_> = map.iter().collect();
-                if self.sorted {
-                    entries.sort_unstable_by_key(|&(key, _)| key);
-                }
-                for (i, (k, v)) in entries.into_iter().enumerate() {
-                    self.separator(d + 1, i > 0);
-                    self.out.push_str(&serde_json::to_string(k)?);
-                    self.out
-                        .push_str(if self.indent.is_some() { ": " } else { ":" });
-                    let field = match self.resolve {
-                        Some(resolve) => resolve(d, k, v)?.unwrap_or(v),
-                        None => v,
-                    };
-                    self.value(field, d + 1)?;
-                }
-                if !map.is_empty() {
-                    self.separator(d, false)
-                }
-                self.out.push('}');
-            }
+            Value::Object(map) if self.sorted => self.sorted_object(map.iter(), d)?,
+            Value::Object(map) => self.members(map.iter(), d)?,
             Value::Array(items) => {
-                self.out.push('[');
+                self.out.push(b'[');
                 for (i, v) in items.iter().enumerate() {
                     self.separator(d + 1, i > 0);
                     self.value(v, d + 1)?
@@ -106,25 +123,74 @@ impl Encoder<'_> {
                 if !items.is_empty() {
                     self.separator(d, false)
                 }
-                self.out.push(']');
+                self.out.push(b']');
             }
             Value::Number(n) if n.is_f64() => {
                 let s = format!("{:?}", n.as_f64().unwrap());
                 if let Some((base, e)) = s.split_once('e') {
-                    write!(self.out, "{base}e{:+03}", e.parse::<i32>()?)?
+                    self.out
+                        .extend_from_slice(format!("{base}e{:+03}", e.parse::<i32>()?).as_bytes())
                 } else {
-                    self.out.push_str(&s)
+                    self.out.extend_from_slice(s.as_bytes())
                 }
             }
-            _ => self.out.push_str(&serde_json::to_string(value)?),
+            _ => serde_json::to_writer(&mut self.out, value)?,
         }
         Ok(())
     }
+}
+
+/// Encode the immutable envelope in canonical key order. Borrow the result
+/// so that historical summaries never copy the full nested proof report.
+pub(crate) fn evidence(repo: &str, result: &Value, kind: &str) -> Result<String> {
+    let mut encoder = Encoder {
+        out: Vec::new(),
+        indent: Some(1),
+        sorted: true,
+        resolve: None,
+    };
+    encoder.out.extend_from_slice(b"{\n \"kind\": ");
+    serde_json::to_writer(&mut encoder.out, kind)?;
+    encoder.out.extend_from_slice(b",\n \"repo\": ");
+    serde_json::to_writer(&mut encoder.out, repo)?;
+    encoder.out.extend_from_slice(b",\n \"result\": ");
+    if let Some(map) = result.as_object() {
+        encoder.sorted_object(
+            map.iter()
+                .filter(|(k, _)| !matches!(k.as_str(), "evidence" | "long_tried")),
+            1,
+        )?;
+    } else {
+        encoder.value(result, 1)?;
+    }
+    encoder.out.extend_from_slice(b",\n \"schema\": 1\n}\n");
+    Ok(String::from_utf8(encoder.out)?)
 }
 #[cfg(test)]
 mod tests {
     use super::*;
     use serde_json::json;
+    #[test]
+    fn borrowed_receipt_matches_the_historical_canonical_envelope() -> Result<()> {
+        for kind in ["build-result", "historical-summary"] {
+            for input in [
+                json!({"evidence":{"rows":["large report"]},"long_tried":true}),
+                json!({"z":"∀\n🙂","a":[1e-6,{"long_tried":true,"evidence":1}],"long_tried":false}),
+                json!({"evidence":null,"status":"builds","commit":"abc"}),
+                Value::Null,
+            ] {
+                let mut result = input.clone();
+                if let Some(obj) = result.as_object_mut() {
+                    obj.shift_remove("evidence");
+                    obj.shift_remove("long_tried");
+                }
+                let repo = "Author/Example";
+                let old = json!({"repo":repo,"result":result,"schema":1,"kind":kind});
+                assert_eq!(evidence(repo, &input, kind)?, canonical(&old)?);
+            }
+        }
+        Ok(())
+    }
     #[test]
     fn historical_formats() {
         let v = json!({"z":[1e-6,"∀🙂",{}],"a":true});

@@ -306,13 +306,12 @@ fn snapshot(r: &V) -> V {
     snap
 }
 pub fn evidence_record(repo: &str, r: &V, legacy: bool) -> (String, String) {
-    let mut result = r.clone();
-    if let Some(obj) = result.as_object_mut() {
-        obj.shift_remove("evidence");
-        obj.shift_remove("long_tried");
-    }
-    let payload = json!({"schema":1,"kind":if legacy{"historical-summary"}else{"build-result"},"repo":repo,"result":result});
-    let content = crate::canonical(&payload).expect("encode immutable evidence");
+    let kind = if legacy {
+        "historical-summary"
+    } else {
+        "build-result"
+    };
+    let content = crate::encoding::evidence(repo, r, kind).expect("encode immutable evidence");
     let sha = r["commit"]
         .as_str()
         .filter(|x| COMMIT_RE.is_match(x))

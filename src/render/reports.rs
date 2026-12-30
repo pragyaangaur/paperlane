@@ -1208,23 +1208,23 @@ A build alone cannot establish that the formal statements match the paper.</p>
 
     pub(super) fn evidence(&self, key: &str, r: &V, history: &V) -> Result<()> {
         let repo = r.s("repo");
-        let mut records = vec![lc::evidence_record(repo, r, false)];
-        for h in history.list() {
-            records.push(lc::evidence_record(repo, h, true));
-            if h["evidence"].is_object() {
-                records.push(lc::history_evidence(repo, h))
-            }
-        }
         let mut seen = HashSet::new();
-        for (path, content) in records {
+        let mut write_record = |row: &V, summary: bool| -> Result<()> {
+            let (path, content) = lc::evidence_record(repo, row, summary);
             if !seen.insert(path.clone()) {
-                continue;
+                return Ok(());
             }
-            let payload: V = serde_json::from_str(&content)?;
-            if payload["kind"] == "build-result" {
-                self.citation(&path, &payload["result"], repo, &format!("lean/{key}.html"))?
+            if !summary {
+                self.citation(&path, row, repo, &format!("lean/{key}.html"))?;
             }
-            self.write(path, content)?;
+            self.write(path, content)
+        };
+        write_record(r, false)?;
+        for h in history.list() {
+            write_record(h, true)?;
+            if h["evidence"].is_object() {
+                write_record(&h["evidence"], false)?;
+            }
         }
         Ok(())
     }
