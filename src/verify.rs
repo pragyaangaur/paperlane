@@ -1,5 +1,5 @@
 //! Independent release checks. Follow the same URLs a client would use.
-use crate::{dump, read_json};
+use crate::{badge, dump, read_json};
 use anyhow::{Context, Result, ensure};
 use regex::Regex;
 use serde::Deserialize;
@@ -48,7 +48,7 @@ fn local(site: &Path, base: &str, url: &str) -> Result<PathBuf> {
 struct Receipt {
     result: Evidence,
 }
-#[derive(Deserialize)]
+#[derive(Deserialize, serde::Serialize)]
 struct Evidence {
     #[serde(default)]
     repo: V,
@@ -61,6 +61,14 @@ struct Evidence {
     sorries: V,
     #[serde(default)]
     depends_on_sorry: V,
+    #[serde(default)]
+    checked_at: V,
+    #[serde(default)]
+    theorems: V,
+    #[serde(default)]
+    custom_build: V,
+    #[serde(default)]
+    custom_build_requirement: V,
 }
 fn receipt(path: &Path) -> Result<Evidence> {
     let raw = fs::read(path)?;
@@ -72,13 +80,68 @@ fn receipt(path: &Path) -> Result<Evidence> {
     let result = serde_json::from_slice::<Receipt>(&raw)?.result;
     ensure!(
         result.status != "builds"
-            || (result.sorries.as_u64().unwrap_or(0) == 0 && result.depends_on_sorry != true),
+            || ((result.sorries.is_null() || result.sorries == 0)
+                && (result.depends_on_sorry.is_null() || result.depends_on_sorry == false)),
         "Contradictory proof-gap evidence: {}",
         path.display()
     );
     Ok(result)
 }
-fn verify_downloads(site: &Path, manifest: &V, base: &str) -> Result<()> {
+// Validate a receipt once per release, even if many papers and the dataset
+// link to the same large theorem report.
+#[derive(Default)]
+struct Receipts(HashMap<PathBuf, Evidence>);
+impl Receipts {
+    fn get(&mut self, path: PathBuf) -> Result<&Evidence> {
+        use std::collections::hash_map::Entry;
+        Ok(match self.0.entry(path) {
+            Entry::Occupied(e) => e.into_mut(),
+            Entry::Vacant(e) => {
+                let value = receipt(e.key())?;
+                e.insert(value)
+            }
+        })
+    }
+}
+
+fn verify_badge(svg: &Path, endpoint: Option<&Path>, evidence: &Evidence) -> Result<()> {
+    let fields = serde_json::to_value(evidence)?;
+    ensure!(
+        fs::read_to_string(svg)? == badge::svg(&fields),
+        "Project badge disagrees with receipt at {}",
+        svg.display()
+    );
+    if let Some(file) = endpoint {
+        ensure!(
+            read_json(file)? == badge::endpoint(&fields),
+            "Project badge endpoint disagrees with receipt at {}",
+            file.display()
+        );
+    }
+    Ok(())
+}
+
+fn verify_row(row: &V, evidence: &Evidence, path: &Path) -> Result<()> {
+    for (field, value) in [
+        ("repo", &evidence.repo),
+        ("commit", &evidence.commit),
+        ("path", &evidence.path),
+        ("status", &evidence.status),
+        ("sorries", &evidence.sorries),
+        ("depends_on_sorry", &evidence.depends_on_sorry),
+        ("theorems", &evidence.theorems),
+        ("checked_at", &evidence.checked_at),
+    ] {
+        ensure!(
+            *value == row[field],
+            "Receipt disagrees on {field}: {}",
+            path.display()
+        );
+    }
+    Ok(())
+}
+
+fn verify_downloads(site: &Path, manifest: &V, base: &str, cache: &mut Receipts) -> Result<()> {
     let root = site.join("lean");
     let api = root.join("v1");
     ensure!(
@@ -127,31 +190,18 @@ fn verify_downloads(site: &Path, manifest: &V, base: &str) -> Result<()> {
         "Wrong number of CSV rows"
     );
     let prefix = format!("{base}lean/");
-    let mut receipts = HashMap::new();
+    let mut receipts = HashSet::new();
     for row in rows {
-        let page = local(&root, &prefix, text(&row["page"])?)?;
-        ensure!(
-            page.extension().is_some_and(|s| s == "html") && page.with_extension("svg").is_file(),
-            "Missing project badge {}",
-            page.display()
-        );
+        let url = text(&row["page"])?;
+        let key = url.strip_suffix(".html").context("Invalid project page")?;
+        local(&root, &prefix, url)?;
+        let svg = local(&root, &prefix, &format!("{key}.svg"))?;
+        let endpoint = local(&root, &prefix, &format!("{key}.json"))?;
         let path = local(&root, &prefix, text(&row["record_url"])?)?;
-        if !receipts.contains_key(&path) {
-            receipts.insert(path.clone(), receipt(&path)?);
-        }
-        let evidence = &receipts[&path];
-        for (field, value) in [
-            ("repo", &evidence.repo),
-            ("commit", &evidence.commit),
-            ("path", &evidence.path),
-            ("status", &evidence.status),
-        ] {
-            ensure!(
-                value.as_str().unwrap_or("") == row[field].as_str().unwrap_or(""),
-                "Receipt disagrees on {field}: {}",
-                path.display()
-            );
-        }
+        let evidence = cache.get(path.clone())?;
+        verify_row(row, evidence, &path)?;
+        verify_badge(&svg, Some(&endpoint), evidence)?;
+        receipts.insert(path);
     }
     println!(
         "Verified {} build rows against {} receipts",
@@ -232,7 +282,12 @@ struct LookupIdentity {
     page: String,
 }
 
-fn verify_papers(site: &Path, base: &str, urls: &HashSet<String>) -> Result<()> {
+fn verify_papers(
+    site: &Path,
+    base: &str,
+    urls: &HashSet<String>,
+    cache: &mut Receipts,
+) -> Result<()> {
     let api = site.join("lean/v1");
     let Index { papers } = serde_json::from_slice::<Index<CatalogueIdentity>>(&fs::read(
         site.join("lean/catalogue.json"),
@@ -291,9 +346,11 @@ fn verify_papers(site: &Path, base: &str, urls: &HashSet<String>) -> Result<()> 
         for r in projects {
             let u = text(&r["record_url"])?;
             receipts.insert(u.to_owned());
-            let result = receipt(&local(site, base, u)?)?;
+            let result = cache.get(local(site, base, u)?)?;
             ensure!(
-                r["status"] == result.status && md.contains(u),
+                r["status"] == result.status
+                    && r["checked_at"] == result.checked_at
+                    && md.contains(u),
                 "Receipt mismatch for {k}"
             );
             if let Some(link) = r["citation_url"].as_str().filter(|s| !s.is_empty()) {
@@ -308,13 +365,17 @@ fn verify_papers(site: &Path, base: &str, urls: &HashSet<String>) -> Result<()> 
                     "Scope mismatch for {k}"
                 )
             }
-            for f in ["report", "badge"] {
-                local(
-                    site,
-                    "",
-                    text(&r[f])?.strip_prefix(base).unwrap_or(text(&r[f])?),
-                )?;
-            }
+            let project_file = |field: &str| -> Result<PathBuf> {
+                let link = text(&r[field])?;
+                local(site, "", link.strip_prefix(base).unwrap_or(link))
+            };
+            let report = project_file("report")?;
+            let svg = project_file("badge")?;
+            ensure!(
+                report.with_extension("svg") == svg,
+                "Incorrect badge link for {k}"
+            );
+            verify_badge(&svg, None, result)?;
         }
     }
     let stats = read_json(&api.join("stats.json"))?;
@@ -386,8 +447,9 @@ pub fn run(site: &Path) -> Result<()> {
     let base = format!("{}/", text(&m["base_url"])?.trim_end_matches('/'));
     verify_labs(&site, &base)?;
     let urls = verify_search(&site, &base)?;
-    verify_papers(&site, &base, &urls)?;
-    verify_downloads(&site, &m, &base)
+    let mut cache = Receipts::default();
+    verify_papers(&site, &base, &urls, &mut cache)?;
+    verify_downloads(&site, &m, &base, &mut cache)
 }
 #[test]
 fn outside_urls_rejected() {
@@ -398,10 +460,13 @@ fn outside_urls_rejected() {
 fn reject_a_clean_status_with_positive_gap_evidence() -> Result<()> {
     let folder = tempfile::tempdir()?;
     for (status, count, dependency, valid) in [
-        ("builds", 0, false, true),
-        ("builds", 1, false, false),
-        ("builds", 0, true, false),
-        ("sorry", 2, false, true),
+        ("builds", json!(0), json!(false), true),
+        ("builds", json!(1), json!(false), false),
+        ("builds", json!("2"), json!(false), false),
+        ("builds", json!(0), json!("true"), false),
+        ("builds", json!(0), json!(true), false),
+        ("builds", V::Null, V::Null, true),
+        ("sorry", json!(2), json!(false), true),
     ] {
         let data =
             json!({"result":{"status":status,"sorries":count,"depends_on_sorry":dependency}})
@@ -411,6 +476,30 @@ fn reject_a_clean_status_with_positive_gap_evidence() -> Result<()> {
             .join(format!("{}.json", digest(data.as_bytes())));
         fs::write(&file, data)?;
         assert_eq!(receipt(&file).is_ok(), valid);
+    }
+    Ok(())
+}
+
+#[test]
+fn reject_stale_badges_and_download_counts() -> Result<()> {
+    let tmp = tempfile::tempdir()?;
+    let svg = tmp.path().join("project.svg");
+    let endpoint = tmp.path().join("project.json");
+    let current = json!({"status":"sorry","sorries":1,"theorems":7,"checked_at":"2026-12-30","depends_on_sorry":true});
+    let clean = json!({"status":"builds"});
+    let proof: Evidence = serde_json::from_value(current.clone())?;
+    fs::write(&svg, badge::svg(&current))?;
+    fs::write(&endpoint, badge::endpoint(&current).to_string())?;
+    verify_badge(&svg, Some(&endpoint), &proof)?;
+    verify_row(&current, &proof, &endpoint)?;
+    fs::write(&endpoint, badge::endpoint(&clean).to_string())?;
+    assert!(verify_badge(&svg, Some(&endpoint), &proof).is_err());
+    fs::write(&svg, badge::svg(&clean))?;
+    assert!(verify_badge(&svg, None, &proof).is_err());
+    for field in ["sorries", "theorems", "checked_at", "depends_on_sorry"] {
+        let mut stale = current.clone();
+        stale[field] = V::Null;
+        assert!(verify_row(&stale, &proof, &endpoint).is_err());
     }
     Ok(())
 }
