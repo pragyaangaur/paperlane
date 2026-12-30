@@ -35,6 +35,9 @@ pub fn timestamp(value: &Value) -> Option<DateTime<Utc>> {
                 .map(|t| t.and_utc())
         })
 }
+fn retryable(status: Option<u16>) -> bool {
+    matches!(status, None | Some(429 | 500 | 502 | 503 | 504))
+}
 pub(crate) fn get_json(url: &str) -> Result<Value> {
     let client = reqwest::blocking::Client::builder()
         .user_agent(USER_AGENT)
@@ -45,15 +48,10 @@ pub(crate) fn get_json(url: &str) -> Result<Value> {
             .get(url)
             .header("Accept", "application/json")
             .send()
-            .and_then(|r| r.error_for_status())
+            .and_then(|r| r.error_for_status()?.bytes())
         {
-            Ok(r) => return Ok(r.json()?),
-            Err(err)
-                if attempt == 3
-                    || err
-                        .status()
-                        .is_some_and(|s| !matches!(s.as_u16(), 429 | 500 | 502 | 503 | 504)) =>
-            {
+            Ok(bytes) => return Ok(serde_json::from_slice(&bytes)?),
+            Err(err) if attempt == 3 || !retryable(err.status().map(|s| s.as_u16())) => {
                 return Err(err.into());
             }
             Err(_) => sleep(Duration::from_secs(3 * attempt)),
@@ -131,6 +129,19 @@ fn abstract_license(name: &str) -> Option<&'static str> {
         _ => None,
     }
 }
+// The historical JSON format preserves exactly six digits when fractional
+// seconds are present, including millisecond timestamps from the works API.
+fn publication_timestamp(t: DateTime<Utc>) -> String {
+    use chrono::SecondsFormat::{Micros, Secs};
+    t.to_rfc3339_opts(
+        if t.timestamp_subsec_micros() == 0 {
+            Secs
+        } else {
+            Micros
+        },
+        true,
+    )
+}
 pub fn normalise(work: &Value) -> Result<Value> {
     let id = text(&work["identifier"]);
     let version = work["versionNumber"].as_u64().unwrap_or(0);
@@ -174,7 +185,7 @@ pub fn normalise(work: &Value) -> Result<Value> {
         .map(|f| json!({"platform":f["platform"],"url":f["url"]}))
         .collect();
     Ok(
-        json!({"source":"hexagon","id":id,"version":version,"title":work["title"],"authors":authors,"published":iso(published),"updated":work["versionCreatedAt"],"primary_category":cats.first().copied().unwrap_or(""),"categories":cats,"math_categories":categories::math_categories(&json!(cats)),"license":license,"license_url":license_url,"abstract":allowed.map(|_|text(&work["abstract"])),"authorship_mode":nonempty(&work["authorshipMode"]),"human_understanding":nonempty(&work["humanUnderstanding"]),"arxiv_id":ARXIV_RE.is_match(arxiv).then_some(arxiv),"formalizations":formalizations,"links":{"abs":format!("https://hexagonmath.org/abs/{id}v{version}"),"pdf":format!("https://hexagonmath.org/pdf/{id}v{version}")},"announce_type":if version>1{"replace"}else{"new"}}),
+        json!({"source":"hexagon","id":id,"version":version,"title":work["title"],"authors":authors,"published":publication_timestamp(published),"updated":work["versionCreatedAt"],"primary_category":cats.first().copied().unwrap_or(""),"categories":cats,"math_categories":categories::math_categories(&json!(cats)),"license":license,"license_url":license_url,"abstract":allowed.map(|_|text(&work["abstract"])),"authorship_mode":nonempty(&work["authorshipMode"]),"human_understanding":nonempty(&work["humanUnderstanding"]),"arxiv_id":ARXIV_RE.is_match(arxiv).then_some(arxiv),"formalizations":formalizations,"links":{"abs":format!("https://hexagonmath.org/abs/{id}v{version}"),"pdf":format!("https://hexagonmath.org/pdf/{id}v{version}")},"announce_type":if version>1{"replace"}else{"new"}}),
     )
 }
 pub fn load(path: &Path) -> Result<Value> {
@@ -455,6 +466,107 @@ mod tests {
             )
             .is_err()
         );
+    }
+    #[test]
+    fn publication_time_and_explicit_version_links() -> Result<()> {
+        let mut raw = work();
+        raw["publishedAt"] = "2026-12-24T10:00:00.810+05:30".into();
+        raw["authors"] = json!([]);
+        raw["sponsorName"] = "Research team".into();
+        raw["formalizations"] = json!([{"platform":"Lean 4","url":"https://github.com/owner/proofs/tree/main/lean"},{"platform":"Lean 4","url":"file:///tmp"}]);
+        raw["arxivId"] = "arXiv:math.AG/0601001v2".into();
+        let p = normalise(&raw)?;
+        assert_eq!(p["published"], "2026-12-24T04:30:00.810000Z");
+        assert_eq!(p["authors"], json!(["Research team"]));
+        assert_eq!(p["arxiv_id"], "math.AG/0601001v2");
+        let signals = signals::compute(&p, &mut json!({}), false, None, Some(&json!({})))?;
+        assert_eq!(signals["mentions_lean"], true);
+        assert_eq!(
+            signals["code_links"],
+            json!(["https://github.com/owner/proofs/tree/main/lean"])
+        );
+        Ok(())
+    }
+    #[test]
+    fn partial_pages_and_failure_policy() {
+        for code in [None, Some(429), Some(500), Some(502), Some(503), Some(504)] {
+            assert!(retryable(code))
+        }
+        for code in [401, 403, 404, 410, 422] {
+            assert!(!retryable(Some(code)))
+        }
+        let mut calls = 0;
+        let result = read_works(
+            today() - TimeDelta::days(1),
+            |_| {
+                calls += 1;
+                if calls > 1 {
+                    bail!("unavailable")
+                }
+                Ok(json!({"works":[work()],"page":{"has_more":true,"next_cursor":"second"}}))
+            },
+            |_| {},
+        );
+        assert!(result.is_err());
+        assert_eq!(calls, 2);
+        for data in [
+            json!({"works":[]}),
+            json!({"works":[{"publishedAt":"invalid"}],"page":{}}),
+            json!({"works":[],"page":{"has_more":true}}),
+        ] {
+            assert!(read_works(today(), |_| Ok(data.clone()), |_| {}).is_err());
+        }
+        assert!(read_work("2612.12345v0").is_err());
+    }
+    #[test]
+    fn restricted_metadata_discovers_links_without_publishing_abstract() -> Result<()> {
+        let mut raw = work();
+        raw["license"] = "All rights reserved".into();
+        raw["abstract"] = "https://github.com/owner/companion".into();
+        raw["comments"] = Value::Null;
+        let result = merge(
+            &json!({}),
+            &[raw],
+            today(),
+            &Value::Null,
+            false,
+            false,
+            |_, _| unreachable!(),
+        )?;
+        let p = &result["papers"][0];
+        assert!(p["abstract"].is_null());
+        assert_eq!(
+            p["signals"]["code_links"],
+            json!(["https://github.com/owner/companion"])
+        );
+        Ok(())
+    }
+    #[test]
+    fn lower_versions_do_not_displace_published_metadata() -> Result<()> {
+        let mut newer = work();
+        newer["versionNumber"] = 3.into();
+        let result = merge(
+            &json!({}),
+            &[newer, work()],
+            today(),
+            &Value::Null,
+            false,
+            false,
+            |_, _| unreachable!(),
+        )?;
+        assert_eq!(result["papers"][0]["version"], 3);
+        assert_eq!(result["work_ids"].as_object().unwrap().len(), 2);
+        let same = merge(
+            &result,
+            &[work()],
+            today() + TimeDelta::hours(1),
+            &Value::Null,
+            false,
+            false,
+            |_, _| unreachable!(),
+        )?;
+        assert_eq!(result, same);
+        Ok(())
     }
     #[test]
     fn metadata() {

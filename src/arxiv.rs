@@ -15,6 +15,16 @@ const IDENT: &str = r"(\d{4}\.\d{4,5}|[a-z][a-z\-]*(?:\.[A-Z]{2})?/\d{7})(?:v(\d
 pub static ID_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(&format!("^{IDENT}$")).unwrap());
 static ID_IN_URL: LazyLock<Regex> = LazyLock::new(|| Regex::new(IDENT).unwrap());
 
+fn retry_after(attempt: u64, status: u16, after: Option<&str>) -> u64 {
+    if matches!(status, 429 | 503) {
+        after
+            .filter(|v| v.bytes().all(|b| b.is_ascii_digit()))
+            .and_then(|v| v.parse::<u64>().ok())
+            .map_or(60 * attempt, |s| s.min(600))
+    } else {
+        5 * attempt
+    }
+}
 pub fn http_get(url: &str, tries: u64) -> Result<Vec<u8>> {
     let client = reqwest::blocking::Client::builder()
         .timeout(Duration::from_secs(90))
@@ -23,13 +33,11 @@ pub fn http_get(url: &str, tries: u64) -> Result<Vec<u8>> {
     for attempt in 1..=tries.max(1) {
         let mut wait = 5 * attempt;
         let result = client.get(url).send().and_then(|r| {
-            if matches!(r.status().as_u16(), 429 | 503) {
-                wait = r
-                    .headers()
-                    .get("retry-after")
-                    .and_then(|s| s.to_str().ok()?.parse::<u64>().ok())
-                    .map_or(60 * attempt, |s| s.min(600));
-            }
+            wait = retry_after(
+                attempt,
+                r.status().as_u16(),
+                r.headers().get("retry-after").and_then(|s| s.to_str().ok()),
+            );
             r.error_for_status()?.bytes()
         });
         match result {
@@ -191,6 +199,16 @@ pub fn api_url(args: &[(&str, &str)]) -> String {
     format!("{API_URL}?{params}")
 }
 pub(crate) fn api_by_ids(items: &[Value]) -> Result<Value> {
+    details_with(items, false, |url| http_get(url, 6), sleep)
+}
+/// Only a current RSS announcement can fall back to today's public listing.
+/// Never substitute this listing for a targeted or historical lookup.
+fn details_with(
+    items: &[Value],
+    rss: bool,
+    mut get: impl FnMut(&str) -> Result<Vec<u8>>,
+    pause: impl Fn(Duration),
+) -> Result<Value> {
     let mut details = json!({});
     for (i, chunk) in items.chunks(100).enumerate() {
         let ids = chunk
@@ -199,11 +217,12 @@ pub(crate) fn api_by_ids(items: &[Value]) -> Result<Value> {
             .collect::<Vec<_>>()
             .join(",");
         let query = api_url(&[("id_list", &ids), ("max_results", &chunk.len().to_string())]);
-        let bytes = match http_get(&query, 6) {
+        let bytes = match get(&query) {
             Ok(b) => b,
+            Err(err) if !rss => return Err(err),
             Err(err) => {
                 eprintln!("API failed ({err}), reading arXiv listing");
-                let mut listing = parse_list(&String::from_utf8_lossy(&http_get(LIST_URL, 6)?))?;
+                let mut listing = parse_list(&String::from_utf8_lossy(&get(LIST_URL)?))?;
                 for (id, p) in listing.as_object_mut().unwrap() {
                     if let Some(item) = items.iter().find(|r| r["id"] == id.as_str()) {
                         p["version"] = item["version"].clone()
@@ -221,7 +240,7 @@ pub(crate) fn api_by_ids(items: &[Value]) -> Result<Value> {
             ((i + 1) * 100).min(items.len()),
             items.len()
         );
-        sleep(API_PAUSE)
+        pause(API_PAUSE)
     }
     Ok(details)
 }
@@ -249,7 +268,7 @@ pub fn fetch_rss_day(when: &str, items: &Value) -> Result<Option<Value>> {
         return Ok(None);
     };
     ensure!(!when.is_empty(), "arXiv feed has no announcement date");
-    let details = api_by_ids(items)?;
+    let details = details_with(items, true, |url| http_get(url, 6), sleep)?;
     let papers: Vec<_> = items
         .iter()
         .map(|item| {
@@ -320,6 +339,79 @@ pub fn fetch_api_day(day: &str) -> Result<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn retries_respect_backoff_and_server_delays() {
+        assert_eq!(retry_after(2, 429, Some("37")), 37);
+        assert_eq!(retry_after(2, 503, Some("7200")), 600);
+        assert_eq!(retry_after(2, 503, Some("invalid")), 120);
+        assert_eq!(retry_after(2, 500, None), 10);
+    }
+    #[test]
+    fn api_outage_falls_back_for_rss_only() -> Result<()> {
+        let items = [json!({"id":"2610.00001","version":4})];
+        let mut listing_calls = 0;
+        let mut get = |url: &str| {
+            if url == LIST_URL {
+                listing_calls += 1;
+                return Ok(br#"<dt><a href="/abs/2610.00001">link</a></dt><dd><div class='list-title'>Title: via listing</div></dd>"#.to_vec());
+            }
+            anyhow::bail!("API unavailable")
+        };
+        assert!(details_with(&items, false, &mut get, |_| unreachable!()).is_err());
+        let rows = details_with(&items, true, &mut get, |_| unreachable!())?;
+        assert_eq!(listing_calls, 1);
+        assert_eq!(rows["2610.00001"]["version"], 4);
+        assert_eq!(rows["2610.00001"]["title"], "via listing");
+        Ok(())
+    }
+    #[test]
+    fn api_batches_and_malformed_responses() -> Result<()> {
+        let items: Vec<_> = (0..101)
+            .map(|n| json!({"id":format!("2610.{n:05}")}))
+            .collect();
+        let mut urls = vec![];
+        let data = details_with(
+            &items,
+            false,
+            |url| {
+                urls.push(url.to_owned());
+                Ok(br#"<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>https://arxiv.org/abs/2610.00001v1</id><title>Title</title></entry></feed>"#.to_vec())
+            },
+            |d| assert_eq!(d, API_PAUSE),
+        )?;
+        assert_eq!(urls.len(), 2);
+        assert!(urls[0].ends_with("&max_results=100"));
+        assert!(urls[1].ends_with("?id_list=2610.00100&max_results=1"));
+        assert_eq!(data["2610.00001"]["title"], "Title");
+        assert!(
+            details_with(
+                &items,
+                true,
+                |url| {
+                    assert_ne!(url, LIST_URL);
+                    Ok(b"<feed>".to_vec())
+                },
+                |_| unreachable!()
+            )
+            .is_err()
+        );
+        assert!(fetch_rss_day("", &json!([]))?.is_none());
+        assert!(fetch_rss_day("", &json!(items)).is_err());
+        Ok(())
+    }
+    #[test]
+    fn weekend_cutoff_and_old_identifiers() -> Result<()> {
+        assert_eq!(
+            previous_weekday("2026-12-28".parse()?)?.to_string(),
+            "2026-12-25"
+        );
+        assert_eq!(
+            split_id("https://arxiv.org/abs/math.AG/0601001v2"),
+            Some(("math.AG/0601001", Some(2)))
+        );
+        assert_eq!(split_id("bad id"), None);
+        Ok(())
+    }
     #[test]
     fn rss() {
         let (day, items) = parse_rss(include_bytes!("../tests/fixtures/math.rss")).unwrap();
