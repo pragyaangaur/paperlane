@@ -1447,9 +1447,10 @@ def custom_verification(proj, result, recipe, log, build_minutes, finish):
     else:
         lean_path += os.pathsep + env.stdout.strip()
         replay = ["lake", "env"]
+    flags = ["--fresh"] if recipe.get("fresh_replay") is True else []
     for module in recipe["modules"]:
         offset = log.stat().st_size
-        code = run_step([*replay, "env", "LEAN_PATH=" + lean_path, checker, module])
+        code = run_step([*replay, "env", "LEAN_PATH=" + lean_path, checker, *flags, module])
         if code is None:
             return complete("incomplete", "The independent replay ran out of time", "timeout")
         if code != 0:
@@ -1457,7 +1458,8 @@ def custom_verification(proj, result, recipe, log, build_minutes, finish):
                 output.seek(offset)
                 if missing_replay_tool(line.decode(errors="replace") for line in output):
                     return complete("incomplete", REPLAY_UNAVAILABLE)
-            return complete("failed", "Independent replay of a compiled proof module did not pass")
+            outcome = f"signal {-code}" if code < 0 else f"exit code {code}"
+            return complete("failed", f"Independent replay of {module} stopped with {outcome}")
         verified.append(module)
     result["theorems"], result["axioms"], result["axiom_note"] = check_axioms(proj, log, mapped_declarations(result["paper_mappings"], proj), verified, lean_path, standalone=standalone)
     result["declarations"] = declarations_from(log)

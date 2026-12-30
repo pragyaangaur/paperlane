@@ -581,7 +581,8 @@ class LeanCheckTest(unittest.TestCase):
         self.assertIsNone(leancheck.custom_build_recipe(repo, commit, ""))
         self.assertEqual(len(recipe["modules"]), 15)
         for mode in ("complete", "missing", "bad replay", "no checker", "source directory"):
-            recipe = dict(recipe, source_root="lean" if mode == "source directory" else "")
+            recipe = dict(recipe, source_root="lean" if mode == "source directory" else "",
+                          fresh_replay=mode == "complete")
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 log = root / "build.log"
@@ -605,6 +606,9 @@ class LeanCheckTest(unittest.TestCase):
                         patch.object(leancheck, "check_axioms", return_value=(1, [], "")):
                     status = leancheck.custom_verification(root, result, recipe, log, 1, lambda status, *args: status)
                 self.assertEqual(calls[0], ["python3", "../verify.py"])
+                for command in calls:
+                    if "leanchecker" in command:
+                        self.assertEqual("--fresh" in command, mode == "complete")
                 self.assertEqual(status, "builds" if mode in ("complete", "source directory") else "error")
                 if mode in ("no checker", "bad replay"):
                     self.assertEqual(result["custom_build"]["outcome"],
