@@ -25,3 +25,7 @@ pub fn replace(path: &Path, bytes: &[u8]) -> Result<()> {
 }
 pub mod reproduction;
 pub mod licenses;
+pub mod verify;
+pub mod arxiv;
+pub mod signals;
+pub mod categories;
