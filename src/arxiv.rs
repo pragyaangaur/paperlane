@@ -190,7 +190,7 @@ pub fn api_url(args: &[(&str, &str)]) -> String {
         .finish();
     format!("{API_URL}?{params}")
 }
-fn api_by_ids(items: &[Value]) -> Result<Value> {
+pub(crate) fn api_by_ids(items: &[Value]) -> Result<Value> {
     let mut details = json!({});
     for (i, chunk) in items.chunks(100).enumerate() {
         let ids = chunk

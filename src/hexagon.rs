@@ -16,7 +16,7 @@ use std::{
     time::Duration,
 };
 pub const STORE: &str = "data/hexagon.json";
-const API: &str = "https://hexagonmath.org/api/v1/works";
+pub(crate) const API: &str = "https://hexagonmath.org/api/v1/works";
 pub static ID_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\d{4}\.\d{5}$").unwrap());
 pub static VERSIONED_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^\d{4}\.\d{5}(?:v[1-9]\d*)?$").unwrap());
@@ -35,7 +35,7 @@ pub fn timestamp(value: &Value) -> Option<DateTime<Utc>> {
                 .map(|t| t.and_utc())
         })
 }
-fn get_json(url: &str) -> Result<Value> {
+pub(crate) fn get_json(url: &str) -> Result<Value> {
     let client = reqwest::blocking::Client::builder()
         .user_agent(USER_AGENT)
         .timeout(Duration::from_secs(60))
