@@ -911,3 +911,124 @@ fn custom_verification(
     }
     done!("passed", success(r).0, "")
 }
+
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+    /// The child inherits only test executables in PATH. No real remote,
+    /// package manager, toolchain installer or upstream code is involved.
+    #[test]
+    fn offline_worker_contract() -> Result<()> {
+        const CHILD: &str = "PAPERLANE_TEST_CHILD";
+        if std::env::var_os(CHILD).is_none() {
+            let bin = tempfile::tempdir()?;
+            for tool in ["git", "elan", "lake"] {
+                let exe = bin.path().join(tool);
+                fs::write(&exe, include_bytes!("worker-fixture.sh"))?;
+                fs::set_permissions(&exe, fs::Permissions::from_mode(0o700))?;
+            }
+            let status = Command::new(std::env::current_exe()?)
+                .args([
+                    "--exact",
+                    "leancheck::worker::tests::offline_worker_contract",
+                    "--nocapture",
+                ])
+                .env("PATH", bin.path())
+                .env(CHILD, bin.path())
+                .status()?;
+            ensure!(status.success(), "Worker fixture failed");
+            return Ok(());
+        }
+        let bin = PathBuf::from(std::env::var_os(CHILD).unwrap());
+        ensure!(
+            std::env::var_os("PATH").as_deref() == Some(bin.as_os_str())
+                && fs::read(bin.join("git"))? == include_bytes!("worker-fixture.sh"),
+            "Worker fixture is not isolated"
+        );
+        let tmp = tempfile::tempdir()?;
+        let out = tmp.path();
+        let sha = "a".repeat(40);
+        let r = run("fixture/fixture", "", out, 1, Some(&sha))?;
+        assert_eq!(r["status"], "builds", "{r}");
+        assert_eq!(r["build_targets"], json!(["Fixture"]));
+        assert_eq!(r["theorems"], 1);
+        assert_eq!(r["theorem_report"]["rows"][0]["name"], "proof");
+        assert_eq!(
+            r["checked_at"],
+            read_json(&out.join("result.json"))?["checked_at"]
+        );
+        let log = out.join("build.log");
+        let text = fs::read_to_string(&log)?;
+        for command in [
+            "git fetch --depth 1 origin",
+            "git checkout --detach",
+            "elan toolchain install test-lean",
+            "lake build Fixture",
+            "lake env lean .paperlane_axioms.lean",
+        ] {
+            assert!(text.contains(command), "{text}");
+        }
+        let src = out.join("src");
+        let stage = |mode: &str, minutes: u64| -> Result<(Outcome, V)> {
+            fs::write(&log, b"")?;
+            fs::write(src.join("mode"), mode)?;
+            let mut r = json!({"repo":"fixture/fixture","commit":sha});
+            let result = build_project(&src, "", &mut r, &log, minutes)?;
+            Ok((result, r))
+        };
+        assert_eq!(stage("timeout", 0)?.0.0, "timeout");
+        assert_eq!(stage("gap", 1)?.0.0, "sorry");
+        assert_eq!(stage("empty", 1)?.0.0, "error");
+        let (failed, r) = stage("failure", 1)?;
+        assert_eq!(failed.0, "fails");
+        assert_eq!(r["lean_errors"], 1);
+        let (old, r) = stage("old", 1)?;
+        assert_eq!(old.0, "builds");
+        assert!(s(&r["axiom_note"]).contains("lacks collectAxioms"));
+        let recipe = json!({"scope":"full","commands":[["lake","fixture"]],"modules":["Fixture"],"objects":"objects","output_root":"objects","fresh_replay":true});
+        for (mode, status, outcome) in [
+            ("missing", "error", "incomplete"),
+            ("no-checker", "error", "incomplete"),
+            ("replay-error", "error", "failed"),
+            ("pass", "builds", "passed"),
+        ] {
+            fs::write(&log, b"")?;
+            fs::write(src.join("mode"), mode)?;
+            let mut r = json!({});
+            let check = custom_verification(&src, &mut r, &recipe, &log, 1)?;
+            assert_eq!(check.0, status, "{mode} {r}");
+            assert_eq!(r["custom_build"]["outcome"], outcome);
+        }
+        assert!(fs::read_to_string(&log)?.contains("leanchecker --fresh Fixture"));
+        let pins = json!({"companion":sha});
+        fs::write(
+            src.join("DEPENDENCIES.json"),
+            crate::pretty(
+                &json!({"companion":{"manifest_sha256":hex::encode(Sha256::digest(b"edition"))}}),
+            )?,
+        )?;
+        prepare_siblings(&src, "fixture", &pins, &log)?;
+        let bad = json!({"other":sha});
+        assert!(prepare_siblings(&src, "fixture", &bad, &log).is_err());
+        Ok(())
+    }
+    #[test]
+    #[ignore = "requires an installed Lean 4 toolchain with leanchecker"]
+    fn standalone_replay_smoke() -> Result<()> {
+        let tmp = tempfile::tempdir()?;
+        let proj = tmp.path();
+        let log = proj.join("build.log");
+        let recipe = json!({"scope":"full","commands":[["lean","--version"]],"standalone":true,"modules":["Fixture"],"output_root":"objects","objects":"objects"});
+        fs::write(
+            proj.join("Fixture.lean"),
+            "theorem fixture : True := by trivial\n",
+        )?;
+        let mut r = json!({});
+        let outcome = custom_verification(proj, &mut r, &recipe, &log, 1)?;
+        assert_eq!(outcome.0, "builds", "{r}\n{}", read_log(&log, 0)?);
+        assert_eq!(r["custom_build"]["verified_modules"], json!(["Fixture"]));
+        assert_eq!(r["depends_on_sorry"], false);
+        Ok(())
+    }
+}
