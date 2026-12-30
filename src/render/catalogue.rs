@@ -29,7 +29,7 @@ pub(super) fn summary(mappings: &V) -> String {
     )
 }
 
-pub(super) fn paper_projects(p: &V, results: &V) -> String {
+pub(super) fn paper_projects(site: &Site, p: &V, results: &V) -> String {
     let prefix = "../";
     let mut rows = String::new();
     for g in github(p).iter().chain(
@@ -68,11 +68,11 @@ pub(super) fn paper_projects(p: &V, results: &V) -> String {
                 esc(report)
             );
             let record = if result.has("artifact_id") {
-                artifacts::receipt(result.s("artifact_id"), result)
+                artifacts::receipt(result.s("artifact_id"), result).0
             } else {
-                lc::evidence_record(name, result, false)
+                site.record_path(report_key(g), name, result)
             };
-            actions += &citation_link(&record.0, result, prefix);
+            actions += &citation_link(&record, result, prefix);
             let mut detail = String::new();
             if matches!(status, "fails" | "error" | "timeout") {
                 detail = format!(
@@ -529,7 +529,7 @@ impl Site<'_> {
             esc(authors_text(p, 12)),
             esc(uri),
             esc(correction),
-            paper_projects(p, results),
+            paper_projects(self, p, results),
             esc(&reference),
             paper_note(p, &reference, &states),
             catalogue_links(p, results),
@@ -581,7 +581,7 @@ impl Site<'_> {
         for g in github(p) {
             let repo = g.s("repo");
             if let Some(r) = lc::linked_result(g, results) {
-                let receipt = lc::evidence_record(repo, r, false).0;
+                let receipt = self.record_path(report_key(g), repo, r);
                 links.push(format!("- [{repo}]({base}/lean/{}.html) · {} · {} · `{}` · [Build receipt]({base}/{receipt})",report_key(g),label(r),r.s("checked_at"),fallback(r.s("commit"),"revision unavailable")))
             } else {
                 links.push(format!(

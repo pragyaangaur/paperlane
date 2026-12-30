@@ -94,7 +94,6 @@ impl Site<'_> {
     ) -> Result<Vec<String>> {
         let base = self.base;
         let mut rows = vec![];
-        let mut records = HashMap::new();
         for (p, _) in entries {
             for g in github(p) {
                 let Some(r) = lc::linked_result(g, results) else {
@@ -102,9 +101,7 @@ impl Site<'_> {
                 };
                 let repo = g.s("repo");
                 let key = report_key(g);
-                let record = records
-                    .entry(key)
-                    .or_insert_with(|| lc::evidence_record(repo, r, false).0);
+                let record = self.record_path(key, repo, r);
                 let custom = &r["custom_build"];
                 rows.push(json!({"source":p["source"],"id":p["id"],"version":p["version"],"paper_url":p["links"]["abs"],"linked_version":g["linked_version"],
             "discovery":g["discovery"],"linked_revision":g["linked_revision"],"repo":repo,"url":format!("https://github.com/{repo}"),"path":r["path"],
@@ -190,11 +187,7 @@ impl Site<'_> {
                     let k = report_key(g);
                     seen.insert(k);
                     item.extend_fields(json!({"report":format!("lean/{k}.html"),"badge":format!("lean/{k}.svg"),"commit":r["commit"],"checked_at":r["checked_at"],"path":r["path"]}));
-                    item.extend_fields(receipt_urls(
-                        base,
-                        &lc::evidence_record(repo, r, false).0,
-                        r,
-                    ));
+                    item.extend_fields(receipt_urls(base, &self.record_path(k, repo, r), r));
                     item["mappings"] = mapping(r, p);
                     let text = summary(&item["mappings"]);
                     if !text.is_empty() {

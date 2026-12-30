@@ -161,11 +161,7 @@ impl Site<'_> {
                             r[field].clone()
                         };
                     }
-                    row.extend_fields(receipt_urls(
-                        base,
-                        &lc::evidence_record(repo, r, false).0,
-                        r,
-                    ));
+                    row.extend_fields(receipt_urls(base, &self.record_path(key, repo, r), r));
                     row["assumptions"] = lc::current_assumptions(&r["assumptions"]);
                     row["axiom_files"] = lc::current_axiom_files(r);
                     row["external_inputs"] = lc::current_external_inputs(r);
@@ -174,15 +170,15 @@ impl Site<'_> {
                         history[key]
                             .list()
                             .iter()
-                            .map(|h| {
+                            .zip(self.history_links(key))
+                            .map(|(h, path)| {
                                 let mut entry = V::Object(
                                     h.pairs()
                                         .filter(|(k, _)| *k != "evidence")
                                         .map(|(k, v)| (k.clone(), v.clone()))
                                         .collect(),
                                 );
-                                entry["record_url"] =
-                                    json!(format!("{base}/{}", lc::history_evidence(repo, h).0));
+                                entry["record_url"] = json!(format!("{base}/{path}"));
                                 entry
                             })
                             .collect(),
@@ -350,7 +346,6 @@ impl Site<'_> {
         let papers = matched(entries, results);
         let mut paths = vec![];
         for (key, r) in results.pairs() {
-            self.evidence(key, r, &history[key])?;
             self.write(format!("lean/{key}.svg"), badge::svg(r))?;
             self.write(
                 format!("lean/{key}.json"),

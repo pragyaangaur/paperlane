@@ -5,6 +5,7 @@ use tempfile::tempdir;
 
 fn site(out: &Path) -> Site<'_> {
     Site {
+        receipts: HashMap::new(),
         out,
         base: "https://example.org/paperlane",
         built: "2026-10-23 08:00 UTC".into(),
@@ -264,8 +265,11 @@ fn no_matching_revision_cannot_inherit_a_badge() {
     p["version"] = json!(2);
     p["signals"]["github"][0]["linked_revision"] = json!("b".repeat(40));
     let results = json!({"x/y":result("builds")});
-    assert!(catalogue::paper_projects(&p, &json!({})).contains("Waiting to check"));
-    let html = catalogue::paper_projects(&p, &results);
+    assert!(
+        catalogue::paper_projects(&site(Path::new(".")), &p, &json!({}))
+            .contains("Waiting to check")
+    );
+    let html = catalogue::paper_projects(&site(Path::new(".")), &p, &results);
     assert!(html.contains("No matching check"));
     assert!(!html.contains("Copy badge"));
     assert!(catalogue::catalogue_links(&p, &results).contains("No matching check"));
@@ -407,4 +411,35 @@ fn theorem_and_mapping_scope_distinguish_partial_reports() {
     );
     let observed = json!([{"current_version":false,"results":[{"declaration_found":true}]},{"current_version":true,"results":[{"declaration_found":true},{"declaration_found":false},{"declaration_found":null}]}]);
     assert!(summary(&observed).contains("1 of 3 mapped declarations"));
+}
+
+#[test]
+fn receipt_links_distinguish_project_scopes_and_repeated_observations() -> Result<()> {
+    let tmp = tempdir()?;
+    let mut site = site(tmp.path());
+    let mut current = result("builds");
+    let summary = json!({"checked_at":"2026-10-20T00:00:00Z","status":"error"});
+    let older =
+        json!({"checked_at":"2026-10-21T00:00:00Z","status":"sorry","evidence":result("sorry")});
+    let history = json!([summary, older, older]);
+    for key in ["_projects/first", "_projects/second"] {
+        current["path"] = json!(key);
+        let paths = site.evidence(key, &current, &history)?;
+        assert_eq!(paths.history.len(), 3);
+        for (h, link) in history.list().iter().zip(&paths.history) {
+            let (path, bytes) = lc::history_evidence("x/y", h);
+            assert_eq!(*link, path);
+            assert_eq!(fs::read_to_string(tmp.path().join(link))?, bytes);
+        }
+        site.receipts.insert(key.into(), paths);
+        assert_eq!(
+            site.record_path(key, "x/y", &current),
+            lc::evidence_record("x/y", &current, false).0
+        );
+    }
+    assert_ne!(
+        site.receipts["_projects/first"].current,
+        site.receipts["_projects/second"].current
+    );
+    Ok(())
 }

@@ -112,23 +112,22 @@ fn size_html(r: &V) -> String {
     parts.join("; ")
 }
 
-fn history_html(hist: &V, repo: &str, prefix: &str) -> String {
+fn history_html(hist: &V, paths: &[String], prefix: &str) -> String {
     if hist.list().is_empty() {
         return String::new();
     }
     let mut rows = String::new();
-    for h in hist.list().iter().rev().take(30) {
+    for (h, href) in hist.list().iter().zip(paths).rev().take(30) {
         let lines = if h["lean_lines"].is_null() {
             String::new()
         } else {
             count(h.n("lean_lines"))
         };
-        let href = lc::history_evidence(repo, h).0;
         let mut date = esc(date(h));
         date = format!(r###"<a href="{prefix}{}">{date}</a>"###, esc(href.as_str()));
         if h["evidence"].is_object() {
             date.push(' ');
-            date += &citation_link(&href, &h["evidence"], prefix)
+            date += &citation_link(href, &h["evidence"], prefix)
         }
         let mut status = h.s("status").to_owned();
         let evidence = h.get("evidence").filter(|v| v.is_object()).unwrap_or(h);
@@ -508,24 +507,28 @@ pub(super) fn feedback(correction: &str, status: &str) -> String {
     )
 }
 
-fn changes_html(r: &V, hist: &V) -> String {
+fn changes_html(r: &V, hist: &V, paths: &[String]) -> String {
     if !r["path"].is_string() {
         return String::new();
     }
-    let mut sorted: Vec<_> = hist.list().iter().collect();
-    sorted.sort_by_key(|h| std::cmp::Reverse(h.s("checked_at")));
-    let Some(prior) = sorted.into_iter().map(|h| &h["evidence"]).find(|p| {
-        p["repo"] == r["repo"]
-            && p["path"] == r["path"]
-            && p["build_targets"].list() == r["build_targets"].list()
-            && p["custom_build"]["commands"] == r["custom_build"]["commands"]
-            && p["custom_build"]["scope"] == r["custom_build"]["scope"]
-            && p["custom_build_requirement"] == r["custom_build_requirement"]
-            && p.has("checked_at")
-            && p.s("checked_at") < r.s("checked_at")
-            && p["axiom_note"] != "no compiled modules were found"
-            && p["theorems"] != 0
-    }) else {
+    let mut sorted: Vec<_> = hist.list().iter().zip(paths).collect();
+    sorted.sort_by_key(|(h, _)| std::cmp::Reverse(h.s("checked_at")));
+    let Some((prior, href)) = sorted
+        .into_iter()
+        .map(|(h, path)| (&h["evidence"], path))
+        .find(|(p, _)| {
+            p["repo"] == r["repo"]
+                && p["path"] == r["path"]
+                && p["build_targets"].list() == r["build_targets"].list()
+                && p["custom_build"]["commands"] == r["custom_build"]["commands"]
+                && p["custom_build"]["scope"] == r["custom_build"]["scope"]
+                && p["custom_build_requirement"] == r["custom_build_requirement"]
+                && p.has("checked_at")
+                && p.s("checked_at") < r.s("checked_at")
+                && p["axiom_note"] != "no compiled modules were found"
+                && p["theorems"] != 0
+        })
+    else {
         return String::new();
     };
     let mut changes = String::new();
@@ -591,7 +594,7 @@ fn changes_html(r: &V, hist: &V) -> String {
     };
     format!(
         r###"<details class="technical-panel check-delta" data-panel="changes"><summary>Changes since the previous comparable check</summary><p>Compared with <a href="../../{}">the check on {}</a> in the same project directory with matching targets. Only fields available in both checks are compared. The number of inspected declarations can change with inspection coverage.</p>"###,
-        esc(lc::evidence_record(r.s("repo"), prior, false).0),
+        esc(href),
         esc(date(prior))
     ) + &summary
         + "</details>"
@@ -907,7 +910,7 @@ impl Site<'_> {
         }
         rows.push(("licence", licence_html(lic)));
         rows.push(("checked", esc(date(r))));
-        let record_path = lc::evidence_record(repo, r, false).0;
+        let record_path = self.record_path(report, repo, r);
         rows.push((
             "record",
             format!(
@@ -1055,7 +1058,7 @@ impl Site<'_> {
             log,
             esc(md),
             feedback(&correction, r.s("status")),
-            changes_html(r, hist),
+            changes_html(r, hist, self.history_links(report)),
             checklist(r),
             plural(papers.len()),
             fallback(
@@ -1066,7 +1069,7 @@ impl Site<'_> {
             theorem_count_html(r),
             mapping_html(&mapped),
             theorem_report_html(r),
-            history_html(hist, repo, prefix),
+            history_html(hist, self.history_links(report), prefix),
             esc(html_snip),
             esc(report)
         );
@@ -1206,26 +1209,34 @@ A build alone cannot establish that the formal statements match the paper.</p>
         )
     }
 
-    pub(super) fn evidence(&self, key: &str, r: &V, history: &V) -> Result<()> {
+    pub(super) fn evidence(&self, key: &str, r: &V, history: &V) -> Result<Receipts> {
         let repo = r.s("repo");
         let mut seen = HashSet::new();
-        let mut write_record = |row: &V, summary: bool| -> Result<()> {
+        let mut write_record = |row: &V, summary: bool| -> Result<String> {
             let (path, content) = lc::evidence_record(repo, row, summary);
-            if !seen.insert(path.clone()) {
-                return Ok(());
+            if seen.insert(path.clone()) {
+                if !summary {
+                    self.citation(&path, row, repo, &format!("lean/{key}.html"))?;
+                }
+                self.write(&path, content)?;
             }
-            if !summary {
-                self.citation(&path, row, repo, &format!("lean/{key}.html"))?;
-            }
-            self.write(path, content)
+            Ok(path)
         };
-        write_record(r, false)?;
+        let current = write_record(r, false)?;
+        let mut links = Vec::with_capacity(history.list().len());
         for h in history.list() {
-            write_record(h, true)?;
-            if h["evidence"].is_object() {
-                write_record(&h["evidence"], false)?;
-            }
+            let summary_path = write_record(h, true)?;
+            let link = if h["evidence"].is_object() {
+                write_record(&h["evidence"], false)?
+            } else {
+                summary_path
+            };
+            links.push(link);
         }
-        Ok(())
+        Ok(Receipts {
+            repo: repo.into(),
+            current,
+            history: links,
+        })
     }
 }

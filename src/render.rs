@@ -195,7 +195,16 @@ fn dataset_metadata(base: &str) -> String {
     ) + &json_link(&format!("{base}/lean/v1/manifest.json"))
 }
 const NOINDEX: &str = r#"<meta name="robots" content="noindex,follow">"#;
+// Keys are the rendered project keys (including scoped projects), not just
+// repository names. History positions refer to the frozen input order.
+struct Receipts {
+    repo: String,
+    current: String,
+    history: Vec<String>,
+}
+
 struct Site<'a> {
+    receipts: HashMap<String, Receipts>,
     out: &'a Path,
     base: &'a str,
     built: String,
@@ -207,6 +216,20 @@ struct Site<'a> {
 }
 
 impl Site<'_> {
+    fn record_path(&self, key: &str, repo: &str, result: &V) -> String {
+        self.receipts
+            .get(key)
+            .filter(|paths| paths.repo == repo)
+            .map(|paths| paths.current.clone())
+            .unwrap_or_else(|| lc::evidence_record(repo, result, false).0)
+    }
+
+    fn history_links(&self, key: &str) -> &[String] {
+        self.receipts
+            .get(key)
+            .map_or(&[], |paths| paths.history.as_slice())
+    }
+
     fn write(&self, path: impl AsRef<Path>, content: impl AsRef<[u8]>) -> Result<()> {
         let path = path.as_ref();
         ensure!(
@@ -868,7 +891,8 @@ pub fn build_owned(
         Ok(when) => DateTime::parse_from_rfc3339(&when)?.with_timezone(&Utc),
         Err(_) => Utc::now(),
     };
-    let site = Site {
+    let mut site = Site {
+        receipts: HashMap::new(),
         out: &target,
         base: base.trim_end_matches('/'),
         built: now.format("%Y-%m-%d %H:%M UTC").to_string(),
@@ -912,6 +936,15 @@ pub fn build_owned(
         &lc::load(Path::new("data/project-links.json"))?,
         Path::new("data/scoped"),
     )?;
+    // Freeze links only after all pinned projects have been attached.
+    for (key, result) in lean.pairs() {
+        let paths = site.evidence(key, result, &history[key])?;
+        ensure!(
+            paths.history.len() == history[key].list().len(),
+            "Missing receipt links for {key}"
+        );
+        site.receipts.insert(key.clone(), paths);
+    }
     let mut entries = catalogue_papers(all.list());
     for (p, _) in &mut entries {
         if p.has("source_artifact") {
