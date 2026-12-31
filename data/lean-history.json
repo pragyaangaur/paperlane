@@ -49576,6 +49576,243 @@
    }
   }
  ],
+ "Vulkin-prog/local-freedom-capacity-lean": [
+  {
+   "checked_at": "2026-12-31T18:57:45Z",
+   "commit": "f18706bb78df9a31d252ab22cfea7cef3a6f610d",
+   "status": "builds",
+   "sorries": 0,
+   "theorems": 19,
+   "declarations": {
+    "theorems": 6,
+    "definitions": 2,
+    "types": 0,
+    "axioms": 0
+   },
+   "build_seconds": 1,
+   "lean_files": 1,
+   "lean_lines": 100,
+   "toolchain": "leanprover/lean4:v4.37.0",
+   "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+   "reviewed_at": null,
+   "axiom_count": 0,
+   "evidence": {
+    "repo": "Vulkin-prog/local-freedom-capacity-lean",
+    "path": "",
+    "commit": "f18706bb78df9a31d252ab22cfea7cef3a6f610d",
+    "toolchain": "leanprover/lean4:v4.37.0",
+    "status": "builds",
+    "depends_on_sorry": false,
+    "sorries": 0,
+    "seconds": 73,
+    "detail": "",
+    "minutes": 90,
+    "assumptions": [],
+    "axiom_files": [
+     "docs/axioms.json"
+    ],
+    "external_inputs": null,
+    "reports": [],
+    "reason": null,
+    "lean_errors": 0,
+    "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+    "source": "default branch",
+    "requested_commit": null,
+    "theorems": 19,
+    "axioms": [],
+    "axiom_note": "",
+    "declarations": {
+     "theorems": 6,
+     "definitions": 2,
+     "types": 0,
+     "axioms": 0
+    },
+    "theorem_report": {
+     "total": 6,
+     "selection": "alphabetical",
+     "rows": [
+      {
+       "name": "LocalFreedom.divisor",
+       "statement": "∀ {p x y d e : ℤ}, p ∣ x ^ 2 - d → p ∣ y ^ 2 - e → p ∣ LocalFreedom.resultant d e (x - y)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hx",
+         "type": "p ∣ x ^ 2 - d",
+         "type_truncated": false
+        },
+        {
+         "name": "hy",
+         "type": "p ∣ y ^ 2 - e",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LocalFreedom.factorization",
+       "statement": "∀ (x y d e : ℤ),\n  LocalFreedom.resultant d e (x - y) =\n    (x ^ 2 - d - (y ^ 2 - e)) ^ 2 - 4 * y * (x - y) * (x ^ 2 - d) + 4 * x * (x - y) * (y ^ 2 - e)",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LocalFreedom.nonzero",
+       "statement": "∀ {d e v : ℤ}, LocalFreedom.Allowed d → LocalFreedom.Allowed e → v ≠ 0 ∨ d ≠ e → LocalFreedom.resultant d e v ≠ 0",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "LocalFreedom.Allowed d",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "LocalFreedom.Allowed e",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "v ≠ 0 ∨ d ≠ e",
+         "type_truncated": false
+        },
+        {
+         "name": "a._@._internal._hyg.0",
+         "type": "LocalFreedom.resultant d e v = 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LocalFreedom.positive_of_negative",
+       "statement": "∀ {d e v : ℤ}, d < 0 → v ≠ 0 → 0 < LocalFreedom.resultant d e v",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "d < 0",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "v ≠ 0",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LocalFreedom.separation",
+       "statement": "∀ {p u t s d e : ℤ},\n  LocalFreedom.Allowed d →\n    LocalFreedom.Allowed e →\n      (t, d) ≠ (s, e) →\n        p ∣ (u + t) ^ 2 - d →\n          p ∣ (u + s) ^ 2 - e →\n            p ∣ LocalFreedom.resultant d e (t - s) ∧\n              LocalFreedom.resultant d e (t - s) ≠ 0 ∧ |LocalFreedom.resultant d e (t - s)| ≤ ((t - s) ^ 2 + 4) ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "LocalFreedom.Allowed d",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "LocalFreedom.Allowed e",
+         "type_truncated": false
+        },
+        {
+         "name": "hne",
+         "type": "(t, d) ≠ (s, e)",
+         "type_truncated": false
+        },
+        {
+         "name": "ht",
+         "type": "p ∣ (u + t) ^ 2 - d",
+         "type_truncated": false
+        },
+        {
+         "name": "hs",
+         "type": "p ∣ (u + s) ^ 2 - e",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      },
+      {
+       "name": "LocalFreedom.size",
+       "statement": "∀ {d e : ℤ}, -2 ≤ d ∧ d ≤ 2 → -2 ≤ e ∧ e ≤ 2 → ∀ (v : ℤ), |LocalFreedom.resultant d e v| ≤ (v ^ 2 + 4) ^ 2",
+       "expanded_statement": null,
+       "expanded_statement_truncated": false,
+       "statement_truncated": false,
+       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ],
+       "axioms_truncated": false,
+       "hypotheses": [
+        {
+         "name": "hd",
+         "type": "-2 ≤ d ∧ d ≤ 2",
+         "type_truncated": false
+        },
+        {
+         "name": "he",
+         "type": "-2 ≤ e ∧ e ≤ 2",
+         "type_truncated": false
+        }
+       ],
+       "hypotheses_truncated": false
+      }
+     ],
+     "expanded_types_collected": true,
+     "complete": true
+    },
+    "paper_mappings": null,
+    "lean_files": 1,
+    "lean_lines": 100,
+    "build_seconds": 1,
+    "challenge_sorries": 0,
+    "checked_at": "2026-12-31T18:57:45Z",
+    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/53014096146"
+   }
+  }
+ ],
  "Vulkin-prog/moving-prime-environments-lean": [
   {
    "checked_at": "2026-12-31T07:40:39Z",
