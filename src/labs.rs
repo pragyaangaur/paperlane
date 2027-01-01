@@ -28,6 +28,15 @@ pub const FOLDERS: &[(&str, &str)] = &[
     ("isp-hilbert-spaces", "Invariant subspaces"),
     ("zeta23", "Zeros of the zeta function"),
 ];
+// Select only post-baseline names in these folders. Older declarations in
+// the same directories belong to separate releases.
+pub const NEW_AREAS: &[(&str, &str)] = &[
+    ("OAI/MathematicalPhysics/NavierStokes", "Navier–Stokes"),
+    ("OAI/NumberTheory/Langlands", "Langlands"),
+    ("OAI/MathematicalPhysics/Euler", "Euler flows"),
+    ("OAI/MathematicalPhysics/NewtonianGravity", "Newtonian gravity"),
+    ("OAI/MathematicalPhysics/VacuumCollapse", "Vacuum collapse"),
+];
 const NEW_FIELDS: &[&str] = &["CategoryTheory", "MeasureTheory", "SetTheory", "Topology"];
 const NEW_TOPICS: &[&str] = &[
     "banachspaces",
@@ -168,13 +177,15 @@ fn openai_targets(text: &str, baseline: &V) -> Result<V> {
             {
                 continue;
             }
-            if !NEW_FIELDS.contains(&parts[1])
+            let area = parts[..3].join("/");
+            if !NEW_AREAS.iter().any(|(a, _)| *a == area)
+                && !NEW_FIELDS.contains(&parts[1])
                 && !(matches!(parts[1], "Geometry" | "Combinatorics" | "Analysis")
                     && reviewed(parts[2]))
             {
                 continue;
             }
-            parts[..3].join("/")
+            area
         };
         let module = path.replace('/', ".");
         ensure!(
@@ -233,6 +244,7 @@ pub fn discover(repo: &str, sha: &str) -> Result<Vec<V>> {
             .map(|(a, t)| {
                 let name = AREAS
                     .iter()
+                    .chain(NEW_AREAS)
                     .find(|(k, _)| *k == a)
                     .map(|(_, n)| n.to_string())
                     .unwrap_or_else(|| a.trim_start_matches("OAI/").replace('/', " · "));
@@ -639,6 +651,16 @@ mod scope_tests {
             fields(&openai_targets(&text, &json!([hash("OAI.old")]))?).count(),
             AREAS.len() + 1
         );
+        for (i, (path, _)) in NEW_AREAS.iter().enumerate() {
+            text += &format!("    - comparator_config: test\n      declaration: Test.a{i}\n      file: {path}/Nested/Main.lean\n");
+        }
+        text += "    - comparator_config: other\n      declaration: Test.other\n      file: OAI/MathematicalPhysics/Other/Main.lean\n";
+        let rows = openai_targets(&text, &json!([hash("Test.a0")]))?;
+        assert!(rows[NEW_AREAS[0].0].is_null());
+        assert!(rows["OAI/MathematicalPhysics/Other"].is_null());
+        for (i, (path, _)) in NEW_AREAS.iter().enumerate().skip(1) {
+            assert_eq!(names(&rows[*path]), vec![format!("Test.a{i}")]);
+        }
         assert!(openai_targets(&text.replace("OAI.a0", "OAI.a0;bad"), &json!([])).is_err());
         Ok(())
     }

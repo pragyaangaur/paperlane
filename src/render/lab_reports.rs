@@ -335,6 +335,7 @@ impl Site<'_> {
             .map(|(topic, _)| {
                 labs::AREAS
                     .iter()
+                    .chain(labs::NEW_AREAS)
                     .chain(labs::FOLDERS)
                     .find(|(k, _)| *k == topic)
                     .map(|(_, title)| title.to_string())
