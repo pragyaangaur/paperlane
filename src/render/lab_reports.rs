@@ -27,6 +27,75 @@ fn lab_rows(checks: &[&V]) -> (usize, usize, usize, usize) {
     )
 }
 
+fn topic_name(topic: &str) -> String {
+    labs::AREAS
+        .iter()
+        .chain(labs::NEW_AREAS)
+        .chain(labs::FOLDERS)
+        .find(|(k, _)| *k == topic)
+        .map(|(_, title)| title.to_string())
+        .unwrap_or_else(|| topic.trim_start_matches("OAI/").replace('/', " · "))
+}
+
+fn release_topics(report: &V) -> String {
+    let mut groups = std::collections::BTreeMap::new();
+    for row in report["rows"].list() {
+        groups
+            .entry(row.s("topic"))
+            .or_insert_with(Vec::new)
+            .push(row);
+    }
+    let mut html = String::new();
+    for (topic, rows) in groups {
+        let inspected = rows
+            .iter()
+            .filter(|r| matches!(r.s("status"), "standard" | "gap" | "extra_axioms"))
+            .count();
+        html += &format!(
+            r#"<details class="technical-panel release-topic"><summary>{} · {} of {} inspected</summary>"#,
+            esc(topic_name(topic)),
+            inspected,
+            rows.len()
+        );
+        if let Some(receipt) = rows.iter().find(|r| r.has("receipt")) {
+            html += &format!(
+                r#"<p><a href="{}">Build receipt and axiom lists</a></p>"#,
+                esc(receipt.s("receipt"))
+            );
+        }
+        for r in rows {
+            let status = match r.s("status") {
+                "standard" => "Standard axioms only",
+                "gap" => "Uses sorryAx",
+                "extra_axioms" => "Additional axioms",
+                "pending" => "Pending",
+                _ => "Incomplete",
+            };
+            html += &format!("<p><code>{}</code><br>{status}</p>", esc(r.s("name")));
+        }
+        html += "</details>";
+    }
+    html
+}
+
+#[test]
+fn new_names_keep_pending_and_incomplete_separate() {
+    let rows = json!({"rows":[
+        {"topic":"A","name":"a","status":"standard","receipt":"one.json"},
+        {"topic":"A","name":"b","status":"gap","receipt":"one.json"},
+        {"topic":"A","name":"c","status":"extra_axioms","receipt":"one.json"},
+        {"topic":"B","name":"d","status":"pending"},
+        {"topic":"C","name":"e","status":"incomplete","receipt":"two.json"}
+    ]});
+    let html = release_topics(&rows);
+    assert!(html.contains("A · 3 of 3 inspected"));
+    assert_eq!(html.matches("0 of 1 inspected").count(), 2);
+    assert_eq!(html.matches("one.json").count(), 1);
+    for label in ["Uses sorryAx", "Additional axioms", "Pending", "Incomplete"] {
+        assert!(html.contains(label));
+    }
+}
+
 fn lab_feed(history: &[V], releases: &V, base: &str) -> Result<String> {
     let mut feed = format!(
         "<?xml version='1.0' encoding='utf-8'?>\n<rss version=\"2.0\"><channel><title>Paperlane · Lab checks</title><link>{}/labs.html</link><description>Checks of selected OpenAI and Anthropic Lean declarations. New names may include renames.</description>",
@@ -284,7 +353,11 @@ impl Site<'_> {
                         d.s("commit")
                     );
                     bars += &format!(
-                        r###"<p><a href="{comparison}">{label} · {}</a> added {} named targets to the selected set. {} inspected, {} with standard axioms only, {} using sorryAx, {} with other axioms. {} pending, {} incomplete.</p>"###,
+                        r###"<h2 id="{}-release"><a href="{comparison}">{label} · {}</a></h2>
+<p>{} newly listed names in scope · {} inspected</p>
+<p>{} with standard axioms only, {} using sorryAx, {} with other axioms. {} pending, {} incomplete.</p>
+<p>These checks report Lean dependencies. They do not establish that a statement matches its paper. Names can change between releases.</p>{}<h3>All selected {label} results</h3>"###,
+                        label.to_lowercase(),
                         short(d.s("commit"), 8),
                         d["targeted"],
                         d["inspected"],
@@ -292,7 +365,8 @@ impl Site<'_> {
                         d["gap"],
                         d["extra_axioms"],
                         d["pending"],
-                        d["incomplete"]
+                        d["incomplete"],
+                        release_topics(&d)
                     )
                 }
                 additions[repo] = d;
@@ -332,15 +406,7 @@ impl Site<'_> {
         }
         let waiting = pending_targets
             .pairs()
-            .map(|(topic, _)| {
-                labs::AREAS
-                    .iter()
-                    .chain(labs::NEW_AREAS)
-                    .chain(labs::FOLDERS)
-                    .find(|(k, _)| *k == topic)
-                    .map(|(_, title)| title.to_string())
-                    .unwrap_or_else(|| topic.trim_start_matches("OAI/").replace('/', " · "))
-            })
+            .map(|(topic, _)| topic_name(topic))
             .collect::<Vec<_>>();
         let pending = if waiting.is_empty() {
             String::new()

@@ -34,7 +34,10 @@ pub const NEW_AREAS: &[(&str, &str)] = &[
     ("OAI/MathematicalPhysics/NavierStokes", "Navier–Stokes"),
     ("OAI/NumberTheory/Langlands", "Langlands"),
     ("OAI/MathematicalPhysics/Euler", "Euler flows"),
-    ("OAI/MathematicalPhysics/NewtonianGravity", "Newtonian gravity"),
+    (
+        "OAI/MathematicalPhysics/NewtonianGravity",
+        "Newtonian gravity",
+    ),
     ("OAI/MathematicalPhysics/VacuumCollapse", "Vacuum collapse"),
 ];
 const NEW_FIELDS: &[&str] = &["CategoryTheory", "MeasureTheory", "SetTheory", "Topology"];
@@ -652,7 +655,9 @@ mod scope_tests {
             AREAS.len() + 1
         );
         for (i, (path, _)) in NEW_AREAS.iter().enumerate() {
-            text += &format!("    - comparator_config: test\n      declaration: Test.a{i}\n      file: {path}/Nested/Main.lean\n");
+            text += &format!(
+                "    - comparator_config: test\n      declaration: Test.a{i}\n      file: {path}/Nested/Main.lean\n"
+            );
         }
         text += "    - comparator_config: other\n      declaration: Test.other\n      file: OAI/MathematicalPhysics/Other/Main.lean\n";
         let rows = openai_targets(&text, &json!([hash("Test.a0")]))?;
