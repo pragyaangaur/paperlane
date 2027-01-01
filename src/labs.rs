@@ -415,6 +415,12 @@ fn plan() -> Result<()> {
         revision.is_empty() || (repos.len() == 1 && lc::COMMIT_RE.is_match(&revision)),
         "A revision must identify one lab and a full commit"
     );
+    let topic = env::var("LAB_TOPIC").unwrap_or_default();
+    ensure!(
+        topic.is_empty() || !revision.is_empty(),
+        "Choose a pinned release for a single topic"
+    );
+    let mut found = topic.is_empty();
     let retry = env::var("RETRY").as_deref() == Ok("true");
     let data = load()?;
     let mut todo = vec![];
@@ -425,12 +431,17 @@ fn plan() -> Result<()> {
             revision.clone()
         };
         for job in discover(repo, &sha)? {
+            if !topic.is_empty() && job["topic"] != topic {
+                continue;
+            }
+            found = true;
             if !needs_check(&job, list(&data["checks"]), retry) {
                 continue;
             }
             todo.push(job);
         }
     }
+    ensure!(found, "Unknown topic for this release");
     set_output("count", todo.len())?;
     set_output("matrix", json!({"include":todo}))
 }

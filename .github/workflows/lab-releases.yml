@@ -11,12 +11,16 @@ on:
         description: Exact observed commit for a single repository
         type: string
         required: false
+      topic:
+        description: Optional exact topic from the release inventory (requires a revision)
+        type: string
+        required: false
       retry:
         description: Retry incomplete checks for the latest release
         type: boolean
         default: false
 concurrency:
-  group: lab-release-checks-${{ inputs.publisher }}
+  group: lab-release-checks-${{ inputs.publisher }}-${{ inputs.topic }}
   cancel-in-progress: false
 permissions:
   actions: read
@@ -50,6 +54,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LAB_REPO: ${{ inputs.publisher }}
           LAB_REVISION: ${{ inputs.revision }}
+          LAB_TOPIC: ${{ inputs.topic }}
           RETRY: ${{ inputs.retry }}
         run: paperlane labs plan
       - name: Share the verified executable with this run's isolated workers
@@ -63,6 +68,7 @@ jobs:
           overwrite: true
 
   check:
+    name: ${{ matrix.title }}
     needs: plan
     if: needs.plan.outputs.count != '0'
     strategy:
