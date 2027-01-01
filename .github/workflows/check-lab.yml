@@ -17,6 +17,8 @@ jobs:
     permissions: {}
     runs-on: ubuntu-24.04
     timeout-minutes: 345
+    outputs:
+      saved: ${{ steps.worker.outputs.saved }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -24,29 +26,84 @@ jobs:
           sparse-checkout: |
             src
             scripts
-      - name: Install the optimized Paperlane CLI
-        id: cli
-        uses: ./scripts/cli
+      - id: worker
+        uses: ./scripts/lab-worker
         with:
-          mode: worker
-          expected: ${{ inputs.cli_sha }}
-      - name: Prepare isolated build runner
-        run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-          bash scripts/install-elan.sh
-      - name: Build named modules and inspect theorem dependencies
-        env:
-          JOB: ${{ inputs.project }}
-        run: paperlane labs build
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: lab-${{ inputs.slot }}
-          path: observation.json
-          retention-days: 14
-          if-no-files-found: error
-  publish:
+          cli_sha: ${{ inputs.cli_sha }}
+          project: ${{ inputs.project }}
+          slot: ${{ inputs.slot }}
+          stage: '1'
+  continue2:
     needs: compile
+    if: needs.compile.outputs.saved == 'true'
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    outputs:
+      saved: ${{ steps.worker.outputs.saved }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            scripts
+      - id: worker
+        uses: ./scripts/lab-worker
+        with:
+          cli_sha: ${{ inputs.cli_sha }}
+          project: ${{ inputs.project }}
+          slot: ${{ inputs.slot }}
+          stage: '2'
+          previous: '1'
+  continue3:
+    needs: continue2
+    if: needs.continue2.outputs.saved == 'true'
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    outputs:
+      saved: ${{ steps.worker.outputs.saved }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            scripts
+      - id: worker
+        uses: ./scripts/lab-worker
+        with:
+          cli_sha: ${{ inputs.cli_sha }}
+          project: ${{ inputs.project }}
+          slot: ${{ inputs.slot }}
+          stage: '3'
+          previous: '2'
+  continue4:
+    needs: continue3
+    if: needs.continue3.outputs.saved == 'true'
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    outputs:
+      saved: ${{ steps.worker.outputs.saved }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            scripts
+      - id: worker
+        uses: ./scripts/lab-worker
+        with:
+          cli_sha: ${{ inputs.cli_sha }}
+          project: ${{ inputs.project }}
+          slot: ${{ inputs.slot }}
+          stage: '4'
+          previous: '3'
+  publish:
+    needs: [compile, continue2, continue3, continue4]
     if: always() && !cancelled()
     runs-on: ubuntu-24.04
     permissions:
@@ -61,7 +118,7 @@ jobs:
         uses: ./scripts/cli
       - uses: actions/download-artifact@v8
         with:
-          name: lab-${{ inputs.slot }}
+          name: lab-${{ inputs.slot }}-${{ needs.continue4.result == 'success' && 4 || needs.continue3.result == 'success' && 3 || needs.continue2.result == 'success' && 2 || 1 }}
           path: observations
       - name: Validate this result and preserve earlier observations
         env:

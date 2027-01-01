@@ -1,0 +1,73 @@
+name: Inspect a pinned Lean release
+description: Run in an isolated job without credentials, continuing only from this run and matrix slot
+inputs:
+  cli_sha:
+    description: Planned executable digest
+    required: true
+  project:
+    description: Pinned project and named targets
+    required: true
+  slot:
+    description: Matrix position
+    required: true
+  stage:
+    description: Current attempt within this job chain
+    required: true
+  previous:
+    description: Earlier stage with Lake outputs
+    default: ''
+outputs:
+  saved:
+    description: Whether another stage can continue
+    value: ${{ steps.save.outcome == 'success' && steps.progress.outputs.saved == 'true' }}
+runs:
+  using: composite
+  steps:
+    - name: Install the optimized Paperlane CLI
+      id: cli
+      uses: ./scripts/cli
+      with:
+        mode: worker
+        expected: ${{ inputs.cli_sha }}
+    - name: Prepare isolated build runner
+      shell: bash
+      run: |
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+        bash scripts/install-elan.sh
+    - uses: actions/download-artifact@v8
+      if: inputs.previous != ''
+      with:
+        name: lab-progress-${{ inputs.slot }}-${{ inputs.previous }}
+        path: progress
+    - name: Build named modules and inspect theorem dependencies
+      env:
+        JOB: ${{ inputs.project }}
+        LAB_RESUME: ${{ inputs.previous }}
+      shell: bash
+      run: paperlane labs build
+    - name: Save partial Lake build for the next isolated runner
+      if: inputs.stage != '4' && fromJSON(inputs.project).repo == 'openai/math'
+      id: progress
+      shell: bash
+      run: |
+        if jq -e '.outcome == "timeout"' observation.json >/dev/null && [[ -d checkout/lean/.lake/build ]]; then
+          sleep 15
+          tar -C checkout/lean/.lake -cf - build | zstd -T2 -3 -o progress.tar.zst
+          echo "saved=true" >> "$GITHUB_OUTPUT"
+        fi
+    - uses: actions/upload-artifact@v7
+      if: steps.progress.outputs.saved == 'true'
+      id: save
+      with:
+        name: lab-progress-${{ inputs.slot }}-${{ inputs.stage }}
+        path: progress.tar.zst
+        compression-level: 0
+        retention-days: 1
+        if-no-files-found: error
+    - uses: actions/upload-artifact@v7
+      if: always()
+      with:
+        name: lab-${{ inputs.slot }}-${{ inputs.stage }}
+        path: observation.json
+        retention-days: 14
+        if-no-files-found: error

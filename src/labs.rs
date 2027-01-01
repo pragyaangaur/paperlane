@@ -149,6 +149,50 @@ fn append(row: &mut V, k: &str, v: V) {
     }
     row[k].as_array_mut().unwrap().push(v)
 }
+// A single slow branch must not prevent inspection of unrelated results.
+// Keep modules together when they share most of their imports.
+fn build_topic(area: &str, path: &str) -> String {
+    let module = path.rsplit('/').next().unwrap_or("");
+    let group = match area {
+        "OAI/MathematicalPhysics/VacuumCollapse" => match module {
+            "StableNakedSingularities" | "MultipleVacuumSingularities" => "Stable attractors",
+            "CosmicCensorship" => "Cosmic censorship",
+            "CauchyHorizonBranching" => "Cauchy horizons",
+            "BlackHoleFormation" => "Black hole formation",
+            "VacuumWaveFocusing" => "Wave focusing",
+            "AntiDeSitterCosmicCensorship" => "Anti-de Sitter",
+            _ => return area.into(),
+        },
+        "OAI/NumberTheory/Langlands" => match module {
+            "GeneralizedRamanujan"
+            | "GrandRiemannHypothesis"
+            | "GlobalLanglandsGroup"
+            | "StrongArtin"
+            | "LanglandsFunctoriality" => "Automorphic forms",
+            "WeightMonodromy" | "BlochKato" | "HasseWeil" | "GaloisReciprocity" => {
+                "Galois representations"
+            }
+            "UnramifiedFontaineMazur" => "Fontaine–Mazur",
+            "HeckeRiemannHypothesis" => "Hecke L-functions",
+            _ => return area.into(),
+        },
+        _ => return area.into(),
+    };
+    format!("{area}/{group}")
+}
+
+pub fn openai_title(topic: &str) -> String {
+    for (area, title) in AREAS.iter().chain(NEW_AREAS) {
+        if topic == *area {
+            return title.to_string();
+        }
+        if let Some(group) = topic.strip_prefix(&format!("{area}/")) {
+            return format!("{title} · {group}");
+        }
+    }
+    topic.trim_start_matches("OAI/").replace('/', " · ")
+}
+
 fn openai_targets(text: &str, baseline: &V) -> Result<V> {
     let (_, body) = text
         .split_once("\n  main_results:\n")
@@ -195,7 +239,7 @@ fn openai_targets(text: &str, baseline: &V) -> Result<V> {
             lc::MODULE_RE.is_match(&module) && lc::MODULE_RE.is_match(name),
             "Unrecognized theorem entry in {area}"
         );
-        append(&mut out[area], &module, json!(name));
+        append(&mut out[build_topic(&area, path)], &module, json!(name));
     }
     ensure!(
         AREAS.iter().all(|(a, _)| !out[*a].is_null()),
@@ -245,12 +289,7 @@ pub fn discover(repo: &str, sha: &str) -> Result<Vec<V>> {
         )?;
         return fields(&rows)
             .map(|(a, t)| {
-                let name = AREAS
-                    .iter()
-                    .chain(NEW_AREAS)
-                    .find(|(k, _)| *k == a)
-                    .map(|(_, n)| n.to_string())
-                    .unwrap_or_else(|| a.trim_start_matches("OAI/").replace('/', " · "));
+                let name = openai_title(a);
                 job("lean", a, &name, t)
             })
             .collect();
@@ -552,6 +591,32 @@ fn build_inner(job: &V, data: &mut V) -> Result<()> {
     data["toolchain"] = json!(tc);
     run(&project, &["elan", "toolchain", "install", tc], 1200, false)?;
     run(&project, &["lake", "exe", "cache", "get"], 1800, false)?;
+    // Only an unprivileged Actions worker in the same run may resume.
+    // Restore generated objects after checkout and dependency setup. Lake
+    // still builds the exact targets and the probe runs only after success.
+    if env::var("LAB_RESUME").is_ok_and(|s| !s.is_empty()) {
+        ensure!(
+            repo == OPENAI && env::var("GITHUB_ACTIONS").as_deref() == Ok("true"),
+            "Unexpected lab continuation"
+        );
+        fs::create_dir_all(project.join(".lake"))?;
+        let archive = Path::new("progress/progress.tar.zst").canonicalize()?;
+        run(
+            &project,
+            &[
+                "tar",
+                "--zstd",
+                "-xf",
+                archive.to_str().context("Invalid progress path")?,
+                "-C",
+                ".lake",
+                "build",
+            ],
+            900,
+            false,
+        )?;
+        fs::remove_file(archive)?;
+    }
     data["outcome"] = json!("build_failed");
     let modules = fields(&job["targets"])
         .map(|(k, _)| format!("+{k}"))
@@ -569,7 +634,7 @@ fn build_inner(job: &V, data: &mut V) -> Result<()> {
             .arg("build")
             .args(&modules)
             .current_dir(&project),
-        14400,
+        if repo == OPENAI { 16500 } else { 14400 },
         false,
     )?;
     data["outcome"] = json!("inspection_failed");
@@ -633,6 +698,24 @@ mod tests {
 #[cfg(test)]
 mod scope_tests {
     use super::*;
+    #[test]
+    fn split_expensive_imports() {
+        let area = "OAI/NumberTheory/Langlands";
+        let group = build_topic(area, "Challenges/GeneralizedRamanujan");
+        assert_eq!(
+            group,
+            build_topic(area, "Challenges/GrandRiemannHypothesis")
+        );
+        assert_ne!(
+            group,
+            build_topic(area, "Challenges/HeckeRiemannHypothesis")
+        );
+        assert_eq!(openai_title(&group), "Langlands · Automorphic forms");
+        assert_eq!(
+            build_topic("OAI/Topology/Test", "Challenges/GrandRiemannHypothesis"),
+            "OAI/Topology/Test"
+        );
+    }
     #[test]
     fn manifest_areas() -> Result<()> {
         let mut text = String::from("  schema: 4\n  main_results:\n");

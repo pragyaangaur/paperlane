@@ -34,7 +34,7 @@ fn topic_name(topic: &str) -> String {
         .chain(labs::FOLDERS)
         .find(|(k, _)| *k == topic)
         .map(|(_, title)| title.to_string())
-        .unwrap_or_else(|| topic.trim_start_matches("OAI/").replace('/', " · "))
+        .unwrap_or_else(|| labs::openai_title(topic))
 }
 
 fn release_topics(report: &V) -> String {
