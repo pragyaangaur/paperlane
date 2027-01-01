@@ -640,14 +640,23 @@ fn build_inner(job: &V, data: &mut V) -> Result<()> {
                 .all(|n| lc::MODULE_RE.is_match(n)),
         "Invalid targets"
     );
-    crate::command(
-        std::process::Command::new("lake")
-            .arg("build")
-            .args(&modules)
-            .current_dir(&project),
-        if repo == OPENAI { 16500 } else { 14400 },
-        false,
-    )?;
+    let mut lake = std::process::Command::new("lake");
+    lake.arg("build").args(&modules).current_dir(&project);
+    let budget = if job["topic"] == "OAI/MathematicalPhysics/VacuumCollapse/Anti-de Sitter" {
+        // Save before the memory-intensive exterior modules. Limit parallel
+        // elaboration when resuming on the next standard runner.
+        if env::var("LAB_RESUME").is_ok_and(|s| !s.is_empty()) {
+            lake.env("LEAN_NUM_THREADS", "2");
+            16500
+        } else {
+            9000
+        }
+    } else if repo == OPENAI {
+        16500
+    } else {
+        14400
+    };
+    crate::command(&mut lake, budget, false)?;
     data["outcome"] = json!("inspection_failed");
     let compiled = lc::project_modules(&project, None);
     ensure!(
