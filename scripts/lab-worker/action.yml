@@ -13,6 +13,9 @@ inputs:
   stage:
     description: Current attempt within this job chain
     required: true
+  recover:
+    description: Use an explicitly pinned same-project archive on the first worker
+    default: 'false'
   previous:
     description: Earlier stage with Lake outputs
     default: ''
@@ -33,7 +36,18 @@ runs:
       shell: bash
       run: |
         sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+        sudo sysctl -w vm.max_map_count=1048576
         bash scripts/install-elan.sh
+    - uses: actions/download-artifact@v8
+      if: inputs.recover == 'true'
+      with:
+        name: prior-lab-checkpoint
+        path: progress
+    - if: inputs.recover == 'true'
+      shell: bash
+      run: |
+        unzip -p progress/archive.zip progress.tar.zst > progress/progress.tar.zst
+        rm progress/archive.zip
     - uses: actions/download-artifact@v8
       if: inputs.previous != ''
       with:
@@ -42,21 +56,21 @@ runs:
     - name: Build named modules and inspect theorem dependencies
       env:
         JOB: ${{ inputs.project }}
-        LAB_RESUME: ${{ inputs.previous }}
+        LAB_RESUME: ${{ inputs.recover == 'true' && 'prior' || inputs.previous }}
       shell: bash
       run: paperlane labs build
     - name: Save partial Lake build for the next isolated runner
-      if: inputs.stage != '4' && fromJSON(inputs.project).repo == 'openai/math'
+      if: always() && !cancelled() && inputs.stage != '4' && fromJSON(inputs.project).repo == 'openai/math'
       id: progress
       shell: bash
       run: |
-        if jq -e '.outcome == "timeout"' observation.json >/dev/null && [[ -d checkout/lean/.lake/build ]]; then
+        if jq -e '.outcome == "timeout" or .outcome == "inspection_failed"' observation.json >/dev/null && [[ -d checkout/lean/.lake/build ]]; then
           sleep 15
           tar -C checkout/lean/.lake -cf - build | zstd -T2 -3 -o progress.tar.zst
           echo "saved=true" >> "$GITHUB_OUTPUT"
         fi
     - uses: actions/upload-artifact@v7
-      if: steps.progress.outputs.saved == 'true'
+      if: always() && !cancelled() && steps.progress.outputs.saved == 'true'
       id: save
       with:
         name: lab-progress-${{ inputs.slot }}-${{ inputs.stage }}

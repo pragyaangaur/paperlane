@@ -15,6 +15,10 @@ on:
         description: Optional exact topic from the release inventory (requires a revision)
         type: string
         required: false
+      recover:
+        description: Resume a reviewed checkpoint for the pinned automorphic forms job
+        type: boolean
+        default: false
       retry:
         description: Retry incomplete checks for the latest release
         type: boolean
@@ -28,7 +32,7 @@ permissions:
 jobs:
   plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     outputs:
       cli_sha: ${{ steps.cli.outputs.sha }}
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -57,6 +61,23 @@ jobs:
           LAB_TOPIC: ${{ inputs.topic }}
           RETRY: ${{ inputs.retry }}
         run: paperlane labs plan
+      - name: Relay the pinned archive without unpacking it on a trusted runner
+        if: inputs.recover && steps.plan.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MATRIX: ${{ steps.plan.outputs.matrix }}
+        run: |
+          jq -e '(.include|length)==1 and .include[0].repo=="openai/math" and .include[0].commit=="a2bbc6fd79ca59f967fa6599169d1e688ca75185" and .include[0].topic=="OAI/NumberTheory/Langlands/Automorphic forms"' <<< "$MATRIX"
+          gh api repos/pragyaangaur/paperlane/actions/artifacts/18409828271/zip > archive.zip
+          echo '05368942ae5cbec9dfa6668762b4b6a114aca54bb5049f59ccd987594693e920  archive.zip' | sha256sum -c -
+      - uses: actions/upload-artifact@v7
+        if: inputs.recover && steps.plan.outputs.count != '0'
+        with:
+          name: prior-lab-checkpoint
+          path: archive.zip
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
       - name: Share the verified executable with this run's isolated workers
         if: steps.plan.outputs.count != '0'
         uses: actions/upload-artifact@v7
@@ -83,3 +104,4 @@ jobs:
       cli_sha: ${{ needs.plan.outputs.cli_sha }}
       project: ${{ toJSON(matrix) }}
       slot: ${{ strategy.job-index }}
+      recover: ${{ inputs.recover }}

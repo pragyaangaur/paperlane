@@ -81,6 +81,18 @@ pub(crate) fn command(
         let _ = child.wait();
         return Err(std::io::Error::from(std::io::ErrorKind::TimedOut).into());
     };
+    if capture && !status.success() && cmd.get_args().any(|a| a == "PaperlaneProbe.lean") {
+        // Show only a bounded diagnostic from the isolated theorem probe.
+        file.seek(std::io::SeekFrom::End(
+            -file.metadata()?.len().min(4096).cast_signed(),
+        ))?;
+        let mut data = Vec::new();
+        Read::by_ref(&mut file).take(4096).read_to_end(&mut data)?;
+        eprintln!(
+            "Lean probe diagnostic: {:?}",
+            String::from_utf8_lossy(&data)
+        );
+    }
     anyhow::ensure!(
         status.success(),
         "{:?} exited with {status}",

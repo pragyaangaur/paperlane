@@ -489,6 +489,7 @@ fn probe(targets: &V) -> String {
     format!(
         r#"import Lean
 {modules}
+set_option maxHeartbeats 0
 open Lean Elab Command in
 #eval show CommandElabM Unit from do
   let env ← getEnv
@@ -657,7 +658,6 @@ fn build_inner(job: &V, data: &mut V) -> Result<()> {
         14400
     };
     crate::command(&mut lake, budget, false)?;
-    data["outcome"] = json!("inspection_failed");
     let compiled = lc::project_modules(&project, None);
     ensure!(
         modules
@@ -665,10 +665,11 @@ fn build_inner(job: &V, data: &mut V) -> Result<()> {
             .all(|m| compiled.iter().any(|c| c == &m[1..])),
         "A target module was not compiled"
     );
+    data["outcome"] = json!("inspection_failed");
     fs::write(project.join("PaperlaneProbe.lean"), probe(&job["targets"]))?;
     let log = run(
         &project,
-        &["lake", "env", "lean", "PaperlaneProbe.lean"],
+        &["lake", "env", "lean", "-s65536", "PaperlaneProbe.lean"],
         1200,
         true,
     )?;

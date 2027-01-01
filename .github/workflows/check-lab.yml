@@ -8,6 +8,9 @@ on:
       project:
         type: string
         required: true
+      recover:
+        type: boolean
+        default: false
       slot:
         type: number
         required: true
@@ -33,9 +36,10 @@ jobs:
           project: ${{ inputs.project }}
           slot: ${{ inputs.slot }}
           stage: '1'
+          recover: ${{ inputs.recover }}
   continue2:
     needs: compile
-    if: needs.compile.outputs.saved == 'true'
+    if: always() && !cancelled() && needs.compile.outputs.saved == 'true'
     permissions: {}
     runs-on: ubuntu-24.04
     timeout-minutes: 345
@@ -58,7 +62,7 @@ jobs:
           previous: '1'
   continue3:
     needs: continue2
-    if: needs.continue2.outputs.saved == 'true'
+    if: always() && !cancelled() && needs.continue2.outputs.saved == 'true'
     permissions: {}
     runs-on: ubuntu-24.04
     timeout-minutes: 345
@@ -81,7 +85,7 @@ jobs:
           previous: '2'
   continue4:
     needs: continue3
-    if: needs.continue3.outputs.saved == 'true'
+    if: always() && !cancelled() && needs.continue3.outputs.saved == 'true'
     permissions: {}
     runs-on: ubuntu-24.04
     timeout-minutes: 345
@@ -118,7 +122,7 @@ jobs:
         uses: ./scripts/cli
       - uses: actions/download-artifact@v8
         with:
-          name: lab-${{ inputs.slot }}-${{ needs.continue4.result == 'success' && 4 || needs.continue3.result == 'success' && 3 || needs.continue2.result == 'success' && 2 || 1 }}
+          name: lab-${{ inputs.slot }}-${{ needs.continue4.result != 'skipped' && 4 || needs.continue3.result != 'skipped' && 3 || needs.continue2.result != 'skipped' && 2 || 1 }}
           path: observations
       - name: Validate this result and preserve earlier observations
         env:
