@@ -603,7 +603,7 @@ fn build_inner(job: &V, data: &mut V) -> Result<()> {
     data["toolchain"] = json!(tc);
     run(&project, &["elan", "toolchain", "install", tc], 1200, false)?;
     run(&project, &["lake", "exe", "cache", "get"], 1800, false)?;
-    // Only an unprivileged Actions worker in the same run may resume.
+    // Only an unprivileged Actions worker may resume.
     // Restore generated objects after checkout and dependency setup. Lake
     // still builds the exact targets and the probe runs only after success.
     if env::var("LAB_RESUME").is_ok_and(|s| !s.is_empty()) {
@@ -647,7 +647,7 @@ fn build_inner(job: &V, data: &mut V) -> Result<()> {
         // Save before the memory-intensive exterior modules. Limit parallel
         // elaboration when resuming on the next standard runner.
         if env::var("LAB_RESUME").is_ok_and(|s| !s.is_empty()) {
-            lake.env("LEAN_NUM_THREADS", "2");
+            lake.env("LEAN_NUM_THREADS", "1");
             16500
         } else {
             9000
@@ -666,16 +666,25 @@ fn build_inner(job: &V, data: &mut V) -> Result<()> {
         "A target module was not compiled"
     );
     data["outcome"] = json!("inspection_failed");
-    fs::write(project.join("PaperlaneProbe.lean"), probe(&job["targets"]))?;
-    let log = run(
-        &project,
-        &["lake", "env", "lean", "-s65536", "PaperlaneProbe.lean"],
-        1200,
-        true,
-    )?;
-    for line in log.lines().filter_map(|l| l.strip_prefix("PAPERLANE_LAB ")) {
-        append(data, "rows", serde_json::from_str(line)?)
+    // Independent challenge modules can declare the same auxiliary names.
+    // Require each theorem to resolve in its own advertised import.
+    let mut rows = vec![];
+    for (module, targets) in fields(&job["targets"]) {
+        fs::write(
+            project.join("PaperlaneProbe.lean"),
+            probe(&json!({(module):targets})),
+        )?;
+        let log = run(
+            &project,
+            &["lake", "env", "lean", "-s65536", "PaperlaneProbe.lean"],
+            1200,
+            true,
+        )?;
+        for line in log.lines().filter_map(|l| l.strip_prefix("PAPERLANE_LAB ")) {
+            rows.push(serde_json::from_str::<V>(line)?);
+        }
     }
+    data["rows"] = V::Array(rows);
     data["outcome"] = json!("inspected");
     Ok(())
 }
