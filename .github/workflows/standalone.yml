@@ -1,0 +1,52 @@
+name: Standalone Lean checks
+on:
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: JSON array of repo and path objects for isolated checks without catalogue publication
+        required: true
+        type: string
+permissions: {}
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        project: ${{ fromJSON(inputs.projects) }}
+    name: ${{ matrix.project.repo }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          bash scripts/install-elan.sh
+      - if: matrix.project.archive == ''
+        uses: ./scripts/cli
+        with:
+          mode: fresh
+      - if: matrix.project.archive == ''
+        env:
+          REPO: ${{ matrix.project.repo }}
+          PROJECT: ${{ matrix.project.path }}
+        run: |
+          paperlane lean-run --repo "$REPO" --path "$PROJECT" --out result --minutes 300
+          jq '{repo,commit,status,detail,theorems,depends_on_sorry,sorries,toolchain}' result/result.json
+          tail -40 result/build.log
+      - name: Reproduce the pinned Hexagon 2612.10611v3 Lean archive
+        if: matrix.project.archive != ''
+        env:
+          REPO: ${{ matrix.project.repo }}
+        run: |
+          test "$REPO" = zhouzhichen142857-ops/hilbert-scheme-monotonicity
+          sha=f4d78e11f686ddc7224c6db4ffb5ff6b2e0cdb50
+          curl -fsSL "https://raw.githubusercontent.com/$REPO/$sha/Monotonicity_Lean.zip" -o source.zip
+          echo '2a8bce2bec20371a1bb16bd039fc721b2c69b4ff55784e54bd1efe6b19c87ead  source.zip' | sha256sum -c -
+          unzip -q source.zip -d archive
+          cd archive/Monotonicity
+          lake update
+          lake exe cache get
+          lake env python3 check_hybrid.py
