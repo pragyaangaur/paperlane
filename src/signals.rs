@@ -42,6 +42,11 @@ pub const GITHUB_NOT_USERS: &[&str] = &[
 ];
 // Reviewed corrections apply across versions but stay scoped to one source.
 const UNRELATED_REPOS: &[(&str, &str, &str)] = &[
+    (
+        "arxiv",
+        "2612.22450",
+        "rkielgpt-creator/modular-frege-lean-formalization",
+    ),
     // The sunflower project explicitly excludes the cited orthogoval theorem.
     ("arxiv", "2210.11961", "sproutseeds/sunflower-lean"),
     // Both READMEs cite the bounded-torsion result as prior work.
