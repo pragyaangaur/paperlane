@@ -69,6 +69,7 @@ fn release_topics(report: &V) -> String {
                 "gap" => "Uses sorryAx",
                 "extra_axioms" => "Additional axioms",
                 "pending" => "Pending",
+                _ if r["module_compiled"] == true => "Module compiled, inspection incomplete",
                 _ => "Incomplete",
             };
             html += &format!("<p><code>{}</code><br>{status}</p>", esc(r.s("name")));
@@ -354,12 +355,13 @@ impl Site<'_> {
                     );
                     bars += &format!(
                         r###"<h2 id="{}-release"><a href="{comparison}">{label} · {}</a></h2>
-<p>{} newly listed names in scope · {} inspected</p>
+<p>{} newly listed names in scope · {} in compiled modules · {} inspected</p>
 <p>{} with standard axioms only, {} using sorryAx, {} with other axioms. {} pending, {} incomplete.</p>
 <p>These checks report Lean dependencies. They do not establish that a statement matches its paper. Names can change between releases.</p>{}<h3>All selected {label} results</h3>"###,
                         label.to_lowercase(),
                         short(d.s("commit"), 8),
                         d["targeted"],
+                        d["in_compiled_modules"],
                         d["inspected"],
                         d["standard"],
                         d["gap"],

@@ -37,7 +37,7 @@ fn additions(repo: &str, old: &V, selected: &V) -> V {
 }
 pub fn report(release: &V, current: &V) -> V {
     let mut rows = vec![];
-    let mut out = json!({"commit":release["commit"],"previous":release["previous"],"targeted":0,"inspected":0,"rows":[],"standard":0,"gap":0,"extra_axioms":0,"incomplete":0,"pending":0});
+    let mut out = json!({"commit":release["commit"],"previous":release["previous"],"targeted":0,"in_compiled_modules":0,"inspected":0,"rows":[],"standard":0,"gap":0,"extra_axioms":0,"incomplete":0,"pending":0});
     for (topic, group) in fields(&release["additions"]) {
         let c = list(current)
             .iter()
@@ -54,7 +54,13 @@ pub fn report(release: &V, current: &V) -> V {
                 .find(|r| r["name"] == *n)
                 .map(|r| s(&r["status"]))
                 .unwrap_or(if c.is_null() { "pending" } else { "incomplete" });
-            rows.push(json!({"topic":topic,"name":n,"status":status,"receipt":c["receipt"]}));
+            let module_compiled = matches!(s(&c["outcome"]), "inspected" | "inspection_failed")
+                && crate::labs::names(&c["targets"]).contains(&s(n));
+            if module_compiled {
+                out["in_compiled_modules"] =
+                    json!(out["in_compiled_modules"].as_u64().unwrap() + 1);
+            }
+            rows.push(json!({"topic":topic,"name":n,"status":status,"module_compiled":module_compiled,"receipt":c["receipt"]}));
             out[status] = json!(out[status].as_u64().unwrap_or(0) + 1);
         }
     }
@@ -198,4 +204,12 @@ fn topic_scope() {
         &json!([{"repo":OPENAI,"path":"lean","tree":"b","topic":"Y","rows":[]}]),
     );
     assert_eq!(r["pending"], 2);
+    assert_eq!(r["in_compiled_modules"], 0);
+    let mut checks = json!([{"repo":OPENAI,"path":"lean","tree":"a","topic":"Y","targets":{"M":["Q","T"]},"outcome":"inspection_failed","rows":[]}]);
+    let r = report(&release, &checks);
+    assert_eq!(r["in_compiled_modules"], 2);
+    assert_eq!(r["inspected"], 0);
+    assert_eq!(r["incomplete"], 2);
+    checks[0]["outcome"] = json!("timeout");
+    assert_eq!(report(&release, &checks)["in_compiled_modules"], 0);
 }
