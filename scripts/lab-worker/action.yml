@@ -39,6 +39,11 @@ runs:
       run: |
         sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
         sudo sysctl -w vm.max_map_count=1048576
+        if [[ "$TOPIC" == "OAI/NumberTheory/Langlands/Galois representations" ]]; then
+          sudo rm -rf /usr/share/swift /usr/local/.ghcup /usr/lib/jvm /usr/local/share/chromium /usr/local/share/powershell /opt/microsoft /usr/share/miniconda
+          echo "LEAN_NUM_THREADS=1" >> "$GITHUB_ENV"
+        fi
+        df -h /
         if [[ "$TOPIC" == "OAI/MathematicalPhysics/VacuumCollapse/Anti-de Sitter" && $(df -BG --output=avail / | tail -1 | tr -dc '0-9') -gt 56 ]]; then
           sudo fallocate -l 12G /lab-swap
           sudo chmod 600 /lab-swap
