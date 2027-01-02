@@ -68,18 +68,9 @@ jobs:
           MATRIX: ${{ steps.plan.outputs.matrix }}
         run: |
           jq -e '(.include|length)==1 and .include[0].repo=="openai/math" and .include[0].commit=="a2bbc6fd79ca59f967fa6599169d1e688ca75185"' <<< "$MATRIX"
-          case "$(jq -r '.include[0].topic' <<< "$MATRIX")" in
-            'OAI/NumberTheory/Langlands/Automorphic forms')
-              id=18433664389
-              digest=fbe38d9f437a594e47d9fd4e570e7f69abe6e033c643b2764c1c9e2c5af28d98 ;;
-            'OAI/NumberTheory/Langlands/Galois representations')
-              id=18425015763
-              digest=575bd1ba22ac53f63cfdbf3bc340f252e536c12bc43e6f0e6932050a248d83cf ;;
-            'OAI/MathematicalPhysics/VacuumCollapse/Anti-de Sitter')
-              id=18426933867
-              digest=119b755530cacf0611b7f1422d7670a3a16d6084d6c5492d3ebbacf798e73bfc ;;
-            *) exit 1 ;;
-          esac
+          jq -e '.include[0].topic=="OAI/NumberTheory/Langlands/Galois representations"' <<< "$MATRIX"
+          id=18453740558
+          digest=02955b0a1bf76529033884c970bf49abd02712f7fdba719b8c224fa9a0475d98
           gh api "repos/pragyaangaur/paperlane/actions/artifacts/$id/zip" > archive.zip
           echo "$digest  archive.zip" | sha256sum -c -
       - uses: actions/upload-artifact@v7

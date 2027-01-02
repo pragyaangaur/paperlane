@@ -41,6 +41,19 @@ runs:
         sudo sysctl -w vm.max_map_count=1048576
         if [[ "$TOPIC" == "OAI/NumberTheory/Langlands/Galois representations" ]]; then
           sudo rm -rf /usr/share/swift /usr/local/.ghcup /usr/lib/jvm /usr/local/share/chromium /usr/local/share/powershell /opt/microsoft /usr/share/miniconda
+          # Compress sparse Lean objects on the disposable worker. Mount
+          # before fetching any project code or unpacking build artifacts.
+          if ! command -v mkfs.btrfs >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y btrfs-progs
+          fi
+          sudo modprobe btrfs
+          sudo truncate -s 90G /lab-checkout.img
+          sudo mkfs.btrfs -d single -m single /lab-checkout.img
+          mkdir checkout
+          sudo mount -o loop,compress-force=zstd:1,nosuid,nodev /lab-checkout.img checkout
+          sudo chown "$(id -u):$(id -g)" checkout
+          df -h checkout
           echo "LEAN_NUM_THREADS=1" >> "$GITHUB_ENV"
         fi
         df -h /
