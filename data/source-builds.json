@@ -92421,5 +92421,2122 @@
    "source_url": "https://hexagonmath.org/src/2612.13554v1",
    "run": "https://github.com/pragyaangaur/paperlane/actions/runs/53233360369"
   }
+ ],
+ "hexagon:2612.13553v1": [
+  {
+   "path": "anc",
+   "toolchain": "leanprover/lean4:v4.19.0",
+   "status": "builds",
+   "depends_on_sorry": false,
+   "sorries": 0,
+   "seconds": 102,
+   "detail": "",
+   "minutes": 90,
+   "assumptions": [],
+   "axiom_files": [],
+   "external_inputs": null,
+   "reports": [],
+   "reason": null,
+   "lean_errors": 0,
+   "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+   "source": "Hexagon source archive",
+   "theorems": 502,
+   "axioms": [],
+   "axiom_note": "",
+   "declarations": {
+    "theorems": 139,
+    "definitions": 66,
+    "types": 0,
+    "axioms": 0
+   },
+   "theorem_report": {
+    "total": 139,
+    "selection": "alphabetical",
+    "rows": [
+     {
+      "name": "Jacobi.allWords_mem",
+      "statement": "∀ (m h : ℕ) (l : List ℕ), l ∈ Jacobi.allWords m h ↔ Jacobi.Slots h l 0 ∧ l.length = m",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.allWords_nodup",
+      "statement": "∀ (m h : ℕ), (Jacobi.allWords m h).Nodup",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.all_even",
+      "statement": "∀ (m : ℕ), Jacobi.sideTotal m 0 = (if m = 0 then 1 else 0) + Jacobi.sideTotal m 2",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.all_later",
+      "statement": "∀ {l : List ℕ} {bs : List Jacobi.Block} {x : ℕ},\n  (∀ y ∈ Jacobi.mins bs, y < x) →\n    (∀ y ∈ l, x < y) → (∀ y ∈ l, ∀ z ∈ Jacobi.others bs, z < y) → ∀ y ∈ l, ∀ z ∈ Jacobi.flat bs, z < y",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "∀ y ∈ Jacobi.mins bs, y < x",
+        "type_truncated": false
+       },
+       {
+        "name": "hx",
+        "type": "∀ y ∈ l, x < y",
+        "type_truncated": false
+       },
+       {
+        "name": "ho",
+        "type": "∀ y ∈ l, ∀ z ∈ Jacobi.others bs, z < y",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Jacobi.Blocks._hyg.163",
+        "type": "y ∈ l",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Jacobi.Blocks._hyg.181",
+        "type": "z ∈ Jacobi.flat bs",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.avoid_cons",
+      "statement": "∀ (a : ℕ) (l : List ℕ), Jacobi.Avoid (a :: l) ↔ Jacobi.Avoid l ∧ ∀ (x y : ℕ), [x, y].Sublist l → a < x → ¬x < y",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.avoid_sublist",
+      "statement": "∀ {l r : List ℕ}, l.Sublist r → Jacobi.Avoid r → Jacobi.Avoid l",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "H",
+        "type": "l.Sublist r",
+        "type_truncated": false
+       },
+       {
+        "name": "h",
+        "type": "Jacobi.Avoid r",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Init.Prelude._hyg.161",
+        "type": "∃ a b c, [a, b, c].Sublist l ∧ a < b ∧ b < c",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.back_append",
+      "statement": "∀ (l r : List Jacobi.Run) (h j : ℕ), Jacobi.Back h (l ++ r) j ↔ ∃ z, Jacobi.Back h l z ∧ Jacobi.Back z r j",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.back_codes",
+      "statement": "∀ (rs : List Jacobi.Run) (h j : ℕ),\n  (∀ r ∈ rs, 0 < r.1 ∧ 0 < r.2 ∧ r.2 % 2 = 1) → (Jacobi.Back h rs j ↔ Jacobi.Slots (h + 1) (Jacobi.codes rs) (j + 1))",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "Hp",
+        "type": "∀ r ∈ rs, 0 < r.1 ∧ 0 < r.2 ∧ r.2 % 2 = 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.big_even_series",
+      "statement": "Jacobi.B = Jacobi.T ^ 2 * Jacobi.E",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.block_mins_positive",
+      "statement": "∀ {n : ℕ} {bs : List Jacobi.Block}, Jacobi.BlockSource n bs → ∀ x ∈ Jacobi.mins bs, 0 < x ∧ x ≤ n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "H",
+        "type": "Jacobi.BlockSource n bs",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Jacobi.Last._hyg.312",
+        "type": "x ∈ Jacobi.mins bs",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.block_others_positive",
+      "statement": "∀ {n : ℕ} {bs : List Jacobi.Block}, Jacobi.BlockSource n bs → ∀ x ∈ Jacobi.others bs, 0 < x ∧ x ≤ n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "H",
+        "type": "Jacobi.BlockSource n bs",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Jacobi.Last._hyg.352",
+        "type": "x ∈ Jacobi.others bs",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.blocks_flat",
+      "statement": "∀ (bs : List Jacobi.Block), Jacobi.Good bs → Jacobi.blocks (Jacobi.flat bs) = bs",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "H",
+        "type": "Jacobi.Good bs",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.code_first",
+      "statement": "∀ (l : List ℕ), Jacobi.Slots 1 l 1 → ∀ (x : ℕ) (t : List ℕ), l = x :: t → 0 < x",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "H",
+        "type": "Jacobi.Slots 1 l 1",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Jacobi.Code._hyg.1276",
+        "type": "l = x :: t",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.codes_append",
+      "statement": "∀ (r s : List Jacobi.Run), Jacobi.codes (r ++ s) = Jacobi.codes r ++ Jacobi.codes s",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.codes_extract_cons",
+      "statement": "∀ (N v : ℕ) (f : List ℕ) (bs : List Jacobi.Block),\n  Jacobi.codes (Jacobi.extract N ((v, f) :: bs)).reverse =\n    Jacobi.codes (Jacobi.extract (v - 1) bs).reverse ++ Jacobi.chunk (N - v + 1, f.length + 1)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.codes_length",
+      "statement": "∀ (rs : List Jacobi.Run), (∀ r ∈ rs, 0 < r.1) → (Jacobi.codes rs).length = Jacobi.aSum rs",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "Hp",
+        "type": "∀ r ∈ rs, 0 < r.1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.coeff_product",
+      "statement": "∀ (f g : ℕ → ℕ) (m : ℕ), (PowerSeries.coeff ℕ m) (PowerSeries.mk f * PowerSeries.mk g) = Jacobi.conv f g m",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.countAll_empty",
+      "statement": "∀ (m : ℕ), Jacobi.countAll m 0 = if m = 0 then 1 else 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.countAll_over",
+      "statement": "∀ (m h : ℕ), m < h → Jacobi.countAll m h = 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "H",
+        "type": "m < h",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.countAll_step",
+      "statement": "∀ (m h : ℕ),\n  Jacobi.countAll (m + 1) h =\n    if h = 0 then 0 else ∑ d ∈ Finset.range (m + 1), if d = 0 ∨ d % 2 = 1 then Jacobi.countAll m (h + d - 1) else 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.countAll_zero",
+      "statement": "∀ (h : ℕ), Jacobi.countAll 0 h = if h = 0 then 1 else 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.countFirstForest_conv",
+      "statement": "∀ (m h k : ℕ),\n  Jacobi.countFirst m (h + 1) k = ∑ a ∈ Finset.range (m + 1), Jacobi.countFirst a 1 k * Jacobi.countAll (m - a) h",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.countFirst_step",
+      "statement": "∀ (m h k : ℕ),\n  Jacobi.countFirst (m + 1) h k =\n    if h = 0 ∨ k = 0 then 0\n    else\n      if k = 1 then Jacobi.countAll m (h - 1)\n      else ∑ d ∈ Finset.range (m + 1), if d % 2 = 1 then Jacobi.countFirst m (h + d - 1) (k - 1) else 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.countFirst_zero",
+      "statement": "∀ (h k : ℕ), Jacobi.countFirst 0 h k = 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.countForest_conv",
+      "statement": "∀ (m h : ℕ), Jacobi.countAll m (h + 1) = ∑ a ∈ Finset.range (m + 1), Jacobi.countAll a 1 * Jacobi.countAll (m - a) h",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.countLast_eq",
+      "statement": "∀ (n k : ℕ),\n  Jacobi.countLast n k =\n    if k = 1 then Jacobi.countAll n 1\n    else if 2 ≤ k then ∑ d ∈ Finset.range (n + 1), if 3 ≤ d ∧ d % 2 = 1 then Jacobi.countFirst n d (k - 1) else 0 else 0",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.decode_encode",
+      "statement": "∀ (rs : List Jacobi.Run) (n : ℕ), Jacobi.Valid n 0 rs → Jacobi.decode (Jacobi.encode rs) = rs",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "H",
+        "type": "Jacobi.Valid n 0 rs",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.decode_valid",
+      "statement": "∀ (l : List ℕ) (n : ℕ),\n  Jacobi.Slots 1 l 0 → l.length = n + 1 → Jacobi.Valid n 0 (Jacobi.decode l) ∧ Jacobi.encode (Jacobi.decode l) = l",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "H",
+        "type": "Jacobi.Slots 1 l 0",
+        "type_truncated": false
+       },
+       {
+        "name": "hl",
+        "type": "l.length = n + 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.degrees_nodup",
+      "statement": "∀ (m : ℕ) (p : ℕ → Bool), (Jacobi.degrees m p).Nodup",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.desc_cut",
+      "statement": "∀ (N v : ℕ), 0 < v → v ≤ N → Jacobi.desc N = Jacobi.exposed N v ++ v :: Jacobi.desc (v - 1)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hv",
+        "type": "0 < v",
+        "type_truncated": false
+       },
+       {
+        "name": "hN",
+        "type": "v ≤ N",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.desc_length",
+      "statement": "∀ (n : ℕ), (Jacobi.desc n).length = n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.desc_perm_range",
+      "statement": "∀ (n : ℕ), (Jacobi.desc n).Perm (List.range' 1 n)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.desc_sorted",
+      "statement": "∀ (n : ℕ), List.Pairwise (fun x1 x2 => x1 > x2) (Jacobi.desc n)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.distribution_coefficient",
+      "statement": "∀ (n k : ℕ),\n  0 < n →\n    2 ≤ k →\n      k ≤ n + 1 →\n        Nat.card { l // Jacobi.Source n l ∧ l.getLastD 0 = k } =\n          (PowerSeries.coeff ℕ (n + 1 - k)) (Jacobi.T ^ 2 * Jacobi.E ^ (k - 1))",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "0 < n",
+        "type_truncated": false
+       },
+       {
+        "name": "hk",
+        "type": "2 ≤ k",
+        "type_truncated": false
+       },
+       {
+        "name": "hkn",
+        "type": "k ≤ n + 1",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.distribution_conv",
+      "statement": "∀ (n k : ℕ),\n  2 ≤ k → Jacobi.countLast n k = Jacobi.conv (fun a => Jacobi.countFirst a 1 (k - 1)) (fun s => Jacobi.sideTotal s 2) n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "2 ≤ k",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.distribution_series",
+      "statement": "∀ (k : ℕ), 2 ≤ k → Jacobi.L k = PowerSeries.X ^ (k - 1) * Jacobi.T ^ 2 * Jacobi.E ^ (k - 1)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "2 ≤ k",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.distribution_series_one",
+      "statement": "Jacobi.L 1 = Jacobi.T",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.dpAll_eq",
+      "statement": "∀ (m h : ℕ), Jacobi.dpAll m h = Jacobi.countAll m h",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.dpFirst_eq",
+      "statement": "∀ (m h k : ℕ), Jacobi.dpFirst m h k = Jacobi.countFirst m h k",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.dpLast_eq",
+      "statement": "∀ (n k : ℕ), Jacobi.dpLast n k = Jacobi.countLast n k",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.dropWhile_head",
+      "statement": "∀ (p : ℕ → Bool) (l : List ℕ) (x : ℕ) (r : List ℕ), List.dropWhile p l = x :: r → p x = false",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "List.dropWhile p l = x :: r",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.empty_queue",
+      "statement": "∀ (N : ℕ), Jacobi.Queue N []",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.encode_valid",
+      "statement": "∀ (rs : List Jacobi.Run) (n : ℕ),\n  Jacobi.Valid n 0 rs → Jacobi.Slots 1 (Jacobi.encode rs) 0 ∧ (Jacobi.encode rs).length = n + 1",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "H",
+        "type": "Jacobi.Valid n 0 rs",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.even_series",
+      "statement": "Jacobi.E = 1 + Jacobi.T ^ 2 * Jacobi.E",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.exact_last",
+      "statement": "∀ (n k : ℕ),\n  0 < n → ∀ (l : { l // Jacobi.Source n l }), (↑l).getLastD 0 = k ↔ Jacobi.LastCode (↑((Jacobi.exactEquiv n) l)) k",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "0 < n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.expose_queue",
+      "statement": "∀ (N v : ℕ) (q : List ℕ), Jacobi.Queue N q → 0 < v → v ≤ N → Jacobi.Queue v (q ++ Jacobi.exposed N v)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hQ",
+        "type": "Jacobi.Queue N q",
+        "type_truncated": false
+       },
+       {
+        "name": "hv",
+        "type": "0 < v",
+        "type_truncated": false
+       },
+       {
+        "name": "hN",
+        "type": "v ≤ N",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.exposed_len",
+      "statement": "∀ (N v : ℕ), v ≤ N → (Jacobi.exposed N v).length = N - v",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "v ≤ N",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.exposed_mem",
+      "statement": "∀ (N v x : ℕ), 0 < v → v ≤ N → (x ∈ Jacobi.exposed N v ↔ v < x ∧ x ≤ N)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hv",
+        "type": "0 < v",
+        "type_truncated": false
+       },
+       {
+        "name": "hN",
+        "type": "v ≤ N",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.extract_append",
+      "statement": "∀ (N : ℕ) (l : List Jacobi.Block) (v : ℕ) (f : List ℕ),\n  Jacobi.extract N (l ++ [(v, f)]) =\n    Jacobi.extract N l ++ [((if l = [] then N else (Jacobi.mins l).getLastD 0 - 1) - v + 1, f.length + 1)]",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Jacobi.extract_make",
+      "statement": "∀ (rs : List Jacobi.Run) (N : ℕ) (q : List ℕ),\n  Jacobi.Queue N q → Jacobi.Valid N q.length rs → Jacobi.extract N (Jacobi.make N q rs) = rs",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hQ",
+        "type": "Jacobi.Queue N q",
+        "type_truncated": false
+       },
+       {
+        "name": "H",
+        "type": "Jacobi.Valid N q.length rs",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     }
+    ],
+    "expanded_types_collected": true,
+    "complete": false
+   },
+   "paper_mappings": null,
+   "lean_files": 13,
+   "lean_lines": 2182,
+   "build_seconds": 19,
+   "challenge_sorries": 0,
+   "checked_at": "2027-01-02T06:38:33Z",
+   "artifact_id": "hexagon:2612.13553v1",
+   "archive_sha256": "e7a42556a226cedec0c6227ddf8b9776cb07c01f1c157d5384bc625b07bf782b",
+   "source_url": "https://hexagonmath.org/src/2612.13553v1",
+   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/53260772680"
+  }
+ ],
+ "hexagon:2612.13550v1": [
+  {
+   "path": "anc",
+   "toolchain": "leanprover/lean4:v4.19.0",
+   "status": "builds",
+   "depends_on_sorry": false,
+   "sorries": 0,
+   "seconds": 114,
+   "detail": "",
+   "minutes": 90,
+   "assumptions": [],
+   "axiom_files": [],
+   "external_inputs": null,
+   "reports": [],
+   "reason": null,
+   "lean_errors": 0,
+   "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+   "source": "Hexagon source archive",
+   "theorems": 800,
+   "axioms": [],
+   "axiom_note": "",
+   "declarations": {
+    "theorems": 259,
+    "definitions": 59,
+    "types": 0,
+    "axioms": 0
+   },
+   "theorem_report": {
+    "total": 259,
+    "selection": "alphabetical",
+    "rows": [
+     {
+      "name": "Mi.A_not_mono",
+      "statement": "∀ {k m : ℕ}, 1 ≤ k → 1 ≤ m → ¬Mi.Mono (Mi.N k m) (Mi.A k m)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       },
+       {
+        "name": "hm",
+        "type": "1 ≤ m",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Init.Prelude._hyg.161",
+        "type": "Mi.Mono (Mi.N k m) (Mi.A k m)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.A_repr",
+      "statement": "∀ {k m : ℕ}, 1 ≤ m → Mi.A k m = (k + 1) :: (Mi.U (k + 2) (m - 1) ++ Mi.U 1 k ++ Mi.U (k + m + 1) k)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "1 ≤ m",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.A_rev_path",
+      "statement": "∀ (m : ℕ),\n  1 ≤ m →\n    ∀ (k : ℕ), 1 ≤ k → Mi.Path (Mi.N k m) (Mi.A k m) (Mi.ctime m) ∧ Mi.iter (Mi.A k m) (Mi.ctime m) = Mi.dec (Mi.N k m)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "1 ≤ m",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Mi.Lower._hyg.321",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.A_single",
+      "statement": "∀ {k : ℕ}, 1 ≤ k → Mi.t (Mi.A k 1) = Mi.Z k",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.A_to_B_exact",
+      "statement": "∀ {k m : ℕ}, 1 ≤ k → 2 ≤ m → Mi.t (Mi.A k m) = Mi.Wb k m",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       },
+       {
+        "name": "hm",
+        "type": "2 ≤ m",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.A_valid",
+      "statement": "∀ (k m : ℕ), Mi.Valid (Mi.N k m) (Mi.A k m)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.B_not_mono",
+      "statement": "∀ {k m : ℕ}, 1 ≤ k → 2 ≤ m → ¬Mi.Mono (Mi.N k m) (Mi.Wb k m)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       },
+       {
+        "name": "hm",
+        "type": "2 ≤ m",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Init.Prelude._hyg.161",
+        "type": "Mi.Mono (Mi.N k m) (Mi.Wb k m)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.B_repr",
+      "statement": "∀ {k m : ℕ}, 2 ≤ m → Mi.Wb k m = (k + m) :: (Mi.D (k + 2) (m - 2) ++ Mi.U 1 k ++ Mi.D (k + m + 1) k ++ [k + 1])",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hm",
+        "type": "2 ≤ m",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.B_to_C",
+      "statement": "∀ {k m : ℕ}, 1 ≤ k → 2 ≤ m → Mi.t (Mi.Wb k m) = Mi.Wc k m",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       },
+       {
+        "name": "hm",
+        "type": "2 ≤ m",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.C_not_mono",
+      "statement": "∀ {k m : ℕ}, 1 ≤ k → 2 ≤ m → ¬Mi.Mono (Mi.N k m) (Mi.Wc k m)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       },
+       {
+        "name": "hm",
+        "type": "2 ≤ m",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Init.Prelude._hyg.161",
+        "type": "Mi.Mono (Mi.N k m) (Mi.Wc k m)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.C_repr",
+      "statement": "∀ {k m : ℕ}, 1 ≤ k → Mi.Wc k m = 1 :: (Mi.U 2 (k - 1) ++ Mi.U (k + 2) (m - 2) ++ Mi.D (k + m + 1) k ++ [k + 1, k + m])",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.C_to_D",
+      "statement": "∀ {k m : ℕ}, 1 ≤ k → 2 ≤ m → Mi.t (Mi.Wc k m) = Mi.Wd k m",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       },
+       {
+        "name": "hm",
+        "type": "2 ≤ m",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.D_append",
+      "statement": "∀ (a r s : ℕ), Mi.D (a + r) s ++ Mi.D a r = Mi.D a (r + s)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.D_cons",
+      "statement": "∀ (a r : ℕ), Mi.D a (r + 1) = (a + r) :: Mi.D a r",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.D_desc",
+      "statement": "∀ (a r : ℕ), List.Pairwise (fun x1 x2 => x1 > x2) (Mi.D a r)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.D_double",
+      "statement": "∀ {k : ℕ}, 1 ≤ k → Mi.Wd k 2 = Mi.dec (Mi.N k 2)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.D_front",
+      "statement": "∀ {a r : ℕ}, 1 ≤ r → Mi.D a r = (a + r - 1) :: Mi.D a (r - 1)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "1 ≤ r",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.D_mem",
+      "statement": "∀ {a r x : ℕ}, x ∈ Mi.D a r ↔ a ≤ x ∧ x < a + r",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.D_not_mono",
+      "statement": "∀ {k m : ℕ}, 1 ≤ k → 3 ≤ m → ¬Mi.Mono (Mi.N k m) (Mi.Wd k m)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       },
+       {
+        "name": "hm",
+        "type": "3 ≤ m",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Init.Prelude._hyg.161",
+        "type": "Mi.Mono (Mi.N k m) (Mi.Wd k m)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.D_one",
+      "statement": "∀ (a : ℕ), Mi.D a 1 = [a]",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.D_repr",
+      "statement": "∀ {k m : ℕ},\n  1 ≤ k → Mi.Wd k m = Mi.N k m :: (Mi.D (k + m + 1) (k - 1) ++ Mi.D (k + 2) (m - 2) ++ [k + m] ++ Mi.D 1 (k + 1))",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.D_to_A",
+      "statement": "∀ {k m : ℕ}, 1 ≤ k → 3 ≤ m → Mi.t (Mi.Wd k m) = Mi.A (k + 1) (m - 2)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       },
+       {
+        "name": "hm",
+        "type": "3 ≤ m",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.D_zero",
+      "statement": "∀ (a : ℕ), Mi.D a 0 = []",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.U_append",
+      "statement": "∀ (a r s : ℕ), Mi.U a r ++ Mi.U (a + r) s = Mi.U a (r + s)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.U_asc",
+      "statement": "∀ (a r : ℕ), List.Pairwise (fun x1 x2 => x1 < x2) (Mi.U a r)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.U_cons",
+      "statement": "∀ (a r : ℕ), Mi.U a (r + 1) = a :: Mi.U (a + 1) r",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.U_front",
+      "statement": "∀ {a r : ℕ}, 1 ≤ r → Mi.U a r = a :: Mi.U (a + 1) (r - 1)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "1 ≤ r",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.U_mem",
+      "statement": "∀ {a r x : ℕ}, x ∈ Mi.U a r ↔ a ≤ x ∧ x < a + r",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.U_one",
+      "statement": "∀ (a : ℕ), Mi.U a 1 = [a]",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.U_snoc",
+      "statement": "∀ (a r : ℕ), Mi.U a (r + 1) = Mi.U a r ++ [a + r]",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.U_zero",
+      "statement": "∀ (a : ℕ), Mi.U a 0 = []",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.Z_not_mono",
+      "statement": "∀ {k : ℕ}, 1 ≤ k → ¬Mi.Mono (Mi.N k 1) (Mi.Z k)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Init.Prelude._hyg.161",
+        "type": "Mi.Mono (Mi.N k 1) (Mi.Z k)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.Z_to_dec",
+      "statement": "∀ {k : ℕ}, 1 ≤ k → Mi.t (Mi.Z k) = Mi.dec (Mi.N k 1)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "1 ≤ k",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.allrtl_full",
+      "statement": "∀ {n : ℕ} {l : List ℕ} {k : ℕ}, Mi.Valid n l → 3 ≤ n → (Mi.seen n l k).card = n - 2 → Mi.AllRTL (Mi.iter l k)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "Mi.Valid n l",
+        "type_truncated": false
+       },
+       {
+        "name": "hn",
+        "type": "3 ≤ n",
+        "type_truncated": false
+       },
+       {
+        "name": "H",
+        "type": "(Mi.seen n l k).card = n - 2",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Mi.RTL._hyg.428",
+        "type": "x ∈ Mi.iter l k",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.allrtl_max_asc",
+      "statement": "∀ {n : ℕ} {l : List ℕ}, Mi.Valid n (n :: l) → Mi.AllRTL (n :: l) → Mi.t (n :: l) = Mi.inc n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "Mi.Valid n (n :: l)",
+        "type_truncated": false
+       },
+       {
+        "name": "hr",
+        "type": "Mi.AllRTL (n :: l)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.allrtl_min_desc",
+      "statement": "∀ {n : ℕ} {l : List ℕ}, Mi.Valid n (1 :: l) → Mi.AllRTL (1 :: l) → Mi.t (1 :: l) = Mi.dec n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "Mi.Valid n (1 :: l)",
+        "type_truncated": false
+       },
+       {
+        "name": "hr",
+        "type": "Mi.AllRTL (1 :: l)",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.allrtl_mono_next",
+      "statement": "∀ {n : ℕ} {l : List ℕ}, Mi.Valid n l → Mi.AllRTL l → 1 ≤ n → Mi.Mono n (Mi.t l)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "Mi.Valid n l",
+        "type_truncated": false
+       },
+       {
+        "name": "hr",
+        "type": "Mi.AllRTL l",
+        "type_truncated": false
+       },
+       {
+        "name": "hn",
+        "type": "1 ≤ n",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.asc_allrtl",
+      "statement": "∀ {l : List ℕ}, Mi.Asc l → Mi.AllRTL l",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "Mi.Asc l",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Mi.RTL._hyg.428",
+        "type": "x ∈ l",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.asc_eq",
+      "statement": "∀ {n : ℕ} {l : List ℕ}, Mi.Valid n l → Mi.Asc l → l = Mi.inc n",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "Mi.Valid n l",
+        "type_truncated": false
+       },
+       {
+        "name": "H",
+        "type": "Mi.Asc l",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.asc_sorted",
+      "statement": "∀ {l : List ℕ}, l.Nodup → Mi.Asc l → List.Sorted (fun x1 x2 => x1 ≤ x2) l",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "l.Nodup",
+        "type_truncated": false
+       },
+       {
+        "name": "h",
+        "type": "Mi.Asc l",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.b_append_L",
+      "statement": "∀ {A D : List ℕ} {x y : ℕ}, x ∈ A → y ∈ A → (Mi.B (A ++ D) x y ↔ Mi.B A x y)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hx",
+        "type": "x ∈ A",
+        "type_truncated": false
+       },
+       {
+        "name": "hy",
+        "type": "y ∈ A",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.b_append_R",
+      "statement": "∀ {A D : List ℕ} {x y : ℕ}, x ∉ A → y ∉ A → (Mi.B (A ++ D) x y ↔ Mi.B D x y)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hx",
+        "type": "x ∉ A",
+        "type_truncated": false
+       },
+       {
+        "name": "hy",
+        "type": "y ∉ A",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.b_append_cross",
+      "statement": "∀ {A D : List ℕ} {x y : ℕ}, x ∈ A → y ∉ A → Mi.B (A ++ D) x y",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hx",
+        "type": "x ∈ A",
+        "type_truncated": false
+       },
+       {
+        "name": "hy",
+        "type": "y ∉ A",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.b_comp",
+      "statement": "∀ (n : ℕ) (l : List ℕ) (x y : ℕ), Mi.B (Mi.comp n l) (Mi.reflect n x) (Mi.reflect n y) ↔ Mi.B l x y",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.b_cons_tail",
+      "statement": "∀ {a x y : ℕ} {l : List ℕ}, x ≠ a → y ≠ a → (Mi.B (a :: l) x y ↔ Mi.B l x y)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hx",
+        "type": "x ≠ a",
+        "type_truncated": false
+       },
+       {
+        "name": "hy",
+        "type": "y ≠ a",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.b_ne",
+      "statement": "∀ {l : List ℕ} {x y : ℕ}, Mi.B l x y → x ≠ y",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "Mi.B l x y",
+        "type_truncated": false
+       },
+       {
+        "name": "a._@.Init.Prelude._hyg.161",
+        "type": "x = y",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.b_swap",
+      "statement": "∀ {l : List ℕ} {x y : ℕ}, x ∈ l → y ∈ l → x ≠ y → (¬Mi.B l x y ↔ Mi.B l y x)",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hx",
+        "type": "x ∈ l",
+        "type_truncated": false
+       },
+       {
+        "name": "hy",
+        "type": "y ∈ l",
+        "type_truncated": false
+       },
+       {
+        "name": "h",
+        "type": "x ≠ y",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.b_total",
+      "statement": "∀ {l : List ℕ} {x y : ℕ}, x ∈ l → y ∈ l → x ≠ y → Mi.B l x y ∨ Mi.B l y x",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hx",
+        "type": "x ∈ l",
+        "type_truncated": false
+       },
+       {
+        "name": "hy",
+        "type": "y ∈ l",
+        "type_truncated": false
+       },
+       {
+        "name": "h",
+        "type": "x ≠ y",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.b_trans",
+      "statement": "∀ {l : List ℕ} {x y z : ℕ}, Mi.B l x y → Mi.B l y z → Mi.B l x z",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "h₁",
+        "type": "Mi.B l x y",
+        "type_truncated": false
+       },
+       {
+        "name": "h₂",
+        "type": "Mi.B l y z",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     },
+     {
+      "name": "Mi.before_last",
+      "statement": "∀ {l : List ℕ} {a x : ℕ}, l.Nodup → l.getLast? = some a → x ∈ l → x ≠ a → Mi.B l x a",
+      "expanded_statement": null,
+      "expanded_statement_truncated": false,
+      "statement_truncated": false,
+      "axioms": [
+       "Quot.sound",
+       "propext"
+      ],
+      "axioms_truncated": false,
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "l.Nodup",
+        "type_truncated": false
+       },
+       {
+        "name": "hl",
+        "type": "l.getLast? = some a",
+        "type_truncated": false
+       },
+       {
+        "name": "hx",
+        "type": "x ∈ l",
+        "type_truncated": false
+       },
+       {
+        "name": "hxa",
+        "type": "x ≠ a",
+        "type_truncated": false
+       }
+      ],
+      "hypotheses_truncated": false
+     }
+    ],
+    "expanded_types_collected": true,
+    "complete": false
+   },
+   "paper_mappings": null,
+   "lean_files": 17,
+   "lean_lines": 3231,
+   "build_seconds": 23,
+   "challenge_sorries": 0,
+   "checked_at": "2027-01-02T06:38:33Z",
+   "artifact_id": "hexagon:2612.13550v1",
+   "archive_sha256": "18d82da3e21205b62fbb3346360256392122541eb53adfbae0fa57e111234b3e",
+   "source_url": "https://hexagonmath.org/src/2612.13550v1",
+   "run": "https://github.com/pragyaangaur/paperlane/actions/runs/53260772680"
+  }
  ]
 }
